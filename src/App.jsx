@@ -2817,21 +2817,21 @@ function OnboardingScreen(props){
   var slides=[
     {
       emoji:"🌍",
-      title:"Earth's Greatest Language Mystery",
-      body:"Basque has been spoken on both sides of the western Pyrenees for thousands of years, yet nobody knows where it came from. Unlike every other language in Europe, it has no known relatives. Linguists call it a language isolate. Completely, utterly unique.",
-      cta:"Interesting! Tell me more →"
+      title:"A language with no known relatives",
+      body:"Basque has been spoken on both sides of the western Pyrenees for thousands of years, and nobody knows where it came from. It has no known relatives, which is why linguists call it a language isolate.",
+      cta:"Tell me more →"
     },
     {
       emoji:"🧠",
-      title:"Learning that actually sticks",
-      body:"Ikasi & Go uses spaced repetition, a proven memory technique. Answer correctly and a word disappears for longer. The more you know it, the less we test it. Words you struggle with come back until they stick.",
+      title:"Learning that sticks",
+      body:"Ikasi & Go uses spaced repetition. Answer a word correctly and it comes back after a longer gap. The better you know it, the less often you see it. Words you struggle with come back sooner, until they stick.",
       cta:"Got it →"
     },
     {
       emoji:"🎉",
       title:"You are ready to start",
-      body:"Every topic is free at the beginner level. That's "+a1+" words to begin your journey. Upgrade to Pro to unlock all "+_VOCAB.length+" words, every level up to B2.",
-      cta:"Start learning Basque!"
+      body:"Every topic is free at the beginner level. That is "+a1+" words to start with. Pro unlocks all "+_VOCAB.length.toLocaleString("en-US")+" words, every level up to B2.",
+      cta:"Start learning Basque"
     }
   ];
   var s=slides[slide];
@@ -2876,7 +2876,7 @@ function relDate(iso){
 // Blurred cultural-note / etymology teaser shown on gated (A2+) words to free users.
 // The real note text is rendered blurred so learners see depth exists; tapping converts.
 function LockedNote(props){
-  var text=props.text||"Cultural note and etymology available with Pro. Discover the origins, usage and Basque cultural context behind this word.";
+  var text=props.text||"Cultural note and etymology available with Pro. Discover the origins, usage, and Basque cultural context behind this word.";
   return React.createElement("div",{style:{position:"relative",borderRadius:10,overflow:"hidden"}},
     React.createElement("p",{"aria-hidden":true,style:{margin:0,fontSize:13,color:"#555",lineHeight:1.55,fontWeight:500,filter:"blur(4.5px)",userSelect:"none",pointerEvents:"none"}},text),
     React.createElement("button",{onClick:function(e){e.stopPropagation();if(props.onUpgrade)props.onUpgrade();},style:{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",background:"rgba(255,255,255,0.4)",border:"none",cursor:"pointer",fontFamily:"inherit"}},
