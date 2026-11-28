@@ -2144,7 +2144,7 @@ function HomeScreen(props){
         </div>
         <div style={{display:"flex",gap:5,alignItems:"center"}}>
           {!isPro&&!isTrialActive&&(
-            <button onClick={onUpgrade} style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:20,padding:"6px 11px",border:"1px solid rgba(255,255,255,0.2)",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
+            <button className="hit44" onClick={onUpgrade} style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:20,padding:"6px 11px",border:"1px solid rgba(255,255,255,0.2)",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
               <p style={{margin:0,fontSize:11,fontWeight:900,color:"#fff",lineHeight:1.1}}>Get Pro</p>
             </button>
           )}
@@ -2210,10 +2210,11 @@ function HomeScreen(props){
         {["A1","A2","B1","B2"].map(function(key){
           var active=lvl===key;var locked=!isPro&&key!=="A1";var L2=CL[key];
           return(
-            <button key={key} onClick={function(){if(locked){setModal(key);return;}setLvl(key);}}
+            <button key={key} aria-label={locked?key+", Pro":key} onClick={function(){if(locked){setModal(key);return;}setLvl(key);}}
               style={{flex:1,padding:"12px 4px",border:"none",borderBottom:active?"3px solid "+L2.color:"3px solid transparent",backgroundColor:active?L2.bg+"80":"#fff",cursor:"pointer",fontFamily:"inherit",textAlign:"center",transition:"all 0.15s"}}>
               <p style={{margin:0,fontSize:14,fontWeight:900,color:active?L2.color:locked?"#C7C7CC":"#8E8E93",lineHeight:1}}>{key}</p>
-              {locked&&<p style={{margin:0,fontSize:8,color:"#C7C7CC",fontWeight:600,marginTop:1}}>🔒</p>}
+              {/* Amber "Pro" says why the tab is grey; the 8px lock emoji was hard to see. */}
+              {locked&&<p style={{margin:"3px 0 0",fontSize:10,color:"#D97706",fontWeight:800,lineHeight:1}}>Pro</p>}
             </button>
           );
         })}
@@ -2283,7 +2284,7 @@ function HomeScreen(props){
           <p style={{margin:"0 0 4px",fontSize:13,fontWeight:800,color:"#D97706"}}>Your free trial has ended</p>
           <p style={{margin:"0 0 8px",fontSize:12,color:"#8E8E93"}}>Unlock Pro to keep every level, or keep learning with the free A1 words.</p>
           <button onClick={onUpgrade} style={{width:"100%",backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"10px",fontSize:13,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit",boxShadow:"0 1px 3px rgba(0,0,0,0.12)"}}>Unlock Pro</button>
-          <button onClick={function(){setTrialCardHidden(true);try{STORE.set("trial_card_hidden","1").catch(function(){});}catch(e){}}} style={{width:"100%",marginTop:6,background:"none",border:"none",padding:"6px",fontSize:12,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>Not now</button>
+          <button onClick={function(){setTrialCardHidden(true);try{STORE.set("trial_card_hidden","1").catch(function(){});}catch(e){}}} style={{width:"100%",marginTop:2,background:"none",border:"none",padding:"12px 6px",fontSize:12,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>Not now</button>
         </div>
       )}
 
