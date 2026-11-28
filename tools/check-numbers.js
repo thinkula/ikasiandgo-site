@@ -39,7 +39,7 @@ const helpers = src.slice(from, to);
 const shuffledSrc = (src.match(/function shuffled\(arr\)\{[^\n]*\}/) || [])[0];
 if (!shuffledSrc) { console.error("check-numbers: could not find shuffled() in src/App.jsx"); process.exit(1); }
 const api = new Function(shuffledSrc + "\n" + helpers +
-  "\nreturn {euNumber:euNumber,KALK_LEVELS:KALK_LEVELS,KALK_OP_WORD:KALK_OP_WORD,kalkMakeSum:kalkMakeSum,kalkDistractors:kalkDistractors,kalkParts:kalkParts,KALK_INTRO:KALK_INTRO};")();
+  "\nreturn {euNumber:euNumber,KALK_LEVELS:KALK_LEVELS,KALK_OP_WORD:KALK_OP_WORD,kalkMakeSum:kalkMakeSum,kalkDistractors:kalkDistractors,kalkParts:kalkParts,KALK_INTRO:KALK_INTRO,kalkConfusions:kalkConfusions};")();
 
 // 1. Forms confirmed in the academy dictionary (entries and their examples).
 const known = {
@@ -121,6 +121,27 @@ api.KALK_LEVELS.forEach(function (lv) {
     all.forEach(function (n) { if (!Number.isInteger(n) || n < 0 || n > 1000) bad(tag + " card " + n); });
   }
   lv.ops.forEach(function (op) { if (!ops[op]) bad(lv.key + " never dealt " + op); });
+  // A missed number comes back as the answer: every answer in the range must
+  // be reachable as a fixed answer, with a correct sum.
+  for (let c = lv.min; c <= lv.max; c += lv.step) {
+    for (let r = 0; r < 20; r++) {
+      const s = api.kalkMakeSum(lv, c);
+      const tag = lv.key + " fixed " + c + ": " + s.a + " " + s.op + " " + s.b;
+      if (s.c !== c) { bad(tag + " gave answer " + s.c); break; }
+      if (calc[s.op](s.a, s.b) !== c) { bad(tag + " is wrong"); break; }
+      if ([s.a, s.b].some(function (n) { return !Number.isInteger(n) || n < 0 || n > 1000; })) { bad(tag + " shows a number out of range"); break; }
+    }
+  }
+  // The planned slips appear among the wrong answers.
+  let withSlip = 0, slips = 0;
+  for (let c = lv.min; c <= lv.max; c += lv.step) {
+    const cf = api.kalkConfusions(c).filter(function (x) { return x !== c && x >= 0 && x <= 1000 && x % lv.step === 0; });
+    if (!cf.length) continue;
+    slips++;
+    const d = api.kalkDistractors(c, lv);
+    if (cf.some(function (x) { return d.indexOf(x) !== -1; })) withSlip++;
+  }
+  if (slips && withSlip !== slips) bad(lv.key + ": planned slips missing for " + (slips - withSlip) + " answers");
   console.log("check-numbers: " + lv.key + " (" + lv.label + ") dealt " +
     lv.ops.map(function (op) { return op + " " + (ops[op] || 0); }).join(", "));
 });
