@@ -2467,7 +2467,7 @@ function QuizScreen(props){
                 <span style={{fontSize:12,fontWeight:700,color:"#8E8E93",backgroundColor:"#F2F2F7",padding:"4px 12px",borderRadius:20}}>{q.word.pronunciation}</span>
                 {q.word.notes&&<button onClick={function(){setShowNote(function(n){return !n;});}} style={{background:showNote?"#EDFAF3":"#F2F2F7",border:"none",cursor:"pointer",fontSize:12,fontWeight:700,color:showNote?"#19A85A":"#8E8E93",padding:"4px 12px",borderRadius:20,fontFamily:"inherit"}}>ⓘ Note</button>}
               </div>
-              {showNote&&q.word.notes&&<p style={{margin:"0 0 8px",fontSize:12,color:"#555",lineHeight:1.65,backgroundColor:"#F9F9F9",borderRadius:10,padding:"8px 12px"}}>{q.word.notes}</p>}
+              {showNote&&q.word.notes&&<p style={{margin:"0 0 8px",fontSize:12,color:"#555",lineHeight:1.65,backgroundColor:"#F2F2F7",borderRadius:10,padding:"8px 12px"}}>{q.word.notes}</p>}
               {q.word.example&&q.word.example.basque&&(
                 <div style={{backgroundColor:"#F2F2F7",borderRadius:12,padding:"10px 12px",borderLeft:"3px solid "+lc}}>
                   <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{q.word.example.basque}</p>
@@ -2518,12 +2518,12 @@ function QuizScreen(props){
 
       {/* Mode chip */}
       <div style={{display:"flex",alignItems:"center",gap:6}}>
-        <span style={{fontSize:11,fontWeight:800,padding:"4px 12px",borderRadius:20,color:isFB?"#7C3AED":isMC?"#B45309":"#0D9488",backgroundColor:isFB?"#EDE9FE":isMC?"#FEF3C7":"#CCFBF1",letterSpacing:0.2}}>{isFB?"Complete the sentence":isMC?(snz?"Choose the Basque word":"Choose the meaning"):"Type in Basque"}</span>
-        {isNewWord&&<span style={{fontSize:10,fontWeight:800,color:"#fff",backgroundColor:"#F59E0B",padding:"3px 8px",borderRadius:12}}>NEW</span>}
+        <span style={{fontSize:11,fontWeight:800,padding:"4px 12px",borderRadius:20,color:"#555",backgroundColor:"#E8E8E8",letterSpacing:0.2}}>{isFB?"Complete the sentence":isMC?(snz?"Choose the Basque word":"Choose the meaning"):"Type in Basque"}</span>
+        {isNewWord&&<span style={{fontSize:10,fontWeight:800,color:"#0E7A40",backgroundColor:"#EDFAF3",padding:"3px 8px",borderRadius:12}}>NEW</span>}
       </div>
 
       {/* ── Question card ── */}
-      <div key={"card-"+idx} style={{backgroundColor:"#FEFEFC",borderRadius:26,overflow:"hidden",boxShadow:result?"none":"0 6px 28px rgba(0,0,0,0.05)",border:"2px solid "+(result?(result.correct?"#19A85A":result.wasClose?"#F59E0B":"#EF4444"):"transparent"),transition:"border-color 0.25s, box-shadow 0.25s",animation:"slideUp 0.2s ease"}}>
+      <div key={"card-"+idx} style={{backgroundColor:"#fff",borderRadius:26,overflow:"hidden",boxShadow:result?"none":"0 6px 28px rgba(0,0,0,0.05)",border:"2px solid "+(result?(result.correct?"#19A85A":result.wasClose?"#F59E0B":"#EF4444"):"transparent"),transition:"border-color 0.25s, box-shadow 0.25s",animation:"slideUp 0.2s ease"}}>
 
         {/* Soft tinted accent band at top */}
         <div style={{height:5,background:"linear-gradient(90deg,"+lc+","+ld+")",opacity:0.5}}/>
@@ -2534,7 +2534,7 @@ function QuizScreen(props){
           {(isMC||isType||result)&&!isFB&&(
             <div style={{textAlign:"center"}}>
               {q.review&&<p style={{display:"inline-block",margin:"0 0 12px",padding:"3px 11px",borderRadius:20,backgroundColor:"#EDFAF3",color:"#0E7A40",fontSize:12,fontWeight:800,letterSpacing:0.2}}>From an earlier lesson</p>}
-              <h2 style={{margin:"0 0 10px",fontSize:isMC&&!snz?(q.word.basque.length>14?26:q.word.basque.length>10?32:40):30,fontWeight:800,color:"#2A2A28",letterSpacing:-0.3,wordBreak:"break-word",lineHeight:1.2}}>{isMC&&!snz?q.word.basque:q.prompt}</h2>
+              <h2 style={{margin:"0 0 10px",fontSize:isMC&&!snz?(q.word.basque.length>14?26:q.word.basque.length>10?32:40):30,fontWeight:800,color:"#1A1A1A",letterSpacing:-0.3,wordBreak:"break-word",lineHeight:1.2}}>{isMC&&!snz?q.word.basque:q.prompt}</h2>
               {isMC&&!result&&<p style={{margin:0,fontSize:12,color:"#B8B8C0",fontWeight:600,letterSpacing:0.2}}>{snz?"Which is the Basque word?":"What does this mean in English?"}</p>}
               {isType&&!result&&<p style={{margin:"4px 0 0",fontSize:11,color:lc,fontWeight:800,letterSpacing:0.5,textTransform:"uppercase"}}>→ type in Basque</p>}
               {result&&isMC&&<p style={{margin:"4px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600,fontStyle:"italic"}}>{q.word.pronunciation}</p>}
@@ -2564,7 +2564,7 @@ function QuizScreen(props){
           {/* Typing input */}
           {isType&&!result&&(
             <div style={{marginTop:12}}>
-              <input ref={inputRef} aria-label="Type your answer in Basque" style={{width:"100%",border:"2px solid #E8E8E8",borderRadius:16,padding:"15px 18px",fontSize:18,fontWeight:600,color:"#1A1A1A",outline:"none",boxSizing:"border-box",fontFamily:"inherit",backgroundColor:"#F9F9F9"}} placeholder="Type in Basque…" value={typed} onChange={function(e){if(!result)setTyped(e.target.value);}} onKeyDown={function(e){if(e.key==="Enter"&&typed.trim()&&!result)submit(typed);}} autoFocus autoComplete="off" autoCapitalize="off" autoCorrect="off" enterKeyHint="go" spellCheck={false}/>
+              <input ref={inputRef} aria-label="Type your answer in Basque" style={{width:"100%",border:"2px solid #E8E8E8",borderRadius:16,padding:"15px 18px",fontSize:18,fontWeight:600,color:"#1A1A1A",outline:"none",boxSizing:"border-box",fontFamily:"inherit",backgroundColor:"#F2F2F7"}} placeholder="Type in Basque…" value={typed} onChange={function(e){if(!result)setTyped(e.target.value);}} onKeyDown={function(e){if(e.key==="Enter"&&typed.trim()&&!result)submit(typed);}} autoFocus autoComplete="off" autoCapitalize="off" autoCorrect="off" enterKeyHint="go" spellCheck={false}/>
               {/* Check sits under the field, where the keyboard cannot cover
                   it. It used to be in the bottom bar, behind the keyboard, and
                   the only way to answer was the keyboard's own arrow key. */}
@@ -2635,7 +2635,7 @@ function QuizScreen(props){
           </p>
         )
       ):(
-        <button style={{width:"100%",border:"none",borderRadius:16,padding:"16px",fontSize:16,fontWeight:900,cursor:"pointer",background:result.correct?"linear-gradient(135deg,#0E7A40,#19A85A)":result.wasClose?"linear-gradient(135deg,#B45309,#F59E0B)":"linear-gradient(135deg,"+ld+","+lc+")",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 "+(result.correct?"#0B5C30":result.wasClose?"#92400E":ld),letterSpacing:-0.2,animation:"riseSoft 0.22s ease-out"}} onClick={function(){advance();}}>
+        <button style={{width:"100%",border:"none",borderRadius:16,padding:"16px",fontSize:16,fontWeight:900,cursor:"pointer",background:result.correct?"linear-gradient(135deg,#0E7A40,#19A85A)":result.wasClose?"linear-gradient(135deg,#B45309,#F59E0B)":"linear-gradient(135deg,#2C2C2E,#555)",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 "+(result.correct?"#0B5C30":result.wasClose?"#92400E":"#1A1A1A"),letterSpacing:-0.2,animation:"riseSoft 0.22s ease-out"}} onClick={function(){advance();}}>
           {idx+1>=questions.length?"See results 🎉":result.correct?"Nice! Continue →":"Continue →"}
         </button>
       )}
@@ -2663,7 +2663,10 @@ function ResultsScreen(props){
   var _s0=useState("summary");var tab=_s0[0];var setTab=_s0[1];
   var score=scoreSession(results);
   var acc=score.accuracy;
-  var heroGrad=acc>=80?"linear-gradient(135deg,#0E7A40,#19A85A)":acc>=50?"linear-gradient(135deg,#2563EB,#60A5FA)":"linear-gradient(135deg,#C85070,#FF8C94)";
+  // One header for every score. It used to turn blue under 80% and rose
+  // under 50%, colors used nowhere else; the ring and the line under it say
+  // how it went.
+  var heroGrad="linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)";
   var byTopic={};for(var i=0;i<results.length;i++){var r=results[i];var t=r.question&&r.question.word?r.question.word.topic:"other";if(!byTopic[t])byTopic[t]={c:0,tot:0};byTopic[t].tot++;if(r.correct)byTopic[t].c++;}
   var tRows=Object.keys(byTopic).map(function(t){var d=byTopic[t];return{t:t,c:d.c,tot:d.tot,pct:Math.round(d.c/d.tot*100)};}).sort(function(a,b){return b.pct-a.pct;});
   var mmap={};for(var j=0;j<results.length;j++){var r2=results[j];if(!r2.correct&&r2.question&&r2.question.word)mmap[r2.question.word.id]=r2;}
@@ -2671,7 +2674,7 @@ function ResultsScreen(props){
   var nextMilestone=streak<3?3:streak<7?7:streak<14?14:streak<30?30:0;
   var milestoneDays=nextMilestone>0?(nextMilestone-streak):0;
   var milestoneEl=nextMilestone>0?React.createElement("p",{style:{margin:0,fontSize:11,color:"#AEAEB2",fontWeight:600}},milestoneDays+" day"+(milestoneDays!==1?"s":"")+" to "+nextMilestone+"-day streak"):null;
-  var trendChart=sessionHistory.length>2&&last7.length>0?React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:14,padding:"12px 14px",border:"1px solid #E8E8E8",marginBottom:10}},React.createElement("p",{style:{margin:"0 0 8px",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}},"Last "+last7.length+" sessions"),React.createElement("div",{style:{display:"flex",alignItems:"flex-end",gap:4,height:56}},last7.map(function(s,i){var h=Math.max(4,Math.round(((s.acc||0)/100)*56));var isLast=i===last7.length-1;return React.createElement("div",{key:i,style:{flex:1,height:h,borderRadius:3,backgroundColor:isLast?"#19A85A":(s.acc||0)>=80?"#74C69D":(s.acc||0)>=60?"#F59E0B":"#FFAAB4",transition:"height 0.5s ease",transitionDelay:(i*50)+"ms"}});})),React.createElement("div",{style:{display:"flex",justifyContent:"space-between",marginTop:4}},React.createElement("p",{style:{margin:0,fontSize:10,color:"#AEAEB2"}},"Oldest"),React.createElement("p",{style:{margin:0,fontSize:10,color:"#19A85A",fontWeight:700}},"Today "+(last7[last7.length-1]?last7[last7.length-1].acc:0)+"%"))):null;
+  var trendChart=sessionHistory.length>2&&last7.length>0?React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:14,padding:"12px 14px",border:"1px solid #E8E8E8",marginBottom:10}},React.createElement("p",{style:{margin:"0 0 8px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},"Last "+last7.length+" sessions"),React.createElement("div",{style:{display:"flex",alignItems:"flex-end",gap:4,height:56}},last7.map(function(s,i){var h=Math.max(4,Math.round(((s.acc||0)/100)*56));var isLast=i===last7.length-1;return React.createElement("div",{key:i,style:{flex:1,height:h,borderRadius:3,backgroundColor:isLast?"#19A85A":(s.acc||0)>=80?"#74C69D":(s.acc||0)>=60?"#F59E0B":"#FFAAB4",transition:"height 0.5s ease",transitionDelay:(i*50)+"ms"}});})),React.createElement("div",{style:{display:"flex",justifyContent:"space-between",marginTop:4}},React.createElement("p",{style:{margin:0,fontSize:10,color:"#AEAEB2"}},"Oldest"),React.createElement("p",{style:{margin:0,fontSize:10,color:"#19A85A",fontWeight:700}},"Today "+(last7[last7.length-1]?last7[last7.length-1].acc:0)+"%"))):null;
   var masteredCount=srsStats?srsStats.learned:0;
   var milestones=[25,50,100,200,500];
   // A milestone is crossed when the count was under it before this quiz and is
@@ -2697,7 +2700,7 @@ function ResultsScreen(props){
       {isLesson&&props.lessonDone&&<Lauburu size={34} color="rgba(255,255,255,0.92)"/>}
       <Ring acc={acc}/>
       <h1 style={{margin:"4px 0 3px",fontSize:26,fontWeight:900,color:"#fff",letterSpacing:-0.5,animation:acc===100&&!props.planned?"popIn 0.5s 0.8s ease both":"none"}}>{props.planned?"Stopped early":score.grade.label}</h1>
-      <p style={{margin:"0 0 20px",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}}>{score.correct}/{score.total} correct - {props.planned?score.total+" of "+props.planned+" answered":isPersonalBest?"🌟 Personal best!":score.grade.sub}</p>
+      <p style={{margin:"0 0 20px",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}}>{score.correct} of {score.total} correct. {props.planned?score.total+" of "+props.planned+" answered":isPersonalBest?"🌟 Personal best!":score.grade.sub}</p>
       <div style={{display:"flex",backgroundColor:"rgba(255,255,255,0.2)",borderRadius:18,overflow:"hidden",width:"100%"}}>
         {[{n:score.correct,l:"Correct"},{n:score.closeButWrong,l:"Almost"},{n:score.genuinelyWrong,l:"Missed"}].map(function(item,i){return(
           <div key={item.l} style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",padding:"12px 8px",borderLeft:i>0?"1px solid rgba(255,255,255,0.25)":"none"}}>
@@ -2717,7 +2720,7 @@ function ResultsScreen(props){
           <button onClick={function(){if(props.onUseStreakFreeze)props.onUseStreakFreeze();}} style={{marginTop:6,background:"none",border:"1px solid #E8E8E8",borderRadius:20,padding:"4px 12px",fontSize:11,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>❄️ Use streak freeze</button>
         )}
         {props.streakFrozen&&<p style={{margin:"4px 0 0",fontSize:11,color:"#0891B2",fontWeight:700}}>❄️ Streak freeze active</p>}
-        {totalSessions>0&&<p style={{margin:0,fontSize:11,color:"#AEAEB2",fontWeight:600}}>Session {totalSessions} - {score.total} words practiced</p>}
+        {totalSessions>0&&<p style={{margin:0,fontSize:11,color:"#AEAEB2",fontWeight:600}}>Session {totalSessions} · {score.total} words practiced</p>}
       </div>
     </div>
     <div style={{padding:"14px 16px calc(100px + env(safe-area-inset-bottom, 0px))",minHeight:"50vh"}}>
@@ -2748,8 +2751,8 @@ function ResultsScreen(props){
           );})}
           {trendChart}
   {srsStats&&(srsStats.mastered>0||srsStats.learning>0)&&(
-            <div style={{backgroundColor:"#EDFAF3",borderRadius:14,padding:"12px 14px",border:"1px solid #D4EDE0"}}>
-              <p style={{margin:"0 0 8px",fontSize:11,fontWeight:800,color:"#19A85A",textTransform:"uppercase",letterSpacing:0.5}}>{props.memoryChanged?"Word Memory Updated":"Word Memory"}</p>
+            <div style={{backgroundColor:"#fff",borderRadius:14,padding:"12px 14px",border:"1px solid #E8E8E8"}}>
+              <p style={{margin:"0 0 8px",fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{props.memoryChanged?"Word Memory, updated":"Word Memory"}</p>
               <div style={{display:"flex",gap:6}}>
                 {[{n:srsStats.mastered,l:"mastered",c:"#19A85A"},{n:srsStats.learning,l:"learning",c:"#8E8E93"},{n:srsStats.due,l:"due",c:"#D97706"},{n:srsStats.unseen,l:"new",c:"#AEAEB2"}].filter(function(s){return s.n>0;}).map(function(s,i){return(
                   <div key={i} style={{flex:1,textAlign:"center",padding:"8px 4px",borderRadius:10,backgroundColor:"#fff"}}>
@@ -2801,7 +2804,7 @@ function ResultsScreen(props){
           <button style={{flex:1,backgroundColor:"#fff",color:"#333",border:"1.5px solid #E8E8E8",borderRadius:14,padding:"14px",fontSize:15,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 3px 0 #CCC"}} onClick={function(){onUpgrade&&onUpgrade();}}>Upgrade</button>
         ):null}
         <button style={{flex:1,backgroundColor:"#fff",color:"#555",border:"1.5px solid #E8E8E8",borderRadius:14,padding:"14px",fontSize:14,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}} onClick={function(){onHome();}}>{props.homeLabel||"Home"}</button>
-        <button style={{flex:2,backgroundColor:"#19A85A",color:"#fff",border:"none",borderRadius:16,padding:"14px",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #0E7A40",letterSpacing:-0.3}} onClick={function(){if(isLesson){onBackToLessons&&onBackToLessons();}else{onRetry([]);}}}>{isLesson?"Back to lessons \u2192":props.nextLabel||"New quiz \u2192"}</button>
+        <button style={(isPro&&(score.genuinelyWrong>0||score.closeButWrong>0))?{flex:2,backgroundColor:"#fff",color:"#0E7A40",border:"1.5px solid #19A85A",borderRadius:14,padding:"14px",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}:{flex:2,backgroundColor:"#19A85A",color:"#fff",border:"none",borderRadius:16,padding:"14px",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #0E7A40",letterSpacing:-0.3}} onClick={function(){if(isLesson){onBackToLessons&&onBackToLessons();}else{onRetry([]);}}}>{isLesson?"Back to lessons \u2192":props.nextLabel||"New quiz \u2192"}</button>
       </div>
     </div>
   </div>);}
@@ -3048,9 +3051,9 @@ function PaywallScreen(props){
   var proLessons=LESSONS.filter(function(l){return !!l.pro;}).length;
   var proStories=(_STORIES||[]).filter(function(st){return st.level!=="A1";}).length;
   var features=[
-    {label:proWords+" more words",sub:"All of A2, B1 and B2, on top of the "+freeCount+" free A1 words"},
+    {label:proWords+" more words",sub:"All of A2, B1, and B2, on top of the "+freeCount+" free A1 words"},
     {label:proLessons+" more lessons",sub:"The rest of the guided path, and every lesson added later"},
-    {label:proStories+" more readings",sub:"Longer Basque stories at A2, B1 and B2"},
+    {label:proStories+" more readings",sub:"Longer Basque stories at A2, B1, and B2"},
     {label:"Memory Pairs and Tap the Word, unlocked",sub:"Free plays them with A1 words. Pro plays all "+vocabCount+"."},
     {label:"Kalkulagailua",sub:"A math game for Basque numbers, from zero to a thousand"},
     {label:"Retry Missed Words",sub:"Drill your weakest words until they stick"},
