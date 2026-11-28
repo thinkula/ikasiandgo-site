@@ -2180,24 +2180,24 @@ function HomeScreen(props){
     {/* ── The path comes first. It is what the App Store listing leads with,
            and at this length it is the product; the quiz is the side door. ── */}
     <div style={{padding:"14px 14px 0"}}>
-      <button onClick={onLearn} style={{width:"100%",border:"none",borderRadius:16,padding:"18px 20px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",background:"linear-gradient(135deg,#0E7A40,#19A85A)",boxShadow:"0 4px 16px rgba(14,122,64,0.3)",position:"relative",overflow:"hidden",display:"flex",alignItems:"center",gap:14}}>
-        <div style={{position:"absolute",top:-20,right:-20,width:90,height:90,borderRadius:"50%",backgroundColor:"rgba(255,255,255,0.08)"}}/>
+      <button onClick={onLearn} style={{width:"100%",border:"2px solid #19A85A",borderRadius:16,padding:"16px 18px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",backgroundColor:"#fff",boxShadow:"0 4px 16px rgba(14,122,64,0.12)",position:"relative",overflow:"hidden",display:"flex",alignItems:"center",gap:14}}>
+        <div style={{position:"absolute",top:-20,right:-20,width:90,height:90,borderRadius:"50%",backgroundColor:"#EDFAF3"}}/>
         <div style={{fontSize:38,flexShrink:0,position:"relative"}}>🎓</div>
         <div style={{flex:1,position:"relative"}}>
-          <p style={{margin:0,fontSize:11,fontWeight:800,color:"rgba(255,255,255,0.6)",letterSpacing:0.2}}>Ikasbidea · your path</p>
-          <p style={{margin:"3px 0 0",fontSize:18,fontWeight:900,color:"#fff",letterSpacing:-0.4}}>{heroTitle}</p>
+          <p style={{margin:0,fontSize:11,fontWeight:800,color:"#0E7A40",letterSpacing:0.2}}>Ikasbidea · your path</p>
+          <p style={{margin:"3px 0 0",fontSize:18,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.4}}>{heroTitle}</p>
           {doneLessons.length>0?(
             <div>
-              <div style={{margin:"9px 0 0",height:5,backgroundColor:"rgba(255,255,255,0.25)",borderRadius:3,overflow:"hidden"}}>
-                <div style={{height:"100%",backgroundColor:"#fff",borderRadius:3,width:Math.round(doneLessons.length/LESSONS.length*100)+"%",transition:"width 0.5s ease"}}/>
+              <div style={{margin:"9px 0 0",height:5,backgroundColor:"#E8E8E8",borderRadius:3,overflow:"hidden"}}>
+                <div style={{height:"100%",backgroundColor:"#19A85A",borderRadius:3,width:Math.round(doneLessons.length/LESSONS.length*100)+"%",transition:"width 0.5s ease"}}/>
               </div>
-              <p style={{margin:"6px 0 0",fontSize:12,color:"rgba(255,255,255,0.88)",fontWeight:600}}>{doneLessons.length} of {LESSONS.length} lessons done</p>
+              <p style={{margin:"6px 0 0",fontSize:12,color:"#8E8E93",fontWeight:600}}>{doneLessons.length} of {LESSONS.length} lessons done</p>
             </div>
           ):(
-            <p style={{margin:"2px 0 0",fontSize:13,color:"rgba(255,255,255,0.88)",fontWeight:600}}>{heroSub}</p>
+            <p style={{margin:"2px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600}}>{heroSub}</p>
           )}
         </div>
-        <span style={{fontSize:20,color:"rgba(255,255,255,0.7)",position:"relative",flexShrink:0}}>→</span>
+        <span style={{fontSize:20,color:"#19A85A",position:"relative",flexShrink:0}}>→</span>
       </button>
     </div>
 
