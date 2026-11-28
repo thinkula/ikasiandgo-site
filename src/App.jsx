@@ -2161,10 +2161,14 @@ function HomeScreen(props){
               <p style={{margin:0,fontSize:10,fontWeight:900,color:"#fff",lineHeight:1.1}}>PRO ✓</p>
             </div>
           )}
-          <button onClick={onMenu} aria-label="Menu" style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:20,width:32,height:32,border:"1px solid rgba(255,255,255,0.2)",cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",padding:0,flexShrink:0}}>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <path d="M4 7h16M4 12h16M4 17h16"/>
-            </svg>
+          {/* The 32px circle sits inside a 44px button, so the tap area is
+              Apple's minimum while the header looks the same. */}
+          <button onClick={onMenu} aria-label="Menu" style={{background:"none",border:"none",width:44,height:44,margin:-6,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",padding:0,flexShrink:0}}>
+            <span style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:20,width:32,height:32,boxSizing:"border-box",border:"1px solid rgba(255,255,255,0.2)",display:"flex",alignItems:"center",justifyContent:"center"}}>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16"/>
+              </svg>
+            </span>
           </button>
         </div>
       </div>
@@ -2220,7 +2224,7 @@ function HomeScreen(props){
           var locked=false;// depth-gate: all topics are free at A1; A2+ is gated by level, not topic
           return(
             <button key={t.key} data-topic={t.key} onClick={function(){if(!bad){if(locked){onUpgrade();}else{setTopic(tk);}}}}
-              style={{flexShrink:0,padding:"6px 12px",borderRadius:20,border:"1.5px solid "+(active?L.dark:"#E8E8E8"),backgroundColor:active?L.color:"#F2F2F7",cursor:bad?"default":"pointer",fontFamily:"inherit",opacity:bad?0.4:1,transition:"all 0.12s"}}>
+              style={{flexShrink:0,padding:"8px 13px",borderRadius:20,border:"1.5px solid "+(active?L.dark:"#E8E8E8"),backgroundColor:active?L.color:"#F2F2F7",cursor:bad?"default":"pointer",fontFamily:"inherit",opacity:bad?0.4:1,transition:"all 0.12s"}}>
               <span style={{fontSize:12,fontWeight:active?800:500,color:active?"#fff":locked?"#C7C7CC":"#555",whiteSpace:"nowrap"}}>{locked?"🔒 ":""}{t.label}</span>
             </button>
           );
