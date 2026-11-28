@@ -2174,7 +2174,7 @@ function HomeScreen(props){
         <div style={{position:"absolute",top:-20,right:-20,width:90,height:90,borderRadius:"50%",backgroundColor:"#EDFAF3"}}/>
         <div style={{fontSize:38,flexShrink:0,position:"relative"}}>🎓</div>
         <div style={{flex:1,position:"relative"}}>
-          <p style={{margin:0,fontSize:11,fontWeight:800,color:"#0E7A40",letterSpacing:0.2}}>Ikasbidea · your path</p>
+          <p style={{margin:0,fontSize:11,fontWeight:800,color:"#0E7A40",letterSpacing:0.2}}>{nextLesson?"Ikasbidea · next lesson":"Ikasbidea · your path"}</p>
           <p style={{margin:"3px 0 0",fontSize:18,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.4}}>{heroTitle}</p>
           {doneLessons.length>0?(
             <div>
