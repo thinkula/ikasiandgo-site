@@ -1579,7 +1579,7 @@ function isOtherCard(typed,target,word){
   }
   return false;
 }
-function scoreSession(results){var total=results.length,correct=0,close=0,wrong=0;for(var i=0;i<results.length;i++){var r=results[i];if(r.correct)correct++;else if(r.wasClose)close++;else wrong++;}var acc=total>0?Math.round(correct/total*100):0;var grade=acc===100?{label:"Perfect!",sub:"Flawless!",emoji:"*"}:acc>=80?{label:"Excellent",sub:"Great work!",emoji:"*"}:acc>=60?{label:"Good",sub:"Keep going!",emoji:"!"}:{label:"Keep trying",sub:"Practice makes perfect",emoji:"~"};var mw=[],cw=[],mid={};for(var j=0;j<results.length;j++){var r2=results[j];if(!r2.correct&&r2.question&&r2.question.word){var w=r2.question.word;if(!r2.wasClose&&!mid[w.id]){mw.push(w);mid[w.id]=1;}else if(r2.wasClose&&!mid[w.id]){cw.push(w);mid[w.id]=1;}}}return{total:total,correct:correct,closeButWrong:close,genuinelyWrong:wrong,accuracy:acc,grade:grade,missedWords:mw,closeWords:cw};}
+function scoreSession(results){var total=results.length,correct=0,close=0,wrong=0;for(var i=0;i<results.length;i++){var r=results[i];if(r.correct)correct++;else if(r.wasClose)close++;else wrong++;}var acc=total>0?Math.round(correct/total*100):0;var grade=acc===100?{label:"Perfect!",emoji:"*"}:acc>=80?{label:"Excellent",emoji:"*"}:acc>=60?{label:"Good",emoji:"!"}:{label:"Keep trying",emoji:"~"};var mw=[],cw=[],mid={};for(var j=0;j<results.length;j++){var r2=results[j];if(!r2.correct&&r2.question&&r2.question.word){var w=r2.question.word;if(!r2.wasClose&&!mid[w.id]){mw.push(w);mid[w.id]=1;}else if(r2.wasClose&&!mid[w.id]){cw.push(w);mid[w.id]=1;}}}return{total:total,correct:correct,closeButWrong:close,genuinelyWrong:wrong,accuracy:acc,grade:grade,missedWords:mw,closeWords:cw};}
 // The app icon, served from the bundle so it works offline. This used to be a
 // hand-drawn green glyph that predated the icon redesign, which left the header
 // showing one mark while the home screen showed another.
@@ -2463,8 +2463,8 @@ function QuizScreen(props){
                 </div>
                 <div style={{flex:1}}>
                   <p style={{margin:0,fontSize:16,fontWeight:900,color:result.correct?"#19A85A":result.wasClose?"#D97706":"#EF4444",letterSpacing:-0.2}}>{resLabel}</p>
-                  {!result.correct&&!isType&&snoozeCorrect&&<p style={{margin:"2px 0 0",fontSize:13,color:"#1A1A1A",fontWeight:700}}>Answer: <span style={{color:result.wasClose?"#D97706":"#EF4444",fontWeight:900}}>{snoozeCorrect}</span></p>}
-                  {isType&&!result.correct&&result.userAnswer&&<p style={{margin:"2px 0 0",fontSize:12,color:"#8E8E93"}}>You typed: "{result.userAnswer}"</p>}
+                  {!result.correct&&!isType&&snoozeCorrect&&<p style={{margin:"2px 0 0",fontSize:13,color:"#1A1A1A",fontWeight:700}}>The answer is <span style={{color:result.wasClose?"#D97706":"#EF4444",fontWeight:900}}>{snoozeCorrect}</span></p>}
+                  {isType&&!result.correct&&result.userAnswer&&<p style={{margin:"2px 0 0",fontSize:12,color:"#8E8E93"}}>You typed "{result.userAnswer}"</p>}
                 </div>
                 {result.correct&&correctStreak>=3&&(
                   <div style={{flexShrink:0,backgroundColor:"#19A85A",borderRadius:14,padding:"4px 10px",animation:"streakPop 0.4s cubic-bezier(0.34,1.56,0.64,1) 0.15s both"}}>
@@ -2475,7 +2475,7 @@ function QuizScreen(props){
               {/* Pronunciation */}
               <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:q.word.notes||q.word.example?8:0}}>
                 <span style={{fontSize:12,fontWeight:700,color:"#8E8E93",backgroundColor:"#F2F2F7",padding:"4px 12px",borderRadius:20}}>{q.word.pronunciation}</span>
-                {q.word.notes&&<button onClick={function(){setShowNote(function(n){return !n;});}} style={{background:showNote?"#EDFAF3":"#F2F2F7",border:"none",cursor:"pointer",fontSize:12,fontWeight:700,color:showNote?"#19A85A":"#8E8E93",padding:"4px 12px",borderRadius:20,fontFamily:"inherit"}}>ⓘ Note</button>}
+                {q.word.notes&&<button className="hit44" onClick={function(){setShowNote(function(n){return !n;});}} style={{background:showNote?"#EDFAF3":"#F2F2F7",border:"none",cursor:"pointer",fontSize:12,fontWeight:700,color:showNote?"#19A85A":"#8E8E93",padding:"4px 12px",borderRadius:20,fontFamily:"inherit"}}>ⓘ Note</button>}
               </div>
               {showNote&&q.word.notes&&<p style={{margin:"0 0 8px",fontSize:12,color:"#555",lineHeight:1.65,backgroundColor:"#F2F2F7",borderRadius:10,padding:"8px 12px"}}>{q.word.notes}</p>}
               {q.word.example&&q.word.example.basque&&(
@@ -2580,12 +2580,13 @@ function QuizScreen(props){
                   the only way to answer was the keyboard's own arrow key. */}
               <button style={{width:"100%",marginTop:10,border:"none",borderRadius:14,padding:"13px",fontSize:15,fontWeight:900,cursor:ready?"pointer":"default",background:ready?"linear-gradient(135deg,"+ld+","+lc+")":"#F2F2F7",color:ready?"#fff":"#C7C7CC",fontFamily:"inherit",boxShadow:ready?"0 3px 0 "+ld:"none",transition:"all 0.15s",letterSpacing:-0.2}} onClick={function(){if(typed.trim())submit(typed);}}>Check</button>
               <div style={{display:"flex",alignItems:"center",gap:8,marginTop:8}}>
-                <span style={{fontSize:11,fontWeight:700,color:"#C7C7CC"}}>Insert:</span>
-                <button aria-label="Insert ñ" onClick={function(){if(result)return;var el=inputRef.current;if(el&&typeof el.selectionStart==="number"){var s=el.selectionStart,e2=el.selectionEnd;var nv=typed.slice(0,s)+"ñ"+typed.slice(e2);setTyped(nv);setTimeout(function(){try{el.focus();el.setSelectionRange(s+1,s+1);}catch(err){}},0);}else{setTyped(typed+"ñ");}}} style={{border:"1.5px solid #E8E8E8",borderRadius:10,padding:"6px 16px",fontSize:17,fontWeight:700,color:"#1A1A1A",background:"#fff",cursor:"pointer",fontFamily:"inherit",lineHeight:1}}>ñ</button>
+                <span style={{fontSize:11,fontWeight:700,color:"#AEAEB2"}}>Insert</span>
+                <button aria-label="Insert ñ" onClick={function(){if(result)return;var el=inputRef.current;if(el&&typeof el.selectionStart==="number"){var s=el.selectionStart,e2=el.selectionEnd;var nv=typed.slice(0,s)+"ñ"+typed.slice(e2);setTyped(nv);setTimeout(function(){try{el.focus();el.setSelectionRange(s+1,s+1);}catch(err){}},0);}else{setTyped(typed+"ñ");}}} className="hit44" style={{border:"1.5px solid #E8E8E8",borderRadius:10,padding:"9px 18px",fontSize:17,fontWeight:700,color:"#1A1A1A",background:"#fff",cursor:"pointer",fontFamily:"inherit",lineHeight:1}}>ñ</button>
               </div>
               <div style={{display:"flex",justifyContent:"space-between",marginTop:10,alignItems:"center"}}>
-                <button onClick={function(){haptic("light");submit("_SKIP_");}} style={{background:"none",border:"1px solid #E8E8E8",color:"#C7C7CC",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",padding:"6px 14px",borderRadius:20}}>I don't know</button>
-                <button onClick={function(){setSnoozeUntil(new Date(Date.now()+15*60*1000));}} style={{background:"none",border:"none",color:"#C7C7CC",cursor:"pointer",fontFamily:"inherit",fontSize:11,fontWeight:600,textDecoration:"underline",padding:0}}>Switch to MC</button>
+                <button onClick={function(){haptic("light");submit("_SKIP_");}} style={{background:"none",border:"1px solid #E8E8E8",color:"#8E8E93",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",padding:"10px 16px",borderRadius:20}}>I don't know</button>
+                {/* Typing questions turn into multiple choice for the next 15 minutes. */}
+                <button className="hit44" onClick={function(){setSnoozeUntil(new Date(Date.now()+15*60*1000));}} style={{background:"none",border:"none",color:"#8E8E93",cursor:"pointer",fontFamily:"inherit",fontSize:12,fontWeight:700,textDecoration:"underline",padding:0}}>Show choices instead</button>
               </div>
             </div>
           )}
@@ -2684,7 +2685,10 @@ function ResultsScreen(props){
   var nextMilestone=streak<3?3:streak<7?7:streak<14?14:streak<30?30:0;
   var milestoneDays=nextMilestone>0?(nextMilestone-streak):0;
   var milestoneEl=nextMilestone>0?React.createElement("p",{style:{margin:0,fontSize:11,color:"#AEAEB2",fontWeight:600}},milestoneDays+" day"+(milestoneDays!==1?"s":"")+" to "+nextMilestone+"-day streak"):null;
-  var trendChart=sessionHistory.length>2&&last7.length>0?React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:14,padding:"12px 14px",border:"1px solid #E8E8E8",marginBottom:10}},React.createElement("p",{style:{margin:"0 0 8px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},"Last "+last7.length+" sessions"),React.createElement("div",{style:{display:"flex",alignItems:"flex-end",gap:4,height:56}},last7.map(function(s,i){var h=Math.max(4,Math.round(((s.acc||0)/100)*56));var isLast=i===last7.length-1;return React.createElement("div",{key:i,style:{flex:1,height:h,borderRadius:3,backgroundColor:isLast?"#19A85A":(s.acc||0)>=80?"#74C69D":(s.acc||0)>=60?"#F59E0B":"#FFAAB4",transition:"height 0.5s ease",transitionDelay:(i*50)+"ms"}});})),React.createElement("div",{style:{display:"flex",justifyContent:"space-between",marginTop:4}},React.createElement("p",{style:{margin:0,fontSize:10,color:"#AEAEB2"}},"Oldest"),React.createElement("p",{style:{margin:0,fontSize:10,color:"#19A85A",fontWeight:700}},"Today "+(last7[last7.length-1]?last7[last7.length-1].acc:0)+"%"))):null;
+  // Today's bar is the darker shade of the same score color as the others,
+  // so a low score today no longer shows green.
+  var todayAcc=last7[last7.length-1]?(last7[last7.length-1].acc||0):0;
+  var trendChart=sessionHistory.length>2&&last7.length>0?React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:14,padding:"12px 14px",border:"1px solid #E8E8E8",marginBottom:10}},React.createElement("p",{style:{margin:"0 0 8px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},"Last "+last7.length+" sessions"),React.createElement("div",{style:{display:"flex",alignItems:"flex-end",gap:4,height:56}},last7.map(function(s,i){var h=Math.max(4,Math.round(((s.acc||0)/100)*56));var isLast=i===last7.length-1;return React.createElement("div",{key:i,style:{flex:1,height:h,borderRadius:3,backgroundColor:(s.acc||0)>=80?(isLast?"#19A85A":"#74C69D"):(s.acc||0)>=60?(isLast?"#D97706":"#F59E0B"):(isLast?"#EF4444":"#FFAAB4"),transition:"height 0.5s ease",transitionDelay:(i*50)+"ms"}});})),React.createElement("div",{style:{display:"flex",justifyContent:"space-between",marginTop:4}},React.createElement("p",{style:{margin:0,fontSize:10,color:"#AEAEB2"}},"Oldest"),React.createElement("p",{style:{margin:0,fontSize:10,color:todayAcc>=80?"#19A85A":todayAcc>=60?"#D97706":"#EF4444",fontWeight:700}},"Today "+todayAcc+"%"))):null;
   var masteredCount=srsStats?srsStats.learned:0;
   var milestones=[25,50,100,200,500];
   // A milestone is crossed when the count was under it before this quiz and is
@@ -2710,7 +2714,7 @@ function ResultsScreen(props){
       {isLesson&&props.lessonDone&&<Lauburu size={34} color="rgba(255,255,255,0.92)"/>}
       <Ring acc={acc}/>
       <h1 style={{margin:"4px 0 3px",fontSize:26,fontWeight:900,color:"#fff",letterSpacing:-0.5,animation:acc===100&&!props.planned?"popIn 0.5s 0.8s ease both":"none"}}>{props.planned?"Stopped early":score.grade.label}</h1>
-      <p style={{margin:"0 0 20px",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}}>{score.correct} of {score.total} correct. {props.planned?score.total+" of "+props.planned+" answered":isPersonalBest?"🌟 Personal best!":score.grade.sub}</p>
+      <p style={{margin:"0 0 20px",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}}>{score.correct} of {score.total} correct.{props.planned?" "+score.total+" of "+props.planned+" answered.":isPersonalBest?" 🌟 Personal best!":""}</p>
       <div style={{display:"flex",backgroundColor:"rgba(255,255,255,0.2)",borderRadius:18,overflow:"hidden",width:"100%"}}>
         {[{n:score.correct,l:"Correct"},{n:score.closeButWrong,l:"Almost"},{n:score.genuinelyWrong,l:"Missed"}].map(function(item,i){return(
           <div key={item.l} style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",padding:"12px 8px",borderLeft:i>0?"1px solid rgba(255,255,255,0.25)":"none"}}>
@@ -2764,9 +2768,10 @@ function ResultsScreen(props){
             <div style={{backgroundColor:"#fff",borderRadius:14,padding:"12px 14px",border:"1px solid #E8E8E8"}}>
               <p style={{margin:"0 0 8px",fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{props.memoryChanged?"Word Memory, updated":"Word Memory"}</p>
               <div style={{display:"flex",gap:6}}>
-                {[{n:srsStats.mastered,l:"mastered",c:"#19A85A"},{n:srsStats.learning,l:"learning",c:"#8E8E93"},{n:srsStats.due,l:"due",c:"#D97706"},{n:srsStats.unseen,l:"new",c:"#AEAEB2"}].filter(function(s){return s.n>0;}).map(function(s,i){return(
+                {/* Same four counts, names, and order as the home Word Memory tiles. */}
+                {[{n:srsStats.due,l:"due",c:"#D97706"},{n:srsStats.mastered,l:"mastered",c:"#19A85A"},{n:srsStats.learning,l:"learning",c:"#8E8E93"},{n:srsStats.unseen,l:"new",c:"#AEAEB2"}].map(function(s,i){return(
                   <div key={i} style={{flex:1,textAlign:"center",padding:"8px 4px",borderRadius:10,backgroundColor:"#fff"}}>
-                    <p style={{margin:0,fontSize:18,fontWeight:900,color:s.c}}>{s.n}</p>
+                    <p style={{margin:0,fontSize:18,fontWeight:900,color:s.c}}>{(s.n||0).toLocaleString("en-US")}</p>
                     <p style={{margin:0,fontSize:10,color:s.c,fontWeight:600}}>{s.l}</p>
                   </div>
                 );})}
