@@ -2073,7 +2073,7 @@ function HomeScreen(props){
   var effectiveCount=Math.min(poolSize,sessionLen);// No totalSessions guard: a new user is on A1, so this is already false for
   // them. All the guard did was tell someone whose trial lapsed on a higher
   // level that no words matched their filter, when the words were simply locked.
-  var isLockedLevel=!isPro&&lvl!=="A1";var pw=poolSize===0?(isLockedLevel?{msg:"Upgrade to Pro to access "+lvl+" words.",c:"#D97706",bg:"#FFF8F0",b:"#F59E0B",cta:true}:{msg:"No words match. Try a different filter.",c:"#C85070",bg:"#FFFAFA",b:"#FF7B89"}):effectiveCount<5?{msg:"Only "+effectiveCount+" words, so questions will repeat.",c:"#D97706",bg:"#FFF8F0",b:"#F59E0B"}:null;
+  var isLockedLevel=!isPro&&lvl!=="A1";var pw=poolSize===0?(isLockedLevel?{msg:lvl+" words are part of Pro.",c:"#D97706",bg:"#FFF8F0",b:"#F59E0B",cta:true}:{msg:"No words match. Try a different filter.",c:"#C85070",bg:"#FFFAFA",b:"#FF7B89"}):effectiveCount<5?{msg:"Only "+effectiveCount+" words, so questions will repeat.",c:"#D97706",bg:"#FFF8F0",b:"#F59E0B"}:null;
   var browseCount=useMemo(function(){return VOCABULARY.filter(function(w){return isPro||isFreeWord(w);}).length;},[isPro,_VOCAB.length,vocabVersion]);
   var storyCount=(_STORIES&&_STORIES.length)||0;
   // The hero card names the next lesson instead of describing the path, the
@@ -2117,7 +2117,7 @@ function HomeScreen(props){
       React.createElement("div",{style:{height:8,backgroundColor:"#F2F2F7",borderRadius:4,overflow:"hidden",marginBottom:10}},React.createElement("div",{style:{height:"100%",backgroundColor:"#19A85A",borderRadius:3,width:pct+"%"}})),
       React.createElement("p",{style:{margin:"0 0 6px",fontSize:11,color:"#8E8E93",fontWeight:500}},srsStats.learned.toLocaleString("en-US")+" of "+(isPro?VOCABULARY.length:VOCABULARY.filter(isFreeWord).length).toLocaleString("en-US")+" words learned"),
           React.createElement("div",{style:{display:"flex",gap:8}},tiles.map(function(s,i){return React.createElement("div",{key:i,style:{flex:1,backgroundColor:s.bg,borderRadius:12,padding:"8px 4px",textAlign:"center"}},React.createElement("p",{style:{margin:0,fontSize:16,fontWeight:900,color:s.c}},s.n.toLocaleString("en-US")),React.createElement("p",{style:{margin:0,fontSize:10,fontWeight:700,color:s.c,textTransform:"uppercase"}},s.l));})),
-      (!isPro&&srsStats.learned>0&&srsStats.learned===srsStats.total)?React.createElement("div",{style:{marginTop:10,backgroundColor:"#FFF8F0",border:"1.5px solid #F59E0B",borderRadius:12,padding:"10px 12px"}},React.createElement("p",{style:{margin:0,fontSize:12,fontWeight:800,color:"#D97706"}},"A1 complete! Unlock A2, B1, and B2 to keep going."),React.createElement("button",{onClick:onUpgrade,style:{marginTop:8,backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"6px 12px",fontSize:11,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}},"Upgrade to Pro")):dueN>0?React.createElement("button",{onClick:function(){if(onReview)onReview();},style:{width:"100%",marginTop:10,backgroundColor:"#fff",border:"1.5px solid #19A85A",borderRadius:12,padding:"9px",fontSize:13,fontWeight:800,color:"#0E7A40",cursor:"pointer",fontFamily:"inherit"}},"Review "+Math.min(dueN,20)+" word"+(Math.min(dueN,20)===1?"":"s")):null
+      (!isPro&&srsStats.learned>0&&srsStats.learned===srsStats.total)?React.createElement("div",{style:{marginTop:10,backgroundColor:"#FFF8F0",border:"1.5px solid #F59E0B",borderRadius:12,padding:"10px 12px"}},React.createElement("p",{style:{margin:0,fontSize:12,fontWeight:800,color:"#D97706"}},"A1 complete! Unlock A2, B1, and B2 to keep going."),React.createElement("button",{onClick:onUpgrade,style:{marginTop:8,backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"6px 12px",fontSize:11,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}},"Get Pro")):dueN>0?React.createElement("button",{onClick:function(){if(onReview)onReview();},style:{width:"100%",marginTop:10,backgroundColor:"#fff",border:"1.5px solid #19A85A",borderRadius:12,padding:"9px",fontSize:13,fontWeight:800,color:"#0E7A40",cursor:"pointer",fontFamily:"inherit"}},"Review "+Math.min(dueN,20)+" word"+(Math.min(dueN,20)===1?"":"s")):null
     );
   }
   var today4=localDay();
@@ -2237,7 +2237,7 @@ function HomeScreen(props){
       {/* Controls + Start */}
       <div style={{padding:"12px 14px 14px"}}>
         
-        {pw&&<div style={{backgroundColor:pw.bg,border:"1.5px solid "+pw.b,borderRadius:12,padding:"9px 12px",marginBottom:10}}><p style={{margin:"0 0 "+(pw.cta?"6px":"0"),fontSize:12,color:pw.c,fontWeight:600}}>{pw.msg}</p>{pw.cta&&<button onClick={onUpgrade} style={{width:"100%",backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"8px",fontSize:12,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}}>Unlock with Pro</button>}</div>}
+        {pw&&<div style={{backgroundColor:pw.bg,border:"1.5px solid "+pw.b,borderRadius:12,padding:"9px 12px",marginBottom:10}}><p style={{margin:"0 0 "+(pw.cta?"6px":"0"),fontSize:12,color:pw.c,fontWeight:600}}>{pw.msg}</p>{pw.cta&&<button onClick={onUpgrade} style={{width:"100%",backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"8px",fontSize:12,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}}>Get Pro</button>}</div>}
         <button style={{width:"100%",border:"2px solid "+(poolSize===0?"#C7C7CC":L.color),borderRadius:14,padding:"12px",fontSize:15,fontWeight:900,color:poolSize===0?"#AEAEB2":L.dark,cursor:poolSize===0?"not-allowed":"pointer",backgroundColor:"#fff",fontFamily:"inherit",letterSpacing:-0.2,transition:"all 0.15s"}} onClick={function(){
           // The count the button states, not the session length setting. With
           // sessionLen passed straight through, "Start · 10 questions" on a
@@ -2282,8 +2282,8 @@ function HomeScreen(props){
       {props.trialEnded&&!isPro&&!trialCardHidden&&(
         <div style={{backgroundColor:"#fff",border:"1.5px solid #F59E0B",borderRadius:16,padding:"13px 14px"}}>
           <p style={{margin:"0 0 4px",fontSize:13,fontWeight:800,color:"#D97706"}}>Your free trial has ended</p>
-          <p style={{margin:"0 0 8px",fontSize:12,color:"#8E8E93"}}>Unlock Pro to keep every level, or keep learning with the free A1 words.</p>
-          <button onClick={onUpgrade} style={{width:"100%",backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"10px",fontSize:13,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit",boxShadow:"0 1px 3px rgba(0,0,0,0.12)"}}>Unlock Pro</button>
+          <p style={{margin:"0 0 8px",fontSize:12,color:"#8E8E93"}}>Get Pro to keep every level, or keep learning with the free A1 words.</p>
+          <button onClick={onUpgrade} style={{width:"100%",backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"10px",fontSize:13,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit",boxShadow:"0 1px 3px rgba(0,0,0,0.12)"}}>Get Pro</button>
           <button onClick={function(){setTrialCardHidden(true);try{STORE.set("trial_card_hidden","1").catch(function(){});}catch(e){}}} style={{width:"100%",marginTop:2,background:"none",border:"none",padding:"12px 6px",fontSize:12,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>Not now</button>
         </div>
       )}
@@ -2817,7 +2817,7 @@ function ResultsScreen(props){
             Practice mistakes ({score.missedWords.length+score.closeWords.length})
           </button>
         ):(!isPro&&(score.genuinelyWrong>0||score.closeButWrong>0))?(
-          <button style={{flex:1,backgroundColor:"#fff",color:"#333",border:"1.5px solid #E8E8E8",borderRadius:14,padding:"14px",fontSize:15,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 3px 0 #CCC"}} onClick={function(){onUpgrade&&onUpgrade();}}>Upgrade</button>
+          <button style={{flex:1,backgroundColor:"#fff",color:"#333",border:"1.5px solid #E8E8E8",borderRadius:14,padding:"14px",fontSize:15,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 3px 0 #CCC"}} onClick={function(){onUpgrade&&onUpgrade();}}>Get Pro</button>
         ):null}
         <button style={{flex:1,backgroundColor:"#fff",color:"#555",border:"1.5px solid #E8E8E8",borderRadius:14,padding:"14px",fontSize:14,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}} onClick={function(){onHome();}}>{props.homeLabel||"Home"}</button>
         <button style={(isPro&&(score.genuinelyWrong>0||score.closeButWrong>0))?{flex:2,backgroundColor:"#fff",color:"#0E7A40",border:"1.5px solid #19A85A",borderRadius:14,padding:"14px",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}:{flex:2,backgroundColor:"#19A85A",color:"#fff",border:"none",borderRadius:16,padding:"14px",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #0E7A40",letterSpacing:-0.3}} onClick={function(){if(isLesson){onBackToLessons&&onBackToLessons();}else{onRetry([]);}}}>{isLesson?"Back to lessons \u2192":props.nextLabel||"New quiz \u2192"}</button>
@@ -3052,7 +3052,7 @@ function BrowseScreen(props){
           <div style={{backgroundColor:"#fff",borderRadius:16,padding:"18px",border:"1.5px solid #F59E0B",marginTop:8,textAlign:"center"}}>
             <p style={{margin:"0 0 4px",fontSize:15,fontWeight:800,color:"#1A1A1A"}}>Unlock more words</p>
             <p style={{margin:"0 0 14px",fontSize:13,color:"#8E8E93"}}>A2, B1, and B2 levels with Pro</p>
-            <button style={{border:"none",borderRadius:14,padding:"12px 28px",backgroundColor:"#19A85A",color:"#fff",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 3px 0 #0E7A40"}} onClick={onUpgrade}>Upgrade to Pro</button>
+            <button style={{border:"none",borderRadius:14,padding:"12px 28px",backgroundColor:"#D97706",color:"#fff",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 3px 0 #92400E"}} onClick={onUpgrade}>Get Pro</button>
           </div>
         )}
       </div>
@@ -6161,7 +6161,7 @@ function KalkulagailuaScreen(props){
       <div style={{padding:"24px 18px",textAlign:"center"}}>
         <p style={{margin:"0 0 6px",fontSize:17,fontWeight:900,color:"#1A1A1A"}}>Kalkulagailua is part of Pro</p>
         <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93",lineHeight:1.5}}>Unlock it to practice Basque numbers from zero to a thousand.</p>
-        <button onClick={onUpgrade} style={{width:"100%",padding:"16px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+D}}>See Pro</button>
+        <button onClick={onUpgrade} style={{width:"100%",padding:"16px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+D}}>Get Pro</button>
       </div>
     </div>
   );}
