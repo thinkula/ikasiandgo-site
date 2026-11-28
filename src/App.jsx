@@ -1633,7 +1633,7 @@ class ErrorBoundary extends React.Component{
   componentDidCatch(error,info){try{console.error("App crash caught by ErrorBoundary:",error,info);}catch(e){}}
   render(){
     if(this.state.hasError){
-      return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F8F7F5",fontFamily:"Nunito,system-ui,sans-serif",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"24px",textAlign:"center"}},
+      return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"24px",textAlign:"center"}},
         React.createElement("div",{style:{fontSize:52,marginBottom:18}},"\uD83D\uDE15"),
         React.createElement("h1",{style:{margin:"0 0 10px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.4}},"Something went wrong"),
         React.createElement("p",{style:{margin:"0 0 28px",fontSize:15,color:"#8E8E93",fontWeight:500,lineHeight:1.5,maxWidth:300}},"The app hit an unexpected error. Your progress is saved. Tap below to reload and continue."),
@@ -1940,13 +1940,13 @@ async function recordSession(){var today=dayAgo(0),yest=dayAgo(1),ns=streak;try{
     await Promise.all([worthStreak?recordSession():Promise.resolve(),updateSRS(res),stoppedEarly?Promise.resolve():saveSessionHistory(sc.accuracy,cfg?cfg.cefr:"A1",cfg?cfg.topic:"all")]);setResults(res);setScreen("results");if(!stoppedEarly)maybeAskForRating(sc);}
   var isBooting=!streakLoaded&&screen==="home";
   var isLoadingVocab=!isBooting&&vocabNet==="loading"&&vocabVersion===0&&screen==="home";
-return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backgroundColor:"#F8F7F5",minHeight:"100vh"}}>
+return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backgroundColor:"#F2F2F7",minHeight:"100vh"}}>
     {isLoadingVocab&&<div style={{position:"fixed",top:0,left:0,right:0,height:3,zIndex:9998,background:"linear-gradient(90deg,#19A85A,#22C070,#19A85A)",backgroundSize:"200% 100%",animation:"shimmer 1.5s infinite"}}/>}
     {toast&&<div style={{position:"fixed",bottom:24,left:"50%",transform:"translateX(-50%)",zIndex:9999,backgroundColor:toast==="offline"?"#555":toast==="loading"?"#8E8E93":"#19A85A",color:"#fff",fontSize:13,fontWeight:700,padding:"10px 20px",borderRadius:24,boxShadow:"0 4px 16px rgba(0,0,0,0.2)",whiteSpace:"nowrap",pointerEvents:"none"}}>{toast==="offline"?"Offline. Showing saved words.":toast==="loading"?"Loading...":"Vocabulary updated!"}</div>}
     {isBooting&&(
-      <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F8F7F5"}}>
+      <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7"}}>
         {/* Header skeleton */}
-        <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 40%,#19A85A 100%)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:0}}>
+        <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:0}}>
           <div style={{display:"flex",alignItems:"center",gap:12,paddingBottom:20}}>
             <Logo size={32}/>
             <div style={{flex:1}}>
@@ -1964,17 +1964,17 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
           {/* Browse + Games row */}
           <div style={{display:"flex",gap:8,marginBottom:16}}>
             {[1,2].map(function(i){return(
-              <div key={i} style={{flex:1,height:62,backgroundColor:"#fff",borderRadius:14,border:"1px solid #F0F0F0",animation:"pulse 1.4s ease-in-out infinite"}}/>
+              <div key={i} style={{flex:1,height:62,backgroundColor:"#fff",borderRadius:14,border:"1px solid #E8E8E8",animation:"pulse 1.4s ease-in-out infinite"}}/>
             );})}
           </div>
           {/* Daily goal card */}
-          <div style={{height:90,backgroundColor:"#fff",borderRadius:18,border:"1px solid #F0F0F0",marginBottom:16,animation:"pulse 1.4s ease-in-out infinite"}}/>
+          <div style={{height:90,backgroundColor:"#fff",borderRadius:18,border:"1px solid #E8E8E8",marginBottom:16,animation:"pulse 1.4s ease-in-out infinite"}}/>
           {/* SRS card */}
-          <div style={{height:80,backgroundColor:"#fff",borderRadius:18,border:"1px solid #F0F0F0",marginBottom:16,animation:"pulse 1.4s ease-in-out infinite"}}/>
+          <div style={{height:80,backgroundColor:"#fff",borderRadius:18,border:"1px solid #E8E8E8",marginBottom:16,animation:"pulse 1.4s ease-in-out infinite"}}/>
           {/* Level cards */}
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:16}}>
             {[1,2,3,4].map(function(i){return(
-              <div key={i} style={{height:88,backgroundColor:"#fff",borderRadius:18,border:"1px solid #F0F0F0",animation:"pulse 1.4s ease-in-out infinite",animationDelay:(i*0.1)+"s"}}/>
+              <div key={i} style={{height:88,backgroundColor:"#fff",borderRadius:18,border:"1px solid #E8E8E8",animation:"pulse 1.4s ease-in-out infinite",animationDelay:(i*0.1)+"s"}}/>
             );})}
           </div>
           {/* Start button */}
@@ -2109,7 +2109,7 @@ function HomeScreen(props){
   var masteredByLevel=useMemo(function(){var o={};["A1","A2","B1","B2"].forEach(function(lv){var lvlWords=VOCABULARY.filter(function(w){return w.cefr===lv;});o[lv]=lvlWords.filter(function(w){return srsData[w.id]&&(srsData[w.id].score||0)>=1;}).length;o[lv+"_total"]=lvlWords.length;});return o;},[srsData,_VOCAB.length,vocabVersion]);
   var levelCards=["A1","A2","B1","B2"].map(function(key){var L2=CL[key];var active=lvl===key;var k=key;
     var actCard=function(){if(!isPro&&k!=="A1"){setModal(k);return;}setLvl(k);};
-    return React.createElement("div",{key:key,role:"button",tabIndex:0,onClick:actCard,onKeyDown:function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();actCard();}},style:{borderRadius:16,padding:"14px 12px",display:"flex",flexDirection:"column",gap:5,cursor:"pointer",border:"2px solid "+(active?L2.color:"#F0F0F0"),backgroundColor:active?L2.bg:(!isPro&&k!=="A1")?"#FAFAFA":"#fff",boxShadow:active?"0 1px 3px rgba(0,0,0,0.10)":"0 1px 2px rgba(0,0,0,0.05)",transform:"none",textAlign:"left",fontFamily:"inherit",transition:"all 0.18s ease",opacity:(!isPro&&k!=="A1")?0.75:1}},
+    return React.createElement("div",{key:key,role:"button",tabIndex:0,onClick:actCard,onKeyDown:function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();actCard();}},style:{borderRadius:16,padding:"14px 12px",display:"flex",flexDirection:"column",gap:5,cursor:"pointer",border:"2px solid "+(active?L2.color:"#E8E8E8"),backgroundColor:active?L2.bg:(!isPro&&k!=="A1")?"#FAFAFA":"#fff",boxShadow:active?"0 1px 3px rgba(0,0,0,0.10)":"0 1px 2px rgba(0,0,0,0.05)",transform:"none",textAlign:"left",fontFamily:"inherit",transition:"all 0.18s ease",opacity:(!isPro&&k!=="A1")?0.75:1}},
       React.createElement("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"flex-start"}},
         React.createElement("span",{style:{fontSize:10,fontWeight:800,color:L2.color,backgroundColor:active?"#fff":L2.bg,padding:"2px 8px",borderRadius:12,border:"1px solid rgba(0,0,0,0.1)"}},key),
         (!isPro&&key!=="A1")?React.createElement("span",{style:{fontSize:10,fontWeight:800,color:active?"rgba(255,255,255,0.8)":"#F59E0B",backgroundColor:active?"rgba(255,255,255,0.2)":"#FFF8F0",padding:"2px 6px",borderRadius:12}},"PRO"):null
@@ -2512,7 +2512,7 @@ function QuizScreen(props){
     <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,paddingTop:56,paddingLeft:14,paddingRight:14,paddingBottom:12,backgroundColor:"#fff",flexShrink:0}}>
       <button style={{background:"#F2F2F7",border:"none",color:"#555",fontSize:15,cursor:"pointer",padding:0,fontFamily:"inherit",width:34,height:34,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}} onClick={function(){if(idx>0||latest.current.length>0)setConfirmExit(true);else onExit();}}>✕</button>
       <div style={{flex:1,display:"flex",flexDirection:"column",gap:4}}>
-        <div role="progressbar" aria-label="Quiz progress" aria-valuenow={idx+1} aria-valuemin={1} aria-valuemax={questions.length} aria-valuetext={"Question "+(idx+1)+" of "+questions.length} style={{height:6,backgroundColor:"#E8E8EE",borderRadius:3,overflow:"hidden"}}>
+        <div role="progressbar" aria-label="Quiz progress" aria-valuenow={idx+1} aria-valuemin={1} aria-valuemax={questions.length} aria-valuetext={"Question "+(idx+1)+" of "+questions.length} style={{height:6,backgroundColor:"#E8E8E8",borderRadius:3,overflow:"hidden"}}>
           <div style={{height:"100%",borderRadius:3,background:"linear-gradient(90deg,"+ld+","+lc+")",width:(((idx+(result?1:0))/questions.length)*100)+"%",transition:"width 0.5s cubic-bezier(0.34,1.56,0.64,1)"}}/>
         </div>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}>
@@ -2645,7 +2645,7 @@ function QuizScreen(props){
     )}
 
     {/* ── Bottom action bar ── */}
-    <div style={{position:"fixed",bottom:0,left:"50%",transform:"translateX(-50%)",width:"100%",maxWidth:"var(--shell)",backgroundColor:"#fff",borderTop:"1px solid #E8E8EE",padding:"12px 14px calc(20px + env(safe-area-inset-bottom, 0px))",boxShadow:"0 -4px 20px rgba(0,0,0,0.07)"}}>
+    <div style={{position:"fixed",bottom:0,left:"50%",transform:"translateX(-50%)",width:"100%",maxWidth:"var(--shell)",backgroundColor:"#fff",borderTop:"1px solid #E8E8E8",padding:"12px 14px calc(20px + env(safe-area-inset-bottom, 0px))",boxShadow:"0 -4px 20px rgba(0,0,0,0.07)"}}>
       {!result?(
         isAnyMC?(
           <p style={{textAlign:"center",fontSize:12,color:"#C7C7CC",fontWeight:700,margin:0}}>
@@ -2677,7 +2677,7 @@ function QuizScreen(props){
     )}
   </div>);}
 function Ring(props){var acc=props.acc||0;var _s0=useState(0);var d=_s0[0];var setD=_s0[1];useEffect(function(){if(acc===0){setD(0);return;}var st=null,fr=null;function step(ts){if(!st)st=ts;var p=Math.min((ts-st)/800,1);setD(Math.round(p*acc));if(p<1)fr=requestAnimationFrame(step);}fr=requestAnimationFrame(step);return function(){cancelAnimationFrame(fr);};},[acc]);var r=52,circ=2*Math.PI*r,off=circ-(d/100)*circ,rc=acc>=80?"#19A85A":acc>=50?"#F59E0B":"#FF7B89";return(<div style={{position:"relative",width:136,height:136,marginBottom:8}}><svg width="136" height="136" viewBox="-3 -3 116 116"><circle cx="55" cy="55" r={r} fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="9"/><circle cx="55" cy="55" r={r} fill="none" stroke={rc} strokeWidth="9" strokeDasharray={circ} strokeDashoffset={off} strokeLinecap="round" transform="rotate(-90 55 55)" style={{transition:"stroke-dashoffset 0.05s linear"}}/></svg><div style={{position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center"}}>{props.emoji&&<span style={{fontSize:18,lineHeight:1,marginBottom:1}}>{props.emoji}</span>}<span style={{fontSize:props.emoji?16:22,fontWeight:900,color:"#fff",lineHeight:1}}>{d}%</span><span style={{fontSize:10,color:"rgba(255,255,255,0.7)",textTransform:"uppercase",letterSpacing:0.8,fontWeight:600}}>score</span></div></div>);}
-function MCard(props){var word=props.word,result=props.result;var _s0=useState(false);var open=_s0[0];var setOpen=_s0[1];return(<div style={{backgroundColor:"#fff",borderRadius:14,marginBottom:8,border:"1px solid #F0F0F0",overflow:"hidden"}}><div style={{display:"flex",alignItems:"center",gap:10,padding:"10px 14px"}}><div style={{flex:1,minWidth:0}}><p style={{margin:0,fontSize:15,fontWeight:800,color:"#1A1A1A"}}>{word.basque}</p><p style={{margin:"1px 0 0",fontSize:12,color:"#8E8E93"}}>{word.english}</p></div>{result&&result.userAnswer&&<span style={{fontSize:10,color:"#8E8E93",backgroundColor:"#F2F2F7",padding:"2px 8px",borderRadius:10,flexShrink:0,fontWeight:600}}>"{result.userAnswer}"</span>}{(word.notes||word.example)&&<button style={{padding:"9px 12px",borderRadius:8,backgroundColor:open?"#EDFAF3":"#F2F2F7",border:"none",color:open?"#19A85A":"#8E8E93",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",flexShrink:0}} onClick={function(){setOpen(function(o){return !o;});}}>{open?"▲":"▼"}</button>}</div>{open&&(<div style={{padding:"8px 14px 12px",borderTop:"1px solid #F2F2F7"}}>{word.example&&<div style={{backgroundColor:"#EDFAF3",borderRadius:8,padding:"8px 10px",marginBottom:6}}><p style={{margin:0,fontSize:13,fontWeight:700,color:"#1A1A1A"}}>{word.example.basque}</p><p style={{margin:"2px 0 0",fontSize:12,color:"#8E8E93",fontStyle:"italic"}}>{word.example.english}</p></div>}{word.notes&&<p style={{margin:0,fontSize:13,color:"#555",lineHeight:1.5}}>{word.notes}</p>}</div>)}</div>);}
+function MCard(props){var word=props.word,result=props.result;var _s0=useState(false);var open=_s0[0];var setOpen=_s0[1];return(<div style={{backgroundColor:"#fff",borderRadius:14,marginBottom:8,border:"1px solid #E8E8E8",overflow:"hidden"}}><div style={{display:"flex",alignItems:"center",gap:10,padding:"10px 14px"}}><div style={{flex:1,minWidth:0}}><p style={{margin:0,fontSize:15,fontWeight:800,color:"#1A1A1A"}}>{word.basque}</p><p style={{margin:"1px 0 0",fontSize:12,color:"#8E8E93"}}>{word.english}</p></div>{result&&result.userAnswer&&<span style={{fontSize:10,color:"#8E8E93",backgroundColor:"#F2F2F7",padding:"2px 8px",borderRadius:10,flexShrink:0,fontWeight:600}}>"{result.userAnswer}"</span>}{(word.notes||word.example)&&<button style={{padding:"9px 12px",borderRadius:8,backgroundColor:open?"#EDFAF3":"#F2F2F7",border:"none",color:open?"#19A85A":"#8E8E93",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",flexShrink:0}} onClick={function(){setOpen(function(o){return !o;});}}>{open?"▲":"▼"}</button>}</div>{open&&(<div style={{padding:"8px 14px 12px",borderTop:"1px solid #F2F2F7"}}>{word.example&&<div style={{backgroundColor:"#EDFAF3",borderRadius:8,padding:"8px 10px",marginBottom:6}}><p style={{margin:0,fontSize:13,fontWeight:700,color:"#1A1A1A"}}>{word.example.basque}</p><p style={{margin:"2px 0 0",fontSize:12,color:"#8E8E93",fontStyle:"italic"}}>{word.example.english}</p></div>}{word.notes&&<p style={{margin:0,fontSize:13,color:"#555",lineHeight:1.5}}>{word.notes}</p>}</div>)}</div>);}
 function ResultsScreen(props){
   var VOCABULARY=_VOCAB;
   var WC=_WC;
@@ -2693,7 +2693,7 @@ function ResultsScreen(props){
   var nextMilestone=streak<3?3:streak<7?7:streak<14?14:streak<30?30:0;
   var milestoneDays=nextMilestone>0?(nextMilestone-streak):0;
   var milestoneEl=nextMilestone>0?React.createElement("p",{style:{margin:0,fontSize:11,color:"#AEAEB2",fontWeight:600}},milestoneDays+" day"+(milestoneDays!==1?"s":"")+" to "+nextMilestone+"-day streak"):null;
-  var trendChart=sessionHistory.length>2&&last7.length>0?React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:14,padding:"12px 14px",border:"1px solid #F0F0F0",marginBottom:10}},React.createElement("p",{style:{margin:"0 0 8px",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}},"Last "+last7.length+" sessions"),React.createElement("div",{style:{display:"flex",alignItems:"flex-end",gap:4,height:56}},last7.map(function(s,i){var h=Math.max(4,Math.round(((s.acc||0)/100)*56));var isLast=i===last7.length-1;return React.createElement("div",{key:i,style:{flex:1,height:h,borderRadius:3,backgroundColor:isLast?"#19A85A":(s.acc||0)>=80?"#74C69D":(s.acc||0)>=60?"#F59E0B":"#FFAAB4",transition:"height 0.5s ease",transitionDelay:(i*50)+"ms"}});})),React.createElement("div",{style:{display:"flex",justifyContent:"space-between",marginTop:4}},React.createElement("p",{style:{margin:0,fontSize:10,color:"#AEAEB2"}},"Oldest"),React.createElement("p",{style:{margin:0,fontSize:10,color:"#19A85A",fontWeight:700}},"Today "+(last7[last7.length-1]?last7[last7.length-1].acc:0)+"%"))):null;
+  var trendChart=sessionHistory.length>2&&last7.length>0?React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:14,padding:"12px 14px",border:"1px solid #E8E8E8",marginBottom:10}},React.createElement("p",{style:{margin:"0 0 8px",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}},"Last "+last7.length+" sessions"),React.createElement("div",{style:{display:"flex",alignItems:"flex-end",gap:4,height:56}},last7.map(function(s,i){var h=Math.max(4,Math.round(((s.acc||0)/100)*56));var isLast=i===last7.length-1;return React.createElement("div",{key:i,style:{flex:1,height:h,borderRadius:3,backgroundColor:isLast?"#19A85A":(s.acc||0)>=80?"#74C69D":(s.acc||0)>=60?"#F59E0B":"#FFAAB4",transition:"height 0.5s ease",transitionDelay:(i*50)+"ms"}});})),React.createElement("div",{style:{display:"flex",justifyContent:"space-between",marginTop:4}},React.createElement("p",{style:{margin:0,fontSize:10,color:"#AEAEB2"}},"Oldest"),React.createElement("p",{style:{margin:0,fontSize:10,color:"#19A85A",fontWeight:700}},"Today "+(last7[last7.length-1]?last7[last7.length-1].acc:0)+"%"))):null;
   var masteredCount=srsStats?srsStats.learned:0;
   var milestones=[25,50,100,200,500];
   // A milestone is crossed when the count was under it before this quiz and is
@@ -2760,9 +2760,9 @@ function ResultsScreen(props){
       {tab==="summary"&&(
         <div style={{display:"flex",flexDirection:"column",gap:10}}>
           {tRows.map(function(row,i){return(
-            <div key={row.t} style={{display:"flex",alignItems:"center",gap:10,backgroundColor:"#fff",borderRadius:12,padding:"10px 14px",border:"1px solid #F0F0F0"}}>
+            <div key={row.t} style={{display:"flex",alignItems:"center",gap:10,backgroundColor:"#fff",borderRadius:12,padding:"10px 14px",border:"1px solid #E8E8E8"}}>
               <span style={{fontSize:13,fontWeight:700,color:"#1A1A1A",width:88,flexShrink:0}}>{TL[row.t]||row.t}</span>
-              <div style={{flex:1,height:8,backgroundColor:"#F0F0F0",borderRadius:4,overflow:"hidden"}}>
+              <div style={{flex:1,height:8,backgroundColor:"#E8E8E8",borderRadius:4,overflow:"hidden"}}>
                 <div style={{height:"100%",borderRadius:4,width:row.pct+"%",backgroundColor:row.pct>=80?"#19A85A":row.pct>=50?"#74C69D":"#FFAAB4",transition:"width 0.8s ease",transitionDelay:(i*60+200)+"ms"}}/>
               </div>
               <span style={{fontSize:12,fontWeight:700,color:"#8E8E93",width:32,textAlign:"right"}}>{row.pct}%</span>
@@ -2951,7 +2951,7 @@ function BrowseScreen(props){
   var quizzable=useMemo(function(){return filtered.filter(function(w){return isPro||isFreeWord(w);});},[filtered,isPro]);
   return(
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",display:"flex",flexDirection:"column",minHeight:"100vh",backgroundColor:"#F2F2F7",animation:"fadeIn 0.2s ease"}}>
-      <div data-hdr="1" style={{background:"linear-gradient(155deg,#0E7A40 0%,#19A85A 100%)",paddingTop:"calc(20px + env(safe-area-inset-top,0px))",paddingLeft:16,paddingRight:16,paddingBottom:16,flexShrink:0}}>
+      <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(20px + env(safe-area-inset-top,0px))",paddingLeft:16,paddingRight:16,paddingBottom:16,flexShrink:0}}>
         <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:14}}>
           <button aria-label="Back" style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontSize:15,fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}} onClick={onBack}>←</button>
           <h1 style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",flex:1,letterSpacing:-0.3}}>Word Browser</h1>
@@ -3084,7 +3084,7 @@ function PaywallScreen(props){
   ];
   return(
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",backgroundColor:"#F2F2F7",minHeight:"100vh",display:"flex",flexDirection:"column",animation:"fadeIn 0.2s ease"}}>
-      <div style={{background:"linear-gradient(160deg,#064E3B 0%,#065F46 30%,#19A85A 100%)",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingTop:36,paddingBottom:0,paddingLeft:"calc(var(--bleed-ofs) + 24px)",paddingRight:"calc(var(--bleed-ofs) + 24px)",textAlign:"center",flexShrink:0,position:"relative"}}>
+      <div style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingTop:36,paddingBottom:0,paddingLeft:"calc(var(--bleed-ofs) + 24px)",paddingRight:"calc(var(--bleed-ofs) + 24px)",textAlign:"center",flexShrink:0,position:"relative"}}>
         <button onClick={onContinueFree} aria-label="Close" style={{position:"absolute",top:"calc(env(safe-area-inset-top, 20px) + 8px)",right:16,zIndex:10,background:"rgba(255,255,255,0.25)",border:"none",color:"#fff",width:36,height:36,borderRadius:"50%",cursor:"pointer",fontSize:18,fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",lineHeight:1}}>✕</button>
         <Logo size={44}/>
         <h1 style={{margin:"14px 0 4px",fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.8,lineHeight:1.1}}>Ikasi Pro</h1>
@@ -3426,7 +3426,7 @@ function PairsScreen(props){
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
 
       {/* ── Header ── */}
-      <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,background:"linear-gradient(160deg,#093D24,#0E7A40,#19A85A)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:14}}>
+      <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,background:"linear-gradient(160deg,#0E7A40,#19A85A)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:14}}>
         {/* An arrow to go back to the games, a cross to quit a round partway. */}
         <button aria-label={(started&&!won&&!failed)?"Close":"Back"} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{(started&&!won&&!failed)?"✕":"←"}</button>
         <div style={{flex:1}}>
@@ -3450,11 +3450,11 @@ function PairsScreen(props){
 
       {/* ── Progress / Timer bar ── */}
       {isTimed&&started?(
-        <div style={{height:4,backgroundColor:"#F0F0F0"}}>
+        <div style={{height:4,backgroundColor:"#E8E8E8"}}>
           <div style={{height:"100%",backgroundColor:timerColor,width:timerPct+"%",transition:"width 1s linear, background-color 0.3s",borderRadius:"0 2px 2px 0",boxShadow:timerDanger?"0 0 8px rgba(239,68,68,0.5)":"none"}}/>
         </div>
       ):(
-        <div style={{height:4,backgroundColor:"#E8E8EE"}}>
+        <div style={{height:4,backgroundColor:"#E8E8E8"}}>
           <div style={{height:"100%",backgroundColor:"#19A85A",width:(matched.length/pairCount*100)+"%",transition:"width 0.5s cubic-bezier(0.34,1.56,0.64,1)",borderRadius:"0 2px 2px 0"}}/>
         </div>
       )}
@@ -3463,7 +3463,7 @@ function PairsScreen(props){
           off. It used to be removed on the first card turned, which slid
           the whole board up by a third of a card under the player's finger. */}
       {(
-        <div className="hscroll" ref={chipRowRef} aria-disabled={started} style={{display:"flex",gap:5,overflowX:"auto",padding:"8px 14px",WebkitOverflowScrolling:"touch",backgroundColor:"#fff",borderBottom:"1px solid #F0F0F0",opacity:started?0.4:1,pointerEvents:started?"none":"auto",transition:"opacity 0.2s"}}>
+        <div className="hscroll" ref={chipRowRef} aria-disabled={started} style={{display:"flex",gap:5,overflowX:"auto",padding:"8px 14px",WebkitOverflowScrolling:"touch",backgroundColor:"#fff",borderBottom:"1px solid #E8E8E8",opacity:started?0.4:1,pointerEvents:started?"none":"auto",transition:"opacity 0.2s"}}>
           {TOPICS_LIST.map(function(t){
             var active=t===topic;var isFree=true;// depth-gate: games run on A1, all topics free
             return(
@@ -3537,7 +3537,7 @@ function PairsScreen(props){
                 {show?(
                   <div style={{textAlign:"center",width:"100%",padding:sizeCfg.pairs<=6?"0 4px":"0 1px"}}>
                     <FitText text={card.text} max={fzMax} min={FZ_MIN} color={isMatched?"#19A85A":isMismatched?"#EF4444":"#1A1A1A"}/>
-                    <div style={{marginTop:3,fontSize:8,fontWeight:900,letterSpacing:0.5,color:isMatched?"#19A85A":isMismatched?"#EF4444":card.type==='basque'?"#19A85A":"#8E8E93",backgroundColor:isMatched?"rgba(25,168,90,0.12)":isMismatched?"rgba(239,68,68,0.1)":card.type==='basque'?"#EDFAF3":"#F0F0F0",borderRadius:5,padding:"2px 5px",display:"inline-block"}}>{card.type==='basque'?'BASQUE':'ENGLISH'}</div>
+                    <div style={{marginTop:3,fontSize:8,fontWeight:900,letterSpacing:0.5,color:isMatched?"#19A85A":isMismatched?"#EF4444":card.type==='basque'?"#19A85A":"#8E8E93",backgroundColor:isMatched?"rgba(25,168,90,0.12)":isMismatched?"rgba(239,68,68,0.1)":card.type==='basque'?"#EDFAF3":"#E8E8E8",borderRadius:5,padding:"2px 5px",display:"inline-block"}}>{card.type==='basque'?'BASQUE':'ENGLISH'}</div>
                   </div>
                 ):(
                   <p style={{margin:0,fontSize:sizeCfg.pairs<=4?36:sizeCfg.pairs<=6?28:22,fontWeight:900,color:"rgba(255,255,255,0.4)",position:"relative",zIndex:1}}>?</p>
@@ -3598,7 +3598,7 @@ function PairsScreen(props){
             {/* Drag handle */}
             <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"12px auto 0"}}/>
             <div style={{padding:"20px 24px 0",textAlign:"center"}}>
-              <div style={{width:72,height:72,borderRadius:"50%",background:starred?"linear-gradient(135deg,#F97316,#FBBF24)":"linear-gradient(135deg,#19A85A,#22C070)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:34,boxShadow:starred?"0 8px 24px rgba(249,115,22,0.35)":"0 8px 24px rgba(25,168,90,0.3)"}}>{starred?"⭐":"🎉"}</div>
+              <div style={{width:72,height:72,borderRadius:"50%",background:starred?"linear-gradient(135deg,#F97316,#FBBF24)":"linear-gradient(135deg,#0E7A40,#19A85A)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:34,boxShadow:starred?"0 8px 24px rgba(249,115,22,0.35)":"0 8px 24px rgba(25,168,90,0.3)"}}>{starred?"⭐":"🎉"}</div>
               <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{newBest==="both"?"Best on both counts!":newBest==="moves"?"Fewest moves yet!":newBest==="time"?"Fastest yet!":"All matched!"}</p>
               <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93",fontWeight:600,textTransform:"capitalize"}}>{topic} · {sizeCfg.label}{isTimed?" · ⏱️ Timed":""}</p>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:10,marginBottom:16}}>
@@ -4013,7 +4013,7 @@ function TapScreen(props){
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
 
       {/* ── Header ── */}
-      <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,background:"linear-gradient(160deg,#9A3412,#C2410C,#F97316)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:14}}>
+      <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,background:"linear-gradient(160deg,#C2510E,#F97316)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:14}}>
         {/* An arrow to go back to the games, a cross to quit a round partway. */}
         <button aria-label={active?"Close":"Back"} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{active?"✕":"←"}</button>
         <div style={{flex:1}}>
@@ -4041,7 +4041,7 @@ function TapScreen(props){
 
       {/* ── Topic + difficulty — hide during active play ── */}
       {!active&&(
-        <div style={{backgroundColor:"#fff",borderBottom:"1px solid #F0F0F0"}}>
+        <div style={{backgroundColor:"#fff",borderBottom:"1px solid #E8E8E8"}}>
           <div className="hscroll" style={{display:"flex",gap:5,overflowX:"auto",padding:"7px 14px 4px",WebkitOverflowScrolling:"touch"}}>
             {TOPICS_LIST.map(function(t){
               var act=t===topic;var free=true;// depth-gate: games run on A1, all topics free
@@ -4096,7 +4096,7 @@ function TapScreen(props){
                 once a second with a one-second ease, which kept it a second
                 behind: on Hard, time ran out with half the bar still showing. */}
             <style>{"@keyframes tapDrain{from{width:100%}to{width:0%}}"}</style>
-            <div style={{height:8,backgroundColor:"#F0F0F0",borderRadius:4,marginBottom:20,overflow:"hidden"}}>
+            <div style={{height:8,backgroundColor:"#E8E8E8",borderRadius:4,marginBottom:20,overflow:"hidden"}}>
               {reduceMotion
                 ?<div style={{height:"100%",backgroundColor:timerColor,width:timerPct+"%",borderRadius:4}}/>
                 :<div key={"bar-"+question.id} style={{height:"100%",backgroundColor:timerColor,width:"100%",animation:"tapDrain "+maxSecs+"s linear forwards",animationPlayState:sel?"paused":"running",transition:"background-color 0.3s",borderRadius:4,boxShadow:"0 0 8px "+timerColor+"88"}}/>}
@@ -4156,7 +4156,7 @@ function TapScreen(props){
               <div style={{display:"flex",gap:4}}>
                 {Array.from({length:ROUNDS}).map(function(_,i){
                   var done=i<total;var isCur=i===total;
-                  return <div key={i} style={{width:isCur?12:6,height:6,borderRadius:3,backgroundColor:done?"#F97316":isCur?"rgba(249,115,22,0.4)":"#F0F0F0",transition:"all 0.25s cubic-bezier(0.34,1.56,0.64,1)"}}/>;
+                  return <div key={i} style={{width:isCur?12:6,height:6,borderRadius:3,backgroundColor:done?"#F97316":isCur?"rgba(249,115,22,0.4)":"#E8E8E8",transition:"all 0.25s cubic-bezier(0.34,1.56,0.64,1)"}}/>;
                 })}
               </div>
               <span style={{fontSize:11,fontWeight:700,color:curSecs<=fastSecs&&fastSecs<openSecs?"#EF4444":curSecs<openSecs?"#F97316":"#D1D1D6",transition:"color 0.3s"}}>{speedNote}</span>
@@ -4187,7 +4187,7 @@ function TapScreen(props){
               {missed.length>0&&(
                 <div style={{textAlign:"left",marginBottom:16}}>
                   <p style={{margin:"0 0 6px",fontSize:10,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.8}}>Missed this round</p>
-                  <div style={{maxHeight:150,overflowY:"auto",borderRadius:14,border:"1px solid #F0F0F0"}}>
+                  <div style={{maxHeight:150,overflowY:"auto",borderRadius:14,border:"1px solid #E8E8E8"}}>
                     {missed.map(function(w,i){return(
                       <div key={w.id} style={{display:"flex",justifyContent:"space-between",gap:10,padding:"8px 12px",borderTop:i?"1px solid #F2F2F7":"none"}}>
                         <span style={{fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{w.basque}</span>
@@ -4874,7 +4874,7 @@ function BasqueKitchenScreen(props){
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
 
       {/* Warm kitchen header */}
-      <div data-hdr="1" style={{background:"linear-gradient(160deg,#92400E,#C2510E,#F97316)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
+      <div data-hdr="1" style={{background:"linear-gradient(160deg,#92400E,#C2510E)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:4}}>
           <button aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
           <div style={{flex:1}}>
@@ -5620,7 +5620,7 @@ function OrduegiScreen(props){
   // ── Menu screen ──
   if(!scenario){return(
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
-      <div data-hdr="1" style={{background:"linear-gradient(160deg,#0C4A6E,#0369A1,#0EA5E9)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
+      <div data-hdr="1" style={{background:"linear-gradient(160deg,#0C4A6E,#0369A1)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:4}}>
           <button aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
           <div style={{flex:1}}>
@@ -6159,7 +6159,7 @@ function KalkulagailuaScreen(props){
       {header("Kalkulagailua","Sums with Basque numbers",onBack,"Back",null)}
       <div style={{padding:"24px 18px",textAlign:"center"}}>
         <p style={{margin:"0 0 6px",fontSize:17,fontWeight:900,color:"#1A1A1A"}}>Kalkulagailua is part of Pro</p>
-        <p style={{margin:"0 0 18px",fontSize:13,color:"#636366",lineHeight:1.5}}>Unlock it to practice Basque numbers from zero to a thousand.</p>
+        <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93",lineHeight:1.5}}>Unlock it to practice Basque numbers from zero to a thousand.</p>
         <button onClick={onUpgrade} style={{width:"100%",padding:"16px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+D}}>See Pro</button>
       </div>
     </div>
@@ -6174,8 +6174,8 @@ function KalkulagailuaScreen(props){
         <div style={{padding:"14px",display:"flex",flexDirection:"column",gap:10}}>
           <div style={{backgroundColor:"#fff",borderRadius:18,padding:"14px",boxShadow:"0 1px 4px rgba(0,0,0,0.07)"}}>
             <p style={{margin:"0 0 6px",fontSize:12,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>How it works</p>
-            <p style={{margin:0,fontSize:13,color:"#3A3A3C",lineHeight:1.5}}>{mode==="read"?"Read the sum in Basque, then pick the answer in digits.":"Work out the sum, then pick the answer written as a Basque number."} {KALK_ROUNDS} sums and {KALK_LIVES} lives. Finish a level to open the next. Numbers you miss come back in later rounds.</p>
-            <p style={{margin:"8px 0 0",fontSize:12,color:"#636366",lineHeight:1.5}}>+ is gehi, − is ken, × is bider, ÷ is zati, and = is berdin.</p>
+            <p style={{margin:0,fontSize:13,color:"#555",lineHeight:1.5}}>{mode==="read"?"Read the sum in Basque, then pick the answer in digits.":"Work out the sum, then pick the answer written as a Basque number."} {KALK_ROUNDS} sums and {KALK_LIVES} lives. Finish a level to open the next. Numbers you miss come back in later rounds.</p>
+            <p style={{margin:"8px 0 0",fontSize:12,color:"#8E8E93",lineHeight:1.5}}>+ is gehi, − is ken, × is bider, ÷ is zati, and = is berdin.</p>
           </div>
           <div style={{backgroundColor:"#fff",borderRadius:18,overflow:"hidden",boxShadow:"0 1px 4px rgba(0,0,0,0.07)"}}>
             <p style={{margin:0,padding:"12px 14px 8px",fontSize:12,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>Mode</p>
@@ -6195,7 +6195,7 @@ function KalkulagailuaScreen(props){
               return(
                 <button key={L.key} disabled={!open} onClick={function(){if(open)setLvlIdx(i);}} aria-label={"Level "+(i+1)+", answers "+L.label+(open?"":", locked")}
                   style={{width:"100%",display:"flex",alignItems:"center",gap:12,padding:"12px 14px",border:"none",borderTop:"1px solid #F2F2F7",backgroundColor:act?BG:"#fff",cursor:open?"pointer":"default",fontFamily:"inherit",textAlign:"left",opacity:open?1:0.55}}>
-                  <span style={{width:30,height:30,borderRadius:10,backgroundColor:act?C:"#F2F2F7",color:act?"#fff":"#636366",fontWeight:900,fontSize:14,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{open?(i+1):"🔒"}</span>
+                  <span style={{width:30,height:30,borderRadius:10,backgroundColor:act?C:"#F2F2F7",color:act?"#fff":"#8E8E93",fontWeight:900,fontSize:14,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{open?(i+1):"🔒"}</span>
                   <div style={{flex:1,minWidth:0}}>
                     <p style={{margin:0,fontSize:14,fontWeight:900,color:act?C:"#1A1A1A"}}>Answers {L.label}</p>
                     <p style={{margin:"1px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600}}>{open?L.sub:"Finish "+KALK_LEVELS[i-1].label+" first"}</p>
@@ -6219,7 +6219,7 @@ function KalkulagailuaScreen(props){
         {header(KALK_INTRO[lv.key].title,"Before level "+(lvlIdx+1)+", answers "+lv.label,function(){setPhase("menu");},"Back",null)}
         <div style={{padding:"14px",display:"flex",flexDirection:"column",gap:10}}>
           <div style={{backgroundColor:"#fff",borderRadius:18,padding:"14px 16px",boxShadow:"0 1px 4px rgba(0,0,0,0.07)"}}>
-            {KALK_INTRO[lv.key].lines.map(function(t,i){return <p key={i} style={{margin:i?"10px 0 0":0,fontSize:14,color:"#3A3A3C",lineHeight:1.55}}>{t}</p>;})}
+            {KALK_INTRO[lv.key].lines.map(function(t,i){return <p key={i} style={{margin:i?"10px 0 0":0,fontSize:14,color:"#555",lineHeight:1.55}}>{t}</p>;})}
           </div>
           <div style={{backgroundColor:"#fff",borderRadius:18,overflow:"hidden",boxShadow:"0 1px 4px rgba(0,0,0,0.07)"}}>
             {KALK_INTRO[lv.key].rows.map(function(n,i){return(
@@ -6272,7 +6272,7 @@ function KalkulagailuaScreen(props){
                 Writing, that is the answer. Reading, it is the numbers in the
                 sum, since misreading one of them is how the answer went wrong. */}
             {sel!==null&&sel!==q.c&&(mode==="read"?[q.a,q.b]:[q.c]).filter(function(n,i,arr){return kalkParts(n).length>0&&arr.indexOf(n)===i;}).map(function(n){return(
-              <p key={n} style={{margin:"10px 0 0",padding:"10px 12px",borderRadius:14,backgroundColor:BG,fontSize:13,fontWeight:700,color:"#3A3A3C",lineHeight:1.5}}>
+              <p key={n} style={{margin:"10px 0 0",padding:"10px 12px",borderRadius:14,backgroundColor:BG,fontSize:13,fontWeight:700,color:"#555",lineHeight:1.5}}>
                 <span style={{fontWeight:900,color:D}}>{euNumber(n)}</span> is {kalkParts(n).map(function(pt){return pt.w+" ("+pt.v+")";}).join(" + ")}
               </p>
             );})}
@@ -6549,7 +6549,7 @@ function KoloreakScreen(props){
     {/* ── START SCREEN ── */}
     {(!active&&!won)&&(
       <div>
-      <div data-hdr="1" style={{background:"linear-gradient(160deg,#4C1D95,#6D28D9,#7C3AED)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:0}}>
+      <div data-hdr="1" style={{background:"linear-gradient(160deg,#4C1D95,#7C3AED)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:0}}>
         <div style={{display:"flex",alignItems:"center",gap:10,paddingBottom:16}}>
           <button aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>←</button>
           <div style={{flex:1}}>
@@ -7164,7 +7164,7 @@ function ArbolaScreen(props){
   // ── Menu screen ──
   if(!family){return(
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
-      <div data-hdr="1" style={{background:"linear-gradient(160deg,#134E4A,#0D9488,#14B8A6)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
+      <div data-hdr="1" style={{background:"linear-gradient(160deg,#134E4A,#0D9488)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:4}}>
           <button aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
           <div style={{flex:1}}>
@@ -9380,7 +9380,7 @@ function MenuScreen(props){
 
   return(
   <div style={{minHeight:"100vh",backgroundColor:"#F2F2F7"}}>
-    <div data-hdr="1" style={{background:"linear-gradient(135deg,#0E7A40,#19A85A)",padding:"calc(var(--sat) + 10px) 16px 18px"}}>
+    <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",padding:"calc(var(--sat) + 10px) 16px 18px"}}>
       <button aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:10}}>←</button>
       <p style={{margin:0,fontSize:22,fontWeight:900,color:"#fff",letterSpacing:-0.4}}>Menu</p>
     </div>
@@ -9428,7 +9428,7 @@ function FeedbackScreen(props){
   ];
   return(
   <div style={{minHeight:"100vh",backgroundColor:"#F2F2F7"}}>
-    <div data-hdr="1" style={{background:"linear-gradient(135deg,#0E7A40,#19A85A)",padding:"calc(var(--sat) + 10px) 16px 18px"}}>
+    <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",padding:"calc(var(--sat) + 10px) 16px 18px"}}>
       <button aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:10}}>←</button>
       <p style={{margin:0,fontSize:22,fontWeight:900,color:"#fff",letterSpacing:-0.4}}>Tell me</p>
       <p style={{margin:"3px 0 0",fontSize:13,color:"rgba(255,255,255,0.85)",fontWeight:600}}>This app is made by one person</p>
