@@ -175,7 +175,7 @@ var STORE=(function(){
 })();
 // Load mute preference at startup (after storage polyfill is guaranteed)
 try{STORE.get("sfx_on").then(function(r){if(r&&r.value==="0")_SFX_ON=false;}).catch(function(){});}catch(e){}
-const STYLE=document.createElement("style");STYLE.textContent=":root{--sat:env(safe-area-inset-top,44px);--shell:420px;--shell-wide:480px;--bleed-ofs:0px;}@media (min-width:768px){:root{--shell:620px;--shell-wide:620px;--bleed-ofs:calc(50vw - 50%);}}html,body{overflow-x:hidden;}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url('fonts/Nunito.woff2') format('woff2');}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}body{margin:0;background:#F6F6F6;font-family:Nunito,-apple-system,BlinkMacSystemFont,'SF Pro Rounded',sans-serif;}input,textarea{font-size:16px!important;}@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}@keyframes popIn{0%{transform:scale(0.5);opacity:0;}70%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}@keyframes slideUp{0%{transform:translateY(12px);opacity:0;}100%{transform:translateY(0);opacity:1;}}@keyframes fadeIn{0%{opacity:0;transform:translateY(6px);}100%{opacity:1;transform:translateY(0);}}button:active{transform:scale(0.97)!important;opacity:0.9!important;}@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}@keyframes cardIn{from{opacity:0;transform:scale(0.85) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes waitingPulse{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,0.4)}50%{box-shadow:0 0 0 6px rgba(249,115,22,0)}}@keyframes waitingDot{0%,100%{opacity:1}50%{opacity:0.3}}@keyframes correctPop{0%{transform:scale(0.7);opacity:0}50%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}@keyframes badgeBounce{0%{transform:scale(0) rotate(-12deg);opacity:0}60%{transform:scale(1.2) rotate(4deg)}100%{transform:scale(1) rotate(0);opacity:1}}@keyframes correctGlow{0%{box-shadow:0 0 0 0 rgba(25,168,90,0)}40%{box-shadow:0 0 0 5px rgba(25,168,90,0.18)}100%{box-shadow:0 0 0 0 rgba(25,168,90,0)}}@keyframes wrongGlow{0%{box-shadow:0 0 0 0 rgba(239,68,68,0)}40%{box-shadow:0 0 0 5px rgba(239,68,68,0.18)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}@keyframes streakPop{0%{transform:scale(0) translateY(8px);opacity:0}55%{transform:scale(1.25) translateY(0)}100%{transform:scale(1);opacity:1}}.hscroll{scrollbar-width:none;-ms-overflow-style:none;}.hscroll::-webkit-scrollbar{display:none;height:0;width:0;}@keyframes riseSoft{0%{transform:translateY(8px);opacity:0}100%{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}}@keyframes risePop{0%{transform:translateY(14px) scale(0.9);opacity:0}60%{transform:translateY(-3px) scale(1.04)}100%{transform:translateY(0) scale(1);opacity:1}}@keyframes sparkle{0%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1.3) rotate(180deg);opacity:1}100%{transform:scale(0) rotate(360deg);opacity:0}}@keyframes lauburuArm{0%{opacity:0;transform:rotate(-115deg) scale(0.28)}55%{opacity:1}100%{opacity:1;transform:rotate(0deg) scale(1)}}";var VP=document.querySelector('meta[name=viewport]');if(VP)VP.content="width=device-width,initial-scale=1,viewport-fit=cover";else{var VM=document.createElement("meta");VM.name="viewport";VM.content="width=device-width,initial-scale=1,viewport-fit=cover";document.head.appendChild(VM);};document.head.appendChild(STYLE);
+const STYLE=document.createElement("style");STYLE.textContent=":root{--sat:env(safe-area-inset-top,44px);--shell:420px;--shell-wide:480px;--bleed-ofs:0px;}@media (min-width:768px){:root{--shell:620px;--shell-wide:620px;--bleed-ofs:calc(50vw - 50%);}}html,body{overflow-x:hidden;}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url('fonts/Nunito.woff2') format('woff2');}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}body{margin:0;background:#F6F6F6;font-family:Nunito,-apple-system,BlinkMacSystemFont,'SF Pro Rounded',sans-serif;}input,textarea{font-size:16px!important;}@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}@keyframes popIn{0%{transform:scale(0.5);opacity:0;}70%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}@keyframes slideUp{0%{transform:translateY(12px);opacity:0;}100%{transform:translateY(0);opacity:1;}}@keyframes fadeIn{0%{opacity:0;transform:translateY(6px);}100%{opacity:1;transform:translateY(0);}}button:active{transform:scale(0.97)!important;opacity:0.9!important;}@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}@keyframes cardIn{from{opacity:0;transform:scale(0.85) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes waitingPulse{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,0.4)}50%{box-shadow:0 0 0 6px rgba(249,115,22,0)}}@keyframes waitingDot{0%,100%{opacity:1}50%{opacity:0.3}}@keyframes correctPop{0%{transform:scale(0.7);opacity:0}50%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}@keyframes badgeBounce{0%{transform:scale(0) rotate(-12deg);opacity:0}60%{transform:scale(1.2) rotate(4deg)}100%{transform:scale(1) rotate(0);opacity:1}}@keyframes correctGlow{0%{box-shadow:0 0 0 0 rgba(25,168,90,0)}40%{box-shadow:0 0 0 5px rgba(25,168,90,0.18)}100%{box-shadow:0 0 0 0 rgba(25,168,90,0)}}@keyframes wrongGlow{0%{box-shadow:0 0 0 0 rgba(239,68,68,0)}40%{box-shadow:0 0 0 5px rgba(239,68,68,0.18)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}@keyframes streakPop{0%{transform:scale(0) translateY(8px);opacity:0}55%{transform:scale(1.25) translateY(0)}100%{transform:scale(1);opacity:1}}.hit44::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);}.hit44{position:relative;}.hscroll{scrollbar-width:none;-ms-overflow-style:none;}.hscroll::-webkit-scrollbar{display:none;height:0;width:0;}@keyframes riseSoft{0%{transform:translateY(8px);opacity:0}100%{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}}@keyframes risePop{0%{transform:translateY(14px) scale(0.9);opacity:0}60%{transform:translateY(-3px) scale(1.04)}100%{transform:translateY(0) scale(1);opacity:1}}@keyframes sparkle{0%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1.3) rotate(180deg);opacity:1}100%{transform:scale(0) rotate(360deg);opacity:0}}@keyframes lauburuArm{0%{opacity:0;transform:rotate(-115deg) scale(0.28)}55%{opacity:1}100%{opacity:1;transform:rotate(0deg) scale(1)}}";var VP=document.querySelector('meta[name=viewport]');if(VP)VP.content="width=device-width,initial-scale=1,viewport-fit=cover";else{var VM=document.createElement("meta");VM.name="viewport";VM.content="width=device-width,initial-scale=1,viewport-fit=cover";document.head.appendChild(VM);};document.head.appendChild(STYLE);
 const VERSION="1.10.0";
 // RevenueCat: paste the PUBLIC Apple API key (starts with appl_) from
 // app.revenuecat.com > API Keys. Purchases stay disabled until it is set.
@@ -2498,7 +2498,7 @@ function QuizScreen(props){
 
     {/* ── Header ── */}
     <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,paddingTop:56,paddingLeft:14,paddingRight:14,paddingBottom:12,backgroundColor:"#fff",flexShrink:0}}>
-      <button style={{background:"#F2F2F7",border:"none",color:"#555",fontSize:15,cursor:"pointer",padding:0,fontFamily:"inherit",width:34,height:34,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}} onClick={function(){if(idx>0||latest.current.length>0)setConfirmExit(true);else onExit();}}>✕</button>
+      <button className="hit44" style={{background:"#F2F2F7",border:"none",color:"#555",fontSize:15,cursor:"pointer",padding:0,fontFamily:"inherit",width:34,height:34,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}} onClick={function(){if(idx>0||latest.current.length>0)setConfirmExit(true);else onExit();}}>✕</button>
       <div style={{flex:1,display:"flex",flexDirection:"column",gap:4}}>
         <div role="progressbar" aria-label="Quiz progress" aria-valuenow={idx+1} aria-valuemin={1} aria-valuemax={questions.length} aria-valuetext={"Question "+(idx+1)+" of "+questions.length} style={{height:6,backgroundColor:"#E8E8E8",borderRadius:3,overflow:"hidden"}}>
           <div style={{height:"100%",borderRadius:3,background:"linear-gradient(90deg,"+ld+","+lc+")",width:(((idx+(result?1:0))/questions.length)*100)+"%",transition:"width 0.5s cubic-bezier(0.34,1.56,0.64,1)"}}/>
@@ -2947,7 +2947,7 @@ function BrowseScreen(props){
         <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:14}}>
           {/* The visible circle and pill keep their size; the buttons around them
               are 44px tall so they meet Apple's minimum tap size. */}
-          <button aria-label="Back" style={{background:"none",border:"none",width:44,height:44,margin:-5,padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}} onClick={onBack}><span style={{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>←</span></button>
+          <button className="hit44" aria-label="Back" style={{background:"none",border:"none",width:44,height:44,margin:-5,padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}} onClick={onBack}><span style={{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>←</span></button>
           <h1 style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",flex:1,letterSpacing:-0.3}}>Browse</h1>
           <button aria-label={sortBy==="az"?"Sorted A to Z. Sort due words first":"Due words first. Sort A to Z"} onClick={function(){setSortBy(function(s){return s==="az"?"status":"az";});}} style={{background:"none",border:"none",height:44,margin:"-10px 0",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center"}}>
             <span style={{background:"rgba(255,255,255,0.2)",borderRadius:20,padding:"5px 12px",fontSize:11,fontWeight:700,color:"#fff"}}>{sortBy==="az"?"A-Z":"Due first"}</span>
@@ -3419,7 +3419,7 @@ function PairsScreen(props){
       {/* ── Header ── */}
       <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,background:"linear-gradient(160deg,#0E7A40,#19A85A)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:14}}>
         {/* An arrow to go back to the games, a cross to quit a round partway. */}
-        <button aria-label={(started&&!won&&!failed)?"Close":"Back"} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{(started&&!won&&!failed)?"✕":"←"}</button>
+        <button className="hit44" aria-label={(started&&!won&&!failed)?"Close":"Back"} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{(started&&!won&&!failed)?"✕":"←"}</button>
         <div style={{flex:1}}>
           <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Memory Pairs</p>
           <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.75)",fontWeight:600,textTransform:"capitalize"}}>
@@ -3429,13 +3429,13 @@ function PairsScreen(props){
         <div style={{display:"flex",gap:5,alignItems:"center"}}>
           <div style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid transparent"}}>
             <p style={{margin:0,fontSize:15,fontWeight:900,color:"#fff",lineHeight:1}}>{moves}</p>
-            <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.75)",fontWeight:700}}>MOVES</p>
+            <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.75)",fontWeight:700}}>MOVES</p>
           </div>
           <div style={{backgroundColor:timerDanger?"#FEF2F2":started?"#EDFAF3":"rgba(255,255,255,0.15)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid "+(timerDanger?"#FCA5A5":started?"#BBF7D0":"transparent"),transition:"all 0.3s"}}>
             <p style={{margin:0,fontSize:15,fontWeight:900,color:timerDanger?"#EF4444":started?"#0E7A40":"rgba(255,255,255,0.7)",lineHeight:1,animation:timerDanger?"waitingDot 0.5s ease-in-out infinite":"none"}}>{started?timeStr:(isTimed?sizeCfg.timedSecs+"s":"--")}</p>
-            <p style={{margin:0,fontSize:8,color:(timerDanger||started)?"#6B7280":"rgba(255,255,255,0.75)",fontWeight:700}}>{isTimed?"LEFT":"TIME"}</p>
+            <p style={{margin:0,fontSize:10,color:(timerDanger||started)?"#6B7280":"rgba(255,255,255,0.75)",fontWeight:700}}>{isTimed?"LEFT":"TIME"}</p>
           </div>
-          <button aria-label="Settings" onClick={openSettings} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",fontSize:15}}>⚙️</button>
+          <button className="hit44" aria-label="Settings" onClick={openSettings} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",fontSize:15}}>⚙️</button>
         </div>
       </div>
 
@@ -3459,7 +3459,7 @@ function PairsScreen(props){
             var active=t===topic;var isFree=true;// depth-gate: games run on A1, all topics free
             return(
               <button key={t} disabled={started} data-active={active?"true":"false"} onClick={function(){if(started)return;if(!isFree){onUpgrade();return;}setTopic(t);}}
-                style={{flexShrink:0,fontSize:11,padding:"4px 11px",borderRadius:20,border:"1.5px solid "+(active?"#19A85A":"#E8E8E8"),backgroundColor:active?"#19A85A":"#fff",color:active?"#fff":isFree?"#555":"#CCC",cursor:"pointer",fontWeight:700,fontFamily:"inherit",transition:"all 0.15s"}}>
+                style={{flexShrink:0,fontSize:12,padding:"9px 13px",borderRadius:20,border:"1.5px solid "+(active?"#19A85A":"#E8E8E8"),backgroundColor:active?"#19A85A":"#fff",color:active?"#fff":isFree?"#555":"#CCC",cursor:"pointer",fontWeight:700,fontFamily:"inherit",transition:"all 0.15s"}}>
                 {!isFree?"🔒 ":""}{t.charAt(0).toUpperCase()+t.slice(1)}
               </button>
             );
@@ -3528,7 +3528,7 @@ function PairsScreen(props){
                 {show?(
                   <div style={{textAlign:"center",width:"100%",padding:sizeCfg.pairs<=6?"0 4px":"0 1px"}}>
                     <FitText text={card.text} max={fzMax} min={FZ_MIN} color={isMatched?"#19A85A":isMismatched?"#EF4444":"#1A1A1A"}/>
-                    <div style={{marginTop:3,fontSize:8,fontWeight:900,letterSpacing:0.5,color:isMatched?"#19A85A":isMismatched?"#EF4444":card.type==='basque'?"#19A85A":"#8E8E93",backgroundColor:isMatched?"rgba(25,168,90,0.12)":isMismatched?"rgba(239,68,68,0.1)":card.type==='basque'?"#EDFAF3":"#E8E8E8",borderRadius:5,padding:"2px 5px",display:"inline-block"}}>{card.type==='basque'?'BASQUE':'ENGLISH'}</div>
+                    <div style={{marginTop:3,fontSize:9,fontWeight:900,letterSpacing:0.5,color:isMatched?"#19A85A":isMismatched?"#EF4444":card.type==='basque'?"#19A85A":"#8E8E93",backgroundColor:isMatched?"rgba(25,168,90,0.12)":isMismatched?"rgba(239,68,68,0.1)":card.type==='basque'?"#EDFAF3":"#E8E8E8",borderRadius:5,padding:"2px 5px",display:"inline-block"}}>{card.type==='basque'?'BASQUE':'ENGLISH'}</div>
                   </div>
                 ):(
                   <p style={{margin:0,fontSize:sizeCfg.pairs<=4?36:sizeCfg.pairs<=6?28:22,fontWeight:900,color:"rgba(255,255,255,0.4)",position:"relative",zIndex:1}}>?</p>
@@ -3550,7 +3550,7 @@ function PairsScreen(props){
             </div>
             <span style={{fontSize:11,fontWeight:700,color:"#8E8E93"}}>{matched.length}/{pairCount}</span>
           </div>
-          <button onClick={function(){buildGame();}} style={{fontSize:12,color:"#8E8E93",fontWeight:700,background:"none",border:"1.5px solid "+("#D1D1D6"),borderRadius:20,padding:"5px 14px",cursor:"pointer",fontFamily:"inherit"}}>Shuffle ↺</button>
+          <button onClick={function(){buildGame();}} style={{fontSize:12,color:"#8E8E93",fontWeight:700,background:"none",border:"1.5px solid "+("#D1D1D6"),borderRadius:20,padding:"10px 16px",cursor:"pointer",fontFamily:"inherit"}}>Shuffle ↺</button>
         </div>
       </div>
 
@@ -3628,13 +3628,13 @@ function PairsScreen(props){
                   style={{flex:1,padding:"12px 8px",borderRadius:14,border:"2px solid "+(mode==='classic'?"#19A85A":"#E8E8E8"),backgroundColor:mode==='classic'?"#EDFAF3":"#F2F2F7",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
                   <p style={{margin:0,fontSize:18}}>🃏</p>
                   <p style={{margin:"4px 0 0",fontSize:12,fontWeight:900,color:mode==='classic'?"#19A85A":"#555"}}>Classic</p>
-                  <p style={{margin:"1px 0 0",fontSize:9,color:"#8E8E93"}}>No time limit</p>
+                  <p style={{margin:"1px 0 0",fontSize:10,color:"#8E8E93"}}>No time limit</p>
                 </button>
                 <button onClick={function(){setMode('timed');closeSettings();}}
                   style={{flex:1,padding:"12px 8px",borderRadius:14,border:"2px solid "+(mode==='timed'?"#EF4444":"#E8E8E8"),backgroundColor:mode==='timed'?"#FEF2F2":"#F2F2F7",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
                   <p style={{margin:0,fontSize:18}}>⏱️</p>
                   <p style={{margin:"4px 0 0",fontSize:12,fontWeight:900,color:mode==='timed'?"#EF4444":"#555"}}>Timed</p>
-                  <p style={{margin:"1px 0 0",fontSize:9,color:"#8E8E93"}}>Race the clock</p>
+                  <p style={{margin:"1px 0 0",fontSize:10,color:"#8E8E93"}}>Race the clock</p>
                 </button>
               </div>
               <p style={{margin:"0 0 10px",fontSize:16,fontWeight:900,color:"#1A1A1A"}}>Difficulty</p>
@@ -3644,7 +3644,7 @@ function PairsScreen(props){
                     style={{flex:1,padding:"14px 8px",borderRadius:16,border:"2px solid "+(act?"#19A85A":"#E8E8E8"),backgroundColor:act?"#EDFAF3":"#F2F2F7",cursor:"pointer",fontFamily:"inherit",textAlign:"center",transition:"all 0.15s"}}>
                     <p style={{margin:0,fontSize:20,fontWeight:900,color:act?"#19A85A":"#1A1A1A"}}>{s.pairs}</p>
                     <p style={{margin:"2px 0 0",fontSize:11,color:act?"#19A85A":"#8E8E93",fontWeight:700}}>{s.label}</p>
-                    <p style={{margin:"1px 0 0",fontSize:9,color:"#C7C7CC",fontWeight:600}}>{isTimed?s.timedSecs+"s limit":"pairs"}</p>
+                    <p style={{margin:"1px 0 0",fontSize:10,color:"#C7C7CC",fontWeight:600}}>{isTimed?s.timedSecs+"s limit":"pairs"}</p>
                   </button>
                 );})}
               </div>
@@ -3739,7 +3739,7 @@ function GamesScreen(props){
       {/* Header */}
       <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:12}}>
-          <button aria-label="Back" onClick={onBack} style={{background:"none",border:"none",width:44,height:44,margin:-5,padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><span style={{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>←</span></button>
+          <button className="hit44" aria-label="Back" onClick={onBack} style={{background:"none",border:"none",width:44,height:44,margin:-5,padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><span style={{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>←</span></button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Games</p>
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.55)",fontWeight:600}}>Learn Basque through play</p>
@@ -4007,7 +4007,7 @@ function TapScreen(props){
       {/* ── Header ── */}
       <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,background:"linear-gradient(160deg,#C2510E,#F97316)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:14}}>
         {/* An arrow to go back to the games, a cross to quit a round partway. */}
-        <button aria-label={active?"Close":"Back"} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{active?"✕":"←"}</button>
+        <button className="hit44" aria-label={active?"Close":"Back"} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{active?"✕":"←"}</button>
         <div style={{flex:1}}>
           {/* The header is the game's own color in both states, like the
               other games, and the title and topic stay readable through a
@@ -4019,13 +4019,13 @@ function TapScreen(props){
           {active&&(
             <div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid rgba(255,255,255,0.3)"}}>
               <p style={{margin:0,fontSize:15,fontWeight:900,color:"#fff",lineHeight:1}}>{score}</p>
-              <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.75)",fontWeight:700}}>PTS</p>
+              <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.75)",fontWeight:700}}>PTS</p>
             </div>
           )}
           {/* Locked during a round. Flipping it on a live question showed the
               Basque answer as the prompt, with the English just read among
               the cards. */}
-          <button disabled={active} aria-label="Switch direction" onClick={function(){if(active)return;setDir(function(d){return d==='en'?'eu':'en';});}} style={{fontSize:10,fontWeight:800,color:"#fff",backgroundColor:"rgba(255,255,255,0.15)",border:"1px solid rgba(255,255,255,0.3)",borderRadius:16,padding:"4px 10px",cursor:active?"default":"pointer",fontFamily:"inherit",opacity:active?0.45:1}}>
+          <button className="hit44" disabled={active} aria-label="Switch direction" onClick={function(){if(active)return;setDir(function(d){return d==='en'?'eu':'en';});}} style={{fontSize:10,fontWeight:800,color:"#fff",backgroundColor:"rgba(255,255,255,0.15)",border:"1px solid rgba(255,255,255,0.3)",borderRadius:16,padding:"4px 10px",cursor:active?"default":"pointer",fontFamily:"inherit",opacity:active?0.45:1}}>
             {dir==='en'?"EN→EU":"EU→EN"}
           </button>
         </div>
@@ -4038,7 +4038,7 @@ function TapScreen(props){
             {TOPICS_LIST.map(function(t){
               var act=t===topic;var free=true;// depth-gate: games run on A1, all topics free
               return(<button key={t} onClick={function(){if(!free){onUpgrade();return;}setTopic(t);setWon(false);clearInterval(timerRef.current);}}
-                style={{flexShrink:0,fontSize:11,padding:"4px 11px",borderRadius:20,border:"1.5px solid "+(act?"#F97316":"#E8E8E8"),backgroundColor:act?"#F97316":"#fff",color:act?"#fff":free?"#555":"#CCC",cursor:"pointer",fontWeight:700,fontFamily:"inherit",transition:"all 0.15s"}}>
+                style={{flexShrink:0,fontSize:12,padding:"9px 13px",borderRadius:20,border:"1.5px solid "+(act?"#F97316":"#E8E8E8"),backgroundColor:act?"#F97316":"#fff",color:act?"#fff":free?"#555":"#CCC",cursor:"pointer",fontWeight:700,fontFamily:"inherit",transition:"all 0.15s"}}>
                 {!free?"🔒 ":""}{t.charAt(0).toUpperCase()+t.slice(1)}
               </button>);
             })}
@@ -4047,7 +4047,7 @@ function TapScreen(props){
             {DIFFICULTIES.map(function(d){
               var act=d.key===diff;
               return(<button key={d.key} onClick={function(){setDiff(d.key);setWon(false);clearInterval(timerRef.current);}}
-                style={{fontSize:11,padding:"3px 10px",borderRadius:20,border:"1.5px solid "+(act?d.color:"#E8E8E8"),backgroundColor:act?d.color:"#F2F2F7",color:act?"#fff":"#8E8E93",cursor:"pointer",fontWeight:800,fontFamily:"inherit",transition:"all 0.15s"}}>
+                style={{fontSize:12,padding:"9px 13px",borderRadius:20,border:"1.5px solid "+(act?d.color:"#E8E8E8"),backgroundColor:act?d.color:"#F2F2F7",color:act?"#fff":"#8E8E93",cursor:"pointer",fontWeight:800,fontFamily:"inherit",transition:"all 0.15s"}}>
                 {d.label} {d.secs}s
               </button>);
             })}
@@ -4136,8 +4136,8 @@ function TapScreen(props){
                   <button key={word.id} onClick={function(){pick(word);}}
                     style={{padding:"18px 12px",borderRadius:18,border:"1.5px solid "+border,backgroundColor:bg,cursor:showResult?"default":"pointer",fontFamily:"inherit",textAlign:"center",transition:"all 0.18s cubic-bezier(0.34,1.56,0.64,1)",transform:sc,minHeight:72,boxShadow:!showResult?"0 2px 8px rgba(0,0,0,0.06)":isCorrectOpt?"0 0 20px rgba(34,197,94,0.4)":isPicked?"0 0 20px rgba(239,68,68,0.3)":"none"}}>
                     <p style={{margin:0,fontSize:displayText.length>14?11:displayText.length>9?13:16,fontWeight:900,color:textColor,lineHeight:1.3,wordBreak:"break-word"}}>{displayText}</p>
-                    {isCorrectOpt&&showResult&&!isPicked&&<p style={{margin:"4px 0 0",fontSize:9,color:"rgba(255,255,255,0.7)",fontWeight:800}}>✓ CORRECT</p>}
-                    {isTimeout&&isCorrectOpt&&<p style={{margin:"4px 0 0",fontSize:9,color:"rgba(255,255,255,0.7)",fontWeight:800}}>✓ WAS THIS</p>}
+                    {isCorrectOpt&&showResult&&!isPicked&&<p style={{margin:"4px 0 0",fontSize:10,color:"rgba(255,255,255,0.7)",fontWeight:800}}>✓ CORRECT</p>}
+                    {isTimeout&&isCorrectOpt&&<p style={{margin:"4px 0 0",fontSize:10,color:"rgba(255,255,255,0.7)",fontWeight:800}}>✓ WAS THIS</p>}
                   </button>
                 );
               })}
@@ -4172,7 +4172,7 @@ function TapScreen(props){
                 {[{v:score,l:"Points",c:"#F97316"},{v:correct+"/"+ROUNDS,l:"Correct",c:"#1A1A1A"},{v:Math.round(correct/ROUNDS*100)+"%",l:"Accuracy",c:"#19A85A"},{v:best,l:"Best",c:"#8E8E93"}].map(function(s){return(
                   <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"10px 6px"}}>
                     <p style={{margin:0,fontSize:18,fontWeight:900,color:s.c,lineHeight:1}}>{s.v}</p>
-                    <p style={{margin:"3px 0 0",fontSize:9,color:"#8E8E93",fontWeight:700}}>{s.l}</p>
+                    <p style={{margin:"3px 0 0",fontSize:10,color:"#8E8E93",fontWeight:700}}>{s.l}</p>
                   </div>
                 );})}
               </div>
@@ -4268,7 +4268,7 @@ function BasqueKitchenScreen(props){
       {instruction:"Add ripe tomatoes",keyword:"tomatea",hint:"Cooked down until soft"},
       {instruction:"Season with salt",keyword:"gatz",hint:"Taste as you go"},
     ]},
-    {key:"ensalada_vasca",name:"Entsalada",emoji:"🥗",desc:"Lettuce, tomato and a good oil",color:"#16A34A",dark:"#14532D",bg:"#F0FDF4",stages:[
+    {key:"ensalada_vasca",name:"Entsalada",emoji:"🥗",desc:"Lettuce, tomato, and a good oil",color:"#16A34A",dark:"#14532D",bg:"#F0FDF4",stages:[
       {instruction:"Tear the lettuce",keyword:"letxuga",hint:"Use your hands, not a knife"},
       {instruction:"Slice the tomato",keyword:"tomatea",hint:"Ripe and red"},
       {instruction:"Grate the carrot",keyword:"azenarioa",hint:"Adds color and sweetness"},
@@ -4282,7 +4282,7 @@ function BasqueKitchenScreen(props){
       {instruction:"Serve with cheese",keyword:"gazta",hint:"Idiazabal, the Basque sheep's milk cheese"},
       {instruction:"The wider word for what is in the glass",keyword:"ardoa",hint:"Ardoa: wine. Txakolina is one kind, ardoa is all of them"},
     ]},
-    {key:"oilaskoa_piperradarekin",name:"Oilaskoa piperradarekin",emoji:"🍗",desc:"Chicken simmered in peppers, tomato and onion",color:"#DC2626",dark:"#991B1B",bg:"#FFF1F2",stages:[
+    {key:"oilaskoa_piperradarekin",name:"Oilaskoa piperradarekin",emoji:"🍗",desc:"Chicken simmered in peppers, tomato, and onion",color:"#DC2626",dark:"#991B1B",bg:"#FFF1F2",stages:[
       {instruction:"Brown the chicken pieces",keyword:"oilaskoa",hint:"Cut into pieces first"},
       {instruction:"Soften the onion",keyword:"tipula",hint:"The start of the sauce"},
       {instruction:"Add red and green peppers",keyword:"piperra",hint:"The sauce is a piperrada, and the pepper is what it is named for"},
@@ -4310,7 +4310,7 @@ function BasqueKitchenScreen(props){
       {instruction:"Pour in the beaten eggs",keyword:"arrautza",hint:"Two or three per person, stirred until just set"},
       {instruction:"Season with salt",keyword:"gatz",hint:"Taste first"},
     ]},
-    {key:"bakailao_ajoarriero",name:"Bakailao ajoarriero",emoji:"\u{1F372}",desc:"Salt cod with garlic, onion, peppers and tomato",color:"#B45309",dark:"#78350F",bg:"#FFFBEB",stages:[
+    {key:"bakailao_ajoarriero",name:"Bakailao ajoarriero",emoji:"\u{1F372}",desc:"Salt cod with garlic, onion, peppers, and tomato",color:"#B45309",dark:"#78350F",bg:"#FFFBEB",stages:[
       {instruction:"Flake the soaked salt cod",keyword:"bacalaoa",hint:"Soaked first, to take the salt out"},
       {instruction:"Fry the garlic gently",keyword:"baratxuria",hint:"It gives the dish its name: ajo is garlic in Spanish"},
       {instruction:"Soften the onion",keyword:"tipula",hint:"Slowly, until it is sweet"},
@@ -4427,7 +4427,7 @@ function BasqueKitchenScreen(props){
       {instruction:"Warm some milk in a wide cup",keyword:"katilua",hint:"The wide cup you dunk cookies into"},
       {instruction:"Name the snack you have just put together",keyword:"askaria",hint:"It comes between lunch and dinner"},
     ]},
-    {key:"gilda",name:"Gilda",emoji:"\u{1F362}",desc:"Olive, anchovy and pickled chili on a toothpick",color:"#4D7C0F",dark:"#365314",bg:"#F7FEE7",stages:[
+    {key:"gilda",name:"Gilda",emoji:"\u{1F362}",desc:"Olive, anchovy, and pickled chili on a toothpick",color:"#4D7C0F",dark:"#365314",bg:"#F7FEE7",stages:[
       {instruction:"Spear a green olive",keyword:"oliba",hint:"Small, green and salty"},
       {instruction:"Fold an anchovy around it",keyword:"antxoa",hint:"A small, salty fish"},
       {instruction:"Add a green chili, the kind from Ibarra",keyword:"pipermina",hint:"Pipermina: chili pepper"},
@@ -4868,7 +4868,7 @@ function BasqueKitchenScreen(props){
       {/* Warm kitchen header */}
       <div data-hdr="1" style={{background:"linear-gradient(160deg,#92400E,#C2510E)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:4}}>
-          <button aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
+          <button className="hit44" aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Basque Kitchen</p>
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.7)",fontWeight:600}}>Cook classic Basque dishes</p>
@@ -4876,7 +4876,7 @@ function BasqueKitchenScreen(props){
           {best>0&&(
             <div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"5px 11px",border:"1px solid rgba(255,255,255,0.3)",textAlign:"center"}}>
               <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{best}</p>
-              <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.7)",fontWeight:700}}>BEST</p>
+              <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.7)",fontWeight:700}}>BEST</p>
             </div>
           )}
         </div>
@@ -4912,7 +4912,7 @@ function BasqueKitchenScreen(props){
                 try{STORE.set('kitchen_level',L).catch(function(){});}catch(e){}
               }} style={{flex:1,padding:"7px 0 6px",borderRadius:12,border:on?"none":"1px solid #E5E5EA",backgroundColor:on?"#C2510E":"#fff",color:on?"#fff":"#1C1C1E",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
                 <p style={{margin:0,fontSize:13,fontWeight:900,lineHeight:1.1}}>{L==="all"?"All":L}</p>
-                <p style={{margin:"2px 0 0",fontSize:9,fontWeight:700,color:on?"rgba(255,255,255,0.8)":"#8E8E93"}}>{cooked}/{inL.length}</p>
+                <p style={{margin:"2px 0 0",fontSize:10,fontWeight:700,color:on?"rgba(255,255,255,0.8)":"#8E8E93"}}>{cooked}/{inL.length}</p>
               </button>
             );
           })}
@@ -4944,7 +4944,7 @@ function BasqueKitchenScreen(props){
                     <div style={{flex:1}}>
                       <div style={{display:"flex",alignItems:"center",gap:7}}>
                         <p style={{margin:0,fontSize:17,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>{d.name}</p>
-                        <span style={{fontSize:9,fontWeight:900,color:d.dark,backgroundColor:"rgba(255,255,255,0.9)",borderRadius:20,padding:"2px 7px",letterSpacing:0.3,flexShrink:0}}>{lvl}</span>
+                        <span style={{fontSize:10,fontWeight:900,color:d.dark,backgroundColor:"rgba(255,255,255,0.9)",borderRadius:20,padding:"2px 7px",letterSpacing:0.3,flexShrink:0}}>{lvl}</span>
                       </div>
                       <p style={{margin:"1px 0 0",fontSize:12,color:"rgba(255,255,255,0.75)",fontWeight:500,fontStyle:"italic"}}>{d.desc}</p>
                     </div>
@@ -4996,7 +4996,7 @@ function BasqueKitchenScreen(props){
         <div style={{position:"absolute",inset:0,opacity:0.06,backgroundImage:"radial-gradient(circle,#fff 1px,transparent 1px)",backgroundSize:"18px 18px",pointerEvents:"none"}}/>
         {/* Nav row */}
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:16,position:"relative"}}>
-          <button aria-label="Close" onClick={function(){setDish(null);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>✕</button>
+          <button className="hit44" aria-label="Close" onClick={function(){setDish(null);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>✕</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:16,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>{dish.emoji} {dish.name}</p>
             <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.6)",fontWeight:600,fontStyle:"italic"}}>{dish.desc}</p>
@@ -5005,7 +5005,7 @@ function BasqueKitchenScreen(props){
             {score>0&&(
               <div style={{backgroundColor:"rgba(255,255,255,0.22)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid rgba(255,255,255,0.3)"}}>
                 <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{score}</p>
-                <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.6)",fontWeight:700}}>PTS</p>
+                <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.6)",fontWeight:700}}>PTS</p>
               </div>
             )}
             {/* Lives */}
@@ -5111,7 +5111,7 @@ function BasqueKitchenScreen(props){
                 <span style={{fontSize:28,lineHeight:1}}>{getEmoji(word)}</span>
                 <p style={{margin:"6px 0 0",fontSize:(word.basque&&word.basque.length>10)?12:15,fontWeight:900,color:txtC,lineHeight:1.2,letterSpacing:-0.2,padding:"0 4px"}}>{word.basque}</p>
                 <p style={{margin:"2px 0 0",fontSize:11,color:subC,fontWeight:600,opacity:showResult?1:0,transition:"opacity 0.25s ease"}}>{word.english}</p>
-                {pron&&<p style={{margin:"3px 0 0",fontSize:9,fontWeight:700,color:"#19A85A",fontStyle:"italic",opacity:0.8}}>{correctWord.pronunciation}</p>}
+                {pron&&<p style={{margin:"3px 0 0",fontSize:10,fontWeight:700,color:"#19A85A",fontStyle:"italic",opacity:0.8}}>{correctWord.pronunciation}</p>}
                 {isPicked&&!isCorrectOpt&&showResult&&<span style={{fontSize:16,marginTop:2}}>✗</span>}
               </button>
             );
@@ -5239,7 +5239,7 @@ function OrduegiScreen(props){
       {instruction:"Two days ahead, and Basque has one short word for it",keyword:"etzi",hint:"Etzi: the day after tomorrow. Etzi joango naiz is I will go the day after tomorrow"},
       {instruction:"Two days behind, and there is a word for that too",keyword:"herenegun",hint:"Herenegun: the day before yesterday. Atzo is yesterday, herenegun is two days back"},
     ]},
-    {key:"eguna",name:"Eguna",emoji:"🌅",desc:"Morning, afternoon, night and now",color:"#EA580C",dark:"#9A3412",bg:"#FFF7ED",stages:[
+    {key:"eguna",name:"Eguna",emoji:"🌅",desc:"Morning, afternoon, night, and now",color:"#EA580C",dark:"#9A3412",bg:"#FFF7ED",stages:[
       {instruction:"The stretch before noon, when you get up",keyword:"goizean",hint:"Goizean: in the morning. Goizero is every morning, goiz jaiki is to get up early"},
       {instruction:"The stretch after the midday meal and before dark",keyword:"arratsaldean",hint:"Arratsaldean: in the afternoon. Arratsaldero is every afternoon"},
       {instruction:"The dark stretch between one day and the next",keyword:"gaua",hint:"Gaua: the night. Gauean is at night, gauerdia is midnight, literally night-half"},
@@ -5614,14 +5614,14 @@ function OrduegiScreen(props){
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
       <div data-hdr="1" style={{background:"linear-gradient(160deg,#0C4A6E,#0369A1)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:4}}>
-          <button aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
+          <button className="hit44" aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Ordutegi</p>
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:600}}>Numbers & time in real life</p>
           </div>
           {best>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"5px 11px",border:"1px solid rgba(255,255,255,0.3)",textAlign:"center"}}>
             <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{best}</p>
-            <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.65)",fontWeight:700}}>BEST</p>
+            <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.65)",fontWeight:700}}>BEST</p>
           </div>}
         </div>
         {/* The rules line stays up whatever the progress. It used to be
@@ -5692,7 +5692,7 @@ function OrduegiScreen(props){
       <div data-hdr="1" style={{background:"linear-gradient(160deg,"+DARK+" 0%,"+COLOR+" 100%)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 14px)",paddingRight:"calc(var(--bleed-ofs) + 14px)",paddingBottom:14,position:"relative",overflow:"hidden"}}>
         <div style={{position:"absolute",inset:0,opacity:0.05,backgroundImage:"radial-gradient(circle,#fff 1px,transparent 1px)",backgroundSize:"18px 18px",pointerEvents:"none"}}/>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:14,position:"relative"}}>
-          <button aria-label="Close" onClick={leaveScenario} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>✕</button>
+          <button className="hit44" aria-label="Close" onClick={leaveScenario} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>✕</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:15,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>{scenario.emoji} {scenario.name}</p>
             <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.6)",fontStyle:"italic"}}>{scenario.desc}</p>
@@ -5700,7 +5700,7 @@ function OrduegiScreen(props){
           <div style={{display:"flex",gap:4,alignItems:"center"}}>
             {score>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid rgba(255,255,255,0.3)"}}>
               <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{score}</p>
-              <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.6)",fontWeight:700}}>PTS</p>
+              <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.6)",fontWeight:700}}>PTS</p>
             </div>}
             <div style={{display:"flex",gap:1}}>
               {Array.from({length:LIVES}).map(function(_,i){return(
@@ -5810,7 +5810,7 @@ function OrduegiScreen(props){
                 {/* Basque word */}
                 <p style={{margin:"6px 0 0",fontSize:anyLong?13:16,fontWeight:900,color:txtC,lineHeight:1.2,letterSpacing:-0.2}}>{word.basque}</p>
                 {/* Held until the answer is in, as in the kitchen and Arbola. */}
-                <p style={{margin:"2px 0 0",fontSize:9,color:subC,fontWeight:600,opacity:showResult?1:0,transition:"opacity 0.25s ease"}}>{word.english}</p>
+                <p style={{margin:"2px 0 0",fontSize:10,color:subC,fontWeight:600,opacity:showResult?1:0,transition:"opacity 0.25s ease"}}>{word.english}</p>
                 {isCorrectOpt&&showResult&&sel&&<p style={{margin:"2px 0 0",fontSize:9,fontWeight:700,color:"#19A85A"}}>✓</p>}
                 {isPicked&&!isCorrectOpt&&showResult&&<p style={{margin:"2px 0 0",fontSize:9,fontWeight:700,color:"#EF4444"}}>✗</p>}
               </button>
@@ -6134,7 +6134,7 @@ function KalkulagailuaScreen(props){
   var header=function(title,sub,onClose,closeLabel,right){return(
     <div data-hdr="1" style={{background:"linear-gradient(160deg,"+D+","+C+")",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:16}}>
       <div style={{display:"flex",alignItems:"center",gap:10}}>
-        <button aria-label={closeLabel} onClick={onClose} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{closeLabel==="Back"?"←":"✕"}</button>
+        <button className="hit44" aria-label={closeLabel} onClick={onClose} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{closeLabel==="Back"?"←":"✕"}</button>
         <div style={{flex:1,minWidth:0}}>
           <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>{title}</p>
           <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:600}}>{sub}</p>
@@ -6235,7 +6235,7 @@ function KalkulagailuaScreen(props){
             </div>
             <div style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:12,padding:"4px 10px",textAlign:"center"}}>
               <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{Math.min(total+(sel===null?1:0),KALK_ROUNDS)}/{KALK_ROUNDS}</p>
-              <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.6)",fontWeight:700}}>SUM</p>
+              <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.6)",fontWeight:700}}>SUM</p>
             </div>
           </div>
         )}
@@ -6543,14 +6543,14 @@ function KoloreakScreen(props){
       <div>
       <div data-hdr="1" style={{background:"linear-gradient(160deg,#4C1D95,#7C3AED)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:0}}>
         <div style={{display:"flex",alignItems:"center",gap:10,paddingBottom:16}}>
-          <button aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>←</button>
+          <button className="hit44" aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>←</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Koloreak</p>
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)",fontWeight:600}}>Colors in Basque</p>
           </div>
           {best>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"5px 11px",border:"1px solid rgba(255,255,255,0.3)",textAlign:"center"}}>
             <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{best}</p>
-            <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.65)",fontWeight:700}}>BEST</p>
+            <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.65)",fontWeight:700}}>BEST</p>
           </div>}
         </div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(9,1fr)",gap:0,height:48,borderRadius:"12px 12px 0 0",overflow:"hidden",marginLeft:-16,marginRight:-16}}>
@@ -6599,12 +6599,12 @@ function KoloreakScreen(props){
             {[10,20,30].map(function(n){var act=rounds===n;return(
               <button key={n} onClick={function(){setRounds(n);}} style={{flex:1,padding:"9px",borderRadius:12,border:"2px solid "+(act?"#7C3AED":"#E8E8E8"),backgroundColor:act?"#F5F3FF":"#F2F2F7",cursor:"pointer",fontFamily:"inherit",textAlign:"center",transition:"all 0.12s"}}>
                 <p style={{margin:0,fontSize:14,fontWeight:900,color:act?"#7C3AED":"#555"}}>{n}</p>
-                <p style={{margin:0,fontSize:9,color:act?"#7C3AED":"#8E8E93",fontWeight:600}}>rounds</p>
+                <p style={{margin:0,fontSize:10,color:act?"#7C3AED":"#8E8E93",fontWeight:600}}>rounds</p>
               </button>
             );})}
           </div>
         </div>
-        <button onClick={start} style={{width:"100%",padding:"17px",borderRadius:18,border:"none",backgroundColor:"#7C3AED",color:"#fff",fontSize:17,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 5px 0 #4C1D95",letterSpacing:-0.3}}>Start: {rounds} rounds</button>
+        <button onClick={start} style={{width:"100%",padding:"17px",borderRadius:18,border:"none",backgroundColor:"#7C3AED",color:"#fff",fontSize:17,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 5px 0 #4C1D95",letterSpacing:-0.3}}>Start · {rounds} rounds</button>
       </div>
       </div>
     )}
@@ -6643,7 +6643,7 @@ function KoloreakScreen(props){
       <div>
       <div data-hdr="1" style={{background:"linear-gradient(135deg,#4C1D95,#7C3AED)",paddingTop:56,paddingLeft:14,paddingRight:14,paddingBottom:14}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:12}}>
-          <button aria-label="Close" onClick={function(){setActive(false);setWon(false);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>✕</button>
+          <button className="hit44" aria-label="Close" onClick={function(){setActive(false);setWon(false);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>✕</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff"}}>🎨 Koloreak</p>
             <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.6)"}}>{isSwatchMode?"See color, tap the word":"See word, tap the color"} · {level}</p>
@@ -6651,11 +6651,11 @@ function KoloreakScreen(props){
           <div style={{display:"flex",gap:5,alignItems:"center"}}>
             {score>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid rgba(255,255,255,0.3)"}}>
               <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{score}</p>
-              <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.6)",fontWeight:700}}>PTS</p>
+              <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.6)",fontWeight:700}}>PTS</p>
             </div>}
             <div style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:12,padding:"4px 10px",textAlign:"center"}}>
               <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{total+1}/{rounds}</p>
-              <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.6)",fontWeight:700}}>ROUND</p>
+              <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.6)",fontWeight:700}}>ROUND</p>
             </div>
           </div>
         </div>
@@ -6869,7 +6869,7 @@ function ArbolaScreen(props){
       {instruction:"What ended her parents' marriage",keyword:"dibortzioa",hint:"Dibortzioa: divorce. Dibortziatua is divorced"},
       {instruction:"Not just parents and children: aunts, uncles and cousins too",keyword:"familia_zabala",hint:"Familia zabala: extended family, familia + zabala (wide)"},
     ]},
-    {key:"garmendia",name:"Garmendia",emoji:"🏡",desc:"In-laws, heirs and the house that outlasts them",color:"#4F46E5",dark:"#3730A3",bg:"#EEF2FF",members:[
+    {key:"garmendia",name:"Garmendia",emoji:"🏡",desc:"In-laws, heirs, and the house that outlasts them",color:"#4F46E5",dark:"#3730A3",bg:"#EEF2FF",members:[
       {instruction:"The man who married their daughter",keyword:"suhia",hint:"Suhia: son-in-law. Suhi-errainak means sons- and daughters-in-law"},
       {instruction:"The woman who married their son",keyword:"erraina",hint:"Erraina: daughter-in-law. Errain is the root"},
       {instruction:"The house itself, handed down with its own name",keyword:"etxea_ondarea",hint:"Etxe-ondarea: family homestead, etxe (house) + ondarea (heritage)"},
@@ -7158,14 +7158,14 @@ function ArbolaScreen(props){
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
       <div data-hdr="1" style={{background:"linear-gradient(160deg,#134E4A,#0D9488)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:4}}>
-          <button aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
+          <button className="hit44" aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Arbola Familiarra</p>
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:600}}>Build your Basque family tree</p>
           </div>
           {best>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"5px 11px",border:"1px solid rgba(255,255,255,0.3)",textAlign:"center"}}>
             <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{best}</p>
-            <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.65)",fontWeight:700}}>BEST</p>
+            <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.65)",fontWeight:700}}>BEST</p>
           </div>}
         </div>
         {/* The rules line stays up whatever the progress. It used to be
@@ -7198,7 +7198,7 @@ function ArbolaScreen(props){
                 try{STORE.set('arbola_level',LV).catch(function(){});}catch(e){}
               }} style={{flex:1,padding:"7px 0 6px",borderRadius:12,border:on?"none":"1px solid #E5E5EA",backgroundColor:on?"#0D9488":"#fff",color:on?"#fff":"#1C1C1E",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
                 <p style={{margin:0,fontSize:13,fontWeight:900,lineHeight:1.1}}>{LV==="all"?"All":LV}</p>
-                <p style={{margin:"2px 0 0",fontSize:9,fontWeight:700,color:on?"rgba(255,255,255,0.8)":"#8E8E93"}}>{built}/{inL.length}</p>
+                <p style={{margin:"2px 0 0",fontSize:10,fontWeight:700,color:on?"rgba(255,255,255,0.8)":"#8E8E93"}}>{built}/{inL.length}</p>
               </button>
             );
           })}
@@ -7225,7 +7225,7 @@ function ArbolaScreen(props){
                     <div style={{flex:1}}>
                       <div style={{display:"flex",alignItems:"center",gap:7}}>
                         <p style={{margin:0,fontSize:16,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>{f.name}</p>
-                        <span style={{fontSize:9,fontWeight:900,color:f.dark,backgroundColor:"rgba(255,255,255,0.9)",borderRadius:20,padding:"2px 7px",letterSpacing:0.3,flexShrink:0}}>{L}</span>
+                        <span style={{fontSize:10,fontWeight:900,color:f.dark,backgroundColor:"rgba(255,255,255,0.9)",borderRadius:20,padding:"2px 7px",letterSpacing:0.3,flexShrink:0}}>{L}</span>
                       </div>
                       <p style={{margin:"2px 0 0",fontSize:11,color:"rgba(255,255,255,0.7)",fontWeight:500,fontStyle:"italic"}}>{f.desc}</p>
                     </div>
@@ -7259,7 +7259,7 @@ function ArbolaScreen(props){
       <div data-hdr="1" style={{background:"linear-gradient(160deg,"+DARK+","+COLOR+")",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 14px)",paddingRight:"calc(var(--bleed-ofs) + 14px)",paddingBottom:14,position:"relative",overflow:"hidden"}}>
         <div style={{position:"absolute",inset:0,opacity:0.04,backgroundImage:"radial-gradient(circle,#fff 1px,transparent 1px)",backgroundSize:"18px 18px",pointerEvents:"none"}}/>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:14,position:"relative"}}>
-          <button aria-label="Close" onClick={function(){saveBest();runRef.current=runRef.current+1;setFamily(null);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>✕</button>
+          <button className="hit44" aria-label="Close" onClick={function(){saveBest();runRef.current=runRef.current+1;setFamily(null);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>✕</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:15,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>{family.emoji} Familia {family.name}</p>
             <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.6)",fontStyle:"italic"}}>{family.desc}</p>
@@ -7267,7 +7267,7 @@ function ArbolaScreen(props){
           <div style={{display:"flex",gap:4,alignItems:"center"}}>
             {score>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid rgba(255,255,255,0.3)"}}>
               <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{score}</p>
-              <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.6)",fontWeight:700}}>PTS</p>
+              <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.6)",fontWeight:700}}>PTS</p>
             </div>}
             <div style={{display:"flex",gap:1}}>
               {Array.from({length:LIVES}).map(function(_,i){return(
@@ -7288,7 +7288,7 @@ function ArbolaScreen(props){
                 <div style={{width:46,height:46,borderRadius:"50%",backgroundColor:placed?"rgba(255,255,255,0.95)":isCurrent?"rgba(255,255,255,0.35)":"rgba(255,255,255,0.12)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:placed?24:isCurrent?20:16,transition:"all 0.4s cubic-bezier(0.34,1.56,0.64,1)",border:isCurrent?"2.5px solid rgba(255,255,255,0.85)":placed?"2px solid rgba(255,255,255,0.6)":"2px solid rgba(255,255,255,0.15)",boxShadow:placed?"0 3px 12px rgba(0,0,0,0.2)":isCurrent?"0 0 0 4px rgba(255,255,255,0.15)":"none",transform:placed?"scale(1.08)":"scale(1)"}}>
                   {placed?roleEmoji(m.keyword):isCurrent?"❓":""}
                 </div>
-                {placed&&correctW&&<p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.8)",fontWeight:700,maxWidth:48,textAlign:"center",lineHeight:1.1}}>{correctW.basque}</p>}
+                {placed&&correctW&&<p style={{margin:0,fontSize:9,color:"rgba(255,255,255,0.8)",fontWeight:700,maxWidth:48,textAlign:"center",lineHeight:1.1}}>{correctW.basque}</p>}
               </div>
             );
           })}
@@ -7391,7 +7391,7 @@ function ArbolaScreen(props){
                 <span style={{fontSize:30,lineHeight:1}}>{wordEmoji}</span>
                 <p style={{margin:"6px 0 0",fontSize:anyLong?13:15,fontWeight:900,color:txtC,lineHeight:1.2,letterSpacing:-0.2}}>{word.basque}</p>
                 <p style={{margin:"2px 0 0",fontSize:10,color:subC,fontWeight:600,opacity:showResult?1:0,transition:"opacity 0.25s ease"}}>{word.english}</p>
-                {isCorrectOpt&&showResult&&word.pronunciation&&<p style={{margin:"2px 0 0",fontSize:9,fontWeight:700,color:"#19A85A",fontStyle:"italic"}}>{word.pronunciation}</p>}
+                {isCorrectOpt&&showResult&&word.pronunciation&&<p style={{margin:"2px 0 0",fontSize:10,fontWeight:700,color:"#19A85A",fontStyle:"italic"}}>{word.pronunciation}</p>}
                 {isPicked&&!isCorrectOpt&&showResult&&<span style={{fontSize:14,marginTop:2}}>✗</span>}
               </button>
             );
@@ -9234,7 +9234,7 @@ function LearnScreen(props){
     return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}},
       // Header
       React.createElement("div",{"data-hdr":1,id:"lesson-hdr",style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:22,paddingLeft:18,paddingRight:18}},
-        React.createElement("button",{"aria-label":"Back",onClick:function(){setSelLesson(null);window.scrollTo(0,0);},style:{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:14}},"\u2190"),
+        React.createElement("button",{className:"hit44","aria-label":"Back",onClick:function(){setSelLesson(null);window.scrollTo(0,0);},style:{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:14}},"\u2190"),
         React.createElement("div",{style:{display:"flex",alignItems:"center",gap:8,marginBottom:4}},
           React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"3px 10px",borderRadius:12}},"Lesson "+lesson.num),
           isDone&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"3px 10px",borderRadius:12}},"\u2713 Done")
@@ -9293,7 +9293,7 @@ function LearnScreen(props){
   var currentChapter=(chapterStats.filter(function(cs){return cs.done<cs.total;})[0]||{}).chapter||null;
   return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}},
     React.createElement("div",{"data-hdr":1,id:"learn-hdr",style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:24,paddingLeft:18,paddingRight:18}},
-      React.createElement("button",{"aria-label":"Back",onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
+      React.createElement("button",{className:"hit44","aria-label":"Back",onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
       React.createElement("h1",{style:{margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},"Ikasbidea"),
       React.createElement("p",{style:{margin:"4px 0 14px",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}},"Your step-by-step path into Basque. Start at lesson one."),
       // Overall progress
@@ -9373,7 +9373,7 @@ function MenuScreen(props){
   return(
   <div style={{minHeight:"100vh",backgroundColor:"#F2F2F7"}}>
     <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",padding:"calc(var(--sat) + 10px) 16px 18px"}}>
-      <button aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:10}}>←</button>
+      <button className="hit44" aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:10}}>←</button>
       <p style={{margin:0,fontSize:22,fontWeight:900,color:"#fff",letterSpacing:-0.4}}>Menu</p>
     </div>
 
@@ -9421,7 +9421,7 @@ function FeedbackScreen(props){
   return(
   <div style={{minHeight:"100vh",backgroundColor:"#F2F2F7"}}>
     <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",padding:"calc(var(--sat) + 10px) 16px 18px"}}>
-      <button aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:10}}>←</button>
+      <button className="hit44" aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:10}}>←</button>
       <p style={{margin:0,fontSize:22,fontWeight:900,color:"#fff",letterSpacing:-0.4}}>Tell me</p>
       <p style={{margin:"3px 0 0",fontSize:13,color:"rgba(255,255,255,0.85)",fontWeight:600}}>This app is made by one person</p>
     </div>
@@ -9651,7 +9651,7 @@ function ProgressScreen(props){
   return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}},
     shareOverlay,
     React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:24,paddingLeft:18,paddingRight:18}},
-      React.createElement("button",{"aria-label":"Back",onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
+      React.createElement("button",{className:"hit44","aria-label":"Back",onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
       React.createElement("h1",{style:{margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},"Progress"),
       React.createElement("p",{style:{margin:"4px 0 0",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}},"Your words, levels, and week")
     ),
@@ -9838,7 +9838,7 @@ function StoryScreen(props){
     return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}},
       // Header
       React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:24,paddingLeft:18,paddingRight:18,position:"relative"}},
-        React.createElement("button",{"aria-label":"Back",onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
+        React.createElement("button",{className:"hit44","aria-label":"Back",onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
         React.createElement("h1",{style:{margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},"Read"),
         React.createElement("p",{style:{margin:"4px 0 0",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}},"Read short stories in Basque. Tap any word for its meaning.")
       ),
@@ -9889,7 +9889,7 @@ function StoryScreen(props){
     // Reader header
     React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:20,paddingLeft:18,paddingRight:18}},
       React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:12}},
-        React.createElement("button",{"aria-label":"Back",onClick:function(){setSelStory(null);setTappedWord(null);window.scrollTo(0,0);},style:{background:"none",border:"none",width:44,height:44,margin:-5,padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
+        React.createElement("button",{className:"hit44","aria-label":"Back",onClick:function(){setSelStory(null);setTappedWord(null);window.scrollTo(0,0);},style:{background:"none",border:"none",width:44,height:44,margin:-5,padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
         React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"4px 11px",borderRadius:12}},st.level+" \u00B7 "+cat.label)
       ),
       React.createElement("div",{style:{display:"flex",alignItems:"center",gap:11}},
