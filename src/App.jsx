@@ -3405,7 +3405,7 @@ function PairsScreen(props){
         {/* An arrow to go back to the games, a cross to quit a round partway. */}
         <button aria-label={(started&&!won&&!failed)?"Close":"Back"} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{(started&&!won&&!failed)?"✕":"←"}</button>
         <div style={{flex:1}}>
-          <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>🃏 Memory Pairs</p>
+          <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Memory Pairs</p>
           <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.75)",fontWeight:600,textTransform:"capitalize"}}>
             {started&&moves>0?matched.length+"/"+pairCount+" matched":topic+" · "+sizeCfg.label}
           </p>
@@ -3479,9 +3479,9 @@ function PairsScreen(props){
             // dealing delay, so the last card on the board was an empty gap for
             // half a second while the board was already open for the next turn.
             // Navy back, white front
-            var bg=isMatched?"#EDFAF3":isMismatched?"#FEF2F2":show?"#fff":"#1E3A5F";
-            var border=isMatched?"#19A85A":isWaiting?"#F97316":isMismatched?"#EF4444":show?"#E0E0E0":"#162D4A";
-            var shadow=isMatched?"inset 0 0 0 1px rgba(25,168,90,0.2)":isMismatched?"0 0 0 3px rgba(239,68,68,0.15)":isWaiting?"0 0 0 3px rgba(249,115,22,0.2), 0 8px 20px rgba(30,58,95,0.3)":isFlipped?"0 8px 20px rgba(0,0,0,0.15)":"0 3px 10px rgba(30,58,95,0.25)";
+            var bg=isMatched?"#EDFAF3":isMismatched?"#FEF2F2":show?"#fff":"#0E7A40";
+            var border=isMatched?"#19A85A":isWaiting?"#F97316":isMismatched?"#EF4444":show?"#E0E0E0":"#093D24";
+            var shadow=isMatched?"inset 0 0 0 1px rgba(25,168,90,0.2)":isMismatched?"0 0 0 3px rgba(239,68,68,0.15)":isWaiting?"0 0 0 3px rgba(249,115,22,0.2), 0 8px 20px rgba(14,122,64,0.3)":isFlipped?"0 8px 20px rgba(0,0,0,0.15)":"0 3px 10px rgba(14,122,64,0.25)";
             var fzMax=sizeCfg.pairs<=4?17:sizeCfg.pairs<=6?14:13;
             return(
               <div key={card.uid} data-card="1" role="button" tabIndex={isMatched?-1:0} aria-disabled={isMatched}
@@ -3995,7 +3995,7 @@ function TapScreen(props){
           {/* The header is the game's own color in both states, like the
               other games, and the title and topic stay readable through a
               round, which is when a player might check what they picked. */}
-          <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>⚡ Tap the Word</p>
+          <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Tap the Word</p>
           <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.8)",fontWeight:600,textTransform:"capitalize"}}>{topic} · {diffCfg.label}</p>
         </div>
         <div style={{display:"flex",gap:5,alignItems:"center"}}>
@@ -5599,7 +5599,7 @@ function OrduegiScreen(props){
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:4}}>
           <button aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
           <div style={{flex:1}}>
-            <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>🕐 Ordutegi</p>
+            <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Ordutegi</p>
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:600}}>Numbers & time in real life</p>
           </div>
           {best>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"5px 11px",border:"1px solid rgba(255,255,255,0.3)",textAlign:"center"}}>
@@ -5655,7 +5655,7 @@ function OrduegiScreen(props){
               <div style={{backgroundColor:isDone?s.bg:"#fff",padding:"8px 16px",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
                 <div style={{display:"flex",alignItems:"center",gap:7}}>
                   <p style={{margin:0,fontSize:11,color:isDone?s.color:"#8E8E93",fontWeight:isDone?700:500}}>{isDone?"✓ Complete. Try again?":s.stages.length+" steps"}</p>
-                  <span style={{fontSize:9,fontWeight:900,color:s.color,backgroundColor:s.bg,borderRadius:20,padding:"2px 7px",letterSpacing:0.3,flexShrink:0}}>{scenarioLevel(s)}</span>
+                  <span style={{fontSize:10,fontWeight:900,color:"#fff",backgroundColor:(CL[scenarioLevel(s)]||CL.A1).color,borderRadius:20,padding:"2px 7px",letterSpacing:0.3,flexShrink:0}}>{scenarioLevel(s)}</span>
                 </div>
                 <span style={{fontSize:15,color:s.color,fontWeight:700}}>{"›"}</span>
               </div>
@@ -6130,7 +6130,7 @@ function KalkulagailuaScreen(props){
   // The game is Pro only. The Games screen sends a free player to the paywall
   // instead of here, so this only shows if something else links in.
   if(!isPro){return(
-    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
       {header("Kalkulagailua","Sums with Basque numbers",onBack,"Back",null)}
       <div style={{padding:"24px 18px",textAlign:"center"}}>
         <p style={{margin:"0 0 6px",fontSize:17,fontWeight:900,color:"#1A1A1A"}}>Kalkulagailua is part of Pro</p>
@@ -6141,7 +6141,7 @@ function KalkulagailuaScreen(props){
   );}
 
   return(
-    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
 
     {phase==="menu"&&(
       <div>
@@ -6519,7 +6519,7 @@ function KoloreakScreen(props){
   }
 
   return(
-    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",fontFamily:"Nunito,system-ui,sans-serif",backgroundColor:!active&&!won?"#F5F3FF":won?"#F5F3FF":activeBg,transition:"background-color 0.5s ease"}}>
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",fontFamily:"Nunito,system-ui,sans-serif",backgroundColor:!active&&!won?"#F2F2F7":won?"#F2F2F7":activeBg,transition:"background-color 0.5s ease"}}>
 
     {/* ── START SCREEN ── */}
     {(!active&&!won)&&(
@@ -7143,7 +7143,7 @@ function ArbolaScreen(props){
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:4}}>
           <button aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
           <div style={{flex:1}}>
-            <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>🌳 Arbola Familiarra</p>
+            <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Arbola Familiarra</p>
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:600}}>Build your Basque family tree</p>
           </div>
           {best>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"5px 11px",border:"1px solid rgba(255,255,255,0.3)",textAlign:"center"}}>
