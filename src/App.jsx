@@ -1941,7 +1941,7 @@ async function recordSession(){var today=dayAgo(0),yest=dayAgo(1),ns=streak;try{
   var isLoadingVocab=!isBooting&&vocabNet==="loading"&&vocabVersion===0&&screen==="home";
 return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backgroundColor:"#F2F2F7",minHeight:"100vh"}}>
     {isLoadingVocab&&<div style={{position:"fixed",top:0,left:0,right:0,height:3,zIndex:9998,background:"linear-gradient(90deg,#19A85A,#22C070,#19A85A)",backgroundSize:"200% 100%",animation:"shimmer 1.5s infinite"}}/>}
-    {toast&&<div style={{position:"fixed",bottom:24,left:"50%",transform:"translateX(-50%)",zIndex:9999,backgroundColor:toast==="offline"?"#555":toast==="loading"?"#8E8E93":"#19A85A",color:"#fff",fontSize:13,fontWeight:700,padding:"10px 20px",borderRadius:24,boxShadow:"0 4px 16px rgba(0,0,0,0.2)",whiteSpace:"nowrap",pointerEvents:"none"}}>{toast==="offline"?"Offline. Showing saved words.":toast==="loading"?"Loading...":"Vocabulary updated!"}</div>}
+    {toast&&<div style={{position:"fixed",top:"calc(env(safe-area-inset-top) + 12px)",left:"50%",transform:"translateX(-50%)",zIndex:9999,backgroundColor:toast==="offline"?"#555":toast==="loading"?"#8E8E93":"#19A85A",color:"#fff",fontSize:13,fontWeight:700,padding:"10px 20px",borderRadius:24,boxShadow:"0 4px 16px rgba(0,0,0,0.2)",whiteSpace:"nowrap",pointerEvents:"none"}}>{toast==="offline"?"Offline. Showing saved words.":toast==="loading"?"Loading...":"Vocabulary updated!"}</div>}
     {isBooting&&(
       <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7"}}>
         {/* Header skeleton */}
@@ -2034,7 +2034,7 @@ function HomeScreen(props){
   var _s4=useState(20);var sessionLen=_s4[0];var setSessionLen=_s4[1];
   // Both of these are set once and then never touched, so their buttons are
   // folded behind the line that already states the current value. The line
-  // is the control; it says "change" so it reads as one.
+  // is the control; its green word ("options", "adjust") says what it opens.
   var _so=useState(false);var showOpts=_so[0];var setShowOpts=_so[1];
   var _sg=useState(false);var showGoal=_sg[0];var setShowGoal=_sg[1];
   // Lesson progress, read the same way the Learn screen reads it, so the hero
@@ -2239,7 +2239,7 @@ function HomeScreen(props){
           <div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:12,margin:"7px 0 0"}}>
             <button onClick={function(){setShowOpts(function(v){return !v;});}} style={{background:"none",border:"none",padding:"2px 0",cursor:"pointer",fontFamily:"inherit"}}>
               <span style={{fontSize:11,color:"#8E8E93",fontWeight:600}}>{lvl} · {topicLabel}</span>
-              <span style={{fontSize:11,color:"#19A85A",fontWeight:800,marginLeft:6}}>{showOpts?"close":"change"}</span>
+              <span style={{fontSize:11,color:"#19A85A",fontWeight:800,marginLeft:6}}>{showOpts?"close":"options"}</span>
             </button>
             {/* The level cards that opened this sheet were taken off the
                 home screen in 1.10, since the tabs above already pick the
@@ -2314,7 +2314,7 @@ function HomeScreen(props){
                 line already states the answer, so it carries the control. */}
             <button onClick={function(){setShowGoal(function(v){return !v;});}} style={{background:"none",border:"none",padding:0,margin:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",gap:5}}>
               <span style={{fontSize:11,color:"#8E8E93",fontWeight:700}}>Daily goal</span>
-              <span style={{fontSize:11,color:"#19A85A",fontWeight:800}}>{showGoal?"close":"change"}</span>
+              <span style={{fontSize:11,color:"#19A85A",fontWeight:800}}>{showGoal?"close":"adjust"}</span>
             </button>
             {showGoal&&(
               <div style={{display:"flex",gap:4,marginTop:5}}>
