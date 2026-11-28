@@ -7451,35 +7451,35 @@ var CHAPTERS=[
   {n:9,name:"Close to home",from:37,to:38},
   {n:10,name:"More of everything",from:39,to:41},
   {n:11,name:"Land and feast",from:42,to:44},
-  {n:12,name:"Saying it yourself",from:45,to:46},
-  {n:13,name:"Going deeper",from:47,to:52},
-  {n:14,name:"At the table",from:53,to:55},
-  {n:15,name:"On the move",from:56,to:57},
-  {n:16,name:"Body and health",from:58,to:59},
-  {n:17,name:"The natural world",from:60,to:61},
-  {n:18,name:"Home and company",from:62,to:64},
-  {n:19,name:"Days and order",from:65,to:66},
-  {n:20,name:"Creatures",from:67,to:68},
-  {n:21,name:"How it feels",from:69,to:70},
-  {n:22,name:"Describing and working",from:71,to:72},
-  {n:23,name:"Music and festival",from:73,to:74},
-  {n:24,name:"Color and town",from:75,to:76},
-  {n:25,name:"Telling a story",from:77,to:78},
-  {n:26,name:"The world around you",from:79,to:82},
-  {n:27,name:"Getting your bearings",from:83,to:85},
-  {n:28,name:"Describing the world",from:86,to:88},
-  {n:29,name:"Work and the body",from:89,to:90},
-  {n:30,name:"People and traditions",from:91,to:93},
-  {n:31,name:"Rights and language",from:94,to:95},
-  {n:32,name:"The city around you",from:96,to:98},
-  {n:33,name:"Inside the house",from:99,to:100},
-  {n:34,name:"Animals and the land",from:101,to:102},
-  {n:35,name:"Where you come from",from:103,to:105},
-  {n:36,name:"Words that carry weight",from:106,to:108},
-  {n:37,name:"Business and figures",from:109,to:111},
-  {n:38,name:"Health and the table",from:112,to:113},
-  {n:39,name:"Time, color, and courtesy",from:114,to:116},
-  {n:40,name:"Argument and belonging",from:117,to:119}
+  {n:12,name:"Saying it yourself",from:45,to:47},
+  {n:13,name:"Going deeper",from:48,to:53},
+  {n:14,name:"At the table",from:54,to:56},
+  {n:15,name:"On the move",from:57,to:58},
+  {n:16,name:"Body and health",from:59,to:60},
+  {n:17,name:"The natural world",from:61,to:62},
+  {n:18,name:"Home and company",from:63,to:65},
+  {n:19,name:"Days and order",from:66,to:67},
+  {n:20,name:"Creatures",from:68,to:69},
+  {n:21,name:"How it feels",from:70,to:71},
+  {n:22,name:"Describing and working",from:72,to:73},
+  {n:23,name:"Music and festival",from:74,to:75},
+  {n:24,name:"Color and town",from:76,to:77},
+  {n:25,name:"Telling a story",from:78,to:79},
+  {n:26,name:"The world around you",from:80,to:83},
+  {n:27,name:"Getting your bearings",from:84,to:86},
+  {n:28,name:"Describing the world",from:87,to:89},
+  {n:29,name:"Work and the body",from:90,to:91},
+  {n:30,name:"People and traditions",from:92,to:94},
+  {n:31,name:"Rights and language",from:95,to:96},
+  {n:32,name:"The city around you",from:97,to:99},
+  {n:33,name:"Inside the house",from:100,to:101},
+  {n:34,name:"Animals and the land",from:102,to:103},
+  {n:35,name:"Where you come from",from:104,to:106},
+  {n:36,name:"Words that carry weight",from:107,to:109},
+  {n:37,name:"Business and figures",from:110,to:112},
+  {n:38,name:"Health and the table",from:113,to:114},
+  {n:39,name:"Time, color, and courtesy",from:115,to:117},
+  {n:40,name:"Argument and belonging",from:118,to:120}
 ];
 var LESSONS=[
   {
@@ -8040,9 +8040,22 @@ var LESSONS=[
     tip:[["note","Egin means to do or make, and it builds verbs out of nouns."],["forms",[["lan egin","to work"],["hitz egin","to speak"],["barre egin","to laugh"],["negar egin","to cry"]]],["say","zu gabe","without you","Gabe, without, comes after its word."],["say","Beti pozik dago.","He is always happy.","Beti is always."],["pair",["inoiz","ever, and with ez it is never"],["sekula","a stronger never"]],["say","Ordu bata eta erdiak dira.","It is half past one.","Half past joins the quarters you know."]],
   },
   {
-    id:"l22_town",
+    id:"l90_future",
     pro:true,
     num:47,
+    title:"It Will Happen",
+    titleEu:"Geroaldia",
+    emoji:"\uD83D\uDD2E",
+    blurb:"The ending that puts a verb in the future.",
+    intro:"You have already said two things about the future, lagunduko dizut, I will help you, and ikusiko dugu, we will see. This lesson shows how they are built, so you can do the same with other verbs. With it come three time words you know, bihar, gero, and etzi.",
+    grammar:{title:"-ko, and -go after n",body:"Take the form you learned and add -ko. Ikusi gives ikusiko, and lagundu gives lagunduko. After n the ending is -go, so esan gives esango, egin gives egingo, and joan gives joango. The verb that follows does not change. It is the same dut or naiz as in the present, so ikusiko dut is I will see it, egingo dut is I will do it, and joango naiz is I will go. Add a time word to say when, as in bihar egingo dut, I will do it tomorrow. For not, ez and the verb that follows move up together as before, so ez naiz etorriko is I will not come."},
+    wordIds:["bihar","gero","etzi","egin","ikusi","esan"],
+    tip:[["note","Take the form you learned and add -ko. After n it is -go."],["forms",[["ikusi","ikusiko","will see"],["lagundu","lagunduko","will help"],["esan","esango","will say"],["egin","egingo","will do"],["joan","joango","will go"]]],["note","The verb that follows stays as it is in the present."],["say","Ikusiko dut.","I will see it."],["say","Bihar egingo dut.","I will do it tomorrow."],["say","Joango naiz.","I will go."],["say","Ez naiz etorriko.","I will not come.","Ez and naiz move up together, as before."]],
+  },
+  {
+    id:"l22_town",
+    pro:true,
+    num:48,
     title:"Places in Town",
     titleEu:"Herriko lekuak",
     emoji:"\u26EA",
@@ -8055,7 +8068,7 @@ var LESSONS=[
   {
     id:"l23_numbers2",
     pro:true,
-    num:48,
+    num:49,
     title:"Counting Past Twenty",
     titleEu:"Hogeitik gora",
     emoji:"\uD83D\uDD22",
@@ -8068,7 +8081,7 @@ var LESSONS=[
   {
     id:"l51_twenties2",
     pro:true,
-    num:49,
+    num:50,
     title:"Finishing the Twenties",
     titleEu:"Hogeiak osatzen",
     emoji:"\u2797",
@@ -8081,7 +8094,7 @@ var LESSONS=[
   {
     id:"l24_seasons",
     pro:true,
-    num:50,
+    num:51,
     title:"The Four Seasons",
     titleEu:"Urtaroak",
     emoji:"\uD83C\uDF42",
@@ -8094,7 +8107,7 @@ var LESSONS=[
   {
     id:"l25_society",
     pro:true,
-    num:51,
+    num:52,
     title:"People and Nation",
     titleEu:"Herria",
     emoji:"\uD83E\uDD1D",
@@ -8107,7 +8120,7 @@ var LESSONS=[
   {
     id:"l26_opposites",
     pro:true,
-    num:52,
+    num:53,
     title:"Opposites",
     titleEu:"Aurkakoak",
     emoji:"\u2696\uFE0F",
@@ -8120,7 +8133,7 @@ var LESSONS=[
   {
     id:"l39_menu",
     pro:true,
-    num:53,
+    num:54,
     title:"Reading a Menu",
     titleEu:"Menua",
     emoji:"🍽️",
@@ -8133,7 +8146,7 @@ var LESSONS=[
   {
     id:"l40_sweet",
     pro:true,
-    num:54,
+    num:55,
     title:"Sweet Things and Snacks",
     titleEu:"Gozoak",
     emoji:"🍰",
@@ -8146,7 +8159,7 @@ var LESSONS=[
   {
     id:"l41_pantry",
     pro:true,
-    num:55,
+    num:56,
     title:"Beans, Mushrooms, and Pork",
     titleEu:"Janari gehiago",
     emoji:"🫘",
@@ -8159,7 +8172,7 @@ var LESSONS=[
   {
     id:"l42_road",
     pro:true,
-    num:56,
+    num:57,
     title:"On the Road",
     titleEu:"Errepidean",
     emoji:"🚗",
@@ -8172,7 +8185,7 @@ var LESSONS=[
   {
     id:"l43_papers",
     pro:true,
-    num:57,
+    num:58,
     title:"Tickets and Papers",
     titleEu:"Bidaiatzea",
     emoji:"🎫",
@@ -8185,7 +8198,7 @@ var LESSONS=[
   {
     id:"l44_body",
     pro:true,
-    num:58,
+    num:59,
     title:"Shoulders, Knees, and Bones",
     titleEu:"Gorputza",
     emoji:"🦴",
@@ -8198,7 +8211,7 @@ var LESSONS=[
   {
     id:"l45_ill",
     pro:true,
-    num:59,
+    num:60,
     title:"When You Are Sick",
     titleEu:"Gaixorik",
     emoji:"🩺",
@@ -8211,7 +8224,7 @@ var LESSONS=[
   {
     id:"l46_trees",
     pro:true,
-    num:60,
+    num:61,
     title:"Trees, Land, and Shore",
     titleEu:"Zuhaitzak eta lurra",
     emoji:"🌳",
@@ -8224,7 +8237,7 @@ var LESSONS=[
   {
     id:"l47_weather",
     pro:true,
-    num:61,
+    num:62,
     title:"Weather and Wild Animals",
     titleEu:"Eguraldia eta animaliak",
     emoji:"⛈️",
@@ -8237,7 +8250,7 @@ var LESSONS=[
   {
     id:"l48_house",
     pro:true,
-    num:62,
+    num:63,
     title:"Around the House",
     titleEu:"Etxeko gauzak",
     emoji:"🛏️",
@@ -8250,7 +8263,7 @@ var LESSONS=[
   {
     id:"l49_family",
     pro:true,
-    num:63,
+    num:64,
     title:"Husbands, Cousins, and Neighbors",
     titleEu:"Senideak",
     emoji:"👪",
@@ -8263,7 +8276,7 @@ var LESSONS=[
   {
     id:"l50_talk",
     pro:true,
-    num:64,
+    num:65,
     title:"Keeping a Conversation Going",
     titleEu:"Elkarrizketan",
     emoji:"💬",
@@ -8275,7 +8288,7 @@ var LESSONS=[
   },
   {
     id:"l27_days",
-    num:65,
+    num:66,
     title:"The Days of the Week",
     titleEu:"Asteko egunak",
     emoji:"📅",
@@ -8288,7 +8301,7 @@ var LESSONS=[
   {
     id:"l50_ordinals",
     pro:true,
-    num:66,
+    num:67,
     title:"Putting Things in Order",
     titleEu:"Lehena eta bigarrena",
     emoji:"\uD83E\uDD47",
@@ -8301,7 +8314,7 @@ var LESSONS=[
   {
     id:"l52_farm",
     pro:true,
-    num:67,
+    num:68,
     title:"Farm and Forest Animals",
     titleEu:"Baserriko animaliak",
     emoji:"\uD83E\uDECF",
@@ -8314,7 +8327,7 @@ var LESSONS=[
   {
     id:"l53_sea",
     pro:true,
-    num:68,
+    num:69,
     title:"Creatures of the Sea and Sky",
     titleEu:"Itsasoa eta zerua",
     emoji:"\uD83D\uDC0B",
@@ -8327,7 +8340,7 @@ var LESSONS=[
   {
     id:"l54_feeling",
     pro:true,
-    num:69,
+    num:70,
     title:"How You Are Feeling",
     titleEu:"Nola zauden",
     emoji:"\uD83D\uDE0C",
@@ -8340,7 +8353,7 @@ var LESSONS=[
   {
     id:"l55_feelingnouns",
     pro:true,
-    num:70,
+    num:71,
     title:"Feelings as Things",
     titleEu:"Sentimenduak",
     emoji:"\uD83D\uDCAD",
@@ -8353,7 +8366,7 @@ var LESSONS=[
   {
     id:"l56_qualities",
     pro:true,
-    num:71,
+    num:72,
     title:"Clean, Warm, and Wide",
     titleEu:"Nolakoa den",
     emoji:"\uD83E\uDDFC",
@@ -8366,7 +8379,7 @@ var LESSONS=[
   {
     id:"l57_school",
     pro:true,
-    num:72,
+    num:73,
     title:"School and Office",
     titleEu:"Eskola eta bulegoa",
     emoji:"\uD83C\uDFEB",
@@ -8379,7 +8392,7 @@ var LESSONS=[
   {
     id:"l58_music",
     pro:true,
-    num:73,
+    num:74,
     title:"Music, Dance, and Pelota",
     titleEu:"Musika eta dantza",
     emoji:"\uD83C\uDFB5",
@@ -8392,7 +8405,7 @@ var LESSONS=[
   {
     id:"l59_festival",
     pro:true,
-    num:74,
+    num:75,
     title:"Festivals and the Cider House",
     titleEu:"Festak eta sagardotegia",
     emoji:"\uD83E\uDD73",
@@ -8405,7 +8418,7 @@ var LESSONS=[
   {
     id:"l60_colors3",
     pro:true,
-    num:75,
+    num:76,
     title:"More Colors",
     titleEu:"Kolore gehiago",
     emoji:"\uD83C\uDF08",
@@ -8418,7 +8431,7 @@ var LESSONS=[
   {
     id:"l61_town",
     pro:true,
-    num:76,
+    num:77,
     title:"Town and Government",
     titleEu:"Udala eta herria",
     emoji:"\uD83C\uDFDB\uFE0F",
@@ -8431,12 +8444,12 @@ var LESSONS=[
   {
     id:"l81_past",
     pro:true,
-    num:77,
+    num:78,
     title:"It Happened",
     titleEu:"Nintzen eta nuen",
     emoji:"\uD83D\uDCDC",
     blurb:"The past of both verbs, and the two marks they carry.",
-    intro:"So far the verbs have been present, with a few future forms. These are the past forms of izan and of the have-verb, the two that carry a Basque sentence. All six end in -n.",
+    intro:"So far the verbs have been present and future. These are the past forms of izan and of the have-verb, the two that carry a Basque sentence. All six end in -n.",
     grammar:{title:"The past ends in -n",body:"Every past form here ends in -n. Naiz becomes nintzen, da becomes zen, and gara becomes ginen. The have-verb changes the same way, so dut becomes nuen, du becomes zuen, and dugu becomes genuen. The have-verb keeps its u in the past, while izan has no u anywhere. That u is what tells zen from zuen. The sentence around the verb does not move, so ogia jan dut becomes ogia jan nuen, and nothing else changes."},
     wordIds:["nintzen","zen","ginen","nuen","zuen","genuen"],
     tip:[["note","Every past form here ends in -n."],["forms",[["naiz","nintzen","I was"],["da","zen","he, she, or it was"],["gara","ginen","we were"]]],["note","The have-verb changes the same way."],["forms",[["dut","nuen","I had"],["du","zuen","he, she, or it had"],["dugu","genuen","we had"]]],["note","The have-verb keeps its u in the past, while izan has no u anywhere. That u is what tells zen from zuen."],["pair",["ogia jan dut","I have eaten the bread"],["ogia jan nuen","I ate the bread"]],["note","The sentence around the verb does not move, and nothing else changes."]],
@@ -8444,7 +8457,7 @@ var LESSONS=[
   {
     id:"l29_linking",
     pro:true,
-    num:78,
+    num:79,
     title:"Joining Your Thoughts",
     titleEu:"Lokailuak",
     emoji:"🔗",
@@ -8457,7 +8470,7 @@ var LESSONS=[
   {
     id:"l33_kitchen",
     pro:true,
-    num:79,
+    num:80,
     title:"In the Basque Kitchen",
     titleEu:"Sukaldean",
     emoji:"🍲",
@@ -8470,7 +8483,7 @@ var LESSONS=[
   {
     id:"l83_pot",
     pro:true,
-    num:80,
+    num:81,
     title:"What Goes in the Pot",
     titleEu:"Lapikoan",
     emoji:"🍲",
@@ -8483,7 +8496,7 @@ var LESSONS=[
   {
     id:"l34_land",
     pro:true,
-    num:81,
+    num:82,
     title:"The Land and the Coast",
     titleEu:"Lurra eta itsasoa",
     emoji:"🌊",
@@ -8496,7 +8509,7 @@ var LESSONS=[
   {
     id:"l35_feelings",
     pro:true,
-    num:82,
+    num:83,
     title:"More Feelings",
     titleEu:"Sentimendu gehiago",
     emoji:"💚",
@@ -8509,7 +8522,7 @@ var LESSONS=[
   {
     id:"l45_motion",
     pro:true,
-    num:83,
+    num:84,
     title:"Coming and Going",
     titleEu:"Joan eta etorri",
     emoji:"\uD83D\uDEB6",
@@ -8522,7 +8535,7 @@ var LESSONS=[
   {
     id:"l46_pastfuture",
     pro:true,
-    num:84,
+    num:85,
     title:"The Past and the Future",
     titleEu:"Iragana eta etorkizuna",
     emoji:"\uD83D\uDD70\uFE0F",
@@ -8535,7 +8548,7 @@ var LESSONS=[
   {
     id:"l47_measuring",
     pro:true,
-    num:85,
+    num:86,
     title:"Measuring and Percentages",
     titleEu:"Neurriak eta ehunekoak",
     emoji:"\uD83D\uDCCA",
@@ -8548,7 +8561,7 @@ var LESSONS=[
   {
     id:"l48_taste",
     pro:true,
-    num:86,
+    num:87,
     title:"Taste and Texture",
     titleEu:"Gazia eta gogorra",
     emoji:"\uD83E\uDDC2",
@@ -8561,7 +8574,7 @@ var LESSONS=[
   {
     id:"l49_character",
     pro:true,
-    num:87,
+    num:88,
     title:"What People Are Like",
     titleEu:"Nolakoa den jendea",
     emoji:"\uD83D\uDE42",
@@ -8574,7 +8587,7 @@ var LESSONS=[
   {
     id:"l50_shades",
     pro:true,
-    num:88,
+    num:89,
     title:"Shades of Color",
     titleEu:"Koloreen tonuak",
     emoji:"\uD83C\uDFA8",
@@ -8587,7 +8600,7 @@ var LESSONS=[
   {
     id:"l51_working",
     pro:true,
-    num:89,
+    num:90,
     title:"Work and a Living",
     titleEu:"Lana eta bizibidea",
     emoji:"\uD83D\uDCBC",
@@ -8600,7 +8613,7 @@ var LESSONS=[
   {
     id:"l52_insidebody",
     pro:true,
-    num:90,
+    num:91,
     title:"Inside the Body",
     titleEu:"Barruko gorputza",
     emoji:"\uD83E\uDEC1",
@@ -8613,7 +8626,7 @@ var LESSONS=[
   {
     id:"l53_familychanges",
     pro:true,
-    num:91,
+    num:92,
     title:"How Families Change",
     titleEu:"Familia aldatzen denean",
     emoji:"\uD83D\uDC8D",
@@ -8626,7 +8639,7 @@ var LESSONS=[
   {
     id:"l54_tradition",
     pro:true,
-    num:92,
+    num:93,
     title:"Culture and Tradition",
     titleEu:"Kultura eta ohiturak",
     emoji:"\uD83C\uDFB6",
@@ -8639,7 +8652,7 @@ var LESSONS=[
   {
     id:"l55_joygrief",
     pro:true,
-    num:93,
+    num:94,
     title:"Joy and Grief",
     titleEu:"Poza eta nahigabea",
     emoji:"\uD83D\uDCA7",
@@ -8652,7 +8665,7 @@ var LESSONS=[
   {
     id:"l56_democracy",
     pro:true,
-    num:94,
+    num:95,
     title:"Democracy and Rights",
     titleEu:"Demokrazia eta eskubideak",
     emoji:"\uD83D\uDDF3\uFE0F",
@@ -8665,7 +8678,7 @@ var LESSONS=[
   {
     id:"l57_peoples",
     pro:true,
-    num:95,
+    num:96,
     title:"A Language and Its People",
     titleEu:"Hizkuntza eta herria",
     emoji:"\uD83D\uDDE3\uFE0F",
@@ -8678,7 +8691,7 @@ var LESSONS=[
   {
     id:"l76_streets",
     pro:true,
-    num:96,
+    num:97,
     title:"Streets and Traffic",
     titleEu:"Kaleak eta trafikoa",
     emoji:"🚦",
@@ -8691,7 +8704,7 @@ var LESSONS=[
   {
     id:"l77_oldtown",
     pro:true,
-    num:97,
+    num:98,
     title:"The Old Town",
     titleEu:"Alde zaharra",
     emoji:"🏰",
@@ -8704,7 +8717,7 @@ var LESSONS=[
   {
     id:"l78_cityrun",
     pro:true,
-    num:98,
+    num:99,
     title:"How a Town Is Run",
     titleEu:"Hiriko zerbitzuak",
     emoji:"🏗️",
@@ -8717,7 +8730,7 @@ var LESSONS=[
   {
     id:"l79_house",
     pro:true,
-    num:99,
+    num:100,
     title:"The Shape of a House",
     titleEu:"Baserria eta etxea",
     emoji:"🏡",
@@ -8730,7 +8743,7 @@ var LESSONS=[
   {
     id:"l80_fittings",
     pro:true,
-    num:100,
+    num:101,
     title:"Machines and Fittings",
     titleEu:"Etxeko gailuak",
     emoji:"🔌",
@@ -8743,7 +8756,7 @@ var LESSONS=[
   {
     id:"l81_wild",
     pro:true,
-    num:101,
+    num:102,
     title:"Wild Neighbors",
     titleEu:"Animalia basatiak",
     emoji:"🦊",
@@ -8756,7 +8769,7 @@ var LESSONS=[
   {
     id:"l82_classes",
     pro:true,
-    num:102,
+    num:103,
     title:"Classes of Animal",
     titleEu:"Ugaztunak eta narrastiak",
     emoji:"🐾",
@@ -8769,7 +8782,7 @@ var LESSONS=[
   {
     id:"l30_lineage",
     pro:true,
-    num:103,
+    num:104,
     title:"The Family Line",
     titleEu:"Gure arbasoak",
     emoji:"🌳",
@@ -8782,7 +8795,7 @@ var LESSONS=[
   {
     id:"l31_leaving",
     pro:true,
-    num:104,
+    num:105,
     title:"Leaving and Returning",
     titleEu:"Joatea eta itzultzea",
     emoji:"✈️",
@@ -8795,7 +8808,7 @@ var LESSONS=[
   {
     id:"l32_language",
     pro:true,
-    num:105,
+    num:106,
     title:"The Language Itself",
     titleEu:"Gure hizkuntza",
     emoji:"📖",
@@ -8808,7 +8821,7 @@ var LESSONS=[
   {
     id:"l36_society",
     pro:true,
-    num:106,
+    num:107,
     title:"Society and the Common Good",
     titleEu:"Gizartea",
     emoji:"⚖️",
@@ -8821,7 +8834,7 @@ var LESSONS=[
   {
     id:"l37_feelings2",
     pro:true,
-    num:107,
+    num:108,
     title:"The Harder Feelings",
     titleEu:"Sentimendu gogorrak",
     emoji:"🕊️",
@@ -8834,7 +8847,7 @@ var LESSONS=[
   {
     id:"l38_world",
     pro:true,
-    num:108,
+    num:109,
     title:"The Living World",
     titleEu:"Mundu bizia",
     emoji:"🌍",
@@ -8847,7 +8860,7 @@ var LESSONS=[
   {
     id:"l64_enterprise",
     pro:true,
-    num:109,
+    num:110,
     title:"Enterprise and Strategy",
     titleEu:"Enpresa eta estrategia",
     emoji:"\uD83D\uDCC8",
@@ -8860,7 +8873,7 @@ var LESSONS=[
   {
     id:"l65_labor",
     pro:true,
-    num:110,
+    num:111,
     title:"Organized Labor",
     titleEu:"Sindikalismoa",
     emoji:"\uD83D\uDEE0\uFE0F",
@@ -8873,7 +8886,7 @@ var LESSONS=[
   {
     id:"l66_data",
     pro:true,
-    num:111,
+    num:112,
     title:"Numbers and Data",
     titleEu:"Zenbakiak eta datuak",
     emoji:"\uD83D\uDD22",
@@ -8886,7 +8899,7 @@ var LESSONS=[
   {
     id:"l67_systems",
     pro:true,
-    num:112,
+    num:113,
     title:"The Body's Systems",
     titleEu:"Gorputzaren sistemak",
     emoji:"\uD83E\uDE7B",
@@ -8899,7 +8912,7 @@ var LESSONS=[
   {
     id:"l68_gastronomy",
     pro:true,
-    num:113,
+    num:114,
     title:"Gastronomy",
     titleEu:"Gastronomia",
     emoji:"\uD83C\uDF73",
@@ -8912,7 +8925,7 @@ var LESSONS=[
   {
     id:"l69_eras",
     pro:true,
-    num:114,
+    num:115,
     title:"Eras and Deadlines",
     titleEu:"Garaiak eta epeak",
     emoji:"\u23F3",
@@ -8925,7 +8938,7 @@ var LESSONS=[
   {
     id:"l70_nuance",
     pro:true,
-    num:115,
+    num:116,
     title:"Nuance and Shade",
     titleEu:"Ñabardurak",
     emoji:"\uD83D\uDD8C\uFE0F",
@@ -8938,7 +8951,7 @@ var LESSONS=[
   {
     id:"l71_courtesy",
     pro:true,
-    num:116,
+    num:117,
     title:"Courtesy and Good Wishes",
     titleEu:"Adeitasuna",
     emoji:"\uD83E\uDD1D",
@@ -8951,7 +8964,7 @@ var LESSONS=[
   {
     id:"l72_pairs",
     pro:true,
-    num:117,
+    num:118,
     title:"Rich, Poor, and Precise",
     titleEu:"Aberatsa eta pobrea",
     emoji:"\u2696\uFE0F",
@@ -8964,7 +8977,7 @@ var LESSONS=[
   {
     id:"l73_cannot",
     pro:true,
-    num:118,
+    num:119,
     title:"What Cannot Be",
     titleEu:"Ezinezkoa",
     emoji:"\uD83E\uDDE9",
@@ -8977,7 +8990,7 @@ var LESSONS=[
   {
     id:"l74_nation",
     pro:true,
-    num:119,
+    num:120,
     title:"Nation and Sovereignty",
     titleEu:"Herria eta burujabetza",
     emoji:"\uD83D\uDD4A\uFE0F",
