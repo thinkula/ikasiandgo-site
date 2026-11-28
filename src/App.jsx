@@ -3739,7 +3739,7 @@ function GamesScreen(props){
       {/* Header */}
       <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:12}}>
-          <button aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
+          <button aria-label="Back" onClick={onBack} style={{background:"none",border:"none",width:44,height:44,margin:-5,padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><span style={{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>←</span></button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Games</p>
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.55)",fontWeight:600}}>Learn Basque through play</p>
@@ -3751,21 +3751,22 @@ function GamesScreen(props){
             through the same door as its card below. */}
         <div style={{display:"grid",gridTemplateColumns:"repeat(7,1fr)",gap:4}}>
           {[
-            {emoji:"🎨",label:"Koloreak",id:"koloreak",sub:kolBest||"·"},
-            {emoji:"👨‍🍳",label:"Kitchen",id:"txoko",sub:txokoBest||"·"},
-            {emoji:"🌳",label:"Arbola",id:"arbola",sub:arbolaBest||"·"},
-            {emoji:"⚡",label:"Tap",id:"tap",sub:tapBest||"·"},
-            {emoji:"🕐",label:"Ordutegi",id:"ordutegi",sub:ordBest||"·"},
-            {emoji:"🧮",label:"Kalkulu",id:"kalkulua",sub:(!isPro?"PRO":kalkBest)||"·"},
-            {emoji:"🃏",label:"Pairs",id:"pairs",sub:pairsBest||"·"},
+            {emoji:"🎨",label:"Koloreak",id:"koloreak",sub:kolBest||""},
+            {emoji:"👨‍🍳",label:"Kitchen",id:"txoko",sub:txokoBest||""},
+            {emoji:"🌳",label:"Arbola",id:"arbola",sub:arbolaBest||""},
+            {emoji:"⚡",label:"Tap",id:"tap",sub:tapBest||""},
+            {emoji:"🕐",label:"Ordutegi",id:"ordutegi",sub:ordBest||""},
+            {emoji:"🧮",label:"Kalkulu",id:"kalkulua",sub:(!isPro?"PRO":kalkBest)||""},
+            {emoji:"🃏",label:"Pairs",id:"pairs",sub:pairsBest||""},
           ].map(function(s){
             var g=games.find(function(x){return x.id===s.id;});
             var open=(!isPro&&g.pro)?onUpgrade:g.fn;
             return(
-            <button key={s.label} onClick={open} aria-label={"Play "+g.title+(s.sub!=="·"?", "+s.sub:"")} style={{backgroundColor:"rgba(255,255,255,0.08)",borderRadius:10,padding:"7px 3px",textAlign:"center",border:"1px solid rgba(255,255,255,0.1)",cursor:"pointer",fontFamily:"inherit",color:"#fff",minWidth:0,display:"block",width:"100%"}}>
+            <button key={s.label} onClick={open} aria-label={"Play "+g.title+(s.sub?", "+s.sub:"")} style={{backgroundColor:"rgba(255,255,255,0.08)",borderRadius:10,padding:"7px 1px",textAlign:"center",border:"1px solid rgba(255,255,255,0.1)",cursor:"pointer",fontFamily:"inherit",color:"#fff",minWidth:0,display:"block",width:"100%"}}>
               <p style={{margin:0,fontSize:14,lineHeight:1}}>{s.emoji}</p>
-              <p style={{margin:"3px 0 1px",fontSize:9,fontWeight:800,color:"#fff"}}>{s.label}</p>
-              <p style={{margin:0,fontSize:9,color:"rgba(255,255,255,0.75)",fontWeight:700,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{s.sub}</p>
+              <p style={{margin:"4px 0 1px",fontSize:10,fontWeight:800,color:"#fff",letterSpacing:-0.2,whiteSpace:"nowrap"}}>{s.label}</p>
+              {/* A game with no record yet shows an empty line, not a dot. */}
+              <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.8)",fontWeight:700,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{s.sub||"\u00A0"}</p>
             </button>
           );})}
         </div>
@@ -3782,7 +3783,7 @@ function GamesScreen(props){
               <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",marginBottom:10,position:"relative"}}>
                 <span style={{fontSize:38,lineHeight:1}}>{g.emoji}</span>
                 <span style={{fontSize:10,fontWeight:800,color:"rgba(255,255,255,0.95)",backgroundColor:"rgba(255,255,255,0.18)",padding:"3px 10px",borderRadius:20,letterSpacing:0.5,marginTop:4}}>{g.tag}</span>
-                {gLocked&&<span style={{fontSize:10,fontWeight:900,color:"#fff",backgroundColor:"#F59E0B",padding:"3px 9px",borderRadius:20,letterSpacing:0.4,marginTop:4,marginLeft:6}}>PRO</span>}
+                {gLocked&&<span style={{fontSize:10,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"3px 9px",borderRadius:20,letterSpacing:0.4,marginTop:4,marginLeft:6}}>PRO</span>}
               </div>
               <p style={{margin:"0 0 4px",fontSize:18,fontWeight:900,color:"#fff",letterSpacing:-0.3,position:"relative"}}>{g.title}</p>
               <p style={{margin:0,fontSize:12,color:"rgba(255,255,255,0.75)",fontWeight:500,lineHeight:1.4,position:"relative"}}>{g.desc}</p>
@@ -3800,7 +3801,7 @@ function GamesScreen(props){
             {g.best&&(
               <div style={{backgroundColor:g.color+"18",padding:"6px 18px",borderTop:"1px solid "+g.color+"22",display:"flex",alignItems:"center",gap:6}}>
                 <span style={{fontSize:10}}>⭐</span>
-                <p style={{margin:0,fontSize:10,fontWeight:800,color:g.dark}}>{g.bestLabel||"Personal best"}: {g.best}</p>
+                <p style={{margin:0,fontSize:10,fontWeight:800,color:g.dark}}>{g.bestLabel||"Personal best"} {g.best}</p>
               </div>
             )}
           </button>
@@ -9888,7 +9889,7 @@ function StoryScreen(props){
     // Reader header
     React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:20,paddingLeft:18,paddingRight:18}},
       React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:12}},
-        React.createElement("button",{"aria-label":"Back",onClick:function(){setSelStory(null);setTappedWord(null);window.scrollTo(0,0);},style:{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190"),
+        React.createElement("button",{"aria-label":"Back",onClick:function(){setSelStory(null);setTappedWord(null);window.scrollTo(0,0);},style:{background:"none",border:"none",width:44,height:44,margin:-5,padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
         React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"4px 11px",borderRadius:12}},st.level+" \u00B7 "+cat.label)
       ),
       React.createElement("div",{style:{display:"flex",alignItems:"center",gap:11}},
@@ -9902,10 +9903,11 @@ function StoryScreen(props){
     // Intro + translation toggle
     React.createElement("div",{style:{padding:"16px 18px 0"}},
       React.createElement("p",{style:{margin:"0 0 14px",fontSize:13,color:"#8E8E93",fontWeight:600,lineHeight:1.5,fontStyle:"italic"}},st.intro),
-      React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",backgroundColor:"#F2F2F7",borderRadius:14,padding:"10px 14px",marginBottom:18}},
+      // The whole row is the switch, not only the 28px track at its end.
+      React.createElement("button",{role:"switch","aria-checked":showTr,onClick:function(){setShowTr(function(v){return !v;});haptic("light");},style:{width:"100%",display:"flex",alignItems:"center",justifyContent:"space-between",backgroundColor:"#F2F2F7",borderRadius:14,padding:"10px 14px",marginBottom:18,border:"none",cursor:"pointer",fontFamily:"inherit",textAlign:"left"}},
         React.createElement("span",{style:{fontSize:13,fontWeight:700,color:"#1A1A1A"}},"\uD83D\uDCAC Show English translation"),
-        React.createElement("button",{"aria-label":"Toggle English translation",onClick:function(){setShowTr(function(v){return !v;});haptic("light");},style:{position:"relative",width:48,height:28,borderRadius:14,border:"none",cursor:"pointer",backgroundColor:showTr?"#19A85A":"#D1D1D6",transition:"background-color 0.2s",flexShrink:0}},
-          React.createElement("div",{style:{position:"absolute",top:3,left:showTr?23:3,width:22,height:22,borderRadius:"50%",backgroundColor:"#fff",transition:"left 0.2s",boxShadow:"0 1px 3px rgba(0,0,0,0.2)"}})
+        React.createElement("span",{"aria-hidden":true,style:{position:"relative",width:48,height:28,borderRadius:14,backgroundColor:showTr?"#19A85A":"#D1D1D6",transition:"background-color 0.2s",flexShrink:0}},
+          React.createElement("span",{style:{position:"absolute",top:3,left:showTr?23:3,width:22,height:22,borderRadius:"50%",backgroundColor:"#fff",transition:"left 0.2s",boxShadow:"0 1px 3px rgba(0,0,0,0.2)"}})
         )
       )
     ),
@@ -9925,7 +9927,7 @@ function StoryScreen(props){
     // Finish button
     React.createElement("div",{style:{padding:"20px 18px calc(40px + env(safe-area-inset-bottom,0px))"}},
       React.createElement("button",{onClick:function(){markDone(st.id);sfx("complete");haptic("success");setSelStory(null);setTappedWord(null);window.scrollTo(0,0);},style:{width:"100%",border:"none",borderRadius:18,padding:"16px",fontSize:16,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,#0E7A40,#19A85A)",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 #093D24",letterSpacing:-0.2}},
-        (doneStories.indexOf(st.id)!==-1?"\u2713 Read again":"Mark as read")+" \u2192"
+        (doneStories.indexOf(st.id)!==-1?"Back to stories":"Mark as read")+" \u2192"
       )
     )
   );
