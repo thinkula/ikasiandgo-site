@@ -39,7 +39,7 @@ const helpers = src.slice(from, to);
 const shuffledSrc = (src.match(/function shuffled\(arr\)\{[^\n]*\}/) || [])[0];
 if (!shuffledSrc) { console.error("check-numbers: could not find shuffled() in src/App.jsx"); process.exit(1); }
 const api = new Function(shuffledSrc + "\n" + helpers +
-  "\nreturn {euNumber:euNumber,KALK_LEVELS:KALK_LEVELS,KALK_OP_WORD:KALK_OP_WORD,kalkMakeSum:kalkMakeSum,kalkDistractors:kalkDistractors};")();
+  "\nreturn {euNumber:euNumber,KALK_LEVELS:KALK_LEVELS,KALK_OP_WORD:KALK_OP_WORD,kalkMakeSum:kalkMakeSum,kalkDistractors:kalkDistractors,kalkParts:kalkParts,KALK_INTRO:KALK_INTRO};")();
 
 // 1. Forms confirmed in the academy dictionary (entries and their examples).
 const known = {
@@ -66,6 +66,27 @@ for (let n = 0; n <= 1000; n++) {
   if (seen[w] !== undefined) bad(n + " and " + seen[w] + " both came out as \"" + w + "\"");
   seen[w] = n;
 }
+
+// 2b. The breakdown shown after a wrong answer adds up, and its pieces appear
+// in order inside the written number (the twenty with its -ta, the hundreds
+// before eta).
+for (let n = 0; n <= 1000; n++) {
+  const parts = api.kalkParts(n);
+  if (!parts.length) continue;
+  const sum = parts.reduce(function (t, p) { return t + p.v; }, 0);
+  if (sum !== n) bad(n + " breaks down to " + sum);
+  let rest = api.euNumber(n), ok = true;
+  parts.forEach(function (p) { const i = rest.indexOf(p.w); if (i < 0) ok = false; else rest = rest.slice(i + p.w.length); });
+  if (!ok) bad(n + " (" + api.euNumber(n) + ") does not contain its parts " + parts.map(function (p) { return p.w; }).join(", "));
+}
+if (api.kalkParts(72).map(function (p) { return p.w; }).join(",") !== "hirurogei,hamabi") bad("72 should break down to hirurogei and hamabi");
+
+// 2c. The Basque quoted in the level intros matches the generator.
+const introText = Object.keys(api.KALK_INTRO).map(function (k) { return api.KALK_INTRO[k].lines.join(" "); }).join(" ");
+[[50, "berrogeita hamar"], [99, "laurogeita hemeretzi"], [365, "hirurehun eta hirurogeita bost"], [900, "bederatziehun"], [40, "Berrogei"], [60, "Hirurogei"], [80, "Laurogei"]].forEach(function (x) {
+  if (api.euNumber(x[0]).toLowerCase() !== x[1].toLowerCase()) bad("intro writes " + x[0] + " as " + x[1] + " but the game says " + api.euNumber(x[0]));
+  if (introText.indexOf(x[1]) < 0) bad("intro no longer mentions " + x[1] + "; update this check");
+});
 
 // 3. Xuxen.
 const words = new Set();

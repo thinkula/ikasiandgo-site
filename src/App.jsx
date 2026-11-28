@@ -5909,6 +5909,26 @@ function kalkDistractors(c,lv){
   for(var k2=0;out.length<3&&k2<200;k2++)tryAdd(c+near[k2%near.length]*(1+Math.floor(k2/near.length)),false);
   return out;
 }
+// The pieces a number is built from, with their values: 72 is hirurogei (60)
+// and hamabi (12), 365 is hirurehun (300), hirurogei (60), and bost (5). Shown
+// after a wrong answer. Built from the same tables as euNumber, so the
+// breakdown cannot disagree with the answer above it.
+function kalkParts(n){
+  if(n>=1000||n<20)return [];
+  var out=[],h=Math.floor(n/100),r=n%100;
+  if(h)out.push({w:EU_HUNDREDS[h],v:h*100});
+  if(r>=20){var t=Math.floor(r/20);out.push({w:EU_TWENTIES[t],v:t*20});if(r%20)out.push({w:euUnder100(r%20),v:r%20});}
+  else if(r)out.push({w:euUnder100(r),v:r});
+  return out.length>1?out:[];
+}
+// A short page before the first play of levels 2 to 4, on how that level's
+// numbers are put together. rows are numbers, written out by euNumber.
+var KALK_INTRO={
+  L2:{title:"The teens",lines:["Most numbers from 11 to 17 start with hama-, from hamar, ten.","18 and 19 start with heme- instead, so look closely at those two."],rows:[11,12,13,14,15,16,17,18,19,20]},
+  L3:{title:"Counting in twenties",lines:["From 20 to 99, Basque counts in twenties. Berrogei, 40, is two twenties. Hirurogei, 60, is three, with hiru inside it. Laurogei, 80, is four, with lau inside it.","To add the rest, the twenty takes -ta and the rest follows. 50 is berrogeita hamar, 40 and 10, and 99 is laurogeita hemeretzi, 80 and 19."],rows:[20,21,30,40,50,60,72,80,99]},
+  L4:{title:"Hundreds",lines:["Ehun is 100. The other hundreds are one word each, up to bederatziehun, 900. Mila is 1,000.","The rest follows with eta, so 365 is hirurehun eta hirurogeita bost."],rows:[100,200,300,400,500,600,700,800,900,1000]},
+};
+var KALK_INTRO_KEY="kalkulua_intro_seen";
 
 function KalkulagailuaScreen(props){
   var onBack=props.onBack,isPro=props.isPro,onUpgrade=props.onUpgrade;
@@ -5934,8 +5954,16 @@ function KalkulagailuaScreen(props){
   var scoreRef=React.useRef(0),livesRef=React.useRef(KALK_LIVES),totalRef=React.useRef(0),streakRef=React.useRef(0);
   var doneRef=React.useRef([]),bestsRef=React.useRef({});
   var lastSum=React.useRef("");
+  // The sums missed this run, for the list on the results sheet.
+  var missesRef=React.useRef([]);
+  var _misses=useState([]);var misses=_misses[0];var setMisses=_misses[1];
+  var _seen=useState([]);var introSeen=_seen[0];var setIntroSeen=_seen[1];
 
   React.useEffect(function(){
+    try{STORE.get(KALK_INTRO_KEY).then(function(r){
+      if(!r||!r.value)return;var d;try{d=JSON.parse(r.value);}catch(e){return;}
+      if(Array.isArray(d))setIntroSeen(d);
+    }).catch(function(){});}catch(e){}
     try{STORE.get(KALK_DONE_KEY).then(function(r){
       if(!r||!r.value)return;
       var d;try{d=JSON.parse(r.value);}catch(e){return;}
@@ -5962,8 +5990,24 @@ function KalkulagailuaScreen(props){
     setQ(sum);setOpts(choices);setSel(null);
   }
 
+  // Start goes through the level's intro page the first time.
+  function begin(){
+    var key=KALK_LEVELS[lvlIdx].key;
+    if(KALK_INTRO[key]&&introSeen.indexOf(key)===-1){setPhase("intro");return;}
+    start();
+  }
+  function introDone(){
+    var key=KALK_LEVELS[lvlIdx].key;
+    if(introSeen.indexOf(key)===-1){
+      var ns=introSeen.concat([key]);setIntroSeen(ns);
+      try{STORE.set(KALK_INTRO_KEY,JSON.stringify(ns)).catch(function(){});}catch(e){}
+    }
+    start();
+  }
+
   function start(){
     scoreRef.current=0;livesRef.current=KALK_LIVES;totalRef.current=0;streakRef.current=0;lastSum.current="";
+    missesRef.current=[];setMisses([]);
     setScore(0);setLives(KALK_LIVES);setTotal(0);setStreak(0);setFinished(false);
     setPrevBest(bestsRef.current[KALK_LEVELS[lvlIdx].key]||0);
     setPhase("play");deal();
@@ -5984,6 +6028,7 @@ function KalkulagailuaScreen(props){
       var nd=doneRef.current.concat([lv.key]);doneRef.current=nd;setDone(nd);
       try{STORE.set(KALK_DONE_KEY,JSON.stringify(nd)).catch(function(){});}catch(e){}
     }
+    setMisses(missesRef.current.slice());
     setFinished(completed);setPhase("results");
   }
 
@@ -5998,6 +6043,7 @@ function KalkulagailuaScreen(props){
       haptic("error");sfx("wrong");
       streakRef.current=0;
       livesRef.current-=1;
+      missesRef.current.push({a:q.a,op:q.op,b:q.b,c:q.c,p:n});
     }
     totalRef.current+=1;
     setStreak(streakRef.current);setScore(scoreRef.current);setLives(livesRef.current);setTotal(totalRef.current);
@@ -6068,7 +6114,30 @@ function KalkulagailuaScreen(props){
               );
             })}
           </div>
-          <button onClick={start} style={{width:"100%",padding:"17px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:17,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 5px 0 "+D,letterSpacing:-0.3}}>Start level {lvlIdx+1}</button>
+          <button onClick={begin} style={{width:"100%",padding:"17px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:17,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 5px 0 "+D,letterSpacing:-0.3}}>Start level {lvlIdx+1}</button>
+          {KALK_INTRO[lv.key]&&introSeen.indexOf(lv.key)!==-1&&(
+            <button onClick={function(){setPhase("intro");}} style={{background:"none",border:"none",color:C,fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit",padding:"6px"}}>How these numbers work</button>
+          )}
+        </div>
+      </div>
+    )}
+
+    {phase==="intro"&&KALK_INTRO[lv.key]&&(
+      <div>
+        {header(KALK_INTRO[lv.key].title,"Before level "+(lvlIdx+1)+", answers "+lv.label,function(){setPhase("menu");},"Back",null)}
+        <div style={{padding:"14px",display:"flex",flexDirection:"column",gap:10}}>
+          <div style={{backgroundColor:"#fff",borderRadius:18,padding:"14px 16px",boxShadow:"0 1px 4px rgba(0,0,0,0.07)"}}>
+            {KALK_INTRO[lv.key].lines.map(function(t,i){return <p key={i} style={{margin:i?"10px 0 0":0,fontSize:14,color:"#3A3A3C",lineHeight:1.55}}>{t}</p>;})}
+          </div>
+          <div style={{backgroundColor:"#fff",borderRadius:18,overflow:"hidden",boxShadow:"0 1px 4px rgba(0,0,0,0.07)"}}>
+            {KALK_INTRO[lv.key].rows.map(function(n,i){return(
+              <div key={n} style={{display:"flex",alignItems:"baseline",gap:14,padding:"10px 16px",borderTop:i?"1px solid #F2F2F7":"none"}}>
+                <span style={{width:44,flexShrink:0,textAlign:"right",fontSize:15,fontWeight:900,color:C,fontVariantNumeric:"tabular-nums"}}>{n.toLocaleString("en-US")}</span>
+                <span style={{fontSize:15,fontWeight:800,color:"#1A1A1A"}}>{euNumber(n)}</span>
+              </div>
+            );})}
+          </div>
+          <button onClick={introDone} style={{width:"100%",padding:"17px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:17,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 5px 0 "+D,letterSpacing:-0.3}}>Start level {lvlIdx+1}</button>
         </div>
       </div>
     )}
@@ -6094,6 +6163,11 @@ function KalkulagailuaScreen(props){
             {sel!==null&&(
               <p style={{margin:"14px 0 0",fontSize:15,fontWeight:800,color:sel===q.c?"#19A85A":"#1A1A1A",lineHeight:1.4}}>
                 {euNumber(q.a)} {KALK_OP_WORD[q.op]} {euNumber(q.b)} berdin {euNumber(q.c)}
+              </p>
+            )}
+            {sel!==null&&sel!==q.c&&kalkParts(q.c).length>0&&(
+              <p style={{margin:"10px 0 0",padding:"10px 12px",borderRadius:14,backgroundColor:BG,fontSize:13,fontWeight:700,color:"#3A3A3C",lineHeight:1.5}}>
+                <span style={{fontWeight:900,color:D}}>{euNumber(q.c)}</span> is {kalkParts(q.c).map(function(pt){return pt.w+" ("+pt.v+")";}).join(" + ")}
               </p>
             )}
           </div>
@@ -6136,6 +6210,18 @@ function KalkulagailuaScreen(props){
                 </div>
               );})}
             </div>
+            {misses.length>0&&(
+              <div style={{textAlign:"left",backgroundColor:"#F9F9FB",borderRadius:16,padding:"10px 14px",marginBottom:16}}>
+                <p style={{margin:"0 0 6px",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>To look at again</p>
+                {misses.map(function(m,i){return(
+                  <div key={i} style={{padding:"7px 0",borderTop:i?"1px solid #EFEFF4":"none"}}>
+                    <p style={{margin:0,fontSize:14,fontWeight:900,color:"#1A1A1A",fontVariantNumeric:"tabular-nums"}}>{m.a.toLocaleString("en-US")} {m.op} {m.b.toLocaleString("en-US")} = {m.c.toLocaleString("en-US")}</p>
+                    <p style={{margin:"2px 0 0",fontSize:13,fontWeight:800,color:"#19A85A",lineHeight:1.4}}>{euNumber(m.a)} {KALK_OP_WORD[m.op]} {euNumber(m.b)} berdin {euNumber(m.c)}</p>
+                    <p style={{margin:"2px 0 0",fontSize:12,color:"#8E8E93",fontWeight:600}}>You picked {euNumber(m.p)}, which is {m.p.toLocaleString("en-US")}</p>
+                  </div>
+                );})}
+              </div>
+            )}
             <div style={{display:"flex",gap:10}}>
               <button onClick={start} style={{flex:1,padding:"15px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+D}}>Play again</button>
               {finished&&lvlIdx<KALK_LEVELS.length-1
