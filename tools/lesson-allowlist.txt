@@ -15,7 +15,7 @@
 # Two cards that duplicate a taught card. Joe chose 2026-11-27 to take them
 # off their lessons and keep the cards in the word file, so the prose still
 # names their headwords while the lesson teaches the twin.
-l87_want:atsegin_dut        # L21 teaches atsegin; atsegin dut is its phrase card, dropped from L106
+l87_want:atsegin_dut        # L19 teaches atsegin; atsegin dut is its phrase card, dropped from L106
 maite                       # L43 teaches maite_izatea (maite zaitut); maite is its twin card
 
 # Before 1.10 this file was empty, and that was the point.
