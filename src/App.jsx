@@ -2086,7 +2086,7 @@ function HomeScreen(props){
     // action. The hero at the top already says what to do, and spaced
     // repetition is worth a plain sentence rather than the words "memory
     // tracker", which explain nothing.
-    srsCard=React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:16,padding:"14px 16px",border:"1px solid #E8E8E8",boxShadow:"0 2px 12px rgba(0,0,0,0.06)"}},
+    srsCard=React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:16,padding:"14px 16px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}},
       React.createElement("p",{style:{margin:"0 0 4px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},"Word Memory"),
       React.createElement("p",{style:{margin:0,fontSize:12,color:"#8E8E93",lineHeight:1.45}},"Nothing here yet. Once you start, we bring each word back just before you would forget it.")
     );
@@ -2098,7 +2098,7 @@ function HomeScreen(props){
     var pct=srsStats.total>0?Math.round(srsStats.learned/srsStats.total*100):0;
     var dueN=dueWords.length;var tiles=[{n:dueN,l:"Due",c:dueN>0?"#D97706":"#AEAEB2",bg:dueN>0?"#FFF8F0":"#F2F2F7"},{n:srsStats.mastered,l:"Mastered",c:"#19A85A",bg:"#EDFAF3"},{n:srsStats.learning,l:"Learning",c:"#8E8E93",bg:"#F2F2F7"},{n:srsStats.unseen,l:"New",c:"#AEAEB2",bg:"#F2F2F7"}];
     srsCard=React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:16,padding:"14px 16px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}},
-      React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}},React.createElement("p",{style:{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}},"Word Memory")),
+      React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}},React.createElement("p",{style:{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}},"Word Memory"),React.createElement("button",{onClick:onProgress,style:{background:"none",border:"none",padding:0,cursor:"pointer",fontFamily:"inherit",fontSize:12,fontWeight:800,color:"#19A85A"}},"Full progress →")),
       React.createElement("div",{style:{height:8,backgroundColor:"#F2F2F7",borderRadius:4,overflow:"hidden",marginBottom:10}},React.createElement("div",{style:{height:"100%",backgroundColor:"#19A85A",borderRadius:3,width:pct+"%"}})),
       React.createElement("p",{style:{margin:"0 0 6px",fontSize:11,color:"#8E8E93",fontWeight:500}},srsStats.learned+" of "+(isPro?VOCABULARY.length:VOCABULARY.filter(isFreeWord).length)+" words learned"),
           React.createElement("div",{style:{display:"flex",gap:8}},tiles.map(function(s,i){return React.createElement("div",{key:i,style:{flex:1,backgroundColor:s.bg,borderRadius:12,padding:"8px 4px",textAlign:"center"}},React.createElement("p",{style:{margin:0,fontSize:16,fontWeight:900,color:s.c}},s.n),React.createElement("p",{style:{margin:0,fontSize:10,fontWeight:700,color:s.c,textTransform:"uppercase"}},s.l));})),
@@ -2304,7 +2304,7 @@ function HomeScreen(props){
       <div style={{display:"grid",gridTemplateColumns:wotd?"1fr 1fr":"1fr",gap:8}}>
         <div style={{backgroundColor:"#fff",borderRadius:16,padding:"13px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}}>
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:6}}>
-            <p style={{margin:0,fontSize:12,fontWeight:800,color:"#1A1A1A"}}>{goalDone?"🎯":"📅"} Today</p>
+            <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>Today</p>
             <p style={{margin:0,fontSize:11,color:goalDone?"#19A85A":"#8E8E93",fontWeight:700}}>{todayCount}/{dailyGoal} words</p>
           </div>
           <div style={{height:5,backgroundColor:"#F2F2F7",borderRadius:3,overflow:"hidden",marginBottom:7}}>
@@ -2317,8 +2317,8 @@ function HomeScreen(props){
             {/* Three permanent buttons for a number people pick once. The
                 line already states the answer, so it carries the control. */}
             <button onClick={function(){setShowGoal(function(v){return !v;});}} style={{background:"none",border:"none",padding:0,margin:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",gap:5}}>
-              <span style={{fontSize:9.5,color:"#AEAEB2",fontWeight:700}}>Daily goal</span>
-              <span style={{fontSize:9.5,color:"#19A85A",fontWeight:800}}>{showGoal?"close":"change"}</span>
+              <span style={{fontSize:11,color:"#8E8E93",fontWeight:700}}>Daily goal</span>
+              <span style={{fontSize:11,color:"#19A85A",fontWeight:800}}>{showGoal?"close":"change"}</span>
             </button>
             {showGoal&&(
               <div style={{display:"flex",gap:4,marginTop:5}}>
@@ -2337,38 +2337,29 @@ function HomeScreen(props){
             <div style={{marginTop:9,paddingTop:8,borderTop:"1px solid #F2F2F7",display:"flex",alignItems:"center",gap:6}}>
               <span style={{fontSize:13}}>{streak>0?"🔥":"🌱"}</span>
               <span style={{fontSize:11,fontWeight:700,color:streak>0?"#1A1A1A":"#8E8E93"}}>{streak>0?(streak+" day streak"):"Start a streak today"}</span>
-              {streak>1&&streak===longest&&<span style={{fontSize:9.5,fontWeight:800,color:"#F59E0B"}}>BEST</span>}
+              {streak>1&&streak===longest&&<span style={{fontSize:10,fontWeight:800,color:"#F59E0B"}}>BEST</span>}
             </div>
           )}
           {daysSinceOpened>=2&&<p style={{margin:"5px 0 0",fontSize:10,color:"#8E8E93"}}>Back after {daysSinceOpened} days!</p>}
         </div>
         {wotd&&(
           <button onClick={function(){onBrowse(wotd.id);}} style={{backgroundColor:"#fff",border:"none",borderRadius:16,padding:"13px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",position:"relative",overflow:"hidden",cursor:"pointer",fontFamily:"inherit",textAlign:"left",width:"100%"}}>
-            <p style={{margin:"4px 0 5px",fontSize:9,fontWeight:800,color:"#19A85A",textTransform:"uppercase",letterSpacing:0.8}}>✨ Today's word</p>
+            <p style={{margin:"0 0 6px",fontSize:13,fontWeight:800,color:"#1A1A1A"}}>Today's word</p>
             <p style={{margin:"0 0 2px",fontSize:18,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.3,lineHeight:1.1}}>{wotd.basque}</p>
             <p style={{margin:"0 0 3px",fontSize:12,color:"#555",fontWeight:600}}>{wotd.english}</p>
-            <p style={{margin:"0 0 4px",fontSize:9,color:"#AEAEB2",fontWeight:600,letterSpacing:0.2}}>{wotd.pronunciation}</p>
-            <p style={{margin:0,fontSize:10,color:"#19A85A",fontWeight:800}}>Read the story →</p>
+            <p style={{margin:"0 0 4px",fontSize:11,color:"#8E8E93",fontWeight:600}}>{wotd.pronunciation}</p>
+            <p style={{margin:0,fontSize:12,color:"#19A85A",fontWeight:800}}>See the word card →</p>
           </button>
         )}
       </div>
 
       {/* ── SRS / Word memory ── */}
       {srsCard}
-      {srsLoaded&&(srsStats.mastered>0||srsStats.due>0||srsStats.learning>0)&&(
-        <button onClick={onProgress} style={{width:"100%",marginTop:10,backgroundColor:"#fff",border:"none",borderRadius:16,boxShadow:"0 1px 3px rgba(0,0,0,0.07)",padding:"13px 16px",cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"space-between",boxShadow:"0 1px 3px rgba(0,0,0,0.05)"}}>
-          <span style={{display:"flex",alignItems:"center",gap:9}}>
-            <span style={{fontSize:17}}>📊</span>
-            <span style={{fontSize:14,fontWeight:800,color:"#1A1A1A"}}>View full progress</span>
-          </span>
-          <span style={{fontSize:16,color:"#C7C7CC"}}>→</span>
-        </button>
-      )}
 
       {/* ── Level cards (for info/unlock) ── */}
       {!isPro&&(
         <div style={{backgroundColor:"#fff",borderRadius:16,padding:"14px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}}>
-          <p style={{margin:"0 0 10px",fontSize:12,fontWeight:800,color:"#1A1A1A"}}>Levels</p>
+          <p style={{margin:"0 0 10px",fontSize:13,fontWeight:800,color:"#1A1A1A"}}>Levels</p>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
             {levelCards}
           </div>
@@ -2383,7 +2374,7 @@ function HomeScreen(props){
       )}
       {isPro&&(
         <div style={{backgroundColor:"#fff",borderRadius:16,padding:"14px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}}>
-          <p style={{margin:"0 0 10px",fontSize:12,fontWeight:800,color:"#1A1A1A"}}>Levels</p>
+          <p style={{margin:"0 0 10px",fontSize:13,fontWeight:800,color:"#1A1A1A"}}>Levels</p>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
             {levelCards}
           </div>
