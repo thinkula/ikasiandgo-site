@@ -7514,7 +7514,7 @@ var LESSONS=[
     emoji:"\uD83D\uDCDB",
     blurb:"The first of the two verbs for to be, the one for who you are.",
     intro:"Basque has two verbs for to be where English has one. This lesson teaches izan, the first of the two. You use it to say what something is, such as a name, a job, or where you come from. The second, egon, comes in lesson 5. Izan's six forms do not look much like one another, so it is easier to learn them together than one at a time.",
-    grammar:{title:"One verb, six shapes",body:"Izan is the to be for who and what you are. Naiz is I am, zara is you are, da is he, she or it is, gara is we are, zarete is you all are, and dira is they are. Each form already names its subject, so naiz on its own is a whole sentence. With their pronouns they pair up as ni naiz, zu zara, hura da, gu gara, zuek zarete, and haiek dira. Hau ura da is this is water."},
+    grammar:{title:"One verb, six shapes",body:"Izan is the to be for who and what you are. Naiz is I am, zara is you are, da is he, she, or it is, gara is we are, zarete is you all are, and dira is they are. Each form already names its subject, so naiz on its own is a whole sentence. With their pronouns they pair up as ni naiz, zu zara, hura da, gu gara, zuek zarete, and haiek dira. Hau ura da is this is water."},
     wordIds:["izan","naiz","zara","da","gara","zarete","dira"],
     tip:[["note","Izan is the to be for who and what you are."],["forms",[["ni","naiz","I am"],["zu","zara","you are"],["hura","da","he, she, or it is"],["gu","gara","we are"],["zuek","zarete","you all are"],["haiek","dira","they are"]]],["note","Each form already names its subject, so naiz on its own is a whole sentence."],["say","Hau ura da.","This is water."]],
   },
