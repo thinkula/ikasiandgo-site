@@ -2022,7 +2022,7 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
       startCustomQuiz(all,"learn",false,review);
     }}/>}
     <StatusBarGuard watch={screen}/>
-    {showOnb&&<OnboardingScreen onDone={function(){STORE.set("onboarding_done","1").catch(function(){});setShowOnb(false);}} onUpgrade={function(){STORE.set("onboarding_done","1").catch(function(){});setShowOnb(false);setScreen("paywall");}}/>}
+    {showOnb&&<OnboardingScreen isPro={isPro} trialAvailable={!trialUsed&&!isPro} onDone={function(){STORE.set("onboarding_done","1").catch(function(){});setShowOnb(false);}} onUpgrade={function(){STORE.set("onboarding_done","1").catch(function(){});setShowOnb(false);setScreen("paywall");}}/>}
   </div>);}
 function HomeScreen(props){
   var VOCABULARY=_VOCAB;
@@ -2155,7 +2155,7 @@ function HomeScreen(props){
           {isTrialActive&&(
             <button onClick={onUpgrade} style={{backgroundColor:"rgba(255,200,0,0.15)",borderRadius:20,padding:"6px 11px",border:"1px solid rgba(255,200,0,0.3)",textAlign:"center",cursor:"pointer",fontFamily:"inherit"}}>
               <p style={{margin:0,fontSize:11,fontWeight:900,color:"#FFE066",lineHeight:1.1}}>{trialDaysLeft===1?"1 day left":trialDaysLeft+" days left"}</p>
-              <p style={{margin:"1px 0 0",fontSize:9,fontWeight:700,color:"rgba(255,220,0,0.85)"}}>Get Pro →</p>
+              <p style={{margin:"1px 0 0",fontSize:10,fontWeight:700,color:"rgba(255,220,0,0.85)"}}>Get Pro →</p>
             </button>
           )}
           {isPro&&!isTrialActive&&(
@@ -2827,6 +2827,9 @@ function OnboardingScreen(props){
   var VOCABULARY=_VOCAB;
   var WC=_WC;
   var onDone=props.onDone,onUpgrade=props.onUpgrade;
+  // The menu replays this, so the last page can be seen mid-trial, after a
+  // trial, or after buying. The trial offer shows only when a trial can start.
+  var isPro=props.isPro,trialAvailable=props.trialAvailable;
   var _s0=useState(0);var slide=_s0[0];var setSlide=_s0[1];
   var a1=VOCABULARY.filter(isFreeWord).length;
   var slides=[
@@ -2865,13 +2868,13 @@ function OnboardingScreen(props){
         <button style={{width:"100%",border:"none",borderRadius:18,padding:"18px",fontSize:16,fontWeight:900,color:"#fff",cursor:"pointer",backgroundColor:"#19A85A",boxShadow:"0 5px 0 #0E7A40",fontFamily:"inherit",letterSpacing:-0.2}} onClick={function(){isLast?onDone():setSlide(function(s){return s+1;});}}>
           {s.cta}
         </button>
-        {isLast&&onUpgrade&&(
-          <button style={{display:"block",width:"100%",marginTop:10,background:"none",border:"1.5px solid #F59E0B",borderRadius:16,color:"#D97706",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit",padding:"14px"}} onClick={onUpgrade}>
-            Try Pro free for 7 days
+        {isLast&&onUpgrade&&!isPro&&(
+          <button style={{display:"block",width:"100%",marginTop:10,background:"none",border:"1.5px solid #D97706",borderRadius:16,color:"#D97706",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit",padding:"14px"}} onClick={onUpgrade}>
+            {trialAvailable?"Try Pro free for 7 days":"Get Pro"}
           </button>
         )}
         {!isLast&&(
-          <button style={{display:"block",margin:"14px auto 0",background:"none",border:"none",color:"#AEAEB2",fontSize:13,cursor:"pointer",fontFamily:"inherit",padding:"6px 16px"}} onClick={onDone}>
+          <button className="hit44" style={{display:"block",margin:"14px auto 0",background:"none",border:"none",color:"#8E8E93",fontSize:13,cursor:"pointer",fontFamily:"inherit",padding:"6px 16px"}} onClick={onDone}>
             Skip
           </button>
         )}
