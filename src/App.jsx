@@ -3709,10 +3709,10 @@ function GamesScreen(props){
 
   var games=[
     {id:"koloreak",emoji:"🎨",title:"Koloreak",desc:"Match Basque color words to real color swatches, and guess the color from the word",tag:"Colors",color:"#7C3AED",dark:"#4C1D95",fn:onKoloreak,best:kolBest,stats:["32 colors","A1-B2","Two modes"],pro:false},
-    {id:"txoko",emoji:"👨‍🍳",title:"Basque Kitchen",desc:"Cook 31 Basque dishes and meals by choosing the right Basque ingredients",tag:"Story",color:"#C2510E",dark:"#92400E",fn:onTxoko,best:txokoBest,stats:["31 dishes","5 steps each","A1-B2"],pro:false},
+    {id:"txoko",emoji:"👨‍🍳",title:"Basque Kitchen",desc:"Cook 31 Basque dishes and meals by choosing the right Basque ingredients",tag:"Cooking",color:"#C2510E",dark:"#92400E",fn:onTxoko,best:txokoBest,stats:["31 dishes","5 steps each","A1-B2"],pro:false},
     {id:"arbola",emoji:"🌳",title:"Arbola Familiarra",desc:"Build ten Basque family portraits by adding the right family members one by one",tag:"Family",color:"#0D9488",dark:"#134E4A",fn:onArbola,best:arbolaBest,stats:["10 families","5 or 6 members","A1-B2"],pro:false},
     {id:"tap",emoji:"⚡",title:"Tap the Word",desc:"Tap the right translation before the timer runs out. Speed increases every 3 rounds",tag:"Speed",color:"#F97316",dark:"#C2510E",fn:onTap,best:tapBest,stats:["10 rounds","Gets faster","Combo points"],pro:false},
-    {id:"ordutegi",emoji:"🕐",title:"Ordutegi",desc:"Plan your day in Basque, use numbers and times to navigate real-life scenarios",tag:"Numbers",color:"#0369A1",dark:"#0C4A6E",fn:onOrdutegi,best:ordBest,stats:["23 scenarios","Numbers & time","A1-B2"],pro:false},
+    {id:"ordutegi",emoji:"🕐",title:"Ordutegi",desc:"Plan your day in Basque, using numbers and times in real-life scenarios",tag:"Numbers",color:"#0369A1",dark:"#0C4A6E",fn:onOrdutegi,best:ordBest,stats:["23 scenarios","Numbers & time","A1-B2"],pro:false},
     {id:"kalkulua",emoji:"🧮",title:"Kalkulagailua",desc:"Work out the sum, then pick the answer written as a Basque number, from zero to a thousand",tag:"Math",color:"#4F46E5",dark:"#312E81",fn:onKalkulua,best:kalkBest,bestLabel:"Highest level",stats:["4 levels","+ − × ÷","0 to 1,000"],pro:true},
     {id:"pairs",emoji:"🃏",title:"Memory Pairs",desc:"Flip cards to match Basque words with their English translations",tag:"Memory",color:"#19A85A",dark:"#0E7A40",fn:onPairs,best:pairsBest,bestLabel:"Cleared",stats:["4-8 pairs","Timed","All topics"],pro:false},
   ];
@@ -9776,7 +9776,10 @@ function storiesOk(arr){
   return true;
 }
 
-var STORY_CATS={story:{label:"Story",color:"#0D9488",emoji:"📖"},folktale:{label:"Legend",color:"#9B5DE5",emoji:"🏔️"},dialogue:{label:"Dialogue",color:"#F97316",emoji:"💬"}};
+// Story, Legend, or Dialogue. They used to carry their own colors, which
+// clashed with the level colors (a dialogue was A1 orange, a legend B1
+// purple); 1.10 shows the type as a grey tag and the reader in brand green.
+var STORY_CATS={story:{label:"Story",emoji:"📖"},folktale:{label:"Legend",emoji:"🏔️"},dialogue:{label:"Dialogue",emoji:"💬"}};
 var STORY_LEVEL_C={A1:"#F97316",A2:"#0891B2",B1:"#9B5DE5",B2:"#F72585"};
 
 function StoryScreen(props){
@@ -9835,7 +9838,7 @@ function StoryScreen(props){
               var cat=STORY_CATS[st.cat]||STORY_CATS.story;
               var isDone=doneStories.indexOf(st.id)!==-1;
               return React.createElement("button",{key:st.id,onClick:function(){if(locked){onUpgrade();}else{setSelStory(st);setShowTr(false);window.scrollTo(0,0);}},style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:"none",borderRadius:18,padding:"15px 16px",marginBottom:10,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 1px 4px rgba(0,0,0,0.06)",position:"relative",overflow:"hidden",opacity:locked?0.65:1}},
-                React.createElement("div",{style:{position:"absolute",top:0,left:0,bottom:0,width:4,backgroundColor:cat.color}}),
+                isDone&&React.createElement("div",{style:{position:"absolute",top:0,left:0,bottom:0,width:4,backgroundColor:"#19A85A"}}),
                 React.createElement("div",{style:{display:"flex",alignItems:"center",gap:13}},
                   React.createElement("span",{style:{fontSize:30,flexShrink:0}},st.emoji),
                   React.createElement("div",{style:{flex:1,minWidth:0}},
@@ -9845,8 +9848,8 @@ function StoryScreen(props){
                     ),
                     React.createElement("p",{style:{margin:"1px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600}},st.titleEn),
                     React.createElement("div",{style:{display:"flex",alignItems:"center",gap:6,marginTop:5}},
-                      React.createElement("span",{style:{fontSize:10,fontWeight:800,color:cat.color,backgroundColor:cat.color+"18",padding:"2px 8px",borderRadius:10}},cat.emoji+" "+cat.label),
-                      React.createElement("span",{style:{fontSize:11,color:"#C7C7CC",fontWeight:600}},st.lines.length+" lines")
+                      React.createElement("span",{style:{fontSize:10,fontWeight:800,color:"#555",backgroundColor:"#F2F2F7",padding:"2px 8px",borderRadius:10}},cat.emoji+" "+cat.label),
+                      React.createElement("span",{style:{fontSize:11,color:"#8E8E93",fontWeight:600}},st.lines.length+" lines")
                     )
                   ),
                   locked?React.createElement("span",{style:{fontSize:16,flexShrink:0}},"\uD83D\uDD12"):React.createElement("span",{style:{fontSize:18,color:"#D1D1D6",flexShrink:0}},"\u2192")
@@ -9866,7 +9869,7 @@ function StoryScreen(props){
   return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#FBFBFD",fontFamily:"Nunito,system-ui,sans-serif"}},
     wordPopup,
     // Reader header
-    React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(135deg,"+cat.color+","+(cat.color==="#0D9488"?"#134E4A":cat.color==="#9B5DE5"?"#5B21B6":"#C2510E")+")",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:20,paddingLeft:18,paddingRight:18}},
+    React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:20,paddingLeft:18,paddingRight:18}},
       React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:12}},
         React.createElement("button",{"aria-label":"Back",onClick:function(){setSelStory(null);setTappedWord(null);window.scrollTo(0,0);},style:{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190"),
         React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"4px 11px",borderRadius:12}},st.level+" \u00B7 "+cat.label)
@@ -9884,7 +9887,7 @@ function StoryScreen(props){
       React.createElement("p",{style:{margin:"0 0 14px",fontSize:13,color:"#8E8E93",fontWeight:600,lineHeight:1.5,fontStyle:"italic"}},st.intro),
       React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",backgroundColor:"#F2F2F7",borderRadius:14,padding:"10px 14px",marginBottom:18}},
         React.createElement("span",{style:{fontSize:13,fontWeight:700,color:"#1A1A1A"}},"\uD83D\uDCAC Show English translation"),
-        React.createElement("button",{"aria-label":"Toggle English translation",onClick:function(){setShowTr(function(v){return !v;});haptic("light");},style:{position:"relative",width:48,height:28,borderRadius:14,border:"none",cursor:"pointer",backgroundColor:showTr?cat.color:"#D1D1D6",transition:"background-color 0.2s",flexShrink:0}},
+        React.createElement("button",{"aria-label":"Toggle English translation",onClick:function(){setShowTr(function(v){return !v;});haptic("light");},style:{position:"relative",width:48,height:28,borderRadius:14,border:"none",cursor:"pointer",backgroundColor:showTr?"#19A85A":"#D1D1D6",transition:"background-color 0.2s",flexShrink:0}},
           React.createElement("div",{style:{position:"absolute",top:3,left:showTr?23:3,width:22,height:22,borderRadius:"50%",backgroundColor:"#fff",transition:"left 0.2s",boxShadow:"0 1px 3px rgba(0,0,0,0.2)"}})
         )
       )
@@ -9895,7 +9898,7 @@ function StoryScreen(props){
         return React.createElement("div",{key:li,style:{marginBottom:showTr?16:13}},
           React.createElement("p",{style:{margin:0,fontSize:19,lineHeight:1.7,fontWeight:600,color:"#1A1A1A"}},
             line.w.map(function(tok,ti){
-              return React.createElement("span",{key:ti,onClick:function(){setTappedWord({eu:tok[0],en:tok[1]});},style:{cursor:"pointer",borderBottom:"1.5px dotted "+cat.color+"66",paddingBottom:1,marginRight:5,display:"inline-block"}},tok[0]);
+              return React.createElement("span",{key:ti,onClick:function(){setTappedWord({eu:tok[0],en:tok[1]});},style:{cursor:"pointer",borderBottom:"1.5px dotted #19A85A66",paddingBottom:1,marginRight:5,display:"inline-block"}},tok[0]);
             })
           ),
           showTr&&React.createElement("p",{style:{margin:"4px 0 0",fontSize:14,color:"#8E8E93",fontWeight:500,fontStyle:"italic",lineHeight:1.4,animation:"fadeIn 0.3s ease"}},line.tr)
@@ -9904,7 +9907,7 @@ function StoryScreen(props){
     ),
     // Finish button
     React.createElement("div",{style:{padding:"20px 18px calc(40px + env(safe-area-inset-bottom,0px))"}},
-      React.createElement("button",{onClick:function(){markDone(st.id);sfx("complete");haptic("success");setSelStory(null);setTappedWord(null);window.scrollTo(0,0);},style:{width:"100%",border:"none",borderRadius:18,padding:"16px",fontSize:16,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,"+cat.color+","+(cat.color==="#0D9488"?"#134E4A":cat.color==="#9B5DE5"?"#5B21B6":"#C2510E")+")",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 "+(cat.color==="#0D9488"?"#0B3D38":cat.color==="#9B5DE5"?"#4C1D95":"#92400E"),letterSpacing:-0.2}},
+      React.createElement("button",{onClick:function(){markDone(st.id);sfx("complete");haptic("success");setSelStory(null);setTappedWord(null);window.scrollTo(0,0);},style:{width:"100%",border:"none",borderRadius:18,padding:"16px",fontSize:16,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,#0E7A40,#19A85A)",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 #093D24",letterSpacing:-0.2}},
         (doneStories.indexOf(st.id)!==-1?"\u2713 Read again":"Mark as read")+" \u2192"
       )
     )
