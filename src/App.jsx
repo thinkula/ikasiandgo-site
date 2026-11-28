@@ -2302,10 +2302,10 @@ function HomeScreen(props){
         <div style={{backgroundColor:"#fff",borderRadius:16,padding:"13px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}}>
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:6}}>
             <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>Today</p>
-            <p style={{margin:0,fontSize:11,color:goalDone?"#19A85A":"#8E8E93",fontWeight:700}}>{todayCount}/{dailyGoal} words</p>
+            <p style={{margin:0,fontSize:11,color:goalDone?"#19A85A":"#8E8E93",fontWeight:700}}>{goalDone?"Goal met ✓":todayCount+" of "+dailyGoal+" words"}</p>
           </div>
           <div style={{height:5,backgroundColor:"#F2F2F7",borderRadius:3,overflow:"hidden",marginBottom:7}}>
-            <div style={{height:"100%",backgroundColor:goalDone?"#19A85A":"#F59E0B",borderRadius:3,width:goalPct+"%",transition:"width 0.5s ease"}}/>
+            <div style={{height:"100%",backgroundColor:"#19A85A",borderRadius:3,width:goalPct+"%",transition:"width 0.5s ease"}}/>
           </div>
           {goalDone?(
             <p style={{margin:0,fontSize:11,color:"#19A85A",fontWeight:700}}>✓ Goal complete!</p>
