@@ -3084,7 +3084,7 @@ function PaywallScreen(props){
         <button onClick={onContinueFree} aria-label="Close" style={{position:"absolute",top:"calc(env(safe-area-inset-top, 20px) + 8px)",right:16,zIndex:10,background:"rgba(255,255,255,0.25)",border:"none",color:"#fff",width:36,height:36,borderRadius:"50%",cursor:"pointer",fontSize:18,fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",lineHeight:1}}>✕</button>
         <Logo size={44}/>
         <h1 style={{margin:"14px 0 4px",fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.8,lineHeight:1.1}}>Ikasi Pro</h1>
-        <p style={{margin:"0 0 0",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:500}}>Unlock the full Basque experience</p><div style={{display:"flex",gap:8,justifyContent:"center",marginBottom:12,flexWrap:"wrap"}}>
+        <p style={{margin:"0 0 0",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:500}}>Every level, lesson, and story</p><div style={{display:"flex",gap:8,justifyContent:"center",marginTop:12,marginBottom:12,flexWrap:"wrap"}}>
           {[vocabCount.toLocaleString("en-US")+" words","17 topics","A1 to B2","Spaced repetition"].map(function(s){return(
             <span key={s} style={{fontSize:11,fontWeight:700,color:"rgba(255,255,255,0.9)",backgroundColor:"rgba(255,255,255,0.15)",padding:"4px 10px",borderRadius:20}}>{s}</span>
           );})}
@@ -3097,7 +3097,7 @@ function PaywallScreen(props){
 
         {/* ── Single lifetime price ── */}
         <div style={{backgroundColor:"#fff",borderRadius:18,border:"2px solid #19A85A",boxShadow:"0 0 0 3px rgba(25,168,90,0.15)",padding:"18px 16px",margin:"12px 0 14px",textAlign:"center",position:"relative"}}>
-          <span style={{position:"absolute",top:-9,left:"50%",transform:"translateX(-50%)",fontSize:9,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"2px 10px",borderRadius:20,whiteSpace:"nowrap",letterSpacing:0.3}}>⭐ LIFETIME</span>
+          <span style={{position:"absolute",top:-9,left:"50%",transform:"translateX(-50%)",fontSize:10,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"2px 10px",borderRadius:20,whiteSpace:"nowrap",letterSpacing:0.3}}>⭐ LIFETIME</span>
           <p style={{margin:"4px 0 1px",fontSize:34,fontWeight:900,color:"#19A85A"}}>{price}</p>
           <p style={{margin:0,fontSize:12,color:"#8E8E93",fontWeight:700}}>one-time purchase</p>
         </div>
@@ -3131,21 +3131,21 @@ function PaywallScreen(props){
           </button>
         )}
         <button style={{width:"100%",border:"none",borderRadius:18,padding:"17px",fontSize:17,fontWeight:900,color:"#fff",cursor:"pointer",backgroundColor:"#D97706",boxShadow:"0 5px 0 #92400E",fontFamily:"inherit",marginBottom:12}} onClick={onStart}>
-          {"Unlock Lifetime: "+price}
+          {"Unlock Lifetime · "+price}
         </button>
         <button style={{width:"100%",backgroundColor:"transparent",border:"none",color:"#8E8E93",fontSize:13,cursor:"pointer",fontFamily:"inherit",padding:"10px",fontWeight:500}} onClick={onContinueFree}>
           Continue with free A1 words
         </button>
-        <button style={{width:"100%",backgroundColor:"transparent",border:"none",color:"#AEAEB2",fontSize:11,cursor:"pointer",fontFamily:"inherit",padding:"6px"}} onClick={onSubscribe}>
+        <button style={{width:"100%",backgroundColor:"transparent",border:"none",color:"#8E8E93",fontSize:12,cursor:"pointer",fontFamily:"inherit",padding:"12px"}} onClick={onSubscribe}>
           Restore purchases
         </button>
         <p style={{textAlign:"center",fontSize:11,color:"#AEAEB2",margin:"8px 0 0",lineHeight:1.5}}>
           {freeCount+" A1 words always free. One purchase unlocks the rest, forever."}
         </p>
         <div style={{display:"flex",justifyContent:"center",gap:16,marginTop:16}}>
-          <a href="https://ikasiandgo.com/privacy" target="_blank" style={{fontSize:11,color:"#CCC",textDecoration:"none",fontFamily:"inherit"}}>Privacy Policy</a>
-          <a href="https://ikasiandgo.com/terms" target="_blank" style={{fontSize:11,color:"#CCC",textDecoration:"none",fontFamily:"inherit"}}>Terms of Use</a>
-          <span style={{fontSize:11,color:"#DDD"}}>v{VERSION}</span>
+          <a className="hit44" href="https://ikasiandgo.com/privacy" target="_blank" style={{fontSize:11,color:"#A1A1AA",textDecoration:"none",fontFamily:"inherit"}}>Privacy Policy</a>
+          <a className="hit44" href="https://ikasiandgo.com/terms" target="_blank" style={{fontSize:11,color:"#A1A1AA",textDecoration:"none",fontFamily:"inherit"}}>Terms of Use</a>
+          <span style={{fontSize:11,color:"#C7C7CC"}}>v{VERSION}</span>
         </div>
       </div>
     </div>
@@ -9383,19 +9383,19 @@ function MenuScreen(props){
     </div>
 
     <div style={{padding:"16px 14px calc(30px + env(safe-area-inset-bottom, 0px))",display:"flex",flexDirection:"column",gap:10}}>
-      <Row emoji={"\uD83D\uDCAC"} title="Send feedback" sub="A word to add, a mistake, anything else" onClick={onFeedback}/>
+      <Row emoji={"\uD83D\uDCAC"} title="Send feedback" sub="A word to add, a mistake, or anything else" onClick={onFeedback}/>
       <Row emoji={sfxOn?"\uD83D\uDD0A":"\uD83D\uDD07"} title="Sound" sub="Effects while you answer"
            badge={sfxOn?"On":"Off"}
            onClick={function(){var nv=!sfxOn;setSfxOnState(nv);setSfxOn(nv);if(nv)sfx("correct");}}/>
-      <Row emoji={"\u2B50"} title="Rate this app" sub="It helps more than you would think" onClick={function(){openUrl(APP_STORE_REVIEW_URL);}}/>
+      <Row emoji={"\u2B50"} title="Rate this app" sub="Leave a rating on the App Store" onClick={function(){openUrl(APP_STORE_REVIEW_URL);}}/>
 
       <p style={{margin:"8px 0 0",fontSize:11,fontWeight:800,color:"#A1A1AA",letterSpacing:0.3,paddingLeft:4}}>ABOUT</p>
       <Row emoji={"\uD83C\uDF0D"} title="About this app and Basque" sub="The introduction, again" onClick={onReplayIntro}/>
       <Row emoji={"\uD83C\uDF10"} title="ikasiandgo.com" sub="The website" onClick={function(){openUrl("https://ikasiandgo.com");}}/>
 
       <div style={{display:"flex",justifyContent:"center",gap:16,marginTop:10}}>
-        <button onClick={function(){openUrl("https://ikasiandgo.com/privacy");}} style={{background:"none",border:"none",fontSize:11,color:"#A1A1AA",cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>Privacy Policy</button>
-        <button onClick={function(){openUrl("https://ikasiandgo.com/terms");}} style={{background:"none",border:"none",fontSize:11,color:"#A1A1AA",cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>Terms of Use</button>
+        <button className="hit44" onClick={function(){openUrl("https://ikasiandgo.com/privacy");}} style={{background:"none",border:"none",fontSize:11,color:"#A1A1AA",cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>Privacy Policy</button>
+        <button className="hit44" onClick={function(){openUrl("https://ikasiandgo.com/terms");}} style={{background:"none",border:"none",fontSize:11,color:"#A1A1AA",cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>Terms of Use</button>
       </div>
       <p style={{margin:"2px 0 0",fontSize:11,color:"#C7C7CC",textAlign:"center"}}>Ikasi &amp; Go™ v{VERSION}</p>
     </div>
