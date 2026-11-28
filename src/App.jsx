@@ -2053,6 +2053,16 @@ function HomeScreen(props){
   function setCumul(fn){var nv=typeof fn==="function"?fn(cumul):fn;setCumulRaw(nv);setLvlRaw(function(l){setTopicRaw(function(t){STORE.set("last_config",JSON.stringify({lvl:l,topic:t,cumul:nv})).catch(function(){});return t;});return l;});}
   useEffect(function(){STORE.get("last_config").then(function(r){if(r&&r.value){try{var d=JSON.parse(r.value);if(d.lvl)setLvlRaw(d.lvl);if(d.topic)setTopicRaw(d.topic);if(d.cumul)setCumulRaw(d.cumul);}catch(e){}}}).catch(function(){});},[]);
   var L=CL[lvl];
+  // The chosen topic can sit far along the chip row, out of sight, so the
+  // Start button named a topic the screen did not show. Bring it into view,
+  // scrolling the row only, never the page.
+  var chipsRef=React.useRef(null);
+  React.useEffect(function(){
+    var row=chipsRef.current;if(!row)return;
+    var chip=row.querySelector('[data-topic="'+topic+'"]');if(!chip)return;
+    var left=chip.offsetLeft-(row.clientWidth-chip.offsetWidth)/2;
+    row.scrollTo({left:Math.max(0,left),behavior:"smooth"});
+  },[topic]);
   var topicCounts=useMemo(function(){var o={};var allPool=getPool(VOCABULARY,lvl,"all",cumul,isPro);o.all=allPool.length;for(var i=0;i<TOPICS.length;i++){var t=TOPICS[i];if(t.key==="all")continue;var p=getPool(VOCABULARY,lvl,t.key,cumul,isPro);o[t.key]=p.length;}return o;},[lvl,cumul,isPro,_VOCAB.length,vocabVersion]);
   var poolSize=topic==="all"?topicCounts.all:(topicCounts[topic]||0);
   var effectiveCount=Math.min(poolSize,sessionLen);// No totalSessions guard: a new user is on A1, so this is already false for
@@ -2193,19 +2203,19 @@ function HomeScreen(props){
             <button key={key} onClick={function(){if(locked){setModal(key);return;}setLvl(key);}}
               style={{flex:1,padding:"12px 4px",border:"none",borderBottom:active?"3px solid "+L2.color:"3px solid transparent",backgroundColor:active?L2.bg+"80":"#fff",cursor:"pointer",fontFamily:"inherit",textAlign:"center",transition:"all 0.15s"}}>
               <p style={{margin:0,fontSize:14,fontWeight:900,color:active?L2.color:locked?"#C7C7CC":"#8E8E93",lineHeight:1}}>{key}</p>
-              <p style={{margin:0,fontSize:8,color:active?L2.color:"#C7C7CC",fontWeight:600,marginTop:1}}>{locked?"🔒":active?"●":"·"}</p>
+              {locked&&<p style={{margin:0,fontSize:8,color:"#C7C7CC",fontWeight:600,marginTop:1}}>🔒</p>}
             </button>
           );
         })}
       </div>
 
       {/* Topic chips */}
-      <div className="hscroll" style={{display:"flex",gap:5,overflowX:"auto",padding:"10px 14px",WebkitOverflowScrolling:"touch",borderBottom:"1px solid #F2F2F7"}}>
+      <div ref={chipsRef} className="hscroll" style={{display:"flex",gap:5,overflowX:"auto",padding:"10px 14px",WebkitOverflowScrolling:"touch",borderBottom:"1px solid #F2F2F7"}}>
         {TOPICS.map(function(t){
           var active=topic===t.key;var cnt=topicCounts[t.key]||0;var bad=t.key!=="all"&&cnt===0;var tk=t.key;
           var locked=false;// depth-gate: all topics are free at A1; A2+ is gated by level, not topic
           return(
-            <button key={t.key} onClick={function(){if(!bad){if(locked){onUpgrade();}else{setTopic(tk);}}}}
+            <button key={t.key} data-topic={t.key} onClick={function(){if(!bad){if(locked){onUpgrade();}else{setTopic(tk);}}}}
               style={{flexShrink:0,padding:"6px 12px",borderRadius:20,border:"1.5px solid "+(active?L.dark:"#E8E8E8"),backgroundColor:active?L.color:"#F2F2F7",cursor:bad?"default":"pointer",fontFamily:"inherit",opacity:bad?0.4:1,transition:"all 0.12s"}}>
               <span style={{fontSize:12,fontWeight:active?800:500,color:active?"#fff":locked?"#C7C7CC":"#555",whiteSpace:"nowrap"}}>{locked?"🔒 ":""}{t.label}</span>
             </button>
@@ -2216,7 +2226,7 @@ function HomeScreen(props){
       {/* Controls + Start */}
       <div style={{padding:"12px 14px 14px"}}>
         
-        {pw&&<div style={{backgroundColor:pw.bg,border:"1.5px solid "+pw.b,borderRadius:12,padding:"9px 12px",marginBottom:10}}><p style={{margin:"0 0 "+(pw.cta?"6px":"0"),fontSize:12,color:pw.c,fontWeight:600}}>{pw.msg}</p>{pw.cta&&<button onClick={onUpgrade} style={{width:"100%",backgroundColor:"#19A85A",border:"none",borderRadius:12,padding:"8px",fontSize:12,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}}>Unlock with Pro</button>}</div>}
+        {pw&&<div style={{backgroundColor:pw.bg,border:"1.5px solid "+pw.b,borderRadius:12,padding:"9px 12px",marginBottom:10}}><p style={{margin:"0 0 "+(pw.cta?"6px":"0"),fontSize:12,color:pw.c,fontWeight:600}}>{pw.msg}</p>{pw.cta&&<button onClick={onUpgrade} style={{width:"100%",backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"8px",fontSize:12,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}}>Unlock with Pro</button>}</div>}
         <button style={{width:"100%",border:"2px solid "+(poolSize===0?"#C7C7CC":L.color),borderRadius:14,padding:"12px",fontSize:15,fontWeight:900,color:poolSize===0?"#AEAEB2":L.dark,cursor:poolSize===0?"not-allowed":"pointer",backgroundColor:"#fff",fontFamily:"inherit",letterSpacing:-0.2,transition:"all 0.15s"}} onClick={function(){
           // The count the button states, not the session length setting. With
           // sessionLen passed straight through, "Start · 10 questions" on a
@@ -2262,7 +2272,7 @@ function HomeScreen(props){
         <div style={{backgroundColor:"#fff",border:"1.5px solid #F59E0B",borderRadius:16,padding:"13px 14px"}}>
           <p style={{margin:"0 0 4px",fontSize:13,fontWeight:800,color:"#D97706"}}>Your free trial has ended</p>
           <p style={{margin:"0 0 8px",fontSize:12,color:"#8E8E93"}}>Unlock Pro to keep every level, or keep learning with the free A1 words.</p>
-          <button onClick={onUpgrade} style={{width:"100%",backgroundColor:"#19A85A",border:"none",borderRadius:12,padding:"10px",fontSize:13,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit",boxShadow:"0 1px 3px rgba(0,0,0,0.12)"}}>Unlock Pro</button>
+          <button onClick={onUpgrade} style={{width:"100%",backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"10px",fontSize:13,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit",boxShadow:"0 1px 3px rgba(0,0,0,0.12)"}}>Unlock Pro</button>
           <button onClick={function(){setTrialCardHidden(true);try{STORE.set("trial_card_hidden","1").catch(function(){});}catch(e){}}} style={{width:"100%",marginTop:6,background:"none",border:"none",padding:"6px",fontSize:12,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>Not now</button>
         </div>
       )}
@@ -2346,7 +2356,8 @@ function HomeScreen(props){
           the level tabs at the top of the quiz card, and per-level progress
           is on the Progress screen. What it carried that nothing else did
           was the way to Pro, so that is what stays. */}
-      {!isPro&&(
+      {/* Not while the trial-ended card above is showing: one ask per screen. */}
+      {!isPro&&!(props.trialEnded&&!trialCardHidden)&&(
         <div style={{backgroundColor:"#fff",borderRadius:16,padding:"14px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}}>
           <p style={{margin:"0 0 4px",fontSize:13,fontWeight:800,color:"#1A1A1A"}}>Ikasi Pro</p>
           <p style={{margin:"0 0 10px",fontSize:12,color:"#8E8E93",lineHeight:1.45}}>{proWords} more words at A2, B1, and B2, {proLessons} more lessons, and {proStories} more stories.</p>
