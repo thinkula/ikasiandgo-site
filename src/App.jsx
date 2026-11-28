@@ -2180,7 +2180,7 @@ function HomeScreen(props){
     {/* ── The path comes first. It is what the App Store listing leads with,
            and at this length it is the product; the quiz is the side door. ── */}
     <div style={{padding:"14px 14px 0"}}>
-      <button onClick={onLearn} style={{width:"100%",border:"none",borderRadius:16,padding:"18px 20px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",background:"linear-gradient(135deg,#5B21B6,#7C3AED)",boxShadow:"0 4px 16px rgba(124,58,237,0.3)",position:"relative",overflow:"hidden",display:"flex",alignItems:"center",gap:14}}>
+      <button onClick={onLearn} style={{width:"100%",border:"none",borderRadius:16,padding:"18px 20px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",background:"linear-gradient(135deg,#0E7A40,#19A85A)",boxShadow:"0 4px 16px rgba(14,122,64,0.3)",position:"relative",overflow:"hidden",display:"flex",alignItems:"center",gap:14}}>
         <div style={{position:"absolute",top:-20,right:-20,width:90,height:90,borderRadius:"50%",backgroundColor:"rgba(255,255,255,0.08)"}}/>
         <div style={{fontSize:38,flexShrink:0,position:"relative"}}>🎓</div>
         <div style={{flex:1,position:"relative"}}>
@@ -2554,7 +2554,7 @@ function QuizScreen(props){
           {/* MC / Typing question */}
           {(isMC||isType||result)&&!isFB&&(
             <div style={{textAlign:"center"}}>
-              {q.review&&<p style={{display:"inline-block",margin:"0 0 12px",padding:"3px 11px",borderRadius:20,backgroundColor:"#F5F3FF",color:"#6D28D9",fontSize:12,fontWeight:800,letterSpacing:0.2}}>From an earlier lesson</p>}
+              {q.review&&<p style={{display:"inline-block",margin:"0 0 12px",padding:"3px 11px",borderRadius:20,backgroundColor:"#EDFAF3",color:"#0E7A40",fontSize:12,fontWeight:800,letterSpacing:0.2}}>From an earlier lesson</p>}
               <h2 style={{margin:"0 0 10px",fontSize:isMC&&!snz?(q.word.basque.length>14?26:q.word.basque.length>10?32:40):30,fontWeight:800,color:"#2A2A28",letterSpacing:-0.3,wordBreak:"break-word",lineHeight:1.2}}>{isMC&&!snz?q.word.basque:q.prompt}</h2>
               {isMC&&!result&&<p style={{margin:0,fontSize:12,color:"#B8B8C0",fontWeight:600,letterSpacing:0.2}}>{snz?"Which is the Basque word?":"What does this mean in English?"}</p>}
               {isType&&!result&&<p style={{margin:"4px 0 0",fontSize:11,color:lc,fontWeight:800,letterSpacing:0.5,textTransform:"uppercase"}}>→ type in Basque</p>}
@@ -9074,10 +9074,10 @@ function firstUnfinishedLesson(doneLessons,isPro){
 //   ["forms", [[...2 or 3 cells]...]]   a small table
 function TipParts(props){
   var E=React.createElement;var parts=props.parts||[];
-  var ink="#4C1D95",soft="#6B5CA5",dark="#1A1A1A";
-  var chip={backgroundColor:"#E4DDFD",color:"#4C1D95",borderRadius:8,padding:"2px 8px",fontSize:14,fontWeight:800,whiteSpace:"nowrap"};
+  var ink="#093D24",soft="#3D7A5A",dark="#1A1A1A";
+  var chip={backgroundColor:"#D4EDE0",color:"#093D24",borderRadius:8,padding:"2px 8px",fontSize:14,fontWeight:800,whiteSpace:"nowrap"};
   var small={fontSize:12.5,color:soft,fontWeight:600};
-  function row(i,kids,extra){var st={padding:i===0?"0 0 9px":"9px 0",borderTop:i===0?"none":"1px solid #E4DDFD"};if(extra)for(var k in extra)st[k]=extra[k];return E("div",{key:i,style:st},kids);}
+  function row(i,kids,extra){var st={padding:i===0?"0 0 9px":"9px 0",borderTop:i===0?"none":"1px solid #D4EDE0"};if(extra)for(var k in extra)st[k]=extra[k];return E("div",{key:i,style:st},kids);}
   return E("div",null,parts.map(function(p,i){
     var kind=p[0];
     if(kind==="note")return row(i,E("p",{style:{margin:0,fontSize:14,color:ink,lineHeight:1.55,fontWeight:500}},p[1]));
@@ -9199,15 +9199,15 @@ function LearnScreen(props){
         var unlocked=isUnlocked(idx);
         var isDone=doneLessons.indexOf(lesson.id)!==-1;
         var isNext=!!nextLesson&&nextLesson.id===lesson.id;
-        return React.createElement("button",{key:lesson.id,onClick:function(){openLesson(lesson);},disabled:!unlocked&&!needsPro,style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:isNext?"2px solid #7C3AED":"none",borderRadius:18,padding:isNext?"14px":"16px",marginBottom:11,cursor:(unlocked||needsPro)?"pointer":"default",fontFamily:"inherit",boxShadow:isNext?"0 2px 12px rgba(124,58,237,0.18)":"0 1px 4px rgba(0,0,0,0.06)",opacity:(unlocked||needsPro)?1:0.55,position:"relative",overflow:"hidden"}},
-          React.createElement("div",{style:{position:"absolute",top:0,left:0,bottom:0,width:4,backgroundColor:isDone?"#19A85A":needsPro?"#F59E0B":unlocked?"#7C3AED":"#C7C7CC"}}),
+        return React.createElement("button",{key:lesson.id,onClick:function(){openLesson(lesson);},disabled:!unlocked&&!needsPro,style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:isNext?"2px solid #0E7A40":"none",borderRadius:18,padding:isNext?"14px":"16px",marginBottom:11,cursor:(unlocked||needsPro)?"pointer":"default",fontFamily:"inherit",boxShadow:isNext?"0 2px 12px rgba(14,122,64,0.18)":"0 1px 4px rgba(0,0,0,0.06)",opacity:(unlocked||needsPro)?1:0.55,position:"relative",overflow:"hidden"}},
+          React.createElement("div",{style:{position:"absolute",top:0,left:0,bottom:0,width:4,backgroundColor:isDone?"#19A85A":needsPro?"#F59E0B":unlocked?"#0E7A40":"#C7C7CC"}}),
           React.createElement("div",{style:{display:"flex",alignItems:"center",gap:13}},
-            React.createElement("div",{style:{width:48,height:48,borderRadius:14,backgroundColor:isDone?"#EDFAF3":needsPro?"#FEF3C7":unlocked?"#F5F3FF":"#ECECEF",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:(unlocked||needsPro)?24:18,fontWeight:(unlocked||needsPro)?400:900,color:(unlocked||needsPro)?"inherit":"#A0A0A8"}},(unlocked||needsPro)?lesson.emoji:String(lesson.num)),
+            React.createElement("div",{style:{width:48,height:48,borderRadius:14,backgroundColor:isDone?"#EDFAF3":needsPro?"#FEF3C7":unlocked?"#EDFAF3":"#ECECEF",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:(unlocked||needsPro)?24:18,fontWeight:(unlocked||needsPro)?400:900,color:(unlocked||needsPro)?"inherit":"#A0A0A8"}},(unlocked||needsPro)?lesson.emoji:String(lesson.num)),
             React.createElement("div",{style:{flex:1,minWidth:0}},
               React.createElement("div",{style:{display:"flex",alignItems:"center",gap:7}},
                 React.createElement("span",{style:{fontSize:11,fontWeight:800,color:"#8E8E93"}},"LESSON "+lesson.num),
                 isDone&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#19A85A"}},"\u2713"),
-                isNext&&React.createElement("span",{style:{fontSize:9.5,fontWeight:900,color:"#fff",backgroundColor:"#7C3AED",borderRadius:7,padding:"2px 7px",letterSpacing:0.5}},"NEXT")
+                isNext&&React.createElement("span",{style:{fontSize:9.5,fontWeight:900,color:"#fff",backgroundColor:"#0E7A40",borderRadius:7,padding:"2px 7px",letterSpacing:0.5}},"NEXT")
               ),
               React.createElement("p",{style:{margin:"1px 0 0",fontSize:17,fontWeight:900,color:(unlocked||needsPro)?"#1A1A1A":"#9A9AA2"}},lesson.title),
               React.createElement("p",{style:{margin:"1px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600}},(unlocked||needsPro)?lesson.blurb:"Finish Lesson "+LESSONS[prevOpenable(idx)].num+" to unlock")
@@ -9224,11 +9224,11 @@ function LearnScreen(props){
         React.createElement("span",{style:{fontSize:12,fontWeight:800,color:"#8E8E93"}},cs.done+" of "+cs.total)
       ),
       React.createElement("div",{style:{display:"flex",alignItems:"center",gap:7,marginTop:2}},
-        React.createElement("span",{style:{fontSize:10,fontWeight:900,letterSpacing:1,color:"#7C3AED",textTransform:"uppercase"}},"Chapter "+cs.chapter.n),
+        React.createElement("span",{style:{fontSize:10,fontWeight:900,letterSpacing:1,color:"#0E7A40",textTransform:"uppercase"}},"Chapter "+cs.chapter.n),
         (!isPro&&cs.lessons.length&&cs.lessons.every(function(l){return l.pro;}))?React.createElement("span",{style:{fontSize:9,fontWeight:900,color:"#fff",backgroundColor:"#F59E0B",borderRadius:20,padding:"2px 7px",letterSpacing:0.4}},"PRO"):null
       ),
       React.createElement("div",{style:{height:4,borderRadius:3,backgroundColor:"#E2E2E8",marginTop:8,overflow:"hidden"}},
-        React.createElement("div",{style:{height:"100%",width:pct+"%",background:"linear-gradient(90deg,#7C3AED,#A78BFA)",borderRadius:3,transition:"width 0.3s ease"}})
+        React.createElement("div",{style:{height:"100%",width:pct+"%",background:"linear-gradient(90deg,#0E7A40,#19A85A)",borderRadius:3,transition:"width 0.3s ease"}})
       )
     );
   }
@@ -9260,12 +9260,12 @@ function LearnScreen(props){
           React.createElement("p",{style:{margin:0,fontSize:15,color:"#1A1A1A",lineHeight:1.6,fontWeight:500}},lesson.intro)
         ),
         // Grammar note
-        lesson.grammar&&React.createElement("div",{style:{backgroundColor:"#F5F3FF",borderRadius:18,padding:"16px 18px",marginBottom:18,border:"1.5px solid #DDD6FE"}},
+        lesson.grammar&&React.createElement("div",{style:{backgroundColor:"#EDFAF3",borderRadius:18,padding:"16px 18px",marginBottom:18,border:"1.5px solid #D4EDE0"}},
           React.createElement("div",{style:{display:"flex",alignItems:"center",gap:8,marginBottom:7}},
             React.createElement("span",{style:{fontSize:16}},"\uD83D\uDCA1"),
-            React.createElement("p",{style:{margin:0,fontSize:14,fontWeight:900,color:"#6D28D9"}},lesson.grammar.title)
+            React.createElement("p",{style:{margin:0,fontSize:14,fontWeight:900,color:"#0E7A40"}},lesson.grammar.title)
           ),
-          lesson.tip?React.createElement(TipParts,{parts:lesson.tip}):React.createElement("p",{style:{margin:0,fontSize:14,color:"#4C1D95",lineHeight:1.6,fontWeight:500}},lesson.grammar.body)
+          lesson.tip?React.createElement(TipParts,{parts:lesson.tip}):React.createElement("p",{style:{margin:0,fontSize:14,color:"#093D24",lineHeight:1.6,fontWeight:500}},lesson.grammar.body)
         ),
         // Vocab section heading
         React.createElement("p",{style:{margin:"0 0 10px 4px",fontSize:13,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}},words.length+" words to learn"),
@@ -9274,7 +9274,7 @@ function LearnScreen(props){
           return React.createElement("div",{key:w.id,style:{backgroundColor:"#fff",borderRadius:16,padding:"15px 16px",marginBottom:9,boxShadow:"0 1px 3px rgba(0,0,0,0.05)"}},
             React.createElement("div",{style:{display:"flex",alignItems:"baseline",justifyContent:"space-between",gap:10}},
               React.createElement("p",{style:{margin:0,fontSize:20,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.3}},w.basque),
-              React.createElement("p",{style:{margin:0,fontSize:15,color:"#7C3AED",fontWeight:700,textAlign:"right",flexShrink:0}},w.english)
+              React.createElement("p",{style:{margin:0,fontSize:15,color:"#0E7A40",fontWeight:700,textAlign:"right",flexShrink:0}},w.english)
             ),
             w.pronunciation&&React.createElement("p",{style:{margin:"3px 0 0",fontSize:12,color:"#8E8E93",fontStyle:"italic"}},w.pronunciation),
             w.example&&w.example.basque&&React.createElement("div",{style:{marginTop:9,paddingTop:9,borderTop:"1px solid #F0F0F2"}},
@@ -9284,7 +9284,7 @@ function LearnScreen(props){
           );
         }),
         // Practice button
-        React.createElement("button",{onClick:function(){sfx("start");haptic("medium");onPractice(lesson.wordIds,lesson.id);},style:{width:"100%",marginTop:14,border:"none",borderRadius:18,padding:"17px",fontSize:16,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,#5B21B6,#7C3AED)",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 #4C1D95",letterSpacing:-0.2}},"Practice these words \u2192"),
+        React.createElement("button",{onClick:function(){sfx("start");haptic("medium");onPractice(lesson.wordIds,lesson.id);},style:{width:"100%",marginTop:14,border:"none",borderRadius:18,padding:"17px",fontSize:16,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,#0E7A40,#19A85A)",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 #093D24",letterSpacing:-0.2}},"Practice these words \u2192"),
         isDone&&React.createElement("p",{style:{margin:"12px 0 0",textAlign:"center",fontSize:12,color:"#8E8E93",fontWeight:600}},"You have completed this lesson. Practice again anytime.")
       )
     );
@@ -9318,10 +9318,10 @@ function LearnScreen(props){
       // Resume card. With a path this long the list opens at chapter one every
       // time, so without this a learner scrolls past everything they have
       // already finished to reach the one they are actually on.
-      nextLesson?React.createElement("button",{onClick:function(){openLesson(nextLesson);},style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:"2px solid #7C3AED",borderRadius:16,padding:13,marginBottom:16,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 3px 14px rgba(124,58,237,0.18)"}},
-        React.createElement("div",{style:{fontSize:10,fontWeight:900,letterSpacing:1,color:"#7C3AED",textTransform:"uppercase"}},completedCount?"Continue where you left off":"Start here"),
+      nextLesson?React.createElement("button",{onClick:function(){openLesson(nextLesson);},style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:"2px solid #0E7A40",borderRadius:16,padding:13,marginBottom:16,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 3px 14px rgba(14,122,64,0.18)"}},
+        React.createElement("div",{style:{fontSize:10,fontWeight:900,letterSpacing:1,color:"#0E7A40",textTransform:"uppercase"}},completedCount?"Continue where you left off":"Start here"),
         React.createElement("div",{style:{display:"flex",alignItems:"center",gap:11,marginTop:7}},
-          React.createElement("div",{style:{width:46,height:46,borderRadius:13,backgroundColor:(nextLesson.pro&&!isPro)?"#FEF3C7":"#F5F3FF",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:23}},nextLesson.emoji),
+          React.createElement("div",{style:{width:46,height:46,borderRadius:13,backgroundColor:(nextLesson.pro&&!isPro)?"#FEF3C7":"#EDFAF3",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:23}},nextLesson.emoji),
           React.createElement("div",{style:{flex:1,minWidth:0}},
             React.createElement("div",{style:{display:"flex",alignItems:"center",gap:6}},
               React.createElement("span",{style:{fontSize:10.5,fontWeight:900,color:"#8E8E93"}},"LESSON "+nextLesson.num),
@@ -9330,7 +9330,7 @@ function LearnScreen(props){
             React.createElement("p",{style:{margin:"1px 0 0",fontSize:16,fontWeight:900,color:"#1A1A1A",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}},nextLesson.title),
             React.createElement("p",{style:{margin:"1px 0 0",fontSize:12,color:"#8E8E93",fontWeight:600,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}},nextLesson.blurb)
           ),
-          React.createElement("span",{style:{backgroundColor:"#7C3AED",color:"#fff",borderRadius:11,padding:"9px 13px",fontSize:12.5,fontWeight:900,flexShrink:0,whiteSpace:"nowrap"}},(nextLesson.pro&&!isPro)?"Unlock →":completedCount?"Continue →":"Start →")
+          React.createElement("span",{style:{backgroundColor:"#0E7A40",color:"#fff",borderRadius:11,padding:"9px 13px",fontSize:12.5,fontWeight:900,flexShrink:0,whiteSpace:"nowrap"}},(nextLesson.pro&&!isPro)?"Unlock →":completedCount?"Continue →":"Start →")
         )
       ):React.createElement("div",{style:{backgroundColor:"#EDFAF3",border:"2px solid #19A85A",borderRadius:16,padding:"16px 14px",marginBottom:16,textAlign:"center"}},
         React.createElement("p",{style:{margin:0,fontSize:16,fontWeight:900,color:"#0E7A40"}},"🎉 Path complete"),
