@@ -1420,12 +1420,29 @@ function pickDistractors(vocab,word,field){
   if(same.length>=3)dp=same;
   else{forced=shuffled(same);dp=dp.filter(function(w2){return same.indexOf(w2)===-1;});}
   var need=3-forced.length;
+  // The kind of gloss must match too, or its shape gives the answer away.
   // A verb is glossed "To ...", and among three nouns that alone gives it
   // away: Gosaldu was offered with To have breakfast, Menu, Egg and Pintxo.
-  // Verbs draw from verbs and everything else from everything else.
-  var isVerb=function(w){return /^to /i.test(w.english||"");};
-  var kind=dp.filter(function(w2){return isVerb(w2)===isVerb(word);});
+  // A clock time read the same way: Ordu bata da, It is one o'clock, was
+  // offered with One, One hundred and One thousand, and Ordu biak was the
+  // only o'clock on its screen. So were the person-and-verb glosses, such as
+  // I am going or You have it, among nouns. Each kind draws from its own kind
+  // first; when there are too few of them, the ones there are go in first,
+  // as with the punctuation above, and the rest come from everything else.
+  var kindOf=function(w){
+    var e=(w.english||"").replace(/\([^)]*\)/g,"").trim();
+    if(/o.clock|^quarter (past|to)\b|^half past\b/i.test(w.english||""))return "clock";
+    if(/^to /i.test(e))return "verb";
+    if(/^(i|you|he|she|it|we|they)\b/i.test(e)&&e.split(/\s+/).length>=2)return "person";
+    return "other";
+  };
+  var k0=kindOf(word);
+  var kind=dp.filter(function(w2){return kindOf(w2)===k0;});
   if(kind.length>=need)dp=kind;
+  else if(k0!=="other"&&kind.length){
+    var extra=shuffled(kind);forced=forced.concat(extra);need=3-forced.length;
+    dp=dp.filter(function(w2){return extra.indexOf(w2)===-1&&kindOf(w2)!=="clock";});
+  }
   var sl=dp.filter(function(w2){return w2.cefr===word.cefr&&w2.topic===word.topic;});
   var lv=dp.filter(function(w2){return w2.cefr===word.cefr;});
   return forced.concat(shuffled(sl.length>=need?sl:lv.length>=need?lv:dp).slice(0,need));
