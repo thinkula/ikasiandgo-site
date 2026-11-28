@@ -2943,22 +2943,19 @@ function BrowseScreen(props){
           {query.length>0&&<button onClick={function(){setQuery("");}} style={{position:"absolute",right:10,top:"50%",transform:"translateY(-50%)",background:"none",border:"none",color:"#AEAEB2",fontSize:18,cursor:"pointer",padding:4,fontFamily:"inherit"}}>x</button>}
         </div>
       </div>
-      <svg viewBox="0 0 420 40" style={{display:"block",width:"100%",height:30,marginTop:-1,flexShrink:0}} preserveAspectRatio="none">
-        <path d="M0,20 C80,40 200,0 300,25 C370,40 400,15 420,20 L420,40 L0,40 Z" fill="#F2F2F7"/>
-      </svg>
       <div style={{backgroundColor:"#fff",borderBottom:"1px solid #E8E8E8",padding:"10px 16px",flexShrink:0}}>
-        <div className="hscroll" style={{display:"flex",alignItems:"center",gap:8,marginBottom:8,overflowX:"auto",WebkitMaskImage:"linear-gradient(to right,transparent 0,black 20px,black calc(100% - 20px),transparent 100%)"}}>
+        <div className="hscroll" style={{display:"flex",alignItems:"center",gap:8,marginBottom:8,overflowX:"auto",WebkitMaskImage:"linear-gradient(to right,black 0,black calc(100% - 20px),transparent 100%)"}}>
           <span style={{fontSize:10,fontWeight:800,color:"#AEAEB2",textTransform:"uppercase",flexShrink:0}}>Level</span>
           {["all","A1","A2","B1","B2"].map(function(lv){var active=filterLvl===lv;var lk=lv;return(
-            <button key={lv} onClick={function(){setFilterLvl(lk);setExpanded(null);setShowAll(false);}} style={{flexShrink:0,border:"1.5px solid",borderRadius:20,padding:"8px 14px",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",backgroundColor:active?(lv==="all"?"#19A85A":(CL[lv]?CL[lv].color:"#19A85A")):"#fff",color:active?"#fff":"#8E8E93",borderColor:active?(lv==="all"?"#0E7A40":(CL[lv]?CL[lv].dark:"#0E7A40")):"#E8E8E8"}}>
+            <button key={lv} onClick={function(){setFilterLvl(lk);setExpanded(null);setShowAll(false);}} style={{flexShrink:0,border:"1.5px solid",borderRadius:20,padding:"8px 14px",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",backgroundColor:active?(lv==="all"?"#19A85A":(CL[lv]?CL[lv].color:"#19A85A")):"#F2F2F7",color:active?"#fff":"#555",borderColor:active?(lv==="all"?"#0E7A40":(CL[lv]?CL[lv].dark:"#0E7A40")):"#E8E8E8"}}>
               {lv==="all"?"All":lv}
             </button>
           );})}
         </div>
-        <div className="hscroll" style={{display:"flex",alignItems:"center",gap:8,overflowX:"auto",paddingBottom:2,WebkitMaskImage:"linear-gradient(to right,transparent 0,black 20px,black calc(100% - 20px),transparent 100%)"}}>
+        <div className="hscroll" style={{display:"flex",alignItems:"center",gap:8,overflowX:"auto",paddingBottom:2,WebkitMaskImage:"linear-gradient(to right,black 0,black calc(100% - 20px),transparent 100%)"}}>
           <span style={{fontSize:10,fontWeight:800,color:"#AEAEB2",textTransform:"uppercase",flexShrink:0}}>Topic</span>
           {[{key:"all",label:"All"}].concat(TOPICS.filter(function(t){return t.key!=="all";})).map(function(t){var active=filterTopic===t.key;var tk=t.key;return(
-            <button key={t.key} onClick={function(){setFilterTopic(filterTopic===tk&&tk!=="all"?"all":tk);setExpanded(null);setShowAll(false);}} style={{flexShrink:0,border:"1.5px solid",borderRadius:20,padding:"8px 14px",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",backgroundColor:active?"#19A85A":"#fff",color:active?"#fff":"#8E8E93",borderColor:active?"#0E7A40":"#E8E8E8"}}>
+            <button key={t.key} onClick={function(){setFilterTopic(filterTopic===tk&&tk!=="all"?"all":tk);setExpanded(null);setShowAll(false);}} style={{flexShrink:0,border:"1.5px solid",borderRadius:20,padding:"8px 14px",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",backgroundColor:active?"#19A85A":"#F2F2F7",color:active?"#fff":"#555",borderColor:active?"#0E7A40":"#E8E8E8"}}>
               {t.key==="all"?"All":t.label.split(" ")[0]}
             </button>
           );})}
@@ -9644,14 +9641,14 @@ function ProgressScreen(props){
     React.createElement("div",{style:{padding:"18px 16px calc(40px + env(safe-area-inset-bottom,0px))"}},
       // Hero stat row
       React.createElement("div",{style:{display:"flex",gap:10,marginBottom:18}},
-        statCard("\uD83D\uDD25",String(streak),streak===1?"day streak":"day streak","#F97316"),
-        statCard("\uD83C\uDFC6",String(longest),"longest","#9B5DE5"),
-        statCard("\u2705",String(totalSessions),totalSessions===1?"session":"sessions","#0891B2")
+        statCard("\uD83D\uDD25",String(streak),streak===1?"day streak":"day streak","#1A1A1A"),
+        statCard("\uD83C\uDFC6",String(longest),"longest","#1A1A1A"),
+        statCard("\u2705",String(totalSessions),totalSessions===1?"session":"sessions","#1A1A1A")
       ),
 
       // Mastery overview with ring
       React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:20,padding:"20px",marginBottom:18,boxShadow:"0 1px 3px rgba(0,0,0,0.06)"}},
-        React.createElement("p",{style:{margin:"0 0 16px",fontSize:15,fontWeight:900,color:"#1A1A1A"}},"Vocabulary mastery"),
+        React.createElement("p",{style:{margin:"0 0 16px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},"Vocabulary mastery"),
         React.createElement("div",{style:{display:"flex",alignItems:"center",gap:20}},
           // SVG ring
           React.createElement("div",{style:{position:"relative",width:120,height:120,flexShrink:0}},
@@ -9666,7 +9663,7 @@ function ProgressScreen(props){
           ),
           // Legend
           React.createElement("div",{style:{flex:1}},
-            [["#19A85A","Mastered",srsStats.mastered||0],["#0891B2","Learning",srsStats.learning||0],["#D97706","Due",srsStats.due||0],["#D1D1D6","Not started",srsStats.unseen||0]].map(function(row,i){
+            [["#19A85A","Mastered",srsStats.mastered||0],["#8E8E93","Learning",srsStats.learning||0],["#D97706","Due",srsStats.due||0],["#D1D1D6","Not started",srsStats.unseen||0]].map(function(row,i){
               return React.createElement("div",{key:i,style:{display:"flex",alignItems:"center",gap:8,marginBottom:i<3?9:0}},
                 React.createElement("div",{style:{width:11,height:11,borderRadius:3,backgroundColor:row[0],flexShrink:0}}),
                 React.createElement("span",{style:{flex:1,fontSize:13,color:"#555",fontWeight:600}},row[1]),
@@ -9679,7 +9676,7 @@ function ProgressScreen(props){
 
       // Per-level breakdown
       React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:20,padding:"20px",marginBottom:18,boxShadow:"0 1px 3px rgba(0,0,0,0.06)"}},
-        React.createElement("p",{style:{margin:"0 0 16px",fontSize:15,fontWeight:900,color:"#1A1A1A"}},"Progress by level"),
+        React.createElement("p",{style:{margin:"0 0 16px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},"Progress by level"),
         ["A1","A2","B1","B2"].map(function(lvl,i){
           var lv=perLevel[lvl],p=lv.t>0?Math.round(lv.m/lv.t*100):0;
           return React.createElement("div",{key:lvl,style:{marginBottom:i<3?14:0}},
@@ -9699,7 +9696,7 @@ function ProgressScreen(props){
 
       // Weekly activity
       React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:20,padding:"20px",marginBottom:18,boxShadow:"0 1px 3px rgba(0,0,0,0.06)"}},
-        React.createElement("p",{style:{margin:"0 0 16px",fontSize:15,fontWeight:900,color:"#1A1A1A"}},"This week"),
+        React.createElement("p",{style:{margin:"0 0 16px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},"This week"),
         React.createElement("div",{style:{display:"flex",alignItems:"flex-end",justifyContent:"space-between",gap:6,height:90}},
           week.map(function(d,i){
             var h=d.count>0?Math.max(14,Math.round(d.count/maxCount*70)):4;
@@ -9717,10 +9714,10 @@ function ProgressScreen(props){
       React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:20,padding:"18px 20px",display:"flex",alignItems:"center",gap:14,boxShadow:"0 1px 3px rgba(0,0,0,0.06)"}},
         React.createElement("div",{style:{fontSize:30}},"\uD83D\uDCDA"),
         React.createElement("div",{style:{flex:1}},
-          React.createElement("p",{style:{margin:0,fontSize:15,fontWeight:900,color:"#1A1A1A"}},"Stories read"),
+          React.createElement("p",{style:{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}},"Stories read"),
           React.createElement("p",{style:{margin:"1px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600}},"Keep reading to build comprehension")
         ),
-        React.createElement("span",{style:{fontSize:26,fontWeight:900,color:"#0D9488",letterSpacing:-0.5}},String(storiesDone.length))
+        React.createElement("span",{style:{fontSize:26,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}},String(storiesDone.length))
       ),
 
       // Share progress button
