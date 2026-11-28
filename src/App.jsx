@@ -1978,7 +1978,8 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
     freeCount={VOCABULARY.filter(isFreeWord).length}
     onStart={function(){doPurchase(function(){if(cfg){var qs=buildSession(VOCABULARY,cfg.cefr,cfg.topic,cfg.cumulative,20,[],srsData,true);if(qs.length){beginQuiz();setMistakesRound(false);setQuizOrigin(null);setCustomQuizWords(null);setQs(qs);setResults([]);setScreen("quiz");return;}}setScreen("home");});}}
   />}
-    {screen==="games"&&<GamesScreen onBack={function(){setScreen("home");}} onUpgrade={function(){setScreen("paywall");}} onPairs={function(){setScreen("pairs");}} onTap={function(){setScreen("tap");}} onTxoko={function(){setScreen("txoko");}} onOrdutegi={function(){setScreen("ordutegi");}} onKoloreak={function(){setScreen("koloreak");}} onArbola={function(){setScreen("arbola");}} isPro={isProOrTrial}/>}
+    {screen==="games"&&<GamesScreen onBack={function(){setScreen("home");}} onUpgrade={function(){setScreen("paywall");}} onPairs={function(){setScreen("pairs");}} onTap={function(){setScreen("tap");}} onTxoko={function(){setScreen("txoko");}} onOrdutegi={function(){setScreen("ordutegi");}} onKoloreak={function(){setScreen("koloreak");}} onArbola={function(){setScreen("arbola");}} onKalkulua={function(){setScreen("kalkulua");}} isPro={isProOrTrial}/>}
+    {screen==="kalkulua"&&<KalkulagailuaScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){setScreen("paywall");}}/>}
     {screen==="pairs"&&<PairsScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){setScreen("paywall");}}/>}
     {screen==="tap"&&<TapScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){setScreen("paywall");}}/>}
     {screen==="txoko"&&<BasqueKitchenScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){setScreen("paywall");}}/>}
@@ -2278,7 +2279,7 @@ function HomeScreen(props){
         <button onClick={onGames} style={{backgroundColor:"#fff",border:"none",borderRadius:16,padding:"14px 10px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",position:"relative",overflow:"hidden"}}>
           <span style={{fontSize:20,display:"block",marginBottom:6,marginTop:4}}>🎮</span>
           <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>Games</p>
-          <p style={{margin:0,fontSize:11,color:"#8E8E93",fontWeight:500}}>6 games</p>
+          <p style={{margin:0,fontSize:11,color:"#8E8E93",fontWeight:500}}>7 games</p>
         </button>
       </div>
 
@@ -3058,6 +3059,7 @@ function PaywallScreen(props){
     {label:proLessons+" more lessons",sub:"The rest of the guided path, and every lesson added later"},
     {label:proStories+" more readings",sub:"Longer Basque stories at A2, B1 and B2"},
     {label:"Memory Pairs and Tap the Word, unlocked",sub:"Free plays them with A1 words. Pro plays all "+vocabCount+"."},
+    {label:"Kalkulagailua",sub:"A math game for Basque numbers, from zero to a thousand"},
     {label:"Retry Missed Words",sub:"Drill your weakest words until they stick"},
     {label:"Cumulative mode",sub:"Mix lower levels into any session"},
     {label:"All levels SRS tracking",sub:"Word memory across A2, B1 and B2 words too"},
@@ -3651,17 +3653,18 @@ function PairsScreen(props){
   );
 }
 function GamesScreen(props){
-  var onBack=props.onBack,onPairs=props.onPairs,onTap=props.onTap,onTxoko=props.onTxoko,onOrdutegi=props.onOrdutegi,onKoloreak=props.onKoloreak,onArbola=props.onArbola,isPro=props.isPro,onUpgrade=props.onUpgrade;
+  var onBack=props.onBack,onPairs=props.onPairs,onTap=props.onTap,onTxoko=props.onTxoko,onOrdutegi=props.onOrdutegi,onKoloreak=props.onKoloreak,onArbola=props.onArbola,onKalkulua=props.onKalkulua,isPro=props.isPro,onUpgrade=props.onUpgrade;
   // pro:true locks a game behind the purchase. All six games that shipped
   // before this flag existed stay free, deliberately: they were free from
   // day one and taking them back would punish the people who already have
-  // them. New games can set it.
+  // them. New games can set it. Kalkulagailua (1.10) is the first that does.
   var _pairsBest=useState(null);var pairsBest=_pairsBest[0];var setPairsBest=_pairsBest[1];
   var _tapBest=useState(null);var tapBest=_tapBest[0];var setTapBest=_tapBest[1];
   var _txokoBest=useState(null);var txokoBest=_txokoBest[0];var setTxokoBest=_txokoBest[1];
   var _ordBest=useState(null);var ordBest=_ordBest[0];var setOrdBest=_ordBest[1];
   var _kolBest=useState(null);var kolBest=_kolBest[0];var setKolBest=_kolBest[1];
   var _arbolaBest=useState(null);var arbolaBest=_arbolaBest[0];var setArbolaBest=_arbolaBest[1];
+  var _kalkBest=useState(null);var kalkBest=_kalkBest[0];var setKalkBest=_kalkBest[1];
 
   React.useEffect(function(){
     // Pairs keeps a record per topic, board size and mode, which is over a
@@ -3699,6 +3702,16 @@ function GamesScreen(props){
     try{STORE.get('ordutegi_best').then(function(r){if(r&&r.value)setOrdBest(r.value+" pts");}).catch(function(){});}catch(e){}
     try{STORE.get('koloreak_best').then(function(r){if(r&&r.value)setKolBest(r.value+" pts");}).catch(function(){});}catch(e){}
     try{STORE.get('arbola_best').then(function(r){if(r&&r.value)setArbolaBest(r.value+" pts");}).catch(function(){});}catch(e){}
+    // Kalkulagailua keeps one record per level. The card names the highest
+    // level finished, which says more than a score from an unnamed level.
+    try{STORE.get(KALK_DONE_KEY).then(function(r){
+      if(!r||!r.value)return;
+      var done;try{done=JSON.parse(r.value);}catch(e){return;}
+      if(!Array.isArray(done))return;
+      var top=null;
+      KALK_LEVELS.forEach(function(lv){if(done.indexOf(lv.key)!==-1)top=lv;});
+      if(top)setKalkBest(top.label);
+    }).catch(function(){});}catch(e){}
   },[]);
 
   var games=[
@@ -3707,6 +3720,7 @@ function GamesScreen(props){
     {id:"arbola",emoji:"🌳",title:"Arbola Familiarra",desc:"Build ten Basque family portraits by adding the right family members one by one",tag:"Family",color:"#0D9488",dark:"#134E4A",fn:onArbola,best:arbolaBest,stats:["10 families","5 or 6 members","A1-B2"],pro:false},
     {id:"tap",emoji:"⚡",title:"Tap the Word",desc:"Tap the right translation before the timer runs out. Speed increases every 3 rounds",tag:"Speed",color:"#F97316",dark:"#C2510E",fn:onTap,best:tapBest,stats:["10 rounds","Gets faster","Combo points"],pro:false},
     {id:"ordutegi",emoji:"🕐",title:"Ordutegi",desc:"Plan your day in Basque, use numbers and times to navigate real-life scenarios",tag:"Numbers",color:"#0369A1",dark:"#0C4A6E",fn:onOrdutegi,best:ordBest,stats:["23 scenarios","Numbers & time","A1-B2"],pro:false},
+    {id:"kalkulua",emoji:"🧮",title:"Kalkulagailua",desc:"Work out the sum, then pick the answer written as a Basque number, from zero to a thousand",tag:"Math",color:"#4F46E5",dark:"#312E81",fn:onKalkulua,best:kalkBest,bestLabel:"Highest level",stats:["4 levels","+ − × ÷","0 to 1,000"],pro:true},
     {id:"pairs",emoji:"🃏",title:"Memory Pairs",desc:"Flip cards to match Basque words with their English translations",tag:"Memory",color:"#19A85A",dark:"#0E7A40",fn:onPairs,best:pairsBest,bestLabel:"Cleared",stats:["4-8 pairs","Timed","All topics"],pro:false},
   ];
 
@@ -3726,13 +3740,14 @@ function GamesScreen(props){
             scoreboard only, drawn like buttons, so tapping one did nothing,
             and the game it named could be two swipes further down. Each goes
             through the same door as its card below. */}
-        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 1fr 1fr 1fr",gap:4}}>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(7,1fr)",gap:4}}>
           {[
             {emoji:"🎨",label:"Koloreak",id:"koloreak",sub:kolBest||"·"},
             {emoji:"👨‍🍳",label:"Kitchen",id:"txoko",sub:txokoBest||"·"},
             {emoji:"🌳",label:"Arbola",id:"arbola",sub:arbolaBest||"·"},
             {emoji:"⚡",label:"Tap",id:"tap",sub:tapBest||"·"},
             {emoji:"🕐",label:"Ordutegi",id:"ordutegi",sub:ordBest||"·"},
+            {emoji:"🧮",label:"Kalkulu",id:"kalkulua",sub:(!isPro?"PRO":kalkBest)||"·"},
             {emoji:"🃏",label:"Pairs",id:"pairs",sub:pairsBest||"·"},
           ].map(function(s){
             var g=games.find(function(x){return x.id===s.id;});
@@ -5797,6 +5812,345 @@ function OrduegiScreen(props){
     </div>
   );
 }
+// ── Kalkulagailua ──────────────────────────────────────────────────────────
+// Basque numbers from 0 to 1,000, written out. Every form was checked against
+// the Euskaltzaindia dictionary: 18 and 19 are hemezortzi and hemeretzi, not
+// hama-; from 20 to 99 the count is in twenties, joined with -ta (hogeita bat,
+// berrogeita hamar, laurogeita hemeretzi); the hundreds are single words
+// (berrehun, hirurehun, bederatziehun) and take eta before the rest
+// (hirurehun eta hirurogeita bost, bederatziehun eta bost). The operator words
+// are the academy's own: 5 gehi 7 berdin 12, 17 ken 5 berdin 12, zero bider
+// zero berdin zero, 20 zati 4 berdin 5. tools/check-numbers.js re-derives
+// every number from 0 to 1,000 and spellchecks each word with Xuxen.
+var EU_UNITS=["zero","bat","bi","hiru","lau","bost","sei","zazpi","zortzi","bederatzi"];
+var EU_TEENS=["hamar","hamaika","hamabi","hamahiru","hamalau","hamabost","hamasei","hamazazpi","hemezortzi","hemeretzi"];
+var EU_TWENTIES=["","hogei","berrogei","hirurogei","laurogei"];
+var EU_HUNDREDS=["","ehun","berrehun","hirurehun","laurehun","bostehun","seiehun","zazpiehun","zortziehun","bederatziehun"];
+function euUnder100(n){
+  if(n<10)return EU_UNITS[n];
+  if(n<20)return EU_TEENS[n-10];
+  var t=Math.floor(n/20),r=n%20;
+  return r?EU_TWENTIES[t]+"ta "+euUnder100(r):EU_TWENTIES[t];
+}
+function euNumber(n){
+  if(n===1000)return "mila";
+  if(n<100)return euUnder100(n);
+  var h=Math.floor(n/100),r=n%100;
+  return r?EU_HUNDREDS[h]+" eta "+euUnder100(r):EU_HUNDREDS[h];
+}
+var KALK_OP_WORD={"+":"gehi","−":"ken","×":"bider","÷":"zati"};
+// Each level is a range of answers. The sums that lead to them may show bigger
+// numbers as digits, but never above 1,000, so the sentence shown after an
+// answer can always be written out.
+var KALK_LEVELS=[
+  {key:"L1",label:"0-10",sub:"Plus and minus",ops:["+","−"],min:0,max:10,step:1},
+  {key:"L2",label:"11-20",sub:"Plus, minus, and times",ops:["+","−","×"],min:11,max:20,step:1},
+  {key:"L3",label:"21-99",sub:"All four, with divided by",ops:["+","−","×","÷"],min:21,max:99,step:1},
+  {key:"L4",label:"100-1,000",sub:"Round tens",ops:["+","−","×","÷"],min:100,max:1000,step:10},
+];
+var KALK_ROUNDS=10,KALK_LIVES=3;
+var KALK_DONE_KEY="kalkulua_done";
+function kalkBestKey(levelKey){return "kalkulua_best_"+levelKey;}
+function kalkRand(lo,hi,step){step=step||1;var n=Math.floor((hi-lo)/step)+1;return lo+Math.floor(Math.random()*n)*step;}
+// One sum whose answer falls in the level's range. Returns {a,op,b,c}.
+// Each operation is built from its own parts, so all of a level's operations
+// come up about equally often. Picking the answer first and then looking for
+// factors threw most multiplications away.
+function kalkMakeSum(lv){
+  var s=lv.step,big=lv.key==="L4";
+  for(var tries=0;tries<200;tries++){
+    var op=lv.ops[Math.floor(Math.random()*lv.ops.length)];
+    var a,b,c,lo,hi;
+    if(op==="+"){
+      c=kalkRand(lv.min,lv.max,s);
+      if(big){a=kalkRand(s,c-s,s);}else{a=kalkRand(0,c);}
+      b=c-a;
+    }else if(op==="−"){
+      c=kalkRand(lv.min,lv.max,s);
+      hi=Math.min(1000-c,lv.max);
+      if(hi<s)continue;
+      b=kalkRand(s,hi,s);a=c+b;
+    }else if(op==="×"){
+      // A small number times another, a sum a learner can do in their head.
+      // Level 4 multiplies a round ten by 2 to 9.
+      a=kalkRand(2,big?9:10);
+      if(big){lo=Math.ceil(lv.min/a/10)*10;hi=Math.floor(lv.max/a/10)*10;if(lo>hi)continue;b=kalkRand(lo,hi,10);}
+      else{lo=Math.max(2,Math.ceil(lv.min/a));hi=Math.min(12,Math.floor(lv.max/a));if(lo>hi)continue;b=kalkRand(lo,hi);}
+      c=a*b;
+    }else{
+      b=kalkRand(2,big?5:9);
+      hi=Math.min(lv.max,Math.floor(1000/b));
+      if(big){lo=lv.min;hi=Math.floor(hi/10)*10;}else lo=lv.min;
+      if(lo>hi)continue;
+      c=kalkRand(lo,hi,s);a=c*b;
+    }
+    if(a>1000||b>1000||a<0||b<0||c<lv.min||c>lv.max)continue;
+    return {a:a,op:op,b:b,c:c};
+  }
+  // Addition always fits, so it is the fallback.
+  var c2=kalkRand(lv.min,lv.max,s);var a2=Math.floor(c2/2/s)*s;
+  return {a:a2,op:"+",b:c2-a2,c:c2};
+}
+// Three wrong answers that are real numbers close to the right one: off by
+// one or two, a ten apart, or twenty apart, which in Basque changes the
+// twenties word (hogeita bi, berrogeita bi). Never the answer itself, never
+// two the same, and inside the level's range while the range allows it.
+function kalkDistractors(c,lv){
+  var s=lv.step;
+  var near=s===1?[1,-1,2,-2,10,-10,20,-20,3,-3]:[10,-10,20,-20,100,-100,200,-200,30,-30];
+  var out=[];
+  function tryAdd(x,inRange){
+    if(x<0||x>1000||x===c||out.indexOf(x)!==-1)return;
+    if(inRange&&(x<lv.min||x>lv.max))return;
+    out.push(x);
+  }
+  shuffled(near.slice(0,6)).concat(near.slice(6)).forEach(function(d){if(out.length<3)tryAdd(c+d,true);});
+  for(var k=0;out.length<3&&k<200;k++)tryAdd(kalkRand(lv.min,lv.max,s),true);
+  for(var k2=0;out.length<3&&k2<200;k2++)tryAdd(c+near[k2%near.length]*(1+Math.floor(k2/near.length)),false);
+  return out;
+}
+
+function KalkulagailuaScreen(props){
+  var onBack=props.onBack,isPro=props.isPro,onUpgrade=props.onUpgrade;
+  var C="#4F46E5",D="#312E81",BG="#EEF2FF";
+  var _lvl=useState(0);var lvlIdx=_lvl[0];var setLvlIdx=_lvl[1];
+  var _done=useState([]);var done=_done[0];var setDone=_done[1];
+  var _bests=useState({});var bests=_bests[0];var setBests=_bests[1];
+  var _phase=useState("menu");var phase=_phase[0];var setPhase=_phase[1];
+  var _q=useState(null);var q=_q[0];var setQ=_q[1];
+  var _opts=useState([]);var opts=_opts[0];var setOpts=_opts[1];
+  var _sel=useState(null);var sel=_sel[0];var setSel=_sel[1];
+  var _score=useState(0);var score=_score[0];var setScore=_score[1];
+  var _lives=useState(KALK_LIVES);var lives=_lives[0];var setLives=_lives[1];
+  var _total=useState(0);var total=_total[0];var setTotal=_total[1];
+  var _streak=useState(0);var streak=_streak[0];var setStreak=_streak[1];
+  // The record as it stood when the run began. The results sheet compares
+  // against this, never against bests, which this run may already have raised.
+  var _prev=useState(0);var prevBest=_prev[0];var setPrevBest=_prev[1];
+  var _finished=useState(false);var finished=_finished[0];var setFinished=_finished[1];
+  // The handlers read and write these, not the state above. A tap reads them
+  // in the same event that changes them, and state would still hold the
+  // render's old values.
+  var scoreRef=React.useRef(0),livesRef=React.useRef(KALK_LIVES),totalRef=React.useRef(0),streakRef=React.useRef(0);
+  var doneRef=React.useRef([]),bestsRef=React.useRef({});
+  var lastSum=React.useRef("");
+
+  React.useEffect(function(){
+    try{STORE.get(KALK_DONE_KEY).then(function(r){
+      if(!r||!r.value)return;
+      var d;try{d=JSON.parse(r.value);}catch(e){return;}
+      if(!Array.isArray(d))return;
+      d=d.filter(function(k){return KALK_LEVELS.some(function(lv){return lv.key===k;});});
+      doneRef.current=d;setDone(d);
+    }).catch(function(){});}catch(e){}
+    KALK_LEVELS.forEach(function(lv){
+      try{STORE.get(kalkBestKey(lv.key)).then(function(r){
+        if(!r||!r.value)return;var n=parseInt(r.value)||0;if(n<=0)return;
+        var nb=Object.assign({},bestsRef.current);nb[lv.key]=n;bestsRef.current=nb;setBests(nb);
+      }).catch(function(){});}catch(e){}
+    });
+  },[]);
+
+  // A level opens once the one before it has been finished.
+  function isOpen(i){return i===0||doneRef.current.indexOf(KALK_LEVELS[i-1].key)!==-1||done.indexOf(KALK_LEVELS[i-1].key)!==-1;}
+
+  function deal(){
+    var lv=KALK_LEVELS[lvlIdx];
+    var sum=null;
+    for(var t=0;t<20;t++){sum=kalkMakeSum(lv);var id=sum.a+sum.op+sum.b;if(id!==lastSum.current){lastSum.current=id;break;}}
+    var choices=shuffled([sum.c].concat(kalkDistractors(sum.c,lv)));
+    setQ(sum);setOpts(choices);setSel(null);
+  }
+
+  function start(){
+    scoreRef.current=0;livesRef.current=KALK_LIVES;totalRef.current=0;streakRef.current=0;lastSum.current="";
+    setScore(0);setLives(KALK_LIVES);setTotal(0);setStreak(0);setFinished(false);
+    setPrevBest(bestsRef.current[KALK_LEVELS[lvlIdx].key]||0);
+    setPhase("play");deal();
+  }
+
+  // Saves the record and the level's completion. Called when a run ends,
+  // whether it ends on the last sum or on the last life.
+  function endRun(completed){
+    var lv=KALK_LEVELS[lvlIdx];
+    var final=scoreRef.current;
+    var pb=bestsRef.current[lv.key]||0;
+    setPrevBest(pb);
+    if(final>pb){
+      var nb=Object.assign({},bestsRef.current);nb[lv.key]=final;bestsRef.current=nb;setBests(nb);
+      try{STORE.set(kalkBestKey(lv.key),String(final)).catch(function(){});}catch(e){}
+    }
+    if(completed&&doneRef.current.indexOf(lv.key)===-1){
+      var nd=doneRef.current.concat([lv.key]);doneRef.current=nd;setDone(nd);
+      try{STORE.set(KALK_DONE_KEY,JSON.stringify(nd)).catch(function(){});}catch(e){}
+    }
+    setFinished(completed);setPhase("results");
+  }
+
+  function pick(n){
+    if(sel!==null||!q)return;
+    setSel(n);
+    if(n===q.c){
+      haptic("light");sfx("correct");
+      streakRef.current+=1;
+      scoreRef.current+=streakRef.current>=3?2:1;
+    }else{
+      haptic("error");sfx("wrong");
+      streakRef.current=0;
+      livesRef.current-=1;
+    }
+    totalRef.current+=1;
+    setStreak(streakRef.current);setScore(scoreRef.current);setLives(livesRef.current);setTotal(totalRef.current);
+  }
+
+  // No timer moves the round on. The sentence under the sum is the part
+  // that teaches, so the player taps Next when they have read it.
+  function next(){
+    if(livesRef.current<=0){endRun(false);return;}
+    if(totalRef.current>=KALK_ROUNDS){endRun(true);return;}
+    deal();
+  }
+
+  var lv=KALK_LEVELS[lvlIdx];
+  var header=function(title,sub,onClose,closeLabel,right){return(
+    <div data-hdr="1" style={{background:"linear-gradient(160deg,"+D+","+C+")",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:16}}>
+      <div style={{display:"flex",alignItems:"center",gap:10}}>
+        <button aria-label={closeLabel} onClick={onClose} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{closeLabel==="Back"?"←":"✕"}</button>
+        <div style={{flex:1,minWidth:0}}>
+          <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>{title}</p>
+          <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:600}}>{sub}</p>
+        </div>
+        {right}
+      </div>
+    </div>
+  );};
+
+  // The game is Pro only. The Games screen sends a free player to the paywall
+  // instead of here, so this only shows if something else links in.
+  if(!isPro){return(
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
+      {header("Kalkulagailua","Sums with Basque numbers",onBack,"Back",null)}
+      <div style={{padding:"24px 18px",textAlign:"center"}}>
+        <p style={{margin:"0 0 6px",fontSize:17,fontWeight:900,color:"#1A1A1A"}}>Kalkulagailua is part of Pro</p>
+        <p style={{margin:"0 0 18px",fontSize:13,color:"#636366",lineHeight:1.5}}>Unlock it to practice Basque numbers from zero to a thousand.</p>
+        <button onClick={onUpgrade} style={{width:"100%",padding:"16px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+D}}>See Pro</button>
+      </div>
+    </div>
+  );}
+
+  return(
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
+
+    {phase==="menu"&&(
+      <div>
+        {header("Kalkulagailua","Sums with Basque numbers",onBack,"Back",null)}
+        <div style={{padding:"14px",display:"flex",flexDirection:"column",gap:10}}>
+          <div style={{backgroundColor:"#fff",borderRadius:18,padding:"14px",boxShadow:"0 1px 4px rgba(0,0,0,0.07)"}}>
+            <p style={{margin:"0 0 6px",fontSize:12,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>How it works</p>
+            <p style={{margin:0,fontSize:13,color:"#3A3A3C",lineHeight:1.5}}>Work out the sum, then pick the answer written as a Basque number. {KALK_ROUNDS} sums and {KALK_LIVES} lives. Finish a level to open the next.</p>
+            <p style={{margin:"8px 0 0",fontSize:12,color:"#636366",lineHeight:1.5}}>+ is gehi, − is ken, × is bider, ÷ is zati, and = is berdin.</p>
+          </div>
+          <div style={{backgroundColor:"#fff",borderRadius:18,overflow:"hidden",boxShadow:"0 1px 4px rgba(0,0,0,0.07)"}}>
+            <p style={{margin:0,padding:"12px 14px 8px",fontSize:12,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>Level</p>
+            {KALK_LEVELS.map(function(L,i){
+              var open=isOpen(i),act=lvlIdx===i,isDone=done.indexOf(L.key)!==-1,b=bests[L.key];
+              return(
+                <button key={L.key} disabled={!open} onClick={function(){if(open)setLvlIdx(i);}} aria-label={"Level "+(i+1)+", answers "+L.label+(open?"":", locked")}
+                  style={{width:"100%",display:"flex",alignItems:"center",gap:12,padding:"12px 14px",border:"none",borderTop:"1px solid #F2F2F7",backgroundColor:act?BG:"#fff",cursor:open?"pointer":"default",fontFamily:"inherit",textAlign:"left",opacity:open?1:0.55}}>
+                  <span style={{width:30,height:30,borderRadius:10,backgroundColor:act?C:"#F2F2F7",color:act?"#fff":"#636366",fontWeight:900,fontSize:14,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{open?(i+1):"🔒"}</span>
+                  <div style={{flex:1,minWidth:0}}>
+                    <p style={{margin:0,fontSize:14,fontWeight:900,color:act?C:"#1A1A1A"}}>Answers {L.label}</p>
+                    <p style={{margin:"1px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600}}>{open?L.sub:"Finish "+KALK_LEVELS[i-1].label+" first"}</p>
+                  </div>
+                  {isDone&&<span style={{fontSize:11,fontWeight:800,color:"#19A85A"}}>✓</span>}
+                  {b>0&&<span style={{fontSize:11,fontWeight:800,color:"#8E8E93"}}>{b} pts</span>}
+                </button>
+              );
+            })}
+          </div>
+          <button onClick={start} style={{width:"100%",padding:"17px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:17,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 5px 0 "+D,letterSpacing:-0.3}}>Start level {lvlIdx+1}</button>
+        </div>
+      </div>
+    )}
+
+    {phase==="play"&&q&&(
+      <div>
+        {header("🧮 Kalkulagailua","Answers "+lv.label,function(){setPhase("menu");},"Close",
+          <div style={{display:"flex",gap:5,alignItems:"center"}}>
+            <div style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:12,padding:"4px 10px",textAlign:"center"}} aria-label={lives+" lives left"}>
+              <p style={{margin:0,fontSize:13,lineHeight:1}}>{"❤️".repeat(Math.max(lives,0))+"🤍".repeat(Math.max(KALK_LIVES-lives,0))}</p>
+            </div>
+            <div style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:12,padding:"4px 10px",textAlign:"center"}}>
+              <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{Math.min(total+(sel===null?1:0),KALK_ROUNDS)}/{KALK_ROUNDS}</p>
+              <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.6)",fontWeight:700}}>SUM</p>
+            </div>
+          </div>
+        )}
+        <div style={{padding:"14px",display:"flex",flexDirection:"column",gap:12}}>
+          <div style={{backgroundColor:"#fff",borderRadius:24,padding:"26px 18px",textAlign:"center",boxShadow:"0 4px 20px rgba(0,0,0,0.08)"}}>
+            {streak>=3&&sel!==null&&sel===q.c&&<p style={{margin:"0 0 8px",fontSize:12,fontWeight:900,color:C}}>🔥 {streak} in a row, +2 pts</p>}
+            <p style={{margin:0,fontSize:38,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5,fontVariantNumeric:"tabular-nums"}}>{q.a.toLocaleString("en-US")} {q.op} {q.b.toLocaleString("en-US")} = ?</p>
+            <p style={{margin:"6px 0 0",fontSize:13,color:"#8E8E93",fontWeight:700}}>{KALK_OP_WORD[q.op]}</p>
+            {sel!==null&&(
+              <p style={{margin:"14px 0 0",fontSize:15,fontWeight:800,color:sel===q.c?"#19A85A":"#1A1A1A",lineHeight:1.4}}>
+                {euNumber(q.a)} {KALK_OP_WORD[q.op]} {euNumber(q.b)} berdin {euNumber(q.c)}
+              </p>
+            )}
+          </div>
+          <div style={{display:"grid",gridTemplateColumns:"1fr",gap:8}}>
+            {opts.map(function(n,i){
+              var right=n===q.c,picked=sel===n,shown=sel!==null;
+              var bg=shown?(right?"#EDFAF3":picked?"#FEF2F2":"#F2F2F7"):"#fff";
+              var bd=shown?(right?"#19A85A":picked?"#EF4444":"#E8E8E8"):"#E8E8E8";
+              var tc=shown?(right?"#19A85A":picked?"#EF4444":"#AEAEB2"):"#1A1A1A";
+              return(
+                <button key={n} onClick={function(){pick(n);}} disabled={shown}
+                  style={{padding:"15px 14px",borderRadius:16,border:"2px solid "+bd,backgroundColor:bg,cursor:shown?"default":"pointer",fontFamily:"inherit",textAlign:"center",fontSize:16,fontWeight:900,color:tc,boxShadow:shown?"none":"0 2px 8px rgba(0,0,0,0.06)",animation:"cardIn 0.2s ease "+(i*0.05)+"s both"}}>
+                  {euNumber(n)}
+                </button>
+              );
+            })}
+          </div>
+          {sel!==null&&(
+            <button onClick={next} style={{width:"100%",padding:"16px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+D}}>
+              {lives<=0||total>=KALK_ROUNDS?"See results":"Next"}
+            </button>
+          )}
+        </div>
+      </div>
+    )}
+
+    {phase==="results"&&(
+      <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-end",minHeight:"100vh"}}>
+        <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,paddingBottom:40,boxShadow:"0 -4px 32px rgba(0,0,0,0.1)"}}>
+          <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"10px auto 0"}}/>
+          <div style={{padding:"20px 24px 0",textAlign:"center"}}>
+            <div style={{width:76,height:76,borderRadius:"50%",background:"linear-gradient(135deg,"+D+","+C+")",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:38}}>🧮</div>
+            <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{score>prevBest&&score>0?"New best!":finished?"Level finished!":"Out of lives"}</p>
+            <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>Answers {lv.label}{finished&&lvlIdx<KALK_LEVELS.length-1?" · Level "+(lvlIdx+2)+" is open":""}</p>
+            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:20}}>
+              {[{v:score,l:"Points",c:C},{v:total,l:"Sums",c:"#1A1A1A"},{v:Math.max(score,prevBest),l:"Best",c:"#8E8E93"}].map(function(s){return(
+                <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 6px"}}>
+                  <p style={{margin:0,fontSize:20,fontWeight:900,color:s.c,lineHeight:1}}>{s.v}</p>
+                  <p style={{margin:"3px 0 0",fontSize:10,color:"#8E8E93",fontWeight:700}}>{s.l}</p>
+                </div>
+              );})}
+            </div>
+            <div style={{display:"flex",gap:10}}>
+              <button onClick={start} style={{flex:1,padding:"15px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+D}}>Play again</button>
+              {finished&&lvlIdx<KALK_LEVELS.length-1
+                ?<button onClick={function(){setLvlIdx(lvlIdx+1);setPhase("menu");}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid "+C,backgroundColor:"#fff",color:C,fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit"}}>Next level</button>
+                :<button onClick={function(){setPhase("menu");}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>Menu</button>}
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
+
+    </div>
+  );
+}
+
 function KoloreakScreen(props){
   var VOCABULARY=_VOCAB;
   var onBack=props.onBack,isPro=props.isPro,onUpgrade=props.onUpgrade;
