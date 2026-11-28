@@ -8831,7 +8831,7 @@ var LESSONS=[
     pro:true,
     num:109,
     title:"Organized Labor",
-    titleEu:"Langileen mundua",
+    titleEu:"Sindikalismoa",
     emoji:"\uD83D\uDEE0\uFE0F",
     blurb:"Strikes, unions, cooperatives, and the economy around them.",
     intro:"Strike and unionism, the cooperative, productivity, competition and competitiveness, and statistics.",
