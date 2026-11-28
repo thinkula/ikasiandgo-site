@@ -2056,6 +2056,9 @@ function HomeScreen(props){
   // The chosen topic can sit far along the chip row, out of sight, so the
   // Start button named a topic the screen did not show. Bring it into view,
   // scrolling the row only, never the page.
+  // The small text links on home (options, About, adjust, Full progress)
+  // pad out to a tap area of about 40px and take the padding back with a
+  // negative margin, so nothing on screen moves.
   var chipsRef=React.useRef(null);
   React.useEffect(function(){
     var row=chipsRef.current;if(!row)return;
@@ -2108,7 +2111,7 @@ function HomeScreen(props){
     var pct=srsStats.total>0?Math.round(srsStats.learned/srsStats.total*100):0;
     var dueN=dueWords.length;var tiles=[{n:dueN,l:"Due",c:dueN>0?"#D97706":"#AEAEB2",bg:dueN>0?"#FFF8F0":"#F2F2F7"},{n:srsStats.mastered,l:"Mastered",c:"#19A85A",bg:"#EDFAF3"},{n:srsStats.learning,l:"Learning",c:"#8E8E93",bg:"#F2F2F7"},{n:srsStats.unseen,l:"New",c:"#AEAEB2",bg:"#F2F2F7"}];
     srsCard=React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:16,padding:"14px 16px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}},
-      React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}},React.createElement("p",{style:{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}},"Word Memory"),React.createElement("button",{onClick:onProgress,style:{background:"none",border:"none",padding:0,cursor:"pointer",fontFamily:"inherit",fontSize:12,fontWeight:800,color:"#19A85A"}},"Full progress →")),
+      React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}},React.createElement("p",{style:{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}},"Word Memory"),React.createElement("button",{onClick:onProgress,style:{background:"none",border:"none",padding:"14px 8px",margin:"-14px -8px",cursor:"pointer",fontFamily:"inherit",fontSize:12,fontWeight:800,color:"#19A85A"}},"Full progress →")),
       React.createElement("div",{style:{height:8,backgroundColor:"#F2F2F7",borderRadius:4,overflow:"hidden",marginBottom:10}},React.createElement("div",{style:{height:"100%",backgroundColor:"#19A85A",borderRadius:3,width:pct+"%"}})),
       React.createElement("p",{style:{margin:"0 0 6px",fontSize:11,color:"#8E8E93",fontWeight:500}},srsStats.learned.toLocaleString("en-US")+" of "+(isPro?VOCABULARY.length:VOCABULARY.filter(isFreeWord).length).toLocaleString("en-US")+" words learned"),
           React.createElement("div",{style:{display:"flex",gap:8}},tiles.map(function(s,i){return React.createElement("div",{key:i,style:{flex:1,backgroundColor:s.bg,borderRadius:12,padding:"8px 4px",textAlign:"center"}},React.createElement("p",{style:{margin:0,fontSize:16,fontWeight:900,color:s.c}},s.n.toLocaleString("en-US")),React.createElement("p",{style:{margin:0,fontSize:10,fontWeight:700,color:s.c,textTransform:"uppercase"}},s.l));})),
@@ -2238,7 +2241,7 @@ function HomeScreen(props){
         </button>
         {poolSize>0&&(
           <div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:12,margin:"7px 0 0"}}>
-            <button onClick={function(){setShowOpts(function(v){return !v;});}} style={{background:"none",border:"none",padding:"2px 0",cursor:"pointer",fontFamily:"inherit"}}>
+            <button onClick={function(){setShowOpts(function(v){return !v;});}} style={{background:"none",border:"none",padding:"12px 6px",margin:"-10px -6px",cursor:"pointer",fontFamily:"inherit"}}>
               <span style={{fontSize:11,color:"#8E8E93",fontWeight:600}}>{lvl} · {topicLabel}</span>
               <span style={{fontSize:11,color:"#19A85A",fontWeight:800,marginLeft:6}}>{showOpts?"close":"options"}</span>
             </button>
@@ -2246,7 +2249,7 @@ function HomeScreen(props){
                 home screen in 1.10, since the tabs above already pick the
                 level. Locked tabs still open it; this opens it for the
                 current one. */}
-            <button onClick={function(){setModal(lvl);}} style={{background:"none",border:"none",padding:"2px 0",cursor:"pointer",fontFamily:"inherit",fontSize:11,color:"#19A85A",fontWeight:800}}>About {lvl}</button>
+            <button onClick={function(){setModal(lvl);}} style={{background:"none",border:"none",padding:"12px 6px",margin:"-10px -6px",cursor:"pointer",fontFamily:"inherit",fontSize:11,color:"#19A85A",fontWeight:800}}>About {lvl}</button>
           </div>
         )}
         {showOpts&&<div style={{display:"flex",alignItems:"center",gap:6,marginTop:10}}>
@@ -2313,7 +2316,7 @@ function HomeScreen(props){
             <div>
             {/* Three permanent buttons for a number people pick once. The
                 line already states the answer, so it carries the control. */}
-            <button onClick={function(){setShowGoal(function(v){return !v;});}} style={{background:"none",border:"none",padding:0,margin:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",gap:5}}>
+            <button onClick={function(){setShowGoal(function(v){return !v;});}} style={{background:"none",border:"none",padding:"14px 8px",margin:"-14px -8px",cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",gap:5}}>
               <span style={{fontSize:11,color:"#8E8E93",fontWeight:700}}>Daily goal</span>
               <span style={{fontSize:11,color:"#19A85A",fontWeight:800}}>{showGoal?"close":"adjust"}</span>
             </button>
