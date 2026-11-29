@@ -1700,7 +1700,7 @@
       "cefr": "A2",
       "topic": "culture",
       "pronunciation": "FES-tah",
-      "notes": "Festa = festival or party. Every Basque town has its annual festak. The most famous is San Fermín in Iruñea (Pamplona) with the running of the bulls. Aste Nagusia in Bilbo (Bilbao) is another huge celebration.",
+      "notes": "Festa is a festival or party, and every Basque town has its annual festak. San Fermín in Iruñea (Pamplona), with the running of the bulls, is the best known. Aste Nagusia is the big festival week in Bilbo (Bilbao).",
       "example": {
         "basque": "Urtero festa handia egiten dugu herrian.",
         "english": "Every year we hold a big festival in town."
@@ -1709,11 +1709,11 @@
     {
       "id": "pilota",
       "basque": "Pilota",
-      "english": "Pelota / Jai alai",
+      "english": "Pelota / Ball",
       "cefr": "A2",
       "topic": "culture",
       "pronunciation": "pee-LOH-tah",
-      "notes": "Pilota = pelota or jai alai. Pilotaria = player. Frontoia = court. Played with bare hand, bat or basket.",
+      "notes": "Pilota is pelota, and also the ball it is played with. Pilotaria is a player, and frontoia is the court. It is played with the bare hand, a bat, or a basket.",
       "example": {
         "basque": "Pilotan jokatzen dut.",
         "english": "I play pelota."
@@ -1726,7 +1726,7 @@
       "cefr": "A2",
       "topic": "culture",
       "pronunciation": "BER-tsoh-ah",
-      "notes": "Improvised sung verse in strict meter and rhyme. Bertsolaritza is the art of improvising these verses. Competitions (txapelketak) fill sports arenas. A living oral tradition.",
+      "notes": "Bertsoa is a verse sung on the spot, in strict meter and rhyme. Bertsolaritza is the art of improvising them, and its championships, txapelketak, fill sports arenas.",
       "example": {
         "basque": "Bertsoa ederra da.",
         "english": "The verse is beautiful."
@@ -1739,7 +1739,7 @@
       "cefr": "B1",
       "topic": "culture",
       "pronunciation": "soo-kal-dah-REE-tsah",
-      "notes": "Sukaldaritza = cuisine or the art of cooking. Sukaldaria = chef. Sukaldea = kitchen. Donostia (San Sebastián) is often cited for its number of Michelin stars per inhabitant. Arzak, Martín Berasategui and Mugaritz are among its best-known restaurants.",
+      "notes": "Sukaldaritza is cuisine, the art of cooking. Sukaldaria is a chef, and sukaldea is a kitchen. Donostia (San Sebastián) is often cited for its number of Michelin stars per inhabitant, and Arzak, Martín Berasategui, and Mugaritz are among the best-known restaurants in and around the city.",
       "example": {
         "basque": "Sukaldaritza bikaina da.",
         "english": "The cuisine is excellent."
@@ -1922,10 +1922,10 @@
       "cefr": "A2",
       "topic": "work",
       "pronunciation": "ee-kas-LEH-ah",
-      "notes": "Ikaslea = student. Ikasi = to learn. Ikasgela = classroom (learning-room). Ikastola = Basque-language school. All from the root ikas- (ikasi, to learn).",
+      "notes": "Ikaslea is a student. Ikasgela, the learning room, is a classroom, and ikastola is a Basque-language school. All come from ikasi, to learn.",
       "example": {
-        "basque": "Ikaslea langilea da.",
-        "english": "The student is hardworking."
+        "basque": "Ikaslea oso langilea da.",
+        "english": "The student is very hardworking."
       }
     },
     {
@@ -1935,7 +1935,7 @@
       "cefr": "A2",
       "topic": "work",
       "pronunciation": "boo-LEH-goh-ah",
-      "notes": "Bulegoa = office. From French bureau. Bulegolana = office work.",
+      "notes": "Bulegoa is an office, and bulegoko lana is office work.",
       "example": {
         "basque": "Bulegoa garbia da.",
         "english": "The office is clean."
@@ -2417,7 +2417,7 @@
       "cefr": "B1",
       "topic": "travel",
       "pronunciation": "moo-GAHL-deh-ah",
-      "notes": "Border area or frontier zone. Muga = border + aldea = side/area. The French-Spanish border runs through the Basque Country. The Basque people straddle it. Mugakide = border neighbor.",
+      "notes": "Mugaldea is a border area, muga, border, plus aldea, side. The French-Spanish border runs through the Basque Country. Mugakidea is a border neighbor.",
       "example": {
         "basque": "Mugaldea interesgarria da.",
         "english": "The border area is interesting."
@@ -2430,7 +2430,7 @@
       "cefr": "B1",
       "topic": "travel",
       "pronunciation": "ee-beel-BEE-deh-ah",
-      "notes": "Route or itinerary. Ibil = walk/travel + bidea = path. Literally the traveling-path. The Camino de Santiago (Done Jakue bidea) passes through the Basque Country via Donostia. The GR 10 and GR 11 trails cross the Pyrenees.",
+      "notes": "Ibilbidea is a route or itinerary, ibil, walk, plus bidea, path. The main Camino de Santiago, Done Jakue bidea, enters at Orreaga (Roncesvalles), and the coastal route passes through Donostia. The GR 10 and GR 11 trails cross the Pyrenees.",
       "example": {
         "basque": "Ibilbidea luzea da.",
         "english": "The route is long."
@@ -2456,7 +2456,7 @@
       "cefr": "B1",
       "topic": "nature",
       "pronunciation": "in-goo-ROO-meh-nah",
-      "notes": "Ingurumena = environment. Inguru = surroundings (root). Ingurumen politika = environmental policy. Ingurugiroa is an older synonym, now replaced by ingurumena.",
+      "notes": "Ingurumena is the environment, from inguru, surroundings. Ingurumen politika is environmental policy. The academy recommends ingurumena over ingurugiroa.",
       "mcOnly": true,
       "example": {
         "basque": "Ingurumena babestu behar dugu.",
@@ -2613,7 +2613,7 @@
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "es-peh-RAN-tsah",
-      "notes": "Esperantza = hope. From Spanish esperanza. The Basque word itxaropena is also used (from itxaron = to wait). Esperantza dugu = we have hope.",
+      "notes": "Esperantza is hope, from Spanish esperanza. The academy prefers itxaropena, from itxaron, to wait.",
       "example": {
         "basque": "Esperantza dut.",
         "english": "I have hope."
@@ -2784,7 +2784,7 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "ghee-SAR-teh moo-ghee-MEN-doo-ah",
-      "notes": "Gizarte mugimendua = social movement. Gizarte = society + mugimendua = movement. One example: the worker cooperatives that began in Arrasate (Mondragon) in the 1950s and grew into one of the largest cooperative groups in the world.",
+      "notes": "Gizarte mugimendua is a social movement, gizarte, society, plus mugimendua, movement. One example is the cooperative movement that began in Arrasate (Mondragon) in the 1950s.",
       "mcOnly": true,
       "example": {
         "basque": "Gizarte mugimendua indartsua da.",
@@ -2798,7 +2798,7 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "ghee-SAR-teh-ah",
-      "notes": "Gizartea = society. Gizon = man/human + -arte = between. Literally between-humans. Gizarteratu = to socialize. Gizarte zerbitzuak = social services.",
+      "notes": "Gizartea is society, giza, human, plus arte, the space between. Gizarteratu is to socialize, and gizarte zerbitzuak are social services.",
       "example": {
         "basque": "Gizartea aldatzen da.",
         "english": "Society changes."
@@ -2811,7 +2811,7 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "eh-koh-NOH-mee-ah",
-      "notes": "Ekonomia = economy. Ekonomikoa = economic. The Basque Country has a strong industrial economy and one of the highest GDPs per capita in Spain.",
+      "notes": "Ekonomia is the economy, and ekonomikoa is economic. The Basque Country has a strong industrial economy.",
       "example": {
         "basque": "Ekonomia hazten da.",
         "english": "The economy grows."
@@ -2852,7 +2852,7 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "ah-ber-TSAH-leh-ah",
-      "notes": "Abertzalea = patriot (from aberri=homeland + -zalea=lover of). Aberri Eguna = Basque Homeland Day. Can be political. Use contextually.",
+      "notes": "Abertzalea is aberri, homeland, plus -zalea, lover of. It is someone who loves the homeland, and of parties and papers it means Basque nationalist, as in ezker abertzalea. Aberri Eguna is Basque Homeland Day.",
       "example": {
         "basque": "Abertzalea da.",
         "english": "He/she is a patriot."
@@ -2879,7 +2879,7 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "nah-see-oh-nah-lees-MOH-ah",
-      "notes": "Nazionalismoa = nationalism. Abertzaletasuna is the specifically Basque term. Euskal nazionalismoa = Basque nationalism.",
+      "notes": "Nazionalismoa is nationalism, the general word. In Basque public life abertzaletasuna is the usual word for Basque nationalism. Euskal nazionalismoa is Basque nationalism.",
       "mcOnly": true,
       "example": {
         "basque": "Nazionalismoa indartsua da.",
@@ -2893,7 +2893,7 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "ow-toh-deh-ter-mee-nah-SEE-oh-ah",
-      "notes": "Autodeterminazioa = self-determination. Autodeterminazio eskubidea = the right of self-determination.",
+      "notes": "Autodeterminazioa is self-determination, and autodeterminazio eskubidea is the right of self-determination.",
       "mcOnly": true,
       "example": {
         "basque": "Autodeterminazioari buruz eztabaidatzen dute.",
@@ -2921,7 +2921,7 @@
       "cefr": "B2",
       "topic": "culture",
       "pronunciation": "on-DAH-reh-ah",
-      "notes": "Ondarea = heritage or legacy. Ondare = inheritance (root). Kultura ondarea = cultural heritage. Basque heritage includes language, sports, music and food.",
+      "notes": "Ondarea is heritage or legacy, and kultura ondarea is cultural heritage. Basque heritage includes the language, sports, music, and food.",
       "mcOnly": true,
       "example": {
         "basque": "Ondarea babestu behar dugu.",
@@ -2976,7 +2976,7 @@
       "cefr": "B2",
       "topic": "culture",
       "pronunciation": "eus-KAH-rah bah-TOO-ah",
-      "notes": "Euskara Batua = Unified Basque. Standardized form created by the Academy (Euskaltzaindia) in 1968 at Arantzazu. Before this there was no single unified written standard, though regional literary traditions existed. Batua = unified (from batu = to unite). Now taught in all schools.",
+      "notes": "Euskara batua is Unified Basque. The academy, Euskaltzaindia, laid its foundations at Arantzazu in 1968, and it was worked out over the following decades. Before that there was no single written standard, though regional literary traditions existed. Batua is unified, from batu, to join. It is taught in schools.",
       "example": {
         "basque": "Euskara Batua ikasi dut.",
         "english": "I learned Unified Basque."
@@ -2989,7 +2989,7 @@
       "cefr": "B2",
       "topic": "culture",
       "pronunciation": "eus-KAL-kee-ah",
-      "notes": "Euskalkia = dialect. Koldo Zuazo's 1998 classification names six: western, central, Navarrese, eastern Navarrese, Navarrese-Lapurdian and Souletin (Zuberoan). Unified Basque (Euskara Batua) was standardized in 1968.",
+      "notes": "Euskalkia is a dialect. Koldo Zuazo's 1998 classification names six: western, central, Navarrese, eastern Navarrese, Navarrese-Lapurdian, and Souletin (Zuberoan). The foundations of Unified Basque were laid in 1968.",
       "example": {
         "basque": "Euskalkia ederra da.",
         "english": "The dialect is beautiful."
@@ -3012,14 +3012,14 @@
     {
       "id": "enpresaria",
       "basque": "Enpresaria",
-      "english": "Entrepreneur",
+      "english": "Business owner / Businessperson",
       "cefr": "B2",
       "topic": "work",
       "pronunciation": "en-preh-SAH-ree-ah",
-      "notes": "Enpresaria = entrepreneur. The Basque Country is home to the Mondragon Cooperative Corporation, one of the world's largest worker-owned cooperatives.",
+      "notes": "Enpresaria is a business owner, from enpresa, company. The Basque Country is home to the Mondragon cooperatives, one of the world's largest groups owned by their workers.",
       "example": {
         "basque": "Enpresaria da.",
-        "english": "He/she is an entrepreneur."
+        "english": "He/she is a business owner."
       }
     },
     {
@@ -3029,7 +3029,7 @@
       "cefr": "B2",
       "topic": "work",
       "pronunciation": "GREH-bah",
-      "notes": "Greba = labor strike. Grebara joan = to go on strike. Greba orokorra = general strike.",
+      "notes": "Greba is a strike. Grebara joan is to go on strike, greban egon is to be on strike, and greba orokorra is a general strike.",
       "example": {
         "basque": "Greba dago.",
         "english": "There is a strike."
@@ -3069,7 +3069,7 @@
       "cefr": "B2",
       "topic": "time",
       "pronunciation": "ee-rown-GHEE-tseh-ah",
-      "notes": "Iraungitzea = expiration. Iraungitu = to expire. Iraungitze data = expiration date. Used for passports, contracts, food, medicine. Iraungi da = it has expired. Iraungitu gabe = not yet expired. From the verb iraungi (to expire/die out).",
+      "notes": "Iraungitzea is expiration, from the verb iraungi, to expire. Iraungitze data is the expiration date, for passports, contracts, food, and medicine. Iraungi da is it has expired, and iraungi gabe is not yet expired. Iraungi also means to go out or die out, as a fire does.",
       "example": {
         "basque": "Iraungitzea hurbil dago.",
         "english": "The expiration is near."
@@ -3121,7 +3121,7 @@
       "cefr": "B1",
       "topic": "culture",
       "pronunciation": "ee-KAH-see",
-      "notes": "Ikasi = to learn or study. Ikasten ari naiz = I am studying. Ikasle = student (one who learns). Ikasketa = study/studies. Ikasgela = classroom (study room). Ikastola = Basque-medium school. This app is named Ikasi & Go!",
+      "notes": "Ikasi is to learn or study, so ikasten ari naiz is I am studying. Ikaslea is a student, ikasketak are studies, and ikasgela is a classroom. This app is named after it.",
       "example": {
         "basque": "Ikasi nahi dut euskara.",
         "english": "I want to learn Basque."
@@ -3212,7 +3212,7 @@
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "sen-TEE-too",
-      "notes": "Sentitu = to feel. Sentimendu = feeling/emotion. Sentikorra = sensitive. Sentitzen dut = I feel / I am sorry. Dual meaning!",
+      "notes": "Sentitu is to feel. Sentitzen dut is I am sorry, or I feel something, as in bakardadea sentitzen dut, I feel lonely. With an adjective it takes naiz, as in pozik sentitzen naiz. Sentimendua is a feeling, and sentikorra is sensitive.",
       "example": {
         "basque": "Pozik sentitzen naiz.",
         "english": "I feel happy."
@@ -3225,10 +3225,10 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "LOR-too",
-      "notes": "Lortu = to achieve or get. Lortu dut! = I did it! / I got it! Ezin da lortu = it cannot be achieved. Lortezina = unattainable. Lorpen = achievement.",
+      "notes": "Lortu is to achieve or to get, so lortu dut! is I did it! Ezin da lortu is it cannot be done. Lortezina is unattainable, and lorpena is an achievement.",
       "example": {
-        "basque": "Gogorra zen baina lortu duzu!",
-        "english": "It was hard but you achieved it!"
+        "basque": "Gogorra zen, baina lortu duzu!",
+        "english": "It was hard, but you did it!"
       }
     },
     {
@@ -3420,7 +3420,7 @@
       "cefr": "B2",
       "topic": "adjectives",
       "pronunciation": "ah-beh-RAH-tsah",
-      "notes": "Aberatsa = rich or wealthy. Aberastasuna = wealth. Aberastu = to become rich. Aberats = wealthy (root). Opposite: pobrea / txiroa (poor).",
+      "notes": "Aberatsa is rich. Aberastasuna is wealth, and aberastu is to become rich. The opposite is pobrea or txiroa, poor.",
       "example": {
         "basque": "Herria aberatsa da.",
         "english": "The country is wealthy."
@@ -3433,7 +3433,7 @@
       "cefr": "B2",
       "topic": "adjectives",
       "pronunciation": "POH-breh-ah",
-      "notes": "Pobrea = poor. From Spanish pobre/Latin pauper. The Basque word txiroa is also used. Pobrezia = poverty. Pobretu = to become poor.",
+      "notes": "Pobrea is poor, from Spanish pobre and Latin pauper. Txiroa is also used. Pobrezia is poverty, and pobretu is to become poor.",
       "example": {
         "basque": "Familia pobrea da.",
         "english": "The family is poor."
@@ -3446,7 +3446,7 @@
       "cefr": "B2",
       "topic": "adjectives",
       "pronunciation": "soo-SEH-nah",
-      "notes": "Zuzena = correct, just, or straight. Zuzendu = to correct/direct. Zuzentasuna = justice/correctness. Zuzenean = directly/live (as in live broadcast).",
+      "notes": "Zuzena is correct, just, or straight. Zuzendu is to correct or to direct, zuzentasuna is justice, and zuzenean is directly, or live, as in a live broadcast.",
       "example": {
         "basque": "Erantzuna zuzena da.",
         "english": "The answer is correct."
@@ -3459,10 +3459,10 @@
       "cefr": "B2",
       "topic": "adjectives",
       "pronunciation": "oh-KER-rah",
-      "notes": "Okerra = wrong or crooked. Oker = wrong/crooked (root). Okertzen = going wrong. Do not confuse with gaizki (badly). Okerrena = the worst.",
+      "notes": "Okerra is wrong or crooked. Okertu is to go wrong or to bend, and okerrena is the worst. Gaizki is badly.",
       "example": {
-        "basque": "Bidea okerra da.",
-        "english": "The path is wrong."
+        "basque": "Bide okerra hartu dugu.",
+        "english": "We took the wrong road."
       }
     },
     {
@@ -3472,7 +3472,7 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "gar-ran-TSEE-ah",
-      "notes": "Garrantzia = importance. Garrantzitsua = important. Garrantzitsuena = the most important.",
+      "notes": "Garrantzia is importance. Garrantzitsua is important, and garrantzitsuena is the most important.",
       "example": {
         "basque": "Garrantzia handia du.",
         "english": "It has great importance."
@@ -3485,7 +3485,7 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "eh-RAH-ghee-nah",
-      "notes": "Eragina = influence or effect. Eragin = to cause/influence (root). Eraginkorra = effective. Eragingarria = influential. Zer eragin du? = What effect does it have?",
+      "notes": "Eragina is influence or effect, from eragin, to cause. Eraginkorra is effective, and eragingarria is something that brings a thing about, a cause. Zer eragin du? asks what effect does it have?",
       "example": {
         "basque": "Eragina nabarmena da.",
         "english": "The influence is notable."
@@ -3498,7 +3498,7 @@
       "cefr": "B2",
       "topic": "work",
       "pronunciation": "el-BOO-roo-ah (h is silent)",
-      "notes": "Helburua = goal or objective. Heldu = to arrive/reach + buru = head. Literally the head you are heading to. Helburua lortu = to achieve the goal.",
+      "notes": "Helburua is a goal, hel-, from heldu, to arrive, plus buru. Buru, head, also means the end of something, so a helburua is the end you are trying to reach. Helburua lortu is to reach the goal.",
       "example": {
         "basque": "Helburua lortu dugu.",
         "english": "We achieved our goal."
@@ -3524,7 +3524,7 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "ah-RAH-soh-ah",
-      "notes": "Arazoa = problem. Arazo = problem (root). Arazotsua = problematic. Arazoak konpondu = to solve problems. Arazorik ez = no problem!",
+      "notes": "Arazoa is a problem. Arazotsua is problematic, and arazoak konpondu is to solve problems. Arazorik ez is no problem.",
       "example": {
         "basque": "Arazoa konpondu dugu.",
         "english": "We solved the problem."
@@ -3780,11 +3780,11 @@
     {
       "id": "gogorra",
       "basque": "Gogorra",
-      "english": "Hard / Tough / Difficult",
+      "english": "Hard / Tough",
       "cefr": "B1",
       "topic": "adjectives",
       "pronunciation": "goh-GOR-rah",
-      "notes": "Gogorra = hard or tough, physically or emotionally. Lan gogorra = hard work. Bizia gogorra da = life is tough. Do not confuse with zaila (difficult/hard in terms of complexity). Gogortasuna = hardness/toughness.",
+      "notes": "Gogorra is hard or tough, physically or emotionally. Lan gogorra is hard work. For hard as in difficult, Basque says zaila. Gogortasuna is hardness.",
       "example": {
         "basque": "Lana gogorra da.",
         "english": "Work is hard."
@@ -4224,14 +4224,14 @@
     {
       "id": "konpetentzia",
       "basque": "Konpetentzia",
-      "english": "Competition / Competence",
+      "english": "Competence / Competition",
       "cefr": "B2",
       "topic": "work",
       "pronunciation": "kon-peh-TEN-tsee-ah",
-      "notes": "Competition (between businesses) or competence (skill). Context determines meaning.",
+      "notes": "Konpetentzia is competence, a skill. In the south it also means competition between businesses, where the standard word is lehia.",
       "example": {
-        "basque": "Konpetentzia gogorra da.",
-        "english": "The competition is tough."
+        "basque": "Hizkuntza konpetentzia garatu behar dugu.",
+        "english": "We need to develop language competence."
       }
     },
     {
@@ -4452,9 +4452,9 @@
       "cefr": "A2",
       "topic": "colors",
       "pronunciation": "oor-DEEN AR-ghee-ah",
-      "notes": "Sky blue. Argi = light as a modifier. Basque builds color shades with argia (light) or iluna (dark). Zeruko urdina = sky blue (literally sky's blue).",
+      "notes": "Urdin argia is light blue. Basque builds shades with argi, light, and ilun, dark. Zeruko urdina, the sky's blue, is sky blue.",
       "example": {
-        "basque": "Zerua urdin argia da gaur.",
+        "basque": "Zerua urdin argi dago gaur.",
         "english": "The sky is light blue today."
       }
     },
@@ -4699,7 +4699,7 @@
       "cefr": "B1",
       "topic": "family",
       "pronunciation": "ah-LAR-goo-nah",
-      "notes": "Widow or widower, same word for both genders. Alarguna geratu = to be widowed. Another example of Basque gender-neutral vocabulary. Alarguntasuna = widowhood.",
+      "notes": "Alarguna is a widow or widower, one word for both. In the north, alarguntsa is the feminine form. Alarguna geratu is to be widowed, and alarguntasuna is widowhood.",
       "example": {
         "basque": "Alarguna da aspaldidanik.",
         "english": "She has been a widow for a long time."
@@ -4908,7 +4908,7 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "ow-tes-KOON-deh-ak (h is silent)",
-      "notes": "Elections (plural). Hautatu = to choose. Hauteskunde orokorrak = general elections. The Basque Country holds its own elections for the Basque Parliament, separate from Spanish national elections.",
+      "notes": "Hauteskundeak are elections, from hautatu, to choose. Hauteskunde orokorrak are general elections. The Basque Autonomous Community elects the Basque Parliament, and Navarre elects its own.",
       "example": {
         "basque": "Hauteskundeak hurbil daude.",
         "english": "The elections are approaching."
@@ -4934,7 +4934,7 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "es-koo-BEE-deh-ak",
-      "notes": "Rights (plural). Esku = hand + bide = path = rights! Oinarrizko eskubideak = fundamental rights. Hizkuntza eskubideak = language rights.",
+      "notes": "Eskubideak are rights, esku, hand, plus bide, path. Oinarrizko eskubideak are fundamental rights, and hizkuntza eskubideak are language rights.",
       "example": {
         "basque": "Eskubideak babestu behar dira.",
         "english": "Rights must be protected."
@@ -4947,7 +4947,7 @@
       "cefr": "B1",
       "topic": "time",
       "pronunciation": "eh-goo-TEH-ghee-ah",
-      "notes": "Calendar. Egun = day + -tegi = place. Literally day-holder. Egutegian markatu = to mark on the calendar.",
+      "notes": "Egutegia is a calendar, egun, day, plus -tegi, place, so the place for days. Egutegian markatu is to mark on the calendar.",
       "example": {
         "basque": "Egutegia ikusi behar dut.",
         "english": "I need to look at the calendar."
@@ -5090,7 +5090,7 @@
       "cefr": "B1",
       "topic": "adjectives",
       "pronunciation": "BEE-chee-ah",
-      "notes": "Curious, interesting or slightly odd, in a positive way. Bitxi = jewel (also!). Bitxikeriak = curiosities. More positive than arraroa. Zer bitxia! = How interesting!",
+      "notes": "Bitxia is curious or a little odd, in a good way. Bitxia is also a jewel, and bitxikeriak are curiosities. Zer bitxia! is how interesting!",
       "example": {
         "basque": "Zer bitxia den hori!",
         "english": "How curious that is!"
@@ -5103,7 +5103,7 @@
       "cefr": "B1",
       "topic": "adjectives",
       "pronunciation": "neh-kah-GAR-ree-ah",
-      "notes": "Tiring or exhausting. Neka + -garri (causing). The -garri suffix: interesgarria=interesting, harrigarria=amazing, nekagarria=tiring. Once you know -garri you can understand many adjectives.",
+      "notes": "Nekagarria is tiring, neka-, from nekatu, plus -garri, causing. The same ending makes interesgarria, interesting, and harrigarria, amazing.",
       "example": {
         "basque": "Lan hori oso nekagarria da.",
         "english": "That work is very tiring."
@@ -5116,7 +5116,7 @@
       "cefr": "B2",
       "topic": "adjectives",
       "pronunciation": "yah-sah-neh-SEE-nah",
-      "notes": "Unbearable. Jasan = to bear/endure + ezin = cannot. Literally cannot-be-endured. Jasangarria = bearable (opposite).",
+      "notes": "Jasanezina is unbearable, jasan, to bear, plus ezin, cannot. Jasangarria is bearable.",
       "example": {
         "basque": "Mina jasanezina da.",
         "english": "The pain is unbearable."
@@ -5129,7 +5129,7 @@
       "cefr": "B2",
       "topic": "adjectives",
       "pronunciation": "eh-seen-bes-TEH-koh-ah",
-      "notes": "Essential or indispensable. Ezin = cannot + beste = other. Literally cannot-be-otherwise.",
+      "notes": "Ezinbestekoa is essential, ezin, cannot, plus beste, other, so it cannot be otherwise.",
       "example": {
         "basque": "Euskara ezinbestekoa da.",
         "english": "Basque is essential."
@@ -5506,7 +5506,7 @@
       "cefr": "B1",
       "topic": "body",
       "pronunciation": "ghee-BEH-lah",
-      "notes": "Liver. Gibel = liver (root). Gibel also means rear/back in eastern dialects: gibelean = behind, gibelera = backwards. Fine dining features ahate-gibela (duck liver/foie).",
+      "notes": "Gibela is the liver. In eastern dialects gibel also means back or rear, as in gibelean, behind. Ahate-gibela is duck liver.",
       "example": {
         "basque": "Gibela aztertu behar dut.",
         "english": "I need to get my liver checked."
@@ -5688,7 +5688,7 @@
       "cefr": "B2",
       "topic": "emotions",
       "pronunciation": "DAH-moo-ah",
-      "notes": "Regret or remorse. Damutu = to regret. Damuz = with regret. Damua sentitu = to feel remorse. Damu naiz = I am sorry/I regret it. More profound than barkatu (excuse me). Damua involves genuine remorse.",
+      "notes": "Damua is regret or remorse, and damutu is to regret. Damu dut is I regret it, and damua sentitu is to feel remorse. It is deeper than barkatu, excuse me.",
       "example": {
         "basque": "Damua sentitzen dut.",
         "english": "I feel regret."
@@ -5922,7 +5922,7 @@
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "een-chowr-SAL-tsah",
-      "notes": "Intxaursaltsa = traditional Basque walnut dessert sauce. Intxaur = walnut + saltsa = sauce. Made from walnuts, milk, sugar, and cinnamon (kanela). Eaten warm at Christmas Eve dinner.",
+      "notes": "Intxaursaltsa is a traditional walnut dessert, intxaur, walnut, plus saltsa, sauce. It is made from walnuts, milk, sugar, and cinnamon, and eaten at Christmas Eve dinner.",
       "example": {
         "basque": "Intxaursaltsa gozoa da.",
         "english": "The walnut sauce is delicious."
@@ -6052,7 +6052,7 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "BOR-chah",
-      "notes": "Bortxa = violence or force. Bortxaz = by force. Careful: bortxatu today primarily means to rape. Bortxakeria = violence/outrage; the usual term for domestic violence is etxeko indarkeria.",
+      "notes": "Bortxa is violence or force, and bortxaz is by force. The everyday word for violence is indarkeria, as in etxeko indarkeria, domestic violence. Bortxatu means to force, and it is also the verb for to rape, so take care with it.",
       "example": {
         "basque": "Bortxarik gabe bizi behar dugu.",
         "english": "We must live without violence."
@@ -6100,14 +6100,14 @@
     {
       "id": "nahigabea",
       "basque": "Nahigabea",
-      "english": "Disappointment / Sadness",
+      "english": "Sorrow / Grief",
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "nah-ee-GAH-beh-ah",
-      "notes": "Nahigabea = disappointment or grief. Nahi = want + gabe = without = wanting-without = lacking what you want. Nahigabetu = to grieve, to upset.",
+      "notes": "Nahigabea is sorrow, the feeling a misfortune brings. Atsekabea is close in meaning. Nahigabetu is to grieve or to upset.",
       "example": {
         "basque": "Nahigabea sentitzen dut.",
-        "english": "I feel disappointment."
+        "english": "I feel sorrow."
       }
     },
     {
@@ -6156,7 +6156,7 @@
       "cefr": "B1",
       "topic": "colors",
       "pronunciation": "gor-ree-GOR-ree-ah",
-      "notes": "Gorri-gorria = bright red or scarlet. Reduplication intensifies color in Basque: gorri=red, gorri-gorria=very red. Same pattern: zuri-zuria=pure white, beltz-beltza=jet black.",
+      "notes": "Gorri-gorria is bright red, gorri said twice. Saying a color twice makes it stronger, as in zuri-zuria, pure white, and beltz-beltza, jet black.",
       "example": {
         "basque": "Aurpegia gorri-gorri jarri zitzaion.",
         "english": "His face turned bright red."
@@ -6234,9 +6234,9 @@
       "cefr": "B1",
       "topic": "greetings",
       "pronunciation": "EH-ghee-ah EH-san",
-      "notes": "Egia esan = to tell the truth, or as a filler: honestly/frankly. Egia esan, ez dakit = honestly, I don't know. Egia = truth. Esan = to say. Egiazki = truly/indeed.",
+      "notes": "Egia esan is to tell the truth, and as a filler it means honestly. Egia is truth, and esan is to say. Egiazki is truly.",
       "example": {
-        "basque": "Egia esan ez dakit zer egin.",
+        "basque": "Egia esan, ez dakit zer egin.",
         "english": "Honestly, I don't know what to do."
       }
     },
@@ -6247,9 +6247,9 @@
       "cefr": "B1",
       "topic": "greetings",
       "pronunciation": "AH-lah EH-reh (h is silent)",
-      "notes": "Hala ere = nevertheless or even so. Hala = so/thus + ere = also/even. Zaila da; hala ere, saiatuko naiz = It is hard, but I will try anyway.",
+      "notes": "Hala ere is nevertheless or even so, hala, so, plus ere, even. Zaila da, hala ere, saiatuko naiz is it is hard, but I will try anyway.",
       "example": {
-        "basque": "Hala ere joango naiz.",
+        "basque": "Hala ere, joango naiz.",
         "english": "Even so, I will go."
       }
     },
@@ -6273,7 +6273,7 @@
       "cefr": "B1",
       "topic": "adjectives",
       "pronunciation": "ghee-SEH-nah",
-      "notes": "Gizena = fat. Gizen = fat (root). Gizendu = to fatten/get fat. Gizentasuna = obesity. Gizen-gizena = very fat. Used for people and animals. Be tactful!",
+      "notes": "Gizena is fat, for people and animals. Gizendu is to get fat, and gizentasuna is obesity.",
       "example": {
         "basque": "Txerria oso gizena da.",
         "english": "The pig is very fat."
@@ -6546,9 +6546,9 @@
       "cefr": "B1",
       "topic": "colors",
       "pronunciation": "belts BEL-tsah",
-      "notes": "Beltz-beltza = jet black. Reduplication intensifies: beltz=black, beltz-beltza=completely black. Same pattern as gorri-gorria (scarlet). Gau beltz-beltza = pitch-black night.",
+      "notes": "Beltz-beltza is jet black. Saying a color twice makes it stronger, as in gorri-gorria and zuri-zuria. Gau beltz-beltza is a pitch-black night.",
       "example": {
-        "basque": "Gaua beltz-beltza dago.",
+        "basque": "Gaua beltz-beltza da.",
         "english": "The night is pitch black."
       }
     },
@@ -6559,7 +6559,7 @@
       "cefr": "B1",
       "topic": "colors",
       "pronunciation": "SOO-ree SOO-ree-ah",
-      "notes": "Zuri-zuria = pure white or snow white. Reduplication for intensity: zuri=white, zuri-zuria=pure white. Elurra zuri-zuria = the snow is pure white. This pattern works for all Basque colors.",
+      "notes": "Zuri-zuria is pure white, zuri said twice.",
       "example": {
         "basque": "Elurra zuri-zuria da.",
         "english": "The snow is pure white."
@@ -6689,7 +6689,7 @@
       "cefr": "B1",
       "topic": "travel",
       "pronunciation": "bee-deh-goo-ROO-tseh-ah",
-      "notes": "Bidegurutzea = crossroads or junction. Bide = road + gurutzea = cross. Literally the road-cross. Bidegurutzean = at the crossroads. Used both literally and metaphorically. Bizitzaren bidegurutzean = at life's crossroads.",
+      "notes": "Bidegurutzea is a crossroads, bide, road, plus gurutzea, cross. Bidegurutzean is at the crossroads, and bizitzaren bidegurutzean is at a crossroads in life.",
       "example": {
         "basque": "Bidegurutzean ezkerrera joan.",
         "english": "At the crossroads go left."
@@ -7092,7 +7092,7 @@
       "cefr": "B1",
       "topic": "greetings",
       "pronunciation": "OR-tas (h is silent)",
-      "notes": "Hortaz = therefore, so, or thus. Hortaz, joan behar dut = therefore I have to go. Beraz is a synonym also meaning therefore. Hortaz ez dakit = so I don't know. A connector linking cause and consequence.",
+      "notes": "Hortaz is therefore, so, or thus, as in hortaz, joan behar dut, so I have to go. Beraz means the same.",
       "example": {
         "basque": "Hortaz, etxera joango naiz.",
         "english": "Therefore I will go home."
@@ -7157,7 +7157,7 @@
       "cefr": "A2",
       "topic": "culture",
       "pronunciation": "ah-bes-LAH-ree-ah",
-      "notes": "Abeslaria = singer. Abestu = to sing (verb). Abestia = song. Abeslari ospetsua = famous singer. Mikel Laboa and Benito Lertxundi are well-known Basque singers; Oskorri was a well-known folk group. Abeslari talde = singing group.",
+      "notes": "Abeslaria is a singer, from abestu, to sing. Mikel Laboa (1934-2008) and Benito Lertxundi are well-known Basque singers, and Oskorri was a well-known folk group.",
       "example": {
         "basque": "Abeslari ona da.",
         "english": "She is a good singer."
@@ -7300,10 +7300,10 @@
       "cefr": "A2",
       "topic": "time",
       "pronunciation": "EH-tsee",
-      "notes": "Etzi = the day after tomorrow. Herenegun = the day before yesterday. Etzi joango naiz = I will go the day after tomorrow.",
+      "notes": "Etzi is the day after tomorrow, and herenegun is the day before yesterday. Etzi joango naiz is I will go the day after tomorrow.",
       "example": {
-        "basque": "Etzi ikusiko dugu.",
-        "english": "We will see the day after tomorrow."
+        "basque": "Etzi ikusiko gara.",
+        "english": "We will see each other the day after tomorrow."
       }
     },
     {
@@ -7352,7 +7352,7 @@
       "cefr": "A2",
       "topic": "society",
       "pronunciation": "ees-KOON-tsah koh-moo-nee-TAH-teh-ah (h is silent)",
-      "notes": "Hizkuntza komunitatea = language community. Hizkuntza = language + komunitatea = community. The Basque-speaking community numbers around 750,000 speakers.",
+      "notes": "Hizkuntza komunitatea is a language community. The 2021 survey counted about 806,000 Basque speakers aged 16 and over.",
       "example": {
         "basque": "Hizkuntza komunitatea indartzen ari da.",
         "english": "The language community is growing stronger."
@@ -7417,7 +7417,7 @@
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "pee-per-RAH-dah",
-      "notes": "Piperrada = piperade, a Basque pepper and tomato stew. Piper = pepper + -ada (collective). Eaten with eggs (arrautzekin), with cod, or as a side. Also eaten across southwest France.",
+      "notes": "Piperrada is a Basque stew of peppers and tomato, from piper, pepper. It is eaten with eggs, with cod, or on the side, and across southwest France too.",
       "example": {
         "basque": "Piperrada prestatzen dut.",
         "english": "I prepare piperade."
@@ -7483,7 +7483,7 @@
       "topic": "food",
       "pronunciation": "CHOHTCH",
       "mcOnly": true,
-      "notes": "Txotx = the call shouted in a sagardotegi (cider house) when the barrel tap is opened and everyone rushes to fill their glass. The word itself is the name of the wooden peg (txotx) that plugs the barrel.",
+      "notes": "Txotx is the call in a sagardotegi, a cider house, when the barrel tap is opened. The word is also the name of the wooden peg that plugs the barrel.",
       "example": {
         "basque": "Txotx! deitzen dutenean, korrika joaten gara.",
         "english": "When they shout Txotx, we go running."
@@ -7522,9 +7522,9 @@
       "cefr": "B1",
       "topic": "body",
       "pronunciation": "soo-KAR-rah (rolled rr)",
-      "notes": "Sukarra = fever. Su = fire + gar = flame. Literally fire-flame. Sukarra daukat = I have a fever. Sukarra jaitsi = fever has gone down. Sukar handia = high fever.",
+      "notes": "Sukarra is a fever, usually explained as su, fire, plus gar, flame. Sukarra dut is I have a fever, and sukar handia is a high fever.",
       "example": {
-        "basque": "Sukarra daukat.",
+        "basque": "Sukarra dut.",
         "english": "I have a fever."
       }
     },
@@ -7587,7 +7587,7 @@
       "cefr": "B1",
       "topic": "numbers",
       "pronunciation": "lowr-DEH-nah (lowr rhymes with hour)",
-      "notes": "Laurdena = quarter or one fourth. Laur- (four) + -den, a fraction ending. Ordu laurdena = quarter of an hour. Ordu bata eta laurdenak = quarter past one. Herena = a third.",
+      "notes": "Laurdena is a quarter, from laur-, four, plus -den, a fraction ending. Ordu laurdena is a quarter of an hour, and ordu bata eta laurden is quarter past one. Herena is a third.",
       "example": {
         "basque": "Ordu laurdena pasa da.",
         "english": "A quarter of an hour has passed."
@@ -7613,7 +7613,7 @@
       "cefr": "B1",
       "topic": "numbers",
       "pronunciation": "mee-lee-OY-ak",
-      "notes": "Milioiak = millions (plural). Milioi = million (singular). Bi milioi = two million. Milioika = in their millions. Milaka = in thousands. Milioi bat lagun = a million people.",
+      "notes": "Milioiak is millions, and milioi is a million. Bi milioi is two million, and milioi bat lagun is a million people. Milioika is in the millions, and milaka is in the thousands.",
       "example": {
         "basque": "Milioika pertsona bizi da munduan.",
         "english": "Millions of people live in the world."
@@ -7717,7 +7717,7 @@
       "cefr": "B1",
       "topic": "greetings",
       "pronunciation": "eh-SAL-dee-ah",
-      "notes": "Esaldia = phrase or sentence. Esan = to say + -aldi (instance) + -a. Literally a saying-instance. Esaldi bat = one sentence. Esaldi laburra = short phrase. Esamoldea = set phrase/idiom. Hitzaldi = speech (word-instance).",
+      "notes": "Esaldia is a phrase or sentence, usually explained as esan, to say, plus -aldi, an instance. Esaldi laburra is a short phrase, and esamoldea is a set phrase. Hitzaldia, a speech, is built the same way.",
       "example": {
         "basque": "Esaldi hori ikasi dut.",
         "english": "I have learned that phrase."
@@ -7986,11 +7986,11 @@
     {
       "id": "abertzaletasuna",
       "basque": "Abertzaletasuna",
-      "english": "Basque patriotism",
+      "english": "Patriotism / Basque nationalism",
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "ah-ber-tsah-leh-tah-SOO-nah",
-      "notes": "Basque patriotism or nationalism. Aberri (homeland) + -zaletasuna (love of).",
+      "notes": "Abertzaletasuna is love of the homeland, aberri, homeland, plus -zaletasuna, love of. In Basque public life it is the usual word for Basque nationalism.",
       "example": {
         "basque": "Abertzaletasuna kultura eta hizkuntzarekin lotuta dago.",
         "english": "Basque patriotism is linked to culture and language."
@@ -8029,7 +8029,7 @@
       "cefr": "B2",
       "topic": "work",
       "pronunciation": "es-trah-TEH-ghee-ah",
-      "notes": "Strategy. Borrowed from Spanish/Greek. Estrategia komertzial = commercial strategy. Used in business, politics and sports.",
+      "notes": "Estrategia is strategy, from Greek, through Spanish. It is used in business, politics, and sports.",
       "example": {
         "basque": "Estrategia berri bat behar dugu.",
         "english": "We need a new strategy."
@@ -8042,7 +8042,7 @@
       "cefr": "B2",
       "topic": "work",
       "pronunciation": "leh-ee-ah-kor-tah-SOO-nah",
-      "notes": "Competitiveness. Lehia (competition) + -kortasuna.",
+      "notes": "Lehiakortasuna is competitiveness, lehiakor, competitive, plus -tasuna.",
       "example": {
         "basque": "Lehiakortasuna hobetzeko inbertitu behar dugu.",
         "english": "We need to invest to improve competitiveness."
@@ -8120,7 +8120,7 @@
       "cefr": "B2",
       "topic": "emotions",
       "pronunciation": "bee-OTS MEE-nah",
-      "notes": "Heartache or heartbreak. Bihotz (heart) + mina (pain). Bihotz-mina daukat = I have heartache.",
+      "notes": "Bihotz-mina is heartache, bihotz, heart, plus mina, pain. Bihotz-mina dut is I have heartache.",
       "example": {
         "basque": "Bihotz-mina sentitzen dut zu gabe.",
         "english": "I feel heartache without you."
@@ -8133,7 +8133,7 @@
       "cefr": "B2",
       "topic": "adjectives",
       "pronunciation": "kon-PLEH-shoo-ah",
-      "notes": "Complex or complicated. From Spanish/Latin. Konplexutasuna = complexity. Egoera konplexua = complex situation.",
+      "notes": "Konplexua is complex, from Latin. Konplexutasuna is complexity.",
       "example": {
         "basque": "Egoera politikoa oso konplexua da.",
         "english": "The political situation is very complex."
@@ -8146,7 +8146,7 @@
       "cefr": "B2",
       "topic": "adjectives",
       "pronunciation": "es-tah-bai-dah-GAR-ree-ah",
-      "notes": "Controversial or debatable. Eztabaida (debate) + -garria (worthy of). Used for topics that spark debate. Gai eztabaidagarria = controversial topic.",
+      "notes": "Eztabaidagarria is controversial, eztabaida, debate, plus -garria, which here means can be. Gai eztabaidagarria is a controversial topic.",
       "example": {
         "basque": "Gai hori oso eztabaidagarria da.",
         "english": "That topic is very controversial."
@@ -8159,7 +8159,7 @@
       "cefr": "B2",
       "topic": "adjectives",
       "pronunciation": "ee-rown-KOR-rah",
-      "notes": "Sustainable or lasting. Iraunkor = lasting/durable. Garapen iraunkorra = sustainable development.",
+      "notes": "Iraunkorra is lasting or sustainable, and garapen iraunkorra is sustainable development. The academy also gives jasangarria for sustainable.",
       "example": {
         "basque": "Ekonomia iraunkorra behar dugu.",
         "english": "We need a sustainable economy."
@@ -8185,9 +8185,9 @@
       "cefr": "B2",
       "topic": "adjectives",
       "pronunciation": "SEN-doh-ah",
-      "notes": "Strong or robust. Sendotu = to strengthen. Osasun sendoa = robust health. Opposite: ahula (weak). Also means healthy/solid.",
+      "notes": "Sendoa is strong or robust, and also healthy or solid. Sendotu is to strengthen, and osasun sendoa is robust health. The opposite is ahula, weak.",
       "example": {
-        "basque": "Ekonomia sendoa daukagu.",
+        "basque": "Ekonomia sendoa dugu.",
         "english": "We have a strong economy."
       }
     },
@@ -8224,7 +8224,7 @@
       "cefr": "B2",
       "topic": "body",
       "pronunciation": "ee-moo-nee-TAH-teh sees-TEH-mah",
-      "notes": "Immune system. International terms adopted into Basque. Immunitatea = immunity.",
+      "notes": "Immunitate sistema is the immune system, and immunitatea is immunity.",
       "example": {
         "basque": "Immunitate sistemak gorputza babesten du.",
         "english": "The immune system protects the body."
@@ -8237,7 +8237,7 @@
       "cefr": "B2",
       "topic": "body",
       "pronunciation": "OH-dol preh-see-OH-ah",
-      "notes": "Blood pressure. Odol (blood) + presioa (pressure). Odol-presio altua = high blood pressure. Odol-presio baxua = low blood pressure.",
+      "notes": "Odol-presioa is blood pressure, odol, blood, plus presioa, pressure. Tentsioa is the everyday word, as in tentsio altua, high blood pressure.",
       "example": {
         "basque": "Odol-presioa neurtu behar dut.",
         "english": "I need to measure my blood pressure."
@@ -8393,7 +8393,7 @@
       "cefr": "B1",
       "topic": "family",
       "pronunciation": "es-kon-GAH-beh-ah",
-      "notes": "Single or unmarried. Ezkondu (to marry) + gabea (without): literally 'without marrying'. Ezkongabe bizi = to live single.",
+      "notes": "Ezkongabea is single, ezkondu, to marry, plus gabea, without, so literally without marrying. Ezkongabe bizi is to live single.",
       "example": {
         "basque": "Oraindik ezkongabea naiz.",
         "english": "I am still single."
@@ -8458,9 +8458,9 @@
       "cefr": "A2",
       "topic": "colors",
       "pronunciation": "GREE-sah",
-      "notes": "Gray. From Spanish gris. Gris argia = light gray. Gris iluna = dark gray.",
+      "notes": "Grisa is gray, from Spanish gris. Gris argia is light gray, and gris iluna is dark gray.",
       "example": {
-        "basque": "Zerua grisa dago gaur.",
+        "basque": "Zerua gris dago gaur.",
         "english": "The sky is gray today."
       }
     },
@@ -8484,7 +8484,7 @@
       "cefr": "B1",
       "topic": "time",
       "pronunciation": "AL-dee beh-REH-an",
-      "notes": "At the same time or meanwhile. Aldi (time/period) + berean (in the same). Useful for describing simultaneous events. Bitartean is a common synonym.",
+      "notes": "Aldi berean is at the same time, aldi, time, plus berean, in the same. Bitartean, meanwhile, is close in meaning.",
       "example": {
         "basque": "Aldi berean bi gauza egin ditzaket.",
         "english": "I can do two things at the same time."
@@ -8497,7 +8497,7 @@
       "cefr": "B1",
       "topic": "time",
       "pronunciation": "noys-beh-EEN-kah",
-      "notes": "Occasionally or from time to time. Noiz (when) + behin (once) + -ka: literally 'a when-once at a time'. Noizbehinka joaten naiz = I go occasionally.",
+      "notes": "Noizbehinka is occasionally, noiz, when, plus behin, once, plus -ka. Noizbehinka joaten naiz is I go occasionally.",
       "example": {
         "basque": "Noizbehinka mendira joaten gara.",
         "english": "We occasionally go to the mountains."
@@ -8519,11 +8519,11 @@
     {
       "id": "agurra",
       "basque": "Agurra",
-      "english": "Greeting / Farewell (formal)",
+      "english": "Greeting / Farewell",
       "cefr": "B2",
       "topic": "greetings",
       "pronunciation": "ah-GOOR-rah",
-      "notes": "Formal greeting or farewell. Agur is the word you say; agurra is the noun, a greeting or a farewell. Agurrak bidali = to send greetings. Agur eta ohore = farewell and honor (formal closing).",
+      "notes": "Agur is the word you say, and agurra is the noun, a greeting or a farewell. Agurrak bidali is to send greetings, from agur denoi in person to the close of a letter.",
       "example": {
         "basque": "Agur bero bat bidaltzen dizuet denei.",
         "english": "I send warm greetings to everyone."
@@ -8562,7 +8562,7 @@
       "cefr": "B2",
       "topic": "food",
       "pronunciation": "CHOH-koh-ah",
-      "notes": "A txoko is a private gastronomic society where members cook and eat together. Traditionally only men were members; many now admit women.",
+      "notes": "Txokoa means corner, and it also names a private gastronomic society where members cook and eat together. The general name for these clubs is elkarte gastronomikoa. Traditionally only men could be members, and that has been changing.",
       "example": {
         "basque": "Txokoan bazkaltzen dugu larunbatetan.",
         "english": "We have lunch in the gastronomic society on Saturdays."
@@ -8601,7 +8601,7 @@
       "cefr": "B2",
       "topic": "colors",
       "pronunciation": "koh-LOH-reh-ah GAL-doo",
-      "notes": "To fade (of color). Kolorea (color) + galdu (to lose). Arropak kolorea galdu du = the clothes have faded. Used in both literal and figurative senses.",
+      "notes": "Kolorea galdu is to fade, kolorea, color, plus galdu, to lose. Arropak kolorea galdu du is the garment has faded.",
       "example": {
         "basque": "Eguzkiaren ondorioz kolorea galdu du.",
         "english": "It has faded due to the sun."
@@ -8614,7 +8614,7 @@
       "cefr": "B2",
       "topic": "colors",
       "pronunciation": "nyah-bar-DOO-rah",
-      "notes": "Nuance or shade of color. From ñabar (variegated, many-colored) + -dura, a native Basque formation. Kolore ñabardura = shade of color. Also used figuratively for subtle differences in meaning or opinion.",
+      "notes": "Ñabardura, a nuance or a shade of color, is ñabar, variegated or many-colored, plus -dura. Ñabar is a form of nabar, the standard spelling of the adjective. It is also used for a subtle difference in meaning.",
       "example": {
         "basque": "Kolore horren ñabardura polita da.",
         "english": "The shade of that color is beautiful."
@@ -8653,7 +8653,7 @@
       "cefr": "B2",
       "topic": "body",
       "pronunciation": "dee-ges-tee-OH-ah",
-      "notes": "Digestion. International term. Digestio ona = good digestion. Digestio arazoak = digestive problems.",
+      "notes": "Digestioa is digestion. Digestio arazoak are digestive problems.",
       "example": {
         "basque": "Digestio ona izateko ondo jan behar duzu.",
         "english": "You need to eat well to have good digestion."
@@ -8809,7 +8809,7 @@
       "cefr": "B2",
       "topic": "numbers",
       "pronunciation": "SEH-roh",
-      "notes": "Zero. International term. Zerora iritsi = to reach zero. Zero tolerantzia = zero tolerance.",
+      "notes": "Zero is zero. Zerora iritsi is to reach zero, and zero tolerantzia is zero tolerance.",
       "example": {
         "basque": "Tenperatura zeroan dago.",
         "english": "The temperature is at zero."
@@ -8822,10 +8822,10 @@
       "cefr": "B2",
       "topic": "numbers",
       "pronunciation": "sen-BAH-kee OH-soh-ah",
-      "notes": "Whole number or integer. Zenbaki (number) + osoa (whole). Zenbaki positiboak = positive numbers. Zenbaki negatiboak = negative numbers. Used in mathematics and science.",
+      "notes": "Zenbaki osoa is a whole number, zenbaki, number, plus osoa, whole. Zenbaki positiboak are positive numbers, and zenbaki negatiboak are negative numbers.",
       "example": {
-        "basque": "Zenbaki osoak dira 1, 2, 3 eta abar.",
-        "english": "Whole numbers are 1, 2, 3 and so on."
+        "basque": "Bost zenbaki osoa da.",
+        "english": "Five is a whole number."
       }
     },
     {
@@ -8835,7 +8835,7 @@
       "cefr": "B2",
       "topic": "numbers",
       "pronunciation": "kal-KOO-loo-ah",
-      "notes": "Calculation or calculus. Kalkulu egin = to calculate. Kalkulagailua = calculator. Used in academic, financial and scientific contexts.",
+      "notes": "Kalkulua is a calculation, or calculus. Kalkulua egin and kalkulatu both mean to calculate, and kalkulagailua is a calculator. It is used in academic, financial, and scientific work.",
       "example": {
         "basque": "Kalkulu hori egiteko denbora behar dut.",
         "english": "I need time to make that calculation."
@@ -8848,7 +8848,7 @@
       "cefr": "B2",
       "topic": "numbers",
       "pronunciation": "for-MOO-lah",
-      "notes": "Formula. International term used in mathematics and science. Formula matematikoa = mathematical formula. Formularen arabera = according to the formula.",
+      "notes": "Formula is a formula, in mathematics and science. Formula matematikoa is a mathematical formula.",
       "example": {
         "basque": "Formula hau ezagutu behar duzu azterketan.",
         "english": "You need to know this formula for the exam."
@@ -8861,9 +8861,9 @@
       "cefr": "B2",
       "topic": "numbers",
       "pronunciation": "proh-por-TSEE-oh-ah",
-      "notes": "Proportion or ratio. From Spanish proporción. Proportzioan = in proportion. Proportzio handian = in large proportion.",
+      "notes": "Proportzioa is a proportion or ratio, from Spanish proporción. Proportzioan is in proportion.",
       "example": {
-        "basque": "Euskaldun proportzioa gora doa.",
+        "basque": "Euskaldunen proportzioa gora doa.",
         "english": "The proportion of Basque speakers is rising."
       }
     },
@@ -8887,7 +8887,7 @@
       "cefr": "B2",
       "topic": "colors",
       "pronunciation": "in-DEE-goh-ah",
-      "notes": "Indigo. International term. The deep blue-purple color. Indigo kolorea = indigo color.",
+      "notes": "Indigoa is indigo, the deep blue-purple color.",
       "example": {
         "basque": "Gaueko zerua indigo kolorekoa da.",
         "english": "The night sky is indigo colored."
@@ -8900,10 +8900,10 @@
       "cefr": "B2",
       "topic": "colors",
       "pronunciation": "toor-KEH-sah",
-      "notes": "Turkesa = turquoise, both the gemstone and the light blue color. Turkesa kolorea = turquoise color.",
+      "notes": "Turkesa is turquoise, the stone and the light blue color.",
       "example": {
-        "basque": "Itsasoa turkesa dago udan.",
-        "english": "The sea is turquoise in summer."
+        "basque": "Udan itsasoa turkesa izaten da.",
+        "english": "In summer the sea is turquoise."
       }
     },
     {
@@ -8952,7 +8952,7 @@
       "cefr": "B2",
       "topic": "colors",
       "pronunciation": "koh-LOH-reh BEE-see-ak",
-      "notes": "Bright or vivid colors. Kolore (color) + biziak (lively/vivid). Kolore bizia = a vivid color. Bizia also means alive. Vivid colors are living colors.",
+      "notes": "Kolore biziak are vivid colors, kolore plus biziak, lively. Bizia also means alive.",
       "example": {
         "basque": "Kolore biziak erabiltzen ditu margolanak egiteko.",
         "english": "He uses vivid colors to make paintings."
@@ -8961,14 +8961,14 @@
     {
       "id": "koloregabea",
       "basque": "Koloregabea",
-      "english": "Colorless / Pale",
+      "english": "Colorless",
       "cefr": "B2",
       "topic": "colors",
       "pronunciation": "koh-loh-reh-GAH-beh-ah",
-      "notes": "Colorless or pale. Kolore (color) + gabea (without). Koloregabetu = to become pale/colorless. Used both literally and figuratively.",
+      "notes": "Koloregabea is colorless, kolore plus gabea, without. For a pale face Basque says zurbil.",
       "example": {
-        "basque": "Gaixorik dagoenean aurpegia koloregabea egoten zaio.",
-        "english": "When he is sick his face becomes pale."
+        "basque": "Ur garbia koloregabea da.",
+        "english": "Clean water is colorless."
       }
     },
     {
@@ -8991,7 +8991,7 @@
       "cefr": "B2",
       "topic": "nature",
       "pronunciation": "ah-bee-TAH-tah (h is silent)",
-      "notes": "Habitat. International term. Habitata galdu = to lose habitat. Habitataren suntsipena = habitat destruction.",
+      "notes": "Habitata is a habitat. Habitata galdu is to lose habitat, and habitataren suntsipena is habitat destruction.",
       "example": {
         "basque": "Animalien habitata babesten dugu.",
         "english": "We protect the habitat of animals."
@@ -9000,11 +9000,11 @@
     {
       "id": "espazio_naturala",
       "basque": "Espazio naturala",
-      "english": "Nature reserve / Natural space",
+      "english": "Natural area / Natural space",
       "cefr": "B2",
       "topic": "nature",
       "pronunciation": "es-PAH-see-oh nah-too-RAH-lah",
-      "notes": "Nature reserve or natural space. Urdaibai, on the Oka estuary, is a UNESCO biosphere reserve.",
+      "notes": "Espazio naturala is a protected natural area. Urdaibai, on the Oka estuary, is a biosfera-erreserba, a UNESCO biosphere reserve.",
       "example": {
         "basque": "Urdaibai espazio natural garrantzitsua da.",
         "english": "Urdaibai is an important natural space."
@@ -9069,7 +9069,7 @@
       "cefr": "B2",
       "topic": "nature",
       "pronunciation": "KLEE-mah eh-PEH-lah",
-      "notes": "Temperate climate. Klima (climate) + epela (warm/temperate). The Basque Country has an oceanic climate, with mild winters, cool summers and frequent rain. Klima epela eta hezea = temperate and humid climate.",
+      "notes": "Klima epela is a temperate climate. Most of the Basque Country has an oceanic climate, with mild winters, cool summers, and frequent rain. Southern Araba and the Ribera of Navarre are drier. Klima epela eta hezea is a temperate, humid climate.",
       "example": {
         "basque": "Klima epelak landareen hazkundea errazten du.",
         "english": "The temperate climate facilitates plant growth."
@@ -9134,7 +9134,7 @@
       "cefr": "B2",
       "topic": "food",
       "pronunciation": "oh-sah-GAI-ah",
-      "notes": "Ingredient. Osa (compose) + -gaia. Osagai freskoak = fresh ingredients. Osagaien kalitatea funtsezkoa da sukaldaritzan = ingredient quality is essential in cooking.",
+      "notes": "Osagaia is an ingredient, osa-, from osatu, to make up, plus -gai, material for. Osagai freskoak are fresh ingredients.",
       "example": {
         "basque": "Osagai freskoak erabiltzea garrantzitsua da.",
         "english": "Using fresh ingredients is important."
@@ -9173,7 +9173,7 @@
       "cefr": "B2",
       "topic": "food",
       "pronunciation": "ar-dan-DEH-ghee-ah",
-      "notes": "Wine cellar or winery. Ardo (wine) + -tegi (place). Rioja Alavesa (Arabako Errioxa) is the wine region of Araba. Marqués de Riscal and Ysios are two of its wineries.",
+      "notes": "Ardandegia, wine cellar, is ardo, wine, plus -tegi, place. Ardo becomes ardan- here, and after n, -tegi is written -degi. It also means a shop that sells and serves wine. Arabako Errioxa (Rioja Alavesa) is the wine region of Araba.",
       "example": {
         "basque": "Ardandegian Arabako Errioxako ardoak dastatzen ditugu.",
         "english": "We taste Rioja Alavesa wines in the winery."
@@ -9199,7 +9199,7 @@
       "cefr": "B2",
       "topic": "greetings",
       "pronunciation": "SOR-teh ON",
-      "notes": "Good luck. Zorte (luck/fate) + on (good). Zorte oneko = lucky. Zorte txarra = bad luck. Used before exams, competitions, journeys. Zorte on denoi = good luck to everyone.",
+      "notes": "Zorte on is good luck, zorte, luck, plus on, good. Zorte oneko is lucky, and zorte txarra is bad luck. It is said before exams, competitions, and journeys. Zorte on denoi is good luck to everyone.",
       "example": {
         "basque": "Zorte on azterketan!",
         "english": "Good luck on the exam!"
@@ -9225,7 +9225,7 @@
       "cefr": "B2",
       "topic": "greetings",
       "pronunciation": "bar-KAH-men ES-keh",
-      "notes": "Asking for forgiveness or formal apology. Barkamen (forgiveness) + eske (asking for). More formal and serious than barkatu (excuse me). Used in written apologies and formal contexts.",
+      "notes": "Barkamen eske is asking for forgiveness, barkamen, forgiveness, plus eske, asking. It is more serious than barkatu, sorry or excuse me, and it is used in written apologies.",
       "example": {
         "basque": "Barkamen eske nator nire portaeragatik.",
         "english": "I come asking for forgiveness for my behavior."
@@ -9251,7 +9251,7 @@
       "cefr": "B2",
       "topic": "emotions",
       "pronunciation": "er-ROO-kee-ah",
-      "notes": "Compassion or pity. Erruki = compassion (root). Errukia sentitu = to feel compassion. Errukizkoa = compassionate. Erruki gabea = merciless.",
+      "notes": "Errukia is compassion or pity. Errukia sentitu is to feel compassion, and errukiorra is compassionate. Erruki gabea is merciless.",
       "example": {
         "basque": "Errukia sentitzen dut bere egoera ikusten dudanean.",
         "english": "I feel compassion when I see his situation."
@@ -9277,7 +9277,7 @@
       "cefr": "B2",
       "topic": "emotions",
       "pronunciation": "eh-tsee-PEH-nah",
-      "notes": "Despair or hopelessness. Etsi (to give up hope) + -pena. Etsita egon = to be in despair. Etsipen handian dago = he is in great despair. The opposite of esperantza (hope).",
+      "notes": "Etsipena is despair, from etsi, to give up hope. Etsita egon is to be in despair. It is the opposite of itxaropena, hope.",
       "example": {
         "basque": "Etsipenak ez gaitu gelditu behar.",
         "english": "Despair must not stop us."
@@ -9342,7 +9342,7 @@
       "cefr": "B2",
       "topic": "time",
       "pronunciation": "MEN-deh-ah",
-      "notes": "Century. Mende = century (root). Hogeita batgarren mendea = the 21st century. Mende bat = ehun urte (a hundred years). Mendearen hasieran = at the start of the century.",
+      "notes": "Mendea is a century, and mende bat is a hundred years. Hogeita batgarren mendea is the 21st century, and mendearen hasieran is at the start of the century.",
       "example": {
         "basque": "Hogeita batgarren mendean bizi gara.",
         "english": "We live in the 21st century."
@@ -9394,7 +9394,7 @@
       "cefr": "B2",
       "topic": "time",
       "pronunciation": "kroh-noh-loh-GHEE-ah",
-      "notes": "Chronology. International term. Kronologikoki = chronologically. Gertaeren kronologia = chronology of events.",
+      "notes": "Kronologia is chronology, and kronologikoki is chronologically. Gertaeren kronologia is the chronology of events.",
       "example": {
         "basque": "Gertaeren kronologia ezagutzea garrantzitsua da.",
         "english": "It is important to know the chronology of events."
@@ -9407,7 +9407,7 @@
       "cefr": "B2",
       "topic": "travel",
       "pronunciation": "dee-AS-poh-rah",
-      "notes": "Diaspora. International term. Significant communities exist in Argentina, the USA (Idaho, Nevada), Uruguay, Mexico and Australia. Euskal diaspora = Basque diaspora.",
+      "notes": "Euskal diaspora is the Basque diaspora. Large communities live in Argentina, the United States (Idaho and Nevada), Uruguay, Mexico, and Australia.",
       "example": {
         "basque": "Euskal diaspora mundu osoan sakabanatuta dago.",
         "english": "The Basque diaspora is scattered all over the world."
@@ -9433,7 +9433,7 @@
       "cefr": "B2",
       "topic": "travel",
       "pronunciation": "er-bes-teh-RAH-too-ah",
-      "notes": "Exile or exiled person. Erbestea = exile. Erbesteratu = to go into exile. During the Franco dictatorship many Basques were erbesteratua in France, Mexico and elsewhere.",
+      "notes": "Erbesteratua is an exile, someone sent or gone into exile. Erbestea is exile, and erbesteratu is to go into exile. During the Franco dictatorship many Basques went into exile in France, Mexico, and elsewhere.",
       "example": {
         "basque": "Frankismo garaian euskaldun asko erbesteratu ziren.",
         "english": "During the Franco era many Basques went into exile."
@@ -9481,11 +9481,11 @@
     {
       "id": "bidezidor",
       "basque": "Bidezidorra",
-      "english": "Path / Trail / Shortcut",
+      "english": "Path, trail, or shortcut",
       "cefr": "B2",
       "topic": "travel",
       "pronunciation": "bee-deh-SEE-dor-rah",
-      "notes": "Path, trail or shortcut. Bide (road) + zidor (narrow path).",
+      "notes": "Bidezidorra is a path, trail, or shortcut, bide, road, plus zidor, narrow path.",
       "example": {
         "basque": "Bidezidor zahar bat hartu genuen mendira igotzeko.",
         "english": "We took an old path to climb the mountain."
@@ -9511,7 +9511,7 @@
       "cefr": "B2",
       "topic": "body",
       "pronunciation": "min-BEE-see-ah",
-      "notes": "Cancer. Min (pain) + bizi (living/intense): literally living pain. Minbizi mota asko daude = there are many types of cancer. Minbiziaren aurkako borroka = the fight against cancer.",
+      "notes": "Minbizia, cancer, is min, pain, plus bizi, sharp. Min bizi is a sharp pain. Minbiziaren aurkako borroka is the fight against cancer.",
       "example": {
         "basque": "Minbiziaren aurkako ikerketa garrantzitsua da.",
         "english": "Research against cancer is important."
@@ -9524,9 +9524,9 @@
       "cefr": "B2",
       "topic": "body",
       "pronunciation": "dee-ah-beh-TEH-sah",
-      "notes": "Diabetes. International term. Diabetesa kontrolatu = to control diabetes.",
+      "notes": "Diabetesa is diabetes, and diabetesa kontrolatu is to control diabetes.",
       "example": {
-        "basque": "Diabetesa daukanak elikadura kontrolatu behar du.",
+        "basque": "Diabetesa duenak elikadura kontrolatu behar du.",
         "english": "Someone who has diabetes must control their diet."
       }
     },
@@ -9589,7 +9589,7 @@
       "cefr": "B2",
       "topic": "family",
       "pronunciation": "eh-REN-tsee-ah (h is silent)",
-      "notes": "Inheritance. From Spanish herencia; the native legal term is jaraunspena. Herentzia jaso = to receive an inheritance. Testamentua = will/testament. In traditional Basque law the baserri was passed down to one heir to keep the farmstead intact.",
+      "notes": "Herentzia is an inheritance, the everyday southern word. The academy prefers oinordekotza, and jaraunspena is also used. Herentzia jaso is to receive an inheritance. In traditional Basque law the baserri passed to one heir, to keep the farm whole.",
       "example": {
         "basque": "Herentzia jaso zuen aitaren etxetik.",
         "english": "He received an inheritance from his father's house."
@@ -9602,10 +9602,10 @@
       "cefr": "B1",
       "topic": "colors",
       "pronunciation": "MOH-reh ee-LOO-nah",
-      "notes": "Dark purple or violet. More (purple) + iluna (dark).",
+      "notes": "More iluna is dark purple, more, purple, plus iluna, dark.",
       "example": {
-        "basque": "More iluneko arropa darama.",
-        "english": "She wears dark purple clothing."
+        "basque": "Arropa more iluna darama.",
+        "english": "She wears dark purple clothes."
       }
     },
     {
@@ -9784,7 +9784,7 @@
       "cefr": "A2",
       "topic": "colors",
       "pronunciation": "koh-LOH-reh ee-LOO-nah",
-      "notes": "Dark color. Kolore (color) + iluna (dark). Kolore ilunak = dark colors. The paired concept with kolore argia. Knowing argia and iluna lets you describe any color's shade.",
+      "notes": "Kolore iluna is a dark color, and kolore ilunak are dark colors. Kolore argia is a light color.",
       "example": {
         "basque": "Neguan kolore ilunak erabiltzen ditut.",
         "english": "In winter I use dark colors."
@@ -9810,7 +9810,7 @@
       "cefr": "A2",
       "topic": "work",
       "pronunciation": "BAH-yah",
-      "notes": "Sick leave. From Spanish baja (medical leave). Bajan egon = to be on sick leave. Bajara joan = to go on sick leave.",
+      "notes": "Baja is sick leave, from Spanish baja. Bajan egon is to be on sick leave. The formal word is gaixo-agiria.",
       "example": {
         "basque": "Bajan nago astebetez.",
         "english": "I am on sick leave for a week."
@@ -9888,9 +9888,9 @@
       "cefr": "B1",
       "topic": "family",
       "pronunciation": "SEH-meh ah-LAH-bah ah-dop-TAH-too-ah",
-      "notes": "Adopted child. Seme-alaba (son/daughter) + adoptatu (adopted). Adopzioa = adoption. Seme-alaba adoptatu bat daukagu = we have an adopted child.",
+      "notes": "Seme-alaba adoptatua is an adopted child, seme-alaba, son or daughter, plus adoptatu, adopted. Adopzioa is adoption. Seme-alaba adoptatu bat dugu is we have an adopted child.",
       "example": {
-        "basque": "Seme-alaba adoptatu bat daukate.",
+        "basque": "Seme-alaba adoptatu bat dute.",
         "english": "They have an adopted child."
       }
     },
@@ -9992,20 +9992,20 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "MEE-lah ES-ker DEH-nah-gah-teek",
-      "notes": "Thank you for everything. Mila esker (a thousand thanks) + denagatik (for everything). A warm closing phrase used at the end of events, emails or when parting from someone after a long time.",
+      "notes": "Mila esker denagatik is thank you for everything, mila esker, a thousand thanks, plus denagatik, for everything. It closes events and emails, or a long time spent with someone.",
       "example": {
-        "basque": "Mila esker denagatik lagun.",
+        "basque": "Mila esker denagatik, lagun.",
         "english": "Thank you for everything, friend."
       }
     },
     {
       "id": "datuak",
       "basque": "Datuak",
-      "english": "Data / Statistics",
+      "english": "Data",
       "cefr": "B2",
       "topic": "numbers",
       "pronunciation": "DAH-too-ak",
-      "notes": "Data or statistics (plural). Datu = datum/data point (singular). Datuen arabera = according to the data. Datuak bildu = to collect data.",
+      "notes": "Datuak is data, and datua is one data point. Datuen arabera is according to the data, and datuak bildu is to collect data.",
       "example": {
         "basque": "Datuek erakusten dute euskaldunak gehiagotzen ari direla.",
         "english": "The data show that Basque speakers are increasing."
@@ -10252,7 +10252,7 @@
       "cefr": "B1",
       "topic": "numbers",
       "pronunciation": "eh-OO-neh-koh ber-ROH-gay-tah ah-MAR",
-      "notes": "Fifty percent. Ehuneko (percentage) + berrogeita hamar (fifty). Learning to combine ehuneko with numbers gives you all percentages. Ehuneko hogei = 20%. Ehuneko ehun = 100%.",
+      "notes": "Ehuneko berrogeita hamar is fifty percent, ehuneko, percentage, plus berrogeita hamar, fifty. Ehuneko hogei is 20%, and ehuneko ehun is 100%.",
       "example": {
         "basque": "Ehuneko berrogeita hamarrek euskara dakite.",
         "english": "Fifty percent know Basque."
@@ -10304,10 +10304,10 @@
       "cefr": "B2",
       "topic": "numbers",
       "pronunciation": "bah-tes bes-TEH-koh-ah",
-      "notes": "Average or mean. From the set phrase batez beste, literally one with another, meaning on average; + -ko. Batez besteko soldata = average salary. Batez bestekotik gora = above average.",
+      "notes": "Batez bestekoa is the average, from batez beste, literally one with another, on average. Batez besteko soldata is the average salary, and batez bestekotik gora is above average.",
       "example": {
-        "basque": "Batez besteko tenperatura igoera dago.",
-        "english": "There is an average temperature increase."
+        "basque": "Batez besteko tenperatura igo egin da.",
+        "english": "The average temperature has risen."
       }
     },
     {
@@ -10382,7 +10382,7 @@
       "cefr": "B1",
       "topic": "body",
       "pronunciation": "as-KOO-rah",
-      "notes": "Itch. Azkura daukat = I have an itch. Azalak azkura ematen dit = my skin itches. Useful alongside alergia (allergy) when describing skin complaints at the doctor or pharmacy.",
+      "notes": "Azkura is an itch. Azkura dut is I have an itch, and azalak azkura ematen dit is my skin itches.",
       "example": {
         "basque": "Azalak azkura ematen dit.",
         "english": "My skin itches."
@@ -10447,7 +10447,7 @@
       "cefr": "A2",
       "topic": "work",
       "pronunciation": "lan-gah-BEH-see-ah",
-      "notes": "Unemployment. Lan (work) + gabezia (lack of). Langabezian egon = to be unemployed. Langabezia tasa = unemployment rate. Langabeziagatiko laguntza = unemployment benefit.",
+      "notes": "Langabezia is unemployment, lan, work, plus gabezia, lack. Langabezian egon is to be unemployed, and langabezia tasa is the unemployment rate.",
       "example": {
         "basque": "Langabezian nago hilabete bat baino gehiago.",
         "english": "I have been unemployed for more than a month."
@@ -10512,7 +10512,7 @@
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "ah-tseh-KAH-beh-ah",
-      "notes": "Grief or deep sorrow. Atsekabe = grief (root). Atsekabetu = to grieve. Atsekabea sentitu = to feel grief. More intense than tristura (sadness). Used for loss and mourning.",
+      "notes": "Atsekabea is grief or deep sorrow, for loss and mourning. Atsekabetu is to grieve. It is stronger than tristura, sadness, and nahigabea is close in meaning.",
       "example": {
         "basque": "Atsekabe handia sentitzen dut zure galera jakitean.",
         "english": "I feel great grief on hearing of your loss."
@@ -12480,7 +12480,7 @@
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "es-PEH-see-ah",
-      "notes": "Espezia comes from Latin species through Romance. Traditional Basque cooking uses few spices and relies on garlic, parsley and dried choricero peppers. Espeziak (plural) = spices.",
+      "notes": "Espezia comes from Latin species, through Romance, and espeziak are spices. Traditional Basque cooking relies on garlic, parsley, and dried choricero peppers.",
       "example": {
         "basque": "Sukaldariak espeziak erabiltzen ditu.",
         "english": "The cook uses spices."
@@ -12638,7 +12638,7 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "GER-rah",
-      "notes": "Gerra came into Basque from Spanish guerra. Gerra Zibila, the Civil War of 1936-1939, left deep scars in the Basque Country. The bombing of Gernika in 1937 is the subject of Picasso's painting Guernica. Gerra aurreko (prewar) and gerra ondoko (postwar) are common time markers in Basque history.",
+      "notes": "Gerra is war, a Romance loan. The Spanish Civil War, Gerra Zibila, ran from 1936 to 1939. The bombing of Gernika in 1937 is the subject of Picasso's painting Guernica. Gerra aurreko, prewar, and gerra ondoko, postwar, are common time markers in Basque history.",
       "example": {
         "basque": "Gerra Zibila 1936an hasi zen.",
         "english": "The Civil War started in 1936."
@@ -13096,7 +13096,7 @@
       "cefr": "B1",
       "topic": "city",
       "pronunciation": "er-reh-PEE-deh-ah",
-      "notes": "Errepidea: road. Bidea is any way or path; an errepide is a built road for vehicles.",
+      "notes": "Errepidea is a road built for vehicles, where bidea is any way or path. The academy relates it to errege bide, the king's road.",
       "example": {
         "basque": "Donostiarako errepidean.",
         "english": "On the road to Donostia."
@@ -13148,7 +13148,7 @@
       "cefr": "B1",
       "topic": "city",
       "pronunciation": "trah-FEE-koh-ah",
-      "notes": "Trafikoa: traffic. The same word also carries the sense of smuggling.",
+      "notes": "Trafikoa is traffic. It also means trade, and illegal trafficking, as in jendeen trafikoa.",
       "example": {
         "basque": "Ordu horretan ez da trafiko handirik izaten.",
         "english": "There is not much traffic at that hour."
@@ -13187,7 +13187,7 @@
       "cefr": "B1",
       "topic": "city",
       "pronunciation": "gahs-teh-LOO-ah",
-      "notes": "Gaztelua: castle.",
+      "notes": "Gaztelua is a castle, from Latin castellum, with the first sound voiced to g.",
       "example": {
         "basque": "Erdi Aroko gazteluak.",
         "english": "Castles of the Middle Ages."
@@ -13356,7 +13356,7 @@
       "cefr": "B1",
       "topic": "home",
       "pronunciation": "OR-mah (h is silent)",
-      "notes": "Horma: wall. The same word means ice in several dialects, so context decides.",
+      "notes": "Horma is a wall. Horma also means ice, so context decides.",
       "example": {
         "basque": "Elizako horma zaharrak.",
         "english": "The old walls of the church."
@@ -13460,7 +13460,7 @@
       "cefr": "B1",
       "topic": "home",
       "pronunciation": "bah-ser-REE-ah",
-      "notes": "Baserria: the Basque farmhouse, house and farm together. Countless Basque surnames are the name of a baserri, which is why so many families are named after a house.",
+      "notes": "Baserria is the Basque farmhouse, house and farm together. Many Basque surnames are the name of a baserri.",
       "example": {
         "basque": "Etxejaunaren ametsa baserria osorik uztea izaten da.",
         "english": "The master of the house dreams of handing on the farmhouse whole."
@@ -13551,10 +13551,10 @@
       "cefr": "B2",
       "topic": "home",
       "pronunciation": "ahl-tsah-REE-ah",
-      "notes": "Altzaria: furniture. Mahaia, aulkia and ohea are all altzariak.",
+      "notes": "Altzaria is a piece of furniture. Mahaia, aulkia, and ohea are all altzariak.",
       "example": {
         "basque": "Oheak, aulkiak, armairuak eta gainerako altzariak.",
-        "english": "Beds, chairs, wardrobes and the rest of the furniture."
+        "english": "Beds, chairs, wardrobes, and the rest of the furniture."
       }
     },
     {
@@ -13681,7 +13681,7 @@
       "cefr": "B1",
       "topic": "animals",
       "pronunciation": "moos-KER-rah",
-      "notes": "Muskerra: lizard. In some dialects the same word is used for the color green.",
+      "notes": "Muskerra is a lizard. In literary use the same word means green, as in belar muskerra.",
       "example": {
         "basque": "Muskerra bezain berdea.",
         "english": "As green as a lizard."
@@ -13759,7 +13759,7 @@
       "cefr": "B2",
       "topic": "animals",
       "pronunciation": "een-tsek-TOO-ah",
-      "notes": "Intsektua: insect. Eulia, erlea and inurria are intsektuak.",
+      "notes": "Intsektua is an insect. Eulia, erlea, and inurria are intsektuak.",
       "example": {
         "basque": "Erlea intsektua da.",
         "english": "The bee is an insect."
@@ -13798,10 +13798,10 @@
       "cefr": "B2",
       "topic": "animals",
       "pronunciation": "beh-lar-yah-LEH-ah",
-      "notes": "Belarjalea: herbivore. Belar is grass.",
+      "notes": "Belarjalea is a herbivore, belar, grass, plus jale, eater.",
       "example": {
         "basque": "Ardia, zaldia eta behia belarjaleak dira.",
-        "english": "The sheep, the horse and the cow are herbivores."
+        "english": "The sheep, the horse, and the cow are herbivores."
       }
     },
     {
@@ -13837,7 +13837,7 @@
       "cefr": "B2",
       "topic": "animals",
       "pronunciation": "bah-sah-TEE-ah",
-      "notes": "Basatia: wild, as against maskota, a pet. Basoa, the forest, is in the root.",
+      "notes": "Basatia is wild, and its opposite is etxekoa, domestic. Basoa, the forest, is in its root.",
       "example": {
         "basque": "Piztia basatiak.",
         "english": "Wild beasts."
@@ -13967,7 +13967,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "gheh-REH-see-ah",
-      "notes": "Gerezia = cherry. Euskal pastela, the Basque cake, was first filled with the cherries of Itsasu.",
+      "notes": "Gerezia is a cherry. Euskal pastela, the Basque cake, is traditionally filled with the black cherries of Itsasu.",
       "example": {
         "basque": "Gereziak gorriak dira.",
         "english": "Cherries are red."
@@ -14006,7 +14006,7 @@
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "pee-PER-row-tsah",
-      "notes": "Piperrautsa = paprika. It is what colors txistorra, the Basque sausage, red.",
+      "notes": "Piperrautsa is paprika, piper, pepper, plus hauts, powder. It is what colors txistorra, the Basque sausage, red.",
       "example": {
         "basque": "Piperrautsa gorria da.",
         "english": "Paprika is red."
