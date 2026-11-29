@@ -9074,6 +9074,14 @@ function lessonReviewWords(lessonId,srs,isPro,now){
 // already practiced the words that moved, so the new lesson counts as done
 // for them. Without this, everyone past the opening chapters would be sent
 // back to a lesson made of words they know.
+// The lesson that first teaches each word, by path order. A later lesson that
+// lists the same word shows it under "to review" with "From lesson N", so a
+// lesson built from known words does not claim they are new. Worked out from
+// LESSONS each time it is asked, so reordering the path keeps it right.
+function firstLessonFor(id){
+  for(var i=0;i<LESSONS.length;i++){if(LESSONS[i].wordIds.indexOf(id)!==-1)return LESSONS[i];}
+  return null;
+}
 var SPLIT_FROM={"l84_herethere":"l7_travel","l85_seeyou":"l04_meeting"};
 function withSplitLessons(done){
   var out=done.slice();
@@ -9265,6 +9273,8 @@ function LearnScreen(props){
   if(selLesson){
     var lesson=selLesson;
     var words=lessonWords(lesson);
+    var newWords=words.filter(function(w){var f=firstLessonFor(w.id);return !f||f.id===lesson.id;});
+    var reviewWords=words.filter(function(w){var f=firstLessonFor(w.id);return f&&f.id!==lesson.id;});
     var isDone=doneLessons.indexOf(lesson.id)!==-1;
     return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}},
       // Header
@@ -9296,10 +9306,14 @@ function LearnScreen(props){
           lesson.tip?React.createElement(TipParts,{parts:lesson.tip}):React.createElement("p",{style:{margin:0,fontSize:14,color:"#093D24",lineHeight:1.6,fontWeight:500}},lesson.grammar.body)
         ),
         // Vocab section heading
-        React.createElement("p",{style:{margin:"0 0 10px 4px",fontSize:13,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}},words.length+" words to learn"),
+        // New words first, then the ones an earlier lesson already taught.
+        [[newWords,newWords.length===1?"1 word to learn":newWords.length+" words to learn"],[reviewWords,reviewWords.length===1?"1 word to review":reviewWords.length+" words to review"]].filter(function(g){return g[0].length>0;}).map(function(g,gi){return React.createElement(React.Fragment,{key:gi},
+        React.createElement("p",{style:{margin:(gi>0?"16px":"0")+" 0 10px 4px",fontSize:13,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}},g[1]),
         // Vocab teaching cards
-        words.map(function(w,i){
+        g[0].map(function(w,i){
+          var from=firstLessonFor(w.id);var isReview=!!(from&&from.id!==lesson.id);
           return React.createElement("div",{key:w.id,style:{backgroundColor:"#fff",borderRadius:16,padding:"15px 16px",marginBottom:9,boxShadow:"0 1px 3px rgba(0,0,0,0.05)"}},
+            isReview&&React.createElement("p",{style:{display:"inline-block",margin:"0 0 8px",padding:"3px 11px",borderRadius:20,backgroundColor:"#EDFAF3",color:"#0E7A40",fontSize:12,fontWeight:800,letterSpacing:0.2}},"From lesson "+from.num),
             React.createElement("div",{style:{display:"flex",alignItems:"baseline",justifyContent:"space-between",gap:10}},
               React.createElement("p",{style:{margin:0,fontSize:20,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.3}},w.basque),
               React.createElement("p",{style:{margin:0,fontSize:15,color:"#0E7A40",fontWeight:700,textAlign:"right",flexShrink:0}},w.english)
@@ -9310,7 +9324,7 @@ function LearnScreen(props){
               React.createElement("p",{style:{margin:"2px 0 0",fontSize:12,color:"#8E8E93",fontStyle:"italic"}},w.example.english)
             )
           );
-        }),
+        }));}),
         // Practice button
         React.createElement("button",{onClick:function(){sfx("start");haptic("medium");onPractice(lesson.wordIds,lesson.id);},style:{width:"100%",marginTop:14,border:"none",borderRadius:18,padding:"17px",fontSize:16,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,#0E7A40,#19A85A)",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 #093D24",letterSpacing:-0.2}},"Practice these words \u2192"),
         isDone&&React.createElement("p",{style:{margin:"12px 0 0",textAlign:"center",fontSize:12,color:"#8E8E93",fontWeight:600}},"You have completed this lesson. Practice again anytime.")
