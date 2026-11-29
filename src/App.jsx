@@ -5287,7 +5287,7 @@ function OrduegiScreen(props){
       {instruction:"Sixty of these make an hour",keyword:"minutua",hint:"Minutua: minute. Bost minutu is five minutes, ordubete is one hour"},
       {instruction:"Sixty of these make one of those",keyword:"segundoa",hint:"Segundoa: second, the unit of time. From Spanish segundo. Segundo bat is one second"},
       {instruction:"The hour at which the clock strikes once",keyword:"ordu_batean",hint:"Ordu batean: at one o'clock. Ordu bietan is at two"},
-      {instruction:"Thirty minutes past the hour, which Basque puts in the plural",keyword:"eta_erdia",hint:"Eta erdiak: half past. Ordu bata eta erdiak is half past one, with the plural -ak"},
+      {instruction:"Thirty minutes past the hour, which Basque puts in the plural",keyword:"eta_erdia",hint:"Eta erdiak: half past. Ordu bat eta erdiak is half past one, with the plural on erdi only"},
       {instruction:"A span thirty minutes long, which is not the same phrase",keyword:"ordu_erdia",hint:"Ordu erdia: half an hour. Half past is eta erdiak, a different phrase"},
     ]},
     {key:"beti_eta_sekula",name:"Beti eta Sekula",emoji:"🔁",desc:"How often something happens",color:"#7C3AED",dark:"#4C1D95",bg:"#F5F3FF",stages:[
