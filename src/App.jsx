@@ -7934,9 +7934,9 @@ var LESSONS=[
     titleEu:"Animaliak",
     emoji:"\uD83D\uDC15",
     blurb:"Dogs, horses, and the animals inside other Basque words.",
-    intro:"The word for animal and five animals, the dog, the horse, the hen, the mouse, and the fly. Several of them sit inside other words.",
+    intro:"The word for animal and six animals, the dog, the horse, the hen, the mouse, the fly, and the bee. Several of them sit inside other words.",
     grammar:{title:"Animals inside other words",body:"Oiloa, hen, gives oilaskoa, the chicken on your plate. Saguzar, bat, is literally old mouse, from sagu. Kume is an animal's young, so txakurkumea is a puppy. Zaldiko-maldikoa, a merry-go-round, is built on zaldi, horse."},
-    wordIds:["animalia","txakurra","zaldia","oiloa","sagua","eulia"],
+    wordIds:["animalia","txakurra","zaldia","oiloa","sagua","eulia","erlea"],
     tip:[["pair",["oiloa","hen"],["oilaskoa","the chicken on your plate"]],["note","Saguzar, bat, is literally old mouse, from sagu."],["build",[["txakur","dog"],["kume","an animal's young"]],"txakurkumea","a puppy"],["note","Zaldiko-maldikoa, a merry-go-round, is built on zaldi, horse."]],
   },
   {
@@ -8759,9 +8759,9 @@ var LESSONS=[
     titleEu:"Animalia basatiak",
     emoji:"🦊",
     blurb:"The fox, the hare, the owl, and the shepherd with the flock.",
-    intro:"These are the animals outside the farmyard, the bee, the fox, the hare, the owl, the crow, the seagull, and the lizard. With them come the nest, the shepherd, and the flock.",
+    intro:"These are the animals outside the farmyard, the fox, the hare, the owl, the crow, the seagull, and the lizard. With them come the nest, the shepherd, and the flock.",
     grammar:{title:"Ardia is inside artaldea",body:"Ardi shortens to ar-. Artaldea, a flock of sheep, is ar- plus talde, group, and artzaina is ar- plus zain, guard, the one who guards the sheep. Basque shepherds took their latxa sheep to the high pastures each summer, and many emigrated to herd in the American West. Untxia is the rabbit, and erbia is the hare, the bigger, wilder one. Azeria used as an adjective means sly. In literary Basque muskerra can also mean green."},
-    wordIds:["erlea","azeria","erbia","hontza","belea","kaioa","muskerra","habia","artzaina","artaldea"],
+    wordIds:["azeria","erbia","hontza","belea","kaioa","muskerra","habia","artzaina","artaldea"],
     tip:[["build",[["ardi","sheep"],["talde","group"]],"artaldea","a flock of sheep"],["note","Ardi shortens to ar-. Artaldea is ar- plus talde, group, and artzaina is ar- plus zain, guard, the one who guards the sheep."],["note","Basque shepherds took their latxa sheep to the high pastures each summer, and many emigrated to herd in the American West."],["pair",["untxia","the rabbit"],["erbia","the hare, the bigger, wilder one"]],["note","Azeria used as an adjective means sly."],["note","In literary Basque muskerra can also mean green."]],
   },
   {
