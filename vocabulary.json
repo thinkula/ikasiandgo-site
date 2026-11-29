@@ -11264,7 +11264,7 @@
     {
       "id": "naiz",
       "basque": "Naiz",
-      "english": "I am",
+      "english": "I am (who or what)",
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "NIGHS",
@@ -11277,7 +11277,7 @@
     {
       "id": "zara",
       "basque": "Zara",
-      "english": "You are",
+      "english": "You are (who or what)",
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "SAH-rah",
@@ -11290,7 +11290,7 @@
     {
       "id": "da",
       "basque": "Da",
-      "english": "He / She / It is",
+      "english": "He / She / It is (who or what)",
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "DAH",
@@ -11303,7 +11303,7 @@
     {
       "id": "gara",
       "basque": "Gara",
-      "english": "We are",
+      "english": "We are (who or what)",
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "GAH-rah",
@@ -11316,7 +11316,7 @@
     {
       "id": "zarete",
       "basque": "Zarete",
-      "english": "You all are",
+      "english": "You all are (who or what)",
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "sah-REH-teh",
@@ -11329,7 +11329,7 @@
     {
       "id": "dira",
       "basque": "Dira",
-      "english": "They are",
+      "english": "They are (who or what)",
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "DEE-rah",
