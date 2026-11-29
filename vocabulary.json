@@ -647,10 +647,10 @@
       "cefr": "A1",
       "topic": "family",
       "pronunciation": "oh-SAH-bah",
-      "notes": "Osaba = uncle, izeba = aunt. Osaba-izebak = uncles and aunts.",
+      "notes": "Osaba is uncle, and izeba is aunt. Osaba-izebak is uncles and aunts.",
       "example": {
         "basque": "Osaba adeitsua da.",
-        "english": "The uncle is friendly."
+        "english": "The uncle is polite."
       }
     },
     {
@@ -660,7 +660,7 @@
       "cefr": "A1",
       "topic": "family",
       "pronunciation": "ee-SEH-bah",
-      "notes": "Izeba = aunt (mother's or father's sister). Do not confuse with osaba (uncle).",
+      "notes": "Izeba is aunt, a mother's or father's sister. Osaba is uncle.",
       "example": {
         "basque": "Izeba bizkorra da.",
         "english": "The aunt is clever."
@@ -868,7 +868,7 @@
       "cefr": "A1",
       "topic": "nature",
       "pronunciation": "BAH-soh-ah",
-      "notes": "Basoa means forest. The related basa- means wild: Basajaun (lord of the forest) is a famous figure of Basque mythology.",
+      "notes": "Basoa is forest, and basa- means wild, as in Basajaun, lord of the forest, a figure of Basque mythology.",
       "example": {
         "basque": "Basoa handia da.",
         "english": "The forest is large."
@@ -1622,7 +1622,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "SAL-tsah",
-      "notes": "Saltsa = sauce. Three well-known Basque sauces are saltsa berdea (green, with parsley), pil-pil (an emulsion of cod and olive oil) and saltsa bizkaitarra (red, from dried peppers). From Spanish salsa.",
+      "notes": "Saltsa is sauce, from Spanish salsa. Three well-known Basque sauces are saltsa berdea, green, with parsley, pil-pil, from salt cod and olive oil, and saltsa bizkaitarra, red, from dried peppers.",
       "example": {
         "basque": "Saltsa goxoa da.",
         "english": "The sauce is tasty."
@@ -1635,7 +1635,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "chah-koh-LEE-nah",
-      "notes": "Txakolina = txakoli wine. A light, slightly sparkling, very dry white wine. Poured from height to aerate it. Produced in Gipuzkoa, Bizkaia and Araba. Often served with pintxos.",
+      "notes": "Txakolina is txakoli, a light, slightly sparkling, dry wine, usually white. It is poured from a height. It is made in Gipuzkoa, Bizkaia, and Araba.",
       "example": {
         "basque": "Txakolina freskoa da.",
         "english": "The txakoli is fresh."
@@ -1661,7 +1661,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "GOH-shoh-ah",
-      "notes": "Goxoa = delicious or sweet. The x sounds like sh (GOH-shoh-ah). Goxoki = candy/sweet. Goxotasuna = sweetness. Oso goxoa! = So delicious!",
+      "notes": "Goxoa is the warm, everyday form of gozoa, the standard word, and both mean sweet and delicious. The x sounds like sh. Goxokia is a candy, and goxotasuna is sweetness.",
       "example": {
         "basque": "Tarta goxoa da.",
         "english": "The cake is delicious."
@@ -1843,10 +1843,10 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "bee-DAI-ah",
-      "notes": "Bidaia = journey or trip. Bidaiari = traveler. Bidaiatu = to travel.",
+      "notes": "Bidaia is a journey or trip. Bidaiaria is a traveler, and bidaiatu is to travel.",
       "example": {
-        "basque": "Bidaia luzea da baina merezi du.",
-        "english": "The journey is long but it is worth it."
+        "basque": "Bidaia luzea da, baina merezi du.",
+        "english": "The journey is long, but it is worth it."
       }
     },
     {
@@ -1974,10 +1974,10 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "as-teh-leh-EH-nah",
-      "notes": "Astelehena = Monday. Aste = week + lehena = first. Literally the first of the week.",
+      "notes": "Astelehena is Monday, aste, week, plus lehen, first, so the first of the week.",
       "example": {
-        "basque": "Astelehenean lan egin.",
-        "english": "Work on Monday."
+        "basque": "Astelehenean lan egiten dut.",
+        "english": "I work on Monday."
       }
     },
     {
@@ -2026,7 +2026,7 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "os-tee-RAH-lah",
-      "notes": "Ostirala = Friday. Origin uncertain. TGIF in Basque: Ostirala da! Ostiraleko = of Friday.",
+      "notes": "Ostirala is Friday, and its origin is uncertain. Ostiralean is on Friday.",
       "example": {
         "basque": "Ostiralean libre nago.",
         "english": "I am free on Friday."
@@ -2039,10 +2039,10 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "lah-roon-BAH-tah",
-      "notes": "Larunbata = Saturday. Etymology uncertain. Larunbatean = on Saturday. Larunbatero = every Saturday.",
+      "notes": "Larunbata is Saturday, and its origin is uncertain. Larunbatean is on Saturday, and larunbatero is every Saturday.",
       "example": {
         "basque": "Larunbata alaia da.",
-        "english": "Saturday is fun."
+        "english": "Saturday is cheerful."
       }
     },
     {
@@ -2052,10 +2052,10 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "ee-gan-DEH-ah",
-      "notes": "Igandea = Sunday. Often linked to igan (to rise), though the origin is uncertain. Igandero = every Sunday.",
+      "notes": "Igandea is Sunday. It is often linked to igan, to rise, though the origin is uncertain. Igandero is every Sunday.",
       "example": {
-        "basque": "Igandean atseden hartu.",
-        "english": "Rest on Sunday."
+        "basque": "Igandean atseden hartzen dut.",
+        "english": "I rest on Sunday."
       }
     },
     {
@@ -2113,11 +2113,11 @@
     {
       "id": "bikotea",
       "basque": "Bikotea",
-      "english": "Couple / Partner",
+      "english": "Couple",
       "cefr": "A2",
       "topic": "family",
       "pronunciation": "bee-KOH-teh-ah",
-      "notes": "Bikotea = couple or partner. Bikote = pair (root). Bikotekidea = partner/member of a couple. Bikotean = as a couple.",
+      "notes": "Bikotea is a couple, and bikote is a pair. Bikotekidea is a partner, one member of a couple, and bikotean is as a couple.",
       "example": {
         "basque": "Bikotea iristen da.",
         "english": "The couple arrives."
@@ -2130,10 +2130,10 @@
       "cefr": "A2",
       "topic": "family",
       "pronunciation": "bee-see-lah-GOON-ah",
-      "notes": "Bizilaguna = neighbor. Bizi = to live + laguna = friend. Literally living-friend.",
+      "notes": "Bizilaguna is a neighbor, bizi, to live, plus laguna, companion.",
       "example": {
         "basque": "Bizilaguna adeitsua da.",
-        "english": "The neighbor is friendly."
+        "english": "The neighbor is polite."
       }
     },
     {
@@ -2143,10 +2143,10 @@
       "cefr": "A2",
       "topic": "society",
       "pronunciation": "ER-ree-ah (h is silent)",
-      "notes": "Herria = town, people, or nation. Herri = people/nation (root). Euskal Herria = the Basque homeland. Herritar = citizen. Herrialde = country/territory.",
+      "notes": "Herria is a town, a people, or a nation. Euskal Herria is the Basque Country. Herritarra is a citizen, and herrialdea is a country or territory.",
       "example": {
-        "basque": "Herria altxatzen da.",
-        "english": "The people rise up."
+        "basque": "Nire herria txikia da.",
+        "english": "My town is small."
       }
     },
     {
@@ -2169,7 +2169,7 @@
       "cefr": "A2",
       "topic": "society",
       "pronunciation": "kool-TOO-rah",
-      "notes": "Kultura = culture. Kulturala = cultural. Kultura etxea = cultural center.",
+      "notes": "Kultura is culture, and kulturala is cultural. In compounds it shortens to kultur, as in kultur etxea, a cultural center.",
       "example": {
         "basque": "Kultura bizirik dago.",
         "english": "Culture is alive."
@@ -2222,7 +2222,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "AR-ghee-ah",
-      "notes": "Argia = light or bright. Also means clever/smart! Oso argia = very clever. Argi = light (root). Argitu = to enlighten. Argipen = explanation.",
+      "notes": "Argia is light or bright. It also means clever, as in oso argia, very clever. Argitu is to light up or to clarify, and argipena is an explanation.",
       "example": {
         "basque": "Gela argia da.",
         "english": "The room is bright."
@@ -2261,7 +2261,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "moh-TEH-lah",
-      "notes": "Motela = slow. Motel = slowly (adverb). Moteldu = to slow down. Also used for dull/boring people: oso motela = very boring.",
+      "notes": "Motela is slow, and moteldu is to slow down. It can also mean dull, as in oso motela, very boring. In the academy's dictionary it also means stammering, and motel! is a friendly way to address a man, roughly mate, as in kaixo, motel!",
       "example": {
         "basque": "Trena motela da.",
         "english": "The train is slow."
@@ -2313,10 +2313,10 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "SAI-lah",
-      "notes": "Zaila = difficult. Zaildu = to become harder. Zailtasuna = difficulty. Zailtasunak gainditu = to overcome difficulties.",
+      "notes": "Zaila is difficult. Zailtasuna is difficulty, and zailtasunak gainditu is to overcome difficulties.",
       "example": {
-        "basque": "Euskara zaila da.",
-        "english": "Basque is difficult."
+        "basque": "Galdera hau zaila da.",
+        "english": "This question is difficult."
       }
     },
     {
@@ -4319,7 +4319,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "oh-PEE-lah",
-      "notes": "Opila = a bun or sweet roll. A traditional one is eaten at Easter. Tarta = cake.",
+      "notes": "Opila is a bun or sweet roll. A traditional one is eaten at Easter.",
       "example": {
         "basque": "Opila gozoa da.",
         "english": "The bun is delicious."
@@ -4504,7 +4504,7 @@
       "cefr": "A2",
       "topic": "nature",
       "pronunciation": "PAH-goh-ah",
-      "notes": "Beech tree. Pagadiak (beech forests) cover the mountains, and many place names include Pago-: Pagasarri, Pagoeta.",
+      "notes": "Pagoa is a beech tree, and a pagadia is a beech forest. Many place names include pago-, such as Pagasarri and Pagoeta.",
       "example": {
         "basque": "Pagoa oso ohikoa da Euskal Herrian.",
         "english": "The beech tree is very common in the Basque Country."
@@ -4530,7 +4530,7 @@
       "cefr": "A2",
       "topic": "nature",
       "pronunciation": "ain-TSEE-rah",
-      "notes": "Aintzira is the standard literary word for lake; in everyday speech many people say lakua, a loanword. Natural lakes are rare in the Basque Country; the largest is Arreo lake in Álava, and most other 'lakes' are reservoirs (urtegiak).",
+      "notes": "Aintzira is the standard word for lake, and in everyday speech many people say lakua. Natural lakes are rare in the Basque Country. Arreo, in Araba, is the best-known one, and most other lakes are reservoirs, urtegiak.",
       "example": {
         "basque": "Aintzira lasaia dago.",
         "english": "The lake is calm."
@@ -4634,7 +4634,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "ee-roo-GAR-reh-nah (h is silent)",
-      "notes": "Third (ordinal). Hirugarren aldiz = for the third time. Hirugarren mailan = at the third level. The -garren suffix is very regular, so Basque ordinals are easy once you know the cardinals.",
+      "notes": "Hirugarrena is third. Hirugarren aldiz is for the third time, and hirugarren mailan is at the third level.",
       "example": {
         "basque": "Hirugarrena da.",
         "english": "It is third."
@@ -4647,10 +4647,10 @@
       "cefr": "A2",
       "topic": "family",
       "pronunciation": "ee-LOH-bah",
-      "notes": "Nephew or niece, the same word for both. Ilobak = nephews/nieces. Loba is another form of the same word.",
+      "notes": "Iloba is a nephew or a niece, the same word for both, and ilobak is nephews and nieces. Loba is another form of the word.",
       "example": {
         "basque": "Nire iloba oso polita da.",
-        "english": "My niece is very sweet."
+        "english": "My niece is very pretty."
       }
     },
     {
@@ -4725,7 +4725,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "AH-dos",
-      "notes": "OK or agreed. A loan from the Romance game term a dos (tied score), which came to mean agreed. Ados nago = I agree. Ados gaude = we are agreed.",
+      "notes": "Ados is OK or agreed. It first meant a tied score and came to mean agreed. Ados nago is I agree, and ados gaude is we are agreed.",
       "example": {
         "basque": "Ados, bihar ikusiko dugu.",
         "english": "OK, we will see tomorrow."
@@ -4764,9 +4764,9 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "ON-doh ee-BEE-lee",
-      "notes": "Take care, a farewell. Ondo = well + ibili = walk/go around. Literally walk well. Used among friends when parting.",
+      "notes": "Ondo ibili is take care, a farewell among friends. It is ondo, well, plus ibili, to go around, so literally go around well.",
       "example": {
-        "basque": "Ondo ibili lagun!",
+        "basque": "Ondo ibili, lagun!",
         "english": "Take care, friend!"
       }
     },
@@ -4957,10 +4957,10 @@
       "id": "urtaroak",
       "basque": "Urtaroak",
       "english": "Seasons of the year",
-      "cefr": "B1",
+      "cefr": "A2",
       "topic": "time",
       "pronunciation": "oor-TAH-roh-ak",
-      "notes": "Urtaroak = seasons (plural). Urtaroa = season (singular). Udaberria=spring, Uda=summer, Udazkena=autumn, Negua=winter.",
+      "notes": "Urtaroak are the seasons, and urtaroa is one season. They are udaberria, spring, uda, summer, udazkena, autumn, and negua, winter.",
       "example": {
         "basque": "Lau urtaro daude.",
         "english": "There are four seasons."
@@ -4986,7 +4986,7 @@
       "cefr": "A2",
       "topic": "time",
       "pronunciation": "OO-dah",
-      "notes": "Summer. Udan = in summer. Uda-oporretan = on summer vacation. Basque summers are mild and rarely very hot, because of the Atlantic.",
+      "notes": "Uda is summer, and udan is in summer. Uda-oporretan is on summer vacation. On the coast, summers are mild because of the Atlantic.",
       "example": {
         "basque": "Udan itsasora joaten gara.",
         "english": "In summer we go to the sea."
@@ -4999,7 +4999,7 @@
       "cefr": "A2",
       "topic": "time",
       "pronunciation": "oo-das-KEH-nah",
-      "notes": "Autumn. Uda = summer + azkena = last or end. Literally the end of summer. Udazkenean = in autumn. Autumn is mushroom season (perretxiko garaia).",
+      "notes": "Udazkena is autumn, uda, summer, plus azken, last, so the end of summer. Udazkenean is in autumn. Larrazkena and udagoiena are other words for it.",
       "example": {
         "basque": "Udazkena ederrena da.",
         "english": "Autumn is the most beautiful."
@@ -5155,7 +5155,7 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "too-REES-moh-ah",
-      "notes": "Tourism. Turista = tourist. Turismo bulegoa = tourist office. Visitors come for the food, the Guggenheim in Bilbo (Bilbao) and the Camino de Santiago.",
+      "notes": "Turismoa is tourism. Turista is a tourist, and turismo bulegoa is a tourist office.",
       "example": {
         "basque": "Turismoa oso garrantzitsua da hemen.",
         "english": "Tourism is very important here."
@@ -5207,7 +5207,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "ber-ROH-gay",
-      "notes": "40 = two twenties (berr-, twice, + hogei). The vigesimal system: hogei=20, berrogei=40, hirurogei=60, laurogei=80. French also counts this way: quatre-vingts = 80.",
+      "notes": "Berrogei, forty, is two twenties, berr-, twice, plus hogei. Hirurogei is sixty, and laurogei is eighty. French kept a trace of counting in twenties in quatre-vingts, eighty.",
       "example": {
         "basque": "Berrogei urte ditu.",
         "english": "She is forty years old."
@@ -5285,7 +5285,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "eh-meh-REH-tsee (h is silent)",
-      "notes": "19 = hemeretzi. It does not follow the hamar + digit pattern. Compare French dix-neuf (10+9) with the irregular Basque hemeretzi.",
+      "notes": "Hemeretzi is nineteen. It does not follow the hamar plus digit pattern of the other teens.",
       "example": {
         "basque": "Hemeretzi euro kostatzen da.",
         "english": "It costs nineteen euros."
@@ -5337,7 +5337,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "oh-LEE-oh-ah",
-      "notes": "Oil. Oliba olioa = olive oil. Olioa berotzea = to heat the oil. Olio = oil root. Used in pil-pil sauce, the famous Basque emulsified cod dish.",
+      "notes": "Olioa is oil, and oliba olioa is olive oil. It is the base of pil-pil, a sauce made from salt cod and olive oil.",
       "example": {
         "basque": "Olioa eta gatza.",
         "english": "Oil and salt."
@@ -5363,7 +5363,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "pee-PER-rah",
-      "notes": "Pepper. Piperrak = peppers (plural). Piper gorria = red pepper. Piper berdea = green pepper. The piperrada (Basque pepper and tomato stew) is a classic dish. Gernikako piperrak = Gernika peppers, small green peppers from Gernika.",
+      "notes": "Piperra is a pepper, and piperrak is peppers. Piper gorria is a red pepper, and piper berdea is a green one. Piperrada is a Basque stew of peppers and tomato. Gernikako piperrak are small green peppers from Gernika.",
       "example": {
         "basque": "Piper gorria ala berdea?",
         "english": "Red pepper or green?"
@@ -5376,7 +5376,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "pah-TAH-tah",
-      "notes": "Potato. The same word as Spanish patata. Patata tortilla = potato omelette, ubiquitous in Basque bars. Patata frijituak = fried potatoes.",
+      "notes": "Patata is the same word as in Spanish. Patata tortilla is potato omelette, and patata frijituak are fried potatoes.",
       "example": {
         "basque": "Bi patata eta tipula bat.",
         "english": "Two potatoes and one onion."
@@ -5558,7 +5558,7 @@
       "cefr": "A1",
       "topic": "animals",
       "pronunciation": "BEH-ee-ah",
-      "notes": "Cow. Behi = cow (root). Behi esnea = cow's milk. Behi haragia = beef. Dairy farms with behiak are typical of the green Basque valleys.",
+      "notes": "Behia is a cow. Behi esnea is cow's milk, and behi haragia is beef.",
       "example": {
         "basque": "Behia handia da.",
         "english": "The cow is big."
@@ -5883,7 +5883,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "leh-GAH-tsah",
-      "notes": "Legatza = hake, a favorite fish in Basque cooking. Legatza saltsa berdean = hake in green sauce. You will also hear merluza, the Spanish word.",
+      "notes": "Legatza is hake. Legatza saltsa berdean is hake in green sauce. You will also hear merluza, the Spanish word.",
       "example": {
         "basque": "Legatza saltsa berdean jan dut.",
         "english": "I ate hake in green sauce."
@@ -5987,7 +5987,7 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "oh-DOH-lah",
-      "notes": "Odola = blood. Odol = blood (root). Odoltsu = bloody. Odol taldea = blood type. Odol-emaile = blood donor. Odol beroa = hot-blooded/passionate. Odolkia = blood sausage (a Basque delicacy).",
+      "notes": "Odola is blood. Odoltsua is bloody, and odol taldea is a blood type. Odol-emailea is a blood donor, and odol beroa is hot-blooded. Odolkia is blood sausage.",
       "example": {
         "basque": "Odola hartzen didate.",
         "english": "They are taking my blood."
@@ -6117,10 +6117,10 @@
       "cefr": "A2",
       "topic": "emotions",
       "pronunciation": "POS-too",
-      "notes": "Poztu = to cheer up or make happy. Pozten naiz = I am glad/pleased. Pozten nau = it pleases me. Poztu naiz zure berria entzutean = I was delighted to hear your news. From poz (joy).",
+      "notes": "Poztu is to cheer up or make happy, from poz, joy. Pozten naiz is I am glad, and pozten nau is it makes me glad.",
       "example": {
-        "basque": "Poztu naiz zu ikusita.",
-        "english": "I am happy to see you."
+        "basque": "Asko poztu naiz.",
+        "english": "I am very glad."
       }
     },
     {
@@ -6312,7 +6312,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "GAI-shoh-ah",
-      "notes": "Gaixoa = sick, ill, or poor thing. Gaixotu = to get sick. Gaixotasuna = illness. Gaixorik nago = I am sick. But gaixoa also expresses sympathy: gaixoa! = poor thing! A word with two very different uses.",
+      "notes": "Gaixoa is a sick person, or sick. It also expresses sympathy, as in gaixoa!, poor thing! Gaixotu is to get sick, gaixotasuna is illness, and gaixorik nago is I am sick.",
       "example": {
         "basque": "Gaixo nago gaur.",
         "english": "I am sick today."
@@ -6455,7 +6455,7 @@
       "cefr": "A2",
       "topic": "society",
       "pronunciation": "er-ree-AL-deh-ah (h is silent)",
-      "notes": "Herrialdea = country or nation-state. Different from herria (town/people/nation in a cultural sense). Herrialde batua = united country. Herrialde independentea = independent country. The same word names each of the seven historical territories of Euskal Herria.",
+      "notes": "Herrialdea is a country. It is different from herria, a town or a people. The same word names each of the seven historical territories of Euskal Herria.",
       "example": {
         "basque": "Zein herrialdetan bizi zara?",
         "english": "In which country do you live?"
@@ -6676,7 +6676,7 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "eer-teh-EH-rah",
-      "notes": "Irteera = exit or departure. Irten = to leave/exit (root). Larrialdi-irteera = emergency exit. Irteeraren ordua = departure time. Sarrera (entry) and irteera (exit) are a natural pair.",
+      "notes": "Irteera is an exit or a departure, from irten, to leave. Larrialdi-irteera is an emergency exit, and irteeraren ordua is the departure time. Sarrera is an entrance.",
       "example": {
         "basque": "Non dago irteera?",
         "english": "Where is the exit?"
@@ -6790,10 +6790,10 @@
       "id": "txerri_basatia",
       "basque": "Basurdea",
       "english": "Wild boar",
-      "cefr": "B1",
+      "cefr": "A2",
       "topic": "animals",
       "pronunciation": "bah-SOOR-deh-ah",
-      "notes": "Basurdea = wild boar. Basa = wild + urde = pig, literally wild pig; this is the word Basque speakers actually use, not the literal phrase txerri basatia. Common in Basque forests and hunted in autumn.",
+      "notes": "Basurdea is a wild boar, basa, wild, plus urde, pig. It is common in Basque forests and hunted in autumn.",
       "example": {
         "basque": "Basurdeak basoan bizi dira.",
         "english": "Wild boars live in the forest."
@@ -6936,7 +6936,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "sah-GAR-rah",
-      "notes": "Sagarra = apple. Sagar = apple (root). Sagardoa = cider (apple+wine). Sagarrondoa = apple tree. Sagastia = apple orchard. Cider making is a centuries-old tradition.",
+      "notes": "Sagarra is an apple. Sagardoa, cider, is sagar plus ardoa, wine. Sagarrondoa is an apple tree, and sagastia is an apple orchard.",
       "example": {
         "basque": "Sagarra jan dut.",
         "english": "I ate an apple."
@@ -6975,7 +6975,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "ah-seh-nah-REE-oh-ah",
-      "notes": "Azenarioa = carrot. From Spanish zanahoria (older form azanoria). Azenarioak = carrots (plural). Common in Basque vegetable soups and stews. Azenario salda = carrot broth.",
+      "notes": "Azenarioa is a carrot, from Spanish zanahoria, older azanoria. Azenarioak is carrots, and azenario salda is carrot broth.",
       "example": {
         "basque": "Azenarioa laranja da.",
         "english": "The carrot is orange."
@@ -7001,7 +7001,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "oh-LEE-bah",
-      "notes": "Oliba = olive. Olibondoa = olive tree. Oliba olioa = olive oil. Gilda = the Basque pintxo of olive, anchovy and pickled pepper.",
+      "notes": "Oliba is an olive. Olibondoa is an olive tree, and oliba olioa is olive oil. A gilda is a pintxo of olive, anchovy, and pickled pepper.",
       "example": {
         "basque": "Olibak gustatzen zaizkit.",
         "english": "I like olives."
@@ -7027,7 +7027,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "gas-TAI-nah",
-      "notes": "Gaztaina = chestnut. Gaztainondo = chestnut tree. Gaztaina erreak = roasted chestnuts, sold at markets in autumn. Gaztainak batu = to gather chestnuts. For centuries chestnuts were a staple of the diet in much of the Basque Country.",
+      "notes": "Gaztaina is a chestnut, and gaztainondoa is a chestnut tree. Gaztaina erreak, roasted chestnuts, are sold at markets in autumn. Gaztainak batu is to gather chestnuts.",
       "example": {
         "basque": "Gaztaina erreak nahi ditut.",
         "english": "I want roasted chestnuts."
@@ -7053,7 +7053,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "choh-koh-LAH-teh-ah",
-      "notes": "Txokolatea = chocolate. The Basque Country has a strong chocolate tradition, especially in Baiona (Bayonne, where chocolate-making entered France) and Mendaro; Tolosa is famous for confectionery. Txokolate beltza = dark chocolate. Txokolatezko pastela = chocolate cake.",
+      "notes": "Txokolatea is chocolate, and txokolate beltza is dark chocolate. Baiona (Bayonne) has a long history of chocolate making, and so does Mendaro. Tolosa is known for its confectionery.",
       "example": {
         "basque": "Txokolatea gustatzen zait.",
         "english": "I like chocolate."
@@ -7222,7 +7222,7 @@
       "cefr": "A2",
       "topic": "nature",
       "pronunciation": "LAI-noh-ah",
-      "notes": "Lainoa = fog or mist. Lainotsu = foggy. The Basque mountains are often shrouded in lainoa, a mark of the Atlantic climate. The cloud up in the sky is hodeia; laino is the low, wet one that hugs the valleys.",
+      "notes": "Lainoa is fog or mist, and lainotsu is foggy. Hodeia is the cloud up in the sky, and lainoa is the low, wet one that hugs the valleys.",
       "example": {
         "basque": "Lainoa dago mendian.",
         "english": "There is fog in the mountains."
@@ -7443,7 +7443,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "on-DOH-ak (dd = palatal d)",
-      "notes": "Onddoak = mushrooms (plural). Onddo = mushroom (singular). Perretxikoak is the everyday word for edible wild mushrooms. Onddo is the general word and also names the boletus (onddo beltza, onddo zuria). Mushroom picking (onddo biltzea) is a popular autumn pastime. Ziza and gibelurdina are other prized kinds.",
+      "notes": "Onddoak is mushrooms, and onddoa is one. Onddoa is the broad word, and it also names the boletus, as in onddo beltza and onddo zuria. Perretxikoa is a mushroom with a stem and a cap, edible or not. Onddo biltzea, mushroom picking, is a popular autumn pastime.",
       "example": {
         "basque": "Onddoak biltzera joaten naiz udazkenean.",
         "english": "I go mushroom picking in autumn."
@@ -7469,7 +7469,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "tor-TEE-lyah",
-      "notes": "Tortilla = omelette or Spanish tortilla. Patata tortilla = potato omelette, ubiquitous in Basque bars. Bakailao-tortilla = salt cod omelette, served at sagardotegi meals.",
+      "notes": "Tortilla is an omelette, or the Spanish potato tortilla. Patata tortilla is potato omelette. Bakailao-tortilla, salt cod omelette, is served at cider house meals.",
       "example": {
         "basque": "Tortilla bat eskatuko dut.",
         "english": "I will order an omelette."
@@ -7769,7 +7769,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "ES-too-ah",
-      "notes": "Estua = narrow or tight. Estu = narrow (root). Estuasun = tightness/narrowness. Estu egon = to be in a tight spot/stressed. Estualdi = tight moment/crisis. Zabala (wide) and estua (narrow) are a natural pair.",
+      "notes": "Estua is narrow or tight. Estu egon is to be in a tight spot, and estualdia is a tight moment. Estutasuna is distress or a tight spot.",
       "example": {
         "basque": "Bide estua da.",
         "english": "The road is narrow."
@@ -10148,7 +10148,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "sas-pee-GAR-reh-nah",
-      "notes": "Seventh. Zazpi (seven) + -garrena. Zazpigarren zeruan = in seventh heaven.",
+      "notes": "Zazpigarrena is seventh, zazpi, seven, plus -garren.",
       "example": {
         "basque": "Zazpigarren solairuan bizi naiz.",
         "english": "I live on the seventh floor."
@@ -10200,10 +10200,10 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "ken-KEH-tah",
-      "notes": "Subtraction. Ken = subtract/minus. Kenketa egin = to do subtraction. Five minus three: bost ken hiru = bi. The four operations: batuketa (addition), kenketa (subtraction), biderketa (multiplication), zatiketa (division).",
+      "notes": "Kenketa is subtraction, from ken, minus. Kenketa egin is to do subtraction. The four operations are batuketa, addition, kenketa, subtraction, biderketa, multiplication, and zatiketa, division.",
       "example": {
-        "basque": "Kenketa erraza da: bost ken hiru, bi.",
-        "english": "Subtraction is easy: five minus three is two."
+        "basque": "Kenketa erraza da. Bost ken hiru, bi.",
+        "english": "Subtraction is easy. Five minus three is two."
       }
     },
     {
@@ -10408,7 +10408,7 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "os-TAH-too-ah er-reh-ser-BAH-too",
-      "notes": "To book lodging. Ostatua (lodging) + erreserbatu (to reserve). Gela bat erreserbatu = to book a room. Online erreserba = online booking.",
+      "notes": "Ostatua erreserbatu is to book lodging, ostatua, lodging, plus erreserbatu, to reserve. Gela bat erreserbatu is to book a room.",
       "example": {
         "basque": "Bi gauetarako ostatua erreserbatu dut.",
         "english": "I have booked a place to stay for two nights."
@@ -10499,9 +10499,9 @@
       "cefr": "A2",
       "topic": "emotions",
       "pronunciation": "PEH-nah",
-      "notes": "Pity, shame or sorrow. Ze pena! = What a shame! Pena handia = great sorrow. From Spanish pena. Penazko = pitiful/sad.",
+      "notes": "Pena is pity, shame, or sorrow, from Spanish pena. Zer pena! is what a shame!, and people often say ze pena in speech. Pena handia is great sorrow, and penazko is pitiful.",
       "example": {
-        "basque": "Ze pena etorri ez izana.",
+        "basque": "Zer pena etorri ez izana.",
         "english": "What a shame you didn't come."
       }
     },
@@ -10616,10 +10616,10 @@
       "cefr": "A1",
       "topic": "nature",
       "pronunciation": "eh-goo-RAL-dee-ah",
-      "notes": "Weather. Egun (day) + aldi (period/time). Eguraldia txarra da = the weather is bad. Eguraldiaren iragarpena = weather forecast.",
+      "notes": "Eguraldia is weather, egun, day, plus aldi, period. Eguraldi ederra dago is the weather is nice, with egon, and eguraldi txarra is bad weather. Eguraldiaren iragarpena is the weather forecast.",
       "example": {
-        "basque": "Eguraldia ona da gaur.",
-        "english": "The weather is good today."
+        "basque": "Gaur eguraldi ederra dago.",
+        "english": "The weather is nice today."
       }
     },
     {
@@ -10629,7 +10629,7 @@
       "cefr": "A2",
       "topic": "nature",
       "pronunciation": "oh-deh-ee-TSOO-ah (h is silent)",
-      "notes": "Cloudy. Hodei (cloud) + -tsu (full of). Hodeitsu dago = it is cloudy. The Basque Country has an oceanic climate. Clouds and rain are frequent. Hodei iluna = dark cloud.",
+      "notes": "Hodeitsua is cloudy, hodei, cloud, plus -tsu, full of. Hodeitsu dago is it is cloudy, and hodei iluna is a dark cloud.",
       "example": {
         "basque": "Hodeitsu dago gaur.",
         "english": "It is cloudy today."
@@ -10720,7 +10720,7 @@
       "cefr": "A1",
       "topic": "animals",
       "pronunciation": "chah-KOOR-rah",
-      "notes": "Txakurra is the everyday word for dog; zakurra is a variant that often suggests a big dog. Txakurkumea = puppy. The Basque Country has its own breeds, including the Euskal Artzain Txakurra, the Basque Shepherd.",
+      "notes": "Txakurra is the everyday word for dog. Zakurra, the northern form, often suggests a big dog. Txakurkumea is a puppy. The Basque Country has its own breeds, including the Euskal Artzain Txakurra, the Basque shepherd dog.",
       "example": {
         "basque": "Txakurra leiala da.",
         "english": "The dog is loyal."
@@ -11528,7 +11528,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "SAYN (rhymes with rain)",
-      "notes": "Zein asks which, and it is the standard way to ask a name: Zein da zure izena? It also powers exclamations (Zein polita! = How pretty!) and joins edo to form edozein (any, whichever).",
+      "notes": "Zein asks which. Zein da zure izena? is another way to ask a name, next to nola duzu izena? It also makes exclamations, as in zein polita!, how pretty!, and with edo it gives edozein, any or whichever.",
       "example": {
         "basque": "Zein da zure izena?",
         "english": "What is your name?"
@@ -11555,7 +11555,7 @@
       "cefr": "A1",
       "topic": "family",
       "pronunciation": "ghee-SOH-nah",
-      "notes": "Gizon (man) is the root of a whole word family: gizaki (human being), gizarte (society, from giza + arte, the space among people), and gizon-emakumeak (men and women). It is handy to learn together with emakumea (woman).",
+      "notes": "Gizon, man, is the root of a family of words, such as gizakia, human being, and gizartea, society, from giza plus arte, the space among people. Gizon-emakumeak is men and women. Emakumea is woman.",
       "example": {
         "basque": "Gizona altua da.",
         "english": "The man is tall."
@@ -11700,7 +11700,7 @@
       "cefr": "A1",
       "topic": "home",
       "pronunciation": "loh-GEH-lah",
-      "notes": "Logela = lo (sleep) + gela (room), literally the sleep room. Basque names rooms transparently. Watch for the -gela family: egongela, bainugela. Logela nagusia = main bedroom.",
+      "notes": "Logela is lo, sleep, plus gela, room, so it is the sleep room. Egongela and bainugela are built the same way. Logela nagusia is the main bedroom.",
       "example": {
         "basque": "Logela txikia da.",
         "english": "The bedroom is small."
@@ -11726,7 +11726,7 @@
       "cefr": "A1",
       "topic": "home",
       "pronunciation": "eh-GON-geh-lah",
-      "notes": "Egongela = egon (to stay, to be) + gela (room), literally the staying room, exactly what a living room is for. Another member of the -gela family alongside logela and bainugela.",
+      "notes": "Egongela is egon, to stay, plus gela, room, so it is the staying room. Logela and bainugela are built the same way.",
       "example": {
         "basque": "Egongela handia da.",
         "english": "The living room is big."
@@ -11765,7 +11765,7 @@
       "cefr": "A1",
       "topic": "home",
       "pronunciation": "OWL-kee-ah (owl like the bird)",
-      "notes": "Aulkia pairs with eseri (to sit): Eseri aulkian = sit on the chair, using the -n location ending. A related word is jarleku (seat), built from jarri (to sit down) + leku (place).",
+      "notes": "Aulkia is a chair. It goes with eseri, to sit, as in eseri aulkian, sit on the chair. Jarlekua and eserlekua both mean seat.",
       "example": {
         "basque": "Aulki bat, mesedez.",
         "english": "A chair, please."
@@ -11791,7 +11791,7 @@
       "cefr": "A1",
       "topic": "home",
       "pronunciation": "oh-EH-ah",
-      "notes": "Ohea is an old native Basque word. The h is silent. Ohera joan = to go to bed, and oheratu is a verb meaning to turn in. Ohe bikoitza = double bed, useful at hotels.",
+      "notes": "Ohea is a bed, and the h is silent. Ohera joan is to go to bed, and oheratu means to turn in. Ohe bikoitza is a double bed.",
       "example": {
         "basque": "Ohera noa. Gabon!",
         "english": "I am going to bed. Good night!"
@@ -11830,7 +11830,7 @@
       "cefr": "A1",
       "topic": "home",
       "pronunciation": "AH-teh-ah",
-      "notes": "Atea = door, and atezain (door guard) means both doorkeeper and goalkeeper in soccer; -zain means guardian. Ate joka = knocking at the door.",
+      "notes": "Atea is a door. Atezaina, the door guard, is both a doorkeeper and a goalkeeper, since -zain means guardian. Ate-joka is knocking at the door.",
       "example": {
         "basque": "Atea itxita dago.",
         "english": "The door is closed."
@@ -11908,7 +11908,7 @@
       "cefr": "A2",
       "topic": "home",
       "pronunciation": "gor-TEE-nah",
-      "notes": "Gortina comes from cortina (Latin for curtain), with the first sound voiced to g, a pattern seen in older loans like gaztelu (castle) from castellum. It ends in -a already, so no article is added. Errezela is another word for curtain you may hear.",
+      "notes": "Gortina comes from Romance cortina, with the first sound voiced to g, a pattern seen in older loans such as gaztelu, castle, from castellum. It ends in -a already, so no article is added. The academy prefers errezela.",
       "example": {
         "basque": "Gortinak itxi ditut.",
         "english": "I have closed the curtains."
@@ -12012,7 +12012,7 @@
       "cefr": "A2",
       "topic": "city",
       "pronunciation": "soo-per-mer-kah-TOO-ah",
-      "notes": "Super + merkatua (market, from Latin mercatus). The adjective merke (cheap) comes from the same Latin family, a handy pair to learn together. Erosketak egin = to do the shopping.",
+      "notes": "Supermerkatua is super plus merkatua, market, from Latin mercatus. Erosketak egin is to do the shopping.",
       "example": {
         "basque": "Supermerkatuan ogia erosten dut.",
         "english": "I buy bread at the supermarket."
@@ -12129,7 +12129,7 @@
       "cefr": "A2",
       "topic": "city",
       "pronunciation": "moo-SEH-oh-ah",
-      "notes": "The Guggenheim museoa transformed Bilbo after 1997. People still talk about the Bilbao effect. San Telmo museoa in Donostia is one of the oldest museums in the Basque Country. From Latin museum via Spanish museo.",
+      "notes": "Museoa is a museum, from Latin museum through Spanish museo. The Guggenheim museum opened in Bilbo (Bilbao) in 1997. San Telmo museoa in Donostia is one of the oldest museums in the Basque Country.",
       "example": {
         "basque": "Museoa oso interesgarria da.",
         "english": "The museum is very interesting."
@@ -12155,7 +12155,7 @@
       "cefr": "A1",
       "topic": "animals",
       "pronunciation": "SAHL-dee-ah",
-      "notes": "Zaldi = horse (root). Zaldi-probak are traditional contests where horses drag huge stones, and the pottoka is a small semi-wild pony native to the Basque hills. Zaldiko-maldikoa = merry-go-round, a playful derivative.",
+      "notes": "Zaldia is a horse. Zaldi-probak are traditional contests where horses drag heavy stones, and the pottoka is a small semi-wild pony native to the Basque hills. Zaldiko-maldikoa is a merry-go-round.",
       "example": {
         "basque": "Zaldia azkarra da.",
         "english": "The horse is fast."
@@ -12207,7 +12207,7 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "kah-tah-gor-REE-ah",
-      "notes": "Literally red cat: katu (cat) + gorri (red). Urtxintxa is a widely used synonym; both are standard.",
+      "notes": "Katagorria is a squirrel, literally red cat, katu, cat, plus gorri, red. The academy prefers katagorria, and urtxintxa is also heard.",
       "example": {
         "basque": "Katagorriak intxaurrak jaten ditu.",
         "english": "The squirrel eats walnuts."
@@ -12298,7 +12298,7 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "oh-LYAR-rah",
-      "notes": "Rooster. Oilar shares its root with oiloa (hen) and oilaskoa (chicken), so learn the whole farmyard family together. Basque roosters say kukurruku, not cock-a-doodle-doo.",
+      "notes": "Oilarra is a rooster. It shares its root with oiloa, hen, and oilaskoa, chicken. Basque roosters say kukurruku.",
       "example": {
         "basque": "Oilarrak goizero kantatzen du.",
         "english": "The rooster crows every morning."
@@ -12311,7 +12311,7 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "ar-RAH-noh-ah",
-      "notes": "Eagle. The arrano beltza (black eagle) was a seal of the kings of Navarre and is still used as a Basque symbol. Arranoa! also survives as an old-fashioned exclamation of surprise, something like good heavens.",
+      "notes": "Arranoa is an eagle. The arrano beltza, black eagle, was a seal of the kings of Navarre and is still a Basque symbol. Arranoa! is also an exclamation, a softened form of arraio!",
       "example": {
         "basque": "Arranoak mendi gainean hegan egiten du.",
         "english": "The eagle flies above the mountain."
@@ -12389,7 +12389,7 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "kar-rah-mar-ROH-ah",
-      "notes": "Crab. Karramarro is the everyday word, the one children use for the little crabs in harbor rock pools. Txangurroa, the spider crab, is baked and served in its own shell, a Donostia (San Sebastián) dish.",
+      "notes": "Karramarroa is a crab, the everyday word. Txangurroa, the spider crab, is baked and served in its own shell, a Donostia (San Sebastián) dish.",
       "example": {
         "basque": "Karramarroa hondartzan dago.",
         "english": "The crab is on the beach."
@@ -12402,7 +12402,7 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "GAHN-bah",
-      "notes": "Shrimp. A loanword from Spanish gamba; the older Basque word izkira survives for small native shrimp. Ganba brotxeta, a grilled shrimp skewer, is a well-known pintxo in Donostia (San Sebastián).",
+      "notes": "Ganba is a shrimp or prawn, a loan from Spanish gamba. The older Basque word izkira survives for small native shrimp. Ganba brotxeta is a grilled shrimp skewer.",
       "example": {
         "basque": "Ganbak jan ditut.",
         "english": "I ate the shrimp."
@@ -12415,7 +12415,7 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "mahs-KOH-tah",
-      "notes": "Pet. A modern loanword via Spanish mascota, from French mascotte (lucky charm). Traditional baserri (farmhouse) life kept working animals rather than pets. Etxeko animalia (house animal) also works.",
+      "notes": "Maskota is a pet, a modern loan through Spanish mascota, from French mascotte, lucky charm. Etxeko animalia, house animal, also works.",
       "example": {
         "basque": "Nire maskota katu bat da.",
         "english": "My pet is a cat."
@@ -12428,7 +12428,7 @@
       "cefr": "A1",
       "topic": "animals",
       "pronunciation": "ah-nee-MAH-lee-ah",
-      "notes": "Animal. From Latin animalia, so it is easy to remember. Native words split the idea: aberea is a farm animal or livestock, and piztia is a wild beast.",
+      "notes": "Animalia is an animal, from Latin animalia. Basque has native words that split the idea. Aberea is a farm animal, and piztia is a wild beast.",
       "example": {
         "basque": "Txakurra animalia bat da.",
         "english": "The dog is an animal."
@@ -12454,7 +12454,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "SOO-koo-ah",
-      "notes": "Zukua = juice, an old loan from Latin sucus. Laranja zukua = orange juice, the breakfast standard. The modifier laranja comes first, as in most Basque compounds.",
+      "notes": "Zukua is juice, an old loan from Latin sucus. Laranja zukua is orange juice. The word for the fruit comes first, as in most Basque compounds.",
       "example": {
         "basque": "Laranja zukua edaten dut goizero.",
         "english": "I drink orange juice every morning."
@@ -12506,7 +12506,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "as-KAH-ree-ah",
-      "notes": "Askaria is the Basque merienda, the after-school bite that keeps children going until a late dinner. It completes the meal series gosaria, bazkaria, askaria, afaria. A cousin is hamaiketakoa, the mid-morning snack (from hamaika, eleven).",
+      "notes": "Askaria is the afternoon snack, the Basque merienda. It joins the meal series gosaria, bazkaria, askaria, and afaria. Hamaiketakoa is the mid-morning snack, from hamaika, eleven.",
       "example": {
         "basque": "Askaria jan dugu parkean.",
         "english": "We ate our snack in the park."
@@ -12519,7 +12519,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "plah-TEH-rah",
-      "notes": "Platera = plate, a Romance loan (compare Spanish plato). Like its neighbors it also means a dish or course: plater nagusia = main course.",
+      "notes": "Platera is a plate, a Romance loan like Spanish plato. It also means a dish or course, as in plater nagusia, the main course.",
       "example": {
         "basque": "Plater bat, mesedez.",
         "english": "A plate, please."
@@ -12584,7 +12584,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "lah-BAH-nah",
-      "notes": "Labana comes from Spanish navaja. The older native word is aiztoa, traditionally linked to haitz (rock) along with aizkora (axe) and aitzur (hoe), a link that is debated. In Iparralde you will hear ganibeta.",
+      "notes": "Labana is a knife. Aiztoa is another word for it, often linked to haitz, rock, along with aizkora, axe, though that link is debated. In Iparralde you will hear ganibeta.",
       "example": {
         "basque": "Labana zorrotza da.",
         "english": "The knife is sharp."
@@ -12665,7 +12665,7 @@
       "cefr": "A1",
       "topic": "culture",
       "pronunciation": "YAI-ah (YAI rhymes with eye)",
-      "notes": "Herriko jaiak are the annual town festivals, usually honoring the local patron saint. You almost always hear the word in the plural, jaiak. Jai alai, the name of the famous ball game, literally means merry festival. Festa is a close synonym.",
+      "notes": "Herriko jaiak are the annual town festivals, usually for the local patron saint. You mostly hear the word in the plural, jaiak. Jai alai, the name of a form of pelota, literally means merry festival. Festa is a close synonym.",
       "example": {
         "basque": "Herriko jaiak abuztuan dira.",
         "english": "The town festivals are in August."
@@ -12822,7 +12822,7 @@
       "cefr": "A1",
       "topic": "body",
       "pronunciation": "EE-lyeh-ah",
-      "notes": "Ile is the root; after i the l softens to a ly sound in most dialects. Ile-apaindegia = hair salon (hair tidying place), and ileapaintzailea = hairdresser. Ile horia = blond hair.",
+      "notes": "Ilea is hair. After i the l softens to a ly sound in most dialects. Ile-apaindegia is a hair salon, and ile-apaintzailea is a hairdresser. Ile horia is blond hair.",
       "example": {
         "basque": "Nire ilea beltza da.",
         "english": "My hair is black."
@@ -12835,7 +12835,7 @@
       "cefr": "A1",
       "topic": "body",
       "pronunciation": "AH-tsah (h is silent)",
-      "notes": "Hatz = finger. Hatz lodia = thumb (the thick finger), and hatz markak = fingerprints. In many regions behatz is used instead, and it can also mean toe.",
+      "notes": "Hatza is a finger. Hatz lodia, the thick finger, is the thumb, and erpuru is another word for it. Hatz markak are fingerprints. Behatz is a toe, and in Gipuzkoa and Navarre it also means finger.",
       "example": {
         "basque": "Hamar hatz.",
         "english": "Ten fingers."
@@ -12939,7 +12939,7 @@
       "cefr": "A2",
       "topic": "nature",
       "pronunciation": "eh-KAI-tsah",
-      "notes": "Sailors on the Bay of Biscay (Bizkaiko Golkoa) fear the galerna, a sudden squall that turns a calm afternoon dark in minutes. Ekaitz is also a popular given name for boys.",
+      "notes": "Ekaitza is a storm. Sailors on the Bay of Biscay, Bizkaiko Golkoa, fear the galerna, a sudden squall that turns a calm afternoon dark in minutes. Ekaitz is also a given name for boys.",
       "example": {
         "basque": "Ekaitza dator.",
         "english": "A storm is coming."
@@ -12979,7 +12979,7 @@
       "cefr": "A1",
       "topic": "culture",
       "pronunciation": "gah-BOH-nak",
-      "notes": "Always plural, so it names the season rather than a single day. The singular gabon is the ordinary way to say good evening, from gau (night) and on (good). Gabon gaua is Christmas Eve and Eguberri is Christmas Day. Zorionak serves as the greeting throughout.",
+      "notes": "Gabonak, in the plural, is Christmas, the season. In the singular, gabon is the evening greeting, from gau, night, and on, good, and Gabon eguna is the day of Christmas Eve. Gabon gaua is Christmas Eve, and Eguberri is Christmas Day. Zorionak serves as the greeting throughout.",
       "example": {
         "basque": "Abenduan Gabonak dira.",
         "english": "Christmas is in December."
@@ -12992,7 +12992,7 @@
       "cefr": "A2",
       "topic": "city",
       "pronunciation": "fron-TOY-ah",
-      "notes": "Nearly every Basque town has a frontoia, usually on or beside the plaza. The oldest kind is a single high wall, and in many villages that wall was the side of the church. Pilotalekua is the native word, from pilota and leku (place). From Spanish frontón.",
+      "notes": "Frontoia is a pelota court, usually on or beside the town square. The oldest kind is a single high wall, and in many villages that wall was the side of the church. Pilotalekua is the native word, from pilota and leku, place. Frontoia comes from Spanish frontón.",
       "example": {
         "basque": "Frontoia plazaren ondoan dago.",
         "english": "The fronton is next to the square."
@@ -13850,7 +13850,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "goo-REE-nah",
-      "notes": "Gurina = butter. Gurin is the root. It is the fat in euskal pastela, the Basque cake, made with flour, ground almonds and sugar.",
+      "notes": "Gurina is butter. It is the fat in euskal pastela, the Basque cake, made with flour, ground almonds, and sugar.",
       "example": {
         "basque": "Gurina behar dut.",
         "english": "I need butter."
@@ -13863,7 +13863,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "ee-REE-nah",
-      "notes": "Irina = flour. Irin is the root. With gurina (butter) and azukrea (sugar) it makes the dough of euskal pastela.",
+      "notes": "Irina is flour. With gurina, butter, and azukrea, sugar, it makes the dough of euskal pastela.",
       "example": {
         "basque": "Irina behar dut.",
         "english": "I need flour."
@@ -13876,7 +13876,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "ES-tee-ah",
-      "notes": "Eztia = honey. Ezti is the root. Mamia, the sheep's milk curd, is often eaten with it.",
+      "notes": "Eztia is honey. Mamia, sheep's milk curd, is often eaten with it.",
       "example": {
         "basque": "Eztia gozoa da.",
         "english": "Honey is sweet."
@@ -13889,10 +13889,10 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "kah-NEH-lah",
-      "notes": "Kanela = cinnamon. It already ends in -a, so the article never doubles. A stick of it flavors arroz-esnea, rice pudding.",
+      "notes": "Kanela is cinnamon. It already ends in -a, so the article never doubles. A stick of it flavors arroz-esnea, rice pudding.",
       "example": {
-        "basque": "Kanela behar dut.",
-        "english": "I need cinnamon."
+        "basque": "Kanela gustatzen zait.",
+        "english": "I like cinnamon."
       }
     },
     {
@@ -13902,7 +13902,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "eh-gah-loo-SEH-ah (h is silent)",
-      "notes": "Hegaluzea = albacore, the tuna of marmitakoa and of hegaluzea tomatearekin, tuna in tomato sauce.",
+      "notes": "Hegaluzea is albacore, hegal, fin, plus luze, long, a tuna with long side fins. It is the tuna of marmitakoa and of hegaluzea tomatearekin, tuna in tomato sauce.",
       "example": {
         "basque": "Hegaluzea freskoa da.",
         "english": "The tuna is fresh."
