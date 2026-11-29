@@ -1570,9 +1570,9 @@
       "cefr": "A2",
       "topic": "emotions",
       "pronunciation": "ee-loo-SEE-oh-ah",
-      "notes": "Ilusioa = excited anticipation or enthusiasm (from Spanish ilusión). Usually means excitement or hopeful anticipation rather than illusion. Ilusioa daukat = I am excited/I am looking forward to it.",
+      "notes": "Ilusioa is excitement or hopeful anticipation, from Spanish ilusión, rather than an illusion. Ilusioa dut is I am excited, or I am looking forward to it.",
       "example": {
-        "basque": "Ilusioa daukat.",
+        "basque": "Ilusioa dut.",
         "english": "I am excited."
       }
     },
@@ -5040,7 +5040,7 @@
       "pronunciation": "eets-OR-doo-ah (h is silent)",
       "notes": "Appointment or meeting. Hitz = word + ordua = hour. Literally word-time. Hitzordua eman = to give an appointment. Also used for doctor appointments.",
       "example": {
-        "basque": "Bihar hitzordua daukat.",
+        "basque": "Bihar hitzordua dut.",
         "english": "I have an appointment tomorrow."
       }
     },
@@ -6860,7 +6860,7 @@
       "pronunciation": "gal-DEH-rah",
       "notes": "Galdera = question (noun). Galdetu = to ask (verb). Galdegin = to ask (another verb). Galdera bat dut = I have a question. Galderak egin = to ask questions. Galdetegi = questionnaire.",
       "example": {
-        "basque": "Galdera bat daukat.",
+        "basque": "Galdera bat dut.",
         "english": "I have a question."
       }
     },
@@ -7641,7 +7641,7 @@
       "pronunciation": "ah-seh-GOO-roo-ah",
       "notes": "Asegurua = insurance. From Spanish seguro. Bidaia asegurua = travel insurance. Aseguru medikoa = medical insurance. Asegurua egin = to take out insurance. Aseguratua = insured.",
       "example": {
-        "basque": "Bidaia asegurua daukat.",
+        "basque": "Bidaia asegurua dut.",
         "english": "I have travel insurance."
       }
     },
@@ -9578,7 +9578,7 @@
       "pronunciation": "ah-ai-deh-tah-SOO-nah",
       "notes": "Kinship or family relationship. Ahaide (relative/kin) + -tasuna. Ahaide hurbilak = close relatives. Ahaidetasun loturak = kinship ties.",
       "example": {
-        "basque": "Ahaidetasun lotura estua daukagu familia guztiarekin.",
+        "basque": "Ahaidetasun lotura estua dugu familia guztiarekin.",
         "english": "We have close kinship ties with the whole family."
       }
     },
@@ -9669,7 +9669,7 @@
       "pronunciation": "koh-POO-roo-ah",
       "notes": "Amount or quantity. Kopuru handian = in large quantities. Kopurua handitu = to increase the amount. Zenbateko kopurua? = What amount?",
       "example": {
-        "basque": "Kopuru nahikoa badaukagu.",
+        "basque": "Kopuru nahikoa badugu.",
         "english": "We have a sufficient amount."
       }
     },
@@ -9929,7 +9929,7 @@
       "pronunciation": "ten-DOY-ah",
       "notes": "Tendon. From Spanish tendón. Tendoi-lesio = tendon injury. Akilesen tendoia = Achilles tendon.",
       "example": {
-        "basque": "Tendoi-lesio bat daukat belaunean.",
+        "basque": "Tendoi-lesio bat dut belaunean.",
         "english": "I have a tendon injury in my knee."
       }
     },
@@ -10332,7 +10332,7 @@
       "pronunciation": "MEE-nah",
       "notes": "Pain (physical). Min egin = to hurt. Non mina duzu? = Where does it hurt? Buruko mina = headache. Sabeleko mina = stomachache. Hortzetako mina = toothache. The root min appears in many compounds.",
       "example": {
-        "basque": "Mina daukat hanketan.",
+        "basque": "Hanketan mina dut.",
         "english": "I have pain in my legs."
       }
     },
@@ -10345,7 +10345,7 @@
       "pronunciation": "gai-shoh-tah-SOO-nah",
       "notes": "Illness or disease. Gaixo (sick) + -tasuna. Gaixotasun larria = serious illness. Gaixotasun kronikoa = chronic disease. Gaixotzea = to get sick.",
       "example": {
-        "basque": "Gaixotasun bat daukat eta medikuarengana joan behar dut.",
+        "basque": "Gaixotasun bat dut eta medikuarengana joan behar dut.",
         "english": "I have an illness and I need to go to the doctor."
       }
     },
@@ -10371,7 +10371,7 @@
       "pronunciation": "BOO-roo-koh MEE-nah",
       "notes": "Headache. Buru (head) + -ko (of) + mina (pain). Buruko min handia = bad headache. Migraina = migraine.",
       "example": {
-        "basque": "Buruko mina daukat eta etzanda egon behar dut.",
+        "basque": "Buruko mina dut eta etzanda egon behar dut.",
         "english": "I have a headache and I need to lie down."
       }
     },
