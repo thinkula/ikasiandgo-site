@@ -99,7 +99,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "SER MOH-doos",
-      "notes": "Zer moduz? = How are you? (literally in what manner?). The standard everyday greeting after kaixo. Zer moduz zaude? is the fuller form. Ondo = fine. Primeran = great. Txarto = badly.",
+      "notes": "Zer moduz? is how are you?, literally in what manner? It is the everyday greeting after kaixo, and zer moduz zaude? is the fuller form. The answers run ondo, fine, primeran, great, and gaizki, badly.",
       "example": {
         "basque": "Kaixo! Zer moduz?",
         "english": "Hello! How are you?"
@@ -112,9 +112,9 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "ON-doh",
-      "notes": "Ondo = well or fine (adverb, not adjective). Ondo nago = I am well. Ondo egin = to do well. Ongi is the other common word for well: ongi etorri = welcome. Opposite: gaizki (badly).",
+      "notes": "Ondo is well or fine, an adverb, so ondo nago is I am well. Ongi is the other common word for well, as in ongi etorri, welcome. The opposite is gaizki, badly.",
       "example": {
-        "basque": "Ondo nago eskerrik asko.",
+        "basque": "Ondo nago, eskerrik asko.",
         "english": "I am fine, thank you."
       }
     },
@@ -178,7 +178,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "OO-rah",
-      "notes": "Ur (water, no article) vs ura (the water).",
+      "notes": "Ur is water with no article, and ura is the water. Where the h is silent, ura sounds the same as hura, he, she, or that.",
       "example": {
         "basque": "Ura, mesedez.",
         "english": "Water, please."
@@ -204,7 +204,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "sah-gar-DOH-ah",
-      "notes": "Sagardoa = cider (from sagar=apple + ardoa=wine). Basque cider houses (sagardotegi) are a winter tradition. Txotx! is the call to pour.",
+      "notes": "Sagardoa is cider, from sagar, apple, plus ardoa, wine. Basque cider houses, sagardotegiak, open from about January to April, the txotx season. Txotx! is the call to pour.",
       "example": {
         "basque": "Sagardoa gustatzen zait.",
         "english": "I like cider."
@@ -229,8 +229,8 @@
       "english": "Food",
       "cefr": "A1",
       "topic": "food",
-      "pronunciation": "yah-NAH-ree-ah",
-      "notes": "Jan = to eat, janari = food, jatekoa = something to eat. All from the same root jan.",
+      "pronunciation": "yah-NAH-ree-ah or hah-NAH-ree-ah",
+      "notes": "Janaria is food. It comes from jan, to eat, and so does jatekoa, something to eat.",
       "example": {
         "basque": "Janaria goxoa da.",
         "english": "The food is tasty."
@@ -322,10 +322,10 @@
       "cefr": "A1",
       "topic": "numbers",
       "pronunciation": "BAT",
-      "notes": "Bat means one and also serves as the indefinite article. Etxe bat = a house. Bat, bi, hiru = one, two, three.",
+      "notes": "Bat means one, and it also works as a, so etxe bat is a house. It comes after its noun, where the other numbers come before it.",
       "example": {
-        "basque": "Bat bi hiru.",
-        "english": "One two three."
+        "basque": "Bat, bi, hiru.",
+        "english": "One, two, three."
       }
     },
     {
@@ -335,7 +335,7 @@
       "cefr": "A1",
       "topic": "numbers",
       "pronunciation": "BEE",
-      "notes": "Biak = both. Bietan = in both. Basque numbers are base-20: hogei=20, berrogei=40 (two twenties).",
+      "notes": "Biak is both, and bietan is in both. Between twenty and a hundred Basque counts in twenties, so berrogei, forty, is two twenties.",
       "example": {
         "basque": "Bi hitz.",
         "english": "Two words."
@@ -364,7 +364,7 @@
       "notes": "Lau rhymes with the English word now. Laugarrena = fourth.",
       "example": {
         "basque": "Lau idazle dira.",
-        "english": "They are four writers."
+        "english": "There are four writers."
       }
     },
     {
@@ -439,7 +439,7 @@
       "cefr": "A1",
       "topic": "numbers",
       "pronunciation": "ah-MAR (h is silent)",
-      "notes": "Hamar = 10. Basque counts in 20s: hogei=20, hogeita hamar=30 (twenty and ten).",
+      "notes": "Hamar is ten. The teens are built on it, as in hamahiru, thirteen. Between twenty and a hundred Basque counts in twenties, so hogeita hamar, thirty, is twenty and ten.",
       "example": {
         "basque": "Hamar urte.",
         "english": "Ten years."
@@ -478,7 +478,7 @@
       "cefr": "A1",
       "topic": "numbers",
       "pronunciation": "MEE-lah",
-      "notes": "Mila = one thousand. Mila esker = a thousand thanks. Mila bider = a thousand times. Milioika = millions (of). Mila aldiz = a thousand times. Bi mila = 2000.",
+      "notes": "Mila is a thousand, and bi mila is two thousand. Mila esker is a thousand thanks, and mila aldiz is a thousand times. Milioika is millions of.",
       "example": {
         "basque": "Mila esker.",
         "english": "A thousand thanks."
@@ -513,11 +513,11 @@
     {
       "id": "anaia",
       "basque": "Anaia",
-      "english": "Brother (male speaker)",
+      "english": "Brother",
       "cefr": "A1",
       "topic": "family",
       "pronunciation": "ah-NAI-ah",
-      "notes": "Anaia = brother as said by a male speaker (a man's brother). Basque picks the sibling word by the speaker's gender: a woman says neba for her brother. The collective term for siblings is anai-arrebak.",
+      "notes": "Anaia is brother, and it is the standard word whoever is speaking. In Bizkaia a woman may call her brother neba. Brothers and sisters together are anai-arrebak.",
       "example": {
         "basque": "Bi anaia gara.",
         "english": "We are two brothers."
@@ -526,11 +526,11 @@
     {
       "id": "ahizpa",
       "basque": "Ahizpa",
-      "english": "Sister (female speaker)",
+      "english": "Sister (of a woman)",
       "cefr": "A1",
       "topic": "family",
       "pronunciation": "ah-EES-pah",
-      "notes": "Ahizpa = sister as said by a female speaker (a woman's sister). A male speaker says arreba for his sister. Basque distinguishes sibling terms by the speaker's gender, not the sibling's.",
+      "notes": "Ahizpa is a woman's sister. A man's sister is arreba.",
       "example": {
         "basque": "Hiru ahizpa dira.",
         "english": "They are three sisters."
@@ -539,11 +539,11 @@
     {
       "id": "arreba",
       "basque": "Arreba",
-      "english": "Sister (male speaker)",
+      "english": "Sister (of a man)",
       "cefr": "A1",
       "topic": "family",
       "pronunciation": "ar-REH-bah",
-      "notes": "Arreba = sister as said by a male speaker (a man's sister). A female speaker says ahizpa for her sister. Basque picks the sibling word by the speaker's gender.",
+      "notes": "Arreba is a man's sister. A woman's sister is ahizpa.",
       "example": {
         "basque": "Nire arreba gaztea da.",
         "english": "My sister is young."
@@ -552,11 +552,11 @@
     {
       "id": "neba",
       "basque": "Neba",
-      "english": "Brother (female speaker)",
+      "english": "Brother (of a woman)",
       "cefr": "A1",
       "topic": "family",
       "pronunciation": "NEH-bah",
-      "notes": "Neba = brother as said by a female speaker (a woman's brother). Mainly Bizkaian; many speakers use anaia instead. A male speaker says anaia for his brother.",
+      "notes": "Neba is a woman's brother, mainly in Bizkaia. Anaia, brother, is the standard word whoever is speaking.",
       "example": {
         "basque": "Nire neba medikua da.",
         "english": "My brother is a doctor."
@@ -686,7 +686,7 @@
       "cefr": "A1",
       "topic": "colors",
       "pronunciation": "oor-DEE-nah",
-      "notes": "In older Basque, urdin also covered green and gray.",
+      "notes": "Urdina is blue. Said of hair, urdin means graying, as in ile urdinak.",
       "example": {
         "basque": "Zerua urdina da.",
         "english": "The sky is blue."
@@ -750,8 +750,8 @@
       "english": "Orange",
       "cefr": "A1",
       "topic": "colors",
-      "pronunciation": "lah-RAN-yah",
-      "notes": "Same word as the fruit. Laranja comes from Arabic naranj via Spanish naranja.",
+      "pronunciation": "lah-RAN-yah or lah-RAN-hah",
+      "notes": "Laranja is the color and the fruit. It comes from Arabic naranj, through Spanish naranja. The j sounds like the y in yes in Bizkaia and the north, and close to the Spanish jota in Gipuzkoa and Navarre.",
       "example": {
         "basque": "Hau laranja da.",
         "english": "This is orange."
@@ -803,7 +803,7 @@
       "cefr": "A1",
       "topic": "nature",
       "pronunciation": "ee-TSAH-soh-ah",
-      "notes": "Basques have been master sailors for centuries. Basque cod fishermen were working Newfoundland waters in the 1500s, among the first Europeans there.",
+      "notes": "Basque whalers and cod fishermen worked off Newfoundland and Labrador in the 1500s. Red Bay in Labrador, once a Basque whaling station, is now a UNESCO World Heritage Site.",
       "example": {
         "basque": "Itsasoa handia da.",
         "english": "The sea is vast."
@@ -829,7 +829,7 @@
       "cefr": "A1",
       "topic": "nature",
       "pronunciation": "EH-oo-ree-ah",
-      "notes": "The Basque Country, and Bilbo (Bilbao) most of all, is famous for rain. Euria egiten du = it is raining (literally it makes rain).",
+      "notes": "Euria egiten du is it is raining, literally it makes rain. The Basque coast is one of the rainiest parts of Spain. Its fine drizzle is zirimiri, a word Spanish borrowed as sirimiri or chirimiri.",
       "example": {
         "basque": "Euria egiten du.",
         "english": "It is raining."
@@ -842,7 +842,7 @@
       "cefr": "A1",
       "topic": "nature",
       "pronunciation": "eh-GOOS-kee-ah",
-      "notes": "Eguzkia = the sun. Usually linked to egun (day). In Basque mythology the sun is Eguzki Amandrea, Grandmother Sun.",
+      "notes": "Eguzkia is the sun, usually linked to egun, day. In Basque mythology the sun is Eguzki Amandrea, Grandmother Sun.",
       "example": {
         "basque": "Eguzkia horia da.",
         "english": "The sun is yellow."
@@ -855,7 +855,7 @@
       "cefr": "A1",
       "topic": "nature",
       "pronunciation": "eh-LOOR-rah",
-      "notes": "The Pyrenees get heavy snow. Elurra egiten du = it is snowing.",
+      "notes": "Elurra egiten du is it is snowing, literally it makes snow. The Pyrenees get heavy snow.",
       "example": {
         "basque": "Elurra zuria da.",
         "english": "The snow is white."
@@ -881,7 +881,7 @@
       "cefr": "A1",
       "topic": "nature",
       "pronunciation": "AI-seh-ah (h is silent)",
-      "notes": "Haizea = the wind. Haize = wind (root). Haizearen = of the wind. Hego haizea = the south wind.",
+      "notes": "Haizea is the wind. Hego haizea is the south wind.",
       "example": {
         "basque": "Haizea gogorra da.",
         "english": "The wind is strong."
@@ -907,7 +907,7 @@
       "cefr": "A1",
       "topic": "nature",
       "pronunciation": "soo-AI-tsah",
-      "notes": "Zuhaitza = tree. Zuhaitz = tree (root). The Gernikako Arbola (Tree of Gernika) is an oak, the symbol of Basque freedoms.",
+      "notes": "Zuhaitza is a tree. Gernikako Arbola, the Tree of Gernika, is an oak and the symbol of Basque freedoms.",
       "example": {
         "basque": "Zuhaitza altua da.",
         "english": "The tree is tall."
@@ -920,7 +920,7 @@
       "cefr": "A1",
       "topic": "nature",
       "pronunciation": "LOH-reh-ah",
-      "notes": "Lorea = flower. Lore = flower (root). Lorategia = garden (flower-place). Loredun = flowery.",
+      "notes": "Lorea is a flower. Lorategia, a garden, is the place for flowers, and loredun is flowery.",
       "example": {
         "basque": "Lorea ederra da.",
         "english": "The flower is beautiful."
@@ -933,7 +933,7 @@
       "cefr": "A1",
       "topic": "body",
       "pronunciation": "BOO-roo-ah",
-      "notes": "Buru also means mind or intelligence. Burutsua = clever (full of head). Buru onekoa = sensible.",
+      "notes": "Burua is the head. Buru also means mind, so burutsua is clever, and buru onekoa is sensible.",
       "example": {
         "basque": "Hau burua da.",
         "english": "This is the head."
@@ -946,7 +946,7 @@
       "cefr": "A1",
       "topic": "body",
       "pronunciation": "ES-koo-ah",
-      "notes": "Esku is the root. Eskua = the hand. Eskuak = hands. Eskubidea = a right, as in human rights (literally hand-way).",
+      "notes": "Eskua is the hand, and eskuak is hands. Eskubidea, a right, is literally hand way.",
       "example": {
         "basque": "Bi esku eta bi oin.",
         "english": "Two hands and two feet."
@@ -959,7 +959,7 @@
       "cefr": "A1",
       "topic": "body",
       "pronunciation": "OY-nah",
-      "notes": "Oina = foot (specifically the foot, not the leg). Hanka = leg or foot more generally. Oinez = on foot/walking. Oinetakoak = shoes (foot-things).",
+      "notes": "Oina is the foot itself, where hanka is the leg and loosely the foot. Oinez is on foot, and oinetakoak, foot things, are shoes.",
       "example": {
         "basque": "Hau oina da.",
         "english": "This is the foot."
@@ -998,7 +998,7 @@
       "cefr": "A1",
       "topic": "body",
       "pronunciation": "soo-DOOR-rah",
-      "notes": "Sudurra = the nose. Sudur = nose (root). Sudurra sartu = to poke your nose in (to meddle).",
+      "notes": "Sudurra is the nose. Sudurra sartu, to stick your nose in, is to meddle.",
       "example": {
         "basque": "Sudurra gorria da.",
         "english": "The nose is red."
@@ -1011,7 +1011,7 @@
       "cefr": "A1",
       "topic": "body",
       "pronunciation": "beh-LAR-ree-ah",
-      "notes": "Belarria = ear. Belarri = ear (root). Do not confuse with belarra (grass): belarria vs belarra, one letter apart. Belarria eman = to lend an ear.",
+      "notes": "Belarria is the ear. Do not mix it up with belarra, grass, one letter apart. Belarriak zorroztu is to prick up your ears.",
       "example": {
         "basque": "Bi belarri eta sudur bat.",
         "english": "Two ears and one nose."
@@ -1050,10 +1050,10 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "AH-tsoh",
-      "notes": "Herenegun = the day before yesterday. Atzo arratsaldean = yesterday afternoon.",
+      "notes": "Herenegun is the day before yesterday, and atzo arratsaldean is yesterday afternoon.",
       "example": {
         "basque": "Atzo, gaur eta bihar.",
-        "english": "Yesterday, today and tomorrow."
+        "english": "Yesterday, today, and tomorrow."
       }
     },
     {
@@ -1163,11 +1163,11 @@
     {
       "id": "hiria",
       "basque": "Hiria",
-      "english": "City / Town",
+      "english": "City",
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "EE-ree-ah (h is silent)",
-      "notes": "Hiria = city. Hiri = city (root). Hiritarra = city-dweller/urban. Hiriburua = capital city (city-head). Hiri handia = big city.",
+      "notes": "Hiria is a city. A town or village is herria. Hiritarra is a city dweller, and hiriburua, literally city head, is a capital city.",
       "example": {
         "basque": "Bilbo hiri bat da.",
         "english": "Bilbao is a city."
@@ -1206,7 +1206,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "ai-reh-por-TOO-ah",
-      "notes": "Aireportua = airport. Aire = air + portu = port. Bilbo (Bilbao) airport is in Loiu. Donostia (San Sebastián) also has an airport.",
+      "notes": "Aireportua is an airport, aire, air, plus portu, port. The airport for Bilbo (Bilbao) is in Loiu, and the one for Donostia (San Sebastián) is in Hondarribia.",
       "example": {
         "basque": "Non dago aireportua?",
         "english": "Where is the airport?"
@@ -1231,8 +1231,8 @@
       "english": "Restaurant",
       "cefr": "A1",
       "topic": "travel",
-      "pronunciation": "yah-TEH-cheh-ah",
-      "notes": "Jatetxea = restaurant. Jan = to eat + etxe = house: eating house.",
+      "pronunciation": "yah-TEH-cheh-ah or hah-TEH-cheh-ah",
+      "notes": "Jatetxea is a restaurant. It is jate, eating, from jan, plus etxe, house, so it is an eating house.",
       "example": {
         "basque": "Jatetxea han dago.",
         "english": "The restaurant is there."
@@ -1245,7 +1245,7 @@
       "cefr": "A1",
       "topic": "emotions",
       "pronunciation": "POH-sah",
-      "notes": "Poza = joy (noun). Pozik = happy (adjective). Poztu = to make happy. Zer poza! = What joy!",
+      "notes": "Poza is joy, the noun. Pozik is happy, and poztu is to make or become happy. Zer poza! is what joy!",
       "example": {
         "basque": "Zer poza!",
         "english": "What joy!"
@@ -1258,10 +1258,10 @@
       "cefr": "A1",
       "topic": "emotions",
       "pronunciation": "tris-TOO-rah",
-      "notes": "Tristura is the noun form. Triste is the adjective (borrowed from Spanish/Latin). With noun emotions Basque uses have: tristura dut, beldurra dut. With adjectives it uses be: triste nago, pozik nago.",
+      "notes": "Tristura is sadness, the noun. Triste is the adjective, so triste nago is I am sad.",
       "example": {
-        "basque": "Tristura dut.",
-        "english": "I feel sad."
+        "basque": "Tristura sentitzen dut.",
+        "english": "I feel sadness."
       }
     },
     {
@@ -1271,7 +1271,7 @@
       "cefr": "A1",
       "topic": "emotions",
       "pronunciation": "bel-DOOR-rah",
-      "notes": "Beldurra dut = I am afraid, literally I have fear; noun emotions like beldurra take have, while adjectives like pozik take egon. Beldurtu = to frighten.",
+      "notes": "Beldurra dut is I am afraid, literally I have fear. Beldurtu is to frighten.",
       "example": {
         "basque": "Beldurra dut.",
         "english": "I am afraid."
@@ -1284,7 +1284,7 @@
       "cefr": "A1",
       "topic": "emotions",
       "pronunciation": "ah-ser-REH-ah (h is silent)",
-      "notes": "Haserrea is the noun. Haserre is the adjective. Haserre nago = I am angry. Haserretu = to get angry.",
+      "notes": "Haserrea is anger, the noun, and haserre is the adjective, so haserre nago is I am angry. Haserretu is to get angry.",
       "example": {
         "basque": "Haserre nago.",
         "english": "I am angry."
@@ -1349,7 +1349,7 @@
       "cefr": "A1",
       "topic": "culture",
       "pronunciation": "eus-KAH-rah",
-      "notes": "Euskara is the official name. The origin is uncertain, possibly from an old root meaning to say or speak plus -(k)ara (manner): a way of speaking.",
+      "notes": "Euskara is the official name. Its origin is uncertain. One suggestion is an old root meaning to say or speak, plus -(k)ara, manner, so a way of speaking.",
       "example": {
         "basque": "Euskara ederra da.",
         "english": "Basque is beautiful."
@@ -1388,7 +1388,7 @@
       "cefr": "A1",
       "topic": "adjectives",
       "pronunciation": "OH-nah",
-      "notes": "Ona = good. Hobea = better. Onena = best. Ondo = well (adverb). Ongi etorri = welcome (come well).",
+      "notes": "Ona is good, hobea is better, and onena is best. Ondo is well. Ongi etorri, welcome, is literally come well.",
       "example": {
         "basque": "Janaria ona da.",
         "english": "The food is good."
@@ -1401,7 +1401,7 @@
       "cefr": "A1",
       "topic": "adjectives",
       "pronunciation": "CHAR-rah",
-      "notes": "Txarra = bad. Txarrena = worst. Txarto = badly (mainly Bizkaian); gaizki is the more widespread word for badly. Txar = bad (root).",
+      "notes": "Txarra is bad, and txarrena is worst. For badly, gaizki is the widespread word, and txarto is mainly Bizkaian.",
       "example": {
         "basque": "Eguraldia txarra da.",
         "english": "The weather is bad."
@@ -1414,7 +1414,7 @@
       "cefr": "A1",
       "topic": "adjectives",
       "pronunciation": "AN-dee-ah (h is silent)",
-      "notes": "Oso handia = very big. Handitu = to grow/enlarge. Handikeria = arrogance (being too big).",
+      "notes": "Oso handia is very big. Handitu is to grow or enlarge, and handikeria is arrogance.",
       "example": {
         "basque": "Etxea handia da.",
         "english": "The house is big."
@@ -1440,7 +1440,7 @@
       "cefr": "A1",
       "topic": "adjectives",
       "pronunciation": "sah-AR-rah",
-      "notes": "Zaharra = old (for things and people). Zahartze = aging. Do not confuse with antzinako (ancient). Zahar = old (root).",
+      "notes": "Zaharra is old, for things and people. Zahartzea is aging. For ancient, Basque says antzinako.",
       "example": {
         "basque": "Etxea zaharra da.",
         "english": "The house is old."
@@ -1453,7 +1453,7 @@
       "cefr": "A1",
       "topic": "adjectives",
       "pronunciation": "BER-ree-ah",
-      "notes": "Berria also means news! Berria is the name of the Basque-language daily newspaper. Zer berri? = What is new? (What is the news?)",
+      "notes": "Berria is new, and it also means news. Berria is also the name of a Basque-language daily newspaper. Zer berri? asks what is new?",
       "example": {
         "basque": "Autoa berria da.",
         "english": "The car is new."
@@ -1466,7 +1466,7 @@
       "cefr": "A1",
       "topic": "adjectives",
       "pronunciation": "eh-DER-rah",
-      "notes": "Ederra is the standard word for beautiful. Eder = beautiful (root). Edertasun = beauty. Bai ederra! = How beautiful!",
+      "notes": "Ederra is the standard word for beautiful. Edertasuna is beauty, and bai ederra! is how beautiful!",
       "example": {
         "basque": "Mendia ederra da.",
         "english": "The mountain is beautiful."
@@ -1490,9 +1490,9 @@
       "basque": "Pozik",
       "english": "Happy",
       "cefr": "A1",
-      "topic": "adjectives",
+      "topic": "emotions",
       "pronunciation": "POH-seek",
-      "notes": "Pozik is the state of being happy. Poza = joy (noun). Poztu = to become happy. Oso pozik = very happy.",
+      "notes": "Pozik is happy, the state. Poza is joy, the noun, and poztu is to become happy. Oso pozik is very happy.",
       "example": {
         "basque": "Pozik nago.",
         "english": "I am happy."
@@ -3286,11 +3286,11 @@
     {
       "id": "noa",
       "basque": "Noa",
-      "english": "I go / I am going",
+      "english": "I am going",
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "NOH-ah",
-      "notes": "Noa is the form of joan, to go, for ni, I. The place takes -ra, to: etxera noa is I am going home.",
+      "notes": "Noa is the form of joan, to go, for ni, I. The place takes -ra, to, so etxera noa is I am going home.",
       "example": {
         "basque": "Jatetxera noa.",
         "english": "I am going to the restaurant."
@@ -3299,7 +3299,7 @@
     {
       "id": "zoaz",
       "basque": "Zoaz",
-      "english": "You go / You are going",
+      "english": "You are going",
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "SOH-ahs",
@@ -3312,11 +3312,11 @@
     {
       "id": "doa",
       "basque": "Doa",
-      "english": "He / She / It goes",
+      "english": "He / She / It is going",
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "DOH-ah",
-      "notes": "Doa is the form of joan, to go, for hura, he, she, or it.",
+      "notes": "Doa is the form of joan, to go, for hura, he, she, or it. Nora doa? asks where is he or she going?",
       "example": {
         "basque": "Ane etxera doa.",
         "english": "Ane is going home."
@@ -3325,11 +3325,11 @@
     {
       "id": "goaz",
       "basque": "Goaz",
-      "english": "We go / We are going",
+      "english": "We are going",
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "GOH-ahs",
-      "notes": "Goaz is the form of joan, to go, for gu, we.",
+      "notes": "Goaz is the form of joan, to go, for gu, we. Jatetxera goaz is we are going to the restaurant.",
       "example": {
         "basque": "Etxera goaz.",
         "english": "We are going home."
@@ -3381,7 +3381,7 @@
       "cefr": "A1",
       "topic": "emotions",
       "pronunciation": "NAH-ee",
-      "notes": "Nahi = to want/will. Nahi dut = I want. Nahi gabe = unwillingly. Nahikoa = enough (as much as wanted). Nahi eta nahi ez = whether you want or not.",
+      "notes": "Nahi is want, so nahi dut is I want. Nahi gabe is unintentionally, by accident, as in nahi gabe puskatu dugu, we broke it by accident. Nahikoa, enough, is as much as is wanted. Nahi eta nahi ez is whether you want to or not.",
       "example": {
         "basque": "Kafe bat nahi dut.",
         "english": "I want a coffee."
@@ -3576,7 +3576,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "NOH-lah",
-      "notes": "Nola? = How? Nola duzu izena? = What is your name? (literally how do you have your name?) Nola esaten da? = How do you say it?",
+      "notes": "Nola duzu izena? asks your name, literally how do you have the name? Nola esaten da? asks how do you say it?",
       "example": {
         "basque": "Nola duzu izena?",
         "english": "What is your name?"
@@ -3615,7 +3615,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "SER",
-      "notes": "Zer? = What? Zer da hori? = What is that? Zer nahi duzu? = What do you want? Zer moduz? = How are you? (in what manner?). Zer berri? = What's new?",
+      "notes": "Zer da hori? is what is that?, and zer nahi duzu? is what do you want? Zer moduz? asks how are you?, and zer berri? asks what is new?",
       "example": {
         "basque": "Zer nahi duzu?",
         "english": "What do you want?"
@@ -3628,7 +3628,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "NOR",
-      "notes": "Nor? = Who? Nor zara zu? = Who are you? Nor da? = Who is it? Nor declines like any noun: nork (ergative), nori (to whom), noren (whose), norekin (with whom), and more.",
+      "notes": "Nor zara zu? is who are you?, and nor da? is who is it? Nor declines like any noun, as in nork, nori, noren, and norekin.",
       "example": {
         "basque": "Nor da hori?",
         "english": "Who is that?"
@@ -3654,7 +3654,7 @@
       "cefr": "A1",
       "topic": "numbers",
       "pronunciation": "SEN-bat",
-      "notes": "Zenbat? = How many? / How much? Zenbat da? = How much does it cost? Zenbat urte dituzu? = How old are you? Zenbat denbora? = How long? Zenbat eta gehiago... = The more...",
+      "notes": "Zenbat da? asks how much is it?, and zenbat urte dituzu? asks how old you are. Zenbat denbora? is how long?",
       "example": {
         "basque": "Zenbat da?",
         "english": "How much is it?"
@@ -3667,7 +3667,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "EH-gon",
-      "notes": "Egon is the second Basque verb for to be, the one for a place or a passing state: where something is, and how someone is right now. Its present forms are nago, zaude, dago, gaude, zaudete and daude. It also means to stay. The other to be is izan, which is for who and what you are, so Bilbon nago is I am in Bilbao and Bilbokoa naiz is I am from Bilbao.",
+      "notes": "Egon is the second Basque verb for to be, the one for where something is and how someone is. Its present forms are nago, zaude, dago, gaude, zaudete, and daude. It also means to stay. A place always takes egon, even one that never changes, as in Bilbo Bizkaian dago, Bilbao is in Bizkaia. The other to be is izan, for who and what you are, so Bilbon nago is I am in Bilbao, and Bilbokoa naiz is I am from Bilbao.",
       "example": {
         "basque": "Hemen nago.",
         "english": "I am here."
@@ -3810,7 +3810,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "EH-men (h is silent)",
-      "notes": "Hemen = near speaker. Hor = near listener. Han = away from both. Spanish makes the same 3-way split (aquí/ahí/allí), so it is easy for Spanish speakers.",
+      "notes": "Hemen is here, near the speaker. Hor is there, near the listener, and han is there, away from you both. Spanish makes the same three-way split with aquí, ahí, and allí.",
       "example": {
         "basque": "Ane hemen dago.",
         "english": "Ane is here."
@@ -3823,7 +3823,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "AN (h is silent)",
-      "notes": "Han is used for things far from both speakers. Handik = from there. Hango = of that place. Haraino = up to there.",
+      "notes": "Han is there, away from you both. The middle step is hor, there by you. Handik is from there, hango is of that place, and haraino is up to there.",
       "example": {
         "basque": "Han dago.",
         "english": "It is there."
@@ -3836,7 +3836,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "OR (h is silent)",
-      "notes": "Basque has three words for here and there, based on distance: hemen (near me), hor (near you), han (away from both). Like Japanese ko/so/a!",
+      "notes": "Hor is there, near you. Basque has three words for here and there, by distance: hemen near me, hor near you, and han away from us both. Japanese has a similar three-way split.",
       "example": {
         "basque": "Hor dago.",
         "english": "It is there (near you)."
@@ -3914,9 +3914,9 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "gah-rah-GAR-doh-ah",
-      "notes": "Beer. Garagar (barley) + ardoa (wine) = literally barley-wine. Garagardo bat mesedez = one beer please. Very popular in pintxo bars alongside txakoli.",
+      "notes": "Garagardoa is beer, garagar, barley, plus ardoa, wine, so literally barley wine.",
       "example": {
-        "basque": "Garagardo bat mesedez.",
+        "basque": "Garagardo bat, mesedez.",
         "english": "One beer, please."
       }
     },
@@ -3979,7 +3979,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "SOO-sen",
-      "notes": "Straight ahead. Zuzen-zuzen = perfectly straight. With the article, zuzena, it also means correct or just.",
+      "notes": "Zuzen is straight ahead, and zuzen-zuzen is perfectly straight. As an adjective it also means correct or just, as in erantzun zuzena, the right answer.",
       "example": {
         "basque": "Zuzen ala eskuinera?",
         "english": "Straight ahead or to the right?"
@@ -4018,7 +4018,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "lah-GOON-tsah",
-      "notes": "Help or assistance. Laguntza! = Help! Laguntza behar dut = I need help.",
+      "notes": "Laguntza is help. Laguntza! is help!, and laguntza behar dut is I need help.",
       "example": {
         "basque": "Laguntza behar dut.",
         "english": "I need help."
@@ -4161,9 +4161,9 @@
       "cefr": "A2",
       "topic": "time",
       "pronunciation": "EH-tah ER-dee-ak",
-      "notes": "Erdia = half. Ordu bata eta erdiak = half past one (literally one and the halves). Ordu bi eta erdiak = half past two. Note the plural -ak and plural verb: ordu bata eta erdiak dira.",
+      "notes": "Erdia is half. For half past only erdi takes the plural, so ordu bat eta erdiak is half past one, literally one and the halves, and bi eta erdiak is half past two. The verb is plural, so ordu bat eta erdiak dira.",
       "example": {
-        "basque": "Ordu bata eta erdiak dira.",
+        "basque": "Ordu bat eta erdiak dira.",
         "english": "It is half past one."
       }
     },
@@ -4174,7 +4174,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "POS-ten NOW soo eh-sah-GOO-tseh-ak",
-      "notes": "A full phrase: Pozten nau zu ezagutzeak = Knowing you pleases me = Nice to meet you. Poztu = to please. Nau = me (it pleases me). Zu = you. Ezagutzeak = knowing (verbal noun). The phrase is worth memorizing whole.",
+      "notes": "A whole phrase, worth learning as one piece. Literally it is knowing you makes me glad. Poztu is to make glad, nau is me, zu is you, and ezagutzeak is knowing.",
       "mcOnly": true,
       "example": {
         "basque": "Kaixo, Ane. Pozten nau zu ezagutzeak.",
@@ -4280,7 +4280,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "ES-neh-ah",
-      "notes": "Milk. Esne = milk (root). Kafesnea = coffee with milk. Esnegaina = cream. Common in traditional Basque breakfasts.",
+      "notes": "Esnea is milk. Kafesnea is coffee with milk, and esne gaina is cream.",
       "example": {
         "basque": "Esnea edan dut.",
         "english": "I drank milk."
@@ -4345,7 +4345,7 @@
       "cefr": "A1",
       "topic": "body",
       "pronunciation": "BEH-soh-ah",
-      "notes": "Arm. Beso = arm (root). Besarkada = hug. Besoa luzatu = to extend the arm.",
+      "notes": "Besoa is the arm. Besarkada is a hug, and besoa luzatu is to stretch out your arm.",
       "example": {
         "basque": "Bi beso eta bi hanka.",
         "english": "Two arms and two legs."
@@ -4358,7 +4358,7 @@
       "cefr": "A1",
       "topic": "body",
       "pronunciation": "AN-kah (h is silent)",
-      "notes": "Leg or foot. Hanka = leg/foot (root). Hankak = legs. Do not confuse with oina (foot specifically). Hanka sartu = to put your foot in it (to blunder).",
+      "notes": "Hanka is the leg, and loosely the foot as well. Oina is the foot itself. Hanka sartu, to put your leg in, is to put your foot in it.",
       "example": {
         "basque": "Lau hanka.",
         "english": "Four legs."
@@ -4384,7 +4384,7 @@
       "cefr": "A1",
       "topic": "numbers",
       "pronunciation": "ah-MAI-kah (h is silent)",
-      "notes": "Hamar (10) + ika. Hamaika also means countless/many in colloquial Basque: hamaika aldiz = countless times!",
+      "notes": "Hamaika is eleven. It also means countless, as in hamaika aldiz, countless times.",
       "example": {
         "basque": "Hamaikak dira.",
         "english": "It is eleven o'clock."
@@ -4411,7 +4411,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "in-geh-LEH-ses EETS eh-GHEE-ten DOO-soo",
-      "notes": "Euskaraz hitz egiten duzu? = Do you speak Basque? Al is an optional marker of yes or no questions. The -z suffix means in that language.",
+      "notes": "Ingelesez is in English, because -z on the name of a language means in that language. Euskaraz hitz egiten duzu? asks do you speak Basque? Hitz egin, to speak, is literally to make word.",
       "mcOnly": true,
       "example": {
         "basque": "Barkatu, ingelesez hitz egiten duzu?",
@@ -4777,10 +4777,10 @@
       "cefr": "A1",
       "topic": "culture",
       "pronunciation": "ee-koor-REE-nah",
-      "notes": "The Basque flag, a white cross over a green diagonal saltire on a red field. Designed in 1894 by the Arana brothers. Ikur = symbol.",
+      "notes": "Ikurrina is the Basque flag, a white cross over a green diagonal cross on a red field. The Arana brothers designed it in 1894. Ikur is symbol.",
       "example": {
         "basque": "Ikurrina gorria, berdea eta zuria da.",
-        "english": "The Basque flag is red, green and white."
+        "english": "The Basque flag is red, green, and white."
       }
     },
     {
@@ -5414,8 +5414,8 @@
       "english": "To eat",
       "cefr": "A1",
       "topic": "food",
-      "pronunciation": "YAN",
-      "notes": "To eat. Zer jan duzu? = What did you eat? Jaten ari naiz = I am eating. Jan eta edan = eat and drink. The j is a y sound.",
+      "pronunciation": "YAN or HAN",
+      "notes": "Jan is to eat. Zer jan duzu? asks what did you eat? Jaten ari naiz is I am eating, and jan eta edan is eat and drink. The j sounds like the y in yes in some areas and like the Spanish jota in others.",
       "example": {
         "basque": "Jan eta edan!",
         "english": "Eat and drink!"
@@ -5441,7 +5441,7 @@
       "cefr": "A1",
       "topic": "body",
       "pronunciation": "BEH-ghee-ah",
-      "notes": "Eye (singular). Begiak = eyes (plural). Begi urdin = blue eye. Begiratu = to look. Begikoa = attractive/pleasing. Begi onez ikusi = to look favorably on something.",
+      "notes": "Begia is the eye, and begiak is eyes. Begiratu, to look, comes from it. Begiko dut is I am fond of him or her, and begi onez ikusi is to look favorably on something.",
       "example": {
         "basque": "Begia urdina da.",
         "english": "The eye is blue."
@@ -5532,7 +5532,7 @@
       "cefr": "A1",
       "topic": "animals",
       "pronunciation": "CHOH-ree-ah",
-      "notes": "Bird. Txori = bird (root). Txoria txori, the song sung by Mikel Laboa (words by Joxean Artze), is about a bird and freedom. Txoritegi = aviary. Txori kantua = birdsong.",
+      "notes": "Txoria is a bird. Txoria txori, a song by Mikel Laboa with words by Joxean Artze, is about a bird and freedom. Txori kantua is birdsong, and txoritegia is an aviary.",
       "example": {
         "basque": "Txoria zuhaitzean dago.",
         "english": "The bird is in the tree."
@@ -5662,7 +5662,7 @@
       "cefr": "A1",
       "topic": "adjectives",
       "pronunciation": "GAS-teh-ah",
-      "notes": "Young or a young person. Gazte = young (root). Gazteak = young people. Gazteria = youth (collective). Gaztetxea = youth center (young-house). Gaztetan = in one's youth / when young. Gaztetasuna = youth/youthfulness.",
+      "notes": "Gaztea is young, or a young person, and gazteak are young people. Gazteria is youth as a group, and gaztetxea, young house, is a youth center. Gaztetan is when young.",
       "example": {
         "basque": "Nire anaia gaztea da.",
         "english": "My brother is young."
@@ -5779,9 +5779,9 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "poh-LEE-kee",
-      "notes": "Slowly or gently. Poliki hitz egin = speak slowly. Poliki-poliki = very slowly/little by little. Poliki esaidazu = say it slowly to me.",
+      "notes": "Poliki is slowly or gently. Poliki hitz egin is speak slowly, and poliki-poliki is little by little.",
       "example": {
-        "basque": "Poliki hitz egin mesedez.",
+        "basque": "Poliki hitz egin, mesedez.",
         "english": "Please speak slowly."
       }
     },
@@ -5792,7 +5792,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "BER-rees",
-      "notes": "Again or once more. Berriz esan = say again. Berriz etorri = come again. Berriz ere = once again/yet again. Berriro = again (variant).",
+      "notes": "Berriz means again, as in berriz esan, say it again, and berriz etorri, come again. Berriz ere is once again. Berriro also means again, and it is the more usual word for it. Berriz has a second sense, on the other hand, as in nik nahi dut, zuk, berriz, ez, I want to, but you, on the other hand, do not.",
       "example": {
         "basque": "Berriz, mesedez.",
         "english": "Again, please."
@@ -6403,7 +6403,7 @@
       "cefr": "A1",
       "topic": "adjectives",
       "pronunciation": "geh-YAH-goh",
-      "notes": "Gehiago = more. Gehi = plus/more (root) + -ago (comparative suffix). Gehiegi = too much. Gehiago nahi dut = I want more. Gehiago ez = no more. Pixka bat gehiago = a little more.",
+      "notes": "Gehiago is more, built from gehi, plus, and the comparative -ago. Gehiegi is too much. Gehiago nahi dut is I want more, and pixka bat gehiago is a little more.",
       "example": {
         "basque": "Gehiago nahi dut.",
         "english": "I want more."
@@ -6468,7 +6468,7 @@
       "cefr": "A1",
       "topic": "society",
       "pronunciation": "MOON-doo-ah",
-      "notes": "Mundua = the world. Mundu = world (root). Mundu osoan = all over the world. Mundu mailako = world-class. Lehen mundua = first world. Munduko = of the world.",
+      "notes": "Mundua is the world. Mundu osoan is all over the world, mundu mailako is world-class, and munduko is of the world.",
       "example": {
         "basque": "Mundua ederra da.",
         "english": "The world is beautiful."
@@ -6585,7 +6585,7 @@
       "cefr": "A1",
       "topic": "culture",
       "pronunciation": "kee-ROH-lak",
-      "notes": "Kirolak = sports (plural). Kirola = sport (singular). Kirolaria = athlete/sportsperson. Basque rural sports (herri kirolak) include wood chopping, stone lifting and tug of war.",
+      "notes": "Kirolak is sports, and kirola is a sport. Kirolaria is an athlete. Basque rural sports, herri kirolak, include wood chopping, stone lifting, and tug of war.",
       "example": {
         "basque": "Kirolak gustatzen zaizkit.",
         "english": "I like sports."
@@ -6845,7 +6845,7 @@
       "cefr": "A1",
       "topic": "culture",
       "pronunciation": "en-TSOON",
-      "notes": "Entzun = to listen or hear. Entzuten dut = I hear/I listen. Entzule = listener. Entzungarria = audible. Entzun! = Listen! Entzun al duzu? = Did you hear?",
+      "notes": "Entzun is to listen or to hear, so entzuten dut is I hear or I listen, and entzun! is listen! Entzun al duzu? asks did you hear? Entzulea is a listener. Entzungarria is first worth hearing, as irakurgarria is worth reading, and it also means audible.",
       "example": {
         "basque": "Entzun, Ane!",
         "english": "Listen, Ane!"
@@ -6910,7 +6910,7 @@
       "cefr": "A1",
       "topic": "culture",
       "pronunciation": "beh-ghee-RAH-too",
-      "notes": "Begiratu = to look at or watch (intentional). Begiratzen dut = I look. Begiratu! = Look! Ikusi is to see; begiratu is the deliberate act of looking. Begirale = observer/watcher. Begi = eye (root).",
+      "notes": "Begiratu is to look at or watch, on purpose. Ikusi is to see, and begiratu is the deliberate act of looking, so begiratu! is look! It comes from begi, eye. Begiralea is a guard or keeper, or a leader at a youth group or summer camp.",
       "example": {
         "basque": "Begiratu, Mikel!",
         "english": "Look, Mikel!"
@@ -7066,7 +7066,7 @@
       "cefr": "A1",
       "topic": "emotions",
       "pronunciation": "TRIS-teh-ah",
-      "notes": "Triste = sad (from Spanish/Latin tristis). Triste nago = I am sad. Tristura = sadness (noun). In Euskara Batua both triste (adj) and tristura (noun) are used.",
+      "notes": "Triste is sad, from Latin tristis. Triste nago is I am sad. Tristura is the noun, sadness, and standard Basque uses both.",
       "example": {
         "basque": "Triste nago gaur.",
         "english": "I am sad today."
@@ -7079,7 +7079,7 @@
       "cefr": "A1",
       "topic": "emotions",
       "pronunciation": "gai-SHOH-reek",
-      "notes": "Gaixorik = sick or ill (adverb form). Gaixorik nago = I am sick. Different from gaixoa (the poor thing, sympathetic). Gaixotu = to get sick. Gaixotasuna = illness. Ez nago ondo, gaixorik nago = I am not well, I am sick.",
+      "notes": "Gaixorik is sick or ill, so gaixorik nago is I am sick. Gaixoa is a sick person, and it can also mean poor thing, said in sympathy. Gaixotu is to get sick, and gaixotasuna is illness.",
       "example": {
         "basque": "Gaixorik nago.",
         "english": "I am sick."
@@ -7170,7 +7170,7 @@
       "cefr": "A1",
       "topic": "culture",
       "pronunciation": "ah-BES-tee-ah",
-      "notes": "Abestia = song. Abestu = to sing (root). Abestiak = songs (plural). Txoria txori = famous Basque song by Mikel Laboa. Abesti herrikoiak = folk songs. Bertso singing, choirs and folk song are all part of Basque music.",
+      "notes": "Abestia is a song, from abestu, to sing. Abesti herrikoiak are folk songs. Txoria txori is a well-known song by Mikel Laboa. Bertso singing, choirs, and folk song are all part of Basque music.",
       "example": {
         "basque": "Abesti eder bat da.",
         "english": "It is a beautiful song."
@@ -7339,7 +7339,7 @@
       "cefr": "A1",
       "topic": "society",
       "pronunciation": "lah-goon-AR-teh-ah",
-      "notes": "Lagunartea = circle of friends or community. Lagun = friend + artea = space between. Can refer to a close friend group or a broader community. Lagunartean = among friends/community. Auzolana is the related concept of community work.",
+      "notes": "Lagunartea is a circle of friends, from lagun, friend, plus arte, the space between. It can mean a close group of friends or a wider community, and lagunartean is among friends.",
       "example": {
         "basque": "Lagunartea handia da.",
         "english": "The circle of friends is big."
@@ -7361,11 +7361,11 @@
     {
       "id": "auzoa",
       "basque": "Auzoa",
-      "english": "Neighborhood / Village",
+      "english": "Neighborhood",
       "cefr": "A1",
       "topic": "society",
       "pronunciation": "OW-soh-ah",
-      "notes": "Auzoa = neighborhood or small village. Auzo = neighborhood (root). Auzokoa = neighbor. Auzolan = community work (neighborhood work), the Basque tradition of collective voluntary labor.",
+      "notes": "Auzoa is a neighborhood, a group of houses apart from the town center, or a district of a city. A village is herria. Auzokoa is a neighbor, and auzolan, neighborhood work, is the Basque tradition of unpaid work done together.",
       "example": {
         "basque": "Nire auzoa txikia da.",
         "english": "My neighborhood is small."
@@ -8315,7 +8315,7 @@
       "cefr": "A1",
       "topic": "work",
       "pronunciation": "lan-TEH-ghee-ah",
-      "notes": "Workplace or factory. Lan (work) + tegi (place). The Basque Country has a strong industrial tradition in steel, shipbuilding and machine tools.",
+      "notes": "Lantegia is a workplace or factory, lan, work, plus tegi, place. The Basque Country has a strong industrial tradition in steel, shipbuilding, and machine tools.",
       "example": {
         "basque": "Aita lantegian dago.",
         "english": "Father is at the factory."
@@ -8705,7 +8705,7 @@
       "cefr": "A1",
       "topic": "work",
       "pronunciation": "eh-ree-SAI-nah",
-      "notes": "Nurse. Erizain = nurse (root). Erizain ona = good nurse. Osakidetza is the Basque public health service.",
+      "notes": "Erizaina is a nurse. Osakidetza is the public health service of the Basque Autonomous Community.",
       "example": {
         "basque": "Nire ama erizaina da.",
         "english": "My mother is a nurse."
@@ -8757,7 +8757,7 @@
       "cefr": "A1",
       "topic": "work",
       "pronunciation": "neh-kah-SAH-ree-ah",
-      "notes": "Farmer. Neke (toil) + -zari, a form of the occupation ending -ari. The baserri (farmhouse) and its farmer are central to Basque rural identity. Many Basque surnames come from farmhouse names.",
+      "notes": "Nekazaria is a farmer. The baserri, the farmhouse, and its farmer are central to rural Basque life, and many Basque surnames come from farmhouse names.",
       "example": {
         "basque": "Nire aitona nekazaria da.",
         "english": "My grandfather is a farmer."
@@ -9693,7 +9693,7 @@
       "cefr": "A1",
       "topic": "emotions",
       "pronunciation": "ah-TSEH-gheen",
-      "notes": "Pleasure or liking. Atsegin dut = I like it. Atsegin handiz = with great pleasure. More formal than gustatu. Atsegingarria = pleasant.",
+      "notes": "Atsegin is pleasure or liking, so atsegin dut is I like it, and atsegin handiz is with great pleasure. Atsegingarria is pleasant.",
       "example": {
         "basque": "Kafea atsegin dut.",
         "english": "I like coffee."
@@ -9732,7 +9732,7 @@
       "cefr": "A1",
       "topic": "society",
       "pronunciation": "koh-moo-nee-TAH-teh-ah",
-      "notes": "Community. From Spanish comunidad. Komunitate txikia = small community. Euskal komunitatea = the Basque community.",
+      "notes": "Komunitatea is a community, a loan like Spanish comunidad. Komunitate txikia is a small community, and euskal komunitatea is the Basque community.",
       "example": {
         "basque": "Gure komunitatea handia da.",
         "english": "Our community is big."
@@ -10109,7 +10109,7 @@
       "cefr": "A1",
       "topic": "numbers",
       "pronunciation": "LOWR-den GOO-chee (LOWR rhymes with hour)",
-      "notes": "Quarter to the hour. Laurdena (quarter) + gutxi (less/to). Hirurak laurden gutxi = quarter to three. The system: eta laurdena = quarter past, eta erdia = half past, laurden gutxi = quarter to.",
+      "notes": "Laurden gutxi is quarter to, literally a quarter less, so hirurak laurden gutxi dira is it is quarter to three. With it go eta laurden, quarter past, and eta erdiak, half past.",
       "example": {
         "basque": "Hirurak laurden gutxi dira.",
         "english": "It is quarter to three."
@@ -10117,14 +10117,14 @@
     },
     {
       "id": "eta_laurdena",
-      "basque": "Eta laurdena",
+      "basque": "Eta laurden",
       "english": "Quarter past (the hour)",
       "cefr": "A1",
       "topic": "numbers",
       "pronunciation": "EH-tah lowr-DEH-nah (lowr rhymes with hour)",
-      "notes": "Quarter past the hour. Eta (and/plus) + laurdena (the quarter). Ordu bata eta laurdenak = quarter past one.",
+      "notes": "Eta laurden is quarter past. Eta is and, and laurden is a quarter, so ordu bata eta laurden da is it is quarter past one. The academy also accepts ordu bat eta laurdenak.",
       "example": {
-        "basque": "Ordu bata eta laurdenak dira.",
+        "basque": "Ordu bata eta laurden da.",
         "english": "It is quarter past one."
       }
     },
@@ -10395,7 +10395,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "eh-gas-KEE-nah (h is silent)",
-      "notes": "Airplane. Hegaz (flying) + -kin (instrument). Hegazkin txartela = plane ticket. Hegazkin konpainia = airline.",
+      "notes": "Hegazkina is an airplane, from hegaz, flying. Hegazkin txartela is a plane ticket, and hegazkin konpainia is an airline.",
       "example": {
         "basque": "Hegazkina handia da.",
         "english": "The airplane is big."
@@ -10562,9 +10562,9 @@
       "basque": "Gosea",
       "english": "Hunger",
       "cefr": "A1",
-      "topic": "adjectives",
+      "topic": "emotions",
       "pronunciation": "GOH-seh-ah",
-      "notes": "Gose = hunger (root). Gose naiz = I am hungry. Gose handia daukat = I am very hungry. Gose-egarria = hunger and thirst.",
+      "notes": "Gosea is hunger. Gose naiz is I am hungry, and gose handia dut is I am very hungry. Gose-egarria is hunger and thirst.",
       "example": {
         "basque": "Gose naiz.",
         "english": "I am hungry."
@@ -10575,11 +10575,11 @@
       "basque": "Egarria",
       "english": "Thirst",
       "cefr": "A1",
-      "topic": "adjectives",
+      "topic": "emotions",
       "pronunciation": "eh-GAR-ree-ah",
-      "notes": "Egarri = thirst (root). Egarri naiz = I am thirsty. Egarri handia daukat = I am very thirsty. Gose-egarria = hunger and thirst (paired expression).",
+      "notes": "Egarria is thirst. Egarri naiz is I am thirsty, and egarri handia dut is I am very thirsty. Gose-egarria is hunger and thirst.",
       "example": {
-        "basque": "Egarri naiz, ur pixka bat mesedez.",
+        "basque": "Egarri naiz. Ur pixka bat, mesedez.",
         "english": "I am thirsty. A little water, please."
       }
     },
@@ -10588,9 +10588,9 @@
       "basque": "Nekatuta",
       "english": "Tired / Exhausted",
       "cefr": "A1",
-      "topic": "adjectives",
+      "topic": "emotions",
       "pronunciation": "neh-kah-TOO-tah",
-      "notes": "Tired or exhausted. Nekatu (to tire) + -ta (state suffix). Oso nekatuta nago = I am very tired. Nekatuta egon = to be tired.",
+      "notes": "Nekatuta is tired. It is nekatu, to tire, plus -ta, which marks a state, so it takes egon, as in oso nekatuta nago, I am very tired.",
       "example": {
         "basque": "Oso nekatuta nago gaur.",
         "english": "I am very tired today."
@@ -10759,7 +10759,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "EE (h is silent)",
-      "notes": "Hi is the intimate you (hika), used with close friends and siblings in some regions and families, and it takes its own verb forms: hi haiz = you are. Usage varies widely and can feel too familiar if misjudged, so learners should default to zu.",
+      "notes": "Hi is the intimate you, called hika, used between close friends and siblings in some regions and families. It takes its own verb forms, as in hi haiz, you are. With anyone else it can sound too personal or even rude, so stay with zu.",
       "example": {
         "basque": "Hi Jon haiz.",
         "english": "You are Jon."
@@ -10863,7 +10863,7 @@
       "cefr": "A1",
       "topic": "family",
       "pronunciation": "BEH-reh",
-      "notes": "Bere is his, her or its. Basque does not mark he or she, so one word serves for all three.",
+      "notes": "Bere is his, her, or its. Basque does not mark he or she, so one word serves for all three. In standard Basque bere means his or her own, pointing back to whoever the sentence is about, and haren is the word for someone else's. In Gipuzkoa and Bizkaia many people say bere for both, as in the example. Standard Basque says haren izena Mikel da.",
       "example": {
         "basque": "Bere izena Mikel da.",
         "english": "His name is Mikel."
@@ -10902,7 +10902,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "SOOK",
-      "notes": "Zuk is zu plus -k, for when you are the one acting: zuk kafea edan duzu. Zu zara keeps the bare zu, because being something is not doing something to it.",
+      "notes": "Zuk is zu plus -k, for when you are the one acting, as in zuk kafea edan duzu. Zu zara keeps the bare zu, because being something is not doing something to it.",
       "example": {
         "basque": "Zuk kafea edan duzu.",
         "english": "You have drunk the coffee."
@@ -10915,7 +10915,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "ARK (h is silent)",
-      "notes": "Hark is the doing form of hura, and like hura it covers he, she and it alike. Hura nire ama da keeps the bare form; hark ura edan du takes the -k.",
+      "notes": "Hark is the doing form of hura, and like hura it covers he, she, and it alike. Hura nire ama da keeps the bare form; hark ura edan du takes the -k.",
       "example": {
         "basque": "Hark ura edan du.",
         "english": "She has drunk the water."
@@ -10928,7 +10928,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "GOOK",
-      "notes": "Guk is gu plus -k. Zuek and haiek stay as they are, so of the six pronouns only four ever show the -k.",
+      "notes": "Guk is gu plus -k. Zuek and haiek stay as they are, so they look the same either way.",
       "example": {
         "basque": "Guk ogia jan dugu.",
         "english": "We have eaten the bread."
@@ -10941,7 +10941,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "DOOT",
-      "notes": "Dut is the have-verb: liburu bat dut is I have a book. It is also the form that carries who acted, so behind a participle it gives nik ogia jan dut, I have eaten the bread. Five more forms fill out the set, one for each person.",
+      "notes": "Dut is the have-verb, so liburu bat dut is I have a book. It is also the form that carries who acted, so behind a participle it gives nik ogia jan dut, I have eaten the bread. Five more forms fill out the set, one for each person.",
       "example": {
         "basque": "Etxe bat dut.",
         "english": "I have a house."
@@ -10967,7 +10967,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "DOO",
-      "notes": "Du is the bare form, with no ending at all, and it covers he, she and it alike. It is the one you will meet most, because so many sentences are about a third person or a thing.",
+      "notes": "Du is the bare form, with no ending at all, and it covers he, she, and it alike.",
       "example": {
         "basque": "Anek etxe bat du.",
         "english": "Ane has a house."
@@ -10980,7 +10980,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "DOO-goo",
-      "notes": "Dugu is du plus -gu, and the -gu is gu itself, barely changed. Guk euskara ikasi dugu, we have learned Basque.",
+      "notes": "Dugu is du plus -gu, and the -gu is gu itself. Guk euskara ikasi dugu, we have learned Basque.",
       "example": {
         "basque": "Guk kafea dugu.",
         "english": "We have the coffee."
@@ -10993,7 +10993,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "doo-SOO-eh",
-      "notes": "Duzue is du plus -zue, which sits next to zuek the way -zu sits next to zu. Zuek stays as it is in front of it, since it never takes the -k.",
+      "notes": "Duzue is du plus -zue, which sits next to zuek the way -zu sits next to zu. Zuek looks the same in front of it, because it already ends in -k.",
       "example": {
         "basque": "Zuek etxe bat duzue.",
         "english": "You all have a house."
@@ -11019,10 +11019,10 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "ES NIGHS",
-      "notes": "Ez naiz is the negative of naiz. Ez always comes first, and with izan and egon there is nothing else to move: ez naiz, ez nago.",
+      "notes": "Ez naiz is the negative of naiz. Ez and the verb move up together to the front, so medikua naiz becomes ez naiz medikua.",
       "example": {
-        "basque": "Ez naiz nekatuta.",
-        "english": "I am not tired."
+        "basque": "Ez naiz medikua.",
+        "english": "I am not a doctor."
       }
     },
     {
@@ -11032,7 +11032,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "ES DAH",
-      "notes": "Ez da is the negative of da, and it is the negative you will hear most, since da itself is the form you meet most.",
+      "notes": "Ez da is the negative of da.",
       "example": {
         "basque": "Ez da nire ama.",
         "english": "She is not my mother."
@@ -11086,7 +11086,7 @@
       "topic": "greetings",
       "pronunciation": "EE-nor es",
       "mcOnly": true,
-      "notes": "Inor ez is nobody and it behaves like ezer ez: the verb in the sentence keeps its own ez too.",
+      "notes": "Inor ez is nobody. Like ezer ez, nothing, it is a whole answer on its own. Inside a sentence the verb keeps its own ez too.",
       "example": {
         "basque": "Nor dago etxean? Inor ez.",
         "english": "Who is at home? Nobody."
@@ -11121,7 +11121,7 @@
     {
       "id": "etxera",
       "basque": "Etxera",
-      "english": "To home / Homewards",
+      "english": "Home (going home) / To the house",
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "eh-CHEH-rah",
@@ -11138,7 +11138,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "eh-CHEH-ahn",
-      "notes": "Etxean is etxe with the ending for being somewhere. Etxean nago is I am at home, and it takes egon rather than izan, because being somewhere is a passing state.",
+      "notes": "Etxean is etxe with the ending for being somewhere. Etxean nago is I am at home, and it takes egon rather than izan, because a place always takes egon.",
       "example": {
         "basque": "Etxean nago.",
         "english": "I am at home."
@@ -11151,7 +11151,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "eh-MEN-deek (h is silent)",
-      "notes": "Hemendik is hemen plus -tik, and it is regular. Handik is the same thing built on han, from there.",
+      "notes": "Hemendik is hemen plus -tik, and it is regular. Handik is the same thing built on han, from there. In the example, gertu, near, takes the from ending, so near here is hemendik gertu.",
       "example": {
         "basque": "Hemendik gertu dago.",
         "english": "It is near here."
@@ -11281,7 +11281,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "SAH-rah",
-      "notes": "Zara is the form of izan for zu, you. It looks like a plural because zu was once the plural you, and the verb kept the older shape. Nongoa zara asks where you are from. For where you are standing at this moment, egon takes over with zaude.",
+      "notes": "Zara is the form of izan for zu, you. Its shape comes from the time when zu was plural. Nongoa zara asks where you are from. For where you are standing at this moment, egon takes over with zaude.",
       "example": {
         "basque": "Miren zara?",
         "english": "Are you Miren?"
@@ -11342,7 +11342,7 @@
     {
       "id": "nago",
       "basque": "Nago",
-      "english": "I am (right now)",
+      "english": "I am (where or how)",
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "NAH-goh",
@@ -11355,7 +11355,7 @@
     {
       "id": "zaude",
       "basque": "Zaude",
-      "english": "You are (right now)",
+      "english": "You are (where or how)",
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "SOW-deh",
@@ -11368,7 +11368,7 @@
     {
       "id": "dago",
       "basque": "Dago",
-      "english": "He / She / It is (right now)",
+      "english": "He / She / It is (where or how)",
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "DAH-goh",
@@ -11381,7 +11381,7 @@
     {
       "id": "gaude",
       "basque": "Gaude",
-      "english": "We are (right now)",
+      "english": "We are (where or how)",
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "GOW-deh",
@@ -11394,7 +11394,7 @@
     {
       "id": "zaudete",
       "basque": "Zaudete",
-      "english": "You all are (right now)",
+      "english": "You all are (where or how)",
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "sow-DEH-teh",
@@ -11407,7 +11407,7 @@
     {
       "id": "daude",
       "basque": "Daude",
-      "english": "They are (right now)",
+      "english": "They are (where or how)",
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "DOW-deh",
@@ -11514,8 +11514,8 @@
       "english": "But",
       "cefr": "A1",
       "topic": "greetings",
-      "pronunciation": "BAH-nyah",
-      "notes": "Baina means but, and in many areas the n after the i is palatalized, so it sounds like ba-nya. Do not mix it up with baino, the than of comparisons: hau hori baino handiagoa da = this is bigger than that.",
+      "pronunciation": "BAI-nah (in many areas BAH-nyah)",
+      "notes": "Baina means but. In many areas the n after the i is palatalized, so it sounds like ba-nya. Do not mix it up with baino, than, as in hau hori baino handiagoa da, this is bigger than that.",
       "example": {
         "basque": "Ni Ane naiz, baina hura Miren da.",
         "english": "I am Ane, but she is Miren."
@@ -11687,7 +11687,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "GEH-roh AR-teh",
-      "notes": "Gero (later) + arte (until): literally until later, the everyday see you later. Kids love the rhyming reply Gero arte, Bonaparte, the Basque cousin of see you later, alligator.",
+      "notes": "Gero arte is gero, later, plus arte, until, so it is literally until later. It is the everyday see you later.",
       "example": {
         "basque": "Gero arte, Ane!",
         "english": "See you later, Ane!"
@@ -13018,7 +13018,7 @@
       "cefr": "A1",
       "topic": "city",
       "pronunciation": "tah-BER-nah",
-      "notes": "Taberna: a bar. Denda is a store you buy from; a taberna is where you stand and eat.",
+      "notes": "Taberna is a bar. In the Basque Country it is also where you eat pintxos.",
       "example": {
         "basque": "Taberna txikia da.",
         "english": "The bar is small."
@@ -13031,10 +13031,10 @@
       "cefr": "A1",
       "topic": "city",
       "pronunciation": "oh-keen-DEH-ghee-ah",
-      "notes": "Okindegia: bakery. Okin (baker) + -tegi (place for), the same ending as liburutegia and ardandegia.",
+      "notes": "Okindegia is a bakery. It is okin, baker, plus -tegi, the place for something, the same ending as in liburutegia.",
       "example": {
-        "basque": "Okindegia kalean dago.",
-        "english": "The bakery is on the street."
+        "basque": "Okindegia kale honetan dago.",
+        "english": "The bakery is on this street."
       }
     },
     {
@@ -13057,9 +13057,9 @@
       "cefr": "A1",
       "topic": "city",
       "pronunciation": "seh-mah-FOH-roh-ah",
-      "notes": "Semaforoa: traffic light. A loanword, used everywhere in the Basque Country.",
+      "notes": "Semaforoa is a traffic light, a loanword used across the Basque Country.",
       "example": {
-        "basque": "Semaforoa gorria da.",
+        "basque": "Semaforoa gorri dago.",
         "english": "The traffic light is red."
       }
     },
@@ -13070,7 +13070,7 @@
       "cefr": "A1",
       "topic": "city",
       "pronunciation": "gah-soh-leen-DEH-ghee-ah",
-      "notes": "Gasolindegia: gas station. The -tegi ending again, the place where something is kept.",
+      "notes": "Gasolindegia is a gas station. It has the -tegi ending, written -degi after n, which marks the place for something.",
       "example": {
         "basque": "Gasolindegia hemen dago.",
         "english": "The gas station is here."
@@ -14196,7 +14196,7 @@
               "milk."
             ]
           ],
-          "tr": "Bread, cheese and milk."
+          "tr": "Bread, cheese, and milk."
         },
         {
           "w": [
@@ -14726,7 +14726,7 @@
               "steak."
             ]
           ],
-          "tr": "Fish, chicken or steak."
+          "tr": "Fish, chicken, or steak."
         },
         {
           "w": [
@@ -15122,7 +15122,7 @@
               "are."
             ]
           ],
-          "tr": "Music, dancing and laughter are heard."
+          "tr": "Music, dancing, and laughter are heard."
         },
         {
           "w": [
