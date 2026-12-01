@@ -2065,7 +2065,11 @@ function HomeScreen(props){
   React.useEffect(function(){
     var row=chipsRef.current;if(!row)return;
     var chip=row.querySelector('[data-topic="'+topic+'"]');if(!chip)return;
-    var left=chip.offsetLeft-(row.clientWidth-chip.offsetWidth)/2;
+    // Measured against the row itself. offsetLeft is measured from the page
+    // body here, so on a wide screen (iPad, Mac), where the column is
+    // centered, it pushed the selected chip out of view.
+    var rr=row.getBoundingClientRect(),cr=chip.getBoundingClientRect();
+    var left=row.scrollLeft+(cr.left-rr.left)-(row.clientWidth-cr.width)/2;
     row.scrollTo({left:Math.max(0,left),behavior:"smooth"});
   },[topic]);
   var topicCounts=useMemo(function(){var o={};var allPool=getPool(VOCABULARY,lvl,"all",cumul,isPro);o.all=allPool.length;for(var i=0;i<TOPICS.length;i++){var t=TOPICS[i];if(t.key==="all")continue;var p=getPool(VOCABULARY,lvl,t.key,cumul,isPro);o[t.key]=p.length;}return o;},[lvl,cumul,isPro,_VOCAB.length,vocabVersion]);
