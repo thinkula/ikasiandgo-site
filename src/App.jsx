@@ -1757,7 +1757,7 @@ function App(){
   var _sDay=useState(0);var dayTick=_sDay[0];var setDayTick=_sDay[1];
   var _s18=useState(null);var freezeUntil=_s18[0];var setFreezeUntil=_s18[1];var streakFrozen=!!(freezeUntil&&new Date()<freezeUntil);
   var _s19=useState(null);var lastOpened=_s19[0];var setLastOpened=_s19[1];
-  var _s20=useState("$19.99");var rcPrice=_s20[0];var setRcPrice=_s20[1];var rcPkg=useRef(null);
+  var _s20=useState("$24.99");var rcPrice=_s20[0];var setRcPrice=_s20[1];var rcPkg=useRef(null);
   // The plan on sale ("annual" or "lifetime"), read from the store's package.
   // In the browser preview, localStorage dev_plan=lifetime shows the other one.
   var _s20b=useState(function(){try{if(!isNativeApp()&&localStorage.getItem("dev_plan")==="lifetime")return "lifetime";}catch(e){}return "annual";});var rcPlan=_s20b[0];var setRcPlan=_s20b[1];
@@ -3108,7 +3108,7 @@ function PaywallScreen(props){
   var onSubscribe=props.onSubscribe,onContinueFree=props.onContinueFree,onStart=props.onStart,onTrial=props.onTrial,trialAvailable=props.trialAvailable,trialDays=props.trialDays||7;
   var VOCABULARY=_VOCAB;
   var vocabCount=props.vocabCount||VOCABULARY.length;
-  var price=props.price||"$19.99";
+  var price=props.price||"$24.99";
   // "annual" is a yearly subscription, "lifetime" the one-time unlock. The
   // screen says what is true of the plan the store handed over.
   var annual=props.plan!=="lifetime";
