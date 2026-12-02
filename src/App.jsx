@@ -176,7 +176,7 @@ var STORE=(function(){
 // Load mute preference at startup (after storage polyfill is guaranteed)
 try{STORE.get("sfx_on").then(function(r){if(r&&r.value==="0")_SFX_ON=false;}).catch(function(){});}catch(e){}
 const STYLE=document.createElement("style");STYLE.textContent=":root{--sat:env(safe-area-inset-top,44px);--shell:420px;--shell-wide:480px;--bleed-ofs:0px;}@media (min-width:768px){:root{--shell:620px;--shell-wide:620px;--bleed-ofs:calc(50vw - 50%);}}html,body{overflow-x:hidden;}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url('fonts/Nunito.woff2') format('woff2');}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}body{margin:0;background:#F6F6F6;font-family:Nunito,-apple-system,BlinkMacSystemFont,'SF Pro Rounded',sans-serif;}input,textarea{font-size:16px!important;}@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}@keyframes popIn{0%{transform:scale(0.5);opacity:0;}70%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}@keyframes slideUp{0%{transform:translateY(12px);opacity:0;}100%{transform:translateY(0);opacity:1;}}@keyframes fadeIn{0%{opacity:0;transform:translateY(6px);}100%{opacity:1;transform:translateY(0);}}button:active{transform:scale(0.97)!important;opacity:0.9!important;}@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}@keyframes cardIn{from{opacity:0;transform:scale(0.85) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes waitingPulse{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,0.4)}50%{box-shadow:0 0 0 6px rgba(249,115,22,0)}}@keyframes waitingDot{0%,100%{opacity:1}50%{opacity:0.3}}@keyframes correctPop{0%{transform:scale(0.7);opacity:0}50%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}@keyframes badgeBounce{0%{transform:scale(0) rotate(-12deg);opacity:0}60%{transform:scale(1.2) rotate(4deg)}100%{transform:scale(1) rotate(0);opacity:1}}@keyframes correctGlow{0%{box-shadow:0 0 0 0 rgba(25,168,90,0)}40%{box-shadow:0 0 0 5px rgba(25,168,90,0.18)}100%{box-shadow:0 0 0 0 rgba(25,168,90,0)}}@keyframes wrongGlow{0%{box-shadow:0 0 0 0 rgba(239,68,68,0)}40%{box-shadow:0 0 0 5px rgba(239,68,68,0.18)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}@keyframes streakPop{0%{transform:scale(0) translateY(8px);opacity:0}55%{transform:scale(1.25) translateY(0)}100%{transform:scale(1);opacity:1}}.hit44::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);}.hit44{position:relative;}.hscroll{scrollbar-width:none;-ms-overflow-style:none;}.hscroll::-webkit-scrollbar{display:none;height:0;width:0;}@keyframes riseSoft{0%{transform:translateY(8px);opacity:0}100%{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}}@keyframes risePop{0%{transform:translateY(14px) scale(0.9);opacity:0}60%{transform:translateY(-3px) scale(1.04)}100%{transform:translateY(0) scale(1);opacity:1}}@keyframes sparkle{0%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1.3) rotate(180deg);opacity:1}100%{transform:scale(0) rotate(360deg);opacity:0}}@keyframes lauburuArm{0%{opacity:0;transform:rotate(-115deg) scale(0.28)}55%{opacity:1}100%{opacity:1;transform:rotate(0deg) scale(1)}}";var VP=document.querySelector('meta[name=viewport]');if(VP)VP.content="width=device-width,initial-scale=1,viewport-fit=cover";else{var VM=document.createElement("meta");VM.name="viewport";VM.content="width=device-width,initial-scale=1,viewport-fit=cover";document.head.appendChild(VM);};document.head.appendChild(STYLE);
-const VERSION="1.10.0";
+const VERSION="1.11.0";
 // RevenueCat: paste the PUBLIC Apple API key (starts with appl_) from
 // app.revenuecat.com > API Keys. Purchases stay disabled until it is set.
 const RC_API_KEY="appl_gAmUbsXTredgwvqVHdxvTPdnlCW";
@@ -193,6 +193,31 @@ function rcHasPro(ci){
   if(e&&e[RC_ENTITLEMENT])return true;
   var ids=ci.allPurchasedProductIdentifiers;
   return !!(ids&&ids.indexOf&&ids.indexOf(RC_PRODUCT_ID)!==-1);
+}
+// Which kind of Pro a customer has. A lifetime purchase is permanent and is
+// never taken away. A subscription lasts while its entitlement is active.
+function rcProKind(ci){
+  if(!ci)return null;
+  var ids=ci.allPurchasedProductIdentifiers;
+  if(ids&&ids.indexOf&&ids.indexOf(RC_PRODUCT_ID)!==-1)return "lifetime";
+  var e=ci.entitlements&&ci.entitlements.active;
+  if(e&&e[RC_ENTITLEMENT])return "sub";
+  return null;
+}
+// The package to sell. The yearly subscription when the offering has one,
+// otherwise the lifetime unlock, otherwise whatever the offering holds. The
+// purchase screen draws itself from the package it is given, so the product on
+// sale is set in RevenueCat and App Store Connect, not in this file.
+function rcPickPackage(offs){
+  var c=offs&&offs.current;if(!c)return null;
+  return c.annual||c.lifetime||(c.availablePackages&&c.availablePackages[0])||null;
+}
+function rcPlanOf(pkg){
+  if(!pkg)return null;
+  var pr=pkg.product||{};
+  if(pkg.packageType==="LIFETIME"||pr.identifier===RC_PRODUCT_ID)return "lifetime";
+  if(pkg.packageType==="ANNUAL"||pr.subscriptionPeriod==="P1Y")return "annual";
+  return pr.productCategory==="SUBSCRIPTION"||pr.subscriptionPeriod?"annual":"lifetime";
 }
 function isNativeApp(){try{return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());}catch(e){return false;}}
 function rcReady(){return isNativeApp()&&RC_API_KEY.indexOf("REPLACE")===-1;}
@@ -1732,7 +1757,13 @@ function App(){
   var _sDay=useState(0);var dayTick=_sDay[0];var setDayTick=_sDay[1];
   var _s18=useState(null);var freezeUntil=_s18[0];var setFreezeUntil=_s18[1];var streakFrozen=!!(freezeUntil&&new Date()<freezeUntil);
   var _s19=useState(null);var lastOpened=_s19[0];var setLastOpened=_s19[1];
-  var _s20=useState("$12.99");var rcPrice=_s20[0];var setRcPrice=_s20[1];var rcPkg=useRef(null);
+  var _s20=useState("$19.99");var rcPrice=_s20[0];var setRcPrice=_s20[1];var rcPkg=useRef(null);
+  // The plan on sale ("annual" or "lifetime"), read from the store's package.
+  // In the browser preview, localStorage dev_plan=lifetime shows the other one.
+  var _s20b=useState(function(){try{if(!isNativeApp()&&localStorage.getItem("dev_plan")==="lifetime")return "lifetime";}catch(e){}return "annual";});var rcPlan=_s20b[0];var setRcPlan=_s20b[1];
+  // How Pro was obtained, "lifetime" or "sub". Empty for anyone who had Pro
+  // before subscriptions existed, which can only mean lifetime.
+  var _s20c=useState("");var proKind=_s20c[0];var setProKind=_s20c[1];
   var VOCABULARY=_VOCAB;
   var WC=_WC;
   var isTrialActive=trialUntil&&new Date()<trialUntil;
@@ -1761,6 +1792,7 @@ function App(){
   useEffect(function(){async function load(){try{var rs=await Promise.all([STORE.get("streak_data"),STORE.get("srs_data"),STORE.get("streak_freeze")]);var fz=readFreeze(rs[2]&&rs[2].value);setFreezeUntil(fz);if(!fz&&rs[2]&&rs[2].value)STORE.set("streak_freeze","").catch(function(){});if(rs[0]&&rs[0].value){var d=JSON.parse(rs[0].value);setStreak(streakAlive(d.lastDay,fz)?(d.streak||0):0);setLongest(d.longest||0);setTotalSess(d.totalSessions||0);}if(rs[1]&&rs[1].value){try{var parsed=JSON.parse(rs[1].value);if(typeof parsed==="object"&&parsed!==null)setSrsData(parsed);}catch(e){console.warn("SRS data corrupted, resetting");}}
         try{var ph=await STORE.get("session_history");if(ph&&ph.value){var hist=JSON.parse(ph.value);setSessionHistory(hist);}}catch(e){}
         try{var pr=await STORE.get("pro_status");if(pr&&pr.value==="1")setIsPro(true);}catch(e){}
+        var storedKind="";try{var pk=await STORE.get("pro_kind");if(pk&&pk.value){storedKind=pk.value;setProKind(pk.value);}}catch(e){}
         try{var dg=await STORE.get("daily_goal");if(dg&&dg.value)setDailyGoal(parseInt(dg.value)||10);}catch(e){}
         try{var lo=await STORE.get("last_opened");var today2=localDay();setLastOpened(lo&&lo.value?lo.value:null);STORE.set("last_opened",today2).catch(function(){});}catch(e){}
         try{var tcm=await STORE.get("today_count_migrated");if(!tcm||!tcm.value){var ldy=localDay(),udy=new Date().toISOString().slice(0,10);if(udy>ldy){var uv=await STORE.get("today_count_"+udy);if(uv&&uv.value&&parseInt(uv.value)>0){var lv0=await STORE.get("today_count_"+ldy);await STORE.set("today_count_"+ldy,String((parseInt(uv.value)||0)+(parseInt(lv0&&lv0.value)||0)));await STORE.set("today_count_"+udy,"0");}}await STORE.set("today_count_migrated","1");}}catch(e){}
@@ -1784,10 +1816,18 @@ function App(){
           try{
             await Purchases.configure({apiKey:RC_API_KEY});
             var ci=await Purchases.getCustomerInfo();
-            if(ci&&rcHasPro(ci.customerInfo)){setIsPro(true);STORE.set("pro_status","1").catch(function(){});}
+            if(ci&&ci.customerInfo){
+              var kind=rcProKind(ci.customerInfo);
+              if(kind){setIsPro(true);setProKind(kind);STORE.set("pro_status","1").catch(function(){});STORE.set("pro_kind",kind).catch(function(){});}
+              // The store answered and there is no Pro. Only a subscription can
+              // end, so only a subscriber goes back to free. A lifetime buyer,
+              // or anyone who had Pro before subscriptions existed (no kind
+              // stored), keeps it whatever the store says.
+              else if(storedKind==="sub"){setIsPro(false);setProKind("");STORE.set("pro_status","").catch(function(){});STORE.set("pro_kind","").catch(function(){});}
+            }
             var offs=await Purchases.getOfferings();
-            var pkg=offs&&offs.current&&(offs.current.lifetime||(offs.current.availablePackages&&offs.current.availablePackages[0])||null);
-            if(pkg){rcPkg.current=pkg;if(pkg.product&&pkg.product.priceString)setRcPrice(pkg.product.priceString);}
+            var pkg=rcPickPackage(offs);
+            if(pkg){rcPkg.current=pkg;setRcPlan(rcPlanOf(pkg)||"annual");if(pkg.product&&pkg.product.priceString)setRcPrice(pkg.product.priceString);}
           }catch(e){}
         })();
       }load();},[]);
@@ -1824,19 +1864,19 @@ function App(){
     };
   },[]);
   function armStreakFreeze(){var until=freezeEnd();setFreezeUntil(until);STORE.set("streak_freeze",JSON.stringify({until:until.toISOString()})).catch(function(){});}
-  function grantPro(){setIsPro(true);STORE.set("pro_status","1").catch(function(){});setTrialUntil(null);STORE.set("trial_until","").catch(function(){});}
+  function grantPro(kind){setIsPro(true);STORE.set("pro_status","1").catch(function(){});if(kind){setProKind(kind);STORE.set("pro_kind",kind).catch(function(){});}setTrialUntil(null);STORE.set("trial_until","").catch(function(){});}
   async function doPurchase(after){
     if(!rcReady()){alert("Purchases are not available in this build.");return;}
     try{
       var pkg=rcPkg.current;
-      if(!pkg){var offs=await Purchases.getOfferings();pkg=offs&&offs.current&&(offs.current.lifetime||(offs.current.availablePackages&&offs.current.availablePackages[0])||null);rcPkg.current=pkg;}
+      if(!pkg){var offs=await Purchases.getOfferings();pkg=rcPickPackage(offs);rcPkg.current=pkg;if(pkg){setRcPlan(rcPlanOf(pkg)||"annual");if(pkg.product&&pkg.product.priceString)setRcPrice(pkg.product.priceString);}}
       if(!pkg){alert("The store is not available right now. Please try again in a moment.");return;}
       // purchasePackage rejects on user-cancel/failure and resolves only on a
       // completed purchase, so a resolve means success. Grant immediately rather
       // than gating on the entitlement showing up in this response, which
       // sandbox and just-configured entitlements can delay.
       await Purchases.purchasePackage({aPackage:pkg});
-      haptic("success");grantPro();if(after)after();
+      haptic("success");grantPro(rcPlanOf(pkg)==="lifetime"?"lifetime":"sub");if(after)after();
     }catch(e){
       var cancelled=(e&&e.userCancelled)||String(e&&e.message||"").toLowerCase().indexOf("cancel")!==-1;
       if(!cancelled)alert("Purchase failed. You have not been charged."+(e&&e.message?" ("+e.message+")":""));
@@ -1846,7 +1886,7 @@ function App(){
     if(!rcReady()){alert("Restore is not available in this build.");return;}
     try{
       var res=await Purchases.restorePurchases();
-      if(res&&rcHasPro(res.customerInfo)){haptic("success");grantPro();setScreen("home");setToast("restored");setTimeout(function(){setToast(null);},3000);}
+      if(res&&rcHasPro(res.customerInfo)){haptic("success");grantPro(rcProKind(res.customerInfo)||"lifetime");setScreen("home");setToast("restored");setTimeout(function(){setToast(null);},3000);}
       else alert("No previous purchase was found for this Apple ID.");
     }catch(e){alert("Restore failed."+(e&&e.message?" ("+e.message+")":""));}
   }
@@ -1994,6 +2034,7 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
     onSubscribe={doRestore}
     onContinueFree={function(){setScreen("home");}}
     price={rcPrice}
+    plan={rcPlan}
     freeCount={VOCABULARY.filter(isFreeWord).length}
     onStart={function(){doPurchase(function(){if(cfg){var qs=buildSession(VOCABULARY,cfg.cefr,cfg.topic,cfg.cumulative,20,[],srsData,true);if(qs.length){beginQuiz();setMistakesRound(false);setQuizOrigin(null);setCustomQuizWords(null);setQs(qs);setResults([]);setScreen("quiz");return;}}setScreen("home");});}}
   />}
@@ -2007,7 +2048,7 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
     {screen==="arbola"&&<ArbolaScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){setScreen("paywall");}}/>}
     {screen==="browse"&&<BrowseScreen isPro={isProOrTrial} srsData={srsData} initialWord={browseWord} onBack={function(){_BROWSE_KEEP=null;setBrowseWord(null);setScreen("home");}} onUpgrade={function(){setScreen("paywall");}} onQuiz={function(words){setBrowseWord(null);startCustomQuiz(words,"browse");}}/>}
     {screen==="story"&&<StoryScreen isPro={isProOrTrial} onBack={function(){setScreen("home");}} onUpgrade={function(){setScreen("paywall");}}/>}
-    {screen==="menu"&&<MenuScreen onBack={function(){setScreen("home");}} onFeedback={function(){setScreen("feedback");}} onReplayIntro={function(){setScreen("home");setShowOnb(true);}}/>}
+    {screen==="menu"&&<MenuScreen proKind={isPro?proKind:""} onBack={function(){setScreen("home");}} onFeedback={function(){setScreen("feedback");}} onReplayIntro={function(){setScreen("home");setShowOnb(true);}}/>}
     {screen==="feedback"&&<FeedbackScreen onBack={function(){setScreen("menu");}}/>}
     {screen==="progress"&&<ProgressScreen onBack={function(){setScreen("home");}} srsData={srsData} srsStats={srsStats} streak={streak} longest={longest} totalSessions={totalSess} isPro={isProOrTrial} vocabVersion={vocabVersion}/>}
     {screen==="learn"&&<LearnScreen isPro={isProOrTrial} onUpgrade={function(){setScreen("paywall");}} onBack={function(){setScreen("home");}} onPractice={function(wordIds,lessonId){
@@ -3067,7 +3108,10 @@ function PaywallScreen(props){
   var onSubscribe=props.onSubscribe,onContinueFree=props.onContinueFree,onStart=props.onStart,onTrial=props.onTrial,trialAvailable=props.trialAvailable,trialDays=props.trialDays||7;
   var VOCABULARY=_VOCAB;
   var vocabCount=props.vocabCount||VOCABULARY.length;
-  var price=props.price||"$12.99";
+  var price=props.price||"$19.99";
+  // "annual" is a yearly subscription, "lifetime" the one-time unlock. The
+  // screen says what is true of the plan the store handed over.
+  var annual=props.plan!=="lifetime";
   var freeCount=props.freeCount||VOCABULARY.filter(isFreeWord).length;
   // Every number here is counted, never typed. A hardcoded word count goes stale
   // the moment vocabulary.json arrives over the air, with no release to catch it,
@@ -3103,19 +3147,19 @@ function PaywallScreen(props){
       </div>
       <div style={{flex:1,padding:"4px 20px calc(40px + env(safe-area-inset-bottom, 0px))",overflowY:"auto"}}>
 
-        {/* ── Single lifetime price ── */}
+        {/* ── The one price ── */}
         <div style={{backgroundColor:"#fff",borderRadius:18,border:"2px solid #19A85A",boxShadow:"0 0 0 3px rgba(25,168,90,0.15)",padding:"18px 16px",margin:"12px 0 14px",textAlign:"center",position:"relative"}}>
-          <span style={{position:"absolute",top:-9,left:"50%",transform:"translateX(-50%)",fontSize:10,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"2px 10px",borderRadius:20,whiteSpace:"nowrap",letterSpacing:0.3}}>⭐ LIFETIME</span>
+          <span style={{position:"absolute",top:-9,left:"50%",transform:"translateX(-50%)",fontSize:10,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"2px 10px",borderRadius:20,whiteSpace:"nowrap",letterSpacing:0.3}}>{annual?"⭐ YEARLY":"⭐ LIFETIME"}</span>
           <p style={{margin:"4px 0 1px",fontSize:34,fontWeight:900,color:"#19A85A"}}>{price}</p>
-          <p style={{margin:0,fontSize:12,color:"#8E8E93",fontWeight:700}}>one-time purchase</p>
+          <p style={{margin:0,fontSize:12,color:"#8E8E93",fontWeight:700}}>{annual?"per year":"one-time purchase"}</p>
         </div>
 
-        {/* ── Lifetime callout ── */}
+        {/* ── What the price buys, and for how long ── */}
         <div style={{backgroundColor:"#FFF7ED",borderRadius:14,padding:"12px 14px",marginBottom:16,border:"1.5px solid #FED7AA",display:"flex",gap:10,alignItems:"center"}}>
           <span style={{fontSize:20,flexShrink:0}}>⭐</span>
           <div>
-            <p style={{margin:"0 0 2px",fontSize:13,fontWeight:800,color:"#92400E"}}>Pay once, use forever</p>
-            <p style={{margin:0,fontSize:11,color:"#B45309",fontWeight:500}}>All future vocabulary updates included.</p>
+            <p style={{margin:"0 0 2px",fontSize:13,fontWeight:800,color:"#92400E"}}>{annual?"Ikasi Pro, one year":"Pay once, use forever"}</p>
+            <p style={{margin:0,fontSize:11,color:"#B45309",fontWeight:500,lineHeight:1.45}}>{annual?"Renews every year at "+price+" until you cancel. Cancel anytime in your Apple account settings.":"All future vocabulary updates included."}</p>
           </div>
         </div>
 
@@ -3138,8 +3182,11 @@ function PaywallScreen(props){
             Try Pro free for {trialDays} days
           </button>
         )}
+        {/* The trial is the app's own and never bills. Said outright, since it
+            sits beside a subscription and the two must not be confused. */}
+        {trialAvailable&&annual&&<p style={{textAlign:"center",fontSize:11,color:"#8E8E93",margin:"-2px 0 12px",lineHeight:1.45}}>The trial needs no payment and ends on its own. It does not start a subscription.</p>}
         <button style={{width:"100%",border:"none",borderRadius:18,padding:"17px",fontSize:17,fontWeight:900,color:"#fff",cursor:"pointer",backgroundColor:"#D97706",boxShadow:"0 5px 0 #92400E",fontFamily:"inherit",marginBottom:12}} onClick={onStart}>
-          {"Unlock Lifetime · "+price}
+          {annual?"Subscribe · "+price+" a year":"Unlock Lifetime · "+price}
         </button>
         <button style={{width:"100%",backgroundColor:"transparent",border:"none",color:"#8E8E93",fontSize:13,cursor:"pointer",fontFamily:"inherit",padding:"10px",fontWeight:500}} onClick={onContinueFree}>
           Continue with free A1 words
@@ -3148,7 +3195,7 @@ function PaywallScreen(props){
           Restore purchases
         </button>
         <p style={{textAlign:"center",fontSize:11,color:"#AEAEB2",margin:"8px 0 0",lineHeight:1.5}}>
-          {freeCount+" A1 words always free. One purchase unlocks the rest, forever."}
+          {annual?freeCount+" A1 words always free. Ikasi Pro unlocks the rest. Payment is charged to your Apple account, and the subscription renews unless canceled at least 24 hours before the year ends.":freeCount+" A1 words always free. One purchase unlocks the rest, forever."}
         </p>
         <div style={{display:"flex",justifyContent:"center",gap:16,marginTop:16}}>
           <a className="hit44" href="https://ikasiandgo.com/privacy" target="_blank" style={{fontSize:11,color:"#A1A1AA",textDecoration:"none",fontFamily:"inherit"}}>Privacy Policy</a>
@@ -9404,6 +9451,7 @@ function LearnScreen(props){
 // belong behind a settings icon, and the home screen gets its bottom back.
 function MenuScreen(props){
   var onBack=props.onBack,onFeedback=props.onFeedback,onReplayIntro=props.onReplayIntro;
+  var proKind=props.proKind;
   var _sfx=useState(getSfxOn());var sfxOn=_sfx[0];var setSfxOnState=_sfx[1];
   useEffect(function(){try{STORE.get("sfx_on").then(function(r){setSfxOnState(!(r&&r.value==="0"));}).catch(function(){});}catch(e){}},[]);
   function openUrl(u){try{window.open(u,"_blank");}catch(e){}}
@@ -9434,6 +9482,8 @@ function MenuScreen(props){
            badge={sfxOn?"On":"Off"}
            onClick={function(){var nv=!sfxOn;setSfxOnState(nv);setSfxOn(nv);if(nv)sfx("correct");}}/>
       <Row emoji={"\u2B50"} title="Rate this app" sub="Leave a rating on the App Store" onClick={function(){openUrl(APP_STORE_REVIEW_URL);}}/>
+      {/* Apple's own page. Only a subscriber has anything to manage there. */}
+      {proKind==="sub"&&<Row emoji={"\uD83D\uDCB3"} title="Manage subscription" sub="Change or cancel it in your Apple account" onClick={function(){openUrl("https://apps.apple.com/account/subscriptions");}}/>}
 
       <p style={{margin:"8px 0 0",fontSize:11,fontWeight:800,color:"#A1A1AA",letterSpacing:0.3,paddingLeft:4}}>ABOUT</p>
       <Row emoji={"\uD83C\uDF0D"} title="About this app and Basque" sub="The introduction, again" onClick={onReplayIntro}/>
