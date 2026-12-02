@@ -3130,6 +3130,9 @@ function PaywallScreen(props){
     {label:"Cumulative mode",sub:"Mix lower levels into any session"},
     {label:"Word Memory at every level",sub:"Spaced review for A2, B1, and B2 words too"},
   ];
+  // A subscriber gets whatever Pro gains while the subscription runs. The
+  // lifetime unlock makes its own, narrower promise in the callout above.
+  if(annual)features.unshift({label:"Everything new, as it arrives",sub:"New lessons, games, and features added while you subscribe"});
   return(
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",backgroundColor:"#F2F2F7",minHeight:"100vh",display:"flex",flexDirection:"column",animation:"fadeIn 0.2s ease"}}>
       <div style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingTop:36,paddingBottom:0,paddingLeft:"calc(var(--bleed-ofs) + 24px)",paddingRight:"calc(var(--bleed-ofs) + 24px)",textAlign:"center",flexShrink:0,position:"relative"}}>
