@@ -165,7 +165,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "OH-ghee-ah",
-      "notes": "Ogia = bread, the staple of Basque meals. Ogia eta gazta = bread and cheese is a classic combination. Okindegia = bakery.",
+      "notes": "Ogia is bread, the staple of Basque meals. Ogia eta gazta, bread and cheese, is a classic combination. Okindegia is a bakery.",
       "example": {
         "basque": "Ogia eta gazta, mesedez.",
         "english": "Bread and cheese, please."
@@ -217,7 +217,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "ar-RAI-nah",
-      "notes": "Arraina = fish. Bakailaoa (cod), legatza (hake) and bisigua (sea bream) are common on Basque tables. Basque cod fishermen were working Newfoundland waters in the 1500s.",
+      "notes": "Arraina is fish. Bakailaoa (cod), legatza (hake), and bisigua (sea bream) are common on Basque tables. Basque cod fishermen were working Newfoundland waters in the 1500s.",
       "example": {
         "basque": "Arraina freskoa da.",
         "english": "The fish is fresh."
@@ -309,7 +309,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "GAS-tah",
-      "notes": "Gazta = cheese. Gazta may be related to gatz (salt), though the etymology is uncertain. Idiazabal is the famous sheep's milk cheese from the Basque Country, often smoked and PDO protected. Gazta freskoa = fresh cheese. Gaztagintza = cheesemaking.",
+      "notes": "Gazta is cheese. It may be related to gatz, salt, though the etymology is uncertain. Idiazabal is the famous sheep's milk cheese from the Basque Country, often smoked and PDO protected. Gazta freskoa is fresh cheese, and gaztagintza is cheesemaking.",
       "example": {
         "basque": "Gazta ona da.",
         "english": "The cheese is good."
@@ -673,7 +673,7 @@
       "cefr": "A1",
       "topic": "colors",
       "pronunciation": "GOR-ree-ah",
-      "notes": "The colors here are shown with the article -a. Gorri = red, gorria = the red one.",
+      "notes": "The colors here are shown with the article -a. Gorri is red, and gorria is the red one.",
       "example": {
         "basque": "Sagarra gorria da.",
         "english": "The apple is red."
@@ -712,7 +712,7 @@
       "cefr": "A1",
       "topic": "colors",
       "pronunciation": "SOO-ree-ah",
-      "notes": "Figuratively, zuri can mean flattering or insincere: hitz zuriak = empty flattery.",
+      "notes": "Figuratively, zuri can mean flattering or insincere, as in hitz zuriak, empty flattery.",
       "example": {
         "basque": "Elurra zuria da.",
         "english": "The snow is white."
@@ -738,7 +738,7 @@
       "cefr": "A1",
       "topic": "colors",
       "pronunciation": "OH-ree-ah (h is silent)",
-      "notes": "Hori = yellow; horia = the yellow one. Watch the lookalike demonstrative hori (that, near you): liburu hori = that book, liburu horia = the yellow book.",
+      "notes": "Hori is yellow, and horia is the yellow one. Watch the lookalike demonstrative hori, that near you. Liburu hori is that book, and liburu horia is the yellow book.",
       "example": {
         "basque": "Sufrea horia da.",
         "english": "Sulfur is yellow."
@@ -777,7 +777,7 @@
       "cefr": "A1",
       "topic": "colors",
       "pronunciation": "ar-ROH-sah",
-      "notes": "Arrosa also means rose (the flower): the color is named after it. Arrosa bat = a rose.",
+      "notes": "Arrosa also means rose, the flower, and the color is named after it. Arrosa bat is a rose.",
       "example": {
         "basque": "Hori arrosa da.",
         "english": "That is pink."
@@ -1037,7 +1037,7 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "GOWR",
-      "notes": "Gaur goizean = this morning. Gaur arratsaldean = this afternoon.",
+      "notes": "Gaur goizean is this morning, and gaur arratsaldean is this afternoon.",
       "example": {
         "basque": "Gaur ala bihar?",
         "english": "Today or tomorrow?"
@@ -1050,7 +1050,7 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "BEE-ar",
-      "notes": "Do not confuse bihar (tomorrow) with behar (need): one vowel apart. Biharko = for tomorrow.",
+      "notes": "Do not confuse bihar, tomorrow, with behar, need. They are one vowel apart. Biharko is for tomorrow.",
       "example": {
         "basque": "Bihar, mesedez.",
         "english": "Tomorrow, please."
@@ -1076,7 +1076,7 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "OH-rine",
-      "notes": "Orain = now. Oraintxe = right now. Oraindik = still. Orain arte = until now.",
+      "notes": "Orain is now. Oraintxe is right now, oraindik is still, and orain arte is until now.",
       "example": {
         "basque": "Orain ala gero?",
         "english": "Now or later?"
@@ -1089,7 +1089,7 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "GEH-roh",
-      "notes": "Gero = later, then, or after. Gero eta gehiago = more and more. Eta gero? = And then? Gerora = afterwards. Lehenago = earlier. Geroago = later on. Gero arte! = See you later!",
+      "notes": "Gero is later, then, or after. Gero eta gehiago is more and more, gerora is afterwards, and geroago is later on. Lehenago is earlier. Eta gero? is \"And then?\" Gero arte! is \"See you later!\"",
       "example": {
         "basque": "Gero, mesedez.",
         "english": "Later, please."
@@ -1128,7 +1128,7 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "eh-GOON-ah",
-      "notes": "Eguna = the day. Egun = day (root). Egunero = every day. Eguneroko = daily. Egunsentia = dawn.",
+      "notes": "Eguna is the day, and egun is the root. Egunero is every day, eguneroko is daily, and egunsentia is dawn.",
       "example": {
         "basque": "Bi egun eta gau bat.",
         "english": "Two days and one night."
@@ -1141,7 +1141,7 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "GOW-ah",
-      "notes": "Gaua = the night. Gau = night (root). Gauean = at night. Gaueko = of the night. Gauerdia = midnight (night-half).",
+      "notes": "Gaua is the night, and gau is the root. Gauean is at night, and gaueko is of the night. Gauerdia is midnight, literally night-half.",
       "example": {
         "basque": "Gaua beltza da.",
         "english": "The night is black."
@@ -1154,7 +1154,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "EH-cheh-ah",
-      "notes": "Etxea = house or home. Many Basque surnames are really house names: Etxeberria just means the new house. Etxera = home (going home). Etxean = at home. Baserria = farmhouse.",
+      "notes": "Etxea is house or home. Many Basque surnames are really house names, and Etxeberria just means the new house. Etxera is home, as in going home, and etxean is at home. Baserria is a farmhouse.",
       "example": {
         "basque": "Etxea zuria da.",
         "english": "The house is white."
@@ -1167,7 +1167,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "KAH-leh-ah",
-      "notes": "Kalea = the street. Kale = street (root). Kalera = to the street. Kaletar = city-dweller. Bilbo (Bilbao)'s old town is full of narrow kaleak.",
+      "notes": "Kalea is the street, and kale is the root. Kalera is to the street, and kaletar is a city-dweller. The old town of Bilbo, Bilbao, is full of narrow kaleak.",
       "example": {
         "basque": "Hau kalea da.",
         "english": "This is the street."
@@ -1193,7 +1193,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "TREH-nah",
-      "notes": "Trena = train. From Spanish tren. Euskotren is the Basque regional train network. Trena gelditzen da = the train stops.",
+      "notes": "Trena is train, from Spanish tren. Euskotren is the Basque regional train network. Trena gelditzen da is \"The train stops.\"",
       "example": {
         "basque": "Trena ala autobusa?",
         "english": "Train or bus?"
@@ -1206,7 +1206,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "ow-toh-BOO-sah",
-      "notes": "Autobusa = bus. From Spanish autobús. Autobusera igo = to get on the bus.",
+      "notes": "Autobusa is bus, from Spanish autobús. Autobusera igo is to get on the bus.",
       "example": {
         "basque": "Non dago autobusa?",
         "english": "Where is the bus?"
@@ -3615,7 +3615,7 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "NOYS",
-      "notes": "Noiz? = When? Noiz etorriko zara? = When will you come? Noiz arte? = Until when? Noizbehinka = occasionally (when-once). Noizean behin = from time to time. Noiznahi = whenever.",
+      "notes": "Noiz? is when? Noiz etorriko zara? is \"When will you come?\" Noiz arte? is \"Until when?\" Noizbehinka is occasionally, literally when-once. Noizean behin is from time to time, and noiznahi is whenever.",
       "example": {
         "basque": "Noiz? Orain?",
         "english": "When? Now?"
@@ -3966,7 +3966,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "es-KER-rah",
-      "notes": "Left direction. Ezkerrera = to the left. Ezkerra also means left-wing in politics.",
+      "notes": "Ezkerra is left, the direction. Ezkerrera is to the left. Ezkerra also means left-wing in politics.",
       "example": {
         "basque": "Ezkerrera ala eskuinera?",
         "english": "To the left or to the right?"
@@ -3979,7 +3979,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "es-KWEE-nah",
-      "notes": "Right direction. Eskuinera = to the right. Eskuina also means right-wing in politics.",
+      "notes": "Eskuina is right, the direction. Eskuinera is to the right. Eskuina also means right-wing in politics.",
       "example": {
         "basque": "Eskuinera, mesedez.",
         "english": "To the right, please."
@@ -4306,7 +4306,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "KAH-feh-ah",
-      "notes": "Coffee. Kafesnea = coffee with milk. Ebakia = espresso cut with a little milk (Spanish cortado). Kafea hartu = to have a coffee.",
+      "notes": "Kafea is coffee. Kafesnea is coffee with milk, and ebakia is espresso cut with a little milk, the Spanish cortado. Kafea hartu is to have a coffee.",
       "example": {
         "basque": "Kafe bat, mesedez.",
         "english": "A coffee, please."
@@ -4345,7 +4345,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "FROO-tah",
-      "notes": "Fruit. Frutak = fruits (plural). The Basque Country is known for its apples (sagarrak) used to make sagardoa (cider).",
+      "notes": "Fruta is fruit, and frutak is the plural. The Basque Country is known for its apples, sagarrak, used to make sagardoa, cider.",
       "example": {
         "basque": "Fruta gorria da.",
         "english": "The fruit is red."
@@ -5324,7 +5324,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "ah-RAH-ghee-ah (h is silent)",
-      "notes": "Meat. Haragi = meat (root). Txuleta = steak (a Basque specialty). Txerri haragia = pork. Behi haragia = beef. Haragia erretzea = grilling meat. Txuleta is the main course at a sagardotegi (cider house).",
+      "notes": "Haragia is meat, and haragi is the root. Txerri haragia is pork, and behi haragia is beef. Txuleta is steak, a Basque specialty and the main course at a sagardotegi, a cider house. Haragia erretzea is grilling meat.",
       "example": {
         "basque": "Haragia ala arraina?",
         "english": "Meat or fish?"
@@ -5441,7 +5441,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "EH-dan",
-      "notes": "To drink. Zer edan nahi duzu? = What do you want to drink? Edaten ari naiz = I am drinking. Jan eta edan = eat and drink. Edaria = drink (noun). Edateko ura = drinking water.",
+      "notes": "Edan is to drink. Zer edan nahi duzu? is \"What do you want to drink?\" Edaten ari naiz is \"I am drinking.\" Jan eta edan is eat and drink, edaria is a drink, and edateko ura is drinking water.",
       "example": {
         "basque": "Ura edan, mesedez.",
         "english": "Drink water, please."
@@ -6585,7 +6585,7 @@
       "cefr": "A1",
       "topic": "colors",
       "pronunciation": "koh-LOH-reh-ah",
-      "notes": "Kolorea = color. Kolore = color (root). Zer kolore da? = What color is it? Koloretsu = colorful. Koloregabea = colorless. Koloretan = in color (vs black and white).",
+      "notes": "Kolorea is color, and kolore is the root. Zer kolore da? is \"What color is it?\" Koloretsu is colorful, koloregabea is colorless, and koloretan is in color, as opposed to black and white.",
       "example": {
         "basque": "Zer kolore da?",
         "english": "What color is it?"
@@ -7300,7 +7300,7 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "as-teh-BOO-roo-ah",
-      "notes": "Asteburua = weekend. Aste = week + burua = head/end. Literally week-end. Asteburuan = on the weekend. Asteburuko planak = weekend plans. Larunbata eta igandea = Saturday and Sunday.",
+      "notes": "Asteburua is weekend. It joins aste, week, and burua, head or end, so it is literally week-end. Asteburuan is on the weekend, and asteburuko planak is weekend plans. Larunbata eta igandea is Saturday and Sunday.",
       "example": {
         "basque": "Asteburu on!",
         "english": "Have a good weekend!"
@@ -7339,7 +7339,7 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "AS-teh-ah",
-      "notes": "Astea = week. Aste = week (root). Aste honetan = this week. Astero = every week. Astebete = one week (week-full). Asteburua = weekend (week-end). Astelehenean = on Monday. The word for week gives the first three day names: astelehena (Monday), asteartea (Tuesday), asteazkena (Wednesday).",
+      "notes": "Astea is week, and aste is the root. Aste honetan is this week, astero is every week, and astelehenean is on Monday. Astebete is one week, literally week-full, and asteburua is weekend, literally week-end. The word for week gives the first three day names, astelehena (Monday), asteartea (Tuesday), and asteazkena (Wednesday).",
       "example": {
         "basque": "Aste bat edo bi.",
         "english": "One week or two."
