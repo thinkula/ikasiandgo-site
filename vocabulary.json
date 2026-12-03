@@ -99,7 +99,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "SER MOH-doos",
-      "notes": "Zer moduz? is how are you?, literally in what manner? It is the everyday greeting after kaixo, and zer moduz zaude? is the fuller form. The answers run ondo, fine, primeran, great, and gaizki, badly.",
+      "notes": "Zer moduz? is \"How are you?\", literally \"In what manner?\" It is the everyday greeting after kaixo, and zer moduz zaude? is the fuller form. The answers run ondo, fine, primeran, great, and gaizki, badly.",
       "example": {
         "basque": "Kaixo! Zer moduz?",
         "english": "Hello! How are you?"
@@ -829,7 +829,7 @@
       "cefr": "A1",
       "topic": "nature",
       "pronunciation": "EH-oo-ree-ah",
-      "notes": "Euria egiten du is it is raining, literally it makes rain. The Basque coast is one of the rainiest parts of Spain. Its fine drizzle is zirimiri, a word Spanish borrowed as sirimiri or chirimiri.",
+      "notes": "Euria egiten du is \"It is raining\", literally \"It makes rain.\" The Basque coast is one of the rainiest parts of Spain. Its fine drizzle is zirimiri, a word Spanish borrowed as sirimiri or chirimiri.",
       "example": {
         "basque": "Euria egiten du.",
         "english": "It is raining."
@@ -868,7 +868,7 @@
       "cefr": "A1",
       "topic": "nature",
       "pronunciation": "eh-LOOR-rah",
-      "notes": "Elurra egiten du is it is snowing, literally it makes snow. The Pyrenees get heavy snow.",
+      "notes": "Elurra egiten du is \"It is snowing\", literally \"It makes snow.\" The Pyrenees get heavy snow.",
       "example": {
         "basque": "Elurra egiten du.",
         "english": "It is snowing."
@@ -1258,7 +1258,7 @@
       "cefr": "A1",
       "topic": "emotions",
       "pronunciation": "POH-sah",
-      "notes": "Poza is joy, the noun. Pozik is happy, and poztu is to make or become happy. Zer poza! is what joy!",
+      "notes": "Poza is joy, the noun. Pozik is happy, and poztu is to make or become happy. Zer poza! is \"What joy!\"",
       "example": {
         "basque": "Zer poza!",
         "english": "What joy!"
@@ -1479,7 +1479,7 @@
       "cefr": "A1",
       "topic": "adjectives",
       "pronunciation": "eh-DER-rah",
-      "notes": "Ederra is the standard word for beautiful. Edertasuna is beauty, and bai ederra! is how beautiful!",
+      "notes": "Ederra is the standard word for beautiful. Edertasuna is beauty, and bai ederra! is \"How beautiful!\"",
       "example": {
         "basque": "Lan ederra egin duzu.",
         "english": "You have done a fine job."
@@ -3628,7 +3628,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "SER",
-      "notes": "Zer da hori? is what is that?, and zer nahi duzu? is what do you want? Zer moduz? asks how are you?, and zer berri? asks what is new?",
+      "notes": "Zer da hori? is \"What is that?\", and zer nahi duzu? is \"What do you want?\" Zer moduz? asks \"How are you?\", and zer berri? asks \"What is new?\"",
       "example": {
         "basque": "Zer nahi duzu?",
         "english": "What do you want?"
@@ -3641,7 +3641,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "NOR",
-      "notes": "Nor zara zu? is who are you?, and nor da? is who is it? Nor declines like any noun, as in nork, nori, noren, and norekin.",
+      "notes": "Nor zara zu? is \"Who are you?\", and nor da? is \"Who is it?\" Nor declines like any noun, as in nork, nori, noren, and norekin.",
       "example": {
         "basque": "Nor da hori?",
         "english": "Who is that?"
@@ -3667,7 +3667,7 @@
       "cefr": "A1",
       "topic": "numbers",
       "pronunciation": "SEN-bat",
-      "notes": "Zenbat da? asks how much is it?, and zenbat urte dituzu? asks how old you are. Zenbat denbora? is how long?",
+      "notes": "Zenbat da? asks \"How much is it?\", and zenbat urte dituzu? asks \"How old are you?\" Zenbat denbora? is \"How long?\"",
       "example": {
         "basque": "Zenbat da?",
         "english": "How much is it?"
@@ -3680,7 +3680,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "EH-gon",
-      "notes": "Egon is the second Basque verb for to be, the one for where something is and how someone is. Its present forms are nago, zaude, dago, gaude, zaudete, and daude. It also means to stay. A place always takes egon, even one that never changes, as in Bilbo Bizkaian dago, Bilbao is in Bizkaia. The other to be is izan, for who and what you are, so Bilbon nago is I am in Bilbao, and Bilbokoa naiz is I am from Bilbao.",
+      "notes": "Egon is the second Basque verb for to be, the one for where something is and how someone is. Its present forms are nago, zaude, dago, gaude, zaudete, and daude. It also means to stay. A place always takes egon, even one that never changes, as in Bilbo Bizkaian dago, \"Bilbao is in Bizkaia.\" The other to be is izan, for who and what you are, so Bilbon nago is I am in Bilbao, and Bilbokoa naiz is I am from Bilbao.",
       "example": {
         "basque": "Hemen nago.",
         "english": "I am here."
@@ -4031,7 +4031,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "lah-GOON-tsah",
-      "notes": "Laguntza is help. Laguntza! is help!, and laguntza behar dut is I need help.",
+      "notes": "Laguntza is help. Laguntza! is \"Help!\", and laguntza behar dut is \"I need help.\"",
       "example": {
         "basque": "Laguntza behar dut.",
         "english": "I need help."
@@ -4096,7 +4096,7 @@
       "cefr": "A2",
       "topic": "colors",
       "pronunciation": "see-LAR-rah",
-      "notes": "Zilarra is silver, the metal and the color. Zilarrezko means made of silver or silver-colored, and zilar kolorekoa also means silver-colored. The example is a proverb, the Basque form of speech is silver, silence is golden. Ele is word or talk, isiltzea is falling silent, and urre is gold.",
+      "notes": "Zilarra is silver, the metal and the color. Zilarrezko means made of silver or silver-colored, and zilar kolorekoa also means silver-colored. The example is a proverb, the Basque form of \"Speech is silver, silence is golden.\" Ele is word or talk, isiltzea is falling silent, and urre is gold.",
       "example": {
         "basque": "Elea zilar, isiltzea urre.",
         "english": "Speech is silver, silence is gold."
@@ -5103,7 +5103,7 @@
       "cefr": "B1",
       "topic": "adjectives",
       "pronunciation": "BEE-chee-ah",
-      "notes": "Bitxia is curious or a little odd, in a good way. Bitxia is also a jewel, and bitxikeriak are curiosities. Zer bitxia! is how interesting!",
+      "notes": "Bitxia is curious or a little odd, in a good way. Bitxia is also a jewel, and bitxikeriak are curiosities. Zer bitxia! is \"How interesting!\"",
       "example": {
         "basque": "Zer bitxia den hori!",
         "english": "How curious that is!"
@@ -5792,7 +5792,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "poh-LEE-kee",
-      "notes": "Poliki is slowly or gently. Poliki hitz egin is speak slowly, and poliki-poliki is little by little.",
+      "notes": "Poliki is slowly or gently. Poliki hitz egin is \"Speak slowly\", and poliki-poliki is little by little.",
       "example": {
         "basque": "Poliki hitz egin, mesedez.",
         "english": "Please speak slowly."
@@ -6858,7 +6858,7 @@
       "cefr": "A1",
       "topic": "culture",
       "pronunciation": "en-TSOON",
-      "notes": "Entzun is to listen or to hear, so entzuten dut is I hear or I listen, and entzun! is listen! Entzun al duzu? asks did you hear? Entzulea is a listener. Entzungarria is first worth hearing, as irakurgarria is worth reading, and it also means audible.",
+      "notes": "Entzun is to listen or to hear, so entzuten dut is \"I hear\" or \"I listen\", and entzun! is \"Listen!\" Entzun al duzu? asks \"Did you hear?\" Entzulea is a listener. Entzungarria is first worth hearing, as irakurgarria is worth reading, and it also means audible.",
       "example": {
         "basque": "Entzun, Ane!",
         "english": "Listen, Ane!"
@@ -6923,7 +6923,7 @@
       "cefr": "A1",
       "topic": "culture",
       "pronunciation": "beh-ghee-RAH-too",
-      "notes": "Begiratu is to look at or watch, on purpose. Ikusi is to see, and begiratu is the deliberate act of looking, so begiratu! is look! It comes from begi, eye. Begiralea is a guard or keeper, or a leader at a youth group or summer camp.",
+      "notes": "Begiratu is to look at or watch, on purpose. Ikusi is to see, and begiratu is the deliberate act of looking, so begiratu! is \"Look!\" It comes from begi, eye. Begiralea is a guard or keeper, or a leader at a youth group or summer camp.",
       "example": {
         "basque": "Begiratu, Mikel!",
         "english": "Look, Mikel!"
@@ -10005,7 +10005,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "MEE-lah ES-ker DEH-nah-gah-teek",
-      "notes": "Mila esker denagatik is thank you for everything, mila esker, a thousand thanks, plus denagatik, for everything. It closes events and emails, or a long time spent with someone.",
+      "notes": "Mila esker denagatik is \"Thank you for everything\", from mila esker, a thousand thanks, plus denagatik, for everything. It closes events and emails, or a long time spent with someone.",
       "example": {
         "basque": "Mila esker denagatik, lagun.",
         "english": "Thank you for everything, friend."
@@ -10512,7 +10512,7 @@
       "cefr": "A2",
       "topic": "emotions",
       "pronunciation": "PEH-nah",
-      "notes": "Pena is pity, shame, or sorrow, from Spanish pena. Zer pena! is what a shame!, and people often say ze pena in speech. Pena handia is great sorrow, and penazko is pitiful.",
+      "notes": "Pena is pity, shame, or sorrow, from Spanish pena. Zer pena! is \"What a shame!\", and people often say ze pena in speech. Pena handia is great sorrow, and penazko is pitiful.",
       "example": {
         "basque": "Zer pena etorri ez izana.",
         "english": "What a shame you didn't come."
@@ -10629,7 +10629,7 @@
       "cefr": "A1",
       "topic": "nature",
       "pronunciation": "eh-goo-RAL-dee-ah",
-      "notes": "Eguraldia is weather, egun, day, plus aldi, period. Eguraldi ederra dago is the weather is nice, with egon, and eguraldi txarra is bad weather. Eguraldiaren iragarpena is the weather forecast.",
+      "notes": "Eguraldia is weather, egun, day, plus aldi, period. Eguraldi ederra dago is \"The weather is nice\", with egon, and eguraldi txarra is bad weather. Eguraldiaren iragarpena is the weather forecast.",
       "example": {
         "basque": "Gaur eguraldi ederra dago.",
         "english": "The weather is nice today."
@@ -10642,7 +10642,7 @@
       "cefr": "A2",
       "topic": "nature",
       "pronunciation": "oh-deh-ee-TSOO-ah (h is silent)",
-      "notes": "Hodeitsua is cloudy, hodei, cloud, plus -tsu, full of. Hodeitsu dago is it is cloudy, and hodei iluna is a dark cloud.",
+      "notes": "Hodeitsua is cloudy, hodei, cloud, plus -tsu, full of. Hodeitsu dago is \"It is cloudy\", and hodei iluna is a dark cloud.",
       "example": {
         "basque": "Hodeitsu dago gaur.",
         "english": "It is cloudy today."
@@ -11398,7 +11398,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "GOW-deh",
-      "notes": "Gaude is the form of egon for gu, we. Hemen gaude is we are here. Its izan counterpart is gara, which is for what a group is rather than where it is.",
+      "notes": "Gaude is the form of egon for gu, we. Hemen gaude is \"We are here.\" Its izan counterpart is gara, which is for what a group is rather than where it is.",
       "example": {
         "basque": "Hemen gaude.",
         "english": "We are here."
@@ -11528,7 +11528,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "BAI-nah (in many areas BAH-nyah)",
-      "notes": "Baina means but. In many areas the n after the i is palatalized, so it sounds like ba-nya. Do not mix it up with baino, than, as in hau hori baino handiagoa da, this is bigger than that.",
+      "notes": "Baina means but. In many areas the n after the i is palatalized, so it sounds like ba-nya. Do not mix it up with baino, than, as in hau hori baino handiagoa da, \"This is bigger than that.\"",
       "example": {
         "basque": "Ni Ane naiz, baina hura Miren da.",
         "english": "I am Ane, but she is Miren."
@@ -11541,7 +11541,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "SAYN (rhymes with rain)",
-      "notes": "Zein asks which. Zein da zure izena? is another way to ask a name, next to nola duzu izena? It also makes exclamations, as in zein polita!, how pretty!, and with edo it gives edozein, any or whichever.",
+      "notes": "Zein asks which. Zein da zure izena? is another way to ask a name, next to nola duzu izena? It also makes exclamations, as in zein polita!, \"How pretty!\", and with edo it gives edozein, any or whichever.",
       "example": {
         "basque": "Zein da zure izena?",
         "english": "What is your name?"
