@@ -227,6 +227,29 @@ function rcPickPackage(offs){
   for(var i=0;i<list.length;i++){var pr=list[i]&&list[i].product;if(pr&&pr.identifier===RC_SUB_PRODUCT_ID)return list[i];}
   return c.annual||c.lifetime||list[0]||null;
 }
+// The free trial Apple attaches to the subscription, in days. Zero when the
+// product has none or its first period is not free. Before 1.11 build 35 the
+// app ran a trial of its own that took no payment; App Review rejected that
+// beside a subscription (3.1.2(c)), so the only trial now is the store's.
+function rcIntroDays(pkg){
+  var ip=pkg&&pkg.product&&pkg.product.introPrice;
+  if(!ip||ip.price!==0)return 0;
+  var u=String(ip.periodUnit||"").toUpperCase();
+  var per=u==="DAY"?1:u==="WEEK"?7:u==="MONTH"?30:u==="YEAR"?365:0;
+  return (ip.periodNumberOfUnits||0)*per*(ip.cycles||1);
+}
+// The trial is offered only when the store says this person can still have
+// it. An unknown answer counts as no, so nobody is promised a free week and
+// then charged at once.
+async function rcTrialDays(pkg){
+  var d=rcIntroDays(pkg);if(!d)return 0;
+  try{
+    var id=pkg.product.identifier;
+    var el=await Purchases.checkTrialOrIntroductoryPriceEligibility({productIdentifiers:[id]});
+    var st=el&&el[id]?el[id].status:0;
+    return st===2||st==="INTRO_ELIGIBILITY_STATUS_ELIGIBLE"?d:0;
+  }catch(e){return 0;}
+}
 function rcPlanOf(pkg){
   if(!pkg)return null;
   var pr=pkg.product||{};
@@ -1776,6 +1799,9 @@ function App(){
   var _s20=useState("$24.99");var rcPrice=_s20[0];var setRcPrice=_s20[1];var rcPkg=useRef(null);
   // The plan on sale ("annual" or "lifetime"), read from the store's package.
   // In the browser preview, localStorage dev_plan=lifetime shows the other one.
+  // Days of free trial the store offers this person on the subscription.
+  // In the browser preview, localStorage dev_intro=7 shows the trial screen.
+  var _s20i=useState(function(){try{if(!isNativeApp()){var di=parseInt(localStorage.getItem("dev_intro")||"0",10);return di>0?di:0;}}catch(e){}return 0;});var introDays=_s20i[0];var setIntroDays=_s20i[1];
   var _s20b=useState(function(){try{if(!isNativeApp()&&localStorage.getItem("dev_plan")==="lifetime")return "lifetime";}catch(e){}return "annual";});var rcPlan=_s20b[0];var setRcPlan=_s20b[1];
   // How Pro was obtained, "lifetime" or "sub". Empty for anyone who had Pro
   // before subscriptions existed, which can only mean lifetime.
@@ -1843,7 +1869,7 @@ function App(){
             }
             var offs=await Purchases.getOfferings();
             var pkg=rcPickPackage(offs);
-            if(pkg){rcPkg.current=pkg;setRcPlan(rcPlanOf(pkg)||"annual");if(pkg.product&&pkg.product.priceString)setRcPrice(pkg.product.priceString);}
+            if(pkg){rcPkg.current=pkg;rcTrialDays(pkg).then(setIntroDays);setRcPlan(rcPlanOf(pkg)||"annual");if(pkg.product&&pkg.product.priceString)setRcPrice(pkg.product.priceString);}
           }catch(e){}
         })();
       }load();},[]);
@@ -2039,14 +2065,12 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
         </div>
       </div>
     )}
-  {!isBooting&&screen==="home"&&<HomeScreen onStart={startQuiz} isPro={isProOrTrial} isTrialActive={isTrialActive} trialUntil={trialUntil} trialEnded={trialUsed&&!isTrialActive&&!isPro} trialAvailable={!trialUsed&&!isPro} streak={streak} longest={longest} streakLoaded={streakLoaded} dailyGoal={dailyGoal} todayCount={todayCount} streakFrozen={streakFrozen} lastOpened={lastOpened} onSetDailyGoal={function(g){setDailyGoal(g);STORE.set("daily_goal",String(g)).catch(function(){});}} onUseStreakFreeze={armStreakFreeze} srsStats={srsStats} srsLoaded={srsLoaded} dueWords={dueWords} onReview={function(){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");}} onBrowse={function(wordId){_BROWSE_KEEP=null;setBrowseWord(typeof wordId==="string"?wordId:null);setScreen("browse");}} onGames={function(){setScreen("games");}} onStories={function(){setScreen("story");}} onProgress={function(){setScreen("progress");}} onLearn={function(){setScreen("learn");}} onUpgrade={function(){setScreen("paywall");}} onReplayIntro={function(){setShowOnb(true);}} onFeedback={function(){setScreen("feedback");}} onMenu={function(){setScreen("menu");}} totalSessions={totalSess} srsData={srsData} vocabVersion={vocabVersion} offline={vocabNet==="offline"}/>}
+  {!isBooting&&screen==="home"&&<HomeScreen proPrice={rcPrice} onStart={startQuiz} isPro={isProOrTrial} isTrialActive={isTrialActive} trialUntil={trialUntil} trialEnded={trialUsed&&!isTrialActive&&!isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} streak={streak} longest={longest} streakLoaded={streakLoaded} dailyGoal={dailyGoal} todayCount={todayCount} streakFrozen={streakFrozen} lastOpened={lastOpened} onSetDailyGoal={function(g){setDailyGoal(g);STORE.set("daily_goal",String(g)).catch(function(){});}} onUseStreakFreeze={armStreakFreeze} srsStats={srsStats} srsLoaded={srsLoaded} dueWords={dueWords} onReview={function(){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");}} onBrowse={function(wordId){_BROWSE_KEEP=null;setBrowseWord(typeof wordId==="string"?wordId:null);setScreen("browse");}} onGames={function(){setScreen("games");}} onStories={function(){setScreen("story");}} onProgress={function(){setScreen("progress");}} onLearn={function(){setScreen("learn");}} onUpgrade={function(){setScreen("paywall");}} onReplayIntro={function(){setShowOnb(true);}} onFeedback={function(){setScreen("feedback");}} onMenu={function(){setScreen("menu");}} totalSessions={totalSess} srsData={srsData} vocabVersion={vocabVersion} offline={vocabNet==="offline"}/>}
     {screen==="quiz"&&<QuizScreen questions={questions} onFinish={finishQuiz} onExit={leaveQuiz} srsData={srsData} quizTopic={cfg?cfg.topic:"all"} quizLevel={cfg?cfg.cefr:null} quizLabel={mistakesRound?"Practice mistakes":quizOrigin==="learn"?"Lesson practice":quizOrigin==="review"?"Review":cfg?null:"Practice"} onAutoSave={function(res){updateSRS(res).catch(function(){});}}/>}
     {screen==="results"&&<ResultsScreen results={results} streak={streak} longest={longest} totalSessions={totalSess} srsStats={srsStats} isPro={isProOrTrial} sessionHistory={sessionHistory} isLesson={quizOrigin==="learn"} lessonDone={lessonJustDone} masteredBefore={masteredBefore.current} milestoneSeen={milestoneSeen.current} onMilestone={function(m){milestoneSeen.current=m;STORE.set("milestone_seen",String(m)).catch(function(){});}} memoryChanged={srsChanges.current>0} planned={partialRun} nextLabel={quizOrigin==="browse"?"Practice again \u2192":quizOrigin==="review"?(dueWords.length?"Review "+Math.min(dueWords.length,20)+" more \u2192":"Done \u2192"):null} onRetry={function(ids){if(ids&&ids.length){if(cfg){startQuiz(cfg,ids,true);}else if(customQuizWords&&customQuizWords.length){var filt=customQuizWords.filter(function(w){return ids.indexOf(w.id)!==-1;});if(filt.length)startCustomQuiz(filt,quizOrigin,true);else startCustomQuiz(customQuizWords,quizOrigin);}else if(quizOrigin==="learn"){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}else{if(quizOrigin==="review"){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");else{setQuizOrigin(null);setScreen("home");}}else if(cfg)startQuiz(cfg,[]);else if(customBase.current&&customBase.current.length)startCustomQuiz(customBase.current,quizOrigin);else if(customQuizWords&&customQuizWords.length)startCustomQuiz(customQuizWords,quizOrigin);else if(quizOrigin==="learn"){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}}} onHome={function(){var toBrowse=quizOrigin==="browse";setQuizOrigin(null);setScreen(toBrowse?"browse":"home");}} homeLabel={quizOrigin==="browse"?"Back to words":null} onBackToLessons={function(){setQuizOrigin(null);setScreen("learn");}} onUpgrade={function(){setScreen("paywall");}} streakFrozen={streakFrozen} onUseStreakFreeze={armStreakFreeze}/>}
     {screen==="paywall"&&<PaywallScreen
-    trialAvailable={!trialUsed&&!isPro}
-    trialDays={7}
+    trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays}
     vocabCount={VOCABULARY.length}
-    onTrial={function(){var until=new Date(Date.now()+7*86400000);setTrialUntil(until);setTrialUsed(true);STORE.set("trial_until",until.toISOString()).catch(function(){});setScreen("home");}}
     onSubscribe={doRestore}
     onContinueFree={function(){setScreen("home");}}
     price={rcPrice}
@@ -2079,7 +2103,7 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
       startCustomQuiz(all,"learn",false,review);
     }}/>}
     <StatusBarGuard watch={screen}/>
-    {showOnb&&<OnboardingScreen isPro={isPro} trialAvailable={!trialUsed&&!isPro} onDone={function(){STORE.set("onboarding_done","1").catch(function(){});setShowOnb(false);}} onUpgrade={function(){STORE.set("onboarding_done","1").catch(function(){});setShowOnb(false);setScreen("paywall");}}/>}
+    {showOnb&&<OnboardingScreen isPro={isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} onDone={function(){STORE.set("onboarding_done","1").catch(function(){});setShowOnb(false);}} onUpgrade={function(){STORE.set("onboarding_done","1").catch(function(){});setShowOnb(false);setScreen("paywall");}}/>}
   </div>);}
 function HomeScreen(props){
   var VOCABULARY=_VOCAB;
@@ -2434,10 +2458,10 @@ function HomeScreen(props){
           <p style={{margin:"0 0 4px",fontSize:13,fontWeight:800,color:"#1A1A1A"}}>Ikasi Pro</p>
           <p style={{margin:"0 0 10px",fontSize:12,color:"#8E8E93",lineHeight:1.45}}>{proWords} more words at A2, B1, and B2, {proLessons} more lessons, and {proStories} more stories.</p>
           <button onClick={onUpgrade} style={{display:"block",width:"100%",backgroundColor:"#FFF8F0",border:"1.5px solid #FED7AA",borderRadius:12,padding:"10px",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
-            <p style={{margin:0,fontSize:12,fontWeight:800,color:"#D97706"}}>✦ {trialAvailable?"Try Pro free for 7 days":"Unlock everything"}</p>
+            <p style={{margin:0,fontSize:12,fontWeight:800,color:"#D97706"}}>✦ {trialAvailable?"Try Pro free for "+(props.trialDays||7)+" days":"Unlock everything"}</p>
           </button>
           {trialAvailable&&(
-            <p style={{margin:"5px 0 0",fontSize:10,color:"#AEAEB2",fontWeight:600,textAlign:"center"}}>No card needed. It ends on its own.</p>
+            <p style={{margin:"5px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600,textAlign:"center"}}>Then {props.proPrice||"$24.99"} a year. Cancel anytime.</p>
           )}
         </div>
       )}
@@ -2932,7 +2956,7 @@ function OnboardingScreen(props){
         </button>
         {isLast&&onUpgrade&&!isPro&&(
           <button style={{display:"block",width:"100%",marginTop:10,background:"none",border:"1.5px solid #D97706",borderRadius:16,color:"#D97706",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit",padding:"14px"}} onClick={onUpgrade}>
-            {trialAvailable?"Try Pro free for 7 days":"Get Pro"}
+            Get Pro
           </button>
         )}
         {!isLast&&(
@@ -3121,7 +3145,7 @@ function BrowseScreen(props){
   );
 }
 function PaywallScreen(props){
-  var onSubscribe=props.onSubscribe,onContinueFree=props.onContinueFree,onStart=props.onStart,onTrial=props.onTrial,trialAvailable=props.trialAvailable,trialDays=props.trialDays||7;
+  var onSubscribe=props.onSubscribe,onContinueFree=props.onContinueFree,onStart=props.onStart,trialAvailable=props.trialAvailable,trialDays=props.trialDays||7;
   var VOCABULARY=_VOCAB;
   var vocabCount=props.vocabCount||VOCABULARY.length;
   var price=props.price||"$24.99";
@@ -3170,15 +3194,15 @@ function PaywallScreen(props){
         <div style={{backgroundColor:"#fff",borderRadius:18,border:"2px solid #19A85A",boxShadow:"0 0 0 3px rgba(25,168,90,0.15)",padding:"18px 16px",margin:"12px 0 14px",textAlign:"center",position:"relative"}}>
           <span style={{position:"absolute",top:-9,left:"50%",transform:"translateX(-50%)",fontSize:10,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"2px 10px",borderRadius:20,whiteSpace:"nowrap",letterSpacing:0.3}}>{annual?"⭐ YEARLY":"⭐ LIFETIME"}</span>
           <p style={{margin:"4px 0 1px",fontSize:34,fontWeight:900,color:"#19A85A"}}>{price}</p>
-          <p style={{margin:0,fontSize:12,color:"#8E8E93",fontWeight:700}}>{annual?"per year":"one-time purchase"}</p>
+          <p style={{margin:0,fontSize:12,color:"#8E8E93",fontWeight:700}}>{annual?(trialAvailable?"per year, after "+trialDays+" days free":"per year"):"one-time purchase"}</p>
         </div>
 
         {/* ── What the price buys, and for how long ── */}
         <div style={{backgroundColor:"#FFF7ED",borderRadius:14,padding:"12px 14px",marginBottom:16,border:"1.5px solid #FED7AA",display:"flex",gap:10,alignItems:"center"}}>
           <span style={{fontSize:20,flexShrink:0}}>⭐</span>
           <div>
-            <p style={{margin:"0 0 2px",fontSize:13,fontWeight:800,color:"#92400E"}}>{annual?"Ikasi Pro, one year":"Pay once, use forever"}</p>
-            <p style={{margin:0,fontSize:11,color:"#B45309",fontWeight:500,lineHeight:1.45}}>{annual?"Renews every year at "+price+" until you cancel. Cancel anytime in your Apple account settings.":"All future vocabulary updates included."}</p>
+            <p style={{margin:"0 0 2px",fontSize:13,fontWeight:800,color:"#92400E"}}>{annual?(trialAvailable?trialDays+" days free, then "+price+" a year":"Ikasi Pro, one year"):"Pay once, use forever"}</p>
+            <p style={{margin:0,fontSize:11,color:"#B45309",fontWeight:500,lineHeight:1.45}}>{annual?(trialAvailable?"Your subscription starts with "+trialDays+" free days. After that it renews at "+price+" a year until you cancel. Cancel anytime in your Apple account settings.":"Renews every year at "+price+" until you cancel. Cancel anytime in your Apple account settings."):"All future vocabulary updates included."}</p>
           </div>
         </div>
 
@@ -3196,17 +3220,12 @@ function PaywallScreen(props){
         </div>
 
         {/* ── CTA buttons ── */}
-        {trialAvailable&&(
-          <button style={{width:"100%",border:"none",borderRadius:18,padding:"15px",fontSize:15,fontWeight:900,color:"#fff",cursor:"pointer",backgroundColor:"#19A85A",boxShadow:"0 5px 0 #0E7A40",fontFamily:"inherit",marginBottom:10}} onClick={onTrial}>
-            Try Pro free for {trialDays} days
-          </button>
-        )}
-        {/* The trial is the app's own and never bills. Said outright, since it
-            sits beside a subscription and the two must not be confused. */}
-        {trialAvailable&&annual&&<p style={{textAlign:"center",fontSize:11,color:"#8E8E93",margin:"-2px 0 12px",lineHeight:1.45}}>The trial needs no payment and ends on its own. It does not start a subscription.</p>}
-        <button style={{width:"100%",border:"none",borderRadius:18,padding:"17px",fontSize:17,fontWeight:900,color:"#fff",cursor:"pointer",backgroundColor:"#D97706",boxShadow:"0 5px 0 #92400E",fontFamily:"inherit",marginBottom:12}} onClick={onStart}>
-          {annual?"Subscribe · "+price+" a year":"Unlock Lifetime · "+price}
+        <button style={{width:"100%",border:"none",borderRadius:18,padding:"17px",fontSize:17,fontWeight:900,color:"#fff",cursor:"pointer",backgroundColor:"#D97706",boxShadow:"0 5px 0 #92400E",fontFamily:"inherit",marginBottom:trialAvailable&&annual?8:12}} onClick={onStart}>
+          {annual?(trialAvailable?"Start "+trialDays+"-day free trial":"Subscribe \u00B7 "+price+" a year"):"Unlock Lifetime \u00B7 "+price}
         </button>
+        {/* The trial belongs to the subscription and turns into the yearly
+            charge. The price and the way out sit right under the button. */}
+        {trialAvailable&&annual&&<p style={{textAlign:"center",fontSize:12,color:"#6B6B70",margin:"0 0 12px",lineHeight:1.45,fontWeight:600}}>Then {price} a year. Cancel at least 24 hours before the trial ends and you are not charged.</p>}
         <button style={{width:"100%",backgroundColor:"transparent",border:"none",color:"#8E8E93",fontSize:13,cursor:"pointer",fontFamily:"inherit",padding:"10px",fontWeight:500}} onClick={onContinueFree}>
           Continue with free A1 words
         </button>
@@ -3214,7 +3233,7 @@ function PaywallScreen(props){
           Restore purchases
         </button>
         <p style={{textAlign:"center",fontSize:11,color:"#AEAEB2",margin:"8px 0 0",lineHeight:1.5}}>
-          {annual?freeCount+" A1 words always free. Ikasi Pro unlocks the rest. Payment is charged to your Apple account, and the subscription renews unless canceled at least 24 hours before the year ends.":freeCount+" A1 words always free. One purchase unlocks the rest, forever."}
+          {annual?freeCount+" A1 words always free. Ikasi Pro unlocks the rest. "+(trialAvailable?"Payment is charged to your Apple account when the free trial ends":"Payment is charged to your Apple account")+", and the subscription renews unless canceled at least 24 hours before the current period ends.":freeCount+" A1 words always free. One purchase unlocks the rest, forever."}
         </p>
         <div style={{display:"flex",justifyContent:"center",gap:16,marginTop:16}}>
           <a className="hit44" href="https://ikasiandgo.com/privacy" target="_blank" style={{fontSize:11,color:"#A1A1AA",textDecoration:"none",fontFamily:"inherit"}}>Privacy Policy</a>
