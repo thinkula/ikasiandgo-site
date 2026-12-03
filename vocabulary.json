@@ -86,7 +86,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "bar-KAH-too",
-      "notes": "Barkatu is sorry or excuse me. It works for apologies, as in Barkatu, oker nengoen, sorry, I was wrong. It also gets attention, as in Barkatu, non dago...?, excuse me, where is...? It comes from Latin parcere, to spare or forgive.",
+      "notes": "Barkatu is sorry or excuse me. It works for apologies, as in Barkatu, oker nengoen, \"Sorry, I was wrong.\" It also gets attention, as in Barkatu, non dago...?, \"Excuse me, where is...?\" It comes from Latin parcere, to spare or forgive.",
       "example": {
         "basque": "Barkatu, Jon.",
         "english": "Sorry, Jon."
@@ -3602,7 +3602,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "NON",
-      "notes": "Non? is where? Non dago? is where is it?, Non bizi zara? is where do you live?, and Non jaio zinen? is where were you born? Nondik is from where and nora is to where. Basque distinguishes location, non, from direction, nora.",
+      "notes": "Non? is where? Non dago? is \"Where is it?\", Non bizi zara? is \"Where do you live?\", and Non jaio zinen? is \"Where were you born?\" Nondik is from where and nora is to where. Basque distinguishes location, non, from direction, nora.",
       "example": {
         "basque": "Non? Hemen?",
         "english": "Where? Here?"
@@ -4438,7 +4438,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "NON DAH-goh",
-      "notes": "Non dago geltokia? is where is the station? Non daude komunak? is where are the restrooms?",
+      "notes": "Non dago geltokia? is \"Where is the station?\" Non daude komunak? is \"Where are the restrooms?\"",
       "mcOnly": true,
       "example": {
         "basque": "Non dago Ane?",
@@ -9199,7 +9199,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "ON-ghee eh-TOR-ree",
-      "notes": "Ongi etorri is welcome. It joins ongi, well, and etorri, come, so it is literally come well. It is the standard welcome greeting, seen on signs and used at events and gatherings. Ongi etorri Euskal Herrira is welcome to the Basque Country.",
+      "notes": "Ongi etorri is welcome. It joins ongi, well, and etorri, come, so it is literally come well. It is the standard welcome greeting, seen on signs and used at events and gatherings. Ongi etorri Euskal Herrira is \"Welcome to the Basque Country.\"",
       "example": {
         "basque": "Ongi etorri gure etxera!",
         "english": "Welcome to our house!"
@@ -10746,7 +10746,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "NEE",
-      "notes": "Basque usually drops pronouns because the verb already shows the person, so naiz alone means I am. Ni appears for emphasis or contrast. With transitive verbs it takes the ergative -k, as in Nik egin dut, I did it.",
+      "notes": "Basque usually drops pronouns because the verb already shows the person, so naiz alone means I am. Ni appears for emphasis or contrast. With transitive verbs it takes the ergative -k, as in Nik egin dut, \"I did it.\"",
       "example": {
         "basque": "Ni Ane naiz.",
         "english": "I am Ane."
@@ -10785,7 +10785,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "GOO",
-      "notes": "Gu is behind gure (our) and guri (to us). It takes gara with izan and gaude with egon. With transitive verbs it takes the ergative form guk, as in guk egin dugu, we did it.",
+      "notes": "Gu is behind gure (our) and guri (to us). It takes gara with izan and gaude with egon. With transitive verbs it takes the ergative form guk, as in guk egin dugu, \"We did it.\"",
       "example": {
         "basque": "Gu Ane eta Mikel gara.",
         "english": "We are Ane and Mikel."
@@ -10824,7 +10824,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "EYE-ek (h is silent)",
-      "notes": "Haiek is the plural of hura, so it means both they and those over there. The ergative plural happens to look the same, so haiek etorri dira is they came and haiek egin dute is they did it. Like all demonstratives it follows the noun, as in etxe haiek, those houses.",
+      "notes": "Haiek is the plural of hura, so it means both they and those over there. The ergative plural happens to look the same, so haiek etorri dira is \"They came\" and haiek egin dute is \"They did it.\" Like all demonstratives it follows the noun, as in etxe haiek, those houses.",
       "example": {
         "basque": "Haiek Jon eta Miren dira.",
         "english": "They are Jon and Miren."
@@ -11450,7 +11450,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "OH-ree (h is silent)",
-      "notes": "Hori points to things near the listener, the middle step of hau, hori, hura. Watch the lookalike horia, yellow. Liburu hori is that book, and liburu horia is the yellow book. On its own, Hori da! means exactly, that is it.",
+      "notes": "Hori points to things near the listener, the middle step of hau, hori, hura. Watch the lookalike horia, yellow. Liburu hori is that book, and liburu horia is the yellow book. On its own, Hori da! means \"Exactly, that is it.\"",
       "example": {
         "basque": "Bai, hori da!",
         "english": "Yes, that is it!"
@@ -11489,7 +11489,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "EH-tah",
-      "notes": "Eta hides inside the numbers. Hogeita bat, twenty-one, is hogei eta bat fused together. In fast speech it shrinks to ta, and eta abar means and so on. Tacked onto the end of a sentence it can also mean because, as in Goazen, berandu da eta, let us go, because it is late.",
+      "notes": "Eta hides inside the numbers. Hogeita bat, twenty-one, is hogei eta bat fused together. In fast speech it shrinks to ta, and eta abar means and so on. Tacked onto the end of a sentence it can also mean because, as in Goazen, berandu da eta, \"Let us go, because it is late.\"",
       "example": {
         "basque": "Kaixo, Ane eta Mikel!",
         "english": "Hello, Ane and Mikel!"
