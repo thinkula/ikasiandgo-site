@@ -219,11 +219,16 @@ function rcProKind(ci){
 // sale is set in RevenueCat and App Store Connect, not in this file.
 function rcPickPackage(offs){
   var c=offs&&offs.current;if(!c)return null;
-  return c.annual||c.lifetime||(c.availablePackages&&c.availablePackages[0])||null;
+  // The yearly package is found by its product too, so it does not matter
+  // what the package was named when it was added in RevenueCat.
+  var list=c.availablePackages||[];
+  for(var i=0;i<list.length;i++){var pr=list[i]&&list[i].product;if(pr&&pr.identifier===RC_SUB_PRODUCT_ID)return list[i];}
+  return c.annual||c.lifetime||list[0]||null;
 }
 function rcPlanOf(pkg){
   if(!pkg)return null;
   var pr=pkg.product||{};
+  if(pr.identifier===RC_SUB_PRODUCT_ID)return "annual";
   if(pkg.packageType==="LIFETIME"||pr.identifier===RC_PRODUCT_ID)return "lifetime";
   if(pkg.packageType==="ANNUAL"||pr.subscriptionPeriod==="P1Y")return "annual";
   return pr.productCategory==="SUBSCRIPTION"||pr.subscriptionPeriod?"annual":"lifetime";
