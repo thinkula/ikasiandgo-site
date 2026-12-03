@@ -182,6 +182,14 @@ const VERSION="1.11.0";
 const RC_API_KEY="appl_gAmUbsXTredgwvqVHdxvTPdnlCW";
 const RC_ENTITLEMENT="pro";
 const RC_PRODUCT_ID="com.ikasiandgo.app.lifetime";
+// The yearly subscription. Pro is recognized by this product being active as
+// well as by the entitlement, so a mislabeled entitlement in RevenueCat cannot
+// leave a paying subscriber on the free tier.
+const RC_SUB_PRODUCT_ID="com.ikasiandgo.app.pro.yearly";
+function rcSubActive(ci){
+  var subs=ci&&ci.activeSubscriptions;
+  return !!(subs&&subs.indexOf&&subs.indexOf(RC_SUB_PRODUCT_ID)!==-1);
+}
 // Opens the App Store page with the review sheet already up.
 const APP_STORE_REVIEW_URL="https://apps.apple.com/app/id6779068134?action=write-review";
 // Pro if the entitlement is active OR the lifetime product was purchased. The
@@ -191,6 +199,7 @@ function rcHasPro(ci){
   if(!ci)return false;
   var e=ci.entitlements&&ci.entitlements.active;
   if(e&&e[RC_ENTITLEMENT])return true;
+  if(rcSubActive(ci))return true;
   var ids=ci.allPurchasedProductIdentifiers;
   return !!(ids&&ids.indexOf&&ids.indexOf(RC_PRODUCT_ID)!==-1);
 }
@@ -201,7 +210,7 @@ function rcProKind(ci){
   var ids=ci.allPurchasedProductIdentifiers;
   if(ids&&ids.indexOf&&ids.indexOf(RC_PRODUCT_ID)!==-1)return "lifetime";
   var e=ci.entitlements&&ci.entitlements.active;
-  if(e&&e[RC_ENTITLEMENT])return "sub";
+  if((e&&e[RC_ENTITLEMENT])||rcSubActive(ci))return "sub";
   return null;
 }
 // The package to sell. The yearly subscription when the offering has one,
