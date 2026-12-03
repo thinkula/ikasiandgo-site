@@ -176,7 +176,7 @@ var STORE=(function(){
 // Load mute preference at startup (after storage polyfill is guaranteed)
 try{STORE.get("sfx_on").then(function(r){if(r&&r.value==="0")_SFX_ON=false;}).catch(function(){});}catch(e){}
 const STYLE=document.createElement("style");STYLE.textContent=":root{--sat:env(safe-area-inset-top,44px);--shell:420px;--shell-wide:480px;--bleed-ofs:0px;}@media (min-width:768px){:root{--shell:620px;--shell-wide:620px;--bleed-ofs:calc(50vw - 50%);}}html,body{overflow-x:hidden;}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url('fonts/Nunito.woff2') format('woff2');}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}body{margin:0;background:#F6F6F6;font-family:Nunito,-apple-system,BlinkMacSystemFont,'SF Pro Rounded',sans-serif;}input,textarea{font-size:16px!important;}@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}@keyframes popIn{0%{transform:scale(0.5);opacity:0;}70%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}@keyframes slideUp{0%{transform:translateY(12px);opacity:0;}100%{transform:translateY(0);opacity:1;}}@keyframes fadeIn{0%{opacity:0;transform:translateY(6px);}100%{opacity:1;transform:translateY(0);}}button:active{transform:scale(0.97)!important;opacity:0.9!important;}@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}@keyframes cardIn{from{opacity:0;transform:scale(0.85) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes waitingPulse{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,0.4)}50%{box-shadow:0 0 0 6px rgba(249,115,22,0)}}@keyframes waitingDot{0%,100%{opacity:1}50%{opacity:0.3}}@keyframes correctPop{0%{transform:scale(0.7);opacity:0}50%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}@keyframes badgeBounce{0%{transform:scale(0) rotate(-12deg);opacity:0}60%{transform:scale(1.2) rotate(4deg)}100%{transform:scale(1) rotate(0);opacity:1}}@keyframes correctGlow{0%{box-shadow:0 0 0 0 rgba(25,168,90,0)}40%{box-shadow:0 0 0 5px rgba(25,168,90,0.18)}100%{box-shadow:0 0 0 0 rgba(25,168,90,0)}}@keyframes wrongGlow{0%{box-shadow:0 0 0 0 rgba(239,68,68,0)}40%{box-shadow:0 0 0 5px rgba(239,68,68,0.18)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}@keyframes streakPop{0%{transform:scale(0) translateY(8px);opacity:0}55%{transform:scale(1.25) translateY(0)}100%{transform:scale(1);opacity:1}}.hit44::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);}.hit44{position:relative;}.hscroll{scrollbar-width:none;-ms-overflow-style:none;}.hscroll::-webkit-scrollbar{display:none;height:0;width:0;}@keyframes riseSoft{0%{transform:translateY(8px);opacity:0}100%{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}}@keyframes risePop{0%{transform:translateY(14px) scale(0.9);opacity:0}60%{transform:translateY(-3px) scale(1.04)}100%{transform:translateY(0) scale(1);opacity:1}}@keyframes sparkle{0%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1.3) rotate(180deg);opacity:1}100%{transform:scale(0) rotate(360deg);opacity:0}}@keyframes lauburuArm{0%{opacity:0;transform:rotate(-115deg) scale(0.28)}55%{opacity:1}100%{opacity:1;transform:rotate(0deg) scale(1)}}";var VP=document.querySelector('meta[name=viewport]');if(VP)VP.content="width=device-width,initial-scale=1,viewport-fit=cover";else{var VM=document.createElement("meta");VM.name="viewport";VM.content="width=device-width,initial-scale=1,viewport-fit=cover";document.head.appendChild(VM);};document.head.appendChild(STYLE);
-const VERSION="1.11.0";
+const VERSION="1.12.0";
 // RevenueCat: paste the PUBLIC Apple API key (starts with appl_) from
 // app.revenuecat.com > API Keys. Purchases stay disabled until it is set.
 const RC_API_KEY="appl_gAmUbsXTredgwvqVHdxvTPdnlCW";
@@ -261,6 +261,59 @@ async function maybeAskForRating(score){
     // let the results screen land first; a sheet over a transition feels like an ambush
     setTimeout(function(){try{InAppReview.requestReview();}catch(e){}},1400);
   }catch(e){}
+}
+// "How did you hear about Ikasi & Go?" Asked once, after the person has
+// finished at least one session, and never again whatever they do with it.
+// The privacy policy describes exactly this, so three things must stay true:
+// it appears once, Skip sends nothing, and only the chosen option is sent.
+// The answer is kept as a custom attribute on the anonymous RevenueCat
+// customer. If the store is not ready the answer waits in HEARD_PENDING and
+// is sent after the next launch.
+const HEARD_ASKED="heard_asked";
+const HEARD_PENDING="heard_pending";
+const HEARD_OPTIONS=[
+  {key:"friend",label:"A friend or family member"},
+  {key:"teacher",label:"A teacher or class"},
+  {key:"social",label:"Social media"},
+  {key:"search",label:"I searched the App Store"},
+  {key:"web",label:"A website or article"},
+  {key:"other",label:"Something else"}
+];
+async function heardSend(key){
+  if(!rcReady())return false;
+  var ok=false;
+  for(var i=0;i<HEARD_OPTIONS.length;i++){if(HEARD_OPTIONS[i].key===key)ok=true;}
+  if(!ok)return false;
+  try{await Purchases.setAttributes({heard_from:key});await STORE.set(HEARD_PENDING,"");return true;}catch(e){return false;}
+}
+async function heardFlushPending(){
+  try{var r=await STORE.get(HEARD_PENDING);if(r&&r.value)await heardSend(r.value);}catch(e){}
+}
+async function heardShouldAsk(){
+  try{
+    var a=await STORE.get(HEARD_ASKED);if(a&&a.value)return false;
+    var sd=await STORE.get("streak_data");
+    var sessions=sd&&sd.value?(JSON.parse(sd.value).totalSessions||0):0;
+    if(sessions>=1)return true;
+    var ld=await STORE.get("lessons_done");
+    if(ld&&ld.value){var arr=JSON.parse(ld.value);if(Array.isArray(arr)&&arr.length>0)return true;}
+  }catch(e){}
+  return false;
+}
+function HeardSheet(props){
+  var onPick=props.onPick,onSkip=props.onSkip;
+  return(
+    <div role="dialog" aria-label="How did you hear about Ikasi & Go?" style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.65)",zIndex:480,display:"flex",alignItems:"flex-end",justifyContent:"center"}} onClick={function(e){if(e.target===e.currentTarget)onSkip();}}>
+      <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",padding:"28px 24px calc(28px + env(safe-area-inset-bottom, 0px))",boxShadow:"0 -8px 40px rgba(0,0,0,0.25)",maxHeight:"90vh",overflowY:"auto"}}>
+        <h2 style={{margin:"0 0 6px",fontSize:20,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.4,lineHeight:1.25,textAlign:"center"}}>How did you hear about Ikasi &amp; Go?</h2>
+        <p style={{margin:"0 0 18px",fontSize:13,color:"#6B6B70",lineHeight:1.5,fontWeight:500,textAlign:"center"}}>One question, asked once. Your answer is anonymous.</p>
+        {HEARD_OPTIONS.map(function(o){return(
+          <button key={o.key} onClick={function(){onPick(o.key);}} style={{display:"block",width:"100%",textAlign:"left",backgroundColor:"#F7F7FA",border:"1.5px solid #E8E8ED",borderRadius:16,padding:"15px 18px",marginBottom:10,fontSize:15,fontWeight:700,color:"#1A1A1A",cursor:"pointer",fontFamily:"inherit"}}>{o.label}</button>
+        );})}
+        <button onClick={onSkip} style={{display:"block",width:"100%",background:"none",border:"none",color:"#6B6B70",fontSize:14,fontWeight:600,cursor:"pointer",fontFamily:"inherit",padding:"12px",marginTop:2}}>Skip</button>
+      </div>
+    </div>
+  );
 }
 const CORRECT_MSGS=["Correct!","Nice one!","Well done!","Nailed it!","Excellent!","Perfect!","Spot on!","Great!"];
 
@@ -1734,10 +1787,21 @@ function App(){
   var _sLJ=useState(false);var lessonJustDone=_sLJ[0];var setLessonJustDone=_sLJ[1];
   var _s4=useState(false);var isPro=_s4[0];var setIsPro=_s4[1];
   var _s5=useState(false);var showOnb=_s5[0];var setShowOnb=_s5[1];
+  var _s5h=useState(false);var showHeard=_s5h[0];var setShowHeard=_s5h[1];
   var _s6=useState(0);var streak=_s6[0];var setStreak=_s6[1];
   var _s7=useState(0);var longest=_s7[0];var setLongest=_s7[1];
   var _s8=useState(0);var totalSess=_s8[0];var setTotalSess=_s8[1];
   var _s9=useState(false);var streakLoaded=_s9[0];var setStreakLoaded=_s9[1];
+  // The one-time "how did you hear about us" question. It waits for the home
+  // screen, for the opening sheet to be gone, and for a first finished
+  // session. It is marked as asked the moment it shows, so closing the app
+  // with it open still counts and it cannot come back.
+  useEffect(function(){
+    if(screen!=="home"||!streakLoaded||showOnb||showHeard)return;
+    var live=true;
+    var t=setTimeout(function(){heardShouldAsk().then(function(yes){if(!yes||!live)return;STORE.set(HEARD_ASKED,new Date().toISOString()).catch(function(){});setShowHeard(true);});},900);
+    return function(){live=false;clearTimeout(t);};
+  },[screen,streakLoaded,showOnb]);
   var _s10=useState({});var srsData=_s10[0];var setSrsData=_s10[1];
   var _s11=useState(false);var srsLoaded=_s11[0];var setSrsLoaded=_s11[1];
   var _s12=useState([]);var sessionHistory=_s12[0];var setSessionHistory=_s12[1];
@@ -1831,6 +1895,7 @@ function App(){
           if(!rcReady())return;
           try{
             await Purchases.configure({apiKey:RC_API_KEY});
+            heardFlushPending();
             var ci=await Purchases.getCustomerInfo();
             if(ci&&ci.customerInfo){
               var kind=rcProKind(ci.customerInfo);
@@ -1999,7 +2064,7 @@ async function recordSession(){var today=dayAgo(0),yest=dayAgo(1),ns=streak;try{
   var isLoadingVocab=!isBooting&&vocabNet==="loading"&&vocabVersion===0&&screen==="home";
 return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backgroundColor:"#F2F2F7",minHeight:"100vh"}}>
     {isLoadingVocab&&<div style={{position:"fixed",top:0,left:0,right:0,height:3,zIndex:9998,background:"linear-gradient(90deg,#19A85A,#22C070,#19A85A)",backgroundSize:"200% 100%",animation:"shimmer 1.5s infinite"}}/>}
-    {toast&&<div style={{position:"fixed",top:"calc(env(safe-area-inset-top) + 12px)",left:"50%",transform:"translateX(-50%)",zIndex:9999,backgroundColor:toast==="offline"?"#555":toast==="loading"?"#8E8E93":"#19A85A",color:"#fff",fontSize:13,fontWeight:700,padding:"10px 20px",borderRadius:24,boxShadow:"0 4px 16px rgba(0,0,0,0.2)",whiteSpace:"nowrap",pointerEvents:"none"}}>{toast==="offline"?"Offline. Showing saved words.":toast==="loading"?"Loading...":toast==="restored"?"Purchase restored. Pro is unlocked.":"Vocabulary updated!"}</div>}
+    {toast&&<div style={{position:"fixed",top:"calc(env(safe-area-inset-top) + 12px)",left:"50%",transform:"translateX(-50%)",zIndex:9999,backgroundColor:toast==="offline"?"#555":toast==="loading"?"#8E8E93":"#19A85A",color:"#fff",fontSize:13,fontWeight:700,padding:"10px 20px",borderRadius:24,boxShadow:"0 4px 16px rgba(0,0,0,0.2)",whiteSpace:"nowrap",pointerEvents:"none"}}>{toast==="offline"?"Offline. Showing saved words.":toast==="loading"?"Loading...":toast==="restored"?"Purchase restored. Pro is unlocked.":toast==="thanks"?"Thank you. That helps.":"Vocabulary updated!"}</div>}
     {isBooting&&(
       <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7"}}>
         {/* Header skeleton */}
@@ -2079,6 +2144,7 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
       startCustomQuiz(all,"learn",false,review);
     }}/>}
     <StatusBarGuard watch={screen}/>
+    {showHeard&&!showOnb&&<HeardSheet onPick={function(key){setShowHeard(false);haptic("success");STORE.set(HEARD_PENDING,key).then(function(){return heardSend(key);}).catch(function(){});setToast("thanks");setTimeout(function(){setToast(null);},2500);}} onSkip={function(){setShowHeard(false);}}/>}
     {showOnb&&<OnboardingScreen isPro={isPro} trialAvailable={!trialUsed&&!isPro} onDone={function(){STORE.set("onboarding_done","1").catch(function(){});setShowOnb(false);}} onUpgrade={function(){STORE.set("onboarding_done","1").catch(function(){});setShowOnb(false);setScreen("paywall");}}/>}
   </div>);}
 function HomeScreen(props){
