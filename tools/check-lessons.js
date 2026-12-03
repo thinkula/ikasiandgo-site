@@ -149,6 +149,16 @@ console.log("\ncheck-lessons: word lists");
   if (leaks.length) fail("free lesson teaches words outside the free tier", leaks.join(", "));
   else ok("no free lesson teaches a paid word");
 
+  // The other direction. The pro flag is written by hand, so a lesson whose
+  // words all became A1 (by a retag, or by moving its paid words elsewhere)
+  // stays locked until someone notices. It is reported, not failed: keeping
+  // an all-A1 lesson paid is a pricing call, not an error.
+  const lockedFree = lessons.filter(l => l.pro && l.wordIds.length &&
+    l.wordIds.every(w => byId.get(w) && byId.get(w).cefr === "A1"));
+  if (lockedFree.length) warn("paid lesson teaches only free words",
+    lockedFree.map(l => "L" + l.num + " " + l.title + " (" + l.id + ")").join(", "));
+  else ok("no paid lesson is all free words");
+
   const dups = [...taughtBy].filter(([, ls]) => ls.length > 1);
   if (dups.length) {
     ok("words taught by more than one lesson", dups.length + " (allowed; reinforcement)");
@@ -168,6 +178,9 @@ console.log("\ncheck-lessons: what the prose promises");
     .filter(([f]) => f.length >= 3)
     .sort((a, b) => b[0].length - a[0].length);
 
+  const sameForm = new Map();
+  for (const [f, id] of forms) { if (!sameForm.has(f)) sameForm.set(f, []); sameForm.get(f).push(id); }
+
   const CLAIMS_PRIOR = /\byou (?:met|already know|have met|learned|saw)\b|\bremember (?:from|that)\b|\bearlier lesson\b|\bfirst \w+ lesson\b/i;
 
   let unreachable = [], falseClaims = [], unglossed = [];
@@ -181,10 +194,13 @@ console.log("\ncheck-lessons: what the prose promises");
       const re = new RegExp("\\b" + form.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b");
       if (!re.test(left)) continue;
       left = left.replace(new RegExp(re.source, "g"), " ");
-      if (l.wordIds.includes(wid)) continue;
-      if (allowed(l.id, wid)) continue;
+      // Two cards can share a headword (herrialdea and errialdea are both
+      // "Herrialdea"). The form is taught if either card is.
+      const twins = sameForm.get(form) || [wid];
+      if (twins.some(t => l.wordIds.includes(t))) continue;
+      if (twins.some(t => allowed(l.id, t))) continue;
 
-      const where = taughtBy.get(wid) || [];
+      const where = twins.flatMap(t => taughtBy.get(t) || []).sort((a, b) => a.num - b.num);
       if (where.some(t => t.num < l.num)) continue;   // legitimate callback
 
       // Does the prose gloss it? A parenthetical, or an "X is/means Y" right

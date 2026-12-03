@@ -12,14 +12,21 @@
 # word everywhere. Keyed on the lesson id because lesson numbers move, as
 # resequencing the path by level demonstrated. Add a reason.
 
-# This file is empty, and that is the point.
+# Two cards that duplicate a taught card. Joe chose 2026-11-27 to take them
+# off their lessons and keep the cards in the word file, so the prose still
+# names their headwords while the lesson teaches the twin.
+l87_want:atsegin_dut        # L19 teaches atsegin; atsegin dut is its phrase card, dropped from L106
+maite                       # L43 teaches maite_izatea (maite zaitut); maite is its twin card
+
+# Before 1.10 this file was empty, and that was the point.
 #
 # It once held four entries: egon, berdintasuna, elkarbizitza and igerilekua.
 # Every one of them has since been resolved by teaching the word rather than
 # exempting it, which is almost always the better answer. The elkarbizitza
 # line said to teach it in a B2 society lesson and drop the line, and that is
-# what happened. Every word in vocabulary.json is now taught by some lesson,
-# so nothing needs an exemption at all.
+# what happened. In 1.10 seven duplicate cards left their lessons by choice
+# (lobak, nongoa_origin, milioiak, errialdea, atsegin_dut, iraganeko_geroa,
+# maite), so coverage is no longer 100%, and two of them are named above.
 #
 # Add an entry here only when a note genuinely cites a word to explain where a
 # DIFFERENT word came from, and that cited word does not deserve teaching.

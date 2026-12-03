@@ -175,8 +175,8 @@ var STORE=(function(){
 })();
 // Load mute preference at startup (after storage polyfill is guaranteed)
 try{STORE.get("sfx_on").then(function(r){if(r&&r.value==="0")_SFX_ON=false;}).catch(function(){});}catch(e){}
-const STYLE=document.createElement("style");STYLE.textContent=":root{--sat:env(safe-area-inset-top,44px);--shell:420px;--shell-wide:480px;--bleed-ofs:0px;}@media (min-width:768px){:root{--shell:620px;--shell-wide:620px;--bleed-ofs:calc(50vw - 50%);}}html,body{overflow-x:hidden;}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url('fonts/Nunito.woff2') format('woff2');}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}body{margin:0;background:#F6F6F6;font-family:Nunito,-apple-system,BlinkMacSystemFont,'SF Pro Rounded',sans-serif;}input,textarea{font-size:16px!important;}@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}@keyframes popIn{0%{transform:scale(0.5);opacity:0;}70%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}@keyframes slideUp{0%{transform:translateY(12px);opacity:0;}100%{transform:translateY(0);opacity:1;}}@keyframes fadeIn{0%{opacity:0;transform:translateY(6px);}100%{opacity:1;transform:translateY(0);}}button:active{transform:scale(0.97)!important;opacity:0.9!important;}@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}@keyframes cardIn{from{opacity:0;transform:scale(0.85) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes waitingPulse{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,0.4)}50%{box-shadow:0 0 0 6px rgba(249,115,22,0)}}@keyframes waitingDot{0%,100%{opacity:1}50%{opacity:0.3}}@keyframes correctPop{0%{transform:scale(0.7);opacity:0}50%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}@keyframes badgeBounce{0%{transform:scale(0) rotate(-12deg);opacity:0}60%{transform:scale(1.2) rotate(4deg)}100%{transform:scale(1) rotate(0);opacity:1}}@keyframes correctGlow{0%{box-shadow:0 0 0 0 rgba(25,168,90,0)}40%{box-shadow:0 0 0 5px rgba(25,168,90,0.18)}100%{box-shadow:0 0 0 0 rgba(25,168,90,0)}}@keyframes wrongGlow{0%{box-shadow:0 0 0 0 rgba(239,68,68,0)}40%{box-shadow:0 0 0 5px rgba(239,68,68,0.18)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}@keyframes streakPop{0%{transform:scale(0) translateY(8px);opacity:0}55%{transform:scale(1.25) translateY(0)}100%{transform:scale(1);opacity:1}}.hscroll{scrollbar-width:none;-ms-overflow-style:none;}.hscroll::-webkit-scrollbar{display:none;height:0;width:0;}@keyframes riseSoft{0%{transform:translateY(8px);opacity:0}100%{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}}@keyframes risePop{0%{transform:translateY(14px) scale(0.9);opacity:0}60%{transform:translateY(-3px) scale(1.04)}100%{transform:translateY(0) scale(1);opacity:1}}@keyframes sparkle{0%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1.3) rotate(180deg);opacity:1}100%{transform:scale(0) rotate(360deg);opacity:0}}@keyframes lauburuArm{0%{opacity:0;transform:rotate(-115deg) scale(0.28)}55%{opacity:1}100%{opacity:1;transform:rotate(0deg) scale(1)}}";var VP=document.querySelector('meta[name=viewport]');if(VP)VP.content="width=device-width,initial-scale=1,viewport-fit=cover";else{var VM=document.createElement("meta");VM.name="viewport";VM.content="width=device-width,initial-scale=1,viewport-fit=cover";document.head.appendChild(VM);};document.head.appendChild(STYLE);
-const VERSION="1.9.0";
+const STYLE=document.createElement("style");STYLE.textContent=":root{--sat:env(safe-area-inset-top,44px);--shell:420px;--shell-wide:480px;--bleed-ofs:0px;}@media (min-width:768px){:root{--shell:620px;--shell-wide:620px;--bleed-ofs:calc(50vw - 50%);}}html,body{overflow-x:hidden;}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url('fonts/Nunito.woff2') format('woff2');}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}body{margin:0;background:#F6F6F6;font-family:Nunito,-apple-system,BlinkMacSystemFont,'SF Pro Rounded',sans-serif;}input,textarea{font-size:16px!important;}@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}@keyframes popIn{0%{transform:scale(0.5);opacity:0;}70%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}@keyframes slideUp{0%{transform:translateY(12px);opacity:0;}100%{transform:translateY(0);opacity:1;}}@keyframes fadeIn{0%{opacity:0;transform:translateY(6px);}100%{opacity:1;transform:translateY(0);}}button:active{transform:scale(0.97)!important;opacity:0.9!important;}@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}@keyframes cardIn{from{opacity:0;transform:scale(0.85) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes waitingPulse{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,0.4)}50%{box-shadow:0 0 0 6px rgba(249,115,22,0)}}@keyframes waitingDot{0%,100%{opacity:1}50%{opacity:0.3}}@keyframes correctPop{0%{transform:scale(0.7);opacity:0}50%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}@keyframes badgeBounce{0%{transform:scale(0) rotate(-12deg);opacity:0}60%{transform:scale(1.2) rotate(4deg)}100%{transform:scale(1) rotate(0);opacity:1}}@keyframes correctGlow{0%{box-shadow:0 0 0 0 rgba(25,168,90,0)}40%{box-shadow:0 0 0 5px rgba(25,168,90,0.18)}100%{box-shadow:0 0 0 0 rgba(25,168,90,0)}}@keyframes wrongGlow{0%{box-shadow:0 0 0 0 rgba(239,68,68,0)}40%{box-shadow:0 0 0 5px rgba(239,68,68,0.18)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}@keyframes streakPop{0%{transform:scale(0) translateY(8px);opacity:0}55%{transform:scale(1.25) translateY(0)}100%{transform:scale(1);opacity:1}}.hit44::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);}.hit44{position:relative;}.hscroll{scrollbar-width:none;-ms-overflow-style:none;}.hscroll::-webkit-scrollbar{display:none;height:0;width:0;}@keyframes riseSoft{0%{transform:translateY(8px);opacity:0}100%{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}}@keyframes risePop{0%{transform:translateY(14px) scale(0.9);opacity:0}60%{transform:translateY(-3px) scale(1.04)}100%{transform:translateY(0) scale(1);opacity:1}}@keyframes sparkle{0%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1.3) rotate(180deg);opacity:1}100%{transform:scale(0) rotate(360deg);opacity:0}}@keyframes lauburuArm{0%{opacity:0;transform:rotate(-115deg) scale(0.28)}55%{opacity:1}100%{opacity:1;transform:rotate(0deg) scale(1)}}";var VP=document.querySelector('meta[name=viewport]');if(VP)VP.content="width=device-width,initial-scale=1,viewport-fit=cover";else{var VM=document.createElement("meta");VM.name="viewport";VM.content="width=device-width,initial-scale=1,viewport-fit=cover";document.head.appendChild(VM);};document.head.appendChild(STYLE);
+const VERSION="1.10.0";
 // RevenueCat: paste the PUBLIC Apple API key (starts with appl_) from
 // app.revenuecat.com > API Keys. Purchases stay disabled until it is set.
 const RC_API_KEY="appl_gAmUbsXTredgwvqVHdxvTPdnlCW";
@@ -227,7 +227,6 @@ const CL={A1:{title:"Beginner",color:"#F97316",bg:"#FFF4F0",dark:"#C2510E",icon:
 const TOPICS=[{key:"all",label:"All Topics"},{key:"greetings",label:"Greetings"},{key:"food",label:"Food & Drink"},{key:"numbers",label:"Numbers"},{key:"family",label:"Family"},{key:"colors",label:"Colors"},{key:"nature",label:"Nature"},{key:"body",label:"Body"},{key:"time",label:"Time"},{key:"travel",label:"Travel"},{key:"emotions",label:"Emotions"},{key:"work",label:"Work & Study"},{key:"culture",label:"Culture"},{key:"society",label:"Society"},{key:"adjectives",label:"Adjectives"},{key:"home",label:"Home"},{key:"city",label:"City & Town"},{key:"animals",label:"Animals"}];
 const TL=(function(){var o={};TOPICS.forEach(function(t){o[t.key]=t.label;});return o;})();
 const FREE=["A1"];
-var TOPIC_COLORS={"greetings":"#19A85A","food":"#E8513A","numbers":"#0891B2","family":"#C026D3","colors":"#7C3AED","nature":"#15803D","body":"#DC2626","time":"#2563EB","travel":"#0369A1","emotions":"#DB2777","work":"#475569","culture":"#9D7437","society":"#1D4ED8","adjectives":"#7C3AED"};
 const FREE_TOPICS=["greetings","food","numbers"];
 // Depth-gate model: the free tier is the entire A1 level across ALL topics.
 // Depth (A2+, cultural notes/etymology on gated words, and SRS) is Pro.
@@ -239,7 +238,9 @@ const SRS_I=[1,3,7,21,60];
 // to disagree (12 hours in one place, 24 in the others).
 const SRS_SOON=12*3600000;
 const SRS_L=["Struggling","Learning","Practicing","Solid","Mastered"];
-const SRS_C=["#FF8C94","#F59E0B","#F59E0B","#00B4D8","#19A85A"];
+// Greener means better known. These sit beside the level badges in Browse,
+// so they stay clear of the level colors (orange, cyan, purple, pink).
+const SRS_C=["#DC2626","#A7DCBF","#6CC794","#19A85A","#0E7A40"];
 const VOCAB_URL="https://ikasiandgo.com/vocabulary.json";
 /* SEED_VOCAB:BEGIN -- GENERATED by sync-vocab.js from vocabulary.json. DO NOT EDIT BY HAND. */
 const SEED_VOCAB=[
@@ -307,6 +308,7 @@ const SEED_VOCAB=[
 {"id":"itsasoa","basque":"Itsasoa","english":"Sea / Ocean","cefr":"A1","topic":"nature","pronunciation":"ee-TSAH-soh-ah","notes":"Basque whalers and cod fishermen worked off Newfoundland and Labrador in the 1500s. Red Bay in Labrador, once a Basque whaling station, is now a UNESCO World Heritage Site.","example":{"basque":"Itsasoa handia da.","english":"The sea is vast."}},
 {"id":"ibaia","basque":"Ibaia","english":"River","cefr":"A1","topic":"nature","pronunciation":"ee-BAI-ah","notes":"Ibaia is the river. Bilbo (Bilbao) sits on the Nerbioi (Nervión) river. Ibarra = valley.","example":{"basque":"Ibaia luzea da.","english":"The river is long."}},
 {"id":"euria","basque":"Euria","english":"Rain","cefr":"A1","topic":"nature","pronunciation":"EH-oo-ree-ah","notes":"Euria egiten du is it is raining, literally it makes rain. The Basque coast is one of the rainiest parts of Spain. Its fine drizzle is zirimiri, a word Spanish borrowed as sirimiri or chirimiri.","example":{"basque":"Euria egiten du.","english":"It is raining."}},
+{"id":"zirimiria","basque":"Zirimiria","english":"Drizzle","cefr":"A1","topic":"nature","pronunciation":"see-ree-MEE-ree-ah","notes":"Zirimiria is rain that falls in very fine drops. Spanish took the word as sirimiri or chirimiri.","example":{"basque":"Zirimiria egiten du.","english":"It is drizzling."}},
 {"id":"eguzkia","basque":"Eguzkia","english":"Sun","cefr":"A1","topic":"nature","pronunciation":"eh-GOOS-kee-ah","notes":"Eguzkia is the sun, usually linked to egun, day. In Basque mythology the sun is Eguzki Amandrea, Grandmother Sun.","example":{"basque":"Eguzkia horia da.","english":"The sun is yellow."}},
 {"id":"elurra","basque":"Elurra","english":"Snow","cefr":"A1","topic":"nature","pronunciation":"eh-LOOR-rah","notes":"Elurra egiten du is it is snowing, literally it makes snow. The Pyrenees get heavy snow.","example":{"basque":"Elurra egiten du.","english":"It is snowing."}},
 {"id":"basoa","basque":"Basoa","english":"Forest","cefr":"A1","topic":"nature","pronunciation":"BAH-soh-ah","notes":"Basoa is forest, and basa- means wild, as in Basajaun, lord of the forest, a figure of Basque mythology.","example":{"basque":"Basoa handia da.","english":"The forest is large."}},
@@ -449,7 +451,7 @@ const SEED_VOCAB=[
 {"id":"beroa","basque":"Beroa","english":"Hot / Warm","cefr":"A2","topic":"adjectives","pronunciation":"BEH-roh-ah","notes":"Beroa = hot or warm. Bero = heat (root). Berotasuna = warmth. Berokia = coat/jacket (literally the warming thing). Berogailua = heater.","example":{"basque":"Ura beroa da.","english":"The water is hot."}},
 {"id":"hotza","basque":"Hotza","english":"Cold","cefr":"A2","topic":"adjectives","pronunciation":"OH-tsah (h is silent)","notes":"Hotza = cold. Hotz = cold (root). Hotzikara = shiver (cold-shake). Hotzikaraz = with shivers. Hotz egiten du = it is cold. Opposite: beroa.","example":{"basque":"Negua hotza da.","english":"Winter is cold."}},
 {"id":"garbia","basque":"Garbia","english":"Clean","cefr":"A2","topic":"adjectives","pronunciation":"GAR-bee-ah","notes":"Garbia = clean or pure. Garbitu = to clean. Garbitasuna = cleanliness/purity. Garbiketa = cleaning. Garbi hitz egin = to speak clearly.","example":{"basque":"Ura garbia da.","english":"The water is clean."}},
-{"id":"gozoa","basque":"Gozoa","english":"Sweet / Delicious","cefr":"B1","topic":"adjectives","pronunciation":"GOH-soh-ah","notes":"Gozoa = sweet or delicious. Gozoki = candy/sweet treat. Gozotasuna = sweetness. Gozatu = to enjoy. Gozamenak = pleasures.","example":{"basque":"Fruta gozoa da.","english":"The fruit is sweet."}},
+{"id":"gozoa","basque":"Gozoa","english":"Sweet / Delicious","cefr":"A2","topic":"adjectives","pronunciation":"GOH-soh-ah","notes":"Gozoa = sweet or delicious. Gozoki = candy/sweet treat. Gozotasuna = sweetness. Gozatu = to enjoy. Gozamenak = pleasures.","example":{"basque":"Fruta gozoa da.","english":"The fruit is sweet."}},
 {"id":"gazia","basque":"Gazia","english":"Salty","cefr":"B1","topic":"adjectives","pronunciation":"GAH-see-ah","notes":"Gazia = salty. Gatz = salt (root). Gatzontzi = salt cellar. Gazta (cheese) is popularly linked to gatz, though the etymology is debated. Itsasoa gazia da = the sea is salty.","example":{"basque":"Itsasoa gazia da.","english":"The sea is salty."}},
 {"id":"osoa","basque":"Osoa","english":"Whole / Complete","cefr":"B1","topic":"adjectives","pronunciation":"OH-soh-ah","notes":"Osoa = whole or complete. Osotasuna = wholeness/completeness. Osotu = to complete. Oso = very (same word used as an adverb).","example":{"basque":"Aste osoa.","english":"The whole week."}},
 {"id":"normala","basque":"Normala","english":"Normal","cefr":"A2","topic":"adjectives","pronunciation":"nor-MAH-lah","notes":"Normala = normal. Normalean = normally/usually. Normalizazioa = normalization, the term used for restoring the everyday use of Basque.","example":{"basque":"Egoera normala da.","english":"The situation is normal."}},
@@ -479,31 +481,31 @@ const SEED_VOCAB=[
 {"id":"epea","basque":"Epea","english":"Period / Timeframe","cefr":"B2","topic":"time","pronunciation":"EH-peh-ah","notes":"Period or timeframe. Epe = period (root). Epe laburrean = in the short term. Epe luzera = long-term. Epe batean = within a period. Broader than epemuga, which is a specific deadline.","example":{"basque":"Epe laburrean konponduko da.","english":"It will be resolved in the short term."}},
 {"id":"iraungitzea","basque":"Iraungitzea","english":"Expiration","cefr":"B2","topic":"time","pronunciation":"ee-rown-GHEE-tseh-ah","notes":"Iraungitzea is expiration, from the verb iraungi, to expire. Iraungitze data is the expiration date, for passports, contracts, food, and medicine. Iraungi da is it has expired, and iraungi gabe is not yet expired. Iraungi also means to go out or die out, as a fire does.","example":{"basque":"Iraungitzea hurbil dago.","english":"The expiration is near."}},
 {"id":"estatistika","basque":"Estatistika","english":"Statistics","cefr":"B2","topic":"work","pronunciation":"es-tah-TEES-tee-kah","notes":"Estatistika = statistics. Estatistikoa = statistical. Eustat is the official Basque statistics agency.","example":{"basque":"Estatistika interesgarria da.","english":"Statistics are interesting."}},
-{"id":"mintzatu","basque":"Mintzatu","english":"To speak / To talk","cefr":"B1","topic":"greetings","pronunciation":"min-TSAH-too","notes":"Mintzatu and hitz egin both mean to speak.","example":{"basque":"Euskaraz mintzatzen naiz.","english":"I speak in Basque."}},
-{"id":"ulertu","basque":"Ulertu","english":"To understand","cefr":"B1","topic":"greetings","pronunciation":"oo-LER-too","notes":"Ulertu = to understand. Ulertzen dut = I understand. Ulertu al duzu? = Did you understand? Ulertzeko erraza = easy to understand. Ulerterraz = comprehensible. Ulertezina = incomprehensible.","example":{"basque":"Ulertzen duzu?","english":"Do you understand?"}},
-{"id":"ikasi","basque":"Ikasi","english":"To learn / To study","cefr":"B1","topic":"culture","pronunciation":"ee-KAH-see","notes":"Ikasi is to learn or study, so ikasten ari naiz is I am studying. Ikaslea is a student, ikasketak are studies, and ikasgela is a classroom. This app is named after it.","example":{"basque":"Ikasi nahi dut euskara.","english":"I want to learn Basque."}},
-{"id":"lagundu","basque":"Lagundu","english":"To help","cefr":"B1","topic":"greetings","pronunciation":"lah-GOON-doo","notes":"Lagundu = to help or accompany. From lagun (friend, companion). Lagunduko dizut = I will help you.","example":{"basque":"Lagunduko dizut.","english":"I will help you."}},
+{"id":"mintzatu","basque":"Mintzatu","english":"To speak / To talk","cefr":"A2","topic":"greetings","pronunciation":"min-TSAH-too","notes":"Mintzatu and hitz egin both mean to speak.","example":{"basque":"Euskaraz mintzatzen naiz.","english":"I speak in Basque."}},
+{"id":"ulertu","basque":"Ulertu","english":"To understand","cefr":"A2","topic":"greetings","pronunciation":"oo-LER-too","notes":"Ulertu = to understand. Ulertzen dut = I understand. Ulertu al duzu? = Did you understand? Ulertzeko erraza = easy to understand. Ulerterraz = comprehensible. Ulertezina = incomprehensible.","example":{"basque":"Ulertzen duzu?","english":"Do you understand?"}},
+{"id":"ikasi","basque":"Ikasi","english":"To learn / To study","cefr":"A2","topic":"culture","pronunciation":"ee-KAH-see","notes":"Ikasi is to learn or study, so ikasten ari naiz is I am studying. Ikaslea is a student, ikasketak are studies, and ikasgela is a classroom. This app is named after it.","example":{"basque":"Ikasi nahi dut euskara.","english":"I want to learn Basque."}},
+{"id":"lagundu","basque":"Lagundu","english":"To help","cefr":"A2","topic":"greetings","pronunciation":"lah-GOON-doo","notes":"Lagundu = to help or accompany. From lagun (friend, companion). Lagunduko dizut = I will help you.","example":{"basque":"Lagunduko dizut.","english":"I will help you."}},
 {"id":"aukeratu","basque":"Aukeratu","english":"To choose / To select","cefr":"B1","topic":"society","pronunciation":"ow-keh-RAH-too","notes":"Aukeratu = to choose. Aukera = option/opportunity (root). Aukeratze = choosing. Zein aukeratzen duzu? = Which do you choose?","example":{"basque":"Aukeratu ezazu.","english":"Choose."}},
 {"id":"aldatu","basque":"Aldatu","english":"To change","cefr":"B1","topic":"society","pronunciation":"al-DAH-too","notes":"Aldatu = to change. Aldaketa = change (noun). Aldakorra = changeable. Dena aldatu da = everything has changed.","example":{"basque":"Hiria asko aldatu da azken urteetan.","english":"The city has changed a lot in recent years."}},
 {"id":"jarraitu","basque":"Jarraitu","english":"To continue / To follow","cefr":"B1","topic":"travel","pronunciation":"yar-RAI-too","notes":"Jarraitu = to continue or follow. Jarraipen = continuation. Jarraitzailea = follower. Jarraitu ezazu = continue. Also used for following someone.","example":{"basque":"Jarraitu ezazu.","english":"Continue."}},
 {"id":"saiatu","basque":"Saiatu","english":"To try","cefr":"B1","topic":"emotions","pronunciation":"sai-AH-too","notes":"Saiatu = to try. Saiakera = attempt/essay. Saialdia = try/attempt. Saiatu naiz = I tried.","example":{"basque":"Saiatzen ari naiz.","english":"I am trying."}},
-{"id":"pentsatu","basque":"Pentsatu","english":"To think","cefr":"B1","topic":"greetings","pronunciation":"pen-TSAH-too","notes":"Pentsatu = to think. Pentsamendu = thought/idea. Pentsalari = thinker/philosopher. Zer pentsatzen duzu? = What do you think?","example":{"basque":"Zer pentsatzen duzu?","english":"What do you think?"}},
+{"id":"pentsatu","basque":"Pentsatu","english":"To think","cefr":"A2","topic":"greetings","pronunciation":"pen-TSAH-too","notes":"Pentsatu = to think. Pentsamendu = thought/idea. Pentsalari = thinker/philosopher. Zer pentsatzen duzu? = What do you think?","example":{"basque":"Zer pentsatzen duzu?","english":"What do you think?"}},
 {"id":"sentitu","basque":"Sentitu","english":"To feel","cefr":"B1","topic":"emotions","pronunciation":"sen-TEE-too","notes":"Sentitu is to feel. Sentitzen dut is I am sorry, or I feel something, as in bakardadea sentitzen dut, I feel lonely. With an adjective it takes naiz, as in pozik sentitzen naiz. Sentimendua is a feeling, and sentikorra is sensitive.","example":{"basque":"Pozik sentitzen naiz.","english":"I feel happy."}},
 {"id":"lortu","basque":"Lortu","english":"To achieve / To get","cefr":"B1","topic":"society","pronunciation":"LOR-too","notes":"Lortu is to achieve or to get, so lortu dut! is I did it! Ezin da lortu is it cannot be done. Lortezina is unattainable, and lorpena is an achievement.","example":{"basque":"Gogorra zen, baina lortu duzu!","english":"It was hard, but you did it!"}},
-{"id":"eman","basque":"Eman","english":"To give","cefr":"B1","topic":"greetings","pronunciation":"EH-man","notes":"Eman = to give. Eman iezadazu = give it to me. Eskua eman = to shake hands (give the hand). Adore eman = to encourage (give courage). Beldurra eman = to frighten (give fear).","example":{"basque":"Eman iezadazu.","english":"Give it to me."}},
-{"id":"hartu","basque":"Hartu","english":"To take / To receive","cefr":"B1","topic":"greetings","pronunciation":"AR-too (h is silent)","notes":"Hartu = to take or receive. Hartzaile = receiver. Harrera = reception/welcome. Hartu-eman = give and take.","example":{"basque":"Hartu ezazu.","english":"Take it."}},
-{"id":"etorri","basque":"Etorri","english":"To come","cefr":"B1","topic":"travel","pronunciation":"eh-TOR-ree","notes":"Etorri = to come. Etorri naiz = I have come. Etorriko naiz = I will come. Etorri zara? = Have you come? / Did you come? Ongi etorri = welcome!","example":{"basque":"Noiz etorriko zara?","english":"When will you come?"}},
-{"id":"joan","basque":"Joan","english":"To go","cefr":"B1","topic":"travel","pronunciation":"YOH-ahn","notes":"Joan = to go. Nora joaten zara? = Where do you go? Joango naiz = I will go. Joan-etorri = round trip (go-come).","example":{"basque":"Joango naiz.","english":"I will go."}},
+{"id":"eman","basque":"Eman","english":"To give","cefr":"A2","topic":"greetings","pronunciation":"EH-man","notes":"Eman = to give. Eman iezadazu = give it to me. Eskua eman = to shake hands (give the hand). Adore eman = to encourage (give courage). Beldurra eman = to frighten (give fear).","example":{"basque":"Eman iezadazu.","english":"Give it to me."}},
+{"id":"hartu","basque":"Hartu","english":"To take / To receive","cefr":"A2","topic":"greetings","pronunciation":"AR-too (h is silent)","notes":"Hartu = to take or receive. Hartzaile = receiver. Harrera = reception/welcome. Hartu-eman = give and take.","example":{"basque":"Hartu ezazu.","english":"Take it."}},
+{"id":"etorri","basque":"Etorri","english":"To come","cefr":"A2","topic":"travel","pronunciation":"eh-TOR-ree","notes":"Etorri = to come. Etorri naiz = I have come. Etorriko naiz = I will come. Etorri zara? = Have you come? / Did you come? Ongi etorri = welcome!","example":{"basque":"Noiz etorriko zara?","english":"When will you come?"}},
+{"id":"joan","basque":"Joan","english":"To go","cefr":"A2","topic":"travel","pronunciation":"YOH-ahn","notes":"Joan = to go. Nora joaten zara? = Where do you go? Joango naiz = I will go. Joan-etorri = round trip (go-come).","example":{"basque":"Joango naiz.","english":"I will go."}},
 {"id":"noa","basque":"Noa","english":"I am going","cefr":"A1","topic":"travel","pronunciation":"NOH-ah","notes":"Noa is the form of joan, to go, for ni, I. The place takes -ra, to, so etxera noa is I am going home.","example":{"basque":"Jatetxera noa.","english":"I am going to the restaurant."}},
 {"id":"zoaz","basque":"Zoaz","english":"You are going","cefr":"A1","topic":"travel","pronunciation":"SOH-ahs","notes":"Zoaz is the form of joan, to go, for zu, you. Nora zoaz? asks where you are going.","example":{"basque":"Etxera zoaz?","english":"Are you going home?"}},
 {"id":"doa","basque":"Doa","english":"He / She / It is going","cefr":"A1","topic":"travel","pronunciation":"DOH-ah","notes":"Doa is the form of joan, to go, for hura, he, she, or it. Nora doa? asks where is he or she going?","example":{"basque":"Ane etxera doa.","english":"Ane is going home."}},
 {"id":"goaz","basque":"Goaz","english":"We are going","cefr":"A1","topic":"travel","pronunciation":"GOH-ahs","notes":"Goaz is the form of joan, to go, for gu, we. Jatetxera goaz is we are going to the restaurant.","example":{"basque":"Etxera goaz.","english":"We are going home."}},
-{"id":"ikusi","basque":"Ikusi","english":"To see","cefr":"B1","topic":"travel","pronunciation":"ee-KOO-see","notes":"Ikusi = to see. Ikusle = spectator/viewer. Ikusgarria = spectacular (worth seeing). Ikusiko dugu = we will see. Ikusi arte = see you later!","example":{"basque":"Ikusiko dugu.","english":"We will see."}},
-{"id":"esan","basque":"Esan","english":"To say / To tell","cefr":"B1","topic":"greetings","pronunciation":"EH-san","notes":"Esan vs mintzatu: esan = to say something specific (esan dit = he told me), mintzatu = to speak in general.","example":{"basque":"Zer esan nahi duzu?","english":"What do you want to say?"}},
-{"id":"jakin","basque":"Jakin","english":"To know","cefr":"B1","topic":"greetings","pronunciation":"YAH-keen","notes":"Jakin = to know. Jakintsu = wise/knowledgeable. Jakinduria = wisdom/knowledge. Ez dakit = I do not know. Jakinarazi = to inform/notify.","example":{"basque":"Ez dakit.","english":"I do not know."}},
+{"id":"ikusi","basque":"Ikusi","english":"To see","cefr":"A2","topic":"travel","pronunciation":"ee-KOO-see","notes":"Ikusi = to see. Ikusle = spectator/viewer. Ikusgarria = spectacular (worth seeing). Ikusiko dugu = we will see. Ikusi arte = see you later!","example":{"basque":"Ikusiko dugu.","english":"We will see."}},
+{"id":"esan","basque":"Esan","english":"To say / To tell","cefr":"A2","topic":"greetings","pronunciation":"EH-san","notes":"Esan vs mintzatu: esan = to say something specific (esan dit = he told me), mintzatu = to speak in general.","example":{"basque":"Zer esan nahi duzu?","english":"What do you want to say?"}},
+{"id":"jakin","basque":"Jakin","english":"To know","cefr":"A2","topic":"greetings","pronunciation":"YAH-keen","notes":"Jakin = to know. Jakintsu = wise/knowledgeable. Jakinduria = wisdom/knowledge. Ez dakit = I do not know. Jakinarazi = to inform/notify.","example":{"basque":"Ez dakit.","english":"I do not know."}},
 {"id":"nahi","basque":"Nahi","english":"To want","cefr":"A1","topic":"emotions","pronunciation":"NAH-ee","notes":"Nahi is want, so nahi dut is I want. Nahi gabe is unintentionally, by accident, as in nahi gabe puskatu dugu, we broke it by accident. Nahikoa, enough, is as much as is wanted. Nahi eta nahi ez is whether you want to or not.","example":{"basque":"Kafe bat nahi dut.","english":"I want a coffee."}},
 {"id":"gustatzen_zait","basque":"Gustatzen zait","english":"I like it","cefr":"A1","topic":"emotions","pronunciation":"goos-TAH-tsen SIGHT","notes":"Literally it is pleasing to me. The thing you like is the subject: kafea gustatzen zait is I like coffee. For more than one thing the verb becomes zaizkit: sagarrak gustatzen zaizkit, I like apples.","example":{"basque":"Kafea gustatzen zait.","english":"I like coffee."}},
-{"id":"behar","basque":"Behar","english":"To need / Must","cefr":"B1","topic":"greetings","pronunciation":"BEH-ar","notes":"Behar = need/must. Behar dut = I need/I must. Zer behar duzu? = What do you need? Beharrezkoa = necessary.","example":{"basque":"Berandutu da, joan behar dut.","english":"It is late, I must go."}},
+{"id":"behar","basque":"Behar","english":"To need / Must","cefr":"A2","topic":"greetings","pronunciation":"BEH-ar","notes":"Behar = need/must. Behar dut = I need/I must. Zer behar duzu? = What do you need? Beharrezkoa = necessary.","example":{"basque":"Berandutu da, joan behar dut.","english":"It is late, I must go."}},
 {"id":"aberatsa","basque":"Aberatsa","english":"Rich / Wealthy","cefr":"B2","topic":"adjectives","pronunciation":"ah-beh-RAH-tsah","notes":"Aberatsa is rich. Aberastasuna is wealth, and aberastu is to become rich. The opposite is pobrea or txiroa, poor.","example":{"basque":"Herria aberatsa da.","english":"The country is wealthy."}},
 {"id":"pobrea","basque":"Pobrea","english":"Poor","cefr":"B2","topic":"adjectives","pronunciation":"POH-breh-ah","notes":"Pobrea is poor, from Spanish pobre and Latin pauper. Txiroa is also used. Pobrezia is poverty, and pobretu is to become poor.","example":{"basque":"Familia pobrea da.","english":"The family is poor."}},
 {"id":"zuzena","basque":"Zuzena","english":"Correct / Just","cefr":"B2","topic":"adjectives","pronunciation":"soo-SEH-nah","notes":"Zuzena is correct, just, or straight. Zuzendu is to correct or to direct, zuzentasuna is justice, and zuzenean is directly, or live, as in a live broadcast.","example":{"basque":"Erantzuna zuzena da.","english":"The answer is correct."}},
@@ -512,7 +514,7 @@ const SEED_VOCAB=[
 {"id":"eragina","basque":"Eragina","english":"Influence / Effect","cefr":"B2","topic":"society","pronunciation":"eh-RAH-ghee-nah","notes":"Eragina is influence or effect, from eragin, to cause. Eraginkorra is effective, and eragingarria is something that brings a thing about, a cause. Zer eragin du? asks what effect does it have?","example":{"basque":"Eragina nabarmena da.","english":"The influence is notable."}},
 {"id":"helburua","basque":"Helburua","english":"Goal / Objective","cefr":"B2","topic":"work","pronunciation":"el-BOO-roo-ah (h is silent)","notes":"Helburua is a goal, hel-, from heldu, to arrive, plus buru. Buru, head, also means the end of something, so a helburua is the end you are trying to reach. Helburua lortu is to reach the goal.","example":{"basque":"Helburua lortu dugu.","english":"We achieved our goal."}},
 {"id":"aukera","basque":"Aukera","english":"Opportunity / Option","cefr":"B2","topic":"work","pronunciation":"ow-KEH-rah","notes":"Aukera = opportunity or option. Aukeratu = to choose (verb from this root). Aukera ona = good opportunity. Aukerak eta baliabideak = opportunities and resources.","example":{"basque":"Aukera ona da.","english":"It is a good opportunity."}},
-{"id":"arazo","basque":"Arazoa","english":"Problem","cefr":"B2","topic":"society","pronunciation":"ah-RAH-soh-ah","notes":"Arazoa is a problem. Arazotsua is problematic, and arazoak konpondu is to solve problems. Arazorik ez is no problem.","example":{"basque":"Arazoa konpondu dugu.","english":"We solved the problem."}},
+{"id":"arazo","basque":"Arazoa","english":"Problem","cefr":"A2","topic":"society","pronunciation":"ah-RAH-soh-ah","notes":"Arazoa is a problem. Arazotsua is problematic, and arazoak konpondu is to solve problems. Arazorik ez is no problem.","example":{"basque":"Arazoa konpondu dugu.","english":"We solved the problem."}},
 {"id":"konponbidea","basque":"Konponbidea","english":"Solution","cefr":"B2","topic":"society","pronunciation":"kon-pon-BEE-deh-ah","notes":"Konponbidea = solution. Konpondu = to fix/solve (root) + bide = path. Literally the fixing-path. Konponbide egokia = appropriate solution.","example":{"basque":"Konponbidea aurkitu dugu.","english":"We found a solution."}},
 {"id":"baldintza","basque":"Baldintza","english":"Condition / Requirement","cefr":"B2","topic":"work","pronunciation":"bal-DEEN-tsah","notes":"Baldintza = condition or requirement. Baldintzatu = to condition/restrict. Baldintzarik gabe = unconditionally. Lan baldintzak = working conditions.","example":{"basque":"Baldintzak onak dira.","english":"The conditions are good."}},
 {"id":"ondorioa","basque":"Ondorioa","english":"Consequence / Conclusion","cefr":"B2","topic":"society","pronunciation":"on-doh-REE-oh-ah","notes":"Ondorioa = consequence or conclusion. Ondorio = consequence (root). Ondorioztatu = to conclude. Hortaz ondoriozta dezakegu = from this we can conclude.","example":{"basque":"Ondorioak larriak dira.","english":"The consequences are serious."}},
@@ -561,7 +563,7 @@ const SEED_VOCAB=[
 {"id":"hogeitahamar","basque":"Hogeita hamar","english":"Thirty","cefr":"A2","topic":"numbers","pronunciation":"OH-gay-tah ah-MAR (h is silent)","notes":"Hogei (20) + ta (and) + hamar (10) = 30. The tens are built on twenties.","example":{"basque":"Hogeita hamar urte.","english":"Thirty years."}},
 {"id":"lehena","basque":"Lehena","english":"First","cefr":"A2","topic":"numbers","pronunciation":"leh-EH-nah","notes":"Lehena = first. Bigarrena = second. Hirugarrena = third. Ordinals use -garren suffix after 1st.","example":{"basque":"Lehena naiz.","english":"I am first."}},
 {"id":"ordu_batean","basque":"Ordu batean","english":"At one o'clock","cefr":"A2","topic":"time","pronunciation":"OR-doo bah-TEH-an","notes":"At one o'clock. Ordu bietan = at two o'clock. Zer ordu da? = What time is it? Ordu erdi = half an hour; half past uses eta erdiak. Ordua hartu = to make an appointment (hitzordua = appointment). Ordutegia = schedule.","example":{"basque":"Ordu batean elkartuko gara.","english":"We will meet at one o'clock."}},
-{"id":"eta_erdia","basque":"Eta erdiak","english":"Half past","cefr":"A2","topic":"time","pronunciation":"EH-tah ER-dee-ak","notes":"Erdia is half. For half past only erdi takes the plural, so ordu bat eta erdiak is half past one, literally one and the halves, and bi eta erdiak is half past two. The verb is plural, so ordu bat eta erdiak dira.","example":{"basque":"Ordu bat eta erdiak dira.","english":"It is half past one."}},
+{"id":"eta_erdia","basque":"Eta erdiak","english":"Half past","cefr":"A1","topic":"time","pronunciation":"EH-tah ER-dee-ak","notes":"Erdia is half. For half past only erdi takes the plural, so ordu bat eta erdiak is half past one, literally one and the halves, and bi eta erdiak is half past two. The verb is plural, so ordu bat eta erdiak dira.","example":{"basque":"Ordu bat eta erdiak dira.","english":"It is half past one."}},
 {"id":"pozten_nau","basque":"Pozten nau zu ezagutzeak","english":"Nice to meet you","cefr":"A1","topic":"greetings","pronunciation":"POS-ten NOW soo eh-sah-GOO-tseh-ak","notes":"A whole phrase, worth learning as one piece. Literally it is knowing you makes me glad. Poztu is to make glad, nau is me, zu is you, and ezagutzeak is knowing.","mcOnly":true,"example":{"basque":"Kaixo, Ane. Pozten nau zu ezagutzeak.","english":"Hello, Ane. Nice to meet you."}},
 {"id":"nongoa","basque":"Nongoa zara?","english":"Where are you from?","cefr":"A1","topic":"greetings","pronunciation":"NON-goh-ah SAH-rah","notes":"Nongo = of where + -a (article) = where-from-person. Answer with -koa: Bilbokoa naiz = I am from Bilbao.","example":{"basque":"Nongoa zara zu?","english":"Where are you from?"}},
 {"id":"zenbat_urte","basque":"Zenbat urte dituzu?","english":"How old are you?","cefr":"A1","topic":"greetings","pronunciation":"SEN-bat OOR-teh dee-TOO-soo","notes":"Literally how many years do you have? Basque uses have, not be, for age. Hogei urte ditut = I am twenty.","mcOnly":true,"example":{"basque":"Zenbat urte dituzu, Mikel?","english":"How old are you, Mikel?"}},
@@ -683,7 +685,7 @@ const SEED_VOCAB=[
 {"id":"epela","basque":"Epela","english":"Warm / Lukewarm","cefr":"A2","topic":"adjectives","pronunciation":"eh-PEH-lah","notes":"Warm or lukewarm. Epel = lukewarm (root). Between beroa (hot) and hotza (cold). Eguraldi epela = mild weather. Ur epela = lukewarm water. Epeltasuna = warmth.","example":{"basque":"Ura epela da.","english":"The water is lukewarm."}},
 {"id":"biluzia","basque":"Biluzia","english":"Naked / Bare","cefr":"B1","topic":"adjectives","pronunciation":"bee-loo-SEE-ah","notes":"Naked or bare. Biluz = naked (root). Biluzi = to undress. Biluzirik = naked (adverb). Mendi biluzia = bare mountain. Used both literally and figuratively. Egia biluzia = the naked truth.","example":{"basque":"Zuhaitza biluzik dago neguan.","english":"The tree is bare in winter."}},
 {"id":"bizia","basque":"Bizia","english":"Lively / Vivid / Intense","cefr":"B1","topic":"adjectives","pronunciation":"BEE-see-ah","notes":"Lively, vivid, or intense (adjective). Do not confuse with bizi (to live, verb). Bizi-bizia = very lively. Kolore bizia = vivid color. Musika bizia = lively music. Bizitasuna = liveliness. The same root gives us bizitza (life) and bizirik (alive).","example":{"basque":"Kolore bizia du.","english":"It has a vivid color."}},
-{"id":"antzinatekoa","basque":"Antzinatekoa","english":"Ancient / From long ago","cefr":"B2","topic":"adjectives","pronunciation":"an-tsee-nah-TEH-koh-ah","notes":"Ancient or from ancient times. Antzina = long ago. Antzinatekoa = of antiquity. Antzinakoa is the more common form. Basque is a language isolate, with no known relatives.","example":{"basque":"Euskara hizkuntza antzinatekoa da.","english":"Basque is an ancient language."}},
+{"id":"antzinatekoa","basque":"Antzinakoa","english":"Ancient / From long ago","cefr":"B2","topic":"adjectives","pronunciation":"an-tsee-NAH-koh-ah","notes":"Ancient, from long ago. Antzina means long ago. Antzinateko, from antzinate, antiquity, means of antiquity. Basque is a language isolate, with no known relatives.","example":{"basque":"Euskara antzinako hizkuntza da.","english":"Basque is an ancient language."}},
 {"id":"pixka_bat","basque":"Pixka bat","english":"A little / A bit","cefr":"A1","topic":"greetings","pronunciation":"PEESH-kah bat","notes":"A little or a bit. Pixka = small amount. Pixka bat gehiago = a little more. Euskara pixka bat badakit = I know a little Basque.","example":{"basque":"Bai, pixka bat.","english":"Yes, a little."}},
 {"id":"poliki","basque":"Poliki","english":"Slowly / Gently","cefr":"A1","topic":"greetings","pronunciation":"poh-LEE-kee","notes":"Poliki is slowly or gently. Poliki hitz egin is speak slowly, and poliki-poliki is little by little.","example":{"basque":"Poliki hitz egin, mesedez.","english":"Please speak slowly."}},
 {"id":"berriz","basque":"Berriz","english":"Again / Once more","cefr":"A1","topic":"greetings","pronunciation":"BER-rees","notes":"Berriz means again, as in berriz esan, say it again, and berriz etorri, come again. Berriz ere is once again. Berriro also means again, and it is the more usual word for it. Berriz has a second sense, on the other hand, as in nik nahi dut, zuk, berriz, ez, I want to, but you, on the other hand, do not.","example":{"basque":"Berriz, mesedez.","english":"Again, please."}},
@@ -857,7 +859,7 @@ const SEED_VOCAB=[
 {"id":"gutxiengoa","basque":"Gutxiengoa","english":"Minority","cefr":"B2","topic":"society","pronunciation":"goo-chee-EN-goh-ah","notes":"Minority. Gutxien (fewest) + -go. Gutxiengo hizkuntzak = minority languages.","example":{"basque":"Gutxiengoen eskubideak babestu behar dira.","english":"The rights of minorities must be protected."}},
 {"id":"abertzaletasuna","basque":"Abertzaletasuna","english":"Patriotism / Basque nationalism","cefr":"B2","topic":"society","pronunciation":"ah-ber-tsah-leh-tah-SOO-nah","notes":"Abertzaletasuna is love of the homeland, aberri, homeland, plus -zaletasuna, love of. In Basque public life it is the usual word for Basque nationalism.","example":{"basque":"Abertzaletasuna kultura eta hizkuntzarekin lotuta dago.","english":"Basque patriotism is linked to culture and language."}},
 {"id":"eztabaida","basque":"Eztabaida","english":"Debate / Argument","cefr":"B2","topic":"society","pronunciation":"es-tah-BAI-dah","notes":"Debate or argument. Eztabaidatu = to debate. Used for both political debate and personal argument. Eztabaida publikoa = public debate.","example":{"basque":"Eztabaida politikoa bizia da.","english":"The political debate is lively."}},
-{"id":"negoziaketa","basque":"Negoziaketa","english":"Negotiation","cefr":"B2","topic":"work","pronunciation":"neh-goh-see-ah-KEH-tah","notes":"Negotiation. Formed from negoziatu (to negotiate, a Romance loan) + -keta; negoziazio is also used.","example":{"basque":"Negoziaketa luzea izan zen.","english":"The negotiation was long."}},
+{"id":"negoziaketa","basque":"Negoziazioa","english":"Negotiation","cefr":"B2","topic":"work","pronunciation":"neh-goh-see-ah-see-OH-ah","notes":"Negotiation. From negoziatu, to negotiate. Negoziaketa is also used.","example":{"basque":"Negoziazioa luzea izan zen.","english":"The negotiation was long."}},
 {"id":"estrategia","basque":"Estrategia","english":"Strategy","cefr":"B2","topic":"work","pronunciation":"es-trah-TEH-ghee-ah","notes":"Estrategia is strategy, from Greek, through Spanish. It is used in business, politics, and sports.","example":{"basque":"Estrategia berri bat behar dugu.","english":"We need a new strategy."}},
 {"id":"lehiakortasuna","basque":"Lehiakortasuna","english":"Competitiveness","cefr":"B2","topic":"work","pronunciation":"leh-ee-ah-kor-tah-SOO-nah","notes":"Lehiakortasuna is competitiveness, lehiakor, competitive, plus -tasuna.","example":{"basque":"Lehiakortasuna hobetzeko inbertitu behar dugu.","english":"We need to invest to improve competitiveness."}},
 {"id":"sindikalismoa","basque":"Sindikalismoa","english":"Labor unionism","cefr":"B2","topic":"work","pronunciation":"seen-dee-kah-lees-MOH-ah","notes":"Labor unionism. ELA and LAB are the main Basque unions.","example":{"basque":"Sindikalismoa indartsua da Euskal Herrian.","english":"Unionism is strong in the Basque Country."}},
@@ -869,7 +871,7 @@ const SEED_VOCAB=[
 {"id":"konplexua","basque":"Konplexua","english":"Complex","cefr":"B2","topic":"adjectives","pronunciation":"kon-PLEH-shoo-ah","notes":"Konplexua is complex, from Latin. Konplexutasuna is complexity.","example":{"basque":"Egoera politikoa oso konplexua da.","english":"The political situation is very complex."}},
 {"id":"eztabaidagarria","basque":"Eztabaidagarria","english":"Controversial / Debatable","cefr":"B2","topic":"adjectives","pronunciation":"es-tah-bai-dah-GAR-ree-ah","notes":"Eztabaidagarria is controversial, eztabaida, debate, plus -garria, which here means can be. Gai eztabaidagarria is a controversial topic.","example":{"basque":"Gai hori oso eztabaidagarria da.","english":"That topic is very controversial."}},
 {"id":"iraunkorra","basque":"Iraunkorra","english":"Sustainable / Lasting","cefr":"B2","topic":"adjectives","pronunciation":"ee-rown-KOR-rah","notes":"Iraunkorra is lasting or sustainable, and garapen iraunkorra is sustainable development. The academy also gives jasangarria for sustainable.","example":{"basque":"Ekonomia iraunkorra behar dugu.","english":"We need a sustainable economy."}},
-{"id":"ahula","basque":"Ahula","english":"Weak / Fragile","cefr":"B2","topic":"adjectives","pronunciation":"ah-OO-lah","notes":"Weak or fragile. Ahultasuna = weakness. Ahuldu = to weaken. Opposite: sendoa (strong). Used for physical and abstract weakness.","example":{"basque":"Posizioa ahula da negoziaketan.","english":"The position is weak in the negotiation."}},
+{"id":"ahula","basque":"Ahula","english":"Weak / Fragile","cefr":"B2","topic":"adjectives","pronunciation":"ah-OO-lah","notes":"Ahula is weak or fragile, for physical and abstract weakness. Ahultasuna is weakness, and ahuldu is to weaken. The opposite is sendoa, strong.","example":{"basque":"Posizioa ahula da negoziazioan.","english":"The position is weak in the negotiation."}},
 {"id":"sendoa","basque":"Sendoa","english":"Strong / Robust","cefr":"B2","topic":"adjectives","pronunciation":"SEN-doh-ah","notes":"Sendoa is strong or robust, and also healthy or solid. Sendotu is to strengthen, and osasun sendoa is robust health. The opposite is ahula, weak.","example":{"basque":"Ekonomia sendoa dugu.","english":"We have a strong economy."}},
 {"id":"zehatza","basque":"Zehatza","english":"Precise / Exact","cefr":"B2","topic":"adjectives","pronunciation":"seh-AH-tsah","notes":"Precise or exact. Zehatz-mehatz = precisely/exactly. Zehaztu = to specify.","example":{"basque":"Datu zehatzak behar ditugu.","english":"We need precise data."}},
 {"id":"kontraesankorra","basque":"Kontraesankorra","english":"Contradictory","cefr":"B2","topic":"adjectives","pronunciation":"kon-trah-eh-san-KOR-rah","notes":"Contradictory. Kontraesan (contradiction) + -korra. Mezua kontraesankorra da = the message is contradictory.","example":{"basque":"Bere argudioak kontraesankorrak dira.","english":"His arguments are contradictory."}},
@@ -916,14 +918,14 @@ const SEED_VOCAB=[
 {"id":"idazkaria","basque":"Idazkaria","english":"Secretary / Administrator","cefr":"A1","topic":"work","pronunciation":"ee-das-KAH-ree-ah","notes":"Secretary or administrator. Idaz- (write) + -kari. Idazkari nagusia = head secretary.","example":{"basque":"Idazkaria hemen dago.","english":"The secretary is here."}},
 {"id":"nekazaria","basque":"Nekazaria","english":"Farmer","cefr":"A1","topic":"work","pronunciation":"neh-kah-SAH-ree-ah","notes":"Nekazaria is a farmer. The baserri, the farmhouse, and its farmer are central to rural Basque life, and many Basque surnames come from farmhouse names.","example":{"basque":"Nire aitona nekazaria da.","english":"My grandfather is a farmer."}},
 {"id":"auzapeza","basque":"Auzapeza","english":"Mayor","cefr":"A1","topic":"society","pronunciation":"ow-sah-PEH-sah","notes":"Mayor. Auzo (neighborhood) + apez (priest). The word first meant an abbot or a senior council member. This is the usual term in the northern Basque Country; in the south alkatea is used.","example":{"basque":"Auzapeza hemen dago.","english":"The mayor is here."}},
-{"id":"alkatea","basque":"Alkatea","english":"Mayor (southern usage)","cefr":"A2","topic":"society","pronunciation":"al-KAH-teh-ah","notes":"Mayor, the usual word in the south. From Spanish alcalde. Alkate berria = new mayor. In the north the word is auzapeza.","example":{"basque":"Alkate berria hautatu dute.","english":"They have elected a new mayor."}},
+{"id":"alkatea","basque":"Alkatea","english":"Mayor (southern usage)","cefr":"A1","topic":"society","pronunciation":"al-KAH-teh-ah","notes":"Mayor, the usual word in the south. From Spanish alcalde. Alkate berria = new mayor. In the north the word is auzapeza.","example":{"basque":"Alkate berria hautatu dute.","english":"They have elected a new mayor."}},
 {"id":"bilioia","basque":"Bilioia","english":"Trillion (US) / Billion (European long scale, 10^12)","cefr":"B2","topic":"numbers","pronunciation":"bee-lee-OY-ah","notes":"A million millions (10^12), like Spanish billón. The US billion (10^9) is mila milioi in Basque. Bilioi bat euro = one trillion euros in US terms. Used in macroeconomic contexts.","example":{"basque":"Munduko ekonomiak ehun bilioi dolar inguru balio du.","english":"The world economy is worth about one hundred trillion dollars."}},
 {"id":"zerozero","basque":"Zero","english":"Zero","cefr":"B2","topic":"numbers","pronunciation":"SEH-roh","notes":"Zero is zero. Zerora iritsi is to reach zero, and zero tolerantzia is zero tolerance.","example":{"basque":"Tenperatura zeroan dago.","english":"The temperature is at zero."}},
 {"id":"zenbaki_osoa","basque":"Zenbaki osoa","english":"Whole number / Integer","cefr":"B2","topic":"numbers","pronunciation":"sen-BAH-kee OH-soh-ah","notes":"Zenbaki osoa is a whole number, zenbaki, number, plus osoa, whole. Zenbaki positiboak are positive numbers, and zenbaki negatiboak are negative numbers.","example":{"basque":"Bost zenbaki osoa da.","english":"Five is a whole number."}},
 {"id":"kalkulua","basque":"Kalkulua","english":"Calculation / Calculus","cefr":"B2","topic":"numbers","pronunciation":"kal-KOO-loo-ah","notes":"Kalkulua is a calculation, or calculus. Kalkulua egin and kalkulatu both mean to calculate, and kalkulagailua is a calculator. It is used in academic, financial, and scientific work.","example":{"basque":"Kalkulu hori egiteko denbora behar dut.","english":"I need time to make that calculation."}},
 {"id":"formula","basque":"Formula","english":"Formula","cefr":"B2","topic":"numbers","pronunciation":"for-MOO-lah","notes":"Formula is a formula, in mathematics and science. Formula matematikoa is a mathematical formula.","example":{"basque":"Formula hau ezagutu behar duzu azterketan.","english":"You need to know this formula for the exam."}},
 {"id":"proportzioa","basque":"Proportzioa","english":"Proportion / Ratio","cefr":"B2","topic":"numbers","pronunciation":"proh-por-TSEE-oh-ah","notes":"Proportzioa is a proportion or ratio, from Spanish proporción. Proportzioan is in proportion.","example":{"basque":"Euskaldunen proportzioa gora doa.","english":"The proportion of Basque speakers is rising."}},
-{"id":"gutxi_gora_behera","basque":"Gutxi gora-behera","english":"Approximately / Roughly","cefr":"B2","topic":"numbers","pronunciation":"GOO-chee GOH-rah beh-EH-rah","notes":"Approximately or roughly. Gutxi (little) + gora-behera (up-down). Gutxi gora-behera ehun = approximately one hundred.","example":{"basque":"Gutxi gora-behera berrehun lagun zeuden.","english":"There were approximately two hundred people."}},
+{"id":"gutxi_gora_behera","basque":"Gutxi gorabehera","english":"Approximately / Roughly","cefr":"B2","topic":"numbers","pronunciation":"GOO-chee goh-rah-beh-EH-rah","notes":"Approximately or roughly. Gutxi, little, plus gorabehera, up and down. Gutxi gorabehera ehun is about a hundred.","example":{"basque":"Gutxi gorabehera berrehun lagun zeuden.","english":"There were approximately two hundred people."}},
 {"id":"indigo","basque":"Indigoa","english":"Indigo","cefr":"B2","topic":"colors","pronunciation":"in-DEE-goh-ah","notes":"Indigoa is indigo, the deep blue-purple color.","example":{"basque":"Gaueko zerua indigo kolorekoa da.","english":"The night sky is indigo colored."}},
 {"id":"turkoisa","basque":"Turkesa","english":"Turquoise","cefr":"B2","topic":"colors","pronunciation":"toor-KEH-sah","notes":"Turkesa is turquoise, the stone and the light blue color.","example":{"basque":"Udan itsasoa turkesa izaten da.","english":"In summer the sea is turquoise."}},
 {"id":"granatea","basque":"Granatea","english":"Garnet / Dark red","cefr":"B2","topic":"colors","pronunciation":"grah-NAH-teh-ah","notes":"Garnet or dark red. From Spanish granate.","example":{"basque":"Ardoa granatea da.","english":"The wine is garnet."}},
@@ -999,7 +1001,7 @@ const SEED_VOCAB=[
 {"id":"labean_egina","basque":"Labean egina","english":"Baked / Oven-cooked","cefr":"B1","topic":"food","pronunciation":"LAH-beh-an EH-ghee-nah","notes":"Baked or oven-cooked. Labe (oven) + -an egina (made in). Labean egindako ogia = oven-baked bread. Labea = oven.","example":{"basque":"Labean egindako arraina oso goxoa da.","english":"Oven-baked fish is very delicious."}},
 {"id":"gatz_gutxiko","basque":"Gatz gutxiko","english":"Low-salt / Low-sodium","cefr":"B1","topic":"food","pronunciation":"GATS GOO-chee-koh","notes":"Low-salt or low-sodium. Gatz (salt) + gutxi (little) + -ko. Gatz gutxiko dieta = low-salt diet.","example":{"basque":"Gatz gutxiko elikadura gomendatzen dut.","english":"I recommend a low-salt diet."}},
 {"id":"zenbakiketa","basque":"Zenbaketa","english":"Counting","cefr":"B1","topic":"numbers","pronunciation":"sen-bah-KEH-tah","notes":"Counting. Zenbatu (to count) + -keta. Oinarrizko zenbaketa = basic counting. Aritmetika = arithmetic.","example":{"basque":"Zenbaketa ikasi behar dute haurrek.","english":"Children need to learn counting."}},
-{"id":"batuketak","basque":"Batuketa","english":"Addition (math)","cefr":"B1","topic":"numbers","pronunciation":"bah-too-KEH-tah","notes":"Addition in mathematics. Batu (to add/join) + -keta. Batuketa egin = to do addition. Ken = minus; kenketa = subtraction. Biderketa = multiplication. Zatiketa = division.","example":{"basque":"Batuketa sinplea da matematikan.","english":"Addition is simple in mathematics."}},
+{"id":"batuketak","basque":"Batuketa","english":"Addition (math)","cefr":"A2","topic":"numbers","pronunciation":"bah-too-KEH-tah","notes":"Addition in mathematics. Batu (to add/join) + -keta. Batuketa egin = to do addition. Ken = minus; kenketa = subtraction. Biderketa = multiplication. Zatiketa = division.","example":{"basque":"Batuketa sinplea da matematikan.","english":"Addition is simple in mathematics."}},
 {"id":"guraso_bakarra","basque":"Guraso bakarra","english":"Single parent","cefr":"B1","topic":"family","pronunciation":"goo-RAH-soh bah-KAR-rah","notes":"Single parent. Guraso (parent) + bakarra (alone/single). Guraso bakarreko familia = single-parent family.","example":{"basque":"Guraso bakarreko familia asko daude.","english":"There are many single-parent families."}},
 {"id":"seme_alaba_adoptatu","basque":"Seme-alaba adoptatua","english":"Adopted child","cefr":"B1","topic":"family","pronunciation":"SEH-meh ah-LAH-bah ah-dop-TAH-too-ah","notes":"Seme-alaba adoptatua is an adopted child, seme-alaba, son or daughter, plus adoptatu, adopted. Adopzioa is adoption. Seme-alaba adoptatu bat dugu is we have an adopted child.","example":{"basque":"Seme-alaba adoptatu bat dute.","english":"They have an adopted child."}},
 {"id":"krema_kolorea","basque":"Krema kolorea","english":"Cream color","cefr":"B1","topic":"colors","pronunciation":"KREH-mah koh-LOH-reh-ah","notes":"Cream color. Krema (cream) + kolorea (color). Krema kolorekoa = cream colored.","example":{"basque":"Hormak krema kolorekoak dira.","english":"The walls are cream colored."}},
@@ -1260,9 +1262,9 @@ const SEED_VOCAB=[
 {"id":"azpiegitura","basque":"Azpiegitura","english":"Infrastructure","cefr":"B2","topic":"city","pronunciation":"ahs-pee-eh-ghee-TOO-rah","notes":"Azpiegitura: infrastructure, literally the structure underneath.","example":{"basque":"Burdinbidea ezartzeko azpiegitura lanak.","english":"Infrastructure works for laying the railway."}},
 {"id":"eraikuntza","basque":"Eraikuntza","english":"Construction","cefr":"B2","topic":"city","pronunciation":"eh-rye-KOON-tsah","notes":"Eraikuntza: construction. Eraikina, a building, comes from the same root.","example":{"basque":"Eraikuntzan erabiltzen diren ekaiak.","english":"The materials used in construction."}},
 {"id":"merkataritza","basque":"Merkataritza","english":"Trade / Commerce","cefr":"B2","topic":"city","pronunciation":"mer-kah-tah-REE-tsah","notes":"Merkataritza: trade or commerce. Merkatua, the market, shares its root.","example":{"basque":"Hiritarrak merkataritzatik bizi ziren.","english":"The townspeople lived from trade."}},
-{"id":"udaletxea","basque":"Udaletxea","english":"Town hall","cefr":"B2","topic":"city","pronunciation":"oo-dah-LEH-cheh-ah","notes":"Udaletxea: town hall. Udal (town council) + etxe (house), the council's house.","example":{"basque":"Udaletxeko batzar aretoan.","english":"In the assembly hall of the town hall."}},
-{"id":"ikastetxea","basque":"Ikastetxea","english":"School (the building)","cefr":"B2","topic":"city","pronunciation":"ee-kahs-TEH-cheh-ah","notes":"Ikastetxea: a school as a building or institution. Ikasi (to learn) + etxe (house). An ikastola is a school that teaches in Basque.","example":{"basque":"Ikastetxeko zuzendari eta irakasleak.","english":"The school's director and teachers."}},
-{"id":"azoka","basque":"Azoka","english":"Market / Fair","cefr":"B2","topic":"city","pronunciation":"ah-SOH-kah","notes":"Azoka: a market. It is also a fair for particular goods, such as a record fair.","example":{"basque":"Azoka eguna zen Gernikan.","english":"It was market day in Gernika."}},
+{"id":"udaletxea","basque":"Udaletxea","english":"Town hall","cefr":"B1","topic":"city","pronunciation":"oo-dah-LEH-cheh-ah","notes":"Udaletxea: town hall. Udal (town council) + etxe (house), the council's house.","example":{"basque":"Udaletxeko batzar aretoan.","english":"In the assembly hall of the town hall."}},
+{"id":"ikastetxea","basque":"Ikastetxea","english":"School (the building)","cefr":"B1","topic":"city","pronunciation":"ee-kahs-TEH-cheh-ah","notes":"Ikastetxea: a school as a building or institution. Ikasi (to learn) + etxe (house). An ikastola is a school that teaches in Basque.","example":{"basque":"Ikastetxeko zuzendari eta irakasleak.","english":"The school's director and teachers."}},
+{"id":"azoka","basque":"Azoka","english":"Market / Fair","cefr":"B1","topic":"city","pronunciation":"ah-SOH-kah","notes":"Azoka: a market. It is also a fair for particular goods, such as a record fair.","example":{"basque":"Azoka eguna zen Gernikan.","english":"It was market day in Gernika."}},
 {"id":"zerbitzugunea","basque":"Zerbitzugunea","english":"Service station","cefr":"B2","topic":"city","pronunciation":"ser-bee-tsoo-GOO-neh-ah","notes":"Zerbitzugunea: a service station, where cars fill up with fuel.","example":{"basque":"Gasolina zerbitzugune gehienak itxi behar izan dituzte.","english":"They have had to close most of the gas stations."}},
 {"id":"suhiltzailea","basque":"Suhiltzailea","english":"Firefighter","cefr":"B2","topic":"city","pronunciation":"soo-eel-tsai-LEH-ah","notes":"Suhiltzailea: firefighter. Su is fire, and the rest of the word is the one who kills it.","example":{"basque":"Suhiltzaileei deitu.","english":"To call the firefighters."}},
 {"id":"udaltzaingoa","basque":"Udaltzaingoa","english":"Municipal police","cefr":"B2","topic":"city","pronunciation":"oo-dahl-TSAIN-goh-ah","notes":"Udaltzaingoa: the municipal police, the town's own force. From udal, the town council.","example":{"basque":"Donostiako Udaltzaingora deitu zuten erasoaren berri emateko.","english":"They called the Donostia municipal police to report the attack."}},
@@ -1419,12 +1421,29 @@ function pickDistractors(vocab,word,field){
   if(same.length>=3)dp=same;
   else{forced=shuffled(same);dp=dp.filter(function(w2){return same.indexOf(w2)===-1;});}
   var need=3-forced.length;
+  // The kind of gloss must match too, or its shape gives the answer away.
   // A verb is glossed "To ...", and among three nouns that alone gives it
   // away: Gosaldu was offered with To have breakfast, Menu, Egg and Pintxo.
-  // Verbs draw from verbs and everything else from everything else.
-  var isVerb=function(w){return /^to /i.test(w.english||"");};
-  var kind=dp.filter(function(w2){return isVerb(w2)===isVerb(word);});
+  // A clock time read the same way: Ordu bata da, It is one o'clock, was
+  // offered with One, One hundred and One thousand, and Ordu biak was the
+  // only o'clock on its screen. So were the person-and-verb glosses, such as
+  // I am going or You have it, among nouns. Each kind draws from its own kind
+  // first; when there are too few of them, the ones there are go in first,
+  // as with the punctuation above, and the rest come from everything else.
+  var kindOf=function(w){
+    var e=(w.english||"").replace(/\([^)]*\)/g,"").trim();
+    if(/o.clock|^quarter (past|to)\b|^half past\b/i.test(w.english||""))return "clock";
+    if(/^to /i.test(e))return "verb";
+    if(/^(i|you|he|she|it|we|they)\b/i.test(e)&&e.split(/\s+/).length>=2)return "person";
+    return "other";
+  };
+  var k0=kindOf(word);
+  var kind=dp.filter(function(w2){return kindOf(w2)===k0;});
   if(kind.length>=need)dp=kind;
+  else if(k0!=="other"&&kind.length){
+    var extra=shuffled(kind);forced=forced.concat(extra);need=3-forced.length;
+    dp=dp.filter(function(w2){return extra.indexOf(w2)===-1&&kindOf(w2)!=="clock";});
+  }
   var sl=dp.filter(function(w2){return w2.cefr===word.cefr&&w2.topic===word.topic;});
   var lv=dp.filter(function(w2){return w2.cefr===word.cefr;});
   return forced.concat(shuffled(sl.length>=need?sl:lv.length>=need?lv:dp).slice(0,need));
@@ -1560,7 +1579,7 @@ function isOtherCard(typed,target,word){
   }
   return false;
 }
-function scoreSession(results){var total=results.length,correct=0,close=0,wrong=0;for(var i=0;i<results.length;i++){var r=results[i];if(r.correct)correct++;else if(r.wasClose)close++;else wrong++;}var acc=total>0?Math.round(correct/total*100):0;var grade=acc===100?{label:"Perfect!",sub:"Flawless!",emoji:"*"}:acc>=80?{label:"Excellent",sub:"Great work!",emoji:"*"}:acc>=60?{label:"Good",sub:"Keep going!",emoji:"!"}:{label:"Keep trying",sub:"Practice makes perfect",emoji:"~"};var mw=[],cw=[],mid={};for(var j=0;j<results.length;j++){var r2=results[j];if(!r2.correct&&r2.question&&r2.question.word){var w=r2.question.word;if(!r2.wasClose&&!mid[w.id]){mw.push(w);mid[w.id]=1;}else if(r2.wasClose&&!mid[w.id]){cw.push(w);mid[w.id]=1;}}}return{total:total,correct:correct,closeButWrong:close,genuinelyWrong:wrong,accuracy:acc,grade:grade,missedWords:mw,closeWords:cw};}
+function scoreSession(results){var total=results.length,correct=0,close=0,wrong=0;for(var i=0;i<results.length;i++){var r=results[i];if(r.correct)correct++;else if(r.wasClose)close++;else wrong++;}var acc=total>0?Math.round(correct/total*100):0;var grade=acc===100?{label:"Perfect!",emoji:"*"}:acc>=80?{label:"Excellent",emoji:"*"}:acc>=60?{label:"Good",emoji:"!"}:{label:"Keep trying",emoji:"~"};var mw=[],cw=[],mid={};for(var j=0;j<results.length;j++){var r2=results[j];if(!r2.correct&&r2.question&&r2.question.word){var w=r2.question.word;if(!r2.wasClose&&!mid[w.id]){mw.push(w);mid[w.id]=1;}else if(r2.wasClose&&!mid[w.id]){cw.push(w);mid[w.id]=1;}}}return{total:total,correct:correct,closeButWrong:close,genuinelyWrong:wrong,accuracy:acc,grade:grade,missedWords:mw,closeWords:cw};}
 // The app icon, served from the bundle so it works offline. This used to be a
 // hand-drawn green glyph that predated the icon redesign, which left the header
 // showing one mark while the home screen showed another.
@@ -1615,7 +1634,7 @@ class ErrorBoundary extends React.Component{
   componentDidCatch(error,info){try{console.error("App crash caught by ErrorBoundary:",error,info);}catch(e){}}
   render(){
     if(this.state.hasError){
-      return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F8F7F5",fontFamily:"Nunito,system-ui,sans-serif",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"24px",textAlign:"center"}},
+      return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"24px",textAlign:"center"}},
         React.createElement("div",{style:{fontSize:52,marginBottom:18}},"\uD83D\uDE15"),
         React.createElement("h1",{style:{margin:"0 0 10px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.4}},"Something went wrong"),
         React.createElement("p",{style:{margin:"0 0 28px",fontSize:15,color:"#8E8E93",fontWeight:500,lineHeight:1.5,maxWidth:300}},"The app hit an unexpected error. Your progress is saved. Tap below to reload and continue."),
@@ -1827,7 +1846,7 @@ function App(){
     if(!rcReady()){alert("Restore is not available in this build.");return;}
     try{
       var res=await Purchases.restorePurchases();
-      if(res&&rcHasPro(res.customerInfo)){haptic("success");grantPro();setScreen("home");}
+      if(res&&rcHasPro(res.customerInfo)){haptic("success");grantPro();setScreen("home");setToast("restored");setTimeout(function(){setToast(null);},3000);}
       else alert("No previous purchase was found for this Apple ID.");
     }catch(e){alert("Restore failed."+(e&&e.message?" ("+e.message+")":""));}
   }
@@ -1922,13 +1941,13 @@ async function recordSession(){var today=dayAgo(0),yest=dayAgo(1),ns=streak;try{
     await Promise.all([worthStreak?recordSession():Promise.resolve(),updateSRS(res),stoppedEarly?Promise.resolve():saveSessionHistory(sc.accuracy,cfg?cfg.cefr:"A1",cfg?cfg.topic:"all")]);setResults(res);setScreen("results");if(!stoppedEarly)maybeAskForRating(sc);}
   var isBooting=!streakLoaded&&screen==="home";
   var isLoadingVocab=!isBooting&&vocabNet==="loading"&&vocabVersion===0&&screen==="home";
-return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backgroundColor:"#F8F7F5",minHeight:"100vh"}}>
+return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backgroundColor:"#F2F2F7",minHeight:"100vh"}}>
     {isLoadingVocab&&<div style={{position:"fixed",top:0,left:0,right:0,height:3,zIndex:9998,background:"linear-gradient(90deg,#19A85A,#22C070,#19A85A)",backgroundSize:"200% 100%",animation:"shimmer 1.5s infinite"}}/>}
-    {toast&&<div style={{position:"fixed",bottom:24,left:"50%",transform:"translateX(-50%)",zIndex:9999,backgroundColor:toast==="offline"?"#555":toast==="loading"?"#8E8E93":"#19A85A",color:"#fff",fontSize:13,fontWeight:700,padding:"10px 20px",borderRadius:24,boxShadow:"0 4px 16px rgba(0,0,0,0.2)",whiteSpace:"nowrap",pointerEvents:"none"}}>{toast==="offline"?"Offline. Showing saved words.":toast==="loading"?"Loading...":"Vocabulary updated!"}</div>}
+    {toast&&<div style={{position:"fixed",top:"calc(env(safe-area-inset-top) + 12px)",left:"50%",transform:"translateX(-50%)",zIndex:9999,backgroundColor:toast==="offline"?"#555":toast==="loading"?"#8E8E93":"#19A85A",color:"#fff",fontSize:13,fontWeight:700,padding:"10px 20px",borderRadius:24,boxShadow:"0 4px 16px rgba(0,0,0,0.2)",whiteSpace:"nowrap",pointerEvents:"none"}}>{toast==="offline"?"Offline. Showing saved words.":toast==="loading"?"Loading...":toast==="restored"?"Purchase restored. Pro is unlocked.":"Vocabulary updated!"}</div>}
     {isBooting&&(
-      <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F8F7F5"}}>
+      <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7"}}>
         {/* Header skeleton */}
-        <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 40%,#19A85A 100%)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:0}}>
+        <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:0}}>
           <div style={{display:"flex",alignItems:"center",gap:12,paddingBottom:20}}>
             <Logo size={32}/>
             <div style={{flex:1}}>
@@ -1946,17 +1965,17 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
           {/* Browse + Games row */}
           <div style={{display:"flex",gap:8,marginBottom:16}}>
             {[1,2].map(function(i){return(
-              <div key={i} style={{flex:1,height:62,backgroundColor:"#fff",borderRadius:14,border:"1px solid #F0F0F0",animation:"pulse 1.4s ease-in-out infinite"}}/>
+              <div key={i} style={{flex:1,height:62,backgroundColor:"#fff",borderRadius:14,border:"1px solid #E8E8E8",animation:"pulse 1.4s ease-in-out infinite"}}/>
             );})}
           </div>
           {/* Daily goal card */}
-          <div style={{height:90,backgroundColor:"#fff",borderRadius:18,border:"1px solid #F0F0F0",marginBottom:16,animation:"pulse 1.4s ease-in-out infinite"}}/>
+          <div style={{height:90,backgroundColor:"#fff",borderRadius:18,border:"1px solid #E8E8E8",marginBottom:16,animation:"pulse 1.4s ease-in-out infinite"}}/>
           {/* SRS card */}
-          <div style={{height:80,backgroundColor:"#fff",borderRadius:18,border:"1px solid #F0F0F0",marginBottom:16,animation:"pulse 1.4s ease-in-out infinite"}}/>
+          <div style={{height:80,backgroundColor:"#fff",borderRadius:18,border:"1px solid #E8E8E8",marginBottom:16,animation:"pulse 1.4s ease-in-out infinite"}}/>
           {/* Level cards */}
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:16}}>
             {[1,2,3,4].map(function(i){return(
-              <div key={i} style={{height:88,backgroundColor:"#fff",borderRadius:18,border:"1px solid #F0F0F0",animation:"pulse 1.4s ease-in-out infinite",animationDelay:(i*0.1)+"s"}}/>
+              <div key={i} style={{height:88,backgroundColor:"#fff",borderRadius:18,border:"1px solid #E8E8E8",animation:"pulse 1.4s ease-in-out infinite",animationDelay:(i*0.1)+"s"}}/>
             );})}
           </div>
           {/* Start button */}
@@ -1978,7 +1997,8 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
     freeCount={VOCABULARY.filter(isFreeWord).length}
     onStart={function(){doPurchase(function(){if(cfg){var qs=buildSession(VOCABULARY,cfg.cefr,cfg.topic,cfg.cumulative,20,[],srsData,true);if(qs.length){beginQuiz();setMistakesRound(false);setQuizOrigin(null);setCustomQuizWords(null);setQs(qs);setResults([]);setScreen("quiz");return;}}setScreen("home");});}}
   />}
-    {screen==="games"&&<GamesScreen onBack={function(){setScreen("home");}} onUpgrade={function(){setScreen("paywall");}} onPairs={function(){setScreen("pairs");}} onTap={function(){setScreen("tap");}} onTxoko={function(){setScreen("txoko");}} onOrdutegi={function(){setScreen("ordutegi");}} onKoloreak={function(){setScreen("koloreak");}} onArbola={function(){setScreen("arbola");}} isPro={isProOrTrial}/>}
+    {screen==="games"&&<GamesScreen onBack={function(){setScreen("home");}} onUpgrade={function(){setScreen("paywall");}} onPairs={function(){setScreen("pairs");}} onTap={function(){setScreen("tap");}} onTxoko={function(){setScreen("txoko");}} onOrdutegi={function(){setScreen("ordutegi");}} onKoloreak={function(){setScreen("koloreak");}} onArbola={function(){setScreen("arbola");}} onKalkulua={function(){setScreen("kalkulua");}} isPro={isProOrTrial}/>}
+    {screen==="kalkulua"&&<KalkulagailuaScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){setScreen("paywall");}}/>}
     {screen==="pairs"&&<PairsScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){setScreen("paywall");}}/>}
     {screen==="tap"&&<TapScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){setScreen("paywall");}}/>}
     {screen==="txoko"&&<BasqueKitchenScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){setScreen("paywall");}}/>}
@@ -2002,7 +2022,7 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
       startCustomQuiz(all,"learn",false,review);
     }}/>}
     <StatusBarGuard watch={screen}/>
-    {showOnb&&<OnboardingScreen onDone={function(){STORE.set("onboarding_done","1").catch(function(){});setShowOnb(false);}} onUpgrade={function(){STORE.set("onboarding_done","1").catch(function(){});setShowOnb(false);setScreen("paywall");}}/>}
+    {showOnb&&<OnboardingScreen isPro={isPro} trialAvailable={!trialUsed&&!isPro} onDone={function(){STORE.set("onboarding_done","1").catch(function(){});setShowOnb(false);}} onUpgrade={function(){STORE.set("onboarding_done","1").catch(function(){});setShowOnb(false);setScreen("paywall");}}/>}
   </div>);}
 function HomeScreen(props){
   var VOCABULARY=_VOCAB;
@@ -2016,7 +2036,7 @@ function HomeScreen(props){
   var _s4=useState(20);var sessionLen=_s4[0];var setSessionLen=_s4[1];
   // Both of these are set once and then never touched, so their buttons are
   // folded behind the line that already states the current value. The line
-  // is the control; it says "change" so it reads as one.
+  // is the control; its green word ("options", "adjust") says what it opens.
   var _so=useState(false);var showOpts=_so[0];var setShowOpts=_so[1];
   var _sg=useState(false);var showGoal=_sg[0];var setShowGoal=_sg[1];
   // Lesson progress, read the same way the Learn screen reads it, so the hero
@@ -2035,12 +2055,29 @@ function HomeScreen(props){
   function setCumul(fn){var nv=typeof fn==="function"?fn(cumul):fn;setCumulRaw(nv);setLvlRaw(function(l){setTopicRaw(function(t){STORE.set("last_config",JSON.stringify({lvl:l,topic:t,cumul:nv})).catch(function(){});return t;});return l;});}
   useEffect(function(){STORE.get("last_config").then(function(r){if(r&&r.value){try{var d=JSON.parse(r.value);if(d.lvl)setLvlRaw(d.lvl);if(d.topic)setTopicRaw(d.topic);if(d.cumul)setCumulRaw(d.cumul);}catch(e){}}}).catch(function(){});},[]);
   var L=CL[lvl];
+  // The chosen topic can sit far along the chip row, out of sight, so the
+  // Start button named a topic the screen did not show. Bring it into view,
+  // scrolling the row only, never the page.
+  // The small text links on home (options, About, adjust, Full progress)
+  // pad out to a tap area of about 40px and take the padding back with a
+  // negative margin, so nothing on screen moves.
+  var chipsRef=React.useRef(null);
+  React.useEffect(function(){
+    var row=chipsRef.current;if(!row)return;
+    var chip=row.querySelector('[data-topic="'+topic+'"]');if(!chip)return;
+    // Measured against the row itself. offsetLeft is measured from the page
+    // body here, so on a wide screen (iPad, Mac), where the column is
+    // centered, it pushed the selected chip out of view.
+    var rr=row.getBoundingClientRect(),cr=chip.getBoundingClientRect();
+    var left=row.scrollLeft+(cr.left-rr.left)-(row.clientWidth-cr.width)/2;
+    row.scrollTo({left:Math.max(0,left),behavior:"smooth"});
+  },[topic]);
   var topicCounts=useMemo(function(){var o={};var allPool=getPool(VOCABULARY,lvl,"all",cumul,isPro);o.all=allPool.length;for(var i=0;i<TOPICS.length;i++){var t=TOPICS[i];if(t.key==="all")continue;var p=getPool(VOCABULARY,lvl,t.key,cumul,isPro);o[t.key]=p.length;}return o;},[lvl,cumul,isPro,_VOCAB.length,vocabVersion]);
   var poolSize=topic==="all"?topicCounts.all:(topicCounts[topic]||0);
   var effectiveCount=Math.min(poolSize,sessionLen);// No totalSessions guard: a new user is on A1, so this is already false for
   // them. All the guard did was tell someone whose trial lapsed on a higher
   // level that no words matched their filter, when the words were simply locked.
-  var isLockedLevel=!isPro&&lvl!=="A1";var pw=poolSize===0?(isLockedLevel?{msg:"Upgrade to Pro to access "+lvl+" words.",c:"#D97706",bg:"#FFF8F0",b:"#F59E0B",cta:true}:{msg:"No words match. Try a different filter.",c:"#C85070",bg:"#FFFAFA",b:"#FF7B89"}):effectiveCount<5?{msg:"Only "+effectiveCount+" words, so questions will repeat.",c:"#D97706",bg:"#FFF8F0",b:"#F59E0B"}:null;
+  var isLockedLevel=!isPro&&lvl!=="A1";var pw=poolSize===0?(isLockedLevel?{msg:lvl+" words are part of Pro.",c:"#D97706",bg:"#FFF8F0",b:"#F59E0B",cta:true}:{msg:"No words match. Try a different filter.",c:"#C85070",bg:"#FFFAFA",b:"#FF7B89"}):effectiveCount<5?{msg:"Only "+effectiveCount+" words, so questions will repeat.",c:"#D97706",bg:"#FFF8F0",b:"#F59E0B"}:null;
   var browseCount=useMemo(function(){return VOCABULARY.filter(function(w){return isPro||isFreeWord(w);}).length;},[isPro,_VOCAB.length,vocabVersion]);
   var storyCount=(_STORIES&&_STORIES.length)||0;
   // The hero card names the next lesson instead of describing the path, the
@@ -2068,7 +2105,7 @@ function HomeScreen(props){
     // action. The hero at the top already says what to do, and spaced
     // repetition is worth a plain sentence rather than the words "memory
     // tracker", which explain nothing.
-    srsCard=React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:16,padding:"14px 16px",border:"1px solid #E8E8E8",boxShadow:"0 2px 12px rgba(0,0,0,0.06)"}},
+    srsCard=React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:16,padding:"14px 16px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}},
       React.createElement("p",{style:{margin:"0 0 4px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},"Word Memory"),
       React.createElement("p",{style:{margin:0,fontSize:12,color:"#8E8E93",lineHeight:1.45}},"Nothing here yet. Once you start, we bring each word back just before you would forget it.")
     );
@@ -2080,34 +2117,13 @@ function HomeScreen(props){
     var pct=srsStats.total>0?Math.round(srsStats.learned/srsStats.total*100):0;
     var dueN=dueWords.length;var tiles=[{n:dueN,l:"Due",c:dueN>0?"#D97706":"#AEAEB2",bg:dueN>0?"#FFF8F0":"#F2F2F7"},{n:srsStats.mastered,l:"Mastered",c:"#19A85A",bg:"#EDFAF3"},{n:srsStats.learning,l:"Learning",c:"#8E8E93",bg:"#F2F2F7"},{n:srsStats.unseen,l:"New",c:"#AEAEB2",bg:"#F2F2F7"}];
     srsCard=React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:16,padding:"14px 16px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}},
-      React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}},React.createElement("p",{style:{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}},"Word Memory")),
+      React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}},React.createElement("p",{style:{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}},"Word Memory"),React.createElement("button",{onClick:onProgress,style:{background:"none",border:"none",padding:"14px 8px",margin:"-14px -8px",cursor:"pointer",fontFamily:"inherit",fontSize:12,fontWeight:800,color:"#19A85A"}},"Full progress →")),
       React.createElement("div",{style:{height:8,backgroundColor:"#F2F2F7",borderRadius:4,overflow:"hidden",marginBottom:10}},React.createElement("div",{style:{height:"100%",backgroundColor:"#19A85A",borderRadius:3,width:pct+"%"}})),
-      React.createElement("p",{style:{margin:"0 0 6px",fontSize:11,color:"#8E8E93",fontWeight:500}},srsStats.learned+" of "+(isPro?VOCABULARY.length:VOCABULARY.filter(isFreeWord).length)+" words learned"),
-          React.createElement("div",{style:{display:"flex",gap:8}},tiles.map(function(s,i){return React.createElement("div",{key:i,style:{flex:1,backgroundColor:s.bg,borderRadius:12,padding:"8px 4px",textAlign:"center"}},React.createElement("p",{style:{margin:0,fontSize:16,fontWeight:900,color:s.c}},s.n),React.createElement("p",{style:{margin:0,fontSize:10,fontWeight:700,color:s.c,textTransform:"uppercase"}},s.l));})),
-      (!isPro&&srsStats.learned>0&&srsStats.learned===srsStats.total)?React.createElement("div",{style:{marginTop:10,backgroundColor:"#FFF8F0",border:"1.5px solid #F59E0B",borderRadius:12,padding:"10px 12px"}},React.createElement("p",{style:{margin:0,fontSize:12,fontWeight:800,color:"#D97706"}},"A1 complete! Unlock A2, B1 and B2 to keep going."),React.createElement("button",{onClick:onUpgrade,style:{marginTop:8,backgroundColor:"#F59E0B",border:"none",borderRadius:12,padding:"6px 12px",fontSize:11,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}},"Upgrade to Pro")):dueN>0?React.createElement("button",{onClick:function(){if(onReview)onReview();},style:{width:"100%",marginTop:10,backgroundColor:"#19A85A",border:"none",borderRadius:12,padding:"11px",fontSize:13,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit",boxShadow:"0 1px 3px rgba(0,0,0,0.12)"}},"Review "+Math.min(dueN,20)+" word"+(Math.min(dueN,20)===1?"":"s")):null
+      React.createElement("p",{style:{margin:"0 0 6px",fontSize:11,color:"#8E8E93",fontWeight:500}},srsStats.learned.toLocaleString("en-US")+" of "+(isPro?VOCABULARY.length:VOCABULARY.filter(isFreeWord).length).toLocaleString("en-US")+" words learned"),
+          React.createElement("div",{style:{display:"flex",gap:8}},tiles.map(function(s,i){return React.createElement("div",{key:i,style:{flex:1,backgroundColor:s.bg,borderRadius:12,padding:"8px 4px",textAlign:"center"}},React.createElement("p",{style:{margin:0,fontSize:16,fontWeight:900,color:s.c}},s.n.toLocaleString("en-US")),React.createElement("p",{style:{margin:0,fontSize:10,fontWeight:700,color:s.c,textTransform:"uppercase"}},s.l));})),
+      (!isPro&&srsStats.learned>0&&srsStats.learned===srsStats.total)?React.createElement("div",{style:{marginTop:10,backgroundColor:"#FFF8F0",border:"1.5px solid #F59E0B",borderRadius:12,padding:"10px 12px"}},React.createElement("p",{style:{margin:0,fontSize:12,fontWeight:800,color:"#D97706"}},"A1 complete! Unlock A2, B1, and B2 to keep going."),React.createElement("button",{onClick:onUpgrade,style:{marginTop:8,backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"6px 12px",fontSize:11,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}},"Get Pro")):dueN>0?React.createElement("button",{onClick:function(){if(onReview)onReview();},style:{width:"100%",marginTop:10,backgroundColor:"#fff",border:"1.5px solid #19A85A",borderRadius:12,padding:"9px",fontSize:13,fontWeight:800,color:"#0E7A40",cursor:"pointer",fontFamily:"inherit"}},"Review "+Math.min(dueN,20)+" word"+(Math.min(dueN,20)===1?"":"s")):null
     );
   }
-  var masteredByLevel=useMemo(function(){var o={};["A1","A2","B1","B2"].forEach(function(lv){var lvlWords=VOCABULARY.filter(function(w){return w.cefr===lv;});o[lv]=lvlWords.filter(function(w){return srsData[w.id]&&(srsData[w.id].score||0)>=1;}).length;o[lv+"_total"]=lvlWords.length;});return o;},[srsData,_VOCAB.length,vocabVersion]);
-  var levelCards=["A1","A2","B1","B2"].map(function(key){var L2=CL[key];var active=lvl===key;var k=key;
-    var actCard=function(){if(!isPro&&k!=="A1"){setModal(k);return;}setLvl(k);};
-    return React.createElement("div",{key:key,role:"button",tabIndex:0,onClick:actCard,onKeyDown:function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();actCard();}},style:{borderRadius:16,padding:"14px 12px",display:"flex",flexDirection:"column",gap:5,cursor:"pointer",border:"2px solid "+(active?L2.color:"#F0F0F0"),backgroundColor:active?L2.bg:(!isPro&&k!=="A1")?"#FAFAFA":"#fff",boxShadow:active?"0 1px 3px rgba(0,0,0,0.10)":"0 1px 2px rgba(0,0,0,0.05)",transform:"none",textAlign:"left",fontFamily:"inherit",transition:"all 0.18s ease",opacity:(!isPro&&k!=="A1")?0.75:1}},
-      React.createElement("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"flex-start"}},
-        React.createElement("span",{style:{fontSize:10,fontWeight:800,color:L2.color,backgroundColor:active?"#fff":L2.bg,padding:"2px 8px",borderRadius:12,border:"1px solid rgba(0,0,0,0.1)"}},key),
-        (!isPro&&key!=="A1")?React.createElement("span",{style:{fontSize:10,fontWeight:800,color:active?"rgba(255,255,255,0.8)":"#F59E0B",backgroundColor:active?"rgba(255,255,255,0.2)":"#FFF8F0",padding:"2px 6px",borderRadius:12}},"PRO"):null
-      ),
-      React.createElement("p",{style:{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A",letterSpacing:-0.2}},L2.title),
-      React.createElement("div",{style:{marginTop:4}},
-  React.createElement("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:3}},
-    React.createElement("p",{style:{margin:0,fontSize:11,color:"#8E8E93"}},WC[key]+" words"+((!isPro&&key==="A1")?" free":"")),
-    React.createElement("p",{style:{margin:0,fontSize:10,color:active?L2.dark:key==="A1"&&totalSessions===0?"#19A85A":"#AEAEB2",fontWeight:700}},(!isPro&&key!=="A1"?"🔒 ":"")+(WC[key]>0&&masteredByLevel[key]>=WC[key]?"✓ Complete":masteredByLevel[key]>0?masteredByLevel[key]+" learned":""))
-  ),
-  React.createElement("div",{style:{height:3,backgroundColor:active?"#fff":"#F2F2F7",borderRadius:2,overflow:"hidden"}},
-    React.createElement("div",{style:{height:"100%",borderRadius:2,backgroundColor:L2.color,width:(masteredByLevel[key+"_total"]>0?Math.round(masteredByLevel[key]/masteredByLevel[key+"_total"]*100):0)+"%" }})
-  )
-),
-      active?React.createElement("button",{onClick:function(e){e.stopPropagation();setModal(k);},style:{marginTop:4,background:"#fff",border:"1px solid "+L2.color,borderRadius:12,padding:"2px 8px",fontSize:10,fontWeight:700,color:L2.dark,cursor:"pointer",fontFamily:"inherit",alignSelf:"flex-start"}},"ⓘ Level info"):null
-    );
-  });
   var today4=localDay();
   var daysSinceOpened=0;if(lastOpened&&lastOpened!==today4){var diff=Math.round((new Date(today4)-new Date(lastOpened))/86400000);daysSinceOpened=isNaN(diff)?0:diff;}
   var goalPct=Math.min(Math.round(todayCount/(dailyGoal||10)*100),100);
@@ -2116,6 +2132,8 @@ function HomeScreen(props){
   var freeWords=VOCABULARY.filter(isFreeWord);
   var wotd=freeWords.length>0?freeWords[dayNum%freeWords.length]:null;
   var _ml=modal&&CL[modal]?CL[modal]:null;
+  // Days of trial left, rounded up so the last day reads "1 day left", not 0.
+  var trialDaysLeft=trialUntil?Math.max(0,Math.ceil((new Date(trialUntil)-new Date())/86400000)):0;
   function onClose(){setModal(null);}
   var modalJSX=_ml?(<div style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.55)",zIndex:200,display:"flex",alignItems:"flex-end"}} onClick={function(){onClose();}}><div style={{backgroundColor:"#fff",borderTopLeftRadius:28,borderTopRightRadius:28,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",overflow:"hidden"}} onClick={function(e){e.stopPropagation();}}><div style={{backgroundColor:_ml.color,padding:"20px 20px 16px"}}><div style={{display:"flex",alignItems:"center",gap:12}}><span style={{fontSize:28,fontWeight:900,color:"rgba(255,255,255,0.9)"}}>{modal}</span><div style={{flex:1}}><p style={{margin:0,fontSize:18,fontWeight:900,color:"#fff"}}>{_ml.title}</p><p style={{margin:"2px 0 0",fontSize:12,color:"rgba(255,255,255,0.8)"}}>{_ml.tagline}</p></div><button aria-label="Close" style={{background:"rgba(255,255,255,0.2)",border:"none",color:"#fff",width:30,height:30,borderRadius:"50%",cursor:"pointer",fontSize:14,fontFamily:"inherit"}} onClick={function(){onClose();}}>✕</button></div></div><div style={{padding:"16px 20px 32px",maxHeight:"70vh",overflowY:"auto"}}><p style={{margin:"0 0 10px",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.8}}>At this level you can...</p>{_ml.canDo.map(function(c,i){return(<div key={i} style={{display:"flex",gap:10,marginBottom:8}}><span style={{fontSize:12,fontWeight:800,color:"#fff",backgroundColor:_ml.color,width:18,height:18,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,marginTop:1}}>✓</span><p style={{margin:0,fontSize:13,color:"#1A1A1A",fontWeight:500,lineHeight:1.4}}>{c}</p></div>);})}<div style={{backgroundColor:_ml.bg,borderRadius:12,padding:"12px 14px",marginTop:12,border:"1.5px solid rgba(0,0,0,0.1)"}}><p style={{margin:0,fontSize:13,color:"#555",lineHeight:1.55,fontWeight:500}}>Tip: {_ml.tip}</p></div><div style={{display:"flex",gap:8,marginTop:12}}><div style={{flex:1,backgroundColor:"#F2F2F7",borderRadius:12,padding:"10px",textAlign:"center"}}><p style={{margin:0,fontSize:16,fontWeight:900,color:_ml.color}}>{WC[modal]}</p><p style={{margin:0,fontSize:10,color:"#8E8E93",fontWeight:600}}>WORDS</p></div><div style={{flex:1,backgroundColor:"#F2F2F7",borderRadius:12,padding:"10px",textAlign:"center"}}><p style={{margin:0,fontSize:12,fontWeight:800,color:"#1A1A1A"}}>{_ml.studyHours}</p><p style={{margin:0,fontSize:10,color:"#8E8E93",fontWeight:600}}>GUIDED STUDY</p></div></div><button style={{width:"100%",marginTop:14,border:"none",borderRadius:12,padding:"14px",fontSize:15,fontWeight:800,color:"#fff",cursor:"pointer",backgroundColor:_ml.color,boxShadow:"0 1px 3px rgba(0,0,0,0.10)",fontFamily:"inherit"}} onClick={function(){if(!isPro&&modal!=="A1"){onClose();onUpgrade();return;}setLvl(modal);onClose();}}>{!isPro&&modal!=="A1"?"Unlock "+modal+" words":"Study "+modal+" words"}</button></div></div></div>):null;
   return(<div style={{maxWidth:"var(--shell)",margin:"0 auto",display:"flex",flexDirection:"column",minHeight:"100vh",backgroundColor:"#F2F2F7"}}>
@@ -2130,9 +2148,8 @@ function HomeScreen(props){
         </div>
         <div style={{display:"flex",gap:5,alignItems:"center"}}>
           {!isPro&&!isTrialActive&&(
-            <button onClick={onUpgrade} style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:20,padding:"6px 11px",border:"1px solid rgba(255,255,255,0.2)",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
-              <p style={{margin:0,fontSize:10,fontWeight:900,color:"#fff",lineHeight:1.1}}>PRO</p>
-              <p style={{margin:0,fontSize:8,fontWeight:600,color:"rgba(255,255,255,0.6)"}}>unlock</p>
+            <button className="hit44" onClick={onUpgrade} style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:20,padding:"6px 11px",border:"1px solid rgba(255,255,255,0.2)",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
+              <p style={{margin:0,fontSize:11,fontWeight:900,color:"#fff",lineHeight:1.1}}>Get Pro</p>
             </button>
           )}
           {/* isPro here is "has access", which a trial also grants, so the
@@ -2141,8 +2158,8 @@ function HomeScreen(props){
               with no days left and no way through to the purchase. */}
           {isTrialActive&&(
             <button onClick={onUpgrade} style={{backgroundColor:"rgba(255,200,0,0.15)",borderRadius:20,padding:"6px 11px",border:"1px solid rgba(255,200,0,0.3)",textAlign:"center",cursor:"pointer",fontFamily:"inherit"}}>
-              <p style={{margin:0,fontSize:11,fontWeight:900,color:"#FFE066",lineHeight:1.1}}>{Math.max(0,Math.ceil((new Date(trialUntil)-new Date())/86400000))}d trial</p>
-              <p style={{margin:0,fontSize:8,fontWeight:700,color:"rgba(255,220,0,0.8)"}}>unlock →</p>
+              <p style={{margin:0,fontSize:11,fontWeight:900,color:"#FFE066",lineHeight:1.1}}>{trialDaysLeft===1?"1 day left":trialDaysLeft+" days left"}</p>
+              <p style={{margin:"1px 0 0",fontSize:10,fontWeight:700,color:"rgba(255,220,0,0.85)"}}>Get Pro →</p>
             </button>
           )}
           {isPro&&!isTrialActive&&(
@@ -2150,10 +2167,14 @@ function HomeScreen(props){
               <p style={{margin:0,fontSize:10,fontWeight:900,color:"#fff",lineHeight:1.1}}>PRO ✓</p>
             </div>
           )}
-          <button onClick={onMenu} aria-label="Menu" style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:20,width:32,height:32,border:"1px solid rgba(255,255,255,0.2)",cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",padding:0,flexShrink:0}}>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <path d="M4 7h16M4 12h16M4 17h16"/>
-            </svg>
+          {/* The 32px circle sits inside a 44px button, so the tap area is
+              Apple's minimum while the header looks the same. */}
+          <button onClick={onMenu} aria-label="Menu" style={{background:"none",border:"none",width:44,height:44,margin:-6,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",padding:0,flexShrink:0}}>
+            <span style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:20,width:32,height:32,boxSizing:"border-box",border:"1px solid rgba(255,255,255,0.2)",display:"flex",alignItems:"center",justifyContent:"center"}}>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16"/>
+              </svg>
+            </span>
           </button>
         </div>
       </div>
@@ -2162,24 +2183,24 @@ function HomeScreen(props){
     {/* ── The path comes first. It is what the App Store listing leads with,
            and at this length it is the product; the quiz is the side door. ── */}
     <div style={{padding:"14px 14px 0"}}>
-      <button onClick={onLearn} style={{width:"100%",border:"none",borderRadius:16,padding:"18px 20px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",background:"linear-gradient(135deg,#5B21B6,#7C3AED)",boxShadow:"0 4px 16px rgba(124,58,237,0.3)",position:"relative",overflow:"hidden",display:"flex",alignItems:"center",gap:14}}>
-        <div style={{position:"absolute",top:-20,right:-20,width:90,height:90,borderRadius:"50%",backgroundColor:"rgba(255,255,255,0.08)"}}/>
+      <button onClick={onLearn} style={{width:"100%",border:"2px solid #19A85A",borderRadius:16,padding:"16px 18px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",backgroundColor:"#fff",boxShadow:"0 4px 16px rgba(14,122,64,0.12)",position:"relative",overflow:"hidden",display:"flex",alignItems:"center",gap:14}}>
+        <div style={{position:"absolute",top:-20,right:-20,width:90,height:90,borderRadius:"50%",backgroundColor:"#EDFAF3"}}/>
         <div style={{fontSize:38,flexShrink:0,position:"relative"}}>🎓</div>
         <div style={{flex:1,position:"relative"}}>
-          <p style={{margin:0,fontSize:11,fontWeight:800,color:"rgba(255,255,255,0.6)",letterSpacing:0.2}}>Ikasbidea · your path</p>
-          <p style={{margin:"3px 0 0",fontSize:18,fontWeight:900,color:"#fff",letterSpacing:-0.4}}>{heroTitle}</p>
+          <p style={{margin:0,fontSize:11,fontWeight:800,color:"#0E7A40",letterSpacing:0.2}}>{nextLesson?"Ikasbidea · next lesson":"Ikasbidea · your path"}</p>
+          <p style={{margin:"3px 0 0",fontSize:18,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.4}}>{heroTitle}</p>
           {doneLessons.length>0?(
             <div>
-              <div style={{margin:"9px 0 0",height:5,backgroundColor:"rgba(255,255,255,0.25)",borderRadius:3,overflow:"hidden"}}>
-                <div style={{height:"100%",backgroundColor:"#fff",borderRadius:3,width:Math.round(doneLessons.length/LESSONS.length*100)+"%",transition:"width 0.5s ease"}}/>
+              <div style={{margin:"9px 0 0",height:5,backgroundColor:"#E8E8E8",borderRadius:3,overflow:"hidden"}}>
+                <div style={{height:"100%",backgroundColor:"#19A85A",borderRadius:3,width:Math.round(doneLessons.length/LESSONS.length*100)+"%",transition:"width 0.5s ease"}}/>
               </div>
-              <p style={{margin:"6px 0 0",fontSize:12,color:"rgba(255,255,255,0.88)",fontWeight:600}}>{doneLessons.length} of {LESSONS.length} lessons done</p>
+              <p style={{margin:"6px 0 0",fontSize:12,color:"#8E8E93",fontWeight:600}}>{doneLessons.length} of {LESSONS.length} lessons done</p>
             </div>
           ):(
-            <p style={{margin:"2px 0 0",fontSize:13,color:"rgba(255,255,255,0.88)",fontWeight:600}}>{heroSub}</p>
+            <p style={{margin:"2px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600}}>{heroSub}</p>
           )}
         </div>
-        <span style={{fontSize:20,color:"rgba(255,255,255,0.7)",position:"relative",flexShrink:0}}>→</span>
+        <span style={{fontSize:20,color:"#19A85A",position:"relative",flexShrink:0}}>→</span>
       </button>
     </div>
 
@@ -2193,23 +2214,24 @@ function HomeScreen(props){
         {["A1","A2","B1","B2"].map(function(key){
           var active=lvl===key;var locked=!isPro&&key!=="A1";var L2=CL[key];
           return(
-            <button key={key} onClick={function(){if(locked){setModal(key);return;}setLvl(key);}}
+            <button key={key} aria-label={locked?key+", Pro":key} onClick={function(){if(locked){setModal(key);return;}setLvl(key);}}
               style={{flex:1,padding:"12px 4px",border:"none",borderBottom:active?"3px solid "+L2.color:"3px solid transparent",backgroundColor:active?L2.bg+"80":"#fff",cursor:"pointer",fontFamily:"inherit",textAlign:"center",transition:"all 0.15s"}}>
               <p style={{margin:0,fontSize:14,fontWeight:900,color:active?L2.color:locked?"#C7C7CC":"#8E8E93",lineHeight:1}}>{key}</p>
-              <p style={{margin:0,fontSize:8,color:active?L2.color:"#C7C7CC",fontWeight:600,marginTop:1}}>{locked?"🔒":active?"●":"·"}</p>
+              {/* Amber "Pro" says why the tab is grey; the 8px lock emoji was hard to see. */}
+              {locked&&<p style={{margin:"3px 0 0",fontSize:10,color:"#D97706",fontWeight:800,lineHeight:1}}>Pro</p>}
             </button>
           );
         })}
       </div>
 
       {/* Topic chips */}
-      <div className="hscroll" style={{display:"flex",gap:5,overflowX:"auto",padding:"10px 14px",WebkitOverflowScrolling:"touch",borderBottom:"1px solid #F2F2F7"}}>
+      <div ref={chipsRef} className="hscroll" style={{display:"flex",gap:5,overflowX:"auto",padding:"10px 14px",WebkitOverflowScrolling:"touch",borderBottom:"1px solid #F2F2F7"}}>
         {TOPICS.map(function(t){
           var active=topic===t.key;var cnt=topicCounts[t.key]||0;var bad=t.key!=="all"&&cnt===0;var tk=t.key;
           var locked=false;// depth-gate: all topics are free at A1; A2+ is gated by level, not topic
           return(
-            <button key={t.key} onClick={function(){if(!bad){if(locked){onUpgrade();}else{setTopic(tk);}}}}
-              style={{flexShrink:0,padding:"6px 12px",borderRadius:20,border:"1.5px solid "+(active?L.dark:"#E8E8E8"),backgroundColor:active?L.color:"#F2F2F7",cursor:bad?"default":"pointer",fontFamily:"inherit",opacity:bad?0.4:1,transition:"all 0.12s"}}>
+            <button key={t.key} data-topic={t.key} onClick={function(){if(!bad){if(locked){onUpgrade();}else{setTopic(tk);}}}}
+              style={{flexShrink:0,padding:"8px 13px",borderRadius:20,border:"1.5px solid "+(active?L.dark:"#E8E8E8"),backgroundColor:active?L.color:"#F2F2F7",cursor:bad?"default":"pointer",fontFamily:"inherit",opacity:bad?0.4:1,transition:"all 0.12s"}}>
               <span style={{fontSize:12,fontWeight:active?800:500,color:active?"#fff":locked?"#C7C7CC":"#555",whiteSpace:"nowrap"}}>{locked?"🔒 ":""}{t.label}</span>
             </button>
           );
@@ -2219,8 +2241,8 @@ function HomeScreen(props){
       {/* Controls + Start */}
       <div style={{padding:"12px 14px 14px"}}>
         
-        {pw&&<div style={{backgroundColor:pw.bg,border:"1.5px solid "+pw.b,borderRadius:12,padding:"9px 12px",marginBottom:10}}><p style={{margin:"0 0 "+(pw.cta?"6px":"0"),fontSize:12,color:pw.c,fontWeight:600}}>{pw.msg}</p>{pw.cta&&<button onClick={onUpgrade} style={{width:"100%",backgroundColor:"#19A85A",border:"none",borderRadius:12,padding:"8px",fontSize:12,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}}>Unlock with Pro</button>}</div>}
-        <button style={{width:"100%",border:"none",borderRadius:16,padding:"17px",fontSize:17,fontWeight:900,color:"#fff",cursor:poolSize===0?"not-allowed":"pointer",backgroundColor:poolSize===0?"#C7C7CC":L.color,boxShadow:poolSize===0?"none":"0 1px 3px rgba(0,0,0,0.12)",fontFamily:"inherit",letterSpacing:-0.3,transition:"all 0.15s"}} onClick={function(){
+        {pw&&<div style={{backgroundColor:pw.bg,border:"1.5px solid "+pw.b,borderRadius:12,padding:"9px 12px",marginBottom:10}}><p style={{margin:"0 0 "+(pw.cta?"6px":"0"),fontSize:12,color:pw.c,fontWeight:600}}>{pw.msg}</p>{pw.cta&&<button onClick={onUpgrade} style={{width:"100%",backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"8px",fontSize:12,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}}>Get Pro</button>}</div>}
+        <button style={{width:"100%",border:"2px solid "+(poolSize===0?"#C7C7CC":L.color),borderRadius:14,padding:"12px",fontSize:15,fontWeight:900,color:poolSize===0?"#AEAEB2":L.dark,cursor:poolSize===0?"not-allowed":"pointer",backgroundColor:"#fff",fontFamily:"inherit",letterSpacing:-0.2,transition:"all 0.15s"}} onClick={function(){
           // The count the button states, not the session length setting. With
           // sessionLen passed straight through, "Start · 10 questions" on a
           // ten-word topic ran twenty, asking every word twice. Below five
@@ -2229,10 +2251,17 @@ function HomeScreen(props){
           {poolSize>0?"Start · "+effectiveCount+" questions":"No words available"}
         </button>
         {poolSize>0&&(
-          <button onClick={function(){setShowOpts(function(v){return !v;});}} style={{display:"block",width:"100%",margin:"7px 0 0",background:"none",border:"none",padding:"2px 0",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
-            <span style={{fontSize:11,color:"#8E8E93",fontWeight:600}}>{lvl} · {topicLabel}</span>
-            <span style={{fontSize:11,color:"#19A85A",fontWeight:800,marginLeft:6}}>{showOpts?"close":"change"}</span>
-          </button>
+          <div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:12,margin:"7px 0 0"}}>
+            <button onClick={function(){setShowOpts(function(v){return !v;});}} style={{background:"none",border:"none",padding:"12px 6px",margin:"-10px -6px",cursor:"pointer",fontFamily:"inherit"}}>
+              <span style={{fontSize:11,color:"#8E8E93",fontWeight:600}}>{lvl} · {topicLabel}</span>
+              <span style={{fontSize:11,color:"#19A85A",fontWeight:800,marginLeft:6}}>{showOpts?"close":"options"}</span>
+            </button>
+            {/* The level cards that opened this sheet were taken off the
+                home screen in 1.10, since the tabs above already pick the
+                level. Locked tabs still open it; this opens it for the
+                current one. */}
+            <button onClick={function(){setModal(lvl);}} style={{background:"none",border:"none",padding:"12px 6px",margin:"-10px -6px",cursor:"pointer",fontFamily:"inherit",fontSize:11,color:"#19A85A",fontWeight:800}}>About {lvl}</button>
+          </div>
         )}
         {showOpts&&<div style={{display:"flex",alignItems:"center",gap:6,marginTop:10}}>
           <div style={{display:"flex",gap:4,flex:1}}>
@@ -2257,9 +2286,9 @@ function HomeScreen(props){
       {props.trialEnded&&!isPro&&!trialCardHidden&&(
         <div style={{backgroundColor:"#fff",border:"1.5px solid #F59E0B",borderRadius:16,padding:"13px 14px"}}>
           <p style={{margin:"0 0 4px",fontSize:13,fontWeight:800,color:"#D97706"}}>Your free trial has ended</p>
-          <p style={{margin:"0 0 8px",fontSize:12,color:"#8E8E93"}}>Unlock Pro to keep every level, or keep learning with the free A1 words.</p>
-          <button onClick={onUpgrade} style={{width:"100%",backgroundColor:"#19A85A",border:"none",borderRadius:12,padding:"10px",fontSize:13,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit",boxShadow:"0 1px 3px rgba(0,0,0,0.12)"}}>Unlock Pro</button>
-          <button onClick={function(){setTrialCardHidden(true);try{STORE.set("trial_card_hidden","1").catch(function(){});}catch(e){}}} style={{width:"100%",marginTop:6,background:"none",border:"none",padding:"6px",fontSize:12,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>Not now</button>
+          <p style={{margin:"0 0 8px",fontSize:12,color:"#8E8E93"}}>Get Pro to keep every level, or keep learning with the free A1 words.</p>
+          <button onClick={onUpgrade} style={{width:"100%",backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"10px",fontSize:13,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit",boxShadow:"0 1px 3px rgba(0,0,0,0.12)"}}>Get Pro</button>
+          <button onClick={function(){setTrialCardHidden(true);try{STORE.set("trial_card_hidden","1").catch(function(){});}catch(e){}}} style={{width:"100%",marginTop:2,background:"none",border:"none",padding:"12px 6px",fontSize:12,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>Not now</button>
         </div>
       )}
 
@@ -2268,7 +2297,7 @@ function HomeScreen(props){
         <button onClick={onBrowse} style={{backgroundColor:"#fff",border:"none",borderRadius:16,padding:"14px 10px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",position:"relative",overflow:"hidden"}}>
           <span style={{fontSize:20,display:"block",marginBottom:6,marginTop:4}}>📖</span>
           <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>Browse</p>
-          <p style={{margin:0,fontSize:11,color:"#8E8E93",fontWeight:500}}>{isPro?browseCount+" words":browseCount+" of "+VOCABULARY.length}</p>
+          <p style={{margin:0,fontSize:11,color:"#8E8E93",fontWeight:500}}>{isPro?browseCount.toLocaleString("en-US")+" words":browseCount.toLocaleString("en-US")+" of "+VOCABULARY.length.toLocaleString("en-US")}</p>
         </button>
         <button onClick={onStories} style={{backgroundColor:"#fff",border:"none",borderRadius:16,padding:"14px 10px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",position:"relative",overflow:"hidden"}}>
           <span style={{fontSize:20,display:"block",marginBottom:6,marginTop:4}}>📚</span>
@@ -2278,7 +2307,7 @@ function HomeScreen(props){
         <button onClick={onGames} style={{backgroundColor:"#fff",border:"none",borderRadius:16,padding:"14px 10px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",position:"relative",overflow:"hidden"}}>
           <span style={{fontSize:20,display:"block",marginBottom:6,marginTop:4}}>🎮</span>
           <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>Games</p>
-          <p style={{margin:0,fontSize:11,color:"#8E8E93",fontWeight:500}}>6 games</p>
+          <p style={{margin:0,fontSize:11,color:"#8E8E93",fontWeight:500}}>7 games</p>
         </button>
       </div>
 
@@ -2286,11 +2315,11 @@ function HomeScreen(props){
       <div style={{display:"grid",gridTemplateColumns:wotd?"1fr 1fr":"1fr",gap:8}}>
         <div style={{backgroundColor:"#fff",borderRadius:16,padding:"13px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}}>
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:6}}>
-            <p style={{margin:0,fontSize:12,fontWeight:800,color:"#1A1A1A"}}>{goalDone?"🎯":"📅"} Today</p>
-            <p style={{margin:0,fontSize:11,color:goalDone?"#19A85A":"#8E8E93",fontWeight:700}}>{todayCount}/{dailyGoal} words</p>
+            <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>Today</p>
+            <p style={{margin:0,fontSize:11,color:goalDone?"#19A85A":"#8E8E93",fontWeight:700}}>{goalDone?"Goal met ✓":todayCount+" of "+dailyGoal+" words"}</p>
           </div>
           <div style={{height:5,backgroundColor:"#F2F2F7",borderRadius:3,overflow:"hidden",marginBottom:7}}>
-            <div style={{height:"100%",backgroundColor:goalDone?"#19A85A":"#F59E0B",borderRadius:3,width:goalPct+"%",transition:"width 0.5s ease"}}/>
+            <div style={{height:"100%",backgroundColor:"#19A85A",borderRadius:3,width:goalPct+"%",transition:"width 0.5s ease"}}/>
           </div>
           {goalDone?(
             <p style={{margin:0,fontSize:11,color:"#19A85A",fontWeight:700}}>✓ Goal complete!</p>
@@ -2298,9 +2327,9 @@ function HomeScreen(props){
             <div>
             {/* Three permanent buttons for a number people pick once. The
                 line already states the answer, so it carries the control. */}
-            <button onClick={function(){setShowGoal(function(v){return !v;});}} style={{background:"none",border:"none",padding:0,margin:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",gap:5}}>
-              <span style={{fontSize:9.5,color:"#AEAEB2",fontWeight:700}}>Daily goal</span>
-              <span style={{fontSize:9.5,color:"#19A85A",fontWeight:800}}>{showGoal?"close":"change"}</span>
+            <button onClick={function(){setShowGoal(function(v){return !v;});}} style={{background:"none",border:"none",padding:"14px 8px",margin:"-14px -8px",cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",gap:5}}>
+              <span style={{fontSize:11,color:"#8E8E93",fontWeight:700}}>Daily goal</span>
+              <span style={{fontSize:11,color:"#19A85A",fontWeight:800}}>{showGoal?"close":"adjust"}</span>
             </button>
             {showGoal&&(
               <div style={{display:"flex",gap:4,marginTop:5}}>
@@ -2319,59 +2348,42 @@ function HomeScreen(props){
             <div style={{marginTop:9,paddingTop:8,borderTop:"1px solid #F2F2F7",display:"flex",alignItems:"center",gap:6}}>
               <span style={{fontSize:13}}>{streak>0?"🔥":"🌱"}</span>
               <span style={{fontSize:11,fontWeight:700,color:streak>0?"#1A1A1A":"#8E8E93"}}>{streak>0?(streak+" day streak"):"Start a streak today"}</span>
-              {streak>1&&streak===longest&&<span style={{fontSize:9.5,fontWeight:800,color:"#F59E0B"}}>BEST</span>}
+              {streak>1&&streak===longest&&<span style={{fontSize:10,fontWeight:800,color:"#F59E0B"}}>BEST</span>}
             </div>
           )}
           {daysSinceOpened>=2&&<p style={{margin:"5px 0 0",fontSize:10,color:"#8E8E93"}}>Back after {daysSinceOpened} days!</p>}
         </div>
         {wotd&&(
           <button onClick={function(){onBrowse(wotd.id);}} style={{backgroundColor:"#fff",border:"none",borderRadius:16,padding:"13px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",position:"relative",overflow:"hidden",cursor:"pointer",fontFamily:"inherit",textAlign:"left",width:"100%"}}>
-            <p style={{margin:"4px 0 5px",fontSize:9,fontWeight:800,color:"#19A85A",textTransform:"uppercase",letterSpacing:0.8}}>✨ Today's word</p>
+            <p style={{margin:"0 0 6px",fontSize:13,fontWeight:800,color:"#1A1A1A"}}>Today's word</p>
             <p style={{margin:"0 0 2px",fontSize:18,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.3,lineHeight:1.1}}>{wotd.basque}</p>
             <p style={{margin:"0 0 3px",fontSize:12,color:"#555",fontWeight:600}}>{wotd.english}</p>
-            <p style={{margin:"0 0 4px",fontSize:9,color:"#AEAEB2",fontWeight:600,letterSpacing:0.2}}>{wotd.pronunciation}</p>
-            <p style={{margin:0,fontSize:10,color:"#19A85A",fontWeight:800}}>Read the story →</p>
+            <p style={{margin:"0 0 4px",fontSize:11,color:"#8E8E93",fontWeight:600}}>{wotd.pronunciation}</p>
+            <p style={{margin:0,fontSize:12,color:"#19A85A",fontWeight:800}}>See the word card →</p>
           </button>
         )}
       </div>
 
       {/* ── SRS / Word memory ── */}
       {srsCard}
-      {srsLoaded&&(srsStats.mastered>0||srsStats.due>0||srsStats.learning>0)&&(
-        <button onClick={onProgress} style={{width:"100%",marginTop:10,backgroundColor:"#fff",border:"none",borderRadius:16,boxShadow:"0 1px 3px rgba(0,0,0,0.07)",padding:"13px 16px",cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"space-between",boxShadow:"0 1px 3px rgba(0,0,0,0.05)"}}>
-          <span style={{display:"flex",alignItems:"center",gap:9}}>
-            <span style={{fontSize:17}}>📊</span>
-            <span style={{fontSize:14,fontWeight:800,color:"#1A1A1A"}}>View full progress</span>
-          </span>
-          <span style={{fontSize:16,color:"#C7C7CC"}}>→</span>
-        </button>
-      )}
 
-      {/* ── Level cards (for info/unlock) ── */}
-      {!isPro&&(
+      {/* ── Pro, for free players ── The Levels grid that sat here repeated
+          the level tabs at the top of the quiz card, and per-level progress
+          is on the Progress screen. What it carried that nothing else did
+          was the way to Pro, so that is what stays. */}
+      {/* Not while the trial-ended card above is showing: one ask per screen. */}
+      {!isPro&&!(props.trialEnded&&!trialCardHidden)&&(
         <div style={{backgroundColor:"#fff",borderRadius:16,padding:"14px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}}>
-          <p style={{margin:"0 0 10px",fontSize:12,fontWeight:800,color:"#1A1A1A"}}>Levels</p>
-          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
-            {levelCards}
-          </div>
-          <button onClick={onUpgrade} style={{display:"block",marginTop:10,width:"100%",backgroundColor:"#FFF8F0",border:"1.5px solid #FED7AA",borderRadius:12,padding:"10px",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
+          <p style={{margin:"0 0 4px",fontSize:13,fontWeight:800,color:"#1A1A1A"}}>Ikasi Pro</p>
+          <p style={{margin:"0 0 10px",fontSize:12,color:"#8E8E93",lineHeight:1.45}}>{proWords} more words at A2, B1, and B2, {proLessons} more lessons, and {proStories} more stories.</p>
+          <button onClick={onUpgrade} style={{display:"block",width:"100%",backgroundColor:"#FFF8F0",border:"1.5px solid #FED7AA",borderRadius:12,padding:"10px",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
             <p style={{margin:0,fontSize:12,fontWeight:800,color:"#D97706"}}>✦ {trialAvailable?"Try Pro free for 7 days":"Unlock everything"}</p>
-            {!trialAvailable&&<p style={{margin:"2px 0 0",fontSize:11,fontWeight:600,color:"#E0963C"}}>{proWords} words · {proLessons} lessons · {proStories} stories</p>}
           </button>
           {trialAvailable&&(
             <p style={{margin:"5px 0 0",fontSize:10,color:"#AEAEB2",fontWeight:600,textAlign:"center"}}>No card needed. It ends on its own.</p>
           )}
         </div>
       )}
-      {isPro&&(
-        <div style={{backgroundColor:"#fff",borderRadius:16,padding:"14px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}}>
-          <p style={{margin:"0 0 10px",fontSize:12,fontWeight:800,color:"#1A1A1A"}}>Levels</p>
-          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
-            {levelCards}
-          </div>
-        </div>
-      )}
-
 
     </div>
     {modalJSX}
@@ -2456,8 +2468,8 @@ function QuizScreen(props){
                 </div>
                 <div style={{flex:1}}>
                   <p style={{margin:0,fontSize:16,fontWeight:900,color:result.correct?"#19A85A":result.wasClose?"#D97706":"#EF4444",letterSpacing:-0.2}}>{resLabel}</p>
-                  {!result.correct&&!isType&&snoozeCorrect&&<p style={{margin:"2px 0 0",fontSize:13,color:"#1A1A1A",fontWeight:700}}>Answer: <span style={{color:result.wasClose?"#D97706":"#EF4444",fontWeight:900}}>{snoozeCorrect}</span></p>}
-                  {isType&&!result.correct&&result.userAnswer&&<p style={{margin:"2px 0 0",fontSize:12,color:"#8E8E93"}}>You typed: "{result.userAnswer}"</p>}
+                  {!result.correct&&!isType&&snoozeCorrect&&<p style={{margin:"2px 0 0",fontSize:13,color:"#1A1A1A",fontWeight:700}}>The answer is <span style={{color:result.wasClose?"#D97706":"#EF4444",fontWeight:900}}>{snoozeCorrect}</span></p>}
+                  {isType&&!result.correct&&result.userAnswer&&<p style={{margin:"2px 0 0",fontSize:12,color:"#8E8E93"}}>You typed "{result.userAnswer}"</p>}
                 </div>
                 {result.correct&&correctStreak>=3&&(
                   <div style={{flexShrink:0,backgroundColor:"#19A85A",borderRadius:14,padding:"4px 10px",animation:"streakPop 0.4s cubic-bezier(0.34,1.56,0.64,1) 0.15s both"}}>
@@ -2468,9 +2480,9 @@ function QuizScreen(props){
               {/* Pronunciation */}
               <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:q.word.notes||q.word.example?8:0}}>
                 <span style={{fontSize:12,fontWeight:700,color:"#8E8E93",backgroundColor:"#F2F2F7",padding:"4px 12px",borderRadius:20}}>{q.word.pronunciation}</span>
-                {q.word.notes&&<button onClick={function(){setShowNote(function(n){return !n;});}} style={{background:showNote?"#EDFAF3":"#F2F2F7",border:"none",cursor:"pointer",fontSize:12,fontWeight:700,color:showNote?"#19A85A":"#8E8E93",padding:"4px 12px",borderRadius:20,fontFamily:"inherit"}}>ⓘ Note</button>}
+                {q.word.notes&&<button className="hit44" onClick={function(){setShowNote(function(n){return !n;});}} style={{background:showNote?"#EDFAF3":"#F2F2F7",border:"none",cursor:"pointer",fontSize:12,fontWeight:700,color:showNote?"#19A85A":"#8E8E93",padding:"4px 12px",borderRadius:20,fontFamily:"inherit"}}>ⓘ Note</button>}
               </div>
-              {showNote&&q.word.notes&&<p style={{margin:"0 0 8px",fontSize:12,color:"#555",lineHeight:1.65,backgroundColor:"#F9F9F9",borderRadius:10,padding:"8px 12px"}}>{q.word.notes}</p>}
+              {showNote&&q.word.notes&&<p style={{margin:"0 0 8px",fontSize:12,color:"#555",lineHeight:1.65,backgroundColor:"#F2F2F7",borderRadius:10,padding:"8px 12px"}}>{q.word.notes}</p>}
               {q.word.example&&q.word.example.basque&&(
                 <div style={{backgroundColor:"#F2F2F7",borderRadius:12,padding:"10px 12px",borderLeft:"3px solid "+lc}}>
                   <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{q.word.example.basque}</p>
@@ -2491,9 +2503,9 @@ function QuizScreen(props){
 
     {/* ── Header ── */}
     <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,paddingTop:56,paddingLeft:14,paddingRight:14,paddingBottom:12,backgroundColor:"#fff",flexShrink:0}}>
-      <button style={{background:"#F2F2F7",border:"none",color:"#555",fontSize:15,cursor:"pointer",padding:0,fontFamily:"inherit",width:34,height:34,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}} onClick={function(){if(idx>0||latest.current.length>0)setConfirmExit(true);else onExit();}}>✕</button>
+      <button className="hit44" style={{background:"#F2F2F7",border:"none",color:"#555",fontSize:15,cursor:"pointer",padding:0,fontFamily:"inherit",width:34,height:34,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}} onClick={function(){if(idx>0||latest.current.length>0)setConfirmExit(true);else onExit();}}>✕</button>
       <div style={{flex:1,display:"flex",flexDirection:"column",gap:4}}>
-        <div role="progressbar" aria-label="Quiz progress" aria-valuenow={idx+1} aria-valuemin={1} aria-valuemax={questions.length} aria-valuetext={"Question "+(idx+1)+" of "+questions.length} style={{height:6,backgroundColor:"#E8E8EE",borderRadius:3,overflow:"hidden"}}>
+        <div role="progressbar" aria-label="Quiz progress" aria-valuenow={idx+1} aria-valuemin={1} aria-valuemax={questions.length} aria-valuetext={"Question "+(idx+1)+" of "+questions.length} style={{height:6,backgroundColor:"#E8E8E8",borderRadius:3,overflow:"hidden"}}>
           <div style={{height:"100%",borderRadius:3,background:"linear-gradient(90deg,"+ld+","+lc+")",width:(((idx+(result?1:0))/questions.length)*100)+"%",transition:"width 0.5s cubic-bezier(0.34,1.56,0.64,1)"}}/>
         </div>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}>
@@ -2521,12 +2533,12 @@ function QuizScreen(props){
 
       {/* Mode chip */}
       <div style={{display:"flex",alignItems:"center",gap:6}}>
-        <span style={{fontSize:11,fontWeight:800,padding:"4px 12px",borderRadius:20,color:isFB?"#7C3AED":isMC?"#B45309":"#0D9488",backgroundColor:isFB?"#EDE9FE":isMC?"#FEF3C7":"#CCFBF1",letterSpacing:0.2}}>{isFB?"Complete the sentence":isMC?(snz?"Choose the Basque word":"Choose the meaning"):"Type in Basque"}</span>
-        {isNewWord&&<span style={{fontSize:10,fontWeight:800,color:"#fff",backgroundColor:"#F59E0B",padding:"3px 8px",borderRadius:12}}>NEW</span>}
+        <span style={{fontSize:11,fontWeight:800,padding:"4px 12px",borderRadius:20,color:"#555",backgroundColor:"#E8E8E8",letterSpacing:0.2}}>{isFB?"Complete the sentence":isMC?(snz?"Choose the Basque word":"Choose the meaning"):"Type in Basque"}</span>
+        {isNewWord&&<span style={{fontSize:10,fontWeight:800,color:"#0E7A40",backgroundColor:"#EDFAF3",padding:"3px 8px",borderRadius:12}}>NEW</span>}
       </div>
 
       {/* ── Question card ── */}
-      <div key={"card-"+idx} style={{backgroundColor:"#FEFEFC",borderRadius:26,overflow:"hidden",boxShadow:result?"none":"0 6px 28px rgba(0,0,0,0.05)",border:"2px solid "+(result?(result.correct?"#19A85A":result.wasClose?"#F59E0B":"#EF4444"):"transparent"),transition:"border-color 0.25s, box-shadow 0.25s",animation:"slideUp 0.2s ease"}}>
+      <div key={"card-"+idx} style={{backgroundColor:"#fff",borderRadius:26,overflow:"hidden",boxShadow:result?"none":"0 6px 28px rgba(0,0,0,0.05)",border:"2px solid "+(result?(result.correct?"#19A85A":result.wasClose?"#F59E0B":"#EF4444"):"transparent"),transition:"border-color 0.25s, box-shadow 0.25s",animation:"slideUp 0.2s ease"}}>
 
         {/* Soft tinted accent band at top */}
         <div style={{height:5,background:"linear-gradient(90deg,"+lc+","+ld+")",opacity:0.5}}/>
@@ -2536,8 +2548,8 @@ function QuizScreen(props){
           {/* MC / Typing question */}
           {(isMC||isType||result)&&!isFB&&(
             <div style={{textAlign:"center"}}>
-              {q.review&&<p style={{display:"inline-block",margin:"0 0 12px",padding:"3px 11px",borderRadius:20,backgroundColor:"#F5F3FF",color:"#6D28D9",fontSize:12,fontWeight:800,letterSpacing:0.2}}>From an earlier lesson</p>}
-              <h2 style={{margin:"0 0 10px",fontSize:isMC&&!snz?(q.word.basque.length>14?26:q.word.basque.length>10?32:40):30,fontWeight:800,color:"#2A2A28",letterSpacing:-0.3,wordBreak:"break-word",lineHeight:1.2}}>{isMC&&!snz?q.word.basque:q.prompt}</h2>
+              {q.review&&<p style={{display:"inline-block",margin:"0 0 12px",padding:"3px 11px",borderRadius:20,backgroundColor:"#EDFAF3",color:"#0E7A40",fontSize:12,fontWeight:800,letterSpacing:0.2}}>From an earlier lesson</p>}
+              <h2 style={{margin:"0 0 10px",fontSize:isMC&&!snz?(q.word.basque.length>14?26:q.word.basque.length>10?32:40):30,fontWeight:800,color:"#1A1A1A",letterSpacing:-0.3,wordBreak:"break-word",lineHeight:1.2}}>{isMC&&!snz?q.word.basque:q.prompt}</h2>
               {isMC&&!result&&<p style={{margin:0,fontSize:12,color:"#B8B8C0",fontWeight:600,letterSpacing:0.2}}>{snz?"Which is the Basque word?":"What does this mean in English?"}</p>}
               {isType&&!result&&<p style={{margin:"4px 0 0",fontSize:11,color:lc,fontWeight:800,letterSpacing:0.5,textTransform:"uppercase"}}>→ type in Basque</p>}
               {result&&isMC&&<p style={{margin:"4px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600,fontStyle:"italic"}}>{q.word.pronunciation}</p>}
@@ -2567,18 +2579,19 @@ function QuizScreen(props){
           {/* Typing input */}
           {isType&&!result&&(
             <div style={{marginTop:12}}>
-              <input ref={inputRef} aria-label="Type your answer in Basque" style={{width:"100%",border:"2px solid #E8E8E8",borderRadius:16,padding:"15px 18px",fontSize:18,fontWeight:600,color:"#1A1A1A",outline:"none",boxSizing:"border-box",fontFamily:"inherit",backgroundColor:"#F9F9F9"}} placeholder="Type in Basque…" value={typed} onChange={function(e){if(!result)setTyped(e.target.value);}} onKeyDown={function(e){if(e.key==="Enter"&&typed.trim()&&!result)submit(typed);}} autoFocus autoComplete="off" autoCapitalize="off" autoCorrect="off" enterKeyHint="go" spellCheck={false}/>
+              <input ref={inputRef} aria-label="Type your answer in Basque" style={{width:"100%",border:"2px solid #E8E8E8",borderRadius:16,padding:"15px 18px",fontSize:18,fontWeight:600,color:"#1A1A1A",outline:"none",boxSizing:"border-box",fontFamily:"inherit",backgroundColor:"#F2F2F7"}} placeholder="Type in Basque…" value={typed} onChange={function(e){if(!result)setTyped(e.target.value);}} onKeyDown={function(e){if(e.key==="Enter"&&typed.trim()&&!result)submit(typed);}} autoFocus autoComplete="off" autoCapitalize="off" autoCorrect="off" enterKeyHint="go" spellCheck={false}/>
               {/* Check sits under the field, where the keyboard cannot cover
                   it. It used to be in the bottom bar, behind the keyboard, and
                   the only way to answer was the keyboard's own arrow key. */}
               <button style={{width:"100%",marginTop:10,border:"none",borderRadius:14,padding:"13px",fontSize:15,fontWeight:900,cursor:ready?"pointer":"default",background:ready?"linear-gradient(135deg,"+ld+","+lc+")":"#F2F2F7",color:ready?"#fff":"#C7C7CC",fontFamily:"inherit",boxShadow:ready?"0 3px 0 "+ld:"none",transition:"all 0.15s",letterSpacing:-0.2}} onClick={function(){if(typed.trim())submit(typed);}}>Check</button>
               <div style={{display:"flex",alignItems:"center",gap:8,marginTop:8}}>
-                <span style={{fontSize:11,fontWeight:700,color:"#C7C7CC"}}>Insert:</span>
-                <button aria-label="Insert ñ" onClick={function(){if(result)return;var el=inputRef.current;if(el&&typeof el.selectionStart==="number"){var s=el.selectionStart,e2=el.selectionEnd;var nv=typed.slice(0,s)+"ñ"+typed.slice(e2);setTyped(nv);setTimeout(function(){try{el.focus();el.setSelectionRange(s+1,s+1);}catch(err){}},0);}else{setTyped(typed+"ñ");}}} style={{border:"1.5px solid #E8E8E8",borderRadius:10,padding:"6px 16px",fontSize:17,fontWeight:700,color:"#1A1A1A",background:"#fff",cursor:"pointer",fontFamily:"inherit",lineHeight:1}}>ñ</button>
+                <span style={{fontSize:11,fontWeight:700,color:"#AEAEB2"}}>Insert</span>
+                <button aria-label="Insert ñ" onClick={function(){if(result)return;var el=inputRef.current;if(el&&typeof el.selectionStart==="number"){var s=el.selectionStart,e2=el.selectionEnd;var nv=typed.slice(0,s)+"ñ"+typed.slice(e2);setTyped(nv);setTimeout(function(){try{el.focus();el.setSelectionRange(s+1,s+1);}catch(err){}},0);}else{setTyped(typed+"ñ");}}} className="hit44" style={{border:"1.5px solid #E8E8E8",borderRadius:10,padding:"9px 18px",fontSize:17,fontWeight:700,color:"#1A1A1A",background:"#fff",cursor:"pointer",fontFamily:"inherit",lineHeight:1}}>ñ</button>
               </div>
               <div style={{display:"flex",justifyContent:"space-between",marginTop:10,alignItems:"center"}}>
-                <button onClick={function(){haptic("light");submit("_SKIP_");}} style={{background:"none",border:"1px solid #E8E8E8",color:"#C7C7CC",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",padding:"6px 14px",borderRadius:20}}>I don't know</button>
-                <button onClick={function(){setSnoozeUntil(new Date(Date.now()+15*60*1000));}} style={{background:"none",border:"none",color:"#C7C7CC",cursor:"pointer",fontFamily:"inherit",fontSize:11,fontWeight:600,textDecoration:"underline",padding:0}}>Switch to MC</button>
+                <button onClick={function(){haptic("light");submit("_SKIP_");}} style={{background:"none",border:"1px solid #E8E8E8",color:"#8E8E93",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",padding:"10px 16px",borderRadius:20}}>I don't know</button>
+                {/* Typing questions turn into multiple choice for the next 15 minutes. */}
+                <button className="hit44" onClick={function(){setSnoozeUntil(new Date(Date.now()+15*60*1000));}} style={{background:"none",border:"none",color:"#8E8E93",cursor:"pointer",fontFamily:"inherit",fontSize:12,fontWeight:700,textDecoration:"underline",padding:0}}>Show choices instead</button>
               </div>
             </div>
           )}
@@ -2626,7 +2639,7 @@ function QuizScreen(props){
     )}
 
     {/* ── Bottom action bar ── */}
-    <div style={{position:"fixed",bottom:0,left:"50%",transform:"translateX(-50%)",width:"100%",maxWidth:"var(--shell)",backgroundColor:"#fff",borderTop:"1px solid #E8E8EE",padding:"12px 14px calc(20px + env(safe-area-inset-bottom, 0px))",boxShadow:"0 -4px 20px rgba(0,0,0,0.07)"}}>
+    <div style={{position:"fixed",bottom:0,left:"50%",transform:"translateX(-50%)",width:"100%",maxWidth:"var(--shell)",backgroundColor:"#fff",borderTop:"1px solid #E8E8E8",padding:"12px 14px calc(20px + env(safe-area-inset-bottom, 0px))",boxShadow:"0 -4px 20px rgba(0,0,0,0.07)"}}>
       {!result?(
         isAnyMC?(
           <p style={{textAlign:"center",fontSize:12,color:"#C7C7CC",fontWeight:700,margin:0}}>
@@ -2638,7 +2651,7 @@ function QuizScreen(props){
           </p>
         )
       ):(
-        <button style={{width:"100%",border:"none",borderRadius:16,padding:"16px",fontSize:16,fontWeight:900,cursor:"pointer",background:result.correct?"linear-gradient(135deg,#0E7A40,#19A85A)":result.wasClose?"linear-gradient(135deg,#B45309,#F59E0B)":"linear-gradient(135deg,"+ld+","+lc+")",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 "+(result.correct?"#0B5C30":result.wasClose?"#92400E":ld),letterSpacing:-0.2,animation:"riseSoft 0.22s ease-out"}} onClick={function(){advance();}}>
+        <button style={{width:"100%",border:"none",borderRadius:16,padding:"16px",fontSize:16,fontWeight:900,cursor:"pointer",background:result.correct?"linear-gradient(135deg,#0E7A40,#19A85A)":result.wasClose?"linear-gradient(135deg,#B45309,#F59E0B)":"linear-gradient(135deg,#2C2C2E,#555)",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 "+(result.correct?"#0B5C30":result.wasClose?"#92400E":"#1A1A1A"),letterSpacing:-0.2,animation:"riseSoft 0.22s ease-out"}} onClick={function(){advance();}}>
           {idx+1>=questions.length?"See results 🎉":result.correct?"Nice! Continue →":"Continue →"}
         </button>
       )}
@@ -2658,7 +2671,7 @@ function QuizScreen(props){
     )}
   </div>);}
 function Ring(props){var acc=props.acc||0;var _s0=useState(0);var d=_s0[0];var setD=_s0[1];useEffect(function(){if(acc===0){setD(0);return;}var st=null,fr=null;function step(ts){if(!st)st=ts;var p=Math.min((ts-st)/800,1);setD(Math.round(p*acc));if(p<1)fr=requestAnimationFrame(step);}fr=requestAnimationFrame(step);return function(){cancelAnimationFrame(fr);};},[acc]);var r=52,circ=2*Math.PI*r,off=circ-(d/100)*circ,rc=acc>=80?"#19A85A":acc>=50?"#F59E0B":"#FF7B89";return(<div style={{position:"relative",width:136,height:136,marginBottom:8}}><svg width="136" height="136" viewBox="-3 -3 116 116"><circle cx="55" cy="55" r={r} fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="9"/><circle cx="55" cy="55" r={r} fill="none" stroke={rc} strokeWidth="9" strokeDasharray={circ} strokeDashoffset={off} strokeLinecap="round" transform="rotate(-90 55 55)" style={{transition:"stroke-dashoffset 0.05s linear"}}/></svg><div style={{position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center"}}>{props.emoji&&<span style={{fontSize:18,lineHeight:1,marginBottom:1}}>{props.emoji}</span>}<span style={{fontSize:props.emoji?16:22,fontWeight:900,color:"#fff",lineHeight:1}}>{d}%</span><span style={{fontSize:10,color:"rgba(255,255,255,0.7)",textTransform:"uppercase",letterSpacing:0.8,fontWeight:600}}>score</span></div></div>);}
-function MCard(props){var word=props.word,result=props.result;var _s0=useState(false);var open=_s0[0];var setOpen=_s0[1];return(<div style={{backgroundColor:"#fff",borderRadius:14,marginBottom:8,border:"1px solid #F0F0F0",overflow:"hidden"}}><div style={{display:"flex",alignItems:"center",gap:10,padding:"10px 14px"}}><div style={{flex:1,minWidth:0}}><p style={{margin:0,fontSize:15,fontWeight:800,color:"#1A1A1A"}}>{word.basque}</p><p style={{margin:"1px 0 0",fontSize:12,color:"#8E8E93"}}>{word.english}</p></div>{result&&result.userAnswer&&<span style={{fontSize:10,color:"#8E8E93",backgroundColor:"#F2F2F7",padding:"2px 8px",borderRadius:10,flexShrink:0,fontWeight:600}}>"{result.userAnswer}"</span>}{(word.notes||word.example)&&<button style={{padding:"9px 12px",borderRadius:8,backgroundColor:open?"#EDFAF3":"#F2F2F7",border:"none",color:open?"#19A85A":"#8E8E93",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",flexShrink:0}} onClick={function(){setOpen(function(o){return !o;});}}>{open?"▲":"▼"}</button>}</div>{open&&(<div style={{padding:"8px 14px 12px",borderTop:"1px solid #F2F2F7"}}>{word.example&&<div style={{backgroundColor:"#EDFAF3",borderRadius:8,padding:"8px 10px",marginBottom:6}}><p style={{margin:0,fontSize:13,fontWeight:700,color:"#1A1A1A"}}>{word.example.basque}</p><p style={{margin:"2px 0 0",fontSize:12,color:"#8E8E93",fontStyle:"italic"}}>{word.example.english}</p></div>}{word.notes&&<p style={{margin:0,fontSize:13,color:"#555",lineHeight:1.5}}>{word.notes}</p>}</div>)}</div>);}
+function MCard(props){var word=props.word,result=props.result;var _s0=useState(false);var open=_s0[0];var setOpen=_s0[1];return(<div style={{backgroundColor:"#fff",borderRadius:14,marginBottom:8,border:"1px solid #E8E8E8",overflow:"hidden"}}><div style={{display:"flex",alignItems:"center",gap:10,padding:"10px 14px"}}><div style={{flex:1,minWidth:0}}><p style={{margin:0,fontSize:15,fontWeight:800,color:"#1A1A1A"}}>{word.basque}</p><p style={{margin:"1px 0 0",fontSize:12,color:"#8E8E93"}}>{word.english}</p></div>{result&&result.userAnswer&&<span style={{fontSize:10,color:"#8E8E93",backgroundColor:"#F2F2F7",padding:"2px 8px",borderRadius:10,flexShrink:0,fontWeight:600}}>"{result.userAnswer}"</span>}{(word.notes||word.example)&&<button style={{padding:"9px 12px",borderRadius:8,backgroundColor:open?"#EDFAF3":"#F2F2F7",border:"none",color:open?"#19A85A":"#8E8E93",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",flexShrink:0}} onClick={function(){setOpen(function(o){return !o;});}}>{open?"▲":"▼"}</button>}</div>{open&&(<div style={{padding:"8px 14px 12px",borderTop:"1px solid #F2F2F7"}}>{word.example&&<div style={{backgroundColor:"#EDFAF3",borderRadius:8,padding:"8px 10px",marginBottom:6}}><p style={{margin:0,fontSize:13,fontWeight:700,color:"#1A1A1A"}}>{word.example.basque}</p><p style={{margin:"2px 0 0",fontSize:12,color:"#8E8E93",fontStyle:"italic"}}>{word.example.english}</p></div>}{word.notes&&<p style={{margin:0,fontSize:13,color:"#555",lineHeight:1.5}}>{word.notes}</p>}</div>)}</div>);}
 function ResultsScreen(props){
   var VOCABULARY=_VOCAB;
   var WC=_WC;
@@ -2666,7 +2679,10 @@ function ResultsScreen(props){
   var _s0=useState("summary");var tab=_s0[0];var setTab=_s0[1];
   var score=scoreSession(results);
   var acc=score.accuracy;
-  var heroGrad=acc>=80?"linear-gradient(135deg,#0E7A40,#19A85A)":acc>=50?"linear-gradient(135deg,#2563EB,#60A5FA)":"linear-gradient(135deg,#C85070,#FF8C94)";
+  // One header for every score. It used to turn blue under 80% and rose
+  // under 50%, colors used nowhere else; the ring and the line under it say
+  // how it went.
+  var heroGrad="linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)";
   var byTopic={};for(var i=0;i<results.length;i++){var r=results[i];var t=r.question&&r.question.word?r.question.word.topic:"other";if(!byTopic[t])byTopic[t]={c:0,tot:0};byTopic[t].tot++;if(r.correct)byTopic[t].c++;}
   var tRows=Object.keys(byTopic).map(function(t){var d=byTopic[t];return{t:t,c:d.c,tot:d.tot,pct:Math.round(d.c/d.tot*100)};}).sort(function(a,b){return b.pct-a.pct;});
   var mmap={};for(var j=0;j<results.length;j++){var r2=results[j];if(!r2.correct&&r2.question&&r2.question.word)mmap[r2.question.word.id]=r2;}
@@ -2674,7 +2690,10 @@ function ResultsScreen(props){
   var nextMilestone=streak<3?3:streak<7?7:streak<14?14:streak<30?30:0;
   var milestoneDays=nextMilestone>0?(nextMilestone-streak):0;
   var milestoneEl=nextMilestone>0?React.createElement("p",{style:{margin:0,fontSize:11,color:"#AEAEB2",fontWeight:600}},milestoneDays+" day"+(milestoneDays!==1?"s":"")+" to "+nextMilestone+"-day streak"):null;
-  var trendChart=sessionHistory.length>2&&last7.length>0?React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:14,padding:"12px 14px",border:"1px solid #F0F0F0",marginBottom:10}},React.createElement("p",{style:{margin:"0 0 8px",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}},"Last "+last7.length+" sessions"),React.createElement("div",{style:{display:"flex",alignItems:"flex-end",gap:4,height:56}},last7.map(function(s,i){var h=Math.max(4,Math.round(((s.acc||0)/100)*56));var isLast=i===last7.length-1;return React.createElement("div",{key:i,style:{flex:1,height:h,borderRadius:3,backgroundColor:isLast?"#19A85A":(s.acc||0)>=80?"#74C69D":(s.acc||0)>=60?"#F59E0B":"#FFAAB4",transition:"height 0.5s ease",transitionDelay:(i*50)+"ms"}});})),React.createElement("div",{style:{display:"flex",justifyContent:"space-between",marginTop:4}},React.createElement("p",{style:{margin:0,fontSize:10,color:"#AEAEB2"}},"Oldest"),React.createElement("p",{style:{margin:0,fontSize:10,color:"#19A85A",fontWeight:700}},"Today "+(last7[last7.length-1]?last7[last7.length-1].acc:0)+"%"))):null;
+  // Today's bar is the darker shade of the same score color as the others,
+  // so a low score today no longer shows green.
+  var todayAcc=last7[last7.length-1]?(last7[last7.length-1].acc||0):0;
+  var trendChart=sessionHistory.length>2&&last7.length>0?React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:14,padding:"12px 14px",border:"1px solid #E8E8E8",marginBottom:10}},React.createElement("p",{style:{margin:"0 0 8px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},"Last "+last7.length+" sessions"),React.createElement("div",{style:{display:"flex",alignItems:"flex-end",gap:4,height:56}},last7.map(function(s,i){var h=Math.max(4,Math.round(((s.acc||0)/100)*56));var isLast=i===last7.length-1;return React.createElement("div",{key:i,style:{flex:1,height:h,borderRadius:3,backgroundColor:(s.acc||0)>=80?(isLast?"#19A85A":"#74C69D"):(s.acc||0)>=60?(isLast?"#D97706":"#F59E0B"):(isLast?"#EF4444":"#FFAAB4"),transition:"height 0.5s ease",transitionDelay:(i*50)+"ms"}});})),React.createElement("div",{style:{display:"flex",justifyContent:"space-between",marginTop:4}},React.createElement("p",{style:{margin:0,fontSize:10,color:"#AEAEB2"}},"Oldest"),React.createElement("p",{style:{margin:0,fontSize:10,color:todayAcc>=80?"#19A85A":todayAcc>=60?"#D97706":"#EF4444",fontWeight:700}},"Today "+todayAcc+"%"))):null;
   var masteredCount=srsStats?srsStats.learned:0;
   var milestones=[25,50,100,200,500];
   // A milestone is crossed when the count was under it before this quiz and is
@@ -2700,7 +2719,7 @@ function ResultsScreen(props){
       {isLesson&&props.lessonDone&&<Lauburu size={34} color="rgba(255,255,255,0.92)"/>}
       <Ring acc={acc}/>
       <h1 style={{margin:"4px 0 3px",fontSize:26,fontWeight:900,color:"#fff",letterSpacing:-0.5,animation:acc===100&&!props.planned?"popIn 0.5s 0.8s ease both":"none"}}>{props.planned?"Stopped early":score.grade.label}</h1>
-      <p style={{margin:"0 0 20px",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}}>{score.correct}/{score.total} correct - {props.planned?score.total+" of "+props.planned+" answered":isPersonalBest?"🌟 Personal best!":score.grade.sub}</p>
+      <p style={{margin:"0 0 20px",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}}>{score.correct} of {score.total} correct.{props.planned?" "+score.total+" of "+props.planned+" answered.":isPersonalBest?" 🌟 Personal best!":""}</p>
       <div style={{display:"flex",backgroundColor:"rgba(255,255,255,0.2)",borderRadius:18,overflow:"hidden",width:"100%"}}>
         {[{n:score.correct,l:"Correct"},{n:score.closeButWrong,l:"Almost"},{n:score.genuinelyWrong,l:"Missed"}].map(function(item,i){return(
           <div key={item.l} style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",padding:"12px 8px",borderLeft:i>0?"1px solid rgba(255,255,255,0.25)":"none"}}>
@@ -2720,7 +2739,7 @@ function ResultsScreen(props){
           <button onClick={function(){if(props.onUseStreakFreeze)props.onUseStreakFreeze();}} style={{marginTop:6,background:"none",border:"1px solid #E8E8E8",borderRadius:20,padding:"4px 12px",fontSize:11,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>❄️ Use streak freeze</button>
         )}
         {props.streakFrozen&&<p style={{margin:"4px 0 0",fontSize:11,color:"#0891B2",fontWeight:700}}>❄️ Streak freeze active</p>}
-        {totalSessions>0&&<p style={{margin:0,fontSize:11,color:"#AEAEB2",fontWeight:600}}>Session {totalSessions} - {score.total} words practiced</p>}
+        {totalSessions>0&&<p style={{margin:0,fontSize:11,color:"#AEAEB2",fontWeight:600}}>Session {totalSessions} · {score.total} words practiced</p>}
       </div>
     </div>
     <div style={{padding:"14px 16px calc(100px + env(safe-area-inset-bottom, 0px))",minHeight:"50vh"}}>
@@ -2741,9 +2760,9 @@ function ResultsScreen(props){
       {tab==="summary"&&(
         <div style={{display:"flex",flexDirection:"column",gap:10}}>
           {tRows.map(function(row,i){return(
-            <div key={row.t} style={{display:"flex",alignItems:"center",gap:10,backgroundColor:"#fff",borderRadius:12,padding:"10px 14px",border:"1px solid #F0F0F0"}}>
+            <div key={row.t} style={{display:"flex",alignItems:"center",gap:10,backgroundColor:"#fff",borderRadius:12,padding:"10px 14px",border:"1px solid #E8E8E8"}}>
               <span style={{fontSize:13,fontWeight:700,color:"#1A1A1A",width:88,flexShrink:0}}>{TL[row.t]||row.t}</span>
-              <div style={{flex:1,height:8,backgroundColor:"#F0F0F0",borderRadius:4,overflow:"hidden"}}>
+              <div style={{flex:1,height:8,backgroundColor:"#E8E8E8",borderRadius:4,overflow:"hidden"}}>
                 <div style={{height:"100%",borderRadius:4,width:row.pct+"%",backgroundColor:row.pct>=80?"#19A85A":row.pct>=50?"#74C69D":"#FFAAB4",transition:"width 0.8s ease",transitionDelay:(i*60+200)+"ms"}}/>
               </div>
               <span style={{fontSize:12,fontWeight:700,color:"#8E8E93",width:32,textAlign:"right"}}>{row.pct}%</span>
@@ -2751,12 +2770,13 @@ function ResultsScreen(props){
           );})}
           {trendChart}
   {srsStats&&(srsStats.mastered>0||srsStats.learning>0)&&(
-            <div style={{backgroundColor:"#EDFAF3",borderRadius:14,padding:"12px 14px",border:"1px solid #D4EDE0"}}>
-              <p style={{margin:"0 0 8px",fontSize:11,fontWeight:800,color:"#19A85A",textTransform:"uppercase",letterSpacing:0.5}}>{props.memoryChanged?"Word Memory Updated":"Word Memory"}</p>
+            <div style={{backgroundColor:"#fff",borderRadius:14,padding:"12px 14px",border:"1px solid #E8E8E8"}}>
+              <p style={{margin:"0 0 8px",fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{props.memoryChanged?"Word Memory, updated":"Word Memory"}</p>
               <div style={{display:"flex",gap:6}}>
-                {[{n:srsStats.mastered,l:"mastered",c:"#19A85A"},{n:srsStats.learning,l:"learning",c:"#8E8E93"},{n:srsStats.due,l:"due",c:"#D97706"},{n:srsStats.unseen,l:"new",c:"#AEAEB2"}].filter(function(s){return s.n>0;}).map(function(s,i){return(
+                {/* Same four counts, names, and order as the home Word Memory tiles. */}
+                {[{n:srsStats.due,l:"due",c:"#D97706"},{n:srsStats.mastered,l:"mastered",c:"#19A85A"},{n:srsStats.learning,l:"learning",c:"#8E8E93"},{n:srsStats.unseen,l:"new",c:"#AEAEB2"}].map(function(s,i){return(
                   <div key={i} style={{flex:1,textAlign:"center",padding:"8px 4px",borderRadius:10,backgroundColor:"#fff"}}>
-                    <p style={{margin:0,fontSize:18,fontWeight:900,color:s.c}}>{s.n}</p>
+                    <p style={{margin:0,fontSize:18,fontWeight:900,color:s.c}}>{(s.n||0).toLocaleString("en-US")}</p>
                     <p style={{margin:0,fontSize:10,color:s.c,fontWeight:600}}>{s.l}</p>
                   </div>
                 );})}
@@ -2766,7 +2786,7 @@ function ResultsScreen(props){
           {!isPro&&(
             <button onClick={onUpgrade} style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,backgroundColor:"#FFF8F0",border:"1.5px solid #F59E0B",borderRadius:14,padding:"12px 16px",cursor:"pointer",fontFamily:"inherit",width:"100%"}}>
               <div style={{textAlign:"left"}}>
-                <p style={{margin:0,fontSize:13,fontWeight:800,color:"#D97706"}}>Unlock A2, B1 and B2 words</p>
+                <p style={{margin:0,fontSize:13,fontWeight:800,color:"#D97706"}}>Unlock A2, B1, and B2 words</p>
                 <p style={{margin:0,fontSize:11,color:"#8E8E93"}}>Retry missed words and more with Pro</p>
               </div>
               <span style={{color:"#D97706",fontWeight:900,fontSize:16,flexShrink:0}}>{"›"}</span>
@@ -2801,10 +2821,10 @@ function ResultsScreen(props){
             Practice mistakes ({score.missedWords.length+score.closeWords.length})
           </button>
         ):(!isPro&&(score.genuinelyWrong>0||score.closeButWrong>0))?(
-          <button style={{flex:1,backgroundColor:"#fff",color:"#333",border:"1.5px solid #E8E8E8",borderRadius:14,padding:"14px",fontSize:15,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 3px 0 #CCC"}} onClick={function(){onUpgrade&&onUpgrade();}}>Upgrade</button>
+          <button style={{flex:1,backgroundColor:"#fff",color:"#333",border:"1.5px solid #E8E8E8",borderRadius:14,padding:"14px",fontSize:15,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 3px 0 #CCC"}} onClick={function(){onUpgrade&&onUpgrade();}}>Get Pro</button>
         ):null}
         <button style={{flex:1,backgroundColor:"#fff",color:"#555",border:"1.5px solid #E8E8E8",borderRadius:14,padding:"14px",fontSize:14,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}} onClick={function(){onHome();}}>{props.homeLabel||"Home"}</button>
-        <button style={{flex:2,backgroundColor:"#19A85A",color:"#fff",border:"none",borderRadius:16,padding:"14px",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #0E7A40",letterSpacing:-0.3}} onClick={function(){if(isLesson){onBackToLessons&&onBackToLessons();}else{onRetry([]);}}}>{isLesson?"Back to lessons \u2192":props.nextLabel||"New quiz \u2192"}</button>
+        <button style={(isPro&&(score.genuinelyWrong>0||score.closeButWrong>0))?{flex:2,backgroundColor:"#fff",color:"#0E7A40",border:"1.5px solid #19A85A",borderRadius:14,padding:"14px",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}:{flex:2,backgroundColor:"#19A85A",color:"#fff",border:"none",borderRadius:16,padding:"14px",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #0E7A40",letterSpacing:-0.3}} onClick={function(){if(isLesson){onBackToLessons&&onBackToLessons();}else{onRetry([]);}}}>{isLesson?"Back to lessons \u2192":props.nextLabel||"New quiz \u2192"}</button>
       </div>
     </div>
   </div>);}
@@ -2812,26 +2832,29 @@ function OnboardingScreen(props){
   var VOCABULARY=_VOCAB;
   var WC=_WC;
   var onDone=props.onDone,onUpgrade=props.onUpgrade;
+  // The menu replays this, so the last page can be seen mid-trial, after a
+  // trial, or after buying. The trial offer shows only when a trial can start.
+  var isPro=props.isPro,trialAvailable=props.trialAvailable;
   var _s0=useState(0);var slide=_s0[0];var setSlide=_s0[1];
   var a1=VOCABULARY.filter(isFreeWord).length;
   var slides=[
     {
       emoji:"🌍",
-      title:"Earth's Greatest Language Mystery",
-      body:"Basque has been spoken on both sides of the western Pyrenees for thousands of years, yet nobody knows where it came from. Unlike every other language in Europe, it has no known relatives. Linguists call it a language isolate. Completely, utterly unique.",
-      cta:"Interesting! Tell me more →"
+      title:"A language with no known relatives",
+      body:"Basque has been spoken on both sides of the western Pyrenees for thousands of years, and nobody knows where it came from. It has no known relatives, which is why linguists call it a language isolate.",
+      cta:"Tell me more →"
     },
     {
       emoji:"🧠",
-      title:"Learning that actually sticks",
-      body:"Ikasi & Go uses spaced repetition, a proven memory technique. Answer correctly and a word disappears for longer. The more you know it, the less we test it. Words you struggle with come back until they stick.",
+      title:"Learning that sticks",
+      body:"Ikasi & Go uses spaced repetition. Answer a word correctly and it comes back after a longer gap. The better you know it, the less often you see it. Words you struggle with come back sooner, until they stick.",
       cta:"Got it →"
     },
     {
       emoji:"🎉",
       title:"You are ready to start",
-      body:"Every topic is free at the beginner level. That's "+a1+" words to begin your journey. Upgrade to Pro to unlock all "+_VOCAB.length+" words, every level up to B2.",
-      cta:"Start learning Basque!"
+      body:"Every topic is free at the beginner level. That is "+a1+" words to start with. Pro unlocks all "+_VOCAB.length.toLocaleString("en-US")+" words, every level up to B2.",
+      cta:"Start learning Basque"
     }
   ];
   var s=slides[slide];
@@ -2850,13 +2873,13 @@ function OnboardingScreen(props){
         <button style={{width:"100%",border:"none",borderRadius:18,padding:"18px",fontSize:16,fontWeight:900,color:"#fff",cursor:"pointer",backgroundColor:"#19A85A",boxShadow:"0 5px 0 #0E7A40",fontFamily:"inherit",letterSpacing:-0.2}} onClick={function(){isLast?onDone():setSlide(function(s){return s+1;});}}>
           {s.cta}
         </button>
-        {isLast&&onUpgrade&&(
-          <button style={{display:"block",width:"100%",marginTop:10,background:"none",border:"1.5px solid #F59E0B",borderRadius:16,color:"#D97706",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit",padding:"14px"}} onClick={onUpgrade}>
-            Try Pro free for 7 days
+        {isLast&&onUpgrade&&!isPro&&(
+          <button style={{display:"block",width:"100%",marginTop:10,background:"none",border:"1.5px solid #D97706",borderRadius:16,color:"#D97706",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit",padding:"14px"}} onClick={onUpgrade}>
+            {trialAvailable?"Try Pro free for 7 days":"Get Pro"}
           </button>
         )}
         {!isLast&&(
-          <button style={{display:"block",margin:"14px auto 0",background:"none",border:"none",color:"#AEAEB2",fontSize:13,cursor:"pointer",fontFamily:"inherit",padding:"6px 16px"}} onClick={onDone}>
+          <button className="hit44" style={{display:"block",margin:"14px auto 0",background:"none",border:"none",color:"#8E8E93",fontSize:13,cursor:"pointer",fontFamily:"inherit",padding:"6px 16px"}} onClick={onDone}>
             Skip
           </button>
         )}
@@ -2870,13 +2893,14 @@ function relDate(iso){
   if(days===0)return"Today";
   if(days===1)return"Yesterday";
   if(days<7)return days+" days ago";
+  if(days<14)return "1 week ago";
   if(days<30)return Math.floor(days/7)+" weeks ago";
   return d.toLocaleDateString();
 }
 // Blurred cultural-note / etymology teaser shown on gated (A2+) words to free users.
 // The real note text is rendered blurred so learners see depth exists; tapping converts.
 function LockedNote(props){
-  var text=props.text||"Cultural note and etymology available with Pro. Discover the origins, usage and Basque cultural context behind this word.";
+  var text=props.text||"Cultural note and etymology available with Pro. Discover the origins, usage, and Basque cultural context behind this word.";
   return React.createElement("div",{style:{position:"relative",borderRadius:10,overflow:"hidden"}},
     React.createElement("p",{"aria-hidden":true,style:{margin:0,fontSize:13,color:"#555",lineHeight:1.55,fontWeight:500,filter:"blur(4.5px)",userSelect:"none",pointerEvents:"none"}},text),
     React.createElement("button",{onClick:function(e){e.stopPropagation();if(props.onUpgrade)props.onUpgrade();},style:{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",background:"rgba(255,255,255,0.4)",border:"none",cursor:"pointer",fontFamily:"inherit"}},
@@ -2932,36 +2956,35 @@ function BrowseScreen(props){
   var quizzable=useMemo(function(){return filtered.filter(function(w){return isPro||isFreeWord(w);});},[filtered,isPro]);
   return(
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",display:"flex",flexDirection:"column",minHeight:"100vh",backgroundColor:"#F2F2F7",animation:"fadeIn 0.2s ease"}}>
-      <div data-hdr="1" style={{background:"linear-gradient(155deg,#0E7A40 0%,#19A85A 100%)",paddingTop:"calc(20px + env(safe-area-inset-top,0px))",paddingLeft:16,paddingRight:16,paddingBottom:16,flexShrink:0}}>
+      <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(20px + env(safe-area-inset-top,0px))",paddingLeft:16,paddingRight:16,paddingBottom:16,flexShrink:0}}>
         <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:14}}>
-          <button aria-label="Back" style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontSize:15,fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}} onClick={onBack}>←</button>
-          <h1 style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",flex:1,letterSpacing:-0.3}}>Word Browser</h1>
-          <button onClick={function(){setSortBy(function(s){return s==="az"?"status":"az";});}} style={{background:"rgba(255,255,255,0.2)",border:"none",borderRadius:20,padding:"5px 12px",fontSize:11,fontWeight:700,color:"#fff",cursor:"pointer",fontFamily:"inherit"}}>
-            {sortBy==="az"?"A-Z":"Status"}
+          {/* The visible circle and pill keep their size; the buttons around them
+              are 44px tall so they meet Apple's minimum tap size. */}
+          <button className="hit44" aria-label="Back" style={{background:"none",border:"none",width:44,height:44,margin:-5,padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}} onClick={onBack}><span style={{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>←</span></button>
+          <h1 style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",flex:1,letterSpacing:-0.3}}>Browse</h1>
+          <button aria-label={sortBy==="az"?"Sorted A to Z. Sort due words first":"Due words first. Sort A to Z"} onClick={function(){setSortBy(function(s){return s==="az"?"status":"az";});}} style={{background:"none",border:"none",height:44,margin:"-10px 0",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center"}}>
+            <span style={{background:"rgba(255,255,255,0.2)",borderRadius:20,padding:"5px 12px",fontSize:11,fontWeight:700,color:"#fff"}}>{sortBy==="az"?"A-Z":"Due first"}</span>
           </button>
-          <span style={{fontSize:12,fontWeight:700,color:"rgba(255,255,255,0.85)"}}>{filtered.length}</span>
+          <span style={{fontSize:12,fontWeight:700,color:"rgba(255,255,255,0.85)"}}>{filtered.length.toLocaleString("en-US")}</span>
         </div>
         <div style={{position:"relative"}}>
           <input style={{width:"100%",border:"none",borderRadius:12,padding:"11px 40px 11px 14px",fontSize:15,fontWeight:500,color:"#1A1A1A",outline:"none",boxSizing:"border-box",backgroundColor:"rgba(255,255,255,0.95)"}} placeholder="Search Basque or English..." value={query} onChange={function(e){setQuery(e.target.value);setExpanded(null);setShowAll(false);}} autoComplete="off" spellCheck={false}/>
-          {query.length>0&&<button onClick={function(){setQuery("");}} style={{position:"absolute",right:10,top:"50%",transform:"translateY(-50%)",background:"none",border:"none",color:"#AEAEB2",fontSize:18,cursor:"pointer",padding:4,fontFamily:"inherit"}}>x</button>}
+          {query.length>0&&<button aria-label="Clear search" onClick={function(){setQuery("");}} style={{position:"absolute",right:0,top:"50%",transform:"translateY(-50%)",background:"none",border:"none",color:"#AEAEB2",fontSize:15,cursor:"pointer",width:44,height:44,padding:0,fontFamily:"inherit"}}>✕</button>}
         </div>
       </div>
-      <svg viewBox="0 0 420 40" style={{display:"block",width:"100%",height:30,marginTop:-1,flexShrink:0}} preserveAspectRatio="none">
-        <path d="M0,20 C80,40 200,0 300,25 C370,40 400,15 420,20 L420,40 L0,40 Z" fill="#F2F2F7"/>
-      </svg>
       <div style={{backgroundColor:"#fff",borderBottom:"1px solid #E8E8E8",padding:"10px 16px",flexShrink:0}}>
-        <div className="hscroll" style={{display:"flex",alignItems:"center",gap:8,marginBottom:8,overflowX:"auto",WebkitMaskImage:"linear-gradient(to right,transparent 0,black 20px,black calc(100% - 20px),transparent 100%)"}}>
+        <div className="hscroll" style={{display:"flex",alignItems:"center",gap:8,marginBottom:8,overflowX:"auto",WebkitMaskImage:"linear-gradient(to right,black 0,black calc(100% - 20px),transparent 100%)"}}>
           <span style={{fontSize:10,fontWeight:800,color:"#AEAEB2",textTransform:"uppercase",flexShrink:0}}>Level</span>
           {["all","A1","A2","B1","B2"].map(function(lv){var active=filterLvl===lv;var lk=lv;return(
-            <button key={lv} onClick={function(){setFilterLvl(lk);setExpanded(null);setShowAll(false);}} style={{flexShrink:0,border:"1.5px solid",borderRadius:20,padding:"8px 14px",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",backgroundColor:active?(lv==="all"?"#19A85A":(CL[lv]?CL[lv].color:"#19A85A")):"#fff",color:active?"#fff":"#8E8E93",borderColor:active?(lv==="all"?"#0E7A40":(CL[lv]?CL[lv].dark:"#0E7A40")):"#E8E8E8"}}>
+            <button key={lv} onClick={function(){setFilterLvl(lk);setExpanded(null);setShowAll(false);}} style={{flexShrink:0,border:"1.5px solid",borderRadius:20,padding:"9px 14px",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",backgroundColor:active?(lv==="all"?"#19A85A":(CL[lv]?CL[lv].color:"#19A85A")):"#F2F2F7",color:active?"#fff":"#555",borderColor:active?(lv==="all"?"#0E7A40":(CL[lv]?CL[lv].dark:"#0E7A40")):"#E8E8E8"}}>
               {lv==="all"?"All":lv}
             </button>
           );})}
         </div>
-        <div className="hscroll" style={{display:"flex",alignItems:"center",gap:8,overflowX:"auto",paddingBottom:2,WebkitMaskImage:"linear-gradient(to right,transparent 0,black 20px,black calc(100% - 20px),transparent 100%)"}}>
+        <div className="hscroll" style={{display:"flex",alignItems:"center",gap:8,overflowX:"auto",paddingBottom:2,WebkitMaskImage:"linear-gradient(to right,black 0,black calc(100% - 20px),transparent 100%)"}}>
           <span style={{fontSize:10,fontWeight:800,color:"#AEAEB2",textTransform:"uppercase",flexShrink:0}}>Topic</span>
           {[{key:"all",label:"All"}].concat(TOPICS.filter(function(t){return t.key!=="all";})).map(function(t){var active=filterTopic===t.key;var tk=t.key;return(
-            <button key={t.key} onClick={function(){setFilterTopic(filterTopic===tk&&tk!=="all"?"all":tk);setExpanded(null);setShowAll(false);}} style={{flexShrink:0,border:"1.5px solid",borderRadius:20,padding:"8px 14px",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",backgroundColor:active?"#19A85A":"#fff",color:active?"#fff":"#8E8E93",borderColor:active?"#0E7A40":"#E8E8E8"}}>
+            <button key={t.key} onClick={function(){setFilterTopic(filterTopic===tk&&tk!=="all"?"all":tk);setExpanded(null);setShowAll(false);}} style={{flexShrink:0,border:"1.5px solid",borderRadius:20,padding:"9px 14px",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",backgroundColor:active?"#19A85A":"#F2F2F7",color:active?"#fff":"#555",borderColor:active?"#0E7A40":"#E8E8E8"}}>
               {t.key==="all"?"All":t.label.split(" ")[0]}
             </button>
           );})}
@@ -2976,7 +2999,7 @@ function BrowseScreen(props){
         )}
         {quizzable.length>0&&(filterLvl!=="all"||filterTopic!=="all"||query)&&(
           <div style={{marginBottom:8,padding:"10px 14px",backgroundColor:"#EDFAF3",borderRadius:12,display:"flex",alignItems:"center",justifyContent:"space-between",border:"1px solid #D4EDE0"}}>
-            <span style={{fontSize:13,color:"#19A85A",fontWeight:600}}>{quizzable.length<filtered.length?quizzable.length+" of "+filtered.length+" unlocked":quizzable.length+" word"+(quizzable.length!==1?"s":"")+" match"}</span>
+            <span style={{fontSize:13,color:"#19A85A",fontWeight:600}}>{quizzable.length<filtered.length?quizzable.length.toLocaleString("en-US")+" of "+filtered.length.toLocaleString("en-US")+" unlocked":quizzable.length+" word"+(quizzable.length!==1?"s":"")+" match"}</span>
             <button onClick={function(){_BROWSE_KEEP={query:query,lvl:filterLvl,topic:filterTopic};if(onQuiz)onQuiz(quizzable);}} style={{backgroundColor:"#19A85A",border:"none",borderRadius:10,padding:"7px 14px",fontSize:12,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}}>
               Quiz {Math.min(quizzable.length,20)}
             </button>
@@ -2987,7 +3010,7 @@ function BrowseScreen(props){
           var srsColor=sc>=0?SRS_C[Math.min(sc,4)]:"#AEAEB2";
           var lvl=CL[word.cefr];var isOpen=expanded===word.id;var locked=!isPro&&!isFreeWord(word);
           return React.createElement(React.Fragment,{key:word.id},topicHeader,(
-            <div key={word.id} style={{backgroundColor:"#fff",borderRadius:14,marginBottom:8,border:"1px solid #E8E8E8",overflow:"hidden",boxShadow:"0 1px 4px rgba(0,0,0,0.04)",borderLeft:"3px solid "+(locked?"#F59E0B":srsColor)}}>
+            <div key={word.id} style={{backgroundColor:"#fff",borderRadius:14,marginBottom:8,border:"1px solid #E8E8E8",overflow:"hidden",boxShadow:"0 1px 4px rgba(0,0,0,0.04)",borderLeft:"3px solid "+(locked?"#D97706":srsColor)}}>
               <button style={{width:"100%",background:"none",border:"none",padding:"13px 14px",textAlign:"left",cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",gap:12}} onClick={function(){setExpanded(isOpen?null:word.id);}}>
                 <div style={{flex:1,minWidth:0}}>
                   <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:2}}>
@@ -2997,7 +3020,7 @@ function BrowseScreen(props){
                   <span style={{fontSize:13,color:"#8E8E93",fontWeight:500}}>{word.english}</span>
                 </div>
                 <div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:4,flexShrink:0}}>
-                  {locked?<span style={{fontSize:10,fontWeight:800,color:"#D97706",backgroundColor:"#FFF8F0",padding:"2px 8px",borderRadius:10}}>🔒 PRO</span>:<span style={{display:"inline-flex",alignItems:"center",gap:4,fontSize:10,fontWeight:700,color:srsColor}}><span style={{width:6,height:6,borderRadius:"50%",backgroundColor:srsColor,display:"inline-block",flexShrink:0}}/>{srsLabel}</span>}
+                  {locked?<span style={{fontSize:10,fontWeight:800,color:"#D97706",backgroundColor:"#FFF8F0",padding:"2px 8px",borderRadius:10}}>🔒 PRO</span>:<span style={{display:"inline-flex",alignItems:"center",gap:4,fontSize:10,fontWeight:700,color:sc===0?"#DC2626":sc>=4?"#0E7A40":"#8E8E93"}}><span style={{width:6,height:6,borderRadius:"50%",backgroundColor:srsColor,display:"inline-block",flexShrink:0}}/>{srsLabel}</span>}
                   <span style={{fontSize:13,color:"#CCC"}}>{isOpen?"▲":"▼"}</span>
                 </div>
               </button>
@@ -3016,7 +3039,7 @@ function BrowseScreen(props){
                   )}
                   {word.notes&&<p style={{margin:0,fontSize:13,color:"#555",lineHeight:1.55,fontWeight:500}}>{word.notes}</p>}
                   {srs&&srs.lastSeen&&(
-                    <p style={{margin:"8px 0 0",fontSize:11,color:srsColor,fontWeight:600}}>Last seen: {relDate(srs.lastSeen)}</p>
+                    <p style={{margin:"8px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600}}>Last seen {/^(Today|Yesterday)$/.test(relDate(srs.lastSeen))?relDate(srs.lastSeen).toLowerCase():/ago$/.test(relDate(srs.lastSeen))?relDate(srs.lastSeen):"on "+relDate(srs.lastSeen)}</p>
                   )}
                 </div>
               ))}
@@ -3026,14 +3049,14 @@ function BrowseScreen(props){
         })}
         {!showAll&&filtered.length>60&&(
           <button onClick={function(){setShowAll(true);}} style={{width:"100%",margin:"4px 0 8px",backgroundColor:"#fff",border:"1px solid #E8E8E8",borderRadius:12,padding:"12px",fontSize:13,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>
-            Show all {filtered.length} words
+            Show all {filtered.length.toLocaleString("en-US")} words
           </button>
         )}
         {!isPro&&(
           <div style={{backgroundColor:"#fff",borderRadius:16,padding:"18px",border:"1.5px solid #F59E0B",marginTop:8,textAlign:"center"}}>
             <p style={{margin:"0 0 4px",fontSize:15,fontWeight:800,color:"#1A1A1A"}}>Unlock more words</p>
-            <p style={{margin:"0 0 14px",fontSize:13,color:"#8E8E93"}}>A2, B1 and B2 levels with Pro</p>
-            <button style={{border:"none",borderRadius:14,padding:"12px 28px",backgroundColor:"#19A85A",color:"#fff",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 3px 0 #0E7A40"}} onClick={onUpgrade}>Upgrade to Pro</button>
+            <p style={{margin:"0 0 14px",fontSize:13,color:"#8E8E93"}}>A2, B1, and B2 levels with Pro</p>
+            <button style={{border:"none",borderRadius:14,padding:"12px 28px",backgroundColor:"#D97706",color:"#fff",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 3px 0 #92400E"}} onClick={onUpgrade}>Get Pro</button>
           </div>
         )}
       </div>
@@ -3054,22 +3077,23 @@ function PaywallScreen(props){
   var proLessons=LESSONS.filter(function(l){return !!l.pro;}).length;
   var proStories=(_STORIES||[]).filter(function(st){return st.level!=="A1";}).length;
   var features=[
-    {label:proWords+" more words",sub:"All of A2, B1 and B2, on top of the "+freeCount+" free A1 words"},
+    {label:proWords+" more words",sub:"All of A2, B1, and B2, on top of the "+freeCount+" free A1 words"},
     {label:proLessons+" more lessons",sub:"The rest of the guided path, and every lesson added later"},
-    {label:proStories+" more readings",sub:"Longer Basque stories at A2, B1 and B2"},
-    {label:"Memory Pairs and Tap the Word, unlocked",sub:"Free plays them with A1 words. Pro plays all "+vocabCount+"."},
-    {label:"Retry Missed Words",sub:"Drill your weakest words until they stick"},
+    {label:proStories+" more readings",sub:"Longer Basque stories at A2, B1, and B2"},
+    {label:"Memory Pairs and Tap the Word, unlocked",sub:"Free plays them with A1 words. Pro plays all "+vocabCount.toLocaleString("en-US")+"."},
+    {label:"Kalkulagailua",sub:"A math game for Basque numbers, from zero to a thousand"},
+    {label:"Retry missed words",sub:"Drill your weakest words until they stick"},
     {label:"Cumulative mode",sub:"Mix lower levels into any session"},
-    {label:"All levels SRS tracking",sub:"Word memory across A2, B1 and B2 words too"},
+    {label:"Word Memory at every level",sub:"Spaced review for A2, B1, and B2 words too"},
   ];
   return(
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",backgroundColor:"#F2F2F7",minHeight:"100vh",display:"flex",flexDirection:"column",animation:"fadeIn 0.2s ease"}}>
-      <div style={{background:"linear-gradient(160deg,#064E3B 0%,#065F46 30%,#19A85A 100%)",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingTop:36,paddingBottom:0,paddingLeft:"calc(var(--bleed-ofs) + 24px)",paddingRight:"calc(var(--bleed-ofs) + 24px)",textAlign:"center",flexShrink:0,position:"relative"}}>
+      <div style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingTop:36,paddingBottom:0,paddingLeft:"calc(var(--bleed-ofs) + 24px)",paddingRight:"calc(var(--bleed-ofs) + 24px)",textAlign:"center",flexShrink:0,position:"relative"}}>
         <button onClick={onContinueFree} aria-label="Close" style={{position:"absolute",top:"calc(env(safe-area-inset-top, 20px) + 8px)",right:16,zIndex:10,background:"rgba(255,255,255,0.25)",border:"none",color:"#fff",width:36,height:36,borderRadius:"50%",cursor:"pointer",fontSize:18,fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",lineHeight:1}}>✕</button>
         <Logo size={44}/>
         <h1 style={{margin:"14px 0 4px",fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.8,lineHeight:1.1}}>Ikasi Pro</h1>
-        <p style={{margin:"0 0 0",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:500}}>Unlock the full Basque experience</p><div style={{display:"flex",gap:8,justifyContent:"center",marginBottom:12,flexWrap:"wrap"}}>
-          {[vocabCount+" words","17 topics","A1 to B2","Spaced repetition"].map(function(s){return(
+        <p style={{margin:"0 0 0",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:500}}>Every level, lesson, and story</p><div style={{display:"flex",gap:8,justifyContent:"center",marginTop:12,marginBottom:12,flexWrap:"wrap"}}>
+          {[vocabCount.toLocaleString("en-US")+" words","17 topics","A1 to B2","Spaced repetition"].map(function(s){return(
             <span key={s} style={{fontSize:11,fontWeight:700,color:"rgba(255,255,255,0.9)",backgroundColor:"rgba(255,255,255,0.15)",padding:"4px 10px",borderRadius:20}}>{s}</span>
           );})}
         </div>
@@ -3081,7 +3105,7 @@ function PaywallScreen(props){
 
         {/* ── Single lifetime price ── */}
         <div style={{backgroundColor:"#fff",borderRadius:18,border:"2px solid #19A85A",boxShadow:"0 0 0 3px rgba(25,168,90,0.15)",padding:"18px 16px",margin:"12px 0 14px",textAlign:"center",position:"relative"}}>
-          <span style={{position:"absolute",top:-9,left:"50%",transform:"translateX(-50%)",fontSize:9,fontWeight:900,color:"#fff",backgroundColor:"#F97316",padding:"2px 10px",borderRadius:20,whiteSpace:"nowrap",letterSpacing:0.3}}>⭐ LIFETIME</span>
+          <span style={{position:"absolute",top:-9,left:"50%",transform:"translateX(-50%)",fontSize:10,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"2px 10px",borderRadius:20,whiteSpace:"nowrap",letterSpacing:0.3}}>⭐ LIFETIME</span>
           <p style={{margin:"4px 0 1px",fontSize:34,fontWeight:900,color:"#19A85A"}}>{price}</p>
           <p style={{margin:0,fontSize:12,color:"#8E8E93",fontWeight:700}}>one-time purchase</p>
         </div>
@@ -3114,22 +3138,22 @@ function PaywallScreen(props){
             Try Pro free for {trialDays} days
           </button>
         )}
-        <button style={{width:"100%",border:"none",borderRadius:18,padding:"17px",fontSize:17,fontWeight:900,color:"#fff",cursor:"pointer",backgroundColor:"#F97316",boxShadow:"0 5px 0 #C2510E",fontFamily:"inherit",marginBottom:12}} onClick={onStart}>
-          {"Unlock Lifetime: "+price}
+        <button style={{width:"100%",border:"none",borderRadius:18,padding:"17px",fontSize:17,fontWeight:900,color:"#fff",cursor:"pointer",backgroundColor:"#D97706",boxShadow:"0 5px 0 #92400E",fontFamily:"inherit",marginBottom:12}} onClick={onStart}>
+          {"Unlock Lifetime · "+price}
         </button>
         <button style={{width:"100%",backgroundColor:"transparent",border:"none",color:"#8E8E93",fontSize:13,cursor:"pointer",fontFamily:"inherit",padding:"10px",fontWeight:500}} onClick={onContinueFree}>
           Continue with free A1 words
         </button>
-        <button style={{width:"100%",backgroundColor:"transparent",border:"none",color:"#AEAEB2",fontSize:11,cursor:"pointer",fontFamily:"inherit",padding:"6px"}} onClick={onSubscribe}>
+        <button style={{width:"100%",backgroundColor:"transparent",border:"none",color:"#8E8E93",fontSize:12,cursor:"pointer",fontFamily:"inherit",padding:"12px"}} onClick={onSubscribe}>
           Restore purchases
         </button>
         <p style={{textAlign:"center",fontSize:11,color:"#AEAEB2",margin:"8px 0 0",lineHeight:1.5}}>
           {freeCount+" A1 words always free. One purchase unlocks the rest, forever."}
         </p>
         <div style={{display:"flex",justifyContent:"center",gap:16,marginTop:16}}>
-          <a href="https://ikasiandgo.com/privacy" target="_blank" style={{fontSize:11,color:"#CCC",textDecoration:"none",fontFamily:"inherit"}}>Privacy Policy</a>
-          <a href="https://ikasiandgo.com/terms" target="_blank" style={{fontSize:11,color:"#CCC",textDecoration:"none",fontFamily:"inherit"}}>Terms of Use</a>
-          <span style={{fontSize:11,color:"#DDD"}}>v{VERSION}</span>
+          <a className="hit44" href="https://ikasiandgo.com/privacy" target="_blank" style={{fontSize:11,color:"#A1A1AA",textDecoration:"none",fontFamily:"inherit"}}>Privacy Policy</a>
+          <a className="hit44" href="https://ikasiandgo.com/terms" target="_blank" style={{fontSize:11,color:"#A1A1AA",textDecoration:"none",fontFamily:"inherit"}}>Terms of Use</a>
+          <span style={{fontSize:11,color:"#C7C7CC"}}>v{VERSION}</span>
         </div>
       </div>
     </div>
@@ -3406,11 +3430,11 @@ function PairsScreen(props){
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
 
       {/* ── Header ── */}
-      <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,background:"linear-gradient(160deg,#093D24,#0E7A40,#19A85A)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:14}}>
+      <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,background:"linear-gradient(160deg,#0E7A40,#19A85A)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:14}}>
         {/* An arrow to go back to the games, a cross to quit a round partway. */}
-        <button aria-label={(started&&!won&&!failed)?"Close":"Back"} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{(started&&!won&&!failed)?"✕":"←"}</button>
+        <button className="hit44" aria-label={(started&&!won&&!failed)?"Close":"Back"} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{(started&&!won&&!failed)?"✕":"←"}</button>
         <div style={{flex:1}}>
-          <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>🃏 Memory Pairs</p>
+          <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Memory Pairs</p>
           <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.75)",fontWeight:600,textTransform:"capitalize"}}>
             {started&&moves>0?matched.length+"/"+pairCount+" matched":topic+" · "+sizeCfg.label}
           </p>
@@ -3418,23 +3442,23 @@ function PairsScreen(props){
         <div style={{display:"flex",gap:5,alignItems:"center"}}>
           <div style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid transparent"}}>
             <p style={{margin:0,fontSize:15,fontWeight:900,color:"#fff",lineHeight:1}}>{moves}</p>
-            <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.75)",fontWeight:700}}>MOVES</p>
+            <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.75)",fontWeight:700}}>MOVES</p>
           </div>
           <div style={{backgroundColor:timerDanger?"#FEF2F2":started?"#EDFAF3":"rgba(255,255,255,0.15)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid "+(timerDanger?"#FCA5A5":started?"#BBF7D0":"transparent"),transition:"all 0.3s"}}>
             <p style={{margin:0,fontSize:15,fontWeight:900,color:timerDanger?"#EF4444":started?"#0E7A40":"rgba(255,255,255,0.7)",lineHeight:1,animation:timerDanger?"waitingDot 0.5s ease-in-out infinite":"none"}}>{started?timeStr:(isTimed?sizeCfg.timedSecs+"s":"--")}</p>
-            <p style={{margin:0,fontSize:8,color:(timerDanger||started)?"#6B7280":"rgba(255,255,255,0.75)",fontWeight:700}}>{isTimed?"LEFT":"TIME"}</p>
+            <p style={{margin:0,fontSize:10,color:(timerDanger||started)?"#6B7280":"rgba(255,255,255,0.75)",fontWeight:700}}>{isTimed?"LEFT":"TIME"}</p>
           </div>
-          <button aria-label="Settings" onClick={openSettings} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",fontSize:15}}>⚙️</button>
+          <button className="hit44" aria-label="Settings" onClick={openSettings} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",fontSize:15}}>⚙️</button>
         </div>
       </div>
 
       {/* ── Progress / Timer bar ── */}
       {isTimed&&started?(
-        <div style={{height:4,backgroundColor:"#F0F0F0"}}>
+        <div style={{height:4,backgroundColor:"#E8E8E8"}}>
           <div style={{height:"100%",backgroundColor:timerColor,width:timerPct+"%",transition:"width 1s linear, background-color 0.3s",borderRadius:"0 2px 2px 0",boxShadow:timerDanger?"0 0 8px rgba(239,68,68,0.5)":"none"}}/>
         </div>
       ):(
-        <div style={{height:4,backgroundColor:"#E8E8EE"}}>
+        <div style={{height:4,backgroundColor:"#E8E8E8"}}>
           <div style={{height:"100%",backgroundColor:"#19A85A",width:(matched.length/pairCount*100)+"%",transition:"width 0.5s cubic-bezier(0.34,1.56,0.64,1)",borderRadius:"0 2px 2px 0"}}/>
         </div>
       )}
@@ -3443,12 +3467,12 @@ function PairsScreen(props){
           off. It used to be removed on the first card turned, which slid
           the whole board up by a third of a card under the player's finger. */}
       {(
-        <div className="hscroll" ref={chipRowRef} aria-disabled={started} style={{display:"flex",gap:5,overflowX:"auto",padding:"8px 14px",WebkitOverflowScrolling:"touch",backgroundColor:"#fff",borderBottom:"1px solid #F0F0F0",opacity:started?0.4:1,pointerEvents:started?"none":"auto",transition:"opacity 0.2s"}}>
+        <div className="hscroll" ref={chipRowRef} aria-disabled={started} style={{display:"flex",gap:5,overflowX:"auto",padding:"8px 14px",WebkitOverflowScrolling:"touch",backgroundColor:"#fff",borderBottom:"1px solid #E8E8E8",opacity:started?0.4:1,pointerEvents:started?"none":"auto",transition:"opacity 0.2s"}}>
           {TOPICS_LIST.map(function(t){
             var active=t===topic;var isFree=true;// depth-gate: games run on A1, all topics free
             return(
               <button key={t} disabled={started} data-active={active?"true":"false"} onClick={function(){if(started)return;if(!isFree){onUpgrade();return;}setTopic(t);}}
-                style={{flexShrink:0,fontSize:11,padding:"4px 11px",borderRadius:20,border:"1.5px solid "+(active?"#19A85A":"#E8E8E8"),backgroundColor:active?"#19A85A":"#fff",color:active?"#fff":isFree?"#555":"#CCC",cursor:"pointer",fontWeight:700,fontFamily:"inherit",transition:"all 0.15s"}}>
+                style={{flexShrink:0,fontSize:12,padding:"9px 13px",borderRadius:20,border:"1.5px solid "+(active?"#19A85A":"#E8E8E8"),backgroundColor:active?"#19A85A":"#fff",color:active?"#fff":isFree?"#555":"#CCC",cursor:"pointer",fontWeight:700,fontFamily:"inherit",transition:"all 0.15s"}}>
                 {!isFree?"🔒 ":""}{t.charAt(0).toUpperCase()+t.slice(1)}
               </button>
             );
@@ -3484,9 +3508,9 @@ function PairsScreen(props){
             // dealing delay, so the last card on the board was an empty gap for
             // half a second while the board was already open for the next turn.
             // Navy back, white front
-            var bg=isMatched?"#EDFAF3":isMismatched?"#FEF2F2":show?"#fff":"#1E3A5F";
-            var border=isMatched?"#19A85A":isWaiting?"#F97316":isMismatched?"#EF4444":show?"#E0E0E0":"#162D4A";
-            var shadow=isMatched?"inset 0 0 0 1px rgba(25,168,90,0.2)":isMismatched?"0 0 0 3px rgba(239,68,68,0.15)":isWaiting?"0 0 0 3px rgba(249,115,22,0.2), 0 8px 20px rgba(30,58,95,0.3)":isFlipped?"0 8px 20px rgba(0,0,0,0.15)":"0 3px 10px rgba(30,58,95,0.25)";
+            var bg=isMatched?"#EDFAF3":isMismatched?"#FEF2F2":show?"#fff":"#0E7A40";
+            var border=isMatched?"#19A85A":isWaiting?"#F97316":isMismatched?"#EF4444":show?"#E0E0E0":"#093D24";
+            var shadow=isMatched?"inset 0 0 0 1px rgba(25,168,90,0.2)":isMismatched?"0 0 0 3px rgba(239,68,68,0.15)":isWaiting?"0 0 0 3px rgba(249,115,22,0.2), 0 8px 20px rgba(14,122,64,0.3)":isFlipped?"0 8px 20px rgba(0,0,0,0.15)":"0 3px 10px rgba(14,122,64,0.25)";
             var fzMax=sizeCfg.pairs<=4?17:sizeCfg.pairs<=6?14:13;
             return(
               <div key={card.uid} data-card="1" role="button" tabIndex={isMatched?-1:0} aria-disabled={isMatched}
@@ -3517,7 +3541,7 @@ function PairsScreen(props){
                 {show?(
                   <div style={{textAlign:"center",width:"100%",padding:sizeCfg.pairs<=6?"0 4px":"0 1px"}}>
                     <FitText text={card.text} max={fzMax} min={FZ_MIN} color={isMatched?"#19A85A":isMismatched?"#EF4444":"#1A1A1A"}/>
-                    <div style={{marginTop:3,fontSize:8,fontWeight:900,letterSpacing:0.5,color:isMatched?"#19A85A":isMismatched?"#EF4444":card.type==='basque'?"#19A85A":"#8E8E93",backgroundColor:isMatched?"rgba(25,168,90,0.12)":isMismatched?"rgba(239,68,68,0.1)":card.type==='basque'?"#EDFAF3":"#F0F0F0",borderRadius:5,padding:"2px 5px",display:"inline-block"}}>{card.type==='basque'?'BASQUE':'ENGLISH'}</div>
+                    <div style={{marginTop:3,fontSize:9,fontWeight:900,letterSpacing:0.5,color:isMatched?"#19A85A":isMismatched?"#EF4444":card.type==='basque'?"#19A85A":"#8E8E93",backgroundColor:isMatched?"rgba(25,168,90,0.12)":isMismatched?"rgba(239,68,68,0.1)":card.type==='basque'?"#EDFAF3":"#E8E8E8",borderRadius:5,padding:"2px 5px",display:"inline-block"}}>{card.type==='basque'?'BASQUE':'ENGLISH'}</div>
                   </div>
                 ):(
                   <p style={{margin:0,fontSize:sizeCfg.pairs<=4?36:sizeCfg.pairs<=6?28:22,fontWeight:900,color:"rgba(255,255,255,0.4)",position:"relative",zIndex:1}}>?</p>
@@ -3539,7 +3563,7 @@ function PairsScreen(props){
             </div>
             <span style={{fontSize:11,fontWeight:700,color:"#8E8E93"}}>{matched.length}/{pairCount}</span>
           </div>
-          <button onClick={function(){buildGame();}} style={{fontSize:12,color:"#8E8E93",fontWeight:700,background:"none",border:"1.5px solid "+("#D1D1D6"),borderRadius:20,padding:"5px 14px",cursor:"pointer",fontFamily:"inherit"}}>Shuffle ↺</button>
+          <button onClick={function(){buildGame();}} style={{fontSize:12,color:"#8E8E93",fontWeight:700,background:"none",border:"1.5px solid "+("#D1D1D6"),borderRadius:20,padding:"10px 16px",cursor:"pointer",fontFamily:"inherit"}}>Shuffle ↺</button>
         </div>
       </div>
 
@@ -3578,7 +3602,7 @@ function PairsScreen(props){
             {/* Drag handle */}
             <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"12px auto 0"}}/>
             <div style={{padding:"20px 24px 0",textAlign:"center"}}>
-              <div style={{width:72,height:72,borderRadius:"50%",background:starred?"linear-gradient(135deg,#F97316,#FBBF24)":"linear-gradient(135deg,#19A85A,#22C070)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:34,boxShadow:starred?"0 8px 24px rgba(249,115,22,0.35)":"0 8px 24px rgba(25,168,90,0.3)"}}>{starred?"⭐":"🎉"}</div>
+              <div style={{width:72,height:72,borderRadius:"50%",background:starred?"linear-gradient(135deg,#F97316,#FBBF24)":"linear-gradient(135deg,#0E7A40,#19A85A)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:34,boxShadow:starred?"0 8px 24px rgba(249,115,22,0.35)":"0 8px 24px rgba(25,168,90,0.3)"}}>{starred?"⭐":"🎉"}</div>
               <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{newBest==="both"?"Best on both counts!":newBest==="moves"?"Fewest moves yet!":newBest==="time"?"Fastest yet!":"All matched!"}</p>
               <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93",fontWeight:600,textTransform:"capitalize"}}>{topic} · {sizeCfg.label}{isTimed?" · ⏱️ Timed":""}</p>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:10,marginBottom:16}}>
@@ -3617,13 +3641,13 @@ function PairsScreen(props){
                   style={{flex:1,padding:"12px 8px",borderRadius:14,border:"2px solid "+(mode==='classic'?"#19A85A":"#E8E8E8"),backgroundColor:mode==='classic'?"#EDFAF3":"#F2F2F7",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
                   <p style={{margin:0,fontSize:18}}>🃏</p>
                   <p style={{margin:"4px 0 0",fontSize:12,fontWeight:900,color:mode==='classic'?"#19A85A":"#555"}}>Classic</p>
-                  <p style={{margin:"1px 0 0",fontSize:9,color:"#8E8E93"}}>No time limit</p>
+                  <p style={{margin:"1px 0 0",fontSize:10,color:"#8E8E93"}}>No time limit</p>
                 </button>
                 <button onClick={function(){setMode('timed');closeSettings();}}
                   style={{flex:1,padding:"12px 8px",borderRadius:14,border:"2px solid "+(mode==='timed'?"#EF4444":"#E8E8E8"),backgroundColor:mode==='timed'?"#FEF2F2":"#F2F2F7",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
                   <p style={{margin:0,fontSize:18}}>⏱️</p>
                   <p style={{margin:"4px 0 0",fontSize:12,fontWeight:900,color:mode==='timed'?"#EF4444":"#555"}}>Timed</p>
-                  <p style={{margin:"1px 0 0",fontSize:9,color:"#8E8E93"}}>Race the clock</p>
+                  <p style={{margin:"1px 0 0",fontSize:10,color:"#8E8E93"}}>Race the clock</p>
                 </button>
               </div>
               <p style={{margin:"0 0 10px",fontSize:16,fontWeight:900,color:"#1A1A1A"}}>Difficulty</p>
@@ -3633,7 +3657,7 @@ function PairsScreen(props){
                     style={{flex:1,padding:"14px 8px",borderRadius:16,border:"2px solid "+(act?"#19A85A":"#E8E8E8"),backgroundColor:act?"#EDFAF3":"#F2F2F7",cursor:"pointer",fontFamily:"inherit",textAlign:"center",transition:"all 0.15s"}}>
                     <p style={{margin:0,fontSize:20,fontWeight:900,color:act?"#19A85A":"#1A1A1A"}}>{s.pairs}</p>
                     <p style={{margin:"2px 0 0",fontSize:11,color:act?"#19A85A":"#8E8E93",fontWeight:700}}>{s.label}</p>
-                    <p style={{margin:"1px 0 0",fontSize:9,color:"#C7C7CC",fontWeight:600}}>{isTimed?s.timedSecs+"s limit":"pairs"}</p>
+                    <p style={{margin:"1px 0 0",fontSize:10,color:"#C7C7CC",fontWeight:600}}>{isTimed?s.timedSecs+"s limit":"pairs"}</p>
                   </button>
                 );})}
               </div>
@@ -3651,17 +3675,18 @@ function PairsScreen(props){
   );
 }
 function GamesScreen(props){
-  var onBack=props.onBack,onPairs=props.onPairs,onTap=props.onTap,onTxoko=props.onTxoko,onOrdutegi=props.onOrdutegi,onKoloreak=props.onKoloreak,onArbola=props.onArbola,isPro=props.isPro,onUpgrade=props.onUpgrade;
+  var onBack=props.onBack,onPairs=props.onPairs,onTap=props.onTap,onTxoko=props.onTxoko,onOrdutegi=props.onOrdutegi,onKoloreak=props.onKoloreak,onArbola=props.onArbola,onKalkulua=props.onKalkulua,isPro=props.isPro,onUpgrade=props.onUpgrade;
   // pro:true locks a game behind the purchase. All six games that shipped
   // before this flag existed stay free, deliberately: they were free from
   // day one and taking them back would punish the people who already have
-  // them. New games can set it.
+  // them. New games can set it. Kalkulagailua (1.10) is the first that does.
   var _pairsBest=useState(null);var pairsBest=_pairsBest[0];var setPairsBest=_pairsBest[1];
   var _tapBest=useState(null);var tapBest=_tapBest[0];var setTapBest=_tapBest[1];
   var _txokoBest=useState(null);var txokoBest=_txokoBest[0];var setTxokoBest=_txokoBest[1];
   var _ordBest=useState(null);var ordBest=_ordBest[0];var setOrdBest=_ordBest[1];
   var _kolBest=useState(null);var kolBest=_kolBest[0];var setKolBest=_kolBest[1];
   var _arbolaBest=useState(null);var arbolaBest=_arbolaBest[0];var setArbolaBest=_arbolaBest[1];
+  var _kalkBest=useState(null);var kalkBest=_kalkBest[0];var setKalkBest=_kalkBest[1];
 
   React.useEffect(function(){
     // Pairs keeps a record per topic, board size and mode, which is over a
@@ -3699,14 +3724,25 @@ function GamesScreen(props){
     try{STORE.get('ordutegi_best').then(function(r){if(r&&r.value)setOrdBest(r.value+" pts");}).catch(function(){});}catch(e){}
     try{STORE.get('koloreak_best').then(function(r){if(r&&r.value)setKolBest(r.value+" pts");}).catch(function(){});}catch(e){}
     try{STORE.get('arbola_best').then(function(r){if(r&&r.value)setArbolaBest(r.value+" pts");}).catch(function(){});}catch(e){}
+    // Kalkulagailua keeps one record per level. The card names the highest
+    // level finished, which says more than a score from an unnamed level.
+    try{STORE.get(KALK_DONE_KEY).then(function(r){
+      if(!r||!r.value)return;
+      var done;try{done=JSON.parse(r.value);}catch(e){return;}
+      if(!Array.isArray(done))return;
+      var top=null;
+      KALK_LEVELS.forEach(function(lv){if(done.indexOf(lv.key)!==-1)top=lv;});
+      if(top)setKalkBest(top.label);
+    }).catch(function(){});}catch(e){}
   },[]);
 
   var games=[
     {id:"koloreak",emoji:"🎨",title:"Koloreak",desc:"Match Basque color words to real color swatches, and guess the color from the word",tag:"Colors",color:"#7C3AED",dark:"#4C1D95",fn:onKoloreak,best:kolBest,stats:["32 colors","A1-B2","Two modes"],pro:false},
-    {id:"txoko",emoji:"👨‍🍳",title:"Basque Kitchen",desc:"Cook 31 Basque dishes and meals by choosing the right Basque ingredients",tag:"Story",color:"#C2510E",dark:"#92400E",fn:onTxoko,best:txokoBest,stats:["31 dishes","5 steps each","A1-B2"],pro:false},
+    {id:"txoko",emoji:"👨‍🍳",title:"Basque Kitchen",desc:"Cook 31 Basque dishes and meals by choosing the right Basque ingredients",tag:"Cooking",color:"#C2510E",dark:"#92400E",fn:onTxoko,best:txokoBest,stats:["31 dishes","5 steps each","A1-B2"],pro:false},
     {id:"arbola",emoji:"🌳",title:"Arbola Familiarra",desc:"Build ten Basque family portraits by adding the right family members one by one",tag:"Family",color:"#0D9488",dark:"#134E4A",fn:onArbola,best:arbolaBest,stats:["10 families","5 or 6 members","A1-B2"],pro:false},
     {id:"tap",emoji:"⚡",title:"Tap the Word",desc:"Tap the right translation before the timer runs out. Speed increases every 3 rounds",tag:"Speed",color:"#F97316",dark:"#C2510E",fn:onTap,best:tapBest,stats:["10 rounds","Gets faster","Combo points"],pro:false},
-    {id:"ordutegi",emoji:"🕐",title:"Ordutegi",desc:"Plan your day in Basque, use numbers and times to navigate real-life scenarios",tag:"Numbers",color:"#0369A1",dark:"#0C4A6E",fn:onOrdutegi,best:ordBest,stats:["23 scenarios","Numbers & time","A1-B2"],pro:false},
+    {id:"ordutegi",emoji:"🕐",title:"Ordutegi",desc:"Plan your day in Basque, using numbers and times in real-life scenarios",tag:"Numbers",color:"#0369A1",dark:"#0C4A6E",fn:onOrdutegi,best:ordBest,stats:["23 scenarios","Numbers & time","A1-B2"],pro:false},
+    {id:"kalkulua",emoji:"🧮",title:"Kalkulagailua",desc:"Work out the sum, then pick the answer written as a Basque number, from zero to a thousand",tag:"Math",color:"#4F46E5",dark:"#312E81",fn:onKalkulua,best:kalkBest,bestLabel:"Highest level",stats:["4 levels","+ − × ÷","0 to 1,000"],pro:true},
     {id:"pairs",emoji:"🃏",title:"Memory Pairs",desc:"Flip cards to match Basque words with their English translations",tag:"Memory",color:"#19A85A",dark:"#0E7A40",fn:onPairs,best:pairsBest,bestLabel:"Cleared",stats:["4-8 pairs","Timed","All topics"],pro:false},
   ];
 
@@ -3714,9 +3750,9 @@ function GamesScreen(props){
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
 
       {/* Header */}
-      <div data-hdr="1" style={{background:"linear-gradient(160deg,#1A1A2E,#16213E,#0F3460)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
+      <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:12}}>
-          <button aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
+          <button className="hit44" aria-label="Back" onClick={onBack} style={{background:"none",border:"none",width:44,height:44,margin:-5,padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><span style={{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>←</span></button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Games</p>
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.55)",fontWeight:600}}>Learn Basque through play</p>
@@ -3726,22 +3762,24 @@ function GamesScreen(props){
             scoreboard only, drawn like buttons, so tapping one did nothing,
             and the game it named could be two swipes further down. Each goes
             through the same door as its card below. */}
-        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 1fr 1fr 1fr",gap:4}}>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(7,1fr)",gap:4}}>
           {[
-            {emoji:"🎨",label:"Koloreak",id:"koloreak",sub:kolBest||"·"},
-            {emoji:"👨‍🍳",label:"Kitchen",id:"txoko",sub:txokoBest||"·"},
-            {emoji:"🌳",label:"Arbola",id:"arbola",sub:arbolaBest||"·"},
-            {emoji:"⚡",label:"Tap",id:"tap",sub:tapBest||"·"},
-            {emoji:"🕐",label:"Ordutegi",id:"ordutegi",sub:ordBest||"·"},
-            {emoji:"🃏",label:"Pairs",id:"pairs",sub:pairsBest||"·"},
+            {emoji:"🎨",label:"Koloreak",id:"koloreak",sub:kolBest||""},
+            {emoji:"👨‍🍳",label:"Kitchen",id:"txoko",sub:txokoBest||""},
+            {emoji:"🌳",label:"Arbola",id:"arbola",sub:arbolaBest||""},
+            {emoji:"⚡",label:"Tap",id:"tap",sub:tapBest||""},
+            {emoji:"🕐",label:"Ordutegi",id:"ordutegi",sub:ordBest||""},
+            {emoji:"🧮",label:"Kalkulu",id:"kalkulua",sub:(!isPro?"PRO":kalkBest)||""},
+            {emoji:"🃏",label:"Pairs",id:"pairs",sub:pairsBest||""},
           ].map(function(s){
             var g=games.find(function(x){return x.id===s.id;});
             var open=(!isPro&&g.pro)?onUpgrade:g.fn;
             return(
-            <button key={s.label} onClick={open} aria-label={"Play "+g.title+(s.sub!=="·"?", "+s.sub:"")} style={{backgroundColor:"rgba(255,255,255,0.08)",borderRadius:10,padding:"7px 3px",textAlign:"center",border:"1px solid rgba(255,255,255,0.1)",cursor:"pointer",fontFamily:"inherit",color:"#fff",minWidth:0,display:"block",width:"100%"}}>
+            <button key={s.label} onClick={open} aria-label={"Play "+g.title+(s.sub?", "+s.sub:"")} style={{backgroundColor:"rgba(255,255,255,0.08)",borderRadius:10,padding:"7px 1px",textAlign:"center",border:"1px solid rgba(255,255,255,0.1)",cursor:"pointer",fontFamily:"inherit",color:"#fff",minWidth:0,display:"block",width:"100%"}}>
               <p style={{margin:0,fontSize:14,lineHeight:1}}>{s.emoji}</p>
-              <p style={{margin:"3px 0 1px",fontSize:9,fontWeight:800,color:"#fff"}}>{s.label}</p>
-              <p style={{margin:0,fontSize:9,color:"rgba(255,255,255,0.75)",fontWeight:700,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{s.sub}</p>
+              <p style={{margin:"4px 0 1px",fontSize:10,fontWeight:800,color:"#fff",letterSpacing:-0.2,whiteSpace:"nowrap"}}>{s.label}</p>
+              {/* A game with no record yet shows an empty line, not a dot. */}
+              <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.8)",fontWeight:700,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{s.sub||"\u00A0"}</p>
             </button>
           );})}
         </div>
@@ -3758,7 +3796,7 @@ function GamesScreen(props){
               <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",marginBottom:10,position:"relative"}}>
                 <span style={{fontSize:38,lineHeight:1}}>{g.emoji}</span>
                 <span style={{fontSize:10,fontWeight:800,color:"rgba(255,255,255,0.95)",backgroundColor:"rgba(255,255,255,0.18)",padding:"3px 10px",borderRadius:20,letterSpacing:0.5,marginTop:4}}>{g.tag}</span>
-                {gLocked&&<span style={{fontSize:10,fontWeight:900,color:"#fff",backgroundColor:"#F59E0B",padding:"3px 9px",borderRadius:20,letterSpacing:0.4,marginTop:4,marginLeft:6}}>PRO</span>}
+                {gLocked&&<span style={{fontSize:10,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"3px 9px",borderRadius:20,letterSpacing:0.4,marginTop:4,marginLeft:6}}>PRO</span>}
               </div>
               <p style={{margin:"0 0 4px",fontSize:18,fontWeight:900,color:"#fff",letterSpacing:-0.3,position:"relative"}}>{g.title}</p>
               <p style={{margin:0,fontSize:12,color:"rgba(255,255,255,0.75)",fontWeight:500,lineHeight:1.4,position:"relative"}}>{g.desc}</p>
@@ -3776,7 +3814,7 @@ function GamesScreen(props){
             {g.best&&(
               <div style={{backgroundColor:g.color+"18",padding:"6px 18px",borderTop:"1px solid "+g.color+"22",display:"flex",alignItems:"center",gap:6}}>
                 <span style={{fontSize:10}}>⭐</span>
-                <p style={{margin:0,fontSize:10,fontWeight:800,color:g.dark}}>{g.bestLabel||"Personal best"}: {g.best}</p>
+                <p style={{margin:0,fontSize:10,fontWeight:800,color:g.dark}}>{g.bestLabel||"Personal best"} {g.best}</p>
               </div>
             )}
           </button>
@@ -3980,27 +4018,27 @@ function TapScreen(props){
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
 
       {/* ── Header ── */}
-      <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,background:"linear-gradient(160deg,#9A3412,#C2410C,#F97316)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:14}}>
+      <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,background:"linear-gradient(160deg,#C2510E,#F97316)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:14}}>
         {/* An arrow to go back to the games, a cross to quit a round partway. */}
-        <button aria-label={active?"Close":"Back"} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{active?"✕":"←"}</button>
+        <button className="hit44" aria-label={active?"Close":"Back"} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{active?"✕":"←"}</button>
         <div style={{flex:1}}>
           {/* The header is the game's own color in both states, like the
               other games, and the title and topic stay readable through a
               round, which is when a player might check what they picked. */}
-          <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>⚡ Tap the Word</p>
+          <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Tap the Word</p>
           <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.8)",fontWeight:600,textTransform:"capitalize"}}>{topic} · {diffCfg.label}</p>
         </div>
         <div style={{display:"flex",gap:5,alignItems:"center"}}>
           {active&&(
             <div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid rgba(255,255,255,0.3)"}}>
               <p style={{margin:0,fontSize:15,fontWeight:900,color:"#fff",lineHeight:1}}>{score}</p>
-              <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.75)",fontWeight:700}}>PTS</p>
+              <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.75)",fontWeight:700}}>PTS</p>
             </div>
           )}
           {/* Locked during a round. Flipping it on a live question showed the
               Basque answer as the prompt, with the English just read among
               the cards. */}
-          <button disabled={active} aria-label="Switch direction" onClick={function(){if(active)return;setDir(function(d){return d==='en'?'eu':'en';});}} style={{fontSize:10,fontWeight:800,color:"#fff",backgroundColor:"rgba(255,255,255,0.15)",border:"1px solid rgba(255,255,255,0.3)",borderRadius:16,padding:"4px 10px",cursor:active?"default":"pointer",fontFamily:"inherit",opacity:active?0.45:1}}>
+          <button className="hit44" disabled={active} aria-label="Switch direction" onClick={function(){if(active)return;setDir(function(d){return d==='en'?'eu':'en';});}} style={{fontSize:10,fontWeight:800,color:"#fff",backgroundColor:"rgba(255,255,255,0.15)",border:"1px solid rgba(255,255,255,0.3)",borderRadius:16,padding:"4px 10px",cursor:active?"default":"pointer",fontFamily:"inherit",opacity:active?0.45:1}}>
             {dir==='en'?"EN→EU":"EU→EN"}
           </button>
         </div>
@@ -4008,12 +4046,12 @@ function TapScreen(props){
 
       {/* ── Topic + difficulty — hide during active play ── */}
       {!active&&(
-        <div style={{backgroundColor:"#fff",borderBottom:"1px solid #F0F0F0"}}>
+        <div style={{backgroundColor:"#fff",borderBottom:"1px solid #E8E8E8"}}>
           <div className="hscroll" style={{display:"flex",gap:5,overflowX:"auto",padding:"7px 14px 4px",WebkitOverflowScrolling:"touch"}}>
             {TOPICS_LIST.map(function(t){
               var act=t===topic;var free=true;// depth-gate: games run on A1, all topics free
               return(<button key={t} onClick={function(){if(!free){onUpgrade();return;}setTopic(t);setWon(false);clearInterval(timerRef.current);}}
-                style={{flexShrink:0,fontSize:11,padding:"4px 11px",borderRadius:20,border:"1.5px solid "+(act?"#F97316":"#E8E8E8"),backgroundColor:act?"#F97316":"#fff",color:act?"#fff":free?"#555":"#CCC",cursor:"pointer",fontWeight:700,fontFamily:"inherit",transition:"all 0.15s"}}>
+                style={{flexShrink:0,fontSize:12,padding:"9px 13px",borderRadius:20,border:"1.5px solid "+(act?"#F97316":"#E8E8E8"),backgroundColor:act?"#F97316":"#fff",color:act?"#fff":free?"#555":"#CCC",cursor:"pointer",fontWeight:700,fontFamily:"inherit",transition:"all 0.15s"}}>
                 {!free?"🔒 ":""}{t.charAt(0).toUpperCase()+t.slice(1)}
               </button>);
             })}
@@ -4022,7 +4060,7 @@ function TapScreen(props){
             {DIFFICULTIES.map(function(d){
               var act=d.key===diff;
               return(<button key={d.key} onClick={function(){setDiff(d.key);setWon(false);clearInterval(timerRef.current);}}
-                style={{fontSize:11,padding:"3px 10px",borderRadius:20,border:"1.5px solid "+(act?d.color:"#E8E8E8"),backgroundColor:act?d.color:"#F2F2F7",color:act?"#fff":"#8E8E93",cursor:"pointer",fontWeight:800,fontFamily:"inherit",transition:"all 0.15s"}}>
+                style={{fontSize:12,padding:"9px 13px",borderRadius:20,border:"1.5px solid "+(act?d.color:"#E8E8E8"),backgroundColor:act?d.color:"#F2F2F7",color:act?"#fff":"#8E8E93",cursor:"pointer",fontWeight:800,fontFamily:"inherit",transition:"all 0.15s"}}>
                 {d.label} {d.secs}s
               </button>);
             })}
@@ -4063,7 +4101,7 @@ function TapScreen(props){
                 once a second with a one-second ease, which kept it a second
                 behind: on Hard, time ran out with half the bar still showing. */}
             <style>{"@keyframes tapDrain{from{width:100%}to{width:0%}}"}</style>
-            <div style={{height:8,backgroundColor:"#F0F0F0",borderRadius:4,marginBottom:20,overflow:"hidden"}}>
+            <div style={{height:8,backgroundColor:"#E8E8E8",borderRadius:4,marginBottom:20,overflow:"hidden"}}>
               {reduceMotion
                 ?<div style={{height:"100%",backgroundColor:timerColor,width:timerPct+"%",borderRadius:4}}/>
                 :<div key={"bar-"+question.id} style={{height:"100%",backgroundColor:timerColor,width:"100%",animation:"tapDrain "+maxSecs+"s linear forwards",animationPlayState:sel?"paused":"running",transition:"background-color 0.3s",borderRadius:4,boxShadow:"0 0 8px "+timerColor+"88"}}/>}
@@ -4111,8 +4149,8 @@ function TapScreen(props){
                   <button key={word.id} onClick={function(){pick(word);}}
                     style={{padding:"18px 12px",borderRadius:18,border:"1.5px solid "+border,backgroundColor:bg,cursor:showResult?"default":"pointer",fontFamily:"inherit",textAlign:"center",transition:"all 0.18s cubic-bezier(0.34,1.56,0.64,1)",transform:sc,minHeight:72,boxShadow:!showResult?"0 2px 8px rgba(0,0,0,0.06)":isCorrectOpt?"0 0 20px rgba(34,197,94,0.4)":isPicked?"0 0 20px rgba(239,68,68,0.3)":"none"}}>
                     <p style={{margin:0,fontSize:displayText.length>14?11:displayText.length>9?13:16,fontWeight:900,color:textColor,lineHeight:1.3,wordBreak:"break-word"}}>{displayText}</p>
-                    {isCorrectOpt&&showResult&&!isPicked&&<p style={{margin:"4px 0 0",fontSize:9,color:"rgba(255,255,255,0.7)",fontWeight:800}}>✓ CORRECT</p>}
-                    {isTimeout&&isCorrectOpt&&<p style={{margin:"4px 0 0",fontSize:9,color:"rgba(255,255,255,0.7)",fontWeight:800}}>✓ WAS THIS</p>}
+                    {isCorrectOpt&&showResult&&!isPicked&&<p style={{margin:"4px 0 0",fontSize:10,color:"rgba(255,255,255,0.7)",fontWeight:800}}>✓ CORRECT</p>}
+                    {isTimeout&&isCorrectOpt&&<p style={{margin:"4px 0 0",fontSize:10,color:"rgba(255,255,255,0.7)",fontWeight:800}}>✓ WAS THIS</p>}
                   </button>
                 );
               })}
@@ -4123,7 +4161,7 @@ function TapScreen(props){
               <div style={{display:"flex",gap:4}}>
                 {Array.from({length:ROUNDS}).map(function(_,i){
                   var done=i<total;var isCur=i===total;
-                  return <div key={i} style={{width:isCur?12:6,height:6,borderRadius:3,backgroundColor:done?"#F97316":isCur?"rgba(249,115,22,0.4)":"#F0F0F0",transition:"all 0.25s cubic-bezier(0.34,1.56,0.64,1)"}}/>;
+                  return <div key={i} style={{width:isCur?12:6,height:6,borderRadius:3,backgroundColor:done?"#F97316":isCur?"rgba(249,115,22,0.4)":"#E8E8E8",transition:"all 0.25s cubic-bezier(0.34,1.56,0.64,1)"}}/>;
                 })}
               </div>
               <span style={{fontSize:11,fontWeight:700,color:curSecs<=fastSecs&&fastSecs<openSecs?"#EF4444":curSecs<openSecs?"#F97316":"#D1D1D6",transition:"color 0.3s"}}>{speedNote}</span>
@@ -4147,14 +4185,14 @@ function TapScreen(props){
                 {[{v:score,l:"Points",c:"#F97316"},{v:correct+"/"+ROUNDS,l:"Correct",c:"#1A1A1A"},{v:Math.round(correct/ROUNDS*100)+"%",l:"Accuracy",c:"#19A85A"},{v:best,l:"Best",c:"#8E8E93"}].map(function(s){return(
                   <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"10px 6px"}}>
                     <p style={{margin:0,fontSize:18,fontWeight:900,color:s.c,lineHeight:1}}>{s.v}</p>
-                    <p style={{margin:"3px 0 0",fontSize:9,color:"#8E8E93",fontWeight:700}}>{s.l}</p>
+                    <p style={{margin:"3px 0 0",fontSize:10,color:"#8E8E93",fontWeight:700}}>{s.l}</p>
                   </div>
                 );})}
               </div>
               {missed.length>0&&(
                 <div style={{textAlign:"left",marginBottom:16}}>
                   <p style={{margin:"0 0 6px",fontSize:10,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.8}}>Missed this round</p>
-                  <div style={{maxHeight:150,overflowY:"auto",borderRadius:14,border:"1px solid #F0F0F0"}}>
+                  <div style={{maxHeight:150,overflowY:"auto",borderRadius:14,border:"1px solid #E8E8E8"}}>
                     {missed.map(function(w,i){return(
                       <div key={w.id} style={{display:"flex",justifyContent:"space-between",gap:10,padding:"8px 12px",borderTop:i?"1px solid #F2F2F7":"none"}}>
                         <span style={{fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{w.basque}</span>
@@ -4243,7 +4281,7 @@ function BasqueKitchenScreen(props){
       {instruction:"Add ripe tomatoes",keyword:"tomatea",hint:"Cooked down until soft"},
       {instruction:"Season with salt",keyword:"gatz",hint:"Taste as you go"},
     ]},
-    {key:"ensalada_vasca",name:"Entsalada",emoji:"🥗",desc:"Lettuce, tomato and a good oil",color:"#16A34A",dark:"#14532D",bg:"#F0FDF4",stages:[
+    {key:"ensalada_vasca",name:"Entsalada",emoji:"🥗",desc:"Lettuce, tomato, and a good oil",color:"#16A34A",dark:"#14532D",bg:"#F0FDF4",stages:[
       {instruction:"Tear the lettuce",keyword:"letxuga",hint:"Use your hands, not a knife"},
       {instruction:"Slice the tomato",keyword:"tomatea",hint:"Ripe and red"},
       {instruction:"Grate the carrot",keyword:"azenarioa",hint:"Adds color and sweetness"},
@@ -4257,7 +4295,7 @@ function BasqueKitchenScreen(props){
       {instruction:"Serve with cheese",keyword:"gazta",hint:"Idiazabal, the Basque sheep's milk cheese"},
       {instruction:"The wider word for what is in the glass",keyword:"ardoa",hint:"Ardoa: wine. Txakolina is one kind, ardoa is all of them"},
     ]},
-    {key:"oilaskoa_piperradarekin",name:"Oilaskoa piperradarekin",emoji:"🍗",desc:"Chicken simmered in peppers, tomato and onion",color:"#DC2626",dark:"#991B1B",bg:"#FFF1F2",stages:[
+    {key:"oilaskoa_piperradarekin",name:"Oilaskoa piperradarekin",emoji:"🍗",desc:"Chicken simmered in peppers, tomato, and onion",color:"#DC2626",dark:"#991B1B",bg:"#FFF1F2",stages:[
       {instruction:"Brown the chicken pieces",keyword:"oilaskoa",hint:"Cut into pieces first"},
       {instruction:"Soften the onion",keyword:"tipula",hint:"The start of the sauce"},
       {instruction:"Add red and green peppers",keyword:"piperra",hint:"The sauce is a piperrada, and the pepper is what it is named for"},
@@ -4285,7 +4323,7 @@ function BasqueKitchenScreen(props){
       {instruction:"Pour in the beaten eggs",keyword:"arrautza",hint:"Two or three per person, stirred until just set"},
       {instruction:"Season with salt",keyword:"gatz",hint:"Taste first"},
     ]},
-    {key:"bakailao_ajoarriero",name:"Bakailao ajoarriero",emoji:"\u{1F372}",desc:"Salt cod with garlic, onion, peppers and tomato",color:"#B45309",dark:"#78350F",bg:"#FFFBEB",stages:[
+    {key:"bakailao_ajoarriero",name:"Bakailao ajoarriero",emoji:"\u{1F372}",desc:"Salt cod with garlic, onion, peppers, and tomato",color:"#B45309",dark:"#78350F",bg:"#FFFBEB",stages:[
       {instruction:"Flake the soaked salt cod",keyword:"bacalaoa",hint:"Soaked first, to take the salt out"},
       {instruction:"Fry the garlic gently",keyword:"baratxuria",hint:"It gives the dish its name: ajo is garlic in Spanish"},
       {instruction:"Soften the onion",keyword:"tipula",hint:"Slowly, until it is sweet"},
@@ -4402,7 +4440,7 @@ function BasqueKitchenScreen(props){
       {instruction:"Warm some milk in a wide cup",keyword:"katilua",hint:"The wide cup you dunk cookies into"},
       {instruction:"Name the snack you have just put together",keyword:"askaria",hint:"It comes between lunch and dinner"},
     ]},
-    {key:"gilda",name:"Gilda",emoji:"\u{1F362}",desc:"Olive, anchovy and pickled chili on a toothpick",color:"#4D7C0F",dark:"#365314",bg:"#F7FEE7",stages:[
+    {key:"gilda",name:"Gilda",emoji:"\u{1F362}",desc:"Olive, anchovy, and pickled chili on a toothpick",color:"#4D7C0F",dark:"#365314",bg:"#F7FEE7",stages:[
       {instruction:"Spear a green olive",keyword:"oliba",hint:"Small, green and salty"},
       {instruction:"Fold an anchovy around it",keyword:"antxoa",hint:"A small, salty fish"},
       {instruction:"Add a green chili, the kind from Ibarra",keyword:"pipermina",hint:"Pipermina: chili pepper"},
@@ -4841,9 +4879,9 @@ function BasqueKitchenScreen(props){
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
 
       {/* Warm kitchen header */}
-      <div data-hdr="1" style={{background:"linear-gradient(160deg,#92400E,#C2510E,#F97316)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
+      <div data-hdr="1" style={{background:"linear-gradient(160deg,#92400E,#C2510E)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:4}}>
-          <button aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
+          <button className="hit44" aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Basque Kitchen</p>
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.7)",fontWeight:600}}>Cook classic Basque dishes</p>
@@ -4851,7 +4889,7 @@ function BasqueKitchenScreen(props){
           {best>0&&(
             <div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"5px 11px",border:"1px solid rgba(255,255,255,0.3)",textAlign:"center"}}>
               <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{best}</p>
-              <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.7)",fontWeight:700}}>BEST</p>
+              <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.7)",fontWeight:700}}>BEST</p>
             </div>
           )}
         </div>
@@ -4887,7 +4925,7 @@ function BasqueKitchenScreen(props){
                 try{STORE.set('kitchen_level',L).catch(function(){});}catch(e){}
               }} style={{flex:1,padding:"7px 0 6px",borderRadius:12,border:on?"none":"1px solid #E5E5EA",backgroundColor:on?"#C2510E":"#fff",color:on?"#fff":"#1C1C1E",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
                 <p style={{margin:0,fontSize:13,fontWeight:900,lineHeight:1.1}}>{L==="all"?"All":L}</p>
-                <p style={{margin:"2px 0 0",fontSize:9,fontWeight:700,color:on?"rgba(255,255,255,0.8)":"#8E8E93"}}>{cooked}/{inL.length}</p>
+                <p style={{margin:"2px 0 0",fontSize:10,fontWeight:700,color:on?"rgba(255,255,255,0.8)":"#8E8E93"}}>{cooked}/{inL.length}</p>
               </button>
             );
           })}
@@ -4919,7 +4957,7 @@ function BasqueKitchenScreen(props){
                     <div style={{flex:1}}>
                       <div style={{display:"flex",alignItems:"center",gap:7}}>
                         <p style={{margin:0,fontSize:17,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>{d.name}</p>
-                        <span style={{fontSize:9,fontWeight:900,color:d.dark,backgroundColor:"rgba(255,255,255,0.9)",borderRadius:20,padding:"2px 7px",letterSpacing:0.3,flexShrink:0}}>{lvl}</span>
+                        <span style={{fontSize:10,fontWeight:900,color:d.dark,backgroundColor:"rgba(255,255,255,0.9)",borderRadius:20,padding:"2px 7px",letterSpacing:0.3,flexShrink:0}}>{lvl}</span>
                       </div>
                       <p style={{margin:"1px 0 0",fontSize:12,color:"rgba(255,255,255,0.75)",fontWeight:500,fontStyle:"italic"}}>{d.desc}</p>
                     </div>
@@ -4971,7 +5009,7 @@ function BasqueKitchenScreen(props){
         <div style={{position:"absolute",inset:0,opacity:0.06,backgroundImage:"radial-gradient(circle,#fff 1px,transparent 1px)",backgroundSize:"18px 18px",pointerEvents:"none"}}/>
         {/* Nav row */}
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:16,position:"relative"}}>
-          <button aria-label="Close" onClick={function(){setDish(null);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>✕</button>
+          <button className="hit44" aria-label="Close" onClick={function(){setDish(null);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>✕</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:16,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>{dish.emoji} {dish.name}</p>
             <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.6)",fontWeight:600,fontStyle:"italic"}}>{dish.desc}</p>
@@ -4980,7 +5018,7 @@ function BasqueKitchenScreen(props){
             {score>0&&(
               <div style={{backgroundColor:"rgba(255,255,255,0.22)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid rgba(255,255,255,0.3)"}}>
                 <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{score}</p>
-                <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.6)",fontWeight:700}}>PTS</p>
+                <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.6)",fontWeight:700}}>PTS</p>
               </div>
             )}
             {/* Lives */}
@@ -5086,7 +5124,7 @@ function BasqueKitchenScreen(props){
                 <span style={{fontSize:28,lineHeight:1}}>{getEmoji(word)}</span>
                 <p style={{margin:"6px 0 0",fontSize:(word.basque&&word.basque.length>10)?12:15,fontWeight:900,color:txtC,lineHeight:1.2,letterSpacing:-0.2,padding:"0 4px"}}>{word.basque}</p>
                 <p style={{margin:"2px 0 0",fontSize:11,color:subC,fontWeight:600,opacity:showResult?1:0,transition:"opacity 0.25s ease"}}>{word.english}</p>
-                {pron&&<p style={{margin:"3px 0 0",fontSize:9,fontWeight:700,color:"#19A85A",fontStyle:"italic",opacity:0.8}}>{correctWord.pronunciation}</p>}
+                {pron&&<p style={{margin:"3px 0 0",fontSize:10,fontWeight:700,color:"#19A85A",fontStyle:"italic",opacity:0.8}}>{correctWord.pronunciation}</p>}
                 {isPicked&&!isCorrectOpt&&showResult&&<span style={{fontSize:16,marginTop:2}}>✗</span>}
               </button>
             );
@@ -5214,7 +5252,7 @@ function OrduegiScreen(props){
       {instruction:"Two days ahead, and Basque has one short word for it",keyword:"etzi",hint:"Etzi: the day after tomorrow. Etzi joango naiz is I will go the day after tomorrow"},
       {instruction:"Two days behind, and there is a word for that too",keyword:"herenegun",hint:"Herenegun: the day before yesterday. Atzo is yesterday, herenegun is two days back"},
     ]},
-    {key:"eguna",name:"Eguna",emoji:"🌅",desc:"Morning, afternoon, night and now",color:"#EA580C",dark:"#9A3412",bg:"#FFF7ED",stages:[
+    {key:"eguna",name:"Eguna",emoji:"🌅",desc:"Morning, afternoon, night, and now",color:"#EA580C",dark:"#9A3412",bg:"#FFF7ED",stages:[
       {instruction:"The stretch before noon, when you get up",keyword:"goizean",hint:"Goizean: in the morning. Goizero is every morning, goiz jaiki is to get up early"},
       {instruction:"The stretch after the midday meal and before dark",keyword:"arratsaldean",hint:"Arratsaldean: in the afternoon. Arratsaldero is every afternoon"},
       {instruction:"The dark stretch between one day and the next",keyword:"gaua",hint:"Gaua: the night. Gauean is at night, gauerdia is midnight, literally night-half"},
@@ -5253,7 +5291,7 @@ function OrduegiScreen(props){
       {instruction:"Sixty of these make an hour",keyword:"minutua",hint:"Minutua: minute. Bost minutu is five minutes, ordubete is one hour"},
       {instruction:"Sixty of these make one of those",keyword:"segundoa",hint:"Segundoa: second, the unit of time. From Spanish segundo. Segundo bat is one second"},
       {instruction:"The hour at which the clock strikes once",keyword:"ordu_batean",hint:"Ordu batean: at one o'clock. Ordu bietan is at two"},
-      {instruction:"Thirty minutes past the hour, which Basque puts in the plural",keyword:"eta_erdia",hint:"Eta erdiak: half past. Ordu bata eta erdiak is half past one, with the plural -ak"},
+      {instruction:"Thirty minutes past the hour, which Basque puts in the plural",keyword:"eta_erdia",hint:"Eta erdiak: half past. Ordu bat eta erdiak is half past one, with the plural on erdi only"},
       {instruction:"A span thirty minutes long, which is not the same phrase",keyword:"ordu_erdia",hint:"Ordu erdia: half an hour. Half past is eta erdiak, a different phrase"},
     ]},
     {key:"beti_eta_sekula",name:"Beti eta Sekula",emoji:"🔁",desc:"How often something happens",color:"#7C3AED",dark:"#4C1D95",bg:"#F5F3FF",stages:[
@@ -5587,16 +5625,16 @@ function OrduegiScreen(props){
   // ── Menu screen ──
   if(!scenario){return(
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
-      <div data-hdr="1" style={{background:"linear-gradient(160deg,#0C4A6E,#0369A1,#0EA5E9)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
+      <div data-hdr="1" style={{background:"linear-gradient(160deg,#0C4A6E,#0369A1)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:4}}>
-          <button aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
+          <button className="hit44" aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
           <div style={{flex:1}}>
-            <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>🕐 Ordutegi</p>
+            <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Ordutegi</p>
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:600}}>Numbers & time in real life</p>
           </div>
           {best>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"5px 11px",border:"1px solid rgba(255,255,255,0.3)",textAlign:"center"}}>
             <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{best}</p>
-            <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.65)",fontWeight:700}}>BEST</p>
+            <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.65)",fontWeight:700}}>BEST</p>
           </div>}
         </div>
         {/* The rules line stays up whatever the progress. It used to be
@@ -5647,7 +5685,7 @@ function OrduegiScreen(props){
               <div style={{backgroundColor:isDone?s.bg:"#fff",padding:"8px 16px",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
                 <div style={{display:"flex",alignItems:"center",gap:7}}>
                   <p style={{margin:0,fontSize:11,color:isDone?s.color:"#8E8E93",fontWeight:isDone?700:500}}>{isDone?"✓ Complete. Try again?":s.stages.length+" steps"}</p>
-                  <span style={{fontSize:9,fontWeight:900,color:s.color,backgroundColor:s.bg,borderRadius:20,padding:"2px 7px",letterSpacing:0.3,flexShrink:0}}>{scenarioLevel(s)}</span>
+                  <span style={{fontSize:10,fontWeight:900,color:"#fff",backgroundColor:(CL[scenarioLevel(s)]||CL.A1).color,borderRadius:20,padding:"2px 7px",letterSpacing:0.3,flexShrink:0}}>{scenarioLevel(s)}</span>
                 </div>
                 <span style={{fontSize:15,color:s.color,fontWeight:700}}>{"›"}</span>
               </div>
@@ -5667,7 +5705,7 @@ function OrduegiScreen(props){
       <div data-hdr="1" style={{background:"linear-gradient(160deg,"+DARK+" 0%,"+COLOR+" 100%)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 14px)",paddingRight:"calc(var(--bleed-ofs) + 14px)",paddingBottom:14,position:"relative",overflow:"hidden"}}>
         <div style={{position:"absolute",inset:0,opacity:0.05,backgroundImage:"radial-gradient(circle,#fff 1px,transparent 1px)",backgroundSize:"18px 18px",pointerEvents:"none"}}/>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:14,position:"relative"}}>
-          <button aria-label="Close" onClick={leaveScenario} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>✕</button>
+          <button className="hit44" aria-label="Close" onClick={leaveScenario} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>✕</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:15,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>{scenario.emoji} {scenario.name}</p>
             <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.6)",fontStyle:"italic"}}>{scenario.desc}</p>
@@ -5675,7 +5713,7 @@ function OrduegiScreen(props){
           <div style={{display:"flex",gap:4,alignItems:"center"}}>
             {score>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid rgba(255,255,255,0.3)"}}>
               <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{score}</p>
-              <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.6)",fontWeight:700}}>PTS</p>
+              <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.6)",fontWeight:700}}>PTS</p>
             </div>}
             <div style={{display:"flex",gap:1}}>
               {Array.from({length:LIVES}).map(function(_,i){return(
@@ -5785,7 +5823,7 @@ function OrduegiScreen(props){
                 {/* Basque word */}
                 <p style={{margin:"6px 0 0",fontSize:anyLong?13:16,fontWeight:900,color:txtC,lineHeight:1.2,letterSpacing:-0.2}}>{word.basque}</p>
                 {/* Held until the answer is in, as in the kitchen and Arbola. */}
-                <p style={{margin:"2px 0 0",fontSize:9,color:subC,fontWeight:600,opacity:showResult?1:0,transition:"opacity 0.25s ease"}}>{word.english}</p>
+                <p style={{margin:"2px 0 0",fontSize:10,color:subC,fontWeight:600,opacity:showResult?1:0,transition:"opacity 0.25s ease"}}>{word.english}</p>
                 {isCorrectOpt&&showResult&&sel&&<p style={{margin:"2px 0 0",fontSize:9,fontWeight:700,color:"#19A85A"}}>✓</p>}
                 {isPicked&&!isCorrectOpt&&showResult&&<p style={{margin:"2px 0 0",fontSize:9,fontWeight:700,color:"#EF4444"}}>✗</p>}
               </button>
@@ -5797,6 +5835,519 @@ function OrduegiScreen(props){
     </div>
   );
 }
+// ── Kalkulagailua ──────────────────────────────────────────────────────────
+// Basque numbers from 0 to 1,000, written out. Every form was checked against
+// the Euskaltzaindia dictionary: 18 and 19 are hemezortzi and hemeretzi, not
+// hama-; from 20 to 99 the count is in twenties, joined with -ta (hogeita bat,
+// berrogeita hamar, laurogeita hemeretzi); the hundreds are single words
+// (berrehun, hirurehun, bederatziehun) and take eta before the rest
+// (hirurehun eta hirurogeita bost, bederatziehun eta bost). The operator words
+// are the academy's own: 5 gehi 7 berdin 12, 17 ken 5 berdin 12, zero bider
+// zero berdin zero, 20 zati 4 berdin 5. tools/check-numbers.js re-derives
+// every number from 0 to 1,000 and spellchecks each word with Xuxen.
+var EU_UNITS=["zero","bat","bi","hiru","lau","bost","sei","zazpi","zortzi","bederatzi"];
+var EU_TEENS=["hamar","hamaika","hamabi","hamahiru","hamalau","hamabost","hamasei","hamazazpi","hemezortzi","hemeretzi"];
+var EU_TWENTIES=["","hogei","berrogei","hirurogei","laurogei"];
+var EU_HUNDREDS=["","ehun","berrehun","hirurehun","laurehun","bostehun","seiehun","zazpiehun","zortziehun","bederatziehun"];
+function euUnder100(n){
+  if(n<10)return EU_UNITS[n];
+  if(n<20)return EU_TEENS[n-10];
+  var t=Math.floor(n/20),r=n%20;
+  return r?EU_TWENTIES[t]+"ta "+euUnder100(r):EU_TWENTIES[t];
+}
+function euNumber(n){
+  if(n===1000)return "mila";
+  if(n<100)return euUnder100(n);
+  var h=Math.floor(n/100),r=n%100;
+  return r?EU_HUNDREDS[h]+" eta "+euUnder100(r):EU_HUNDREDS[h];
+}
+var KALK_OP_WORD={"+":"gehi","−":"ken","×":"bider","÷":"zati"};
+// Each level is a range of answers. The sums that lead to them may show bigger
+// numbers as digits, but never above 1,000, so the sentence shown after an
+// answer can always be written out.
+var KALK_LEVELS=[
+  {key:"L1",label:"0-10",sub:"Plus and minus",ops:["+","−"],min:0,max:10,step:1},
+  {key:"L2",label:"11-20",sub:"Plus, minus, and times",ops:["+","−","×"],min:11,max:20,step:1},
+  {key:"L3",label:"21-99",sub:"All four, with divided by",ops:["+","−","×","÷"],min:21,max:99,step:1},
+  {key:"L4",label:"100-1,000",sub:"Round tens",ops:["+","−","×","÷"],min:100,max:1000,step:10},
+];
+var KALK_ROUNDS=10,KALK_LIVES=3;
+var KALK_DONE_KEY="kalkulua_done";
+// One record per level and mode. Writing mode keeps the key it had before the
+// reading mode existed, so an earlier record is not lost.
+function kalkBestKey(levelKey,mode){return mode==="read"?"kalkulua_best_read_"+levelKey:"kalkulua_best_"+levelKey;}
+// Numbers missed in a level, kept until each is answered right twice.
+function kalkRetryKey(levelKey){return "kalkulua_retry_"+levelKey;}
+var KALK_RETRY_NEEDED=2,KALK_RETRY_CHANCE=0.4;
+function kalkRand(lo,hi,step){step=step||1;var n=Math.floor((hi-lo)/step)+1;return lo+Math.floor(Math.random()*n)*step;}
+// One sum whose answer falls in the level's range. Returns {a,op,b,c}.
+// Each operation is built from its own parts, so all of a level's operations
+// come up about equally often. Picking the answer first and then looking for
+// factors threw most multiplications away.
+// With fixedC, the answer is given (a number the player missed before) and
+// only the operations that can reach it are used.
+function kalkMakeSum(lv,fixedC){
+  var s=lv.step,big=lv.key==="L4",fixed=typeof fixedC==="number";
+  function pickC(lo,hi){
+    if(!fixed)return kalkRand(lo,hi,s);
+    return (fixedC>=lo&&fixedC<=hi&&(fixedC-lo)%s===0)?fixedC:null;
+  }
+  for(var tries=0;tries<200;tries++){
+    var op=lv.ops[Math.floor(Math.random()*lv.ops.length)];
+    var a,b,c,lo,hi,fs;
+    if(op==="+"){
+      c=pickC(lv.min,lv.max);if(c===null)continue;
+      if(big){if(c<2*s)continue;a=kalkRand(s,c-s,s);}else{a=kalkRand(0,c);}
+      b=c-a;
+    }else if(op==="−"){
+      c=pickC(lv.min,lv.max);if(c===null)continue;
+      hi=Math.min(1000-c,lv.max);
+      if(hi<s)continue;
+      b=kalkRand(s,hi,s);a=c+b;
+    }else if(op==="×"){
+      // A small number times another, a sum a learner can do in their head.
+      // Level 4 multiplies a round ten by 2 to 9.
+      if(fixed){
+        fs=[];
+        for(var f=2;f<=(big?9:10);f++){
+          if(fixedC%f)continue;var q2=fixedC/f;
+          if(big?q2%10===0:(q2>=2&&q2<=12))fs.push(f);
+        }
+        if(!fs.length)continue;
+        a=fs[Math.floor(Math.random()*fs.length)];b=fixedC/a;c=fixedC;
+      }else{
+        a=kalkRand(2,big?9:10);
+        if(big){lo=Math.ceil(lv.min/a/10)*10;hi=Math.floor(lv.max/a/10)*10;if(lo>hi)continue;b=kalkRand(lo,hi,10);}
+        else{lo=Math.max(2,Math.ceil(lv.min/a));hi=Math.min(12,Math.floor(lv.max/a));if(lo>hi)continue;b=kalkRand(lo,hi);}
+        c=a*b;
+      }
+    }else{
+      b=kalkRand(2,big?5:9);
+      hi=Math.min(lv.max,Math.floor(1000/b));
+      if(big){lo=lv.min;hi=Math.floor(hi/10)*10;}else lo=lv.min;
+      if(lo>hi)continue;
+      c=pickC(lo,hi);if(c===null)continue;
+      a=c*b;
+    }
+    if(a>1000||b>1000||a<0||b<0||c<lv.min||c>lv.max)continue;
+    return {a:a,op:op,b:b,c:c};
+  }
+  // Addition always fits, so it is the fallback.
+  var c2=fixed?fixedC:kalkRand(lv.min,lv.max,s);var a2=Math.floor(c2/2/s)*s;
+  return {a:a2,op:"+",b:c2-a2,c:c2};
+}
+// The slips learners make with Basque numbers, as wrong answers to offer on
+// purpose. In the teens the unit is inside the word, so hemezortzi, 18, sits
+// beside zortzi, 8. From 20 to 99 the second word decides the ten: misread
+// the hama- in hirurogeita hamabi, 72, and you get hirurogeita bi, 62, so the
+// number ten away across that line is offered, and the one a twenty away,
+// which changes the twenties word. Above 100 it is the hundreds word.
+function kalkConfusions(c){
+  var out=[];
+  if(c>=11&&c<=19)out.push(c-10);
+  else if(c>=21&&c<=99){var r=c%20;out.push(r>=10?c-10:c+10);out.push(c-20>=20?c-20:c+20);}
+  else if(c>=100&&c<1000){out.push(c+100<=1000?c+100:c-100);}
+  return out;
+}
+// Three wrong answers that are real numbers close to the right one. Up to two
+// are the slips above, even outside the level's range, since those are the
+// mistakes worth seeing; the rest are off by one or two, a ten, or twenty,
+// inside the range while it allows. Never the answer itself, never two the same.
+function kalkDistractors(c,lv){
+  var s=lv.step;
+  var near=s===1?[1,-1,2,-2,10,-10,20,-20,3,-3]:[10,-10,20,-20,100,-100,200,-200,30,-30];
+  var out=[];
+  function tryAdd(x,inRange){
+    if(x<0||x>1000||x===c||out.indexOf(x)!==-1)return;
+    if(inRange&&(x<lv.min||x>lv.max))return;
+    if(s>1&&x%s!==0)return;
+    out.push(x);
+  }
+  shuffled(kalkConfusions(c)).slice(0,2).forEach(function(x){tryAdd(x,false);});
+  shuffled(near.slice(0,6)).concat(near.slice(6)).forEach(function(d){if(out.length<3)tryAdd(c+d,true);});
+  for(var k=0;out.length<3&&k<200;k++)tryAdd(kalkRand(lv.min,lv.max,s),true);
+  for(var k2=0;out.length<3&&k2<200;k2++)tryAdd(c+near[k2%near.length]*(1+Math.floor(k2/near.length)),false);
+  return out;
+}
+// The pieces a number is built from, with their values: 72 is hirurogei (60)
+// and hamabi (12), 365 is hirurehun (300), hirurogei (60), and bost (5). Shown
+// after a wrong answer. Built from the same tables as euNumber, so the
+// breakdown cannot disagree with the answer above it.
+function kalkParts(n){
+  if(n>=1000||n<20)return [];
+  var out=[],h=Math.floor(n/100),r=n%100;
+  if(h)out.push({w:EU_HUNDREDS[h],v:h*100});
+  if(r>=20){var t=Math.floor(r/20);out.push({w:EU_TWENTIES[t],v:t*20});if(r%20)out.push({w:euUnder100(r%20),v:r%20});}
+  else if(r)out.push({w:euUnder100(r),v:r});
+  return out.length>1?out:[];
+}
+// A short page before the first play of levels 2 to 4, on how that level's
+// numbers are put together. rows are numbers, written out by euNumber.
+var KALK_INTRO={
+  L2:{title:"The teens",lines:["Most numbers from 11 to 17 start with hama-, from hamar, ten.","18 and 19 start with heme- instead, so look closely at those two."],rows:[11,12,13,14,15,16,17,18,19,20]},
+  L3:{title:"Counting in twenties",lines:["From 20 to 99, Basque counts in twenties. Berrogei, 40, is two twenties. Hirurogei, 60, is three, with hiru inside it. Laurogei, 80, is four, with lau inside it.","To add the rest, the twenty takes -ta and the rest follows. 50 is berrogeita hamar, 40 and 10, and 99 is laurogeita hemeretzi, 80 and 19."],rows:[20,21,30,40,50,60,72,80,99]},
+  L4:{title:"Hundreds",lines:["Ehun is 100. The other hundreds are one word each, up to bederatziehun, 900. Mila is 1,000.","The rest follows with eta, so 365 is hirurehun eta hirurogeita bost."],rows:[100,200,300,400,500,600,700,800,900,1000]},
+};
+var KALK_INTRO_KEY="kalkulua_intro_seen";
+
+function KalkulagailuaScreen(props){
+  var onBack=props.onBack,isPro=props.isPro,onUpgrade=props.onUpgrade;
+  var C="#4F46E5",D="#312E81",BG="#EEF2FF";
+  var _lvl=useState(0);var lvlIdx=_lvl[0];var setLvlIdx=_lvl[1];
+  var _done=useState([]);var done=_done[0];var setDone=_done[1];
+  var _bests=useState({});var bests=_bests[0];var setBests=_bests[1];
+  var _phase=useState("menu");var phase=_phase[0];var setPhase=_phase[1];
+  var _q=useState(null);var q=_q[0];var setQ=_q[1];
+  var _opts=useState([]);var opts=_opts[0];var setOpts=_opts[1];
+  var _sel=useState(null);var sel=_sel[0];var setSel=_sel[1];
+  var _score=useState(0);var score=_score[0];var setScore=_score[1];
+  var _lives=useState(KALK_LIVES);var lives=_lives[0];var setLives=_lives[1];
+  var _total=useState(0);var total=_total[0];var setTotal=_total[1];
+  var _streak=useState(0);var streak=_streak[0];var setStreak=_streak[1];
+  // The record as it stood when the run began. The results sheet compares
+  // against this, never against bests, which this run may already have raised.
+  var _prev=useState(0);var prevBest=_prev[0];var setPrevBest=_prev[1];
+  var _finished=useState(false);var finished=_finished[0];var setFinished=_finished[1];
+  // The handlers read and write these, not the state above. A tap reads them
+  // in the same event that changes them, and state would still hold the
+  // render's old values.
+  var scoreRef=React.useRef(0),livesRef=React.useRef(KALK_LIVES),totalRef=React.useRef(0),streakRef=React.useRef(0);
+  var doneRef=React.useRef([]),bestsRef=React.useRef({});
+  var lastSum=React.useRef("");
+  // The sums missed this run, for the list on the results sheet.
+  var missesRef=React.useRef([]);
+  var _misses=useState([]);var misses=_misses[0];var setMisses=_misses[1];
+  var _seen=useState([]);var introSeen=_seen[0];var setIntroSeen=_seen[1];
+  // "write" shows the sum in digits and asks for the Basque number; "read"
+  // shows the sum in Basque and asks for the digits.
+  var _mode=useState("write");var mode=_mode[0];var setModeState=_mode[1];
+  function setMode(m){setModeState(m);try{STORE.set("kalkulua_mode",m).catch(function(){});}catch(e){}}
+  // Missed answers per level, {number: right answers since the miss}.
+  var retryRef=React.useRef({});
+
+  React.useEffect(function(){
+    try{STORE.get("kalkulua_mode").then(function(r){if(r&&(r.value==="read"||r.value==="write"))setModeState(r.value);}).catch(function(){});}catch(e){}
+    try{STORE.get(KALK_INTRO_KEY).then(function(r){
+      if(!r||!r.value)return;var d;try{d=JSON.parse(r.value);}catch(e){return;}
+      if(Array.isArray(d))setIntroSeen(d);
+    }).catch(function(){});}catch(e){}
+    try{STORE.get(KALK_DONE_KEY).then(function(r){
+      if(!r||!r.value)return;
+      var d;try{d=JSON.parse(r.value);}catch(e){return;}
+      if(!Array.isArray(d))return;
+      d=d.filter(function(k){return KALK_LEVELS.some(function(lv){return lv.key===k;});});
+      doneRef.current=d;setDone(d);
+    }).catch(function(){});}catch(e){}
+    KALK_LEVELS.forEach(function(lv){
+      ["write","read"].forEach(function(m){
+        var k=kalkBestKey(lv.key,m);
+        try{STORE.get(k).then(function(r){
+          if(!r||!r.value)return;var n=parseInt(r.value)||0;if(n<=0)return;
+          var nb=Object.assign({},bestsRef.current);nb[k]=n;bestsRef.current=nb;setBests(nb);
+        }).catch(function(){});}catch(e){}
+      });
+      try{STORE.get(kalkRetryKey(lv.key)).then(function(r){
+        if(!r||!r.value)return;var d;try{d=JSON.parse(r.value);}catch(e){return;}
+        if(!d||typeof d!=="object")return;
+        var clean={};Object.keys(d).forEach(function(n){var v=+n;if(v>=lv.min&&v<=lv.max&&(v-lv.min)%lv.step===0)clean[n]=+d[n]||0;});
+        retryRef.current[lv.key]=clean;
+      }).catch(function(){});}catch(e){}
+    });
+  },[]);
+
+  // A level opens once the one before it has been finished.
+  function isOpen(i){return i===0||doneRef.current.indexOf(KALK_LEVELS[i-1].key)!==-1||done.indexOf(KALK_LEVELS[i-1].key)!==-1;}
+
+  function deal(){
+    var lv=KALK_LEVELS[lvlIdx];
+    var sum=null;
+    // Some of the time, a number missed before comes back as the answer.
+    var pending=Object.keys(retryRef.current[lv.key]||{}).map(Number);
+    var fixedC=(pending.length&&Math.random()<KALK_RETRY_CHANCE)?pending[Math.floor(Math.random()*pending.length)]:undefined;
+    for(var t=0;t<20;t++){sum=kalkMakeSum(lv,fixedC);var id=sum.a+sum.op+sum.b;if(id!==lastSum.current){lastSum.current=id;break;}}
+    var choices=shuffled([sum.c].concat(kalkDistractors(sum.c,lv)));
+    setQ(sum);setOpts(choices);setSel(null);
+  }
+
+  // Start goes through the level's intro page the first time.
+  function begin(){
+    var key=KALK_LEVELS[lvlIdx].key;
+    if(KALK_INTRO[key]&&introSeen.indexOf(key)===-1){setPhase("intro");return;}
+    start();
+  }
+  function introDone(){
+    var key=KALK_LEVELS[lvlIdx].key;
+    if(introSeen.indexOf(key)===-1){
+      var ns=introSeen.concat([key]);setIntroSeen(ns);
+      try{STORE.set(KALK_INTRO_KEY,JSON.stringify(ns)).catch(function(){});}catch(e){}
+    }
+    start();
+  }
+
+  function start(){
+    scoreRef.current=0;livesRef.current=KALK_LIVES;totalRef.current=0;streakRef.current=0;lastSum.current="";
+    missesRef.current=[];setMisses([]);
+    setScore(0);setLives(KALK_LIVES);setTotal(0);setStreak(0);setFinished(false);
+    setPrevBest(bestsRef.current[kalkBestKey(KALK_LEVELS[lvlIdx].key,mode)]||0);
+    setPhase("play");deal();
+  }
+
+  // Saves the record and the level's completion. Called when a run ends,
+  // whether it ends on the last sum or on the last life.
+  function endRun(completed){
+    var lv=KALK_LEVELS[lvlIdx];
+    var final=scoreRef.current;
+    var bk=kalkBestKey(lv.key,mode);
+    var pb=bestsRef.current[bk]||0;
+    setPrevBest(pb);
+    if(final>pb){
+      var nb=Object.assign({},bestsRef.current);nb[bk]=final;bestsRef.current=nb;setBests(nb);
+      try{STORE.set(bk,String(final)).catch(function(){});}catch(e){}
+    }
+    if(completed&&doneRef.current.indexOf(lv.key)===-1){
+      var nd=doneRef.current.concat([lv.key]);doneRef.current=nd;setDone(nd);
+      try{STORE.set(KALK_DONE_KEY,JSON.stringify(nd)).catch(function(){});}catch(e){}
+    }
+    setMisses(missesRef.current.slice());
+    setFinished(completed);setPhase("results");
+  }
+
+  function pick(n){
+    if(sel!==null||!q)return;
+    setSel(n);
+    if(n===q.c){
+      haptic("light");sfx("correct");
+      streakRef.current+=1;
+      scoreRef.current+=streakRef.current>=3?2:1;
+    }else{
+      haptic("error");sfx("wrong");
+      streakRef.current=0;
+      livesRef.current-=1;
+      missesRef.current.push({a:q.a,op:q.op,b:q.b,c:q.c,p:n});
+    }
+    // A miss goes on the level's list, or back to zero if it was there. A
+    // right answer on a listed number counts toward taking it off.
+    var lk=KALK_LEVELS[lvlIdx].key,rl=Object.assign({},retryRef.current[lk]||{}),changed=false;
+    if(n!==q.c){rl[q.c]=0;changed=true;}
+    else if(rl[q.c]!==undefined){rl[q.c]+=1;if(rl[q.c]>=KALK_RETRY_NEEDED)delete rl[q.c];changed=true;}
+    if(changed){retryRef.current[lk]=rl;try{STORE.set(kalkRetryKey(lk),JSON.stringify(rl)).catch(function(){});}catch(e){}}
+    totalRef.current+=1;
+    setStreak(streakRef.current);setScore(scoreRef.current);setLives(livesRef.current);setTotal(totalRef.current);
+  }
+
+  // No timer moves the round on. The sentence under the sum is the part
+  // that teaches, so the player taps Next when they have read it.
+  function next(){
+    if(livesRef.current<=0){endRun(false);return;}
+    if(totalRef.current>=KALK_ROUNDS){endRun(true);return;}
+    deal();
+  }
+
+  var lv=KALK_LEVELS[lvlIdx];
+  var header=function(title,sub,onClose,closeLabel,right){return(
+    <div data-hdr="1" style={{background:"linear-gradient(160deg,"+D+","+C+")",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:16}}>
+      <div style={{display:"flex",alignItems:"center",gap:10}}>
+        <button className="hit44" aria-label={closeLabel} onClick={onClose} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{closeLabel==="Back"?"←":"✕"}</button>
+        <div style={{flex:1,minWidth:0}}>
+          <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>{title}</p>
+          <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:600}}>{sub}</p>
+        </div>
+        {right}
+      </div>
+    </div>
+  );};
+
+  // The game is Pro only. The Games screen sends a free player to the paywall
+  // instead of here, so this only shows if something else links in.
+  if(!isPro){return(
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
+      {header("Kalkulagailua","Sums with Basque numbers",onBack,"Back",null)}
+      <div style={{padding:"24px 18px",textAlign:"center"}}>
+        <p style={{margin:"0 0 6px",fontSize:17,fontWeight:900,color:"#1A1A1A"}}>Kalkulagailua is part of Pro</p>
+        <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93",lineHeight:1.5}}>Unlock it to practice Basque numbers from zero to a thousand.</p>
+        <button onClick={onUpgrade} style={{width:"100%",padding:"16px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+D}}>Get Pro</button>
+      </div>
+    </div>
+  );}
+
+  return(
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
+
+    {phase==="menu"&&(
+      <div>
+        {header("Kalkulagailua","Sums with Basque numbers",onBack,"Back",null)}
+        <div style={{padding:"14px",display:"flex",flexDirection:"column",gap:10}}>
+          <div style={{backgroundColor:"#fff",borderRadius:18,padding:"14px",boxShadow:"0 1px 4px rgba(0,0,0,0.07)"}}>
+            <p style={{margin:"0 0 6px",fontSize:12,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>How it works</p>
+            <p style={{margin:0,fontSize:13,color:"#555",lineHeight:1.5}}>{mode==="read"?"Read the sum in Basque, then pick the answer in digits.":"Work out the sum, then pick the answer written as a Basque number."} {KALK_ROUNDS} sums and {KALK_LIVES} lives. Finish a level to open the next. Numbers you miss come back in later rounds.</p>
+            <p style={{margin:"8px 0 0",fontSize:12,color:"#8E8E93",lineHeight:1.5}}>+ is gehi, − is ken, × is bider, ÷ is zati, and = is berdin.</p>
+          </div>
+          <div style={{backgroundColor:"#fff",borderRadius:18,overflow:"hidden",boxShadow:"0 1px 4px rgba(0,0,0,0.07)"}}>
+            <p style={{margin:0,padding:"12px 14px 8px",fontSize:12,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>Mode</p>
+            <div style={{display:"flex",borderTop:"1px solid #F2F2F7"}}>
+              {[{k:"write",l:"Write it",sub:"7 + 5 → hamabi",ex:"7 + 5"},{k:"read",l:"Read it",sub:"zazpi gehi bost → 12",ex:"zazpi gehi bost"}].map(function(m,mi){var act=mode===m.k;return(
+                <button key={m.k} onClick={function(){setMode(m.k);}} aria-pressed={act} style={{flex:1,padding:"12px 8px",border:"none",borderRight:mi===0?"1px solid #F2F2F7":"none",backgroundColor:act?BG:"#fff",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
+                  <p style={{margin:0,fontSize:13,fontWeight:900,color:act?C:"#555"}}>{m.l}</p>
+                  <p style={{margin:"3px 0 0",fontSize:11,color:act?C:"#8E8E93",fontWeight:600}}>{m.sub}</p>
+                </button>
+              );})}
+            </div>
+          </div>
+          <div style={{backgroundColor:"#fff",borderRadius:18,overflow:"hidden",boxShadow:"0 1px 4px rgba(0,0,0,0.07)"}}>
+            <p style={{margin:0,padding:"12px 14px 8px",fontSize:12,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>Level</p>
+            {KALK_LEVELS.map(function(L,i){
+              var open=isOpen(i),act=lvlIdx===i,isDone=done.indexOf(L.key)!==-1,b=bests[kalkBestKey(L.key,mode)];
+              return(
+                <button key={L.key} disabled={!open} onClick={function(){if(open)setLvlIdx(i);}} aria-label={"Level "+(i+1)+", answers "+L.label+(open?"":", locked")}
+                  style={{width:"100%",display:"flex",alignItems:"center",gap:12,padding:"12px 14px",border:"none",borderTop:"1px solid #F2F2F7",backgroundColor:act?BG:"#fff",cursor:open?"pointer":"default",fontFamily:"inherit",textAlign:"left",opacity:open?1:0.55}}>
+                  <span style={{width:30,height:30,borderRadius:10,backgroundColor:act?C:"#F2F2F7",color:act?"#fff":"#8E8E93",fontWeight:900,fontSize:14,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{open?(i+1):"🔒"}</span>
+                  <div style={{flex:1,minWidth:0}}>
+                    <p style={{margin:0,fontSize:14,fontWeight:900,color:act?C:"#1A1A1A"}}>Answers {L.label}</p>
+                    <p style={{margin:"1px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600}}>{open?L.sub:"Finish "+KALK_LEVELS[i-1].label+" first"}</p>
+                  </div>
+                  {isDone&&<span style={{fontSize:11,fontWeight:800,color:"#19A85A"}}>✓</span>}
+                  {b>0&&<span style={{fontSize:11,fontWeight:800,color:"#8E8E93"}}>{b} pts</span>}
+                </button>
+              );
+            })}
+          </div>
+          <button onClick={begin} style={{width:"100%",padding:"17px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:17,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 5px 0 "+D,letterSpacing:-0.3}}>Start level {lvlIdx+1}</button>
+          {KALK_INTRO[lv.key]&&introSeen.indexOf(lv.key)!==-1&&(
+            <button onClick={function(){setPhase("intro");}} style={{background:"none",border:"none",color:C,fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit",padding:"6px"}}>How these numbers work</button>
+          )}
+        </div>
+      </div>
+    )}
+
+    {phase==="intro"&&KALK_INTRO[lv.key]&&(
+      <div>
+        {header(KALK_INTRO[lv.key].title,"Before level "+(lvlIdx+1)+", answers "+lv.label,function(){setPhase("menu");},"Back",null)}
+        <div style={{padding:"14px",display:"flex",flexDirection:"column",gap:10}}>
+          <div style={{backgroundColor:"#fff",borderRadius:18,padding:"14px 16px",boxShadow:"0 1px 4px rgba(0,0,0,0.07)"}}>
+            {KALK_INTRO[lv.key].lines.map(function(t,i){return <p key={i} style={{margin:i?"10px 0 0":0,fontSize:14,color:"#555",lineHeight:1.55}}>{t}</p>;})}
+          </div>
+          <div style={{backgroundColor:"#fff",borderRadius:18,overflow:"hidden",boxShadow:"0 1px 4px rgba(0,0,0,0.07)"}}>
+            {KALK_INTRO[lv.key].rows.map(function(n,i){return(
+              <div key={n} style={{display:"flex",alignItems:"baseline",gap:14,padding:"10px 16px",borderTop:i?"1px solid #F2F2F7":"none"}}>
+                <span style={{width:44,flexShrink:0,textAlign:"right",fontSize:15,fontWeight:900,color:C,fontVariantNumeric:"tabular-nums"}}>{n.toLocaleString("en-US")}</span>
+                <span style={{fontSize:15,fontWeight:800,color:"#1A1A1A"}}>{euNumber(n)}</span>
+              </div>
+            );})}
+          </div>
+          <button onClick={introDone} style={{width:"100%",padding:"17px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:17,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 5px 0 "+D,letterSpacing:-0.3}}>Start level {lvlIdx+1}</button>
+        </div>
+      </div>
+    )}
+
+    {phase==="play"&&q&&(
+      <div>
+        {header("🧮 Kalkulagailua","Answers "+lv.label+(mode==="read"?" · Read it":" · Write it"),function(){setPhase("menu");},"Close",
+          <div style={{display:"flex",gap:5,alignItems:"center"}}>
+            <div style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:12,padding:"4px 10px",textAlign:"center"}} aria-label={lives+" lives left"}>
+              <p style={{margin:0,fontSize:13,lineHeight:1}}>{"❤️".repeat(Math.max(lives,0))+"🤍".repeat(Math.max(KALK_LIVES-lives,0))}</p>
+            </div>
+            <div style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:12,padding:"4px 10px",textAlign:"center"}}>
+              <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{Math.min(total+(sel===null?1:0),KALK_ROUNDS)}/{KALK_ROUNDS}</p>
+              <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.6)",fontWeight:700}}>SUM</p>
+            </div>
+          </div>
+        )}
+        <div style={{padding:"14px",display:"flex",flexDirection:"column",gap:12}}>
+          <div style={{backgroundColor:"#fff",borderRadius:24,padding:"26px 18px",textAlign:"center",boxShadow:"0 4px 20px rgba(0,0,0,0.08)"}}>
+            {streak>=3&&sel!==null&&sel===q.c&&<p style={{margin:"0 0 8px",fontSize:12,fontWeight:900,color:C}}>🔥 {streak} in a row, +2 pts</p>}
+            {mode==="read"?(
+              <div>
+                <p style={{margin:0,fontSize:22,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.3,lineHeight:1.35}}>{euNumber(q.a)} {KALK_OP_WORD[q.op]} {euNumber(q.b)} {"berdin\u00a0?"}</p>
+                {sel!==null&&(
+                  <p style={{margin:"12px 0 0",fontSize:24,fontWeight:900,color:sel===q.c?"#19A85A":"#1A1A1A",fontVariantNumeric:"tabular-nums"}}>{q.a.toLocaleString("en-US")} {q.op} {q.b.toLocaleString("en-US")} = {q.c.toLocaleString("en-US")}</p>
+                )}
+              </div>
+            ):(
+              <div>
+                <p style={{margin:0,fontSize:38,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5,fontVariantNumeric:"tabular-nums"}}>{q.a.toLocaleString("en-US")} {q.op} {q.b.toLocaleString("en-US")} = ?</p>
+                <p style={{margin:"6px 0 0",fontSize:13,color:"#8E8E93",fontWeight:700}}>{KALK_OP_WORD[q.op]}</p>
+                {sel!==null&&(
+                  <p style={{margin:"14px 0 0",fontSize:15,fontWeight:800,color:sel===q.c?"#19A85A":"#1A1A1A",lineHeight:1.4}}>
+                    {euNumber(q.a)} {KALK_OP_WORD[q.op]} {euNumber(q.b)} berdin {euNumber(q.c)}
+                  </p>
+                )}
+              </div>
+            )}
+            {/* After a miss, take apart the numbers that tripped the player up.
+                Writing, that is the answer. Reading, it is the numbers in the
+                sum, since misreading one of them is how the answer went wrong. */}
+            {sel!==null&&sel!==q.c&&(mode==="read"?[q.a,q.b]:[q.c]).filter(function(n,i,arr){return kalkParts(n).length>0&&arr.indexOf(n)===i;}).map(function(n){return(
+              <p key={n} style={{margin:"10px 0 0",padding:"10px 12px",borderRadius:14,backgroundColor:BG,fontSize:13,fontWeight:700,color:"#555",lineHeight:1.5}}>
+                <span style={{fontWeight:900,color:D}}>{euNumber(n)}</span> is {kalkParts(n).map(function(pt){return pt.w+" ("+pt.v+")";}).join(" + ")}
+              </p>
+            );})}
+          </div>
+          <div style={{display:"grid",gridTemplateColumns:"1fr",gap:8}}>
+            {opts.map(function(n,i){
+              var right=n===q.c,picked=sel===n,shown=sel!==null;
+              var bg=shown?(right?"#EDFAF3":picked?"#FEF2F2":"#F2F2F7"):"#fff";
+              var bd=shown?(right?"#19A85A":picked?"#EF4444":"#E8E8E8"):"#E8E8E8";
+              var tc=shown?(right?"#19A85A":picked?"#EF4444":"#AEAEB2"):"#1A1A1A";
+              return(
+                <button key={n} onClick={function(){pick(n);}} disabled={shown}
+                  style={{padding:"15px 14px",borderRadius:16,border:"2px solid "+bd,backgroundColor:bg,cursor:shown?"default":"pointer",fontFamily:"inherit",textAlign:"center",fontSize:mode==="read"?22:16,fontWeight:900,color:tc,fontVariantNumeric:"tabular-nums",boxShadow:shown?"none":"0 2px 8px rgba(0,0,0,0.06)",animation:"cardIn 0.2s ease "+(i*0.05)+"s both"}}>
+                  {mode==="read"?n.toLocaleString("en-US"):euNumber(n)}
+                </button>
+              );
+            })}
+          </div>
+          {sel!==null&&(
+            <button onClick={next} style={{width:"100%",padding:"16px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+D}}>
+              {lives<=0||total>=KALK_ROUNDS?"See results":"Next"}
+            </button>
+          )}
+        </div>
+      </div>
+    )}
+
+    {phase==="results"&&(
+      <div style={{display:"flex",flexDirection:"column",justifyContent:"flex-end",minHeight:"100vh"}}>
+        <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,paddingBottom:40,boxShadow:"0 -4px 32px rgba(0,0,0,0.1)"}}>
+          <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"10px auto 0"}}/>
+          <div style={{padding:"20px 24px 0",textAlign:"center"}}>
+            <div style={{width:76,height:76,borderRadius:"50%",background:"linear-gradient(135deg,"+D+","+C+")",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:38}}>🧮</div>
+            <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{score>prevBest&&score>0?"New best!":finished?"Level finished!":"Out of lives"}</p>
+            <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>Answers {lv.label} · {mode==="read"?"Read it":"Write it"}{finished&&lvlIdx<KALK_LEVELS.length-1?" · Level "+(lvlIdx+2)+" is open":""}</p>
+            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:20}}>
+              {[{v:score,l:"Points",c:C},{v:total,l:"Sums",c:"#1A1A1A"},{v:Math.max(score,prevBest),l:"Best",c:"#8E8E93"}].map(function(s){return(
+                <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 6px"}}>
+                  <p style={{margin:0,fontSize:20,fontWeight:900,color:s.c,lineHeight:1}}>{s.v}</p>
+                  <p style={{margin:"3px 0 0",fontSize:10,color:"#8E8E93",fontWeight:700}}>{s.l}</p>
+                </div>
+              );})}
+            </div>
+            {misses.length>0&&(
+              <div style={{textAlign:"left",backgroundColor:"#F9F9FB",borderRadius:16,padding:"10px 14px",marginBottom:16}}>
+                <p style={{margin:"0 0 6px",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>To look at again</p>
+                {misses.map(function(m,i){return(
+                  <div key={i} style={{padding:"7px 0",borderTop:i?"1px solid #EFEFF4":"none"}}>
+                    <p style={{margin:0,fontSize:14,fontWeight:900,color:"#1A1A1A",fontVariantNumeric:"tabular-nums"}}>{m.a.toLocaleString("en-US")} {m.op} {m.b.toLocaleString("en-US")} = {m.c.toLocaleString("en-US")}</p>
+                    <p style={{margin:"2px 0 0",fontSize:13,fontWeight:800,color:"#19A85A",lineHeight:1.4}}>{euNumber(m.a)} {KALK_OP_WORD[m.op]} {euNumber(m.b)} berdin {euNumber(m.c)}</p>
+                    <p style={{margin:"2px 0 0",fontSize:12,color:"#8E8E93",fontWeight:600}}>{mode==="read"?"You picked "+m.p.toLocaleString("en-US")+", which is "+euNumber(m.p):"You picked "+euNumber(m.p)+", which is "+m.p.toLocaleString("en-US")}</p>
+                  </div>
+                );})}
+              </div>
+            )}
+            <div style={{display:"flex",gap:10}}>
+              <button onClick={start} style={{flex:1,padding:"15px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+D}}>Play again</button>
+              {finished&&lvlIdx<KALK_LEVELS.length-1
+                ?<button onClick={function(){setLvlIdx(lvlIdx+1);setPhase("menu");}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid "+C,backgroundColor:"#fff",color:C,fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit"}}>Next level</button>
+                :<button onClick={function(){setPhase("menu");}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>Menu</button>}
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
+
+    </div>
+  );
+}
+
 function KoloreakScreen(props){
   var VOCABULARY=_VOCAB;
   var onBack=props.onBack,isPro=props.isPro,onUpgrade=props.onUpgrade;
@@ -5998,21 +6549,21 @@ function KoloreakScreen(props){
   }
 
   return(
-    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",fontFamily:"Nunito,system-ui,sans-serif",backgroundColor:!active&&!won?"#F5F3FF":won?"#F5F3FF":activeBg,transition:"background-color 0.5s ease"}}>
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",fontFamily:"Nunito,system-ui,sans-serif",backgroundColor:!active&&!won?"#F2F2F7":won?"#F2F2F7":activeBg,transition:"background-color 0.5s ease"}}>
 
     {/* ── START SCREEN ── */}
     {(!active&&!won)&&(
       <div>
-      <div data-hdr="1" style={{background:"linear-gradient(160deg,#4C1D95,#6D28D9,#7C3AED)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:0}}>
+      <div data-hdr="1" style={{background:"linear-gradient(160deg,#4C1D95,#7C3AED)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:0}}>
         <div style={{display:"flex",alignItems:"center",gap:10,paddingBottom:16}}>
-          <button aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>←</button>
+          <button className="hit44" aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>←</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Koloreak</p>
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)",fontWeight:600}}>Colors in Basque</p>
           </div>
           {best>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"5px 11px",border:"1px solid rgba(255,255,255,0.3)",textAlign:"center"}}>
             <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{best}</p>
-            <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.65)",fontWeight:700}}>BEST</p>
+            <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.65)",fontWeight:700}}>BEST</p>
           </div>}
         </div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(9,1fr)",gap:0,height:48,borderRadius:"12px 12px 0 0",overflow:"hidden",marginLeft:-16,marginRight:-16}}>
@@ -6061,12 +6612,12 @@ function KoloreakScreen(props){
             {[10,20,30].map(function(n){var act=rounds===n;return(
               <button key={n} onClick={function(){setRounds(n);}} style={{flex:1,padding:"9px",borderRadius:12,border:"2px solid "+(act?"#7C3AED":"#E8E8E8"),backgroundColor:act?"#F5F3FF":"#F2F2F7",cursor:"pointer",fontFamily:"inherit",textAlign:"center",transition:"all 0.12s"}}>
                 <p style={{margin:0,fontSize:14,fontWeight:900,color:act?"#7C3AED":"#555"}}>{n}</p>
-                <p style={{margin:0,fontSize:9,color:act?"#7C3AED":"#8E8E93",fontWeight:600}}>rounds</p>
+                <p style={{margin:0,fontSize:10,color:act?"#7C3AED":"#8E8E93",fontWeight:600}}>rounds</p>
               </button>
             );})}
           </div>
         </div>
-        <button onClick={start} style={{width:"100%",padding:"17px",borderRadius:18,border:"none",backgroundColor:"#7C3AED",color:"#fff",fontSize:17,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 5px 0 #4C1D95",letterSpacing:-0.3}}>Start: {rounds} rounds</button>
+        <button onClick={start} style={{width:"100%",padding:"17px",borderRadius:18,border:"none",backgroundColor:"#7C3AED",color:"#fff",fontSize:17,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 5px 0 #4C1D95",letterSpacing:-0.3}}>Start · {rounds} rounds</button>
       </div>
       </div>
     )}
@@ -6105,7 +6656,7 @@ function KoloreakScreen(props){
       <div>
       <div data-hdr="1" style={{background:"linear-gradient(135deg,#4C1D95,#7C3AED)",paddingTop:56,paddingLeft:14,paddingRight:14,paddingBottom:14}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:12}}>
-          <button aria-label="Close" onClick={function(){setActive(false);setWon(false);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>✕</button>
+          <button className="hit44" aria-label="Close" onClick={function(){setActive(false);setWon(false);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>✕</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff"}}>🎨 Koloreak</p>
             <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.6)"}}>{isSwatchMode?"See color, tap the word":"See word, tap the color"} · {level}</p>
@@ -6113,11 +6664,11 @@ function KoloreakScreen(props){
           <div style={{display:"flex",gap:5,alignItems:"center"}}>
             {score>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid rgba(255,255,255,0.3)"}}>
               <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{score}</p>
-              <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.6)",fontWeight:700}}>PTS</p>
+              <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.6)",fontWeight:700}}>PTS</p>
             </div>}
             <div style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:12,padding:"4px 10px",textAlign:"center"}}>
               <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{total+1}/{rounds}</p>
-              <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.6)",fontWeight:700}}>ROUND</p>
+              <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.6)",fontWeight:700}}>ROUND</p>
             </div>
           </div>
         </div>
@@ -6331,7 +6882,7 @@ function ArbolaScreen(props){
       {instruction:"What ended her parents' marriage",keyword:"dibortzioa",hint:"Dibortzioa: divorce. Dibortziatua is divorced"},
       {instruction:"Not just parents and children: aunts, uncles and cousins too",keyword:"familia_zabala",hint:"Familia zabala: extended family, familia + zabala (wide)"},
     ]},
-    {key:"garmendia",name:"Garmendia",emoji:"🏡",desc:"In-laws, heirs and the house that outlasts them",color:"#4F46E5",dark:"#3730A3",bg:"#EEF2FF",members:[
+    {key:"garmendia",name:"Garmendia",emoji:"🏡",desc:"In-laws, heirs, and the house that outlasts them",color:"#4F46E5",dark:"#3730A3",bg:"#EEF2FF",members:[
       {instruction:"The man who married their daughter",keyword:"suhia",hint:"Suhia: son-in-law. Suhi-errainak means sons- and daughters-in-law"},
       {instruction:"The woman who married their son",keyword:"erraina",hint:"Erraina: daughter-in-law. Errain is the root"},
       {instruction:"The house itself, handed down with its own name",keyword:"etxea_ondarea",hint:"Etxe-ondarea: family homestead, etxe (house) + ondarea (heritage)"},
@@ -6618,16 +7169,16 @@ function ArbolaScreen(props){
   // ── Menu screen ──
   if(!family){return(
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
-      <div data-hdr="1" style={{background:"linear-gradient(160deg,#134E4A,#0D9488,#14B8A6)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
+      <div data-hdr="1" style={{background:"linear-gradient(160deg,#134E4A,#0D9488)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:4}}>
-          <button aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
+          <button className="hit44" aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
           <div style={{flex:1}}>
-            <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>🌳 Arbola Familiarra</p>
+            <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Arbola Familiarra</p>
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:600}}>Build your Basque family tree</p>
           </div>
           {best>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"5px 11px",border:"1px solid rgba(255,255,255,0.3)",textAlign:"center"}}>
             <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{best}</p>
-            <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.65)",fontWeight:700}}>BEST</p>
+            <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.65)",fontWeight:700}}>BEST</p>
           </div>}
         </div>
         {/* The rules line stays up whatever the progress. It used to be
@@ -6660,7 +7211,7 @@ function ArbolaScreen(props){
                 try{STORE.set('arbola_level',LV).catch(function(){});}catch(e){}
               }} style={{flex:1,padding:"7px 0 6px",borderRadius:12,border:on?"none":"1px solid #E5E5EA",backgroundColor:on?"#0D9488":"#fff",color:on?"#fff":"#1C1C1E",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
                 <p style={{margin:0,fontSize:13,fontWeight:900,lineHeight:1.1}}>{LV==="all"?"All":LV}</p>
-                <p style={{margin:"2px 0 0",fontSize:9,fontWeight:700,color:on?"rgba(255,255,255,0.8)":"#8E8E93"}}>{built}/{inL.length}</p>
+                <p style={{margin:"2px 0 0",fontSize:10,fontWeight:700,color:on?"rgba(255,255,255,0.8)":"#8E8E93"}}>{built}/{inL.length}</p>
               </button>
             );
           })}
@@ -6687,7 +7238,7 @@ function ArbolaScreen(props){
                     <div style={{flex:1}}>
                       <div style={{display:"flex",alignItems:"center",gap:7}}>
                         <p style={{margin:0,fontSize:16,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>{f.name}</p>
-                        <span style={{fontSize:9,fontWeight:900,color:f.dark,backgroundColor:"rgba(255,255,255,0.9)",borderRadius:20,padding:"2px 7px",letterSpacing:0.3,flexShrink:0}}>{L}</span>
+                        <span style={{fontSize:10,fontWeight:900,color:f.dark,backgroundColor:"rgba(255,255,255,0.9)",borderRadius:20,padding:"2px 7px",letterSpacing:0.3,flexShrink:0}}>{L}</span>
                       </div>
                       <p style={{margin:"2px 0 0",fontSize:11,color:"rgba(255,255,255,0.7)",fontWeight:500,fontStyle:"italic"}}>{f.desc}</p>
                     </div>
@@ -6721,7 +7272,7 @@ function ArbolaScreen(props){
       <div data-hdr="1" style={{background:"linear-gradient(160deg,"+DARK+","+COLOR+")",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 14px)",paddingRight:"calc(var(--bleed-ofs) + 14px)",paddingBottom:14,position:"relative",overflow:"hidden"}}>
         <div style={{position:"absolute",inset:0,opacity:0.04,backgroundImage:"radial-gradient(circle,#fff 1px,transparent 1px)",backgroundSize:"18px 18px",pointerEvents:"none"}}/>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:14,position:"relative"}}>
-          <button aria-label="Close" onClick={function(){saveBest();runRef.current=runRef.current+1;setFamily(null);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>✕</button>
+          <button className="hit44" aria-label="Close" onClick={function(){saveBest();runRef.current=runRef.current+1;setFamily(null);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>✕</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:15,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>{family.emoji} Familia {family.name}</p>
             <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.6)",fontStyle:"italic"}}>{family.desc}</p>
@@ -6729,7 +7280,7 @@ function ArbolaScreen(props){
           <div style={{display:"flex",gap:4,alignItems:"center"}}>
             {score>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid rgba(255,255,255,0.3)"}}>
               <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{score}</p>
-              <p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.6)",fontWeight:700}}>PTS</p>
+              <p style={{margin:0,fontSize:10,color:"rgba(255,255,255,0.6)",fontWeight:700}}>PTS</p>
             </div>}
             <div style={{display:"flex",gap:1}}>
               {Array.from({length:LIVES}).map(function(_,i){return(
@@ -6750,7 +7301,7 @@ function ArbolaScreen(props){
                 <div style={{width:46,height:46,borderRadius:"50%",backgroundColor:placed?"rgba(255,255,255,0.95)":isCurrent?"rgba(255,255,255,0.35)":"rgba(255,255,255,0.12)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:placed?24:isCurrent?20:16,transition:"all 0.4s cubic-bezier(0.34,1.56,0.64,1)",border:isCurrent?"2.5px solid rgba(255,255,255,0.85)":placed?"2px solid rgba(255,255,255,0.6)":"2px solid rgba(255,255,255,0.15)",boxShadow:placed?"0 3px 12px rgba(0,0,0,0.2)":isCurrent?"0 0 0 4px rgba(255,255,255,0.15)":"none",transform:placed?"scale(1.08)":"scale(1)"}}>
                   {placed?roleEmoji(m.keyword):isCurrent?"❓":""}
                 </div>
-                {placed&&correctW&&<p style={{margin:0,fontSize:8,color:"rgba(255,255,255,0.8)",fontWeight:700,maxWidth:48,textAlign:"center",lineHeight:1.1}}>{correctW.basque}</p>}
+                {placed&&correctW&&<p style={{margin:0,fontSize:9,color:"rgba(255,255,255,0.8)",fontWeight:700,maxWidth:48,textAlign:"center",lineHeight:1.1}}>{correctW.basque}</p>}
               </div>
             );
           })}
@@ -6853,7 +7404,7 @@ function ArbolaScreen(props){
                 <span style={{fontSize:30,lineHeight:1}}>{wordEmoji}</span>
                 <p style={{margin:"6px 0 0",fontSize:anyLong?13:15,fontWeight:900,color:txtC,lineHeight:1.2,letterSpacing:-0.2}}>{word.basque}</p>
                 <p style={{margin:"2px 0 0",fontSize:10,color:subC,fontWeight:600,opacity:showResult?1:0,transition:"opacity 0.25s ease"}}>{word.english}</p>
-                {isCorrectOpt&&showResult&&word.pronunciation&&<p style={{margin:"2px 0 0",fontSize:9,fontWeight:700,color:"#19A85A",fontStyle:"italic"}}>{word.pronunciation}</p>}
+                {isCorrectOpt&&showResult&&word.pronunciation&&<p style={{margin:"2px 0 0",fontSize:10,fontWeight:700,color:"#19A85A",fontStyle:"italic"}}>{word.pronunciation}</p>}
                 {isPicked&&!isCorrectOpt&&showResult&&<span style={{fontSize:14,marginTop:2}}>✗</span>}
               </button>
             );
@@ -6894,44 +7445,45 @@ function ArbolaScreen(props){
 // and the past stay under the topic they interrupt.
 var CHAPTERS=[
   {n:1,name:"First steps",from:1,to:5},
-  {n:2,name:"Saying more",from:6,to:9},
-  {n:3,name:"Counting and kin",from:10,to:14},
-  {n:4,name:"Day to day",from:15,to:18},
-  {n:5,name:"Building a sentence",from:19,to:21},
-  {n:6,name:"Body, land and feeling",from:22,to:24},
-  {n:7,name:"Your world",from:25,to:29},
-  {n:8,name:"Out in the world",from:30,to:35},
-  {n:9,name:"Close to home",from:36,to:37},
-  {n:10,name:"More of everything",from:38,to:40},
-  {n:11,name:"Land and feast",from:41,to:43},
-  {n:12,name:"Going deeper",from:44,to:48},
-  {n:13,name:"At the table",from:49,to:51},
-  {n:14,name:"On the move",from:52,to:53},
-  {n:15,name:"Body and health",from:54,to:55},
-  {n:16,name:"The natural world",from:56,to:57},
-  {n:17,name:"Home and company",from:58,to:60},
-  {n:18,name:"Days and order",from:61,to:63},
-  {n:19,name:"Creatures",from:64,to:65},
-  {n:20,name:"How it feels",from:66,to:67},
-  {n:21,name:"Describing and working",from:68,to:69},
-  {n:22,name:"Music and festival",from:70,to:71},
-  {n:23,name:"Color and town",from:72,to:74},
-  {n:24,name:"Saying it yourself",from:75,to:77},
-  {n:25,name:"The world around you",from:78,to:81},
-  {n:26,name:"Getting your bearings",from:82,to:84},
-  {n:27,name:"Describing the world",from:85,to:87},
-  {n:28,name:"Work and the body",from:88,to:89},
-  {n:29,name:"People and traditions",from:90,to:92},
-  {n:30,name:"Rights and language",from:93,to:94},
-  {n:31,name:"The city around you",from:95,to:97},
-  {n:32,name:"Inside the house",from:98,to:99},
-  {n:33,name:"Animals and the land",from:100,to:101},
-  {n:34,name:"Where you come from",from:102,to:104},
-  {n:35,name:"Words that carry weight",from:105,to:107},
-  {n:36,name:"Business and figures",from:108,to:110},
-  {n:37,name:"Health and the table",from:111,to:112},
-  {n:38,name:"Time, color and courtesy",from:113,to:115},
-  {n:39,name:"Argument and belonging",from:116,to:118}
+  {n:2,name:"Saying more",from:6,to:7},
+  {n:3,name:"Counting and kin",from:8,to:13},
+  {n:4,name:"Day to day",from:14,to:17},
+  {n:5,name:"Building a sentence",from:18,to:23},
+  {n:6,name:"Body, land, and feeling",from:24,to:26},
+  {n:7,name:"Your world",from:27,to:31},
+  {n:8,name:"Out in the world",from:32,to:36},
+  {n:9,name:"Close to home",from:37,to:38},
+  {n:10,name:"More of everything",from:39,to:41},
+  {n:11,name:"Land and feast",from:42,to:44},
+  {n:12,name:"Saying it yourself",from:45,to:47},
+  {n:13,name:"Going deeper",from:48,to:53},
+  {n:14,name:"At the table",from:54,to:56},
+  {n:15,name:"On the move",from:57,to:58},
+  {n:16,name:"Body and health",from:59,to:60},
+  {n:17,name:"The natural world",from:61,to:62},
+  {n:18,name:"Home and company",from:63,to:65},
+  {n:19,name:"Days and order",from:66,to:67},
+  {n:20,name:"Creatures",from:68,to:69},
+  {n:21,name:"How it feels",from:70,to:71},
+  {n:22,name:"Describing and working",from:72,to:73},
+  {n:23,name:"Music and festival",from:74,to:75},
+  {n:24,name:"Color and town",from:76,to:77},
+  {n:25,name:"Telling a story",from:78,to:79},
+  {n:26,name:"The world around you",from:80,to:83},
+  {n:27,name:"Getting your bearings",from:84,to:86},
+  {n:28,name:"Describing the world",from:87,to:89},
+  {n:29,name:"Work and the body",from:90,to:91},
+  {n:30,name:"People and traditions",from:92,to:94},
+  {n:31,name:"Rights and language",from:95,to:96},
+  {n:32,name:"The city around you",from:97,to:99},
+  {n:33,name:"Inside the house",from:100,to:101},
+  {n:34,name:"Animals and the land",from:102,to:103},
+  {n:35,name:"Where you come from",from:104,to:106},
+  {n:36,name:"Words that carry weight",from:107,to:109},
+  {n:37,name:"Business and figures",from:110,to:112},
+  {n:38,name:"Health and the table",from:113,to:114},
+  {n:39,name:"Time, color, and courtesy",from:115,to:117},
+  {n:40,name:"Argument and belonging",from:118,to:120}
 ];
 var LESSONS=[
   {
@@ -6940,8 +7492,8 @@ var LESSONS=[
     title:"First Words",
     titleEu:"Lehen hitzak",
     emoji:"\uD83D\uDC4B",
-    blurb:"Say hello, thank you, and be polite.",
-    intro:"These nine words carry a first exchange: hello and goodbye, yes and no, thank you, please and sorry. Kaixo works with anyone, a friend or a shopkeeper. Egun on is a little less casual, and people use it until around noon.",
+    blurb:"Hello, goodbye, yes, no, and the polite words.",
+    intro:"These nine words carry a first exchange. They are hello, goodbye, yes, no, thank you, please, and sorry. Kaixo works with anyone, a friend or a shopkeeper. Egun on is a little less casual, and people use it until around noon.",
     grammar:{title:"The little word \"on\"",body:"\"On\" means good, and it comes second. Egun is day, so egun on is good day, which is how you say good morning. Gau is night, so gau on is good evening. After dark the usual greeting is gabon."},
     wordIds:["kaixo","agur","bai","ez","eskerrik_asko","mesedez","barkatu","egun_on","gau_on"],
     tip:[["note","\"On\" means good, and it comes second."],["build",[["egun","day"],["on","good"]],"egun on","good morning"],["build",[["gau","night"],["on","good"]],"gau on","good evening"],["note","After dark the usual greeting is gabon."]],
@@ -6949,14 +7501,14 @@ var LESSONS=[
   {
     id:"l02_pronouns",
     num:2,
-    title:"Me, You and Us",
+    title:"Me, You, and Us",
     titleEu:"Ni, zu, gu",
     emoji:"\uD83E\uDDCD",
     blurb:"The pronouns, and why Basque so often leaves them out.",
-    intro:"These are the pronouns: ni is I, zu is you, gu is we, zuek is you all, hura is he, she, or it, and haiek is they. Basque mostly leaves them out, because the verb already shows who is acting. You bring one in for emphasis or contrast.",
-    grammar:{title:"Ni, zu, hi and hura",body:"Naiz means I am on its own, so ni naiz stresses the I: I am, not someone else. Zu began as the plural you, just as English you did. It became the everyday singular, so Basque made a new plural, zuek. Hi is the intimate you, used with close friends and siblings in some regions and families. It can feel too familiar if misjudged, so stay with zu. Hura is also that one over there, because Basque has no separate third person pronoun. Haiek is its plural."},
+    intro:"These are the pronouns. Ni is I, zu is you, gu is we, zuek is you all, hura is he, she, or it, and haiek is they. Basque mostly leaves them out, because the verb already shows who is acting. You bring one in for emphasis or contrast.",
+    grammar:{title:"Ni, zu, hi, and hura",body:"Naiz means I am on its own, so ni naiz stresses the I, as in I am, not someone else. Zu began as the plural you, just as English you did. It became the everyday singular, so Basque made a new plural, zuek. Hi is the intimate you, used between close friends and siblings in some regions and families. With anyone else it can sound too personal or even rude, so stay with zu. Hura is also that one over there, because Basque has no separate third person pronoun. Haiek is its plural."},
     wordIds:["ni","zu","hi","gu","zuek","hura","haiek"],
-    tip:[["forms",[["ni","I"],["zu","you"],["hi","you, intimate"],["gu","we"],["zuek","you all"],["hura","he, she, it"],["haiek","they"]]],["say","Ni naiz.","I am, not someone else.","Naiz means I am on its own, so adding ni stresses the I."],["note","Zu began as the plural you, just as English you did. It became the everyday singular, so Basque made a new plural, zuek."],["warn","Hi is the intimate you, used with close friends and siblings in some regions and families. It can feel too familiar if misjudged, so stay with zu."],["note","Hura is also that one over there, because Basque has no separate third person pronoun. Haiek is its plural."]],
+    tip:[["forms",[["ni","I"],["zu","you"],["hi","you, intimate"],["gu","we"],["zuek","you all"],["hura","he, she, it"],["haiek","they"]]],["say","Ni naiz.","I am, not someone else.","Naiz means I am on its own, so adding ni stresses the I."],["note","Zu began as the plural you, just as English you did. It became the everyday singular, so Basque made a new plural, zuek."],["warn","Hi is the intimate you, used between close friends and siblings in some regions and families. With anyone else it can sound too personal or even rude, so stay with zu."],["note","Hura is also that one over there, because Basque has no separate third person pronoun. Haiek is its plural."]],
   },
   {
     id:"l75_izan",
@@ -6965,10 +7517,10 @@ var LESSONS=[
     titleEu:"Izan",
     emoji:"\uD83D\uDCDB",
     blurb:"The first of the two verbs for to be, the one for who you are.",
-    intro:"Basque has two verbs for to be where English has one. This is the first, the one that says what something is: a name, a job, a place you come from. Its forms do not look much like one another, so it is easier to learn them as a set than one at a time.",
-    grammar:{title:"One verb, six shapes",body:"Izan is the to be for who and what you are. Naiz is I am, zara is you are, da is he, she or it is, gara is we are, zarete is you all are, and dira is they are. Each form already names its subject, so naiz on its own is a whole sentence. With their pronouns they pair up as ni naiz, zu zara, hura da, gu gara, zuek zarete, haiek dira. Da is one of the most common, because Basque puts its verb last and a great many sentences end by saying what something is: hau ura da, this is water."},
+    intro:"Basque has two verbs for to be where English has one. This lesson teaches izan, the first of the two. You use it to say what something is, such as a name, a job, or where you come from. The second, egon, comes in lesson 5. Izan's six forms do not look much like one another, so it is easier to learn them together than one at a time.",
+    grammar:{title:"One verb, six shapes",body:"Izan is the to be for who and what you are. Naiz is I am, zara is you are, da is he, she, or it is, gara is we are, zarete is you all are, and dira is they are. Each form already names its subject, so naiz on its own is a whole sentence. With their pronouns they pair up as ni naiz, zu zara, hura da, gu gara, zuek zarete, and haiek dira. Hau ura da is this is water."},
     wordIds:["izan","naiz","zara","da","gara","zarete","dira"],
-    tip:[["note","Izan is the to be for who and what you are."],["forms",[["ni","naiz","I am"],["zu","zara","you are"],["hura","da","he, she, it is"],["gu","gara","we are"],["zuek","zarete","you all are"],["haiek","dira","they are"]]],["note","Each form already names its subject, so naiz on its own is a whole sentence."],["say","Hau ura da.","This is water.","Da is one of the most common forms, because Basque puts its verb last."]],
+    tip:[["note","Izan is the to be for who and what you are."],["forms",[["ni","naiz","I am"],["zu","zara","you are"],["hura","da","he, she, or it is"],["gu","gara","we are"],["zuek","zarete","you all are"],["haiek","dira","they are"]]],["note","Each form already names its subject, so naiz on its own is a whole sentence."],["say","Hau ura da.","This is water."]],
   },
   {
     id:"l84_herethere",
@@ -6976,11 +7528,11 @@ var LESSONS=[
     title:"Here and There",
     titleEu:"Hemen eta han",
     emoji:"🧭",
-    blurb:"Where, here and there, and the question non dago.",
-    intro:"Four words for saying where something is: non is where, hemen is here, han is there, and non dago asks where something is.",
-    grammar:{title:"Where, here and there",body:"Non asks where something is: non dago Ane is where is Ane. Hemen is here, by me. Han is there, away from us both. Between them is hor, there by you. The answer keeps the same dago: Ane hemen dago is Ane is here. Nora asks where to, and English uses where for both."},
-    wordIds:["non","non_dago","hemen","han"],
-    tip:[["say","Non dago Ane?","Where is Ane?","Non asks where something is."],["forms",[["hemen","here, by me"],["hor","there, by you"],["han","there, away from us both"]]],["say","Ane hemen dago.","Ane is here.","The answer keeps the same dago."],["note","Nora asks where to, and English uses where for both."]],
+    blurb:"Where, here, and there, and the question non dago.",
+    intro:"Here are five words for saying where something is. Non is where, hemen is here, hor is there by you, han is there, away from us both, and non dago asks where something is.",
+    grammar:{title:"Where, here, and there",body:"Non asks where something is, so non dago Ane is where is Ane. Hemen is here, by me. Han is there, away from us both. Between them is hor, there by you. The answer keeps the same dago, so Ane hemen dago is Ane is here. Nora asks where to, and English uses where for both."},
+    wordIds:["non","non_dago","hemen","hor","han"],
+    tip:[["say","Non dago Ane?","Where is Ane?","Non asks where something is."],["forms",[["hemen","here, by me"],["hor","there, by you"],["han","there, away from us both"]]],["say","Ane hemen dago.","Ane is here.","The answer keeps the same dago."],["say","Hor dago.","It is there, by you."],["note","Nora asks where to, and English uses where for both."]],
   },
   {
     id:"l76_egon",
@@ -6989,10 +7541,10 @@ var LESSONS=[
     titleEu:"Egon",
     emoji:"\uD83D\uDCCD",
     blurb:"The other verb for to be, the one for where and how you are.",
-    intro:"English says I am tired and I am a teacher with the same verb. Basque does not. Izan is for what you are. This is the other verb, egon, for where you are and how you feel at this moment.",
-    grammar:{title:"Two verbs, one dividing line",body:"Egon is the to be for a place or a passing state. Nago is I am, zaude is you are, dago is he, she or it is, gaude is we are, zaudete is you all are, and daude is they are, each with the sense of right now. Nongoa zara asks where you are from, which does not change, so it takes izan. Non zaude asks where you are right now, so it takes egon. You have already been using dago, in non dago. Egon also means to stay."},
+    intro:"English says I am tired and I am a teacher with the same verb. Basque does not. Izan is for what you are. This is the other verb, egon, for where something is and how someone is.",
+    grammar:{title:"Two verbs, one dividing line",body:"Egon is the to be for where something is and how someone is. Nago is I am, zaude is you are, dago is he, she, or it is, gaude is we are, zaudete is you all are, and daude is they are. A place always takes egon, even one that never changes, as in Bilbo Bizkaian dago, Bilbao is in Bizkaia. Nongoa zara asks where you are from, which is part of who you are, so it takes izan. Non zaude asks where you are, so it takes egon. You have already been using dago, in non dago. Egon also means to stay."},
     wordIds:["egon","nago","zaude","dago","gaude","zaudete","daude"],
-    tip:[["note","Egon is the to be for a place or a passing state. Each form has the sense of right now."],["forms",[["ni","nago","I am"],["zu","zaude","you are"],["hura","dago","he, she, it is"],["gu","gaude","we are"],["zuek","zaudete","you all are"],["haiek","daude","they are"]]],["say","Nongoa zara?","Where are you from?","That does not change, so it takes izan."],["say","Non zaude?","Where are you right now?","So it takes egon."],["note","You have already been using dago, in non dago. Egon also means to stay."]],
+    tip:[["note","Egon is the to be for where something is and how someone is. A place always takes egon, even one that never changes, as in Bilbo Bizkaian dago, Bilbao is in Bizkaia."],["forms",[["ni","nago","I am"],["zu","zaude","you are"],["hura","dago","he, she, or it is"],["gu","gaude","we are"],["zuek","zaudete","you all are"],["haiek","daude","they are"]]],["say","Nongoa zara?","Where are you from?","Where you come from is part of who you are, so it takes izan."],["say","Non zaude?","Where are you?","Where you are takes egon."],["note","You have already been using dago, in non dago. Egon also means to stay."]],
   },
   {
     id:"l03_pointing",
@@ -7001,468 +7553,516 @@ var LESSONS=[
     titleEu:"Hau, hori, hura",
     emoji:"\uD83D\uDC49",
     blurb:"Pointing in three steps, and the small words that join a sentence.",
-    intro:"Basque points in three steps where English has two: near me, near you, and away from both of us. This lesson also has the small joining words: and, or and but.",
-    grammar:{title:"Three steps, and two ways to say or",body:"Hau is this, near me. Hori is that, near you. Hura is that over there, away from both of us. These are the same steps as hemen, here, and han, there. The pointing word comes after its noun: etxe hau is this house. It also carries the plural, so the noun stays bare: lagun hauek is these friends. Two words mean or. Edo is the or of statements. Ala offers a real choice in a question: Kafea ala tea? expects you to pick one. Eta is and, and baina is but."},
+    intro:"Basque points in three steps where English has two, near me, near you, and away from both of us. This lesson also has the small joining words and, or, and but.",
+    grammar:{title:"Three steps, and two ways to say or",body:"Hau is this, near me. Hori is that, near you. Hura is that over there, away from both of us. These are the same three steps as hemen, here, hor, there by you, and han, over there. The pointing word comes after its noun, so etxe hau is this house. It also carries the plural, so the noun stays bare, and lagun hauek is these friends. Two words mean or. Edo is the everyday or. Ala offers a real choice in a question. Kafea ala tea? expects you to pick one. Eta is and, and baina is but."},
     wordIds:["hau","hori","hauek","horiek","eta","edo","ala","baina"],
-    tip:[["forms",[["hau","this, near me"],["hori","that, near you"],["hura","that over there, away from both of us"]]],["note","These are the same steps as hemen, here, and han, there."],["say","etxe hau","this house","The pointing word comes after its noun."],["say","lagun hauek","these friends","It also carries the plural, so the noun stays bare."],["pair",["edo","the or of statements"],["ala","offers a real choice in a question"]],["say","Kafea ala tea?","Coffee or tea?","Ala expects you to pick one."],["note","Eta is and, and baina is but."]],
-  },
-  {
-    id:"l04_meeting",
-    num:7,
-    title:"Meeting Someone",
-    titleEu:"Norbait ezagutzen",
-    emoji:"\uD83E\uDD17",
-    blurb:"The first questions and their answers.",
-    intro:"Here are three questions for a first conversation: where you are from, how old you are, and whether you speak English. With them come nice to meet you, a little, again, and I know.",
-    grammar:{title:"How the answers are built",body:"Zenbat urte dituzu is literally how many years do you have, because Basque uses have, not be, for age. The answer keeps that shape: hogei urte ditut is I am twenty. Nongoa zara asks where you are from, and you answer by putting -koa on the place name: Bilbokoa naiz is I am from Bilbao. Pixka bat, a little, is the modest answer to ingelesez hitz egiten duzu."},
-    wordIds:["pozten_nau","nongoa","zenbat_urte","ingelesez","pixka_bat","berriz","badakit"],
-    tip:[["say","Zenbat urte dituzu?","How old are you?","Literally how many years do you have, because Basque uses have, not be, for age."],["say","Hogei urte ditut.","I am twenty.","The answer keeps that shape."],["say","Bilbokoa naiz.","I am from Bilbao.","Nongoa zara asks where you are from. You answer by putting -koa on the place name."],["note","Pixka bat, a little, is the modest answer to ingelesez hitz egiten duzu."]],
+    tip:[["forms",[["hau","this, near me"],["hori","that, near you"],["hura","that over there, away from both of us"]]],["note","These are the same three steps as hemen, here, hor, there by you, and han, over there."],["say","etxe hau","this house","The pointing word comes after its noun."],["say","lagun hauek","these friends","It also carries the plural, so the noun stays bare."],["pair",["edo","the everyday or"],["ala","offers a real choice in a question"]],["say","Kafea ala tea?","Coffee or tea?","Ala expects you to pick one."],["note","Eta is and, and baina is but."]],
   },
   {
     id:"l85_seeyou",
-    num:8,
+    num:7,
     title:"See You Later",
     titleEu:"Gero arte",
     emoji:"🌇",
     blurb:"Goodbyes that name the next time, and the rest of the day's greetings.",
-    intro:"You have the greetings for the morning and the evening. Here are the afternoon and the one for after dark, two goodbyes that say when you will meet again, and a greeting for someone you have not seen in a long time.",
-    grammar:{title:"Until later, until tomorrow",body:"Gero arte and bihar arte are a time word plus arte, until: until later, until tomorrow. Through the day the greetings run egun on, arratsalde on, gabon. Gabon is from gau, night, and on, good. Aspaldiko is for someone you have not seen in ages, almost always as Kaixo, aspaldiko!"},
-    wordIds:["aspaldiko","gero_arte","bihar_arte","arratsalde_on","gabon"],
-    tip:[["build",[["gero","later"],["arte","until"]],"gero arte","see you later"],["build",[["bihar","tomorrow"],["arte","until"]],"bihar arte","see you tomorrow"],["note","Through the day the greetings run egun on, arratsalde on, gabon."],["build",[["gau","night"],["on","good"]],"gabon","good evening, good night"],["say","Kaixo, aspaldiko!","Hello, long time no see!","Aspaldiko is for someone you have not seen in ages."]],
-  },
-  {
-    id:"l05_reading",
-    num:9,
-    title:"Reading, Writing and Listening",
-    titleEu:"Irakurri eta idatzi",
-    emoji:"\uD83D\uDCDA",
-    blurb:"Four everyday verbs, the people who do them, and one very useful noun.",
-    intro:"Four everyday verbs: to read, to write, to listen and to look. Three of them also give you the person who does it. The noun here is hitza, word, which sits inside two common phrases.",
-    grammar:{title:"-le, the one who does it",body:"Add -le to a verb and you get the person who does it. Irakurri gives irakurlea, a reader. Entzun gives entzulea, a listener. Idatzi shortens to idaz- first, so a writer is idazlea. Hitza is a word. Hitza eman, to give your word, is to promise. Hitz egin, literally to make word, means to speak."},
-    wordIds:["irakurri","idatzi","entzun","begiratu","hitza","irakurlea","idazlea","entzulea"],
-    tip:[["note","Add -le to a verb and you get the person who does it."],["build",[["irakurri","to read"],["-le",""]],"irakurlea","a reader"],["build",[["entzun","to listen"],["-le",""]],"entzulea","a listener"],["build",[["idatzi","to write"],["-le",""]],"idazlea","a writer"],["note","Idatzi shortens to idaz- first."],["say","hitza eman","to promise","Literally to give your word."],["say","hitz egin","to speak","Literally to make word."]],
+    intro:"You have egun on for the morning and gau on for the evening. Here are arratsalde on for the afternoon and gabon, the everyday way to say gau on. With them come ongi etorri, welcome, two goodbyes that say when you will meet again, and a greeting for someone you have not seen in a long time.",
+    grammar:{title:"Until later, until tomorrow",body:"Gero arte and bihar arte are a time word plus arte, until, so they mean until later and until tomorrow. Through the day the greetings run egun on, arratsalde on, and gau on. Gabon is gau on run together into one word. Ongi etorri, welcome, is ongi, well, plus etorri, to come. Aspaldiko is for someone you have not seen in ages, almost always as Kaixo, aspaldiko!"},
+    wordIds:["aspaldiko","gero_arte","bihar_arte","arratsalde_on","gabon","ongi_etorri"],
+    tip:[["build",[["gero","later"],["arte","until"]],"gero arte","see you later"],["build",[["bihar","tomorrow"],["arte","until"]],"bihar arte","see you tomorrow"],["note","Through the day the greetings run egun on, arratsalde on, and gau on."],["build",[["gau","night"],["on","good"]],"gabon","good evening, good night"],["note","Gabon is gau on run together into one word."],["build",[["ongi","well"],["etorri","to come"]],"ongi etorri","welcome"],["say","Kaixo, aspaldiko!","Hello, long time no see!","Aspaldiko is for someone you have not seen in ages."]],
   },
   {
     id:"l2_numbers",
-    num:10,
+    num:8,
     title:"Counting to Ten",
     titleEu:"Bat, bi, hiru",
     emoji:"\uD83D\uDD22",
     blurb:"The numbers one through ten.",
-    intro:"The numbers one to ten, for prices, ages, times and amounts. Count them out loud: bat, bi, hiru, lau, bost, sei, zazpi, zortzi, bederatzi, hamar.",
-    grammar:{title:"How they sound, and what else they do",body:"Lau rhymes with the English now, and sei sounds like say. The z in zazpi and zortzi is a soft s, and the h in hiru and hamar is silent. Bat is one and also a: etxe bat is a house. Bederatzi is the longest of the ten. After hamar, Basque counts in twenties: hogei is 20, and hogeita hamar, twenty and ten, is 30."},
+    intro:"The numbers one to ten, for prices, ages, times, and amounts. Count them out loud, bat, bi, hiru, lau, bost, sei, zazpi, zortzi, bederatzi, and hamar.",
+    grammar:{title:"How they sound, and what else they do",body:"Lau rhymes with the English now, and sei sounds like say. The z in zazpi and zortzi sounds like the English s, and the h in hiru and hamar is silent. Bat is one and also a, so etxe bat is a house. Bat comes after its noun. The other numbers come before it, and the noun takes no plural ending, as in bi etxe, two houses. From hogei, twenty, Basque counts in twenties. Hogeita hamar, twenty and ten, is 30."},
     wordIds:["bat","bi","hiru","lau","bost","sei","zazpi","zortzi","bederatzi","hamar"],
-    tip:[["pair",["lau","rhymes with the English now"],["sei","sounds like say"]],["note","The z in zazpi and zortzi is a soft s, and the h in hiru and hamar is silent."],["say","etxe bat","a house","Bat is one and also a."],["note","Bederatzi is the longest of the ten."],["note","After hamar, Basque counts in twenties: hogei is 20, and hogeita hamar, twenty and ten, is 30."]],
+    tip:[["pair",["lau","rhymes with the English now"],["sei","sounds like say"]],["note","The z in zazpi and zortzi sounds like the English s, and the h in hiru and hamar is silent."],["say","etxe bat","a house","Bat is one and also a."],["note","Bat comes after its noun. The other numbers come before it, and the noun takes no plural ending, as in bi etxe, two houses."],["note","From hogei, twenty, Basque counts in twenties. Hogeita hamar, twenty and ten, is 30."]],
   },
   {
     id:"l3_family",
-    num:11,
+    num:9,
     title:"Family",
     titleEu:"Familia",
     emoji:"\uD83D\uDC6A",
     blurb:"The people closest to you.",
-    intro:"The household: mother and father, grandmother and grandfather, a brother, a sister, a son, a daughter and a child. Two of the words depend on who is speaking. Anaia is a brother as a man says it, and ahizpa is a sister as a woman says it.",
-    grammar:{title:"The article on the end",body:"Basque has no separate word for the. It adds -a to the end of the noun: seme is son, and semea is the son. Ama and aita already end in -a, so they look the same either way. Amona is ama plus ona, good, and aitona is aita plus ona: literally good mother and good father."},
+    intro:"The household. Mother, father, grandmother, grandfather, a brother, a sister, a son, a daughter, and a child. One of the words depends on whose sister she is. Ahizpa is a woman's sister. A man's sister is arreba, which comes later.",
+    grammar:{title:"The article on the end",body:"Basque has no separate word for the. It adds -a to the end of the noun, so seme is son, and semea is the son. In a sentence like hura haurra da, she is a child, Basque keeps the -a where English says a. Ama and aita already end in -a, so they look the same either way. Amona is ama plus ona, good, and aitona is aita plus ona, literally good mother and good father."},
     wordIds:["ama","aita","anaia","ahizpa","semea","alaba","amona","aitona","familia","haurra"],
-    tip:[["note","Basque has no separate word for the. It adds -a to the end of the noun."],["pair",["seme","son"],["semea","the son"]],["note","Ama and aita already end in -a, so they look the same either way."],["build",[["ama","mother"],["ona","good"]],"amona","grandmother"],["build",[["aita","father"],["ona","good"]],"aitona","grandfather"]],
+    tip:[["note","Basque has no separate word for the. It adds -a to the end of the noun."],["pair",["seme","son"],["semea","the son"]],["note","In a sentence like hura haurra da, she is a child, Basque keeps the -a where English says a."],["note","Ama and aita already end in -a, so they look the same either way."],["build",[["ama","mother"],["ona","good"]],"amona","grandmother"],["build",[["aita","father"],["ona","good"]],"aitona","grandfather"]],
+  },
+  {
+    id:"l89_plural",
+    num:10,
+    title:"More Than One",
+    titleEu:"Plurala",
+    emoji:"\uD83D\uDC65",
+    blurb:"The plural ending -ak, and the verbs that go with it.",
+    intro:"One ending makes the plural. Semea is the son, and semeak is the sons. You have already met five plural words, hauek, horiek, haiek, dira, and daude. This lesson puts them to work.",
+    grammar:{title:"The -a becomes -ak",body:"For more than one, the article -a becomes -ak. Semea, the son, becomes semeak, the sons, and haurra, the child, becomes haurrak, the children. A word that already ends in -a just adds the k, so alaba gives alabak. The verb changes too. Da becomes dira, and dago becomes daude, so haurra hemen dago is the child is here, and haurrak hemen daude is the children are here. Hauek, horiek, and haiek go with dira and daude in the same way, so haiek anaiak dira is they are brothers. After a number the noun stays bare, as in bi seme, two sons. With -ak it means particular ones, so bi semeak is the two sons."},
+    wordIds:["hauek","horiek","haiek","dira","daude"],
+    tip:[["build",[["seme","son"],["-ak","the, for more than one"]],"semeak","the sons"],["pair",["haurra","the child"],["haurrak","the children"]],["note","A word that already ends in -a just adds the k, so alaba gives alabak."],["forms",[["one","da","becomes dira"],["one, in a place","dago","becomes daude"]]],["say","Haurrak hemen daude.","The children are here."],["say","Haiek anaiak dira.","They are brothers."],["note","After a number the noun stays bare, as in bi seme, two sons. With -ak it means particular ones, so bi semeak is the two sons."]],
   },
   {
     id:"l86_mine",
-    num:12,
+    num:11,
     title:"Mine and Yours",
     titleEu:"Nirea eta zurea",
     emoji:"🏷️",
     blurb:"My, your, our, and the word for a name.",
-    intro:"These are the words for whose something is: nire is my, zure is your, gure is our, and bere is his or her. With them comes izena, name, so you can say who you are.",
-    grammar:{title:"They go in front",body:"Nire, zure, gure and bere go before the noun and never change: nire ama is my mother, and nire lagunak is my friends. Bere is his, her or its, because Basque does not mark he or she. Nire izena Ane da is my name is Ane. Aita Gurea, the Our Father, has gure in it."},
+    intro:"These are the words for whose something is. Nire is my, zure is your, gure is our, and bere is his or her. With them comes izena, name, so you can say who you are.",
+    grammar:{title:"They go in front",body:"Nire, zure, gure, and bere go before the noun and do not change for the plural, so nire ama is my mother, and nire lagunak is my friends. Add the -a and nire becomes nirea, mine. Bere is his, her, or its, because Basque does not mark he or she. In standard Basque bere means his or her own, pointing back to whoever the sentence is about. For someone else's, the standard word is haren, though in Gipuzkoa and Bizkaia many people say bere for both. Nire izena Ane da is my name is Ane. Aita Gurea, the Our Father, has gure in it."},
     wordIds:["nire","zure","gure","bere","izena"],
-    tip:[["note","Nire, zure, gure and bere go before the noun and never change."],["pair",["nire ama","my mother"],["nire lagunak","my friends"]],["note","Bere is his, her or its, because Basque does not mark he or she."],["say","Nire izena Ane da.","My name is Ane."],["note","Aita Gurea, the Our Father, has gure in it."]],
+    tip:[["note","Nire, zure, gure, and bere go before the noun and do not change for the plural."],["pair",["nire ama","my mother"],["nire lagunak","my friends"]],["note","Add the -a and nire becomes nirea, mine."],["note","Bere is his, her, or its, because Basque does not mark he or she."],["note","In standard Basque bere means his or her own, pointing back to whoever the sentence is about. For someone else's, the standard word is haren, though in Gipuzkoa and Bizkaia many people say bere for both."],["say","Nire izena Ane da.","My name is Ane."],["note","Aita Gurea, the Our Father, has gure in it."]],
   },
   {
     id:"l4_colors",
-    num:13,
+    num:12,
     title:"Colors",
     titleEu:"Koloreak",
     emoji:"\uD83C\uDFA8",
-    blurb:"Name the colors around you.",
-    intro:"Nine colors and the word for color itself. The Basque flag, the ikurrina, is red, green and white, and all three are here: gorria, berdea, zuria.",
-    grammar:{title:"Where the -a goes",body:"The color comes after the thing it describes: etxe gorria is the red house, literally house red. The -a has moved. Etxea drops its article and gorria carries it, because the article sits at the end of the whole phrase. Watch horia, yellow, beside hori, that: liburu horia is the yellow book, and liburu hori is that book."},
+    blurb:"Nine colors, and the word for color.",
+    intro:"Nine colors and the word for color itself. The Basque flag, the ikurrina, is red, green, and white, and all three are here, as gorria, berdea, and zuria.",
+    grammar:{title:"Where the -a goes",body:"The color comes after the thing it describes, so etxe gorria is the red house, literally house red. The -a has moved. Etxea drops its article and gorria carries it, because the article sits at the end of the whole phrase. Watch horia, yellow, beside hori, that. Liburu horia is the yellow book, and liburu hori is that book."},
     wordIds:["gorria","urdina","berdea","zuria","beltza","horia","laranja","morea","arrosa","kolore"],
-    tip:[["say","etxe gorria","the red house","The color comes after the thing it describes: literally house red."],["note","The -a has moved. Etxea drops its article and gorria carries it, because the article sits at the end of the whole phrase."],["warn","Watch horia, yellow, beside hori, that."],["pair",["liburu horia","the yellow book"],["liburu hori","that book"]]],
+    tip:[["say","etxe gorria","the red house","The color comes after the thing it describes, so it is literally house red."],["note","The -a has moved. Etxea drops its article and gorria carries it, because the article sits at the end of the whole phrase."],["warn","Watch horia, yellow, beside hori, that."],["pair",["liburu horia","the yellow book"],["liburu hori","that book"]]],
   },
   {
     id:"l5_food",
-    num:14,
+    num:13,
     title:"Food and Drink",
     titleEu:"Janaria eta edaria",
     emoji:"\uD83C\uDF7D\uFE0F",
-    blurb:"Name what is on the table, and the verbs for eating and drinking.",
-    intro:"What is on the table: water, bread, coffee, fish, meat, fruit and cheese, with the verbs for eating and drinking. Ogia eta gazta, bread and cheese, is a classic pair.",
-    grammar:{title:"Eating and drinking",body:"Jan is to eat, and janaria is food. Edan is to drink, and edaria is a drink. The j in jan is a y sound. Jan eta edan is eat and drink. Ura shows the article plainly: ur is water, and ura is the water."},
+    blurb:"What is on the table, and the verbs for eating and drinking.",
+    intro:"The food on the table. Water, bread, coffee, fish, meat, fruit, and cheese, with the verbs for eating and drinking. Ogia eta gazta, bread and cheese, is a classic pair.",
+    grammar:{title:"Eating and drinking",body:"Jan is to eat, and janaria is food. Edan is to drink, and edaria is a drink. The j in jan sounds like y in some areas and like the Spanish jota in others. Jan eta edan is eat and drink. Ura shows the article plainly, since ur is water and ura is the water."},
     wordIds:["ura","ogia","kafea","janaria","arraina","haragia","fruta","gazta","jan","edan"],
-    tip:[["pair",["jan","to eat"],["janaria","food"]],["pair",["edan","to drink"],["edaria","a drink"]],["note","The j in jan is a y sound."],["say","Jan eta edan.","Eat and drink."],["pair",["ur","water"],["ura","the water"]]],
+    tip:[["pair",["jan","to eat"],["janaria","food"]],["pair",["edan","to drink"],["edaria","a drink"]],["note","The j in jan sounds like y in some areas and like the Spanish jota in others."],["say","Jan eta edan.","Eat and drink."],["pair",["ur","water"],["ura","the water"]]],
   },
   {
     id:"l6_time",
-    num:15,
+    num:14,
     title:"Days and Weeks",
     titleEu:"Egunak eta asteak",
     emoji:"\uD83D\uDD53",
-    blurb:"Talk about today, tomorrow, and when.",
-    intro:"Start with three: gaur is today, bihar is tomorrow, atzo is yesterday. Around them are now and later, day and night, the week and the weekend, and noiz, the word for when.",
-    grammar:{title:"The week, and how often",body:"Asteburua is the weekend: aste, week, plus buru, which means head and also end. Literally week-end. Add -ero for how often: egunero is every day, and astero is every week. Do not mix up bihar, tomorrow, with behar, need. They are one vowel apart."},
+    blurb:"Today, tomorrow, yesterday, and the word for when.",
+    intro:"Start with three. Gaur is today, bihar is tomorrow, and atzo is yesterday. Around them are now, later, day, night, the week, the weekend, and noiz, the word for when.",
+    grammar:{title:"The week, and how often",body:"Asteburua, the weekend, is aste, week, plus buru, which means head and also end. Literally week-end. Add -ero for how often, so egunero is every day, and astero is every week. After a final e the two e's merge, so aste gives astero. Do not mix up bihar, tomorrow, with behar, need. They are one vowel apart."},
     wordIds:["gaur","bihar","atzo","orain","gero","eguna","gaua","astea","asteburua","noiz"],
-    tip:[["build",[["aste","week"],["buru","head, and also end"]],"asteburua","the weekend"],["note","Literally week-end."],["note","Add -ero for how often."],["pair",["egunero","every day"],["astero","every week"]],["warn","Do not mix up bihar, tomorrow, with behar, need. They are one vowel apart."]],
+    tip:[["build",[["aste","week"],["buru","head, and also end"]],"asteburua","the weekend"],["note","Literally week-end."],["note","Add -ero for how often."],["pair",["egunero","every day"],["astero","every week"]],["note","After a final e the two e's merge, so aste gives astero."],["warn","Do not mix up bihar, tomorrow, with behar, need. They are one vowel apart."]],
   },
   {
     id:"l7_travel",
-    num:16,
+    num:15,
     title:"Getting Around",
     titleEu:"Hara eta hona",
     emoji:"\uD83D\uDDFA\uFE0F",
-    blurb:"Find your way around town.",
-    intro:"Words for finding your way in a town: the house, the street, the city, the train, the bus, a restaurant, left and right. You can already ask where each one is with non dago.",
-    grammar:{title:"Left, right and the eating house",body:"Ezkerra is left and eskuina is right. To the left is ezkerrera, and to the right is eskuinera. Jatetxea, restaurant, is jan, to eat, plus etxe, house: an eating house. With non dago you can ask for any of them: non dago trena is where is the train."},
+    blurb:"The house, the street, the train, the bus, left, and right.",
+    intro:"Words for finding your way in a town. The house, the street, the city, the train, the bus, a restaurant, left, and right. You can already ask where each one is with non dago.",
+    grammar:{title:"Left, right, and the eating house",body:"Ezkerra is left and eskuina is right. To the left is ezkerrera, and to the right is eskuinera. Jatetxea, restaurant, is jate, eating, plus etxe, house, so it is an eating house. Jate comes from jan, to eat. With non dago you can ask for any of them, so non dago trena is where is the train."},
     wordIds:["etxea","kalea","hiria","trena","autobusa","jatetxea","ezkerra","eskuina"],
-    tip:[["pair",["ezkerra","left"],["eskuina","right"]],["pair",["ezkerrera","to the left"],["eskuinera","to the right"]],["build",[["jan","to eat"],["etxe","house"]],"jatetxea","restaurant"],["note","Literally an eating house."],["say","Non dago trena?","Where is the train?","With non dago you can ask for any of them."]],
+    tip:[["pair",["ezkerra","left"],["eskuina","right"]],["pair",["ezkerrera","to the left"],["eskuinera","to the right"]],["build",[["jate","eating"],["etxe","house"]],"jatetxea","restaurant"],["note","Literally an eating house. Jate, eating, comes from jan, to eat."],["say","Non dago trena?","Where is the train?","With non dago you can ask for any of them."]],
   },
   {
     id:"l88_going",
-    num:17,
+    num:16,
     title:"Going Places",
     titleEu:"Noa, zoaz, doa",
     emoji:"🚶",
-    blurb:"I go, you go, and where to.",
-    intro:"Joan is to go, and these are four of its forms: noa is I go, zoaz is you go, doa is he or she goes, and goaz is we go. Each also means am going or is going.",
-    grammar:{title:"The person is inside the verb",body:"Joan, to go, carries the person inside itself, the way naiz and nago do: noa, zoaz, doa, goaz. The place you are going to takes -ra on the end: etxera noa is I am going home, and jatetxera goaz is we are going to the restaurant. Nora zoaz asks where are you going."},
+    blurb:"I am going, you are going, and where to.",
+    intro:"Joan is to go. Here are four of its forms. Noa is I am going, zoaz is you are going, doa is he, she, or it is going, and goaz is we are going. They are for going now. For a habit, like I go every Sunday, Basque uses another form you will meet later.",
+    grammar:{title:"The person is inside the verb",body:"Joan, to go, carries the person inside itself, the way naiz and nago do, in noa, zoaz, doa, and goaz. The place you are going to takes -ra on the end, so etxera noa is I am going home, and jatetxera goaz is we are going to the restaurant. Nora zoaz asks where are you going."},
     wordIds:["noa","zoaz","doa","goaz"],
-    tip:[["note","Joan, to go, carries the person inside itself, the way naiz and nago do."],["forms",[["ni","noa","I go"],["zu","zoaz","you go"],["hura","doa","he, she, it goes"],["gu","goaz","we go"]]],["say","Etxera noa.","I am going home.","The place you are going to takes -ra on the end."],["say","Jatetxera goaz.","We are going to the restaurant."],["say","Nora zoaz?","Where are you going?"]],
+    tip:[["note","Joan, to go, carries the person inside itself, the way naiz and nago do."],["forms",[["ni","noa","I am going"],["zu","zoaz","you are going"],["hura","doa","he, she, or it is going"],["gu","goaz","we are going"]]],["say","Etxera noa.","I am going home.","The place you are going to takes -ra on the end."],["say","Jatetxera goaz.","We are going to the restaurant."],["say","Nora zoaz?","Where are you going?"]],
   },
   {
     id:"l80_cases",
-    num:18,
-    title:"To, From and In",
+    num:17,
+    title:"To, From, and In",
     titleEu:"Nora eta nondik",
     emoji:"\uD83E\uDDED",
-    blurb:"Three endings that put a word in motion.",
-    intro:"You have been able to ask where something is since non dago. These are the other two: where it is going, and where it came from. In Basque all three are endings rather than separate words.",
-    grammar:{title:"The direction goes on the end",body:"English puts the small word in front: to the house, from the house, at the house. Basque puts it on the end. Etxe takes -ra for to, -tik for from and -an for at: etxera, etxetik, etxean. The question words take the same endings: non is where, nora is where to, and nondik is where from. After n the -tik is written -dik, as in nondik and hemendik. Hemen bends once: from here is hemendik, but to here is hona, not hemenera."},
+    blurb:"Three endings for to, from, and in.",
+    intro:"You have been able to ask where something is since non dago. These are the other two, where it is going and where it came from. In Basque all three are endings rather than separate words.",
+    grammar:{title:"The direction goes on the end",body:"English puts the small word in front, as in to the house, from the house, and at the house. Basque puts it on the end. Etxe takes -ra for to, -tik for from, and -an for at, giving etxera, etxetik, and etxean. The question words take the same endings, so non is where, nora is where to, and nondik is where from. After n the -tik is written -dik, as in nondik and hemendik. Hemen bends once. From here is hemendik, but to here is hona, not hemenera. Place names take the endings directly, as in Bilbon, Bilbora, and Bilbotik. After a consonant, in is -en and to is usually -era, as in Gasteizen and Gasteizera, while from stays -tik, as in Gasteiztik."},
     wordIds:["nora","nondik","etxera","etxean","hemendik","hona"],
-    tip:[["note","English puts the small word in front: to the house, from the house, at the house. Basque puts it on the end."],["forms",[["-ra","etxera","to the house"],["-tik","etxetik","from the house"],["-an","etxean","at the house"]]],["note","The question words take the same endings."],["forms",[["non","where"],["nora","where to"],["nondik","where from"]]],["note","After n the -tik is written -dik, as in nondik and hemendik."],["note","Hemen bends once: from here is hemendik, but to here is hona, not hemenera."]],
+    tip:[["note","English puts the small word in front, as in to the house, from the house, and at the house. Basque puts it on the end."],["forms",[["-ra","etxera","to the house"],["-tik","etxetik","from the house"],["-an","etxean","at the house"]]],["note","The question words take the same endings."],["forms",[["non","where"],["nora","where to"],["nondik","where from"]]],["note","After n the -tik is written -dik, as in nondik and hemendik."],["note","Hemen bends once. From here is hemendik, but to here is hona, not hemenera."],["note","Place names take the endings directly, as in Bilbon, Bilbora, and Bilbotik. After a consonant, in is -en and to is usually -era, as in Gasteizen and Gasteizera, while from stays -tik, as in Gasteiztik."]],
   },
   {
     id:"l77_ergative",
-    num:19,
+    num:18,
     title:"Who Did It",
     titleEu:"Nork?",
     emoji:"\uD83D\uDE4B",
     blurb:"The -k that marks the one doing something.",
-    intro:"Until now ni has always been ni. English changes its pronoun when something is done to you: I becomes me. Basque changes its pronoun too, but it marks the one doing something.",
-    grammar:{title:"The one doing it takes a -k",body:"When someone does something to something, the doer takes a -k. Ni becomes nik, zu becomes zuk, gu becomes guk, and hura becomes hark. Zuek and haiek stay as they are. With izan and egon nothing is on the receiving end, so the pronoun stays bare: ni naiz, but nik ogia jan dut, I have eaten the bread. Dut is the verb that goes with nik. English marks the receiver, which is why I becomes me. Basque marks the doer and leaves the receiver alone, so ogia is the same ogia you learned with the food."},
+    intro:"Until now ni has always been ni. English changes its pronoun when something is done to you, so I becomes me. Basque changes its pronoun too, but it marks the one doing something.",
+    grammar:{title:"The one doing it takes a -k",body:"When someone does something to something, the doer takes a -k. Ni becomes nik, zu becomes zuk, gu becomes guk, hura becomes hark, and hi becomes hik. Zuek and haiek stay as they are. Names take it too, as in Anek ogia jan du, and after a consonant it is -ek, as in Mikelek. With izan and egon nothing is on the receiving end, so the pronoun stays bare. Ni naiz keeps ni, while nik ogia jan dut, I have eaten the bread, takes the -k. Ni etxera noa keeps the bare ni too, because going does nothing to anything. Dut is the verb that goes with nik. English marks the receiver, which is why I becomes me. Basque marks the doer and leaves the receiver alone, so ogia is the same ogia you learned with the food."},
     wordIds:["nik","zuk","hark","guk","dut"],
-    tip:[["note","When someone does something to something, the doer takes a -k."],["forms",[["ni","becomes nik"],["zu","becomes zuk"],["gu","becomes guk"],["hura","becomes hark"]]],["note","Zuek and haiek stay as they are."],["note","With izan and egon nothing is on the receiving end, so the pronoun stays bare."],["pair",["ni naiz","I am"],["nik ogia jan dut","I have eaten the bread"]],["note","Dut is the verb that goes with nik."],["note","English marks the receiver, which is why I becomes me. Basque marks the doer and leaves the receiver alone, so ogia is the same ogia you learned with the food."]],
+    tip:[["note","When someone does something to something, the doer takes a -k."],["forms",[["ni","becomes nik"],["zu","becomes zuk"],["gu","becomes guk"],["hura","becomes hark"],["hi","becomes hik"]]],["note","Zuek and haiek stay as they are."],["note","Names take it too, as in Anek ogia jan du. After a consonant it is -ek, as in Mikelek."],["note","With izan and egon nothing is on the receiving end, so the pronoun stays bare."],["pair",["ni naiz","I am"],["nik ogia jan dut","I have eaten the bread"]],["note","Ni etxera noa keeps the bare ni too, because going does nothing to anything."],["note","Dut is the verb that goes with nik."],["note","English marks the receiver, which is why I becomes me. Basque marks the doer and leaves the receiver alone, so ogia is the same ogia you learned with the food."]],
   },
   {
     id:"l78_ukan",
-    num:20,
+    num:19,
     title:"I Have It",
     titleEu:"Dut, duzu, du",
     emoji:"\uD83E\uDD32",
     blurb:"The other five forms of to have, and the endings that make them.",
-    intro:"You can already say what you did, with dut. Here are the forms for the other five persons. They are built the same way: du, plus a small ending for who has it.",
-    grammar:{title:"One shape, six endings",body:"All six start with du. Dut, I have it, is du plus -t. Duzu, you have it, is du plus -zu. Du, he, she or it has it, takes no ending. Dugu is we have it, duzue is you all have it, and dute is they have it. Set the endings beside the pronouns and the match shows: -zu from zu, -gu from gu, -zue from zuek. All six are for one thing. Several things take a different set."},
+    intro:"You can already say what you did, with dut. Here are the forms for the other five persons. They are built the same way, du plus a small ending for who has it.",
+    grammar:{title:"One shape, five endings",body:"All six start with du. Dut, I have it, is du plus -t. Duzu, you have it, is du plus -zu. Du, he, she, or it has it, takes no ending. Dugu is we have it, duzue is you all have it, and dute is they have it. Set the endings beside the pronouns and they match. The -zu comes from zu, the -gu from gu, and the -zue from zuek. All six are for one thing. Several things take a different set, such as dituzu, you have them, which comes with the question about your age."},
     wordIds:["duzu","du","dugu","duzue","dute"],
-    tip:[["note","All six start with du."],["forms",[["nik","dut","I have it"],["zuk","duzu","you have it"],["hark","du","he, she or it has it"],["guk","dugu","we have it"],["zuek","duzue","you all have it"],["haiek","dute","they have it"]]],["note","Dut is du plus -t, and duzu is du plus -zu. Du takes no ending."],["note","Set the endings beside the pronouns and the match shows: -zu from zu, -gu from gu, -zue from zuek."],["note","All six are for one thing. Several things take a different set."]],
+    tip:[["note","All six start with du."],["forms",[["nik","dut","I have it"],["zuk","duzu","you have it"],["hark","du","he, she, or it has it"],["guk","dugu","we have it"],["zuek","duzue","you all have it"],["haiek","dute","they have it"]]],["note","Dut is du plus -t, and duzu is du plus -zu. Du takes no ending."],["note","Set the endings beside the pronouns and they match. The -zu comes from zu, the -gu from gu, and the -zue from zuek."],["note","All six are for one thing. Several things take a different set, such as dituzu, you have them, which comes with the question about your age."]],
   },
   {
     id:"l87_want",
-    num:21,
+    num:20,
     title:"I Want, I Like",
     titleEu:"Nahi dut",
     emoji:"👍",
     blurb:"I want it, I like it, and how each is built.",
-    intro:"Two of the most useful things to say: nahi dut is I want, and gustatzen zait is I like it. Atsegin dut is a second, more formal way to say I like it.",
-    grammar:{title:"Want takes dut, like does not",body:"Nahi dut is nahi, want, plus the dut you know: kafe bat nahi dut is I want a coffee. For you it is nahi duzu. Gustatzen zait works the other way round. It is literally it is pleasing to me, so the thing you like is the subject: kafea gustatzen zait is I like coffee. For more than one thing the verb becomes zaizkit: sagarrak gustatzen zaizkit is I like apples. Atsegin dut says the same with dut, and is more formal."},
+    intro:"Nahi dut is I want, and gustatzen zait is I like it. Atsegin dut is another way to say I like it, built with dut like nahi dut.",
+    grammar:{title:"Want takes dut, like does not",body:"Nahi dut is nahi, want, plus the dut you know, so kafe bat nahi dut is I want a coffee. For you it is nahi duzu. Gustatzen zait works the other way round. It is literally it is pleasing to me, so the thing you like is the subject, and kafea gustatzen zait is I like coffee. So it is never nik. If you add a pronoun, it is niri, to me, as in niri kafea gustatzen zait. For you it is gustatzen zaizu, and gustatzen zaizu? asks do you like it. For more than one thing the verb becomes zaizkit, so sagarrak gustatzen zaizkit is I like apples. Atsegin dut says the same with dut."},
     wordIds:["nahi","gustatzen_zait","atsegin"],
-    tip:[["say","Kafe bat nahi dut.","I want a coffee.","Nahi dut is nahi, want, plus the dut you know. For you it is nahi duzu."],["say","Kafea gustatzen zait.","I like coffee.","Gustatzen zait works the other way round. It is literally it is pleasing to me, so the thing you like is the subject."],["say","Sagarrak gustatzen zaizkit.","I like apples.","For more than one thing the verb becomes zaizkit."],["note","Atsegin dut says the same with dut, and is more formal."]],
-  },
-  {
-    id:"l8_body",
-    num:22,
-    title:"The Body",
-    titleEu:"Gorputza",
-    emoji:"\uD83D\uDC4B",
-    blurb:"Name the parts of the body.",
-    intro:"Ten parts of the body, from the head to the foot. Each is shown with its -a, so begia is the eye and eskua is the hand. Hanka is the leg, and loosely the foot as well. Oina is the foot itself.",
-    grammar:{title:"Saying where it hurts",body:"Here is a pattern worth learning: buruko mina dut, my head hurts. It is buru, head, plus -ko, of, then mina, pain, and dut, I have. Change the body part and it still works: begiko mina dut, oineko mina dut. Hanka is the one word here whose -a belongs to the word itself, so hanka is both leg and the leg."},
-    wordIds:["burua","begia","ahoa","sudurra","belarria","eskua","besoa","hanka","oina","bihotza"],
-    tip:[["say","Buruko mina dut.","My head hurts.","Here is a pattern worth learning."],["note","It is buru, head, plus -ko, of, then mina, pain, and dut, I have."],["note","Change the body part and it still works."],["pair",["begiko mina dut","my eye hurts"],["oineko mina dut","my foot hurts"]],["note","Hanka is the one word here whose -a belongs to the word itself, so hanka is both leg and the leg."]],
-  },
-  {
-    id:"l9_nature",
-    num:23,
-    title:"The Natural World",
-    titleEu:"Natura",
-    emoji:"\uD83C\uDFD4\uFE0F",
-    blurb:"Mountains, sea, sun, and rain.",
-    intro:"Mountain, sea and river. Sun, rain, snow and wind. A tree, a flower and a bird. The Basque Country, and Bilbo most of all, is famous for rain.",
-    grammar:{title:"Talking about weather",body:"Basque says the weather makes rain. Euria egiten du is it is raining, literally it makes rain. Snow works the same way: elurra egiten du is it is snowing. Mendia, mountain, is inside many surnames and place names: Mendizabal is broad mountain."},
-    wordIds:["mendia","itsasoa","ibaia","eguzkia","euria","elurra","haizea","zuhaitza","lorea","txoria"],
-    tip:[["note","Basque says the weather makes rain."],["say","Euria egiten du.","It is raining.","Literally it makes rain."],["say","Elurra egiten du.","It is snowing.","Snow works the same way."],["note","Mendia, mountain, is inside many surnames and place names: Mendizabal is broad mountain."]],
-  },
-  {
-    id:"l10_emotions",
-    num:24,
-    title:"Feelings",
-    titleEu:"Sentimenduak",
-    emoji:"\u2764\uFE0F",
-    blurb:"Say how you feel.",
-    intro:"Four feelings: poza is joy, tristura is sadness, beldurra is fear and haserrea is anger. With them come the words for being happy, sad, hungry, thirsty, tired and sick. Each kind takes one of the three verbs you already have.",
-    grammar:{title:"Have a feeling, be in a state",body:"A feeling named as a thing takes have: beldurra dut is I am afraid, literally I have fear. A state takes egon: pozik nago is I am happy, and nekatuta nago is I am tired. The -ik on pozik and gaixorik marks a state, and so does the -ta on nekatuta. Hunger and thirst go with izan: gose naiz is I am hungry, and egarri naiz is I am thirsty."},
-    wordIds:["poza","tristura","beldurra","haserrea","pozik","triste","gosea","egarria","nekatuta","gaixorik"],
-    tip:[["say","Beldurra dut.","I am afraid.","A feeling named as a thing takes have. Literally I have fear."],["note","A state takes egon."],["pair",["pozik nago","I am happy"],["nekatuta nago","I am tired"]],["note","The -ik on pozik and gaixorik marks a state, and so does the -ta on nekatuta."],["note","Hunger and thirst go with izan."],["pair",["gose naiz","I am hungry"],["egarri naiz","I am thirsty"]]],
-  },
-  {
-    id:"l11_describing",
-    num:25,
-    title:"Describing Things",
-    titleEu:"Nolakoa da?",
-    emoji:"\uD83D\uDD0D",
-    blurb:"Big, small, good, bad, and more.",
-    intro:"Describing words, mostly in pairs: handia and txikia, big and small. Ona and txarra, good and bad. Zaharra is old, berria is new and gaztea is young. Ederra is beautiful. Two more come along: gehiago, more, and zuzen, straight ahead.",
-    grammar:{title:"Adjectives come after",body:"The describing word follows the noun, as the color did: etxe handia is the big house. To compare, add -ago: handiago is bigger. Gehiago, more, is built the same way, from gehi plus -ago. Ona is the exception: better is hobea, and best is onena. Berria also means news, so zer berri? asks what is new."},
-    wordIds:["handia","txikia","ona","txarra","zaharra","berria","ederra","gaztea","gehiago","zuzen"],
-    tip:[["say","etxe handia","the big house","The describing word follows the noun, as the color did."],["build",[["handi","big"],["-ago",""]],"handiago","bigger"],["note","To compare, add -ago. Gehiago, more, is built the same way, from gehi plus -ago."],["warn","Ona is the exception: better is hobea, and best is onena."],["say","Zer berri?","What is new?","Berria also means news."]],
-  },
-  {
-    id:"l12_months",
-    num:26,
-    title:"Months of the Year",
-    titleEu:"Urteko hilabeteak",
-    emoji:"\uD83D\uDCC5",
-    blurb:"January through December.",
-    intro:"The twelve months. Five names come from Latin: martxoa, apirila, maiatza, abuztua and abendua. The rest are Basque, and several name the season's work or weather, like uztaila, July, from uzta, the harvest.",
-    grammar:{title:"Hil, and saying in a month",body:"Hil means month, and it closes three of the names. Urtarrila is urte, year, plus hil. Otsaila is otso, wolf, plus hil. Iraila is ira, fern, plus hil. These are the usual explanations. To say in a month, the name ends in -an or -ean: martxoan is in March, and urtarrilean is in January."},
-    wordIds:["urtarrila","otsaila","martxoa","apirila","maiatza","ekaina","uztaila","abuztua","iraila","urria","azaroa","abendua"],
-    tip:[["note","Hil means month, and it closes three of the names."],["build",[["urte","year"],["hil","month"]],"urtarrila","January"],["build",[["otso","wolf"],["hil","month"]],"otsaila","February"],["build",[["ira","fern"],["hil","month"]],"iraila","September"],["note","These are the usual explanations."],["note","To say in a month, the name ends in -an or -ean."],["pair",["martxoan","in March"],["urtarrilean","in January"]]],
-  },
-  {
-    id:"l13_jobs",
-    num:27,
-    title:"Jobs and Work",
-    titleEu:"Lanbideak",
-    emoji:"\uD83D\uDCBC",
-    blurb:"Talk about what people do.",
-    intro:"Seven jobs, with the words for work, the workplace and the boss. To say what you do, use izan: medikua naiz is I am a doctor.",
-    grammar:{title:"Saying your job",body:"In medikua naiz the job keeps its -a, where English says a. To work is lan egin: lantegian lan egiten dut is I work in the factory. The ending -ari names a person by what they do: sukaldaria, cook, is sukalde, kitchen, plus -ari. Lantegia is lan plus tegi, place: a workplace."},
-    wordIds:["lana","lantegia","nagusia","medikua","erizaina","sukaldaria","abokatu","idazkaria","nekazaria","arkitektoa"],
-    tip:[["say","Medikua naiz.","I am a doctor.","The job keeps its -a, where English says a."],["say","Lantegian lan egiten dut.","I work in the factory.","To work is lan egin."],["note","The ending -ari names a person by what they do."],["build",[["sukalde","kitchen"],["-ari",""]],"sukaldaria","cook"],["build",[["lan","work"],["tegi","place"]],"lantegia","a workplace"]],
-  },
-  {
-    id:"l14_culture",
-    num:28,
-    title:"Language and Culture",
-    titleEu:"Hizkuntza eta kultura",
-    emoji:"\uD83D\uDCD6",
-    blurb:"Books, sports, and the Basque language.",
-    intro:"Euskara is the language and Euskal Herria is the country. Around them come the flag, books and the library, film, sports, football and song.",
-    grammar:{title:"Named for the language",body:"Euskalduna is a Basque speaker, literally one who has Basque. Anyone who speaks it is euskaldun. Euskal Herria is literally the country of Basque, the language, and it covers seven provinces across Spain and France. Liburutegia, library, is liburu plus tegi, place: the same tegi as in lantegia."},
-    wordIds:["euskara","euskalduna","euskal_herria","ikurrina","liburua","liburutegia","zinema","kirolak","futbola","abestia"],
-    tip:[["note","Euskalduna is a Basque speaker, literally one who has Basque. Anyone who speaks it is euskaldun."],["note","Euskal Herria is literally the country of Basque, the language, and it covers seven provinces across Spain and France."],["build",[["liburu","book"],["tegi","place"]],"liburutegia","library"],["note","The same tegi as in lantegia."]],
-  },
-  {
-    id:"l15_morefood",
-    num:29,
-    title:"Food and Drink II",
-    titleEu:"Janaria eta edaria II",
-    emoji:"\uD83C\uDF77",
-    blurb:"Drinks, meals, and Basque specialties.",
-    intro:"Three drinks, three meals with their verbs, and a few things to eat: the pintxo, chicken, egg and milk. Bazkaria, lunch, is the main meal, and many restaurants serve an eguneko menua, a set lunch menu.",
-    grammar:{title:"Wine inside, and a verb for each meal",body:"Ardoa is wine, and it sits inside the other two drinks. Sagardoa, cider, is sagar, apple, plus ardoa. Garagardoa, beer, is garagar, barley, plus ardoa. Each meal has its verb: gosaria and gosaldu, bazkaria and bazkaldu, afaria and afaldu. Gosaria starts from gose, the hunger you already know."},
-    wordIds:["ardoa","sagardoa","garagardoa","pintxoa","gosaria","bazkaria","afaria","gosaldu","bazkaldu","afaldu","oilaskoa","arrautza","esnea","menua"],
-    tip:[["note","Ardoa is wine, and it sits inside the other two drinks."],["build",[["sagar","apple"],["ardoa","wine"]],"sagardoa","cider"],["build",[["garagar","barley"],["ardoa","wine"]],"garagardoa","beer"],["note","Each meal has its verb."],["forms",[["breakfast","gosaria","gosaldu"],["lunch","bazkaria","bazkaldu"],["dinner","afaria","afaldu"]]],["note","Gosaria starts from gose, the hunger you already know."]],
+    tip:[["say","Kafe bat nahi dut.","I want a coffee.","Nahi dut is nahi, want, plus the dut you know. For you it is nahi duzu."],["say","Kafea gustatzen zait.","I like coffee.","Gustatzen zait works the other way round. It is literally it is pleasing to me, so the thing you like is the subject."],["note","So it is never nik. If you add a pronoun, it is niri, to me, as in niri kafea gustatzen zait."],["note","For you it is gustatzen zaizu. Gustatzen zaizu? asks do you like it."],["say","Sagarrak gustatzen zaizkit.","I like apples.","For more than one thing the verb becomes zaizkit."],["note","Atsegin dut says the same with dut."]],
   },
   {
     id:"l16_conversation",
-    num:30,
+    num:21,
     title:"Making Conversation",
     titleEu:"Solasean",
     emoji:"\uD83D\uDCAC",
     blurb:"Question words and useful phrases.",
-    intro:"Four question words: zer is what, nor is who, nola is how, and zenbat is how many or how much. With them come zer moduz, how are you, and its answer ondo. Then three things to say when you are lost: I do not understand, slowly, and help.",
-    grammar:{title:"The question words",body:"The question word sits right before the verb: nor da hori is who is that, and zer nahi duzu is what do you want. Nola duzu izena asks your name, literally how do you have your name. Zenbat da asks the price. When it goes too fast, say ez dut ulertzen, I do not understand, and poliki hitz egin mesedez, please speak slowly."},
+    intro:"Four question words. Zer is what, nor is who, nola is how, and zenbat is how many or how much. With them come zer moduz, how are you, and its answer ondo. Then three things to say when you are lost, I do not understand, slowly, and help.",
+    grammar:{title:"The question words",body:"The question word sits right before the verb, so nor da hori is who is that, and zer nahi duzu is what do you want. Nola duzu izena asks your name, literally how do you have the name. Zenbat da asks the price. When it goes too fast, say ez dut ulertzen, I do not understand, and poliki hitz egin, mesedez, please speak slowly."},
     wordIds:["zer_moduz","ondo","nola","zer","nor","zenbat","hitz_egin","ez_dut_ulertzen","poliki","laguntza"],
-    tip:[["note","The question word sits right before the verb."],["pair",["Nor da hori?","Who is that?"],["Zer nahi duzu?","What do you want?"]],["say","Nola duzu izena?","What is your name?","Literally how do you have your name."],["say","Zenbat da?","How much is it?","Zenbat da asks the price."],["say","Ez dut ulertzen.","I do not understand.","Say it when it goes too fast."],["say","Poliki hitz egin mesedez.","Please speak slowly."]],
+    tip:[["note","The question word sits right before the verb."],["pair",["Nor da hori?","Who is that?"],["Zer nahi duzu?","What do you want?"]],["say","Nola duzu izena?","What is your name?","Literally how do you have the name."],["say","Zenbat da?","How much is it?","Zenbat da asks the price."],["say","Ez dut ulertzen.","I do not understand.","Say it when it goes too fast."],["say","Poliki hitz egin, mesedez.","Please speak slowly."]],
+  },
+  {
+    id:"l04_meeting",
+    num:22,
+    title:"Meeting Someone",
+    titleEu:"Norbait ezagutzen",
+    emoji:"\uD83E\uDD17",
+    blurb:"The first questions and their answers.",
+    intro:"Here are three questions for a first conversation, where you are from, how old you are, and whether you speak English. With them come nice to meet you, a little, again, and I know.",
+    grammar:{title:"How the answers are built",body:"Zenbat urte dituzu is literally how many years do you have, because Basque uses have, not be, for age. The answer keeps that shape, so hogei urte ditut is I am twenty. Nongoa zara asks where you are from, and you answer by putting -koa on the place name, so Bilbokoa naiz is I am from Bilbao. After n or l it is usually -goa, as in Irungoa naiz. Pixka bat, a little, is the modest answer to ingelesez hitz egiten duzu."},
+    wordIds:["pozten_nau","nongoa","zenbat_urte","ingelesez","pixka_bat","berriz","badakit"],
+    tip:[["say","Zenbat urte dituzu?","How old are you?","Literally how many years do you have, because Basque uses have, not be, for age."],["say","Hogei urte ditut.","I am twenty.","The answer keeps that shape."],["say","Bilbokoa naiz.","I am from Bilbao.","Nongoa zara asks where you are from. You answer by putting -koa on the place name. After n or l it is usually -goa, as in Irungoa naiz."],["note","Pixka bat, a little, is the modest answer to ingelesez hitz egiten duzu."]],
+  },
+  {
+    id:"l05_reading",
+    num:23,
+    title:"Reading, Writing, and Listening",
+    titleEu:"Irakurri eta idatzi",
+    emoji:"\uD83D\uDCDA",
+    blurb:"Four everyday verbs, the people who do them, and one very useful noun.",
+    intro:"Four everyday verbs, to read, to write, to listen, and to look. Three of them also give you the person who does it. The noun here is hitza, word, which sits inside two common phrases.",
+    grammar:{title:"-le, the one who does it",body:"Add -le to a verb and you get the person who does it. Each verb drops its ending first, giving irakur-, entzu-, and idaz-. Irakurri gives irakurlea, a reader. Entzun gives entzulea, a listener. Idatzi gives idazlea, a writer. Hitza is a word. Hitza eman, to give your word, is to promise. Hitz egin, literally to make word, means to speak."},
+    wordIds:["irakurri","idatzi","entzun","begiratu","hitza","irakurlea","idazlea","entzulea"],
+    tip:[["note","Add -le to a verb and you get the person who does it."],["build",[["irakurri","to read"],["-le",""]],"irakurlea","a reader"],["build",[["entzun","to listen"],["-le",""]],"entzulea","a listener"],["build",[["idatzi","to write"],["-le",""]],"idazlea","a writer"],["note","Each verb drops its ending first, giving irakur-, entzu-, and idaz-."],["say","hitza eman","to promise","Literally to give your word."],["say","hitz egin","to speak","Literally to make word."]],
+  },
+  {
+    id:"l8_body",
+    num:24,
+    title:"The Body",
+    titleEu:"Gorputza",
+    emoji:"💪",
+    blurb:"Ten parts of the body, from the head to the foot.",
+    intro:"Ten parts of the body, from the head to the foot. Each is shown with its -a, so begia is the eye and eskua is the hand. Hanka is the leg, and loosely the foot as well. Oina is the foot itself.",
+    grammar:{title:"Saying where it hurts",body:"Buruko mina dut is my head hurts. It is buru, head, plus -ko, of, then mina, pain, and dut, I have. Change the body part and it still works, as in begiko mina dut and oineko mina dut. After a consonant it is -eko, as in oineko. Hanka is the one word here whose -a belongs to the word itself, so hanka is both leg and the leg."},
+    wordIds:["burua","begia","ahoa","sudurra","belarria","eskua","besoa","hanka","oina","bihotza"],
+    tip:[["say","Buruko mina dut.","My head hurts."],["note","It is buru, head, plus -ko, of, then mina, pain, and dut, I have."],["note","Change the body part and it still works."],["pair",["begiko mina dut","my eye hurts"],["oineko mina dut","my foot hurts"]],["note","After a consonant it is -eko, as in oineko."],["note","Hanka is the one word here whose -a belongs to the word itself, so hanka is both leg and the leg."]],
+  },
+  {
+    id:"l9_nature",
+    num:25,
+    title:"The Natural World",
+    titleEu:"Natura",
+    emoji:"\uD83C\uDFD4\uFE0F",
+    blurb:"Mountains, sea, sun, and rain.",
+    intro:"Mountain, sea, and river. Sun, rain, snow, and wind. A tree, a flower, and a bird. The Basque coast is one of the rainiest parts of Spain. Its fine drizzle is zirimiri, a word Spanish borrowed as sirimiri or chirimiri.",
+    grammar:{title:"Talking about weather",body:"Basque says the weather makes rain. Euria egiten du is it is raining, literally it makes rain. Snow works the same way, so elurra egiten du is it is snowing, and so does drizzle, in zirimiria egiten du. Mendia, mountain, is inside many surnames and place names. Mendizabal is broad mountain."},
+    wordIds:["mendia","itsasoa","ibaia","eguzkia","euria","zirimiria","elurra","haizea","zuhaitza","lorea","txoria"],
+    tip:[["note","Basque says the weather makes rain."],["say","Euria egiten du.","It is raining.","Literally it makes rain."],["say","Elurra egiten du.","It is snowing.","Snow works the same way."],["say","Zirimiria egiten du.","It is drizzling.","So does drizzle."],["note","Mendia, mountain, is inside many surnames and place names. Mendizabal is broad mountain."]],
+  },
+  {
+    id:"l10_emotions",
+    num:26,
+    title:"Feelings",
+    titleEu:"Sentimenduak",
+    emoji:"\u2764\uFE0F",
+    blurb:"Four feelings, and the words for happy, sad, hungry, and tired.",
+    intro:"Four feelings. Poza is joy, tristura is sadness, beldurra is fear, and haserrea is anger. With them come the words for being happy, sad, hungry, thirsty, tired, and sick. Each kind takes one of the three verbs you already have.",
+    grammar:{title:"Beldurra dut, pozik nago, gose naiz",body:"Beldurra dut, I am afraid, is literally I have fear. Most feelings are said with egon instead, as in pozik nago, triste nago, and haserre nago. A state takes egon, so pozik nago is I am happy, and nekatuta nago is I am tired. The -ik on pozik and gaixorik marks a state, and so does the -ta on nekatuta. Hunger and thirst go with izan, so gose naiz is I am hungry, and egarri naiz is I am thirsty."},
+    wordIds:["poza","tristura","beldurra","haserrea","pozik","triste","gosea","egarria","nekatuta","gaixorik"],
+    tip:[["say","Beldurra dut.","I am afraid.","Literally I have fear. Most feelings are said with egon instead, as in pozik nago, triste nago, and haserre nago."],["note","A state takes egon."],["pair",["pozik nago","I am happy"],["nekatuta nago","I am tired"]],["note","The -ik on pozik and gaixorik marks a state, and so does the -ta on nekatuta."],["note","Hunger and thirst go with izan."],["pair",["gose naiz","I am hungry"],["egarri naiz","I am thirsty"]]],
+  },
+  {
+    id:"l11_describing",
+    num:27,
+    title:"Describing Things",
+    titleEu:"Nolakoa da?",
+    emoji:"\uD83D\uDD0D",
+    blurb:"Big, small, good, bad, and more.",
+    intro:"Describing words, mostly in pairs. Handia and txikia, big and small. Ona and txarra, good and bad. Zaharra is old, berria is new, and gaztea is young. Ederra is beautiful. Two more come along, gehiago, more, and zuzen, straight ahead.",
+    grammar:{title:"Adjectives come after",body:"The describing word follows the noun, as the color did, so etxe handia is the big house. To compare, add -ago, so handiago is bigger. Gehiago, more, is built the same way, from gehi plus -ago. Ona is the exception. Better is hobea, not onago. Best is regular, onena, like handiena, biggest. Berria also means news, so zer berri? asks what is new."},
+    wordIds:["handia","txikia","ona","txarra","zaharra","berria","ederra","gaztea","gehiago","zuzen"],
+    tip:[["say","etxe handia","the big house","The describing word follows the noun, as the color did."],["build",[["handi","big"],["-ago","-er"]],"handiago","bigger"],["note","To compare, add -ago. Gehiago, more, is built the same way, from gehi plus -ago."],["warn","Ona is the exception. Better is hobea, not onago. Best is regular, onena, like handiena, biggest."],["say","Zer berri?","What is new?","Berria also means news."]],
+  },
+  {
+    id:"l12_months",
+    num:28,
+    title:"Months of the Year",
+    titleEu:"Urteko hilabeteak",
+    emoji:"\uD83D\uDCC5",
+    blurb:"January through December.",
+    intro:"The twelve months. Five names come from Latin, martxoa, apirila, maiatza, abuztua, and abendua. The rest are Basque, and several name the season's work or weather, like uztaila, July, from uzta, the harvest.",
+    grammar:{title:"Hil, and saying in a month",body:"Hil means month, and it closes four of the names, urtarrila, otsaila, uztaila, and iraila. Urtarrila is urte, year, plus hil. Otsaila is otso, wolf, plus hil. Uztaila is uzta, harvest, plus hil. Iraila is ira, fern, plus hil. These are the usual explanations. To say in a month, the name ends in -an or -ean, so martxoan is in March, and urtarrilean is in January."},
+    wordIds:["urtarrila","otsaila","martxoa","apirila","maiatza","ekaina","uztaila","abuztua","iraila","urria","azaroa","abendua"],
+    tip:[["note","Hil means month, and it closes four of the names, urtarrila, otsaila, uztaila, and iraila."],["build",[["urte","year"],["hil","month"]],"urtarrila","January"],["build",[["otso","wolf"],["hil","month"]],"otsaila","February"],["build",[["uzta","harvest"],["hil","month"]],"uztaila","July"],["build",[["ira","fern"],["hil","month"]],"iraila","September"],["note","These are the usual explanations."],["note","To say in a month, the name ends in -an or -ean."],["pair",["martxoan","in March"],["urtarrilean","in January"]]],
+  },
+  {
+    id:"l13_jobs",
+    num:29,
+    title:"Jobs and Work",
+    titleEu:"Lanbideak",
+    emoji:"\uD83D\uDCBC",
+    blurb:"Seven jobs, and the words for work, the workplace, and the boss.",
+    intro:"Seven jobs, with the words for work, the workplace, and the boss. To say what you do, use izan, so medikua naiz is I am a doctor.",
+    grammar:{title:"Saying your job",body:"In medikua naiz the job keeps its -a, where English says a. To work is lan egin, so lantegian lan egiten dut is I work in the factory. The ending -ari names a person by what they do. Sukaldaria, cook, is sukalde, kitchen, plus -ari, and the e at the end of sukalde drops before -ari. Lantegia, a workplace, is lan plus tegi, place."},
+    wordIds:["lana","lantegia","nagusia","medikua","erizaina","sukaldaria","abokatu","idazkaria","nekazaria","arkitektoa"],
+    tip:[["say","Medikua naiz.","I am a doctor.","The job keeps its -a, where English says a."],["say","Lantegian lan egiten dut.","I work in the factory.","To work is lan egin."],["note","The ending -ari names a person by what they do."],["build",[["sukalde","kitchen"],["-ari","one who does"]],"sukaldaria","cook"],["note","The e at the end of sukalde drops before -ari."],["build",[["lan","work"],["tegi","place"]],"lantegia","a workplace"]],
+  },
+  {
+    id:"l14_culture",
+    num:30,
+    title:"Language and Culture",
+    titleEu:"Hizkuntza eta kultura",
+    emoji:"\uD83D\uDCD6",
+    blurb:"Books, sports, and the Basque language.",
+    intro:"Euskara is the language and Euskal Herria is the country. Around them come the flag, books, the library, film, sports, football, and song.",
+    grammar:{title:"Named for the language",body:"Euskalduna is a Basque speaker, literally one who has Basque. Anyone who speaks it is euskaldun. Someone who learns it as an adult is an euskaldun berria, a new Basque speaker. Euskal Herria is literally the country of Basque, the language, and it covers seven provinces across Spain and France. Liburutegia, library, is liburu plus tegi, place, the same tegi as in lantegia."},
+    wordIds:["euskara","euskalduna","euskal_herria","ikurrina","liburua","liburutegia","zinema","kirolak","futbola","abestia"],
+    tip:[["note","Euskalduna is a Basque speaker, literally one who has Basque. Anyone who speaks it is euskaldun. Someone who learns it as an adult is an euskaldun berria, a new Basque speaker."],["note","Euskal Herria is literally the country of Basque, the language, and it covers seven provinces across Spain and France."],["build",[["liburu","book"],["tegi","place"]],"liburutegia","library"],["note","The same tegi as in lantegia."]],
+  },
+  {
+    id:"l15_morefood",
+    num:31,
+    title:"More Food and Drink",
+    titleEu:"Janari eta edari gehiago",
+    emoji:"\uD83C\uDF77",
+    blurb:"Drinks, meals, and Basque specialties.",
+    intro:"Three drinks and three meals with their verbs come first. Then the pintxo, chicken, eggs, and milk. Bazkaria, lunch, is the main meal, and many restaurants serve an eguneko menua, a set lunch menu.",
+    grammar:{title:"Wine inside, and a verb for each meal",body:"Ardoa is wine, and it sits inside the other two drinks. Sagardoa, cider, is sagar, apple, plus ardoa. Garagardoa, beer, is garagar, barley, plus ardoa. Where the two ar sounds meet, they merge into one. Each meal has its verb, gosaria and gosaldu, bazkaria and bazkaldu, and afaria and afaldu. Gosaria starts from gose, the hunger you already know."},
+    wordIds:["ardoa","sagardoa","garagardoa","pintxoa","gosaria","bazkaria","afaria","gosaldu","bazkaldu","afaldu","oilaskoa","arrautza","esnea","menua"],
+    tip:[["note","Ardoa is wine, and it sits inside the other two drinks."],["build",[["sagar","apple"],["ardoa","wine"]],"sagardoa","cider"],["build",[["garagar","barley"],["ardoa","wine"]],"garagardoa","beer"],["note","Where the two ar sounds meet, they merge into one."],["note","Each meal has its verb."],["forms",[["breakfast","gosaria","gosaldu"],["lunch","bazkaria","bazkaldu"],["dinner","afaria","afaldu"]]],["note","Gosaria starts from gose, the hunger you already know."]],
   },
   {
     id:"l79_negation",
     pro:true,
-    num:31,
+    num:32,
     title:"Saying No",
     titleEu:"Ez",
     emoji:"\uD83D\uDE45",
     blurb:"The word for not, and what it does to the rest of the sentence.",
-    intro:"Basque has one word for not: ez. The word is easy. What it does to the order of the sentence is the lesson.",
-    grammar:{title:"Ez pulls the verb forward",body:"Ez goes in front of the verb. With izan and egon nothing else moves: ez naiz, ez nago. With dut, the verb comes forward to stand beside ez and the participle drops to the end: nik ogia jan dut becomes nik ez dut ogia jan. That is why ez dut ulertzen has the order it has. Badakit loses its ba- in the negative: ez dakit. On their own, ezer ez, nothing, and inor ez, nobody, are whole answers. Inside a sentence the verb keeps its own ez: ez dut ezer jan is I have eaten nothing."},
+    intro:"Basque has one word for not, ez. The word is easy. What it does to the order of the sentence is the lesson.",
+    grammar:{title:"Ez pulls the verb forward",body:"Ez goes in front of the verb, and the two move up ahead of the rest of the sentence, so medikua naiz becomes ez naiz medikua. With dut, ez and dut move up together and the participle stays at the end, so nik ogia jan dut becomes nik ez dut ogia jan. That is why ez dut ulertzen has the order it has. Badakit loses its ba- in the negative, so it is ez dakit. On their own, ezer ez, nothing, and inor ez, nobody, are whole answers. Inside a sentence the verb keeps its own ez, so ez dut ezer jan is I have eaten nothing."},
     wordIds:["ez_naiz","ez_da","ez_dut","ez_dakit","ezer_ez","inor_ez"],
-    tip:[["note","Ez goes in front of the verb. With izan and egon nothing else moves: ez naiz, ez nago."],["note","With dut, the verb comes forward to stand beside ez and the participle drops to the end."],["pair",["nik ogia jan dut","I have eaten the bread"],["nik ez dut ogia jan","I have not eaten the bread"]],["note","That is why ez dut ulertzen has the order it has."],["note","Badakit loses its ba- in the negative: ez dakit."],["pair",["ezer ez","nothing"],["inor ez","nobody"]],["note","On their own they are whole answers. Inside a sentence the verb keeps its own ez."],["say","Ez dut ezer jan.","I have eaten nothing."]],
+    tip:[["note","Ez goes in front of the verb, and the two move up ahead of the rest of the sentence."],["pair",["medikua naiz","I am a doctor"],["ez naiz medikua","I am not a doctor"]],["note","With dut, ez and dut move up together and the participle stays at the end."],["pair",["nik ogia jan dut","I have eaten the bread"],["nik ez dut ogia jan","I have not eaten the bread"]],["note","That is why ez dut ulertzen has the order it has."],["note","Badakit loses its ba- in the negative, so it is ez dakit."],["pair",["ezer ez","nothing"],["inor ez","nobody"]],["note","On their own they are whole answers. Inside a sentence the verb keeps its own ez."],["say","Ez dut ezer jan.","I have eaten nothing."]],
   },
   {
     id:"l17_tellingtime",
-    num:32,
+    num:33,
     title:"Telling Time",
     titleEu:"Zer ordu da?",
     emoji:"\u23F0",
     blurb:"The clock and bigger numbers.",
-    intro:"The clock, and the bigger numbers it needs: eleven, twelve, fifteen and twenty, then a hundred and a thousand. The Basque title of this lesson is the question itself: zer ordu da, what time is it.",
-    grammar:{title:"Hours and quarters",body:"Ordu bata da is it is one o'clock. From two on the hour is plural, and so is the verb: ordu biak dira is it is two o'clock. Quarter past adds eta laurdenak: ordu bata eta laurdenak dira. Quarter to adds laurden gutxi: hirurak laurden gutxi dira is it is quarter to three. Hamaika, eleven, also means countless: hamaika aldiz is countless times."},
-    wordIds:["hamaika","hamabi","hamabost","hogei","ehun","mila","minutua","ordu_bat","ordu_biak","eta_laurdena","laurden_gutxi"],
-    tip:[["say","Ordu bata da.","It is one o'clock."],["say","Ordu biak dira.","It is two o'clock.","From two on the hour is plural, and so is the verb."],["say","Ordu bata eta laurdenak dira.","It is quarter past one.","Quarter past adds eta laurdenak."],["say","Hirurak laurden gutxi dira.","It is quarter to three.","Quarter to adds laurden gutxi."],["say","hamaika aldiz","countless times","Hamaika, eleven, also means countless."]],
+    intro:"The clock, and the bigger numbers it needs. Eleven, twelve, fifteen, and twenty, then a hundred and a thousand. The Basque title of this lesson is the question itself, zer ordu da, what time is it.",
+    grammar:{title:"Hours, quarters, and half past",body:"Ordu bata da is it is one o'clock. From two on the hour is plural, and so is the verb, so ordu biak dira is it is two o'clock. Quarter past adds eta laurden, so ordu bata eta laurden da is it is quarter past one. Half past puts the plural on erdi only, so ordu bat eta erdiak dira is it is half past one. Quarter to adds laurden gutxi, so hirurak laurden gutxi dira is it is quarter to three. Hamaika, eleven, also means countless, so hamaika aldiz is countless times."},
+    wordIds:["hamaika","hamabi","hamabost","hogei","ehun","mila","minutua","ordu_bat","ordu_biak","eta_laurdena","eta_erdia","laurden_gutxi"],
+    tip:[["say","Ordu bata da.","It is one o'clock."],["say","Ordu biak dira.","It is two o'clock.","From two on the hour is plural, and so is the verb."],["say","Ordu bata eta laurden da.","It is quarter past one.","Quarter past adds eta laurden."],["say","Ordu bat eta erdiak dira.","It is half past one.","Half past puts the plural on erdi only."],["say","Hirurak laurden gutxi dira.","It is quarter to three.","Quarter to adds laurden gutxi."],["say","hamaika aldiz","countless times","Hamaika, eleven, also means countless."]],
   },
   {
     id:"l18_airport",
-    num:33,
+    num:34,
     title:"At the Airport",
     titleEu:"Aireportuan",
     emoji:"\u2708\uFE0F",
     blurb:"Travel, hotels, and finding your way.",
-    intro:"The airport, the plane, a place to stay and a room, a taxi and the restrooms. Open and closed are here too, and hor, the there that is near you.",
-    grammar:{title:"Asking, and reading the door",body:"Komunak, restrooms, is plural, so the question takes daude: komunak non daude is where are the restrooms. A door shows a state, with the same -ta as nekatuta: irekita dago is it is open, and itxita dago is it is closed. The x in taxia is a sh sound. Hor completes the set you began with hemen and han: hor dago is it is there, near you."},
-    wordIds:["aireportua","hegazkina","ostatua","gela","taxia","komunak","irekia","itxia","hor"],
-    tip:[["say","Komunak non daude?","Where are the restrooms?","Komunak, restrooms, is plural, so the question takes daude."],["note","A door shows a state, with the same -ta as nekatuta."],["pair",["irekita dago","it is open"],["itxita dago","it is closed"]],["note","The x in taxia is a sh sound."],["say","Hor dago.","It is there, near you.","Hor completes the set you began with hemen and han."]],
+    intro:"The airport, the plane, a place to stay, a room, a taxi, and the restrooms. Open and closed are here too.",
+    grammar:{title:"Asking, and reading the door",body:"Komunak, restrooms, is plural, so the question takes daude, and komunak non daude is where are the restrooms. A door shows a state, with the same -ta as nekatuta, so irekita dago is it is open, and itxita dago is it is closed. The x in taxia is a sh sound."},
+    wordIds:["aireportua","hegazkina","ostatua","gela","taxia","komunak","irekia","itxia"],
+    tip:[["say","Komunak non daude?","Where are the restrooms?","Komunak, restrooms, is plural, so the question takes daude."],["note","A door shows a state, with the same -ta as nekatuta."],["pair",["irekita dago","it is open"],["itxita dago","it is closed"]],["note","The x in taxia is a sh sound."]],
   },
   {
     id:"l19_town",
-    num:34,
+    num:35,
     title:"Around Town",
     titleEu:"Herrian",
     emoji:"\uD83C\uDFD8\uFE0F",
     blurb:"School, people, and the community.",
-    intro:"The places and people of a town: school and university, the neighborhood, the mayor and the police, people, friends, the community and the world.",
-    grammar:{title:"Community words",body:"Lagunartea is lagun, friend, plus arte, the space between: the space among friends. Laguna shares its root with lagundu, to help. Auzoa is the neighborhood, and auzolan is the work a neighborhood does together. Auzapeza, mayor, is auzo plus apez, priest. It is the northern word. In the south the word is alkatea."},
-    wordIds:["eskola","unibertsitatea","jendea","mundua","auzoa","lagunartea","auzapeza","laguna","komunitatea","polizia"],
-    tip:[["build",[["lagun","friend"],["arte","the space between"]],"lagunartea","the space among friends"],["note","Laguna shares its root with lagundu, to help."],["note","Auzoa is the neighborhood, and auzolan is the work a neighborhood does together."],["build",[["auzo","neighborhood"],["apez","priest"]],"auzapeza","mayor"],["pair",["auzapeza","the northern word"],["alkatea","the word in the south"]]],
+    intro:"The places and people of a town. School, university, the neighborhood, the mayor, the police, people, friends, the community, and the world.",
+    grammar:{title:"Community words",body:"Lagunartea is lagun, friend, plus arte, the space between, so it is the space among friends. Laguna shares its root with lagundu, to help. Auzoa is the neighborhood, and auzolan is the work a neighborhood does together. Auzapeza, mayor, is auzo plus apez, priest. It is the northern word. In the south the word is alkatea. Jendea, people, takes a singular verb, as in jendea pozik dago, where English says people are."},
+    wordIds:["eskola","unibertsitatea","jendea","mundua","auzoa","lagunartea","auzapeza","alkatea","laguna","komunitatea","polizia"],
+    tip:[["build",[["lagun","friend"],["arte","the space between"]],"lagunartea","the space among friends"],["note","Laguna shares its root with lagundu, to help."],["note","Auzoa is the neighborhood, and auzolan is the work a neighborhood does together."],["build",[["auzo","neighborhood"],["apez","priest"]],"auzapeza","mayor"],["pair",["auzapeza","the northern word"],["alkatea","the word in the south"]],["say","Jendea pozik dago.","The people are happy.","Jendea takes a singular verb where English says people are."]],
   },
   {
     id:"l75_errands",
-    num:35,
+    num:36,
     title:"Shops and Errands",
     titleEu:"Dendak eta tabernak",
     emoji:"🛒",
-    blurb:"The five places you actually stop at, and the light that stops you.",
-    intro:"These are the errands of a town: the market, the bakery, the butcher shop, the gas station, and the bar. The sixth word is the traffic light.",
-    grammar:{title:"The -tegi ending marks the place for something",body:"Okindegia, harategia, and gasolindegia all carry -tegi, the place for something, as in liburutegia. After n it is written -degi. Okindegia is okin, baker, plus -tegi. Harategia is haragi, meat, plus -tegi. A taberna is where you stand and eat."},
+    blurb:"Five places in town, and the traffic light.",
+    intro:"These are the errands of a town, the market, the bakery, the butcher shop, the gas station, and the bar. The sixth word is the traffic light.",
+    grammar:{title:"The -tegi ending marks the place for something",body:"Okindegia, harategia, and gasolindegia all carry -tegi, the place for something, as in liburutegia. After n it is written -degi. Okindegia is okin, baker, plus -tegi. Harategia is haragi, meat, plus -tegi, and the gi of haragi drops before it. A taberna is a bar, and in the Basque Country it is also where you eat pintxos."},
     wordIds:["merkatua","taberna","okindegia","harategia","semaforoa","gasolindegia"],
-    tip:[["note","Okindegia, harategia, and gasolindegia all carry -tegi, the place for something, as in liburutegia. After n it is written -degi."],["build",[["okin","baker"],["-tegi",""]],"okindegia","bakery"],["build",[["haragi","meat"],["-tegi",""]],"harategia","butcher shop"],["note","A taberna is where you stand and eat."]],
+    tip:[["note","Okindegia, harategia, and gasolindegia all carry -tegi, the place for something, as in liburutegia. After n it is written -degi."],["build",[["okin","baker"],["-tegi",""]],"okindegia","bakery"],["build",[["haragi","meat"],["-tegi",""]],"harategia","butcher shop"],["note","The gi of haragi drops before -tegi."],["note","A taberna is a bar, and in the Basque Country it is also where you eat pintxos."]],
   },
   {
     id:"l20_home",
-    num:36,
+    num:37,
     title:"At Home",
     titleEu:"Etxean",
     emoji:"\uD83C\uDFE0",
     blurb:"The rooms you live in, and what is in them.",
-    intro:"The rooms of a house and what is in them: table, chair, sofa, bed, window and door. Three of the rooms are built on gela, room, which you already have.",
-    grammar:{title:"Rooms are built from gela",body:"Basque puts the purpose in front of gela. Lo, sleep, plus gela is logela, the bedroom. Egon, to stay, plus gela is egongela, the living room. Bainu, bath, plus gela is bainugela. Sukaldea breaks the pattern: it is su, fire, plus alde, side, the fire side of the house. Sukaldaria, the cook, is built on it."},
+    intro:"The rooms of a house and what is in them, the table, chair, sofa, bed, window, and door. Three of the rooms are built on gela, room, which you already have.",
+    grammar:{title:"Rooms are built from gela",body:"Basque puts the purpose in front of gela. Lo, sleep, plus gela is logela, the bedroom. Egon, to stay, plus gela is egongela, the living room. Bainu, bath, plus gela is bainugela. Sukaldea breaks the pattern. It is su, fire, plus alde, side, the fire side of the house. Sukaldaria, the cook, is built on it."},
     wordIds:["logela","sukaldea","egongela","bainugela","mahaia","aulkia","sofa","ohea","leihoa","atea"],
-    tip:[["note","Basque puts the purpose in front of gela."],["build",[["lo","sleep"],["gela","room"]],"logela","the bedroom"],["build",[["egon","to stay"],["gela","room"]],"egongela","the living room"],["build",[["bainu","bath"],["gela","room"]],"bainugela","bathroom"],["warn","Sukaldea breaks the pattern: it is su, fire, plus alde, side, the fire side of the house."],["note","Sukaldaria, the cook, is built on it."]],
+    tip:[["note","Basque puts the purpose in front of gela."],["build",[["lo","sleep"],["gela","room"]],"logela","the bedroom"],["build",[["egon","to stay"],["gela","room"]],"egongela","the living room"],["build",[["bainu","bath"],["gela","room"]],"bainugela","bathroom"],["warn","Sukaldea breaks the pattern. It is su, fire, plus alde, side, the fire side of the house."],["note","Sukaldaria, the cook, is built on it."]],
   },
   {
     id:"l21_animals",
-    pro:true,
-    num:37,
+    num:38,
     title:"Animals",
     titleEu:"Animaliak",
     emoji:"\uD83D\uDC15",
     blurb:"Dogs, horses, and the animals inside other Basque words.",
-    intro:"Ten animals, from the dog and the cat to the wolf and the goat. Several of them sit inside other words.",
-    grammar:{title:"Animals inside other words",body:"Otsoa, wolf, is in otsaila, February, the wolf month. Oiloa, hen, gives oilaskoa, the chicken on your plate. Saguzar, bat, is literally old mouse, from sagu. Aker is the billy goat, and akelarre, a witches' gathering, is aker plus larre, meadow. Kume is an animal's young, so txakurkumea is a puppy."},
-    wordIds:["animalia","txakurra","katua","zaldia","oiloa","sagua","eulia","otsoa","ahuntza","untxia"],
-    tip:[["pair",["otsoa","wolf"],["otsaila","February, the wolf month"]],["pair",["oiloa","hen"],["oilaskoa","the chicken on your plate"]],["note","Saguzar, bat, is literally old mouse, from sagu."],["build",[["aker","billy goat"],["larre","meadow"]],"akelarre","a witches' gathering"],["build",[["txakur","dog"],["kume","an animal's young"]],"txakurkumea","a puppy"]],
+    intro:"The word for animal and six animals, the dog, the horse, the hen, the mouse, the fly, and the bee. Several of them sit inside other words.",
+    grammar:{title:"Animals inside other words",body:"Oiloa, hen, gives oilaskoa, the chicken on your plate. Saguzar, bat, is literally old mouse, from sagu. Kume is an animal's young, so txakurkumea is a puppy. Zaldiko-maldikoa, a merry-go-round, is built on zaldi, horse."},
+    wordIds:["animalia","txakurra","zaldia","oiloa","sagua","eulia","erlea"],
+    tip:[["pair",["oiloa","hen"],["oilaskoa","the chicken on your plate"]],["note","Saguzar, bat, is literally old mouse, from sagu."],["build",[["txakur","dog"],["kume","an animal's young"]],"txakurkumea","a puppy"],["note","Zaldiko-maldikoa, a merry-go-round, is built on zaldi, horse."]],
   },
   {
     id:"l26_market",
-    pro:true,
-    num:38,
+    num:39,
     title:"At the Market",
     titleEu:"Azokan",
     emoji:"\uD83E\uDD55",
-    blurb:"Fruit, vegetables and a fish, and where their names came from.",
-    intro:"What goes in the basket at the market: tomato, potato, onion, carrot, lettuce and garlic, apple and banana, parsley and albacore tuna.",
-    grammar:{title:"Where the names came from",body:"Several of these names came from Spanish: tomatea from tomate, letxuga from lechuga, and azenarioa from an older form of zanahoria. Patata is the same word as in Spanish. Tipula goes back to Latin cepulla, little onion, so Spanish cebolla is its cousin, not its source. Sagarra, apple, is the sagar you met inside sagardoa. Perrexila, parsley, is what turns saltsa berdea, green sauce, green."},
-    wordIds:["tomatea","patata","tipula","azenarioa","letxuga","baratxuria","sagarra","banana","perrexila","hegaluzea"],
-    tip:[["note","Several of these names came from Spanish."],["forms",[["tomatea","from tomate"],["letxuga","from lechuga"],["azenarioa","from an older form of zanahoria"]]],["note","Patata is the same word as in Spanish."],["note","Tipula goes back to Latin cepulla, little onion, so Spanish cebolla is its cousin, not its source."],["note","Sagarra, apple, is the sagar you met inside sagardoa."],["note","Perrexila, parsley, is what turns saltsa berdea, green sauce, green."]],
+    blurb:"Fruit and vegetables, and where their names came from.",
+    intro:"What goes in the basket at the market. Tomato, potato, onion, carrot, lettuce, garlic, apple, and banana.",
+    grammar:{title:"Where the names came from",body:"Several of these names came from Spanish, tomatea from tomate, letxuga from lechuga, and azenarioa from an older form of zanahoria. Patata is the same word as in Spanish. Tipula goes back to Latin cepulla, little onion, so Spanish cebolla is its cousin, not its source. Sagarra, apple, is the sagar you met inside sagardoa."},
+    wordIds:["tomatea","patata","tipula","azenarioa","letxuga","baratxuria","sagarra","banana"],
+    tip:[["note","Several of these names came from Spanish."],["forms",[["tomatea","from tomate"],["letxuga","from lechuga"],["azenarioa","from an older form of zanahoria"]]],["note","Patata is the same word as in Spanish."],["note","Tipula goes back to Latin cepulla, little onion, so Spanish cebolla is its cousin, not its source."],["note","Sagarra, apple, is the sagar you met inside sagardoa."]],
   },
   {
     id:"l27_table",
-    num:39,
-    title:"Salt, Oil and the Table",
+    num:40,
+    title:"Salt, Oil, and the Table",
     titleEu:"Mahaia prestatzen",
     emoji:"\uD83C\uDF74",
     blurb:"What goes in the pan, and what you eat it with.",
-    intro:"What goes in the pan and on the table: salt, oil, pepper, sugar and rice, tea, vegetables and chocolate, then the plate, spoon, fork and knife.",
-    grammar:{title:"A little pitchfork",body:"Sardexka, fork, is sarde, a pitchfork, plus -xka, which makes a thing small: a little pitchfork. Many people say tenedorea, the Spanish loan. The same -xka appears later, where it softens colors. Gatza, salt, is behind gazia, salty. Gazta, cheese, is popularly linked to it, though that is uncertain. Labana, knife, came from Spanish navaja. The older native word is aiztoa."},
+    intro:"What goes in the pan and on the table. Salt, oil, pepper, sugar, and rice. Tea, vegetables, and chocolate. Then the plate, spoon, fork, and knife.",
+    grammar:{title:"A little pitchfork",body:"Sardexka, fork, is sarde, a pitchfork, plus -xka, which makes a thing small, so it is a little pitchfork. Many people say tenedorea, the Spanish loan. The same -xka appears later, where it softens colors. Gatza, salt, is behind gazia, salty. Gazta, cheese, is popularly linked to it, though that is uncertain. Piperra is the pepper you cook, red or green. The spice is piperbeltza. Labana is knife, and aiztoa is another word for it."},
     wordIds:["gatz","olioa","piperra","azukrea","arroza","tea","barazkia","txokolatea","platera","koilara","sardexka","labana"],
-    tip:[["build",[["sarde","a pitchfork"],["-xka","makes a thing small"]],"sardexka","fork"],["note","Literally a little pitchfork. Many people say tenedorea, the Spanish loan."],["note","The same -xka appears later, where it softens colors."],["pair",["gatza","salt"],["gazia","salty"]],["note","Gazta, cheese, is popularly linked to gatza, though that is uncertain."],["pair",["labana","knife, from Spanish navaja"],["aiztoa","the older native word"]]],
+    tip:[["build",[["sarde","a pitchfork"],["-xka","makes a thing small"]],"sardexka","fork"],["note","Literally a little pitchfork. Many people say tenedorea, the Spanish loan."],["note","The same -xka appears later, where it softens colors."],["pair",["gatza","salt"],["gazia","salty"]],["note","Gazta, cheese, is popularly linked to gatza, though that is uncertain."],["note","Piperra is the pepper you cook, red or green. The spice is piperbeltza."],["pair",["labana","knife"],["aiztoa","another word for knife"]]],
   },
   {
     id:"l28_family2",
-    num:40,
+    num:41,
     title:"More of the Family",
     titleEu:"Familia osoa",
     emoji:"\uD83D\uDC68\u200D\uD83D\uDC69\u200D\uD83D\uDC67",
-    blurb:"Aunts, uncles, parents, and a sibling system that depends on you.",
-    intro:"You already have anaia and ahizpa. Here are the other two sibling words, with uncle and aunt, parents, man and woman, boy and girl, the everyday word for a kid, and person.",
-    grammar:{title:"Whose sister you are",body:"Basque picks the word for a sibling by who is speaking. A man calls his brother anaia and his sister arreba. A woman calls her sister ahizpa and her brother neba. Neba is mainly Bizkaian, and many speakers say anaia instead. Umea is the everyday word for a kid, where haurra is the more neutral one. Gizon, man, is the root of gizaki, a human being."},
+    blurb:"Aunts, uncles, parents, and the four words for siblings.",
+    intro:"You already have anaia and ahizpa. Here are the other two sibling words, with uncle, aunt, parents, man, woman, boy, girl, the everyday word for a kid, and person.",
+    grammar:{title:"Whose sister she is",body:"Basque picks the word for a sibling by whose sibling it is. A man's brother is anaia and his sister is arreba. A woman's sister is ahizpa and her brother is neba. So Xabierren arreba is Xabier's sister, whoever is talking. Neba is mainly Bizkaian, and many speakers say anaia instead. Umea is the everyday word for a kid, where haurra is the more neutral one. Gizon, man, is the root of gizaki, a human being."},
     wordIds:["arreba","neba","osaba","izeba","gurasoak","gizona","emakumea","mutila","neska","umea","pertsona"],
-    tip:[["note","Basque picks the word for a sibling by who is speaking."],["forms",[["A man says","anaia","for his brother"],["A man says","arreba","for his sister"],["A woman says","ahizpa","for her sister"],["A woman says","neba","for her brother"]]],["note","Neba is mainly Bizkaian, and many speakers say anaia instead."],["pair",["umea","the everyday word for a kid"],["haurra","the more neutral one"]],["note","Gizon, man, is the root of gizaki, a human being."]],
+    tip:[["note","Basque picks the word for a sibling by whose sibling it is."],["forms",[["A man's","anaia","brother"],["A man's","arreba","sister"],["A woman's","ahizpa","sister"],["A woman's","neba","brother"]]],["say","Xabierren arreba","Xabier's sister","Whoever is talking."],["note","Neba is mainly Bizkaian, and many speakers say anaia instead."],["pair",["umea","the everyday word for a kid"],["haurra","the more neutral one"]],["note","Gizon, man, is the root of gizaki, a human being."]],
   },
   {
     id:"l29_body2",
-    num:41,
+    num:42,
     title:"More of the Body",
     titleEu:"Gorputza osorik",
     emoji:"\uD83E\uDDB6",
     blurb:"Back, stomach, neck, hair, and the parts the first lesson skipped.",
-    intro:"More of the body: back, stomach, teeth, neck, hair and finger, the body itself, and a shoe. The pattern for saying where it hurts still works: bizkarreko mina dut is my back hurts.",
-    grammar:{title:"Old loans and plain names",body:"Gorputza, body, likely comes from Latin corpus, borrowed in Roman times. Some words here are built from plain parts: lepokoa, a necklace, is the neck-thing, and the thumb is hatz lodia, the thick finger. Zapata is a Romance loan, and its final -a belongs to the word, so it never takes a second one. For a toothache the same pattern gives hortzeko mina dut."},
+    intro:"More of the body. Back, stomach, teeth, neck, hair, and finger, the body itself, and a shoe. The pattern for saying where it hurts still works, so bizkarreko mina dut is my back hurts.",
+    grammar:{title:"Old loans and plain names",body:"Gorputza, body, likely comes from Latin corpus, borrowed in Roman times. Some words here are built from plain parts. Lepokoa, a necklace, is the neck-thing, and the thumb is hatz lodia, the thick finger. Zapata is a Romance loan, and its final -a belongs to the word, so it never takes a second one. For a toothache the same pattern gives hortzeko mina dut."},
     wordIds:["bizkarra","sabela","hortzak","lepoa","zapata","gorputza","ilea","hatza"],
-    tip:[["note","Gorputza, body, likely comes from Latin corpus, borrowed in Roman times."],["note","Some words here are built from plain parts."],["pair",["lepokoa","a necklace: the neck-thing"],["hatz lodia","the thumb: the thick finger"]],["note","Zapata is a Romance loan, and its final -a belongs to the word, so it never takes a second one."],["say","Hortzeko mina dut.","I have a toothache.","The hurts pattern works here too."]],
+    tip:[["note","Gorputza, body, likely comes from Latin corpus, borrowed in Roman times."],["note","Some words here are built from plain parts."],["pair",["lepokoa","a necklace, the neck-thing"],["hatz lodia","the thumb, the thick finger"]],["note","Zapata is a Romance loan, and its final -a belongs to the word, so it never takes a second one."],["say","Hortzeko mina dut.","I have a toothache.","The hurts pattern works here too."]],
   },
   {
     id:"l30_outdoors",
-    num:42,
-    title:"Woods, Fields and Weather",
+    num:43,
+    title:"Woods, Fields, and Weather",
     titleEu:"Basoa eta zerua",
     emoji:"\uD83D\uDC11",
-    blurb:"Forest, earth, sheep, cattle, and the way the day is going.",
-    intro:"Forest, earth, sheep and cow. Weather, and the word for sunny. Then three measures of time: the second, the month and the year.",
-    grammar:{title:"Words you can take apart",body:"Eguraldia, weather, is egun, day, plus aldi, a period. Hilabetea, month, is hil, moon or month, plus bete, full: a full moon cycle. Eguzkitsua, sunny, is eguzki, sun, plus -tsu, full of. Urtebete, one full year, uses the same bete. Basoa is forest, and basa- means wild: Basajaun, lord of the forest, is a famous figure of Basque mythology."},
+    blurb:"Forest, earth, sheep, cows, and the weather.",
+    intro:"Forest, earth, sheep, and cow. Weather, and the word for sunny. Then three measures of time, the second, the month, and the year.",
+    grammar:{title:"Words you can take apart",body:"Eguraldia, weather, is egun, day, plus aldi, a period, and the n of egun turns to r. Hilabetea, month, is hil, moon or month, plus bete, full, literally a full moon cycle. Eguzkitsua, sunny, is eguzki, sun, plus -tsu, full of. Urtebete, one full year, uses the same bete. Basoa is forest, and basa- means wild, as in Basajaun, lord of the forest, a figure of Basque mythology."},
     wordIds:["basoa","lurra","ardia","behia","eguraldi","eguzkitsua","hilabetea","urtea","segundoa"],
-    tip:[["build",[["egun","day"],["aldi","a period"]],"eguraldia","weather"],["build",[["hil","moon or month"],["bete","full"]],"hilabetea","month"],["note","Literally a full moon cycle. Urtebete, one full year, uses the same bete."],["build",[["eguzki","sun"],["-tsu","full of"]],"eguzkitsua","sunny"],["note","Basoa is forest, and basa- means wild: Basajaun, lord of the forest, is a famous figure of Basque mythology."]],
+    tip:[["build",[["egun","day"],["aldi","a period"]],"eguraldia","weather"],["note","The n of egun turns to r."],["build",[["hil","moon or month"],["bete","full"]],"hilabetea","month"],["note","Literally a full moon cycle. Urtebete, one full year, uses the same bete."],["build",[["eguzki","sun"],["-tsu","full of"]],"eguzkitsua","sunny"],["note","Basoa is forest, and basa- means wild, as in Basajaun, lord of the forest, a figure of Basque mythology."]],
   },
   {
     id:"l31_feast",
-    pro:true,
-    num:43,
+    num:44,
     title:"Feast and Feeling",
     titleEu:"Jaia eta sentimendua",
     emoji:"\uD83C\uDF84",
-    blurb:"Olentzero, Christmas, and the words for loving and being worn out.",
-    intro:"A short lesson about celebration: the festival, Olentzero and Christmas, with the words for loving and being worn out afterwards.",
-    grammar:{title:"Olentzero comes down from the hills",body:"Olentzero is a charcoal burner who comes down from the mountains on Christmas Eve to leave gifts. Gabonak, Christmas, is always plural. Its singular is gabon, the greeting you know, from gau, night, and on, good. Jaia is mostly heard in the plural too: herriko jaiak are the town festivals. Maite zaitut is I love you. Nekea, tiredness, is the noun behind nekatuta nago."},
-    wordIds:["jaia","olentzero","gabonak","maite","maite_izatea","nekea"],
-    tip:[["note","Olentzero is a charcoal burner who comes down from the mountains on Christmas Eve to leave gifts."],["note","Gabonak, Christmas, is always plural. Its singular is gabon, the greeting you know, from gau, night, and on, good."],["say","herriko jaiak","the town festivals","Jaia is mostly heard in the plural too."],["say","Maite zaitut.","I love you."],["note","Nekea, tiredness, is the noun behind nekatuta nago."]],
+    blurb:"Festivals, Olentzero, Christmas, love, and tiredness.",
+    intro:"A short lesson about celebration. It has the festival, Olentzero, and Christmas, with the words for love and tiredness.",
+    grammar:{title:"Olentzero comes down from the hills",body:"Olentzero is a charcoal burner who comes down from the mountains on Christmas Eve to leave gifts. Gabonak, Christmas, is plural. The same word in the singular is the evening greeting, and Gabon gaua is Christmas Eve. Jaia is mostly heard in the plural too, as in herriko jaiak, the town festivals. Maite zaitut is I love you. Nekea, tiredness, is the noun behind nekatuta nago."},
+    wordIds:["jaia","olentzero","gabonak","maite_izatea","nekea"],
+    tip:[["note","Olentzero is a charcoal burner who comes down from the mountains on Christmas Eve to leave gifts."],["note","Gabonak, Christmas, is plural. The same word in the singular is the evening greeting, and Gabon gaua is Christmas Eve."],["say","herriko jaiak","the town festivals","Jaia is mostly heard in the plural too."],["say","Maite zaitut.","I love you."],["note","Nekea, tiredness, is the noun behind nekatuta nago."]],
+  },
+  {
+    id:"l28_verbs",
+    pro:true,
+    num:45,
+    title:"Verbs You Will Use",
+    titleEu:"Aditz nagusiak",
+    emoji:"🗣️",
+    blurb:"Twelve verbs that carry most of a conversation.",
+    intro:"Twelve verbs. To go, come, speak, understand, help, think, give, take, say, know, need, and see. Several are already inside phrases you use, such as ez dut ulertzen and ez dakit.",
+    grammar:{title:"The form you learn is the participle",body:"A verb is listed in one form. Ulertu is to understand, and also understood. For what you do now the ending changes and a helper verb you know follows, so ulertzen dut is I understand. That is the ulertzen in ez dut ulertzen. Two examples here look ahead with -ko. Lagunduko dizut is I will help you, and ikusiko dugu is we will see. Esan is to say a particular thing, and mintzatu is to speak in general. Hitz egin is the everyday word for to speak, and mintzatu means the same. Jakin, to know, is behind badakit and ez dakit. Joan, to go, is the verb behind noa and zoaz, and etorri, to come, is the etorri in ongi etorri."},
+    wordIds:["joan","etorri","mintzatu","ulertu","lagundu","pentsatu","eman","hartu","esan","jakin","behar","ikusi"],
+    tip:[["note","A verb is listed in one form. Ulertu is to understand, and also understood."],["say","Ulertzen dut.","I understand.","For what you do now the ending changes and a helper verb you know follows. That is the ulertzen in ez dut ulertzen."],["note","Two examples here look ahead with -ko."],["pair",["lagunduko dizut","I will help you"],["ikusiko dugu","we will see"]],["pair",["esan","to say a particular thing"],["mintzatu","to speak in general"]],["note","Hitz egin is the everyday word for to speak, and mintzatu means the same."],["note","Jakin, to know, is behind badakit and ez dakit."],["note","Joan, to go, is the verb behind noa and zoaz, and etorri, to come, is the etorri in ongi etorri."]],
+  },
+  {
+    id:"l62_smallwords",
+    pro:true,
+    num:46,
+    title:"Small Words",
+    titleEu:"Hitz txikiak",
+    emoji:"\uD83D\uDCA1",
+    blurb:"Agreeing, hedging, thanking, and two words for days.",
+    intro:"Small words that make a conversation sound like one. There are without, exactly, a mistake, I am not sure, always, ever, and never. With them come egin, to do or make, and three ways to place a thing in time. They are at one o'clock, etzi, the day after tomorrow, and herenegun, the day before yesterday.",
+    grammar:{title:"Egin, the verb that helps the others",body:"Egin means to do or make, and it builds verbs out of nouns. You have seen lan egin, to work, and hitz egin, to speak. Barre egin is to laugh, and negar egin is to cry. Gabe, without, comes after its word, so zu gabe is without you. Beti is always. Inoiz is ever, and with ez it is never. Sekula is a stronger never."},
+    wordIds:["egin","gabe","hori_da","akatsa","ziur_ez_nago","mila_esker_denagatik","beti","inoiz","sekula","ordu_batean","etzi","herenegun"],
+    tip:[["note","Egin means to do or make, and it builds verbs out of nouns."],["forms",[["lan egin","to work"],["hitz egin","to speak"],["barre egin","to laugh"],["negar egin","to cry"]]],["say","zu gabe","without you","Gabe, without, comes after its word."],["say","Beti pozik dago.","He is always happy.","Beti is always."],["pair",["inoiz","ever, and with ez it is never"],["sekula","a stronger never"]]],
+  },
+  {
+    id:"l90_future",
+    pro:true,
+    num:47,
+    title:"It Will Happen",
+    titleEu:"Geroaldia",
+    emoji:"\uD83D\uDD2E",
+    blurb:"The ending that puts a verb in the future.",
+    intro:"You have already said two things about the future, lagunduko dizut, I will help you, and ikusiko dugu, we will see. This lesson shows how they are built, so you can do the same with other verbs. With it come three time words you know, bihar, gero, and etzi.",
+    grammar:{title:"-ko, and -go after n",body:"Take the form you learned and add -ko. Ikusi gives ikusiko, and lagundu gives lagunduko. After n the ending is -go, so esan gives esango, egin gives egingo, and joan gives joango. The helper verb does not change. It is the same dut or naiz as in the present, so ikusiko dut is I will see it, egingo dut is I will do it, and joango naiz is I will go. Add a time word to say when, as in bihar egingo dut, I will do it tomorrow. For not, ez and the helper verb move up together as before, so ez naiz etorriko is I will not come."},
+    wordIds:["bihar","gero","etzi","egin","ikusi","esan"],
+    tip:[["note","Take the form you learned and add -ko. After n it is -go."],["forms",[["ikusi","ikusiko","will see"],["lagundu","lagunduko","will help"],["esan","esango","will say"],["egin","egingo","will do"],["joan","joango","will go"]]],["note","The helper verb stays as it is in the present."],["say","Ikusiko dut.","I will see it."],["say","Bihar egingo dut.","I will do it tomorrow."],["say","Joango naiz.","I will go."],["say","Ez naiz etorriko.","I will not come.","Ez and naiz move up together, as before."]],
   },
   {
     id:"l22_town",
     pro:true,
-    num:44,
+    num:48,
     title:"Places in Town",
     titleEu:"Herriko lekuak",
     emoji:"\u26EA",
     blurb:"The square, the church, the fronton, the bridge.",
-    intro:"The places a town is made of: the square, the church and the fronton, the bridge, the park, the shops and the bank. The plaza is where festivals, markets and dances happen, and villages often grew around the church.",
+    intro:"The places a town is made of, the square, the church, the fronton, the bridge, the park, the shops, and the bank. The plaza is where festivals, markets, and dances happen, and villages often grew around the church.",
     grammar:{title:"What stands where, and what people call it",body:"The frontoia usually stands on or beside the plaza. In many villages its wall was the side of the church. Zubi, bridge, is inside surnames such as Zubizarreta, place of the old bridges. Farmazia is the word on signs, but many people say botika. Bankua can mean a bench as well as a bank."},
     wordIds:["plaza","denda","eliza","parkea","frontoia","zubia","eraikina","supermerkatua","farmazia","bankua","museoa"],
     tip:[["note","The frontoia usually stands on or beside the plaza. In many villages its wall was the side of the church."],["note","Zubi, bridge, is inside surnames such as Zubizarreta, place of the old bridges."],["pair",["farmazia","the word on signs"],["botika","what many people say"]],["note","Bankua can mean a bench as well as a bank."]],
@@ -7470,38 +8070,51 @@ var LESSONS=[
   {
     id:"l23_numbers2",
     pro:true,
-    num:45,
+    num:49,
     title:"Counting Past Twenty",
     titleEu:"Hogeitik gora",
     emoji:"\uD83D\uDD22",
-    blurb:"Teens, tens, and the twenty that holds them together.",
-    intro:"The numbers from thirteen to eighty. The teens are hamar plus a digit. The tens are built on hogei, twenty, which you know from the clock.",
-    grammar:{title:"Ten plus a digit, then twenties",body:"A teen is hamar plus a digit: hamahiru is thirteen and hamasei is sixteen. Three do not follow it: hamaika, eleven, hemezortzi, eighteen, and hemeretzi, nineteen. Above twenty, Basque counts in twenties: berrogei, 40, is two of them, hirurogei, 60, is three, and laurogei, 80, is four. For the tens in between it adds ten: hogeita hamar, 30, is twenty and ten. French kept a trace in quatre-vingts, four twenties, for 80."},
+    blurb:"The teens and the tens up to eighty.",
+    intro:"The numbers from thirteen to eighty. The teens are hamar plus a digit. Fifteen and twenty come back from the clock, and the tens are built on hogei, twenty.",
+    grammar:{title:"Ten plus a digit, then twenties",body:"A teen is hamar plus a digit, so hamahiru is thirteen, and hamasei is sixteen. Three do not follow it, hamaika, eleven, hemezortzi, eighteen, and hemeretzi, nineteen. Above twenty, Basque counts in twenties. Berrogei, 40, is two of them, hirurogei, 60, is three, and laurogei, 80, is four. For the tens in between it adds ten, so hogeita hamar, 30, is twenty and ten. French kept a trace in quatre-vingts, four twenties, for 80."},
     wordIds:["hamahiru","hamalau","hamabost","hamasei","hamazazpi","hamazortzi","hemeretzi","hogei","hogeitahamar","berrogei","hirurogei","laurogei"],
-    tip:[["note","A teen is hamar plus a digit."],["pair",["hamahiru","thirteen"],["hamasei","sixteen"]],["warn","Three do not follow it: hamaika, eleven, hemezortzi, eighteen, and hemeretzi, nineteen."],["note","Above twenty, Basque counts in twenties."],["forms",[["40","berrogei","two twenties"],["60","hirurogei","three"],["80","laurogei","four"]]],["say","hogeita hamar","30: twenty and ten","For the tens in between it adds ten."],["note","French kept a trace in quatre-vingts, four twenties, for 80."]],
+    tip:[["note","A teen is hamar plus a digit."],["pair",["hamahiru","thirteen"],["hamasei","sixteen"]],["warn","Three do not follow it, hamaika, eleven, hemezortzi, eighteen, and hemeretzi, nineteen."],["note","Above twenty, Basque counts in twenties."],["forms",[["40","berrogei","two twenties"],["60","hirurogei","three"],["80","laurogei","four"]]],["say","hogeita hamar","30, twenty and ten","For the tens in between it adds ten."],["note","French kept a trace in quatre-vingts, four twenties, for 80."]],
+  },
+  {
+    id:"l51_twenties2",
+    pro:true,
+    num:50,
+    title:"Finishing the Twenties",
+    titleEu:"Hogeiak osatzen",
+    emoji:"\u2797",
+    blurb:"Fifty, seventy, ninety, and the four operations.",
+    intro:"Counting Past Twenty gave you the rule and the round numbers. These are the numbers in between that the rule produces, half and twice, and the words for arithmetic.",
+    grammar:{title:"The twenties, completed",body:"Fifty is forty and ten, berrogeita hamar. Seventy is sixty and ten, hirurogeita hamar. Ninety is eighty and ten, laurogeita hamar. The operations add -keta to a short word. Ken, minus, gives kenketa, bider, times, gives biderketa, and zati, divided by, gives zatiketa. Addition is named another way. Batu, to join, gives batuketa, and the word in a sum is gehi, plus, as in bi gehi hiru. The short words do the sums, so bost ken hiru, bi is five minus three is two, and bi bider hiru sei da is two times three is six."},
+    wordIds:["berrogeita_hamar","hirurogeita_hamar","laurogeita_hamar","erdia","birritan","batuketak","ken","biderketa","zatiketa"],
+    tip:[["forms",[["50","berrogeita hamar","forty and ten"],["70","hirurogeita hamar","sixty and ten"],["90","laurogeita hamar","eighty and ten"]]],["note","The operations add -keta to a short word."],["forms",[["minus","ken","gives kenketa"],["times","bider","gives biderketa"],["divided by","zati","gives zatiketa"]]],["note","Addition is named another way. Batu, to join, gives batuketa, and the word in a sum is gehi, plus, as in bi gehi hiru."],["note","The short words do the sums."],["say","Bost ken hiru, bi.","Five minus three is two."],["say","Bi bider hiru sei da.","Two times three is six."]],
   },
   {
     id:"l24_seasons",
     pro:true,
-    num:46,
+    num:51,
     title:"The Four Seasons",
     titleEu:"Urtaroak",
     emoji:"\uD83C\uDF42",
-    blurb:"Spring, summer, autumn, winter, and the weather between them.",
-    intro:"The four seasons, with cloud, fog, cold and hot. Basque names the year from summer outward: spring is the new summer, and autumn is the end of summer.",
-    grammar:{title:"Summer in the middle, and the weather",body:"Uda is summer. Udaberria, spring, is uda plus berri, new. Udazkena, autumn, is uda plus azken, last or end. Only negua, winter, stands on its own. Cold uses the pattern you know from rain: hotz egiten du is it is cold. Hodeitsua, cloudy, is hodei, cloud, plus the -tsu of eguzkitsua. Hodeia is the cloud in the sky, and lainoa is the low one that sits in the valleys."},
-    wordIds:["urtaroak","udaberria","uda","udazkena","negua","hodeia","hodeitsu","lainoa","hotza","beroa"],
-    tip:[["note","Uda is summer."],["build",[["uda","summer"],["berri","new"]],"udaberria","spring"],["build",[["uda","summer"],["azken","last or end"]],"udazkena","autumn"],["note","Only negua, winter, stands on its own."],["say","Hotz egiten du.","It is cold.","Cold uses the pattern you know from rain."],["build",[["hodei","cloud"],["-tsu",""]],"hodeitsua","cloudy"],["note","The same -tsu as in eguzkitsua."],["pair",["hodeia","the cloud in the sky"],["lainoa","the low one that sits in the valleys"]]],
+    blurb:"Spring, summer, autumn, winter, the weather between them, and the time of day.",
+    intro:"The four seasons, with cloud, fog, cold, and hot, and two times of day, the morning and the afternoon. Basque names the year from summer outward. Spring is the new summer, and autumn is the end of summer.",
+    grammar:{title:"Summer in the middle, and the weather",body:"Uda is summer. Udaberria, spring, is uda plus berri, new. Udazkena, autumn, is uda plus azken, last or end. Only negua, winter, stands on its own. Cold uses the pattern you know from rain, so hotz egiten du is it is cold, and bero egiten du is it is hot. Hodeitsua, cloudy, is hodei, cloud, plus the -tsu of eguzkitsua. Hodeia is the cloud in the sky, and lainoa is the low one that sits in the valleys. A time of day or year takes -an, as in udan, in summer, goizean, in the morning, and arratsaldean, in the afternoon."},
+    wordIds:["urtaroak","udaberria","uda","udazkena","negua","hodeia","hodeitsu","lainoa","hotza","beroa","goizean","arratsaldean"],
+    tip:[["note","Uda is summer."],["build",[["uda","summer"],["berri","new"]],"udaberria","spring"],["build",[["uda","summer"],["azken","last or end"]],"udazkena","autumn"],["note","Only negua, winter, stands on its own."],["say","Hotz egiten du.","It is cold.","Cold uses the pattern you know from rain."],["say","Bero egiten du.","It is hot."],["build",[["hodei","cloud"],["-tsu",""]],"hodeitsua","cloudy"],["note","The same -tsu as in eguzkitsua."],["pair",["hodeia","the cloud in the sky"],["lainoa","the low one that sits in the valleys"]],["note","A time of day or year takes -an."],["forms",[["udan","in summer"],["goizean","in the morning"],["arratsaldean","in the afternoon"]]]],
   },
   {
     id:"l25_society",
     pro:true,
-    num:47,
+    num:52,
     title:"People and Nation",
     titleEu:"Herria",
     emoji:"\uD83E\uDD1D",
     blurb:"Language, culture, freedom, and the word that ties them together.",
-    intro:"Herri is one word for the people, the town and the nation. Around it come language, culture, history, freedom, solidarity and peace, with the words for a country, its inhabitants and an association.",
+    intro:"Herri is one word for the people, the town, and the nation. Around it come language, culture, history, freedom, solidarity, and peace, with the words for a country, its inhabitants, and an association.",
     grammar:{title:"Herri, and the words built on it",body:"Herritar is a citizen, and herrialdea is a country. Herrialde is also the word for each of the seven historical territories of Euskal Herria. Elkar means each other. It gives elkartea, an association or club, and elkartasuna, solidarity. Askatasuna, freedom, is built on aske, free, with the same ending."},
     wordIds:["herria","herrialdea","hizkuntza","kultura","historia","askatasuna","elkartasuna","bakea","biztanleak","elkartea"],
     tip:[["pair",["herritar","a citizen"],["herrialdea","a country"]],["note","Herrialde is also the word for each of the seven historical territories of Euskal Herria."],["note","Elkar means each other."],["pair",["elkartea","an association or club"],["elkartasuna","solidarity"]],["note","Askatasuna, freedom, is built on aske, free, with the same ending."]],
@@ -7509,246 +8122,232 @@ var LESSONS=[
   {
     id:"l26_opposites",
     pro:true,
-    num:48,
+    num:53,
     title:"Opposites",
     titleEu:"Aurkakoak",
     emoji:"\u2696\uFE0F",
     blurb:"Light and dark, cheap and expensive, easy and hard.",
-    intro:"Five pairs: argia and iluna, light and dark. Azkarra and motela, fast and slow. Garestia and merkea, expensive and cheap. Erraza and zaila, easy and difficult. Ozena and isila, loud and quiet.",
-    grammar:{title:"Second meanings, and the form without -a",body:"Three of these also describe people. Argia is bright and also clever. Azkarra is fast and also quick-witted. Motela is slow and also dull. Take off the -a and several say how a thing is done: erraz is easily, ozen is loudly, and motel is slowly. Merkea, cheap, is from the same Latin family as merkatua, market."},
+    intro:"Five pairs. Argia and iluna are light and dark. Azkarra and motela are fast and slow. Garestia and merkea are expensive and cheap. Erraza and zaila are easy and difficult. Ozena and isila are loud and quiet.",
+    grammar:{title:"Second meanings, and the form without -a",body:"Three of these also describe people. Argia is bright and also clever. Azkarra is fast and also quick-witted. Motela is slow and also dull. Take off the -a and several say how a thing is done, so erraz is easily, ozen is loudly, and motel is slowly."},
     wordIds:["argia","iluna","azkarra","motela","garestia","merkea","erraza","zaila","ozena","isila"],
-    tip:[["note","Three of these also describe people."],["forms",[["argia","bright, and also clever"],["azkarra","fast, and also quick-witted"],["motela","slow, and also dull"]]],["note","Take off the -a and several say how a thing is done."],["forms",[["erraz","easily"],["ozen","loudly"],["motel","slowly"]]],["note","Merkea, cheap, is from the same Latin family as merkatua, market."]],
+    tip:[["note","Three of these also describe people."],["forms",[["argia","bright, and also clever"],["azkarra","fast, and also quick-witted"],["motela","slow, and also dull"]]],["note","Take off the -a and several say how a thing is done."],["forms",[["erraz","easily"],["ozen","loudly"],["motel","slowly"]]]],
   },
   {
     id:"l39_menu",
     pro:true,
-    num:49,
+    num:54,
     title:"Reading a Menu",
     titleEu:"Menua",
     emoji:"🍽️",
     blurb:"Cod, steak, hake, anchovy, and what comes with them.",
-    intro:"Ten words from a menu: cod, hake and anchovy, steak and fillet, omelette, olive and sauce, txakoli wine, and the verb to prepare.",
-    grammar:{title:"How a dish is named",body:"A dish is the main thing, then what it comes in, ending in -an for in: legatza saltsa berdean is hake in green sauce, and antxoa olioan is anchovy in oil. Txuleta is the thick rib steak grilled over charcoal. Xerra is a fillet or a slice of meat. Five of these words end in an -a of their own: txuleta, tortilla, oliba, saltsa and antxoa. That -a is not the article, so it stays: tortilla bat, saltsa berdea."},
-    wordIds:["bacalaoa","txuleta","merluzea","antxoa","xerra","tortilla","oliba","saltsa","txakolina","prestatu"],
-    tip:[["note","A dish is the main thing, then what it comes in, ending in -an for in."],["say","legatza saltsa berdean","hake in green sauce"],["say","antxoa olioan","anchovy in oil"],["pair",["txuleta","the thick rib steak grilled over charcoal"],["xerra","a fillet or a slice of meat"]],["note","Five of these words end in an -a of their own: txuleta, tortilla, oliba, saltsa and antxoa. That -a is not the article, so it stays: tortilla bat, saltsa berdea."]],
+    intro:"Eleven words from a menu. There are cod, hake, albacore tuna, anchovy, steak, fillet, omelette, olive, sauce, txakoli wine, and the verb to prepare.",
+    grammar:{title:"How a dish is named",body:"A dish is the main thing, then what it comes in, ending in -an for in. Legatza saltsa berdean is hake in green sauce, and antxoa olioan is anchovy in oil. Txuleta is the thick rib steak grilled over charcoal. Xerra is a fillet or a slice of meat. Hegaluzea, albacore tuna, is hegal, fin, plus luze, long, the long-finned tuna. Six of these words end in an -a of their own, txuleta, tortilla, oliba, saltsa, antxoa, and xerra. That -a is not the article, so it stays, as in tortilla bat and saltsa berdea."},
+    wordIds:["bacalaoa","txuleta","merluzea","hegaluzea","antxoa","xerra","tortilla","oliba","saltsa","txakolina","prestatu"],
+    tip:[["note","A dish is the main thing, then what it comes in, ending in -an for in."],["say","legatza saltsa berdean","hake in green sauce"],["say","antxoa olioan","anchovy in oil"],["pair",["txuleta","the thick rib steak grilled over charcoal"],["xerra","a fillet or a slice of meat"]],["build",[["hegal","fin"],["luze","long"]],"hegaluzea","albacore tuna"],["note","The long-finned tuna."],["note","Six of these words end in an -a of their own, txuleta, tortilla, oliba, saltsa, antxoa, and xerra. That -a is not the article, so it stays, as in tortilla bat and saltsa berdea."]],
   },
   {
     id:"l40_sweet",
     pro:true,
-    num:50,
+    num:55,
     title:"Sweet Things and Snacks",
     titleEu:"Gozoak",
     emoji:"🍰",
     blurb:"Cake, ice cream, chestnuts, and the afternoon snack.",
-    intro:"The Basque afternoon has its own meal, the askaria, between lunch and dinner. It completes the series you know: gosaria, bazkaria, askaria, afaria. The rest is the sweet end of a menu: cake, a bun, ice cream, cream, chestnut, walnut, juice and a drink.",
-    grammar:{title:"Sweet, and three words to take apart",body:"Goxoa is both sweet and delicious, so it praises a cake and a stew alike. Its x is a sh sound. Izozkia, ice cream, is izotz, ice, plus -ki, the ending that makes a foodstuff. Esnegaina, cream, is esne, milk, plus gaina, top: the top of the milk. Edaria, drink, is edan plus -ari, just as janaria is built on jan."},
-    wordIds:["goxoa","opila","pastela","izozkia","esnegaina","gaztaina","intxaurra","askaria","zukua","edaria"],
-    tip:[["note","Goxoa is both sweet and delicious, so it praises a cake and a stew alike. Its x is a sh sound."],["build",[["izotz","ice"],["-ki","makes a foodstuff"]],"izozkia","ice cream"],["build",[["esne","milk"],["gaina","top"]],"esnegaina","cream"],["note","Literally the top of the milk."],["build",[["edan","to drink"],["-ari",""]],"edaria","drink"],["note","Janaria is built on jan the same way."]],
+    intro:"The Basque afternoon has its own meal, the askaria, between lunch and dinner. It completes the series gosaria, bazkaria, askaria, and afaria. The rest is the sweet end of a menu, with cake, a bun, ice cream, cream, chestnut, walnut, juice, and a drink.",
+    grammar:{title:"Sweet, and three words to take apart",body:"Goxoa is the warm, everyday form of gozoa, the standard word. Both mean sweet and delicious, so they praise a cake and a stew alike. The x in goxoa is a sh sound. Izozkia, ice cream, is izotz, ice, plus -ki, the ending that makes a foodstuff. Esnegaina, cream, is esne, milk, plus gaina, top, so it is the top of the milk. Edaria, drink, is edan plus -ari, just as janaria is built on jan."},
+    wordIds:["goxoa","gozoa","opila","pastela","izozkia","esnegaina","gaztaina","intxaurra","askaria","zukua","edaria"],
+    tip:[["pair",["goxoa","the warm, everyday form"],["gozoa","the standard word"]],["note","Both mean sweet and delicious, so they praise a cake and a stew alike. The x in goxoa is a sh sound."],["build",[["izotz","ice"],["-ki","makes a foodstuff"]],"izozkia","ice cream"],["build",[["esne","milk"],["gaina","top"]],"esnegaina","cream"],["note","Literally the top of the milk."],["build",[["edan","to drink"],["-ari",""]],"edaria","drink"],["note","Janaria is built on jan the same way."]],
   },
   {
     id:"l41_pantry",
     pro:true,
-    num:51,
-    title:"Beans, Mushrooms and Pork",
+    num:56,
+    title:"Beans, Mushrooms, and Pork",
     titleEu:"Janari gehiago",
     emoji:"🫘",
     blurb:"The everyday food behind the famous dishes.",
-    intro:"Ordinary cooking: beans, mushrooms and pork, pasta, a glass and a cup, and the butter, flour, honey and cinnamon of home baking.",
-    grammar:{title:"Plurals, meat and vessels",body:"Babarrunak, beans, and onddoak, mushrooms, are usually said in the plural, with -ak. Txerrikia, pork, is txerri, pig, plus the -ki you met in izozkia. Edalontzia, a glass, is edan plus ontzi, vessel, and itsasontzia, a ship, is a sea vessel. Use edalontzia for water and cold drinks, and katilua for coffee with milk or hot chocolate. Pasta and kanela end in an -a of their own."},
-    wordIds:["babarrunak","onddo","txerria","txerrikia","pasta","edalontzia","katilua","gurina","irina","eztia","kanela"],
-    tip:[["note","Babarrunak, beans, and onddoak, mushrooms, are usually said in the plural, with -ak."],["build",[["txerri","pig"],["-ki",""]],"txerrikia","pork"],["note","The same -ki you met in izozkia."],["build",[["edan","to drink"],["ontzi","vessel"]],"edalontzia","a glass"],["note","Itsasontzia, a ship, is a sea vessel."],["pair",["edalontzia","for water and cold drinks"],["katilua","for coffee with milk or hot chocolate"]],["note","Pasta and kanela end in an -a of their own."]],
+    intro:"Ordinary cooking. Beans, mushrooms, pork, pasta, parsley, a glass, a cup, and the butter, flour, honey, and cinnamon of home baking.",
+    grammar:{title:"Plurals, meat, and vessels",body:"Babarrunak, beans, and onddoak, mushrooms, are usually said in the plural, with -ak. Txerrikia, pork, is txerri, pig, plus the -ki you met in izozkia. Edalontzia, a glass, is edan plus ontzi, vessel, and the n of edan turns to l. Itsasontzia, a ship, is a sea vessel. Use edalontzia for water and cold drinks, and katilua for coffee with milk or hot chocolate. Pasta and kanela end in an -a of their own. Perrexila, parsley, is what turns saltsa berdea, green sauce, green."},
+    wordIds:["babarrunak","onddo","txerria","txerrikia","pasta","perrexila","edalontzia","katilua","gurina","irina","eztia","kanela"],
+    tip:[["note","Babarrunak, beans, and onddoak, mushrooms, are usually said in the plural, with -ak."],["build",[["txerri","pig"],["-ki",""]],"txerrikia","pork"],["note","The same -ki you met in izozkia."],["build",[["edan","to drink"],["ontzi","vessel"]],"edalontzia","a glass"],["note","The n of edan turns to l."],["note","Itsasontzia, a ship, is a sea vessel."],["pair",["edalontzia","for water and cold drinks"],["katilua","for coffee with milk or hot chocolate"]],["note","Pasta and kanela end in an -a of their own."],["note","Perrexila, parsley, is what turns saltsa berdea, green sauce, green."]],
   },
   {
     id:"l42_road",
     pro:true,
-    num:52,
+    num:57,
     title:"On the Road",
     titleEu:"Errepidean",
     emoji:"🚗",
     blurb:"Roads, stations, cars, and public transportation.",
-    intro:"Road, map and station. Car, truck and highway. Public transportation, a journey, the traveler, and the word for an entrance or a ticket.",
-    grammar:{title:"Bide, the road inside the words",body:"Bidea is the road, and it runs through this lesson. Autobidea, highway, is auto plus bide, though many people say autopista. Bidaia is a journey, and bidaiaria, a traveler, adds the -ari of sukaldaria. Geltokia, station, is from gelditu, to stop: the stopping place. Sarrera is an entrance and also a ticket, and its opposite is irteera, exit."},
+    intro:"Road, map, and station. Car, truck, and highway. Public transportation, a journey, the traveler, and the word for an entrance or a ticket.",
+    grammar:{title:"Bide, the road inside the words",body:"Bidea is the road, and it runs through this lesson. Autobidea, highway, is auto plus bide, though many people say autopista. In writing, the academy recommends autoa for car, the auto in autobidea. Kotxea is the everyday word. Bidaia, a separate word, is a journey, and bidaiaria, a traveler, adds the -ari of sukaldaria. Geltokia, station, comes from gelditu, to stop. It is the stopping place. Sarrera is an entrance and also a ticket, and its opposite is irteera, exit."},
     wordIds:["bidea","mapa","geltokia","kotxea","kamioia","autopista","garraio_publikoa","bidaia","bidaiari","sarrera"],
-    tip:[["note","Bidea is the road, and it runs through this lesson."],["build",[["auto","car"],["bide","road"]],"autobidea","highway"],["note","Many people say autopista."],["pair",["bidaia","a journey"],["bidaiaria","a traveler"]],["note","Bidaiaria adds the -ari of sukaldaria."],["note","Geltokia, station, is from gelditu, to stop: the stopping place."],["pair",["sarrera","an entrance, and also a ticket"],["irteera","exit"]]],
+    tip:[["note","Bidea is the road, and it runs through this lesson."],["build",[["auto","car"],["bide","road"]],"autobidea","highway"],["note","Many people say autopista."],["note","In writing, the academy recommends autoa for car, the auto in autobidea. Kotxea is the everyday word."],["pair",["bidaia","a journey"],["bidaiaria","a traveler"]],["note","Bidaiaria adds the -ari of sukaldaria."],["note","Geltokia, station, comes from gelditu, to stop. It is the stopping place."],["pair",["sarrera","an entrance, and also a ticket"],["irteera","exit"]]],
   },
   {
     id:"l43_papers",
     pro:true,
-    num:53,
+    num:58,
     title:"Tickets and Papers",
     titleEu:"Bidaiatzea",
     emoji:"🎫",
     blurb:"Passports, bookings, departures, and missing the train.",
-    intro:"The practical half of traveling: passport, plane ticket and booking, the invoice, the exit, and the moment you realize the train has gone without you.",
-    grammar:{title:"Galdu, and two things to ask for",body:"Galdu is to lose and also to miss. Pasaportea galdu dut is I have lost my passport, and trena galdu dut is I missed the train. With the -ta of a state it is about you: galduta nago is I am lost. A one-way ticket is joaneko txartela, and a round trip is joan-etorriko txartela. Faktura is a business invoice. In a restaurant, ask for the bill with kontua, mesedez."},
+    intro:"Passport, plane ticket, booking, the invoice, the exit, tourism, the ship, and three verbs, to lose, to travel, and to live.",
+    grammar:{title:"Galdu, and two things to ask for",body:"Galdu is to lose and also to miss. Pasaportea galdu dut is I have lost my passport, and trena galdu dut is I missed the train. With the -ta of a state it is about you, so galduta nago is I am lost. A one-way ticket is joaneko txartela, and a round trip is joan-etorriko txartela. Faktura is a business invoice. In a restaurant, ask for the bill with kontua, mesedez."},
     wordIds:["pasaportea","hegazkin_txartela","ostatua_erreserbatu","faktura","turismoa","irteera","galdu","bidaia_egitea","itsasontzia","bizi_izan"],
     tip:[["note","Galdu is to lose and also to miss."],["pair",["Pasaportea galdu dut.","I have lost my passport."],["Trena galdu dut.","I missed the train."]],["say","Galduta nago.","I am lost.","With the -ta of a state it is about you."],["pair",["joaneko txartela","a one-way ticket"],["joan-etorriko txartela","a round trip"]],["note","Faktura is a business invoice."],["say","Kontua, mesedez.","The bill, please.","In a restaurant, ask for the bill this way."]],
   },
   {
     id:"l44_body",
     pro:true,
-    num:54,
-    title:"Shoulders, Knees and Bones",
-    titleEu:"Gorputza",
+    num:59,
+    title:"Shoulders, Knees, and Bones",
+    titleEu:"Sorbaldak, belaunak eta hezurrak",
     emoji:"🦴",
     blurb:"The parts of the body you did not learn first.",
-    intro:"You already know the head, hand and eye. These are the rest: the joints, the skin, the blood and the bone underneath.",
-    grammar:{title:"Words inside the body words",body:"Eskumuturra, wrist, is esku, hand, plus mutur, tip: the tip of the hand. The hurts pattern has a plural: ukondoko mina dut is my elbow hurts, and belaunetako mina dut is my knees hurt. Belaun, knee, is also inside belaunaldi, generation. Odolkia, blood sausage, is odol, blood, plus the -ki of txerrikia. Azala is skin, and also a peel or the cover of a book."},
+    intro:"You already know the head, hand, and eye. These are the rest, the joints, the skin, the blood, and the bone underneath.",
+    grammar:{title:"Words inside the body words",body:"Eskumuturra, wrist, is esku, hand, plus mutur, tip, literally the tip of the hand. The hurts pattern has a plural, so ukondoko mina dut is my elbow hurts, and belaunetako mina dut is my knees hurt. Belaun, knee, is also inside belaunaldi, generation. Odolkia, blood sausage, is odol, blood, plus the -ki of txerrikia. Azala is skin, and also a peel or the cover of a book."},
     wordIds:["sorbalda","belaunak","hatzak","ukondoa","eskumuturra","bularraldea","azala","odola","hezurra","arnasa"],
     tip:[["build",[["esku","hand"],["mutur","tip"]],"eskumuturra","wrist"],["note","Literally the tip of the hand."],["note","The hurts pattern has a plural."],["pair",["ukondoko mina dut","my elbow hurts"],["belaunetako mina dut","my knees hurt"]],["note","Belaun, knee, is also inside belaunaldi, generation."],["build",[["odol","blood"],["-ki",""]],"odolkia","blood sausage"],["note","The same -ki as in txerrikia."],["note","Azala is skin, and also a peel or the cover of a book."]],
   },
   {
     id:"l45_ill",
     pro:true,
-    num:55,
+    num:60,
     title:"When You Are Sick",
     titleEu:"Gaixorik",
     emoji:"🩺",
-    blurb:"Doctors, hospitals, coughs and headaches.",
-    intro:"Health, the doctor, the hospital and the health center. Pain, a headache, a cough and a cold. And two words for being ill.",
-    grammar:{title:"What the doctor asks, and what you answer",body:"Non mina duzu? asks where it hurts, and you answer with the pattern you know: buruko mina, a headache, or sabeleko mina, stomach pain. Sendagilea, doctor, is from sendatu, to heal: the one who heals. Hotzeria, a cold, is hotz, cold, plus eri, sick. Gaixorik nago is I am sick, but gaixoa! on its own means poor thing. Osasuna, health, is also the toast."},
+    blurb:"Doctors, hospitals, coughs, and headaches.",
+    intro:"Health, the doctor, the hospital, and the health center. Pain, a headache, a cough, and a cold. And two words for being ill.",
+    grammar:{title:"What the doctor asks, and what you answer",body:"Non mina duzu? asks where it hurts, and you answer with the pattern you know, as in buruko mina, a headache, or sabeleko mina, stomach pain. Sendagilea, doctor, comes from sendatu, to heal. It is the one who heals. Hotzeria, a cold, is hotz, cold, plus eri, sick. Gaixorik nago is I am sick, but gaixoa! on its own means poor thing. Osasuna, health, is also the toast."},
     wordIds:["osasuna","sendagilea","ospitalea","osasun_zentroa","mina_a2","gaixotasuna","eztula","buruko_mina","hotzeria","gaixoa"],
-    tip:[["say","Non mina duzu?","Where does it hurt?","You answer with the pattern you know."],["pair",["buruko mina","a headache"],["sabeleko mina","stomach pain"]],["note","Sendagilea, doctor, is from sendatu, to heal: the one who heals."],["build",[["hotz","cold"],["eri","sick"]],"hotzeria","a cold"],["pair",["Gaixorik nago.","I am sick."],["Gaixoa!","Poor thing!"]],["note","Osasuna, health, is also the toast."]],
+    tip:[["say","Non mina duzu?","Where does it hurt?","You answer with the pattern you know."],["pair",["buruko mina","a headache"],["sabeleko mina","stomach pain"]],["note","Sendagilea, doctor, comes from sendatu, to heal. It is the one who heals."],["build",[["hotz","cold"],["eri","sick"]],"hotzeria","a cold"],["pair",["Gaixorik nago.","I am sick."],["Gaixoa!","Poor thing!"]],["note","Osasuna, health, is also the toast."]],
   },
   {
     id:"l46_trees",
     pro:true,
-    num:56,
-    title:"Trees, Land and Shore",
+    num:61,
+    title:"Trees, Land, and Shore",
     titleEu:"Zuhaitzak eta lurra",
     emoji:"🌳",
-    blurb:"Beech, oak, meadow, lake and the sand on the shore.",
-    intro:"Two trees stand out here: the beech, which covers the mountains, and the oak, the tree of Gernika. With them come the leaf, the meadow, the lake, the mountain range, and the beach with its sand and stone.",
-    grammar:{title:"Long words come apart",body:"Mendilerroa, mountain range, is mendi plus lerro, line: a line of mountains. Hondartza, beach, is hondar, sand, plus -tza, an ending of abundance: a place of plentiful sand. Harea is the other word for sand, from Latin arena. Larrea, meadow, is the larre in akelarre. Harritu, to be amazed, literally means turned to stone."},
+    blurb:"Beech, oak, meadow, lake, and the sand on the shore.",
+    intro:"Two trees stand out here, the beech of the mountain forests and the oak, the tree of Gernika. With them come the leaf, the meadow, the lake, the mountain range, and the beach with its sand and stone.",
+    grammar:{title:"Long words come apart",body:"Mendilerroa, mountain range, is mendi plus lerro, line, literally a line of mountains. Hondartza, beach, is hondar, sand, plus -tza, an ending of abundance, literally a place of plentiful sand. Harea is the other word for sand, from Latin arena. Larrea, meadow, is the larre in akelarre. Harritu, to be amazed, literally means turned to stone."},
     wordIds:["pagoa","haritza","hostoa","larrea","aintzira","mendilerroa","hondartza","harea","harria"],
     tip:[["build",[["mendi","mountain"],["lerro","line"]],"mendilerroa","mountain range"],["note","Literally a line of mountains."],["build",[["hondar","sand"],["-tza","an ending of abundance"]],"hondartza","beach"],["note","Literally a place of plentiful sand. Harea is the other word for sand, from Latin arena."],["note","Larrea, meadow, is the larre in akelarre."],["note","Harritu, to be amazed, literally means turned to stone."]],
   },
   {
     id:"l47_weather",
     pro:true,
-    num:57,
+    num:62,
     title:"Weather and Wild Animals",
     titleEu:"Eguraldia eta animaliak",
     emoji:"⛈️",
     blurb:"Storms, lightning, the moon, and what lives in the woods.",
-    intro:"Storm, lightning and temperature, a sound, the moon and a star. Then five animals of the hills and woods: bear, bat, frog, snake and wild boar.",
-    grammar:{title:"Parts you already know",body:"Several words here are built from ones you have. Saguzarra, bat, is sagu, mouse, plus zahar, old. Basurdea, wild boar, is basa, wild, plus urde, pig. Sugegorria, viper, is literally red snake. Ilargia, moon, may be hil, month, plus argi, light, though that is debated. Keep hotsa, sound, apart from hotza, cold: one has ts and the other tz."},
+    intro:"Storm, lightning, and temperature, a sound, the moon, and a star. Then five animals of the hills and woods, the bear, bat, frog, snake, and wild boar.",
+    grammar:{title:"Parts you already know",body:"Several words here are built from ones you have. Saguzarra, bat, is sagu, mouse, plus zahar, old. Basurdea, wild boar, is basa, wild, plus urde, pig. The a of basa and the h of zahar drop when the parts join. Sugegorria, viper, is literally red snake. Ilargia, moon, may be hil, month, plus argi, light, though that is debated. Keep hotsa, sound, apart from hotza, cold. Hotsa has ts, and hotza has tz."},
     wordIds:["tenperatura","tximista","ekaitza","hotsa","ilargia","izarra","hartza","saguzarra","igela","sugea","txerri_basatia"],
-    tip:[["note","Several words here are built from ones you have."],["build",[["sagu","mouse"],["zahar","old"]],"saguzarra","bat"],["build",[["basa","wild"],["urde","pig"]],"basurdea","wild boar"],["note","Sugegorria, viper, is literally red snake."],["note","Ilargia, moon, may be hil, month, plus argi, light, though that is debated."],["warn","Keep hotsa, sound, apart from hotza, cold: one has ts and the other tz."]],
+    tip:[["note","Several words here are built from ones you have."],["build",[["sagu","mouse"],["zahar","old"]],"saguzarra","bat"],["build",[["basa","wild"],["urde","pig"]],"basurdea","wild boar"],["note","The a of basa and the h of zahar drop when the parts join."],["note","Sugegorria, viper, is literally red snake."],["note","Ilargia, moon, may be hil, month, plus argi, light, though that is debated."],["warn","Keep hotsa, sound, apart from hotza, cold. Hotsa has ts, and hotza has tz."]],
   },
   {
     id:"l48_house",
     pro:true,
-    num:58,
+    num:63,
     title:"Around the House",
     titleEu:"Etxeko gauzak",
     emoji:"🛏️",
     blurb:"Wardrobe, shelf, mirror, curtain, blanket.",
-    intro:"You know the rooms. These are the things inside them: wardrobe, ceiling and floor, shelf, lamp and mirror, curtain and rug, pillow and blanket.",
-    grammar:{title:"No gender, and four words that keep their -a",body:"Basque has no grammatical gender, so there is nothing to memorize alongside the noun. Four words here are loans that already end in -a and never add another: lanpara, gortina, alfonbra and manta. Burkoa, pillow, is from buru, head: the head thing, like lepokoa. Mind one vowel: zorua is the floor, and zoroa is the crazy one."},
+    intro:"You know the rooms. These are the things inside them, the wardrobe, ceiling, floor, shelf, lamp, mirror, curtain, rug, pillow, and blanket.",
+    grammar:{title:"No gender, and four words that keep their -a",body:"Basque nouns have no grammatical gender. Four words here are loans that already end in -a and never add another, lanpara, gortina, alfonbra, and manta. Gortina is the everyday word, and the academy prefers errezela. Burkoa, pillow, comes from buru, head. It is the head thing, like lepokoa. Mind one vowel. Zorua is the floor, and zoroa is the crazy one."},
     wordIds:["armairua","sabaia","zorua","apala","lanpara","ispilua","gortina","alfonbra","burkoa","manta"],
-    tip:[["note","Basque has no grammatical gender, so there is nothing to memorize alongside the noun."],["note","Four words here are loans that already end in -a and never add another: lanpara, gortina, alfonbra and manta."],["note","Burkoa, pillow, is from buru, head: the head thing, like lepokoa."],["warn","Mind one vowel: zorua is the floor, and zoroa is the crazy one."]],
+    tip:[["note","Basque nouns have no grammatical gender."],["note","Four words here are loans that already end in -a and never add another, lanpara, gortina, alfonbra, and manta."],["note","Gortina is the everyday word. The academy prefers errezela."],["note","Burkoa, pillow, comes from buru, head. It is the head thing, like lepokoa."],["warn","Mind one vowel. Zorua is the floor, and zoroa is the crazy one."]],
   },
   {
     id:"l49_family",
     pro:true,
-    num:59,
-    title:"Husbands, Cousins and Neighbors",
+    num:64,
+    title:"Husbands, Cousins, and Neighbors",
     titleEu:"Senideak",
     emoji:"👪",
     blurb:"The wider family, and the people who live next door.",
-    intro:"The family words so far covered the house you grew up in. This one covers everyone else: the spouse, the cousins, the nieces and nephews, and the neighbor who counts as family anyway.",
-    grammar:{title:"-kide means the one you share it with",body:"Kide is a member or companion, and it names the person you share something with. Bikotekidea, partner, is bikote, couple, plus kide. Lankidea, colleague, is lan, work, plus kide. Ezkontidea, spouse, is built the same way and is the formal word. Bizilaguna, neighbor, is bizi, to live, plus laguna, friend. Lehengusua and lehengusina are a rare pair: one of the few places Basque has a separate feminine form."},
-    wordIds:["senarra","emaztea","bikotea","bikotekidea","bizilaguna","lankidea","iloba","lehengusua","lehengusina","senitartea","lobak","ezkontidea"],
-    tip:[["note","Kide is a member or companion, and it names the person you share something with."],["build",[["bikote","couple"],["kide",""]],"bikotekidea","partner"],["build",[["lan","work"],["kide",""]],"lankidea","colleague"],["note","Ezkontidea, spouse, is built the same way and is the formal word."],["build",[["bizi","to live"],["laguna","friend"]],"bizilaguna","neighbor"],["note","Lehengusua and lehengusina are a rare pair: one of the few places Basque has a separate feminine form."]],
+    intro:"The wider family. The spouse, the partner, cousins, a nephew or niece, relatives, colleagues, and the neighbor.",
+    grammar:{title:"-kide means the one you share it with",body:"Kide is a member or companion, and it names the person you share something with. Bikotekidea, partner, is bikote, couple, plus kide. Lankidea, colleague, is lan, work, plus kide. Ezkontidea, spouse, is built the same way and is the formal word. After ezkon-, from ezkondu, to marry, kide becomes tide. Bizilaguna, neighbor, is bizi, to live, plus laguna, friend. Lehengusua and lehengusina are a rare pair. It is one of the few places Basque has a separate feminine form."},
+    wordIds:["senarra","emaztea","bikotea","bikotekidea","bizilaguna","lankidea","iloba","lehengusua","lehengusina","senitartea","ezkontidea"],
+    tip:[["note","Kide is a member or companion, and it names the person you share something with."],["build",[["bikote","couple"],["kide",""]],"bikotekidea","partner"],["build",[["lan","work"],["kide",""]],"lankidea","colleague"],["note","Ezkontidea, spouse, is built the same way and is the formal word. After ezkon-, from ezkondu, to marry, kide becomes tide."],["build",[["bizi","to live"],["laguna","friend"]],"bizilaguna","neighbor"],["note","Lehengusua and lehengusina are a rare pair. It is one of the few places Basque has a separate feminine form."]],
   },
   {
     id:"l50_talk",
     pro:true,
-    num:60,
+    num:65,
     title:"Keeping a Conversation Going",
     titleEu:"Elkarrizketan",
     emoji:"💬",
     blurb:"Questions, answers, agreement, and how to ask for a word.",
-    intro:"Eleven phrases for keeping a conversation going when your vocabulary runs out, which at this stage it will: asking why and which, agreeing, saying maybe, and asking how to say a thing.",
-    grammar:{title:"Asking for the word",body:"Nola esaten da hori euskaraz? asks how you say that in Basque. Zein da zure izena? is the standard way to ask a name. Ados nago is I agree. Mila esker, many thanks, is literally a thousand thanks. Zorionak, congratulations, is zori, fortune, plus on, good. Ondo ibili, take care, is literally walk well."},
-    wordIds:["zer_berri","mila_esker","zergatik","zein","ados","agian","zorionak","ondo_ibili","galdera","erantzuna","nola_esaten_da"],
-    tip:[["say","Nola esaten da hori euskaraz?","How do you say that in Basque?"],["say","Zein da zure izena?","What is your name?","The standard way to ask a name."],["say","Ados nago.","I agree."],["say","Mila esker.","Many thanks.","Literally a thousand thanks."],["build",[["zori","fortune"],["on","good"]],"zorionak","congratulations"],["say","Ondo ibili.","Take care.","Literally walk well."]],
+    intro:"Twelve words and phrases for keeping a conversation going. They ask why and which, agree, say maybe, say no problem, and ask how to say a thing.",
+    grammar:{title:"Asking for the word",body:"Nola esaten da hori euskaraz? asks how you say that in Basque. Zein da zure izena? is another way to ask a name, next to Nola duzu izena? Arazoa is a problem, and arazorik ez is no problem. Ados nago is I agree. Mila esker, many thanks, is literally a thousand thanks. Zorionak, congratulations, is zori, fortune, plus on, good. Ondo ibili, take care, is literally walk well."},
+    wordIds:["zer_berri","mila_esker","zergatik","zein","ados","agian","zorionak","ondo_ibili","galdera","erantzuna","nola_esaten_da","arazo"],
+    tip:[["say","Nola esaten da hori euskaraz?","How do you say that in Basque?"],["say","Zein da zure izena?","What is your name?","Another way to ask a name, next to Nola duzu izena?"],["say","Ados nago.","I agree."],["say","Mila esker.","Many thanks.","Literally a thousand thanks."],["build",[["zori","fortune"],["on","good"]],"zorionak","congratulations"],["say","Ondo ibili.","Take care.","Literally walk well."],["say","Arazorik ez.","No problem.","Arazoa is a problem."]],
   },
   {
     id:"l27_days",
-    pro:true,
-    num:61,
+    num:66,
     title:"The Days of the Week",
     titleEu:"Asteko egunak",
     emoji:"📅",
     blurb:"Monday through Sunday, and when things happen.",
-    intro:"You can already say today and tomorrow. These are the days themselves. Three of them are built from aste, the word for week, which makes them easier to remember than they look.",
-    grammar:{title:"Three days built from the week",body:"Astelehena, Monday, is aste, week, plus lehen, first. Asteartea, Tuesday, is aste plus arte, between. Asteazkena, Wednesday, is aste plus azken, last, usually explained as the last day of an old three-day week. The origins of the other four are uncertain. On a day ends in -an: astelehenean is on Monday. Every takes the -ero you know: ostegunero is every Thursday."},
-    wordIds:["astelehenea","asteartea","asteazkena","osteguna","ostirala","larunbata","igandea","goizean","arratsaldean","beti"],
+    intro:"You can already say today and tomorrow. These are the days themselves, and three of them are built from aste, the word for week.",
+    grammar:{title:"Three days built from the week",body:"Astelehena, Monday, is aste, week, plus lehen, first. Asteartea, Tuesday, is aste plus arte, between. Asteazkena, Wednesday, is aste plus azken, last, usually explained as the last day of an old three-day week. The origins of the other four are uncertain. On a day ends in -an, so astelehenean is on Monday. Every takes the -ero you know, so ostegunero is every Thursday."},
+    wordIds:["astelehenea","asteartea","asteazkena","osteguna","ostirala","larunbata","igandea"],
     tip:[["build",[["aste","week"],["lehen","first"]],"astelehena","Monday"],["build",[["aste","week"],["arte","between"]],"asteartea","Tuesday"],["build",[["aste","week"],["azken","last"]],"asteazkena","Wednesday"],["note","Asteazkena is usually explained as the last day of an old three-day week. The origins of the other four are uncertain."],["say","astelehenean","on Monday","On a day ends in -an."],["say","ostegunero","every Thursday","Every takes the -ero you know."]],
   },
   {
     id:"l50_ordinals",
     pro:true,
-    num:62,
+    num:67,
     title:"Putting Things in Order",
     titleEu:"Lehena eta bigarrena",
     emoji:"\uD83E\uDD47",
     blurb:"First, second, third, and the ending that makes them.",
-    intro:"You can count. Putting things in order is a separate job, and Basque does it by adding one ending to numbers you already know. Only the first of them is irregular.",
-    grammar:{title:"Garren, the ordinal ending",body:"Take a number and add -garren, then the -a: bi gives bigarrena, hiru gives hirugarrena, lau gives laugarrena. Bost drops its t: bosgarrena. First is the exception: lehena, not batgarrena. Unlike a describing word, the ordinal goes in front of its noun and hands it the -a: bosgarren solairua is the fifth floor, and hirugarren aldiz is for the third time."},
+    intro:"You can count. Putting things in order is a separate job, and Basque does it by adding one ending to numbers you already know. Only the first is a different word.",
+    grammar:{title:"Garren, the ordinal ending",body:"Take a number and add -garren, then the -a, so bi gives bigarrena, hiru gives hirugarrena, and lau gives laugarrena. Bost drops its t, giving bosgarrena. First is the exception. It is lehena, not batgarrena, and lehenengo is another common word for first, as in lehenengo aldiz, the first time. Unlike a describing word, the ordinal goes in front of its noun and hands it the -a, so bosgarren solairua is the fifth floor, and hirugarren aldiz is for the third time."},
     wordIds:["lehena","bigarrena","hirugarrena","laurgarrena","bosgarrena","seigarrena","zazpigarrena","zortzigarrena","bederatzigarrena","hamargarrena"],
-    tip:[["note","Take a number and add -garren, then the -a."],["forms",[["bi","bigarrena"],["hiru","hirugarrena"],["lau","laugarrena"],["bost","bosgarrena"]]],["note","Bost drops its t."],["warn","First is the exception: lehena, not batgarrena."],["note","Unlike a describing word, the ordinal goes in front of its noun and hands it the -a."],["pair",["bosgarren solairua","the fifth floor"],["hirugarren aldiz","for the third time"]]],
-  },
-  {
-    id:"l51_twenties2",
-    pro:true,
-    num:63,
-    title:"Finishing the Twenties",
-    titleEu:"Hogeiak osatzen",
-    emoji:"\u2797",
-    blurb:"Fifty, seventy, ninety, and three of the four operations.",
-    intro:"Counting Past Twenty gave you the rule and the round numbers. These are the numbers in between that the rule produces, plus the words for arithmetic.",
-    grammar:{title:"The twenties, completed",body:"Fifty is forty and ten: berrogeita hamar. Seventy is sixty and ten: hirurogeita hamar. Ninety is eighty and ten: laurogeita hamar. The operations add -keta to a short word: ken, minus, gives kenketa, bider, times, gives biderketa, and zati, divided by, gives zatiketa. The short words do the sums: bost ken hiru, bi is five minus three is two, and bi bider hiru sei da is two times three is six."},
-    wordIds:["berrogeita_hamar","hirurogeita_hamar","laurogeita_hamar","erdia","birritan","ken","biderketa","zatiketa"],
-    tip:[["forms",[["50","berrogeita hamar","forty and ten"],["70","hirurogeita hamar","sixty and ten"],["90","laurogeita hamar","eighty and ten"]]],["note","The operations add -keta to a short word."],["forms",[["minus","ken","gives kenketa"],["times","bider","gives biderketa"],["divided by","zati","gives zatiketa"]]],["note","The short words do the sums."],["say","Bost ken hiru, bi.","Five minus three is two."],["say","Bi bider hiru sei da.","Two times three is six."]],
+    tip:[["note","Take a number and add -garren, then the -a."],["forms",[["bi","bigarrena"],["hiru","hirugarrena"],["lau","laugarrena"],["bost","bosgarrena"]]],["note","Bost drops its t."],["warn","First is the exception. It is lehena, not batgarrena."],["say","lehenengo aldiz","the first time","Lehenengo is another common word for first."],["note","Unlike a describing word, the ordinal goes in front of its noun and hands it the -a."],["pair",["bosgarren solairua","the fifth floor"],["hirugarren aldiz","for the third time"]]],
   },
   {
     id:"l52_farm",
     pro:true,
-    num:64,
+    num:68,
     title:"Farm and Forest Animals",
     titleEu:"Baserriko animaliak",
     emoji:"\uD83E\uDECF",
-    blurb:"Donkeys, deer, ducks, and a squirrel with a surprising name.",
-    intro:"The animals of the countryside and the farmyard: donkey, deer and squirrel, rat, pigeon, duck, goose and rooster.",
-    grammar:{title:"The red cat",body:"Katagorria, squirrel, is katu, cat, plus gorri, red: a red cat. Oilarra, rooster, shares its root with oiloa, hen, and oilaskoa, chicken. Ahatea, duck, and antzara, goose, both came from Latin, anatem and anser. Arratoia, rat, is a loan with a vowel added in front, because old Basque avoided words beginning with r. That is also why Rome is Erroma. Usoa is one word for both pigeon and dove."},
-    wordIds:["astoa","oreina","katagorria","arratoia","usoa","ahatea","antzara","oilarra"],
-    tip:[["build",[["katu","cat"],["gorri","red"]],"katagorria","squirrel"],["note","Literally a red cat."],["note","Oilarra, rooster, shares its root with oiloa, hen, and oilaskoa, chicken."],["pair",["ahatea","duck, from Latin anatem"],["antzara","goose, from Latin anser"]],["note","Arratoia, rat, is a loan with a vowel added in front, because old Basque avoided words beginning with r. That is also why Rome is Erroma."],["note","Usoa is one word for both pigeon and dove."]],
+    blurb:"Donkeys, deer, ducks, and other farm and forest animals.",
+    intro:"The animals of the countryside and the farmyard. Cat, wolf, goat, rabbit, donkey, deer, squirrel, rat, pigeon, duck, goose, and rooster.",
+    grammar:{title:"The red cat",body:"Otsoa, wolf, is in otsaila, February, usually explained as the wolf month. Aker is the billy goat, and akelarre, a witches' gathering, is aker plus larre, meadow. Katagorria, squirrel, is katu, cat, plus gorri, red, literally a red cat. Katu becomes kata- at the start of a compound, as in katakume. Oilarra, rooster, shares its root with oiloa, hen, and oilaskoa, chicken. Ahatea, duck, and antzara, goose, both came from Latin, anatem and anser. Arratoia, rat, is a loan with a vowel added in front, because old Basque avoided words beginning with r. That is also why Rome is Erroma. Usoa is one word for both pigeon and dove."},
+    wordIds:["katua","otsoa","ahuntza","untxia","astoa","oreina","katagorria","arratoia","usoa","ahatea","antzara","oilarra"],
+    tip:[["pair",["otsoa","wolf"],["otsaila","February, usually explained as the wolf month"]],["build",[["aker","billy goat"],["larre","meadow"]],"akelarre","a witches' gathering"],["build",[["katu","cat"],["gorri","red"]],"katagorria","squirrel"],["note","Literally a red cat. Katu becomes kata- at the start of a compound, as in katakume."],["note","Oilarra, rooster, shares its root with oiloa, hen, and oilaskoa, chicken."],["pair",["ahatea","duck, from Latin anatem"],["antzara","goose, from Latin anser"]],["note","Arratoia, rat, is a loan with a vowel added in front, because old Basque avoided words beginning with r. That is also why Rome is Erroma."],["note","Usoa is one word for both pigeon and dove."]],
   },
   {
     id:"l53_sea",
     pro:true,
-    num:65,
+    num:69,
     title:"Creatures of the Sea and Sky",
     titleEu:"Itsasoa eta zerua",
     emoji:"\uD83D\uDC0B",
     blurb:"Whales, octopus, eagles, and the water pig.",
-    intro:"Animals of the sea and the air: eagle and butterfly, dolphin and whale, octopus, crab and shrimp, and the word for a pet.",
-    grammar:{title:"Izurdea, the water pig",body:"Izurdea, dolphin, is usually explained as an old root iz, water, plus urde, pig: a water pig. You met urde in basurdea, the wild boar, and the same iz is in izotz, ice. Basque sailors were among the first commercial whalers in Europe, hunting balea from coastal watchtowers in the Middle Ages and reaching Newfoundland by the 1500s. The arrano beltza, the black eagle, was a seal of the kings of Navarre."},
+    intro:"Animals of the sea and the air. There are the eagle, butterfly, dolphin, whale, octopus, crab, and shrimp, and the word for a pet.",
+    grammar:{title:"Izurdea, the water pig",body:"Izurdea, dolphin, is usually explained as an old root iz, water, plus urde, pig, so it is a water pig. You met urde in basurdea, the wild boar, and the same iz may be in izotz, ice. Basque sailors were among the first commercial whalers in Europe, hunting balea from coastal watchtowers in the Middle Ages and reaching Newfoundland by the 1500s. The arrano beltza, the black eagle, was a seal of the kings of Navarre."},
     wordIds:["arranoa","tximeleta","izurdea","balea","olagarroa","karramarroa","ganba","maskota"],
-    tip:[["build",[["iz","water, an old root"],["urde","pig"]],"izurdea","dolphin"],["note","This is the usual explanation: a water pig. You met urde in basurdea, the wild boar, and the same iz is in izotz, ice."],["note","Basque sailors were among the first commercial whalers in Europe, hunting balea from coastal watchtowers in the Middle Ages and reaching Newfoundland by the 1500s."],["note","The arrano beltza, the black eagle, was a seal of the kings of Navarre."]],
+    tip:[["build",[["iz","water, an old root"],["urde","pig"]],"izurdea","dolphin"],["note","This is the usual explanation, a water pig. You met urde in basurdea, the wild boar, and the same iz may be in izotz, ice."],["note","Basque sailors were among the first commercial whalers in Europe, hunting balea from coastal watchtowers in the Middle Ages and reaching Newfoundland by the 1500s."],["note","The arrano beltza, the black eagle, was a seal of the kings of Navarre."]],
   },
   {
     id:"l54_feeling",
     pro:true,
-    num:66,
+    num:70,
     title:"How You Are Feeling",
     titleEu:"Nola zauden",
     emoji:"\uD83D\uDE0C",
     blurb:"Calm, angry, nervous, bored, and how to say it about yourself.",
-    intro:"Words for a state you are in right now: calm, angry, nervous, surprised, bored, embarrassed and glad. All of them go with egon, as every passing state does.",
+    intro:"Seven words for how you feel, calm, angry, nervous, surprised, bored, embarrassed, and glad. Six of them describe a state you are in, and go with egon. The seventh, poztu, is the verb for being glad.",
     grammar:{title:"Ta, the state a verb leaves behind",body:"Lasai nago is I am calm, haserre nago is I am angry, and urduri nago is I am nervous. Add -ta to a verb and you get the state it leaves you in, as in nekatuta. Aspertu, to get bored, gives aspertuta nago, I am bored. Lotsatu gives lotsatuta nago, I am embarrassed, and harritu gives harrituta nago, I am surprised. Poztu, to make happy, is the verb in pozten nau zu ezagutzeak."},
     wordIds:["lasaia","haserre","urduri","harritu","aspertuta","lotsatuta","poztu"],
     tip:[["forms",[["lasai nago","I am calm"],["haserre nago","I am angry"],["urduri nago","I am nervous"]]],["note","Add -ta to a verb and you get the state it leaves you in, as in nekatuta."],["forms",[["aspertu","aspertuta nago","I am bored"],["lotsatu","lotsatuta nago","I am embarrassed"],["harritu","harrituta nago","I am surprised"]]],["note","Aspertu is to get bored. Poztu, to make happy, is the verb in pozten nau zu ezagutzeak."]],
@@ -7756,168 +8355,142 @@ var LESSONS=[
   {
     id:"l55_feelingnouns",
     pro:true,
-    num:67,
+    num:71,
     title:"Feelings as Things",
-    titleEu:"Sentimenduak",
+    titleEu:"Kezka, lotsa eta pena",
     emoji:"\uD83D\uDCAD",
     blurb:"Worry, shame, happiness, and naming a feeling rather than having it.",
-    intro:"The last lesson's feelings, now as things you have: excitement, shame, cheerfulness, worry, surprise and sorrow. As with beldurra, a feeling named as a thing takes have.",
-    grammar:{title:"From how you feel to what it is",body:"Kezka handia dut is I have a big worry. Kezka is the noun for kezkatu, to worry, and harridura, surprise, is the noun for harritu. Alaitasuna, cheerfulness, is alai, cheerful, plus -tasuna, the ending in askatasuna. Ilusioa usually means excitement or eager hope, not illusion, though it can mean that too: ilusioa daukat is I am excited. Ze pena! is what a shame."},
+    intro:"The last lesson's feelings, now as things you have, excitement, shame, cheerfulness, worry, surprise, and sorrow. Many take have, as beldurra does, as in kezka handia dut.",
+    grammar:{title:"From how you feel to what it is",body:"Kezka handia dut is I have a big worry. Kezka is the noun for kezkatu, to worry, and harridura, surprise, is the noun for harritu. Alaitasuna, cheerfulness, is alai, cheerful, plus -tasuna, the ending in askatasuna. Ilusioa usually means excitement or eager hope, not illusion, though it can mean that too. Ilusioa dut is I am excited. Zer pena! is what a shame, and ze pena is the everyday spoken form."},
     wordIds:["ilusioa","lotsa","alaitasuna","kezka","harridura","pena"],
-    tip:[["say","Kezka handia dut.","I have a big worry."],["pair",["kezka","the noun for kezkatu, to worry"],["harridura","surprise, the noun for harritu"]],["build",[["alai","cheerful"],["-tasuna",""]],"alaitasuna","cheerfulness"],["note","-tasuna is the ending in askatasuna."],["warn","Ilusioa usually means excitement or eager hope, not illusion, though it can mean that too."],["say","Ilusioa daukat.","I am excited."],["say","Ze pena!","What a shame!"]],
+    tip:[["say","Kezka handia dut.","I have a big worry."],["pair",["kezka","the noun for kezkatu, to worry"],["harridura","surprise, the noun for harritu"]],["build",[["alai","cheerful"],["-tasuna",""]],"alaitasuna","cheerfulness"],["note","-tasuna is the ending in askatasuna."],["warn","Ilusioa usually means excitement or eager hope, not illusion, though it can mean that too."],["say","Ilusioa dut.","I am excited."],["say","Zer pena!","What a shame!","Ze pena is the everyday spoken form."]],
   },
   {
     id:"l56_qualities",
     pro:true,
-    num:68,
-    title:"Clean, Warm and Wide",
+    num:72,
+    title:"Clean, Warm, and Wide",
     titleEu:"Nolakoa den",
     emoji:"\uD83E\uDDFC",
     blurb:"Everyday qualities, and two words for measuring how much.",
-    intro:"Everyday describing words: interesting, clean, normal and cheerful, lukewarm and healthy, wide and narrow, smooth and full. With them come less and enough.",
-    grammar:{title:"Between hot and cold",body:"Epela is lukewarm, between beroa and hotza: ur epela is lukewarm water, and eguraldi epela is mild weather. Osasuntsua, healthy, is osasun, health, plus the -tsu of eguzkitsua. Interesgarria ends in -garri, causing: a thing that causes interest. Gutxiago, less, is gutxi plus -ago, and it is the opposite of gehiago. Beterik nago is I am full, with the state ending of gaixorik."},
+    intro:"Everyday describing words. There are interesting, clean, normal, cheerful, lukewarm, healthy, wide, narrow, smooth, and full. With them come less and enough.",
+    grammar:{title:"Between hot and cold",body:"Epela is lukewarm, between beroa and hotza, so ur epela is lukewarm water, and eguraldi epela is mild weather. Osasuntsua, healthy, is osasun, health, plus the -tsu of eguzkitsua. Interesgarria ends in -garri, which means causing. It is a thing that causes interest. Gutxiago, less, is gutxi plus -ago, and it is the opposite of gehiago. Beterik nago is I am full, with the state ending of gaixorik."},
     wordIds:["interesgarria","garbia","normala","alaia","epela","osasuntsua","gutxiago","nahikoa","zabala","estua","leuna","beterik"],
-    tip:[["note","Epela is lukewarm, between beroa and hotza."],["pair",["ur epela","lukewarm water"],["eguraldi epela","mild weather"]],["build",[["osasun","health"],["-tsu",""]],"osasuntsua","healthy"],["note","The same -tsu as in eguzkitsua."],["note","Interesgarria ends in -garri, causing: a thing that causes interest."],["build",[["gutxi","little"],["-ago",""]],"gutxiago","less"],["note","It is the opposite of gehiago."],["say","Beterik nago.","I am full.","With the state ending of gaixorik."]],
+    tip:[["note","Epela is lukewarm, between beroa and hotza."],["pair",["ur epela","lukewarm water"],["eguraldi epela","mild weather"]],["build",[["osasun","health"],["-tsu",""]],"osasuntsua","healthy"],["note","The same -tsu as in eguzkitsua."],["note","Interesgarria ends in -garri, which means causing. It is a thing that causes interest."],["build",[["gutxi","little"],["-ago",""]],"gutxiago","less"],["note","It is the opposite of gehiago."],["say","Beterik nago.","I am full.","With the state ending of gaixorik."]],
   },
   {
     id:"l57_school",
     pro:true,
-    num:69,
+    num:73,
     title:"School and Office",
     titleEu:"Eskola eta bulegoa",
     emoji:"\uD83C\uDFEB",
     blurb:"Teachers, students, meetings, and being out of work.",
-    intro:"Work and study: teacher and student, office and meeting, worker, appointment, employment, sick leave and unemployment. Most of these are made of parts you already know.",
-    grammar:{title:"Le and gile, two ways to name a doer",body:"Ikaslea, student, is ikasi, to learn, plus the -le of irakurlea. Irakaslea, teacher, is built the same way on irakatsi, to teach. Langilea, worker, is lan plus -gile, maker. Langabezia, unemployment, is lan plus gabezia, lack. Hitzordua, appointment, is hitz, word, plus ordua, hour. Maisua and andereñoa are a man and a woman who teach primary school, another rare gendered pair. Irakaslea covers everyone."},
+    intro:"Work and study. Teacher, student, office, meeting, worker, appointment, employment, sick leave, and unemployment. Most of these are made of parts you already know.",
+    grammar:{title:"Le and gile, two ways to name a doer",body:"Ikaslea, student, is ikasi, to learn, plus the -le of irakurlea. Irakaslea, teacher, is built the same way on irakatsi, to teach, and the ts of irakatsi becomes s. Langilea, worker, is lan plus -gile, maker. Langabezia, unemployment, is lan plus gabezia, lack. Hitzordua, appointment, is hitz, word, plus ordua, hour. Maisua and andereñoa are a man and a woman who teach primary school, another rare gendered pair. Irakaslea covers everyone."},
     wordIds:["irakaslea","ikaslea","bulegoa","bilera","langilea","hitzordua","enplegua","baja","langabezia","maisua","anderenoa"],
-    tip:[["build",[["ikasi","to learn"],["-le",""]],"ikaslea","student"],["note","The same -le as in irakurlea. Irakaslea, teacher, is built the same way on irakatsi, to teach."],["build",[["lan","work"],["-gile","maker"]],"langilea","worker"],["build",[["lan","work"],["gabezia","lack"]],"langabezia","unemployment"],["build",[["hitz","word"],["ordua","hour"]],"hitzordua","appointment"],["note","Maisua and andereñoa are a man and a woman who teach primary school, another rare gendered pair. Irakaslea covers everyone."]],
+    tip:[["build",[["ikasi","to learn"],["-le",""]],"ikaslea","student"],["note","The same -le as in irakurlea. Irakaslea, teacher, is built the same way on irakatsi, to teach, and the ts becomes s."],["build",[["lan","work"],["-gile","maker"]],"langilea","worker"],["build",[["lan","work"],["gabezia","lack"]],"langabezia","unemployment"],["build",[["hitz","word"],["ordua","hour"]],"hitzordua","appointment"],["note","Maisua and andereñoa are a man and a woman who teach primary school, another rare gendered pair. Irakaslea covers everyone."]],
   },
   {
     id:"l58_music",
     pro:true,
-    num:70,
-    title:"Music, Dance and Pelota",
+    num:74,
+    title:"Music, Dance, and Pelota",
     titleEu:"Musika eta dantza",
     emoji:"\uD83C\uDFB5",
     blurb:"Singers, dancers, players, and the ending they share.",
-    intro:"Music, dance, pelota and improvised verse, with the people who do them. They are all named with one ending, -ari.",
-    grammar:{title:"Ari, the one who does it",body:"The ending -ari names the one who does a thing, as it did in sukaldaria. Dantza gives dantzaria, a dancer, and pilota gives pilotaria, a player. Sometimes an l comes first: abestu, to sing, gives abeslaria, and bertsoa gives bertsolaria, who improvises sung verse. To dance is dantza egin, with the egin of lan egin. An instrument takes jo: musika tresna bat jotzen duzu? is do you play an instrument?"},
+    intro:"Music, dance, pelota, and improvised verse, with the people who do them. They are all named with one ending, -ari.",
+    grammar:{title:"Ari, the one who does it",body:"The ending -ari names the one who does a thing, as it did in sukaldaria. Dantza gives dantzaria, a dancer, and pilota gives pilotaria, a player. Sometimes an l comes first. Abestu, to sing, gives abeslaria, and bertsoa gives bertsolaria, who improvises sung verse. To dance is dantza egin, with the egin of lan egin. An instrument takes jo. Musika tresna bat jotzen duzu? is do you play an instrument?"},
     wordIds:["musika","dantza","dantzaria","abeslaria","musika_tresna","pilota","bertsoa"],
     tip:[["note","The ending -ari names the one who does a thing, as it did in sukaldaria."],["forms",[["dantza","dantzaria","a dancer"],["pilota","pilotaria","a player"]]],["note","Sometimes an l comes first."],["forms",[["abestu","abeslaria","to sing gives the singer"],["bertsoa","bertsolaria","who improvises sung verse"]]],["note","To dance is dantza egin, with the egin of lan egin."],["say","Musika tresna bat jotzen duzu?","Do you play an instrument?","An instrument takes jo."]],
   },
   {
     id:"l59_festival",
     pro:true,
-    num:71,
+    num:75,
     title:"Festivals and the Cider House",
     titleEu:"Festak eta sagardotegia",
     emoji:"\uD83E\uDD73",
     blurb:"Sagardotegis, pintxo-pote, theater, and where to find them.",
-    intro:"Festival, cider house and pintxo-pote. Theater, painting and literature. And the sports center.",
-    grammar:{title:"Tegi, the place for a thing",body:"Sagardotegia, cider house, is sagardo, cider, plus -tegi, place: the same ending as in lantegia and liburutegia. The houses open from January to April, and the cider comes straight from the barrel when someone calls Txotx. Kiroldegia, sports center, is kirol, sport, plus the same ending, written -degi after the l. Pintxo-pote is going from bar to bar with a pintxo and a drink at each, common on Thursday and Friday evenings."},
+    intro:"Festival, cider house, and pintxo-pote. Theater, painting, and literature. And the sports center.",
+    grammar:{title:"Tegi, the place for a thing",body:"Sagardotegia, cider house, is sagardo, cider, plus -tegi, place, the same ending as in lantegia and liburutegia. The houses open from January to April, and the cider comes straight from the barrel when someone calls Txotx. Kiroldegia, sports center, is kirol, sport, plus the same ending, written -degi after the l. Pintxo-pote is going from bar to bar with a pintxo and a drink at each, common on Thursday and Friday evenings."},
     wordIds:["festa","sagardotegia","pintxo_pote","antzerkia","margolana","kiroldegi","literatura"],
     tip:[["build",[["sagardo","cider"],["-tegi","place"]],"sagardotegia","cider house"],["note","The same ending as in lantegia and liburutegia."],["note","The houses open from January to April, and the cider comes straight from the barrel when someone calls Txotx."],["build",[["kirol","sport"],["-tegi",""]],"kiroldegia","sports center"],["note","Here the ending is written -degi, after the l."],["note","Pintxo-pote is going from bar to bar with a pintxo and a drink at each, common on Thursday and Friday evenings."]],
   },
   {
     id:"l60_colors3",
     pro:true,
-    num:72,
+    num:76,
     title:"More Colors",
     titleEu:"Kolore gehiago",
     emoji:"\uD83C\uDF08",
     blurb:"Silver, brown, gray, and light against dark.",
-    intro:"Silver, brown and gray, with the two words that make any color lighter or darker: argia and iluna.",
-    grammar:{title:"Argi and ilun, light and dark",body:"Put argia or iluna after a color and you have shaded it: urdin argia is light blue, and urdin iluna is dark blue. The color drops its -a and the shade carries it, as with any describing word. Two colors can also join: zuri-horia, white-yellow, is cream. Berdexka is greenish, with the -xka that made a fork a little pitchfork. Marroia and grisa both came from Spanish."},
+    intro:"Silver, brown, and gray, with the two words that make any color lighter or darker, argia and iluna.",
+    grammar:{title:"Argi and ilun, light and dark",body:"Put argia or iluna after a color and you have shaded it, so urdin argia is light blue, and urdin iluna is dark blue. The color drops its -a and the shade carries it, as with any describing word. Two colors can also join, so zuri-horia, white-yellow, is cream. Berdexka is greenish, with the -xka that made a fork a little pitchfork. Marroia and grisa both came from Spanish."},
     wordIds:["zilarra","urdina_iluna","urdin_argia","hori_iluna","berdexka","zuri_horia","marroia","gris","kolore_argia","kolore_iluna"],
-    tip:[["note","Put argia or iluna after a color and you have shaded it."],["pair",["urdin argia","light blue"],["urdin iluna","dark blue"]],["note","The color drops its -a and the shade carries it, as with any describing word."],["say","zuri-horia","cream","Two colors can also join: literally white-yellow."],["note","Berdexka is greenish, with the -xka that made a fork a little pitchfork."],["note","Marroia and grisa both came from Spanish."]],
+    tip:[["note","Put argia or iluna after a color and you have shaded it."],["pair",["urdin argia","light blue"],["urdin iluna","dark blue"]],["note","The color drops its -a and the shade carries it, as with any describing word."],["say","zuri-horia","cream","Two colors can also join. Zuri-horia is literally white-yellow."],["note","Berdexka is greenish, with the -xka that made a fork a little pitchfork."],["note","Marroia and grisa both came from Spanish."]],
   },
   {
     id:"l61_town",
     pro:true,
-    num:73,
+    num:77,
     title:"Town and Government",
     titleEu:"Udala eta herria",
     emoji:"\uD83C\uDFDB\uFE0F",
     blurb:"The council, the mayor, the stadium, and the pool.",
-    intro:"The institutions of a town and the people who run them: government and politics, the council and the mayor, the theater, the stadium and the pool.",
-    grammar:{title:"Leku and tegi, two words for place",body:"Igerilekua, swimming pool, is igeri, swimming, plus leku, place, which does the same job as -tegi. Keep one pair apart: antzerkia is theater as an art, and antzokia is the building. Udala is the council, and its building is the udaletxea, the council house. Alkatea is the southern word for mayor, where the north says auzapeza. Adinekoa, an elderly person, is adin, age, plus -eko: the one of age, and the respectful word."},
+    intro:"The institutions of a town and the people who run them. Government, politics, the council, the mayor, the theater, the stadium, and the pool.",
+    grammar:{title:"Leku and tegi, two words for place",body:"Igerilekua, swimming pool, is igeri, swimming, plus leku, place, which does the same job as -tegi. Keep one pair apart. Antzerkia is theater as an art, and antzokia is the building. Udala is the council, and its building is the udaletxea, the council house. Alkatea is the southern word for mayor, where the north says auzapeza. Adinekoa, an elderly person, is adin, age, plus -eko, literally the one of age, and it is the respectful word."},
     wordIds:["gobernua","politika","hizkuntz_komunitatea","alkatea","udala","antzokia","estadioa","igerilekua","adinekoa"],
-    tip:[["build",[["igeri","swimming"],["leku","place"]],"igerilekua","swimming pool"],["note","Leku does the same job as -tegi."],["warn","Keep one pair apart: antzerkia is theater as an art, and antzokia is the building."],["note","Udala is the council, and its building is the udaletxea, the council house."],["pair",["alkatea","mayor, the southern word"],["auzapeza","what the north says"]],["build",[["adin","age"],["-eko",""]],"adinekoa","an elderly person"],["note","Literally the one of age, and the respectful word."]],
-  },
-  {
-    id:"l62_smallwords",
-    pro:true,
-    num:74,
-    title:"Small Words",
-    titleEu:"Hitz txikiak",
-    emoji:"\uD83D\uDCA1",
-    blurb:"Agreeing, hedging, thanking, and two days English needs four words for.",
-    intro:"Small words that make a conversation sound like one: without, exactly, a mistake, I am not sure, ever and never. With them come egin, to do or make, and four ways to place a thing in time: at one o'clock, half past, etzi, the day after tomorrow, and herenegun, the day before yesterday.",
-    grammar:{title:"Egin, the verb that helps the others",body:"Egin means to do or make, and it builds verbs out of nouns. You have seen lan egin, to work, and hitz egin, to speak. Barre egin is to laugh, and negar egin is to cry. Gabe, without, comes after its word: zu gabe is without you. Inoiz is ever, and with ez it is never. Sekula is a stronger never. Half past joins the quarters you know: ordu bata eta erdiak dira is it is half past one."},
-    wordIds:["egin","gabe","hori_da","akatsa","ziur_ez_nago","mila_esker_denagatik","nongoa_origin","inoiz","sekula","ordu_batean","eta_erdia","etzi","herenegun"],
-    tip:[["note","Egin means to do or make, and it builds verbs out of nouns."],["forms",[["lan egin","to work"],["hitz egin","to speak"],["barre egin","to laugh"],["negar egin","to cry"]]],["say","zu gabe","without you","Gabe, without, comes after its word."],["pair",["inoiz","ever, and with ez it is never"],["sekula","a stronger never"]],["say","Ordu bata eta erdiak dira.","It is half past one.","Half past joins the quarters you know."]],
-  },
-  {
-    id:"l28_verbs",
-    pro:true,
-    num:75,
-    title:"Verbs You Will Use",
-    titleEu:"Aditz nagusiak",
-    emoji:"🗣️",
-    blurb:"Ten verbs that carry most of a conversation.",
-    intro:"Ten verbs: to speak, understand, help and think, to give and take, to say, know, need and see. Several are already inside phrases you use, such as ez dut ulertzen and ez dakit.",
-    grammar:{title:"The form you learn is the participle",body:"A verb is listed in one form: ulertu is to understand, and also understood. For what you do now the ending changes and a verb you know follows: ulertzen dut is I understand. That is the ulertzen in ez dut ulertzen. Two examples here look ahead with -ko: lagunduko dizut is I will help you, and ikusiko dugu is we will see. Esan is to say a particular thing, and mintzatu is to speak in general. Jakin, to know, is behind badakit and ez dakit."},
-    wordIds:["mintzatu","ulertu","lagundu","pentsatu","eman","hartu","esan","jakin","behar","ikusi"],
-    tip:[["note","A verb is listed in one form: ulertu is to understand, and also understood."],["say","Ulertzen dut.","I understand.","For what you do now the ending changes and a verb you know follows. That is the ulertzen in ez dut ulertzen."],["note","Two examples here look ahead with -ko."],["pair",["lagunduko dizut","I will help you"],["ikusiko dugu","we will see"]],["pair",["esan","to say a particular thing"],["mintzatu","to speak in general"]],["note","Jakin, to know, is behind badakit and ez dakit."]],
+    tip:[["build",[["igeri","swimming"],["leku","place"]],"igerilekua","swimming pool"],["note","Leku does the same job as -tegi."],["warn","Keep one pair apart. Antzerkia is theater as an art, and antzokia is the building."],["note","Udala is the council, and its building is the udaletxea, the council house."],["pair",["alkatea","mayor, the southern word"],["auzapeza","what the north says"]],["build",[["adin","age"],["-eko",""]],"adinekoa","an elderly person"],["note","Literally the one of age, and the respectful word."]],
   },
   {
     id:"l81_past",
     pro:true,
-    num:76,
+    num:78,
     title:"It Happened",
     titleEu:"Nintzen eta nuen",
     emoji:"\uD83D\uDCDC",
     blurb:"The past of both verbs, and the two marks they carry.",
-    intro:"Every verb form you have met so far is a present one. These are the past forms of izan and of the have-verb, the two that carry a Basque sentence. All six end in -n.",
-    grammar:{title:"The past ends in -n",body:"Every past form here ends in -n. Naiz becomes nintzen, da becomes zen, and gara becomes ginen. The have-verb changes the same way: dut becomes nuen, du becomes zuen, and dugu becomes genuen. The have-verb keeps its u in the past, while izan has no u anywhere. That u is what tells zen from zuen. The sentence around the verb does not move: ogia jan dut becomes ogia jan nuen, and nothing else changes."},
+    intro:"So far the verbs have been present and future. These are the past forms of izan and of the have-verb, the two helper verbs that carry a Basque sentence. All six end in -n.",
+    grammar:{title:"The past ends in -n",body:"Every past form here ends in -n. Naiz becomes nintzen, da becomes zen, and gara becomes ginen. The have-verb changes the same way, so dut becomes nuen, du becomes zuen, and dugu becomes genuen. The have-verb keeps its u in the past, while izan has no u anywhere. That u is what tells zen from zuen. The sentence around the verb does not move, so ogia jan dut becomes ogia jan nuen, and nothing else changes."},
     wordIds:["nintzen","zen","ginen","nuen","zuen","genuen"],
-    tip:[["note","Every past form here ends in -n."],["forms",[["naiz","nintzen","I was"],["da","zen","he, she, it was"],["gara","ginen","we were"]]],["note","The have-verb changes the same way."],["forms",[["dut","nuen","I had"],["du","zuen","he, she, it had"],["dugu","genuen","we had"]]],["note","The have-verb keeps its u in the past, while izan has no u anywhere. That u is what tells zen from zuen."],["pair",["ogia jan dut","I have eaten the bread"],["ogia jan nuen","I ate the bread"]],["note","The sentence around the verb does not move, and nothing else changes."]],
+    tip:[["note","Every past form here ends in -n."],["forms",[["naiz","nintzen","I was"],["da","zen","he, she, or it was"],["gara","ginen","we were"]]],["note","The have-verb changes the same way."],["forms",[["dut","nuen","I had"],["du","zuen","he, she, or it had"],["dugu","genuen","we had"]]],["note","The have-verb keeps its u in the past, while izan has no u anywhere. That u is what tells zen from zuen."],["pair",["ogia jan dut","I have eaten the bread"],["ogia jan nuen","I ate the bread"]],["note","The sentence around the verb does not move, and nothing else changes."]],
   },
   {
     id:"l29_linking",
     pro:true,
-    num:77,
+    num:79,
     title:"Joining Your Thoughts",
     titleEu:"Lokailuak",
     emoji:"🔗",
     blurb:"The small words that turn sentences into speech.",
-    intro:"You can say things. Now join them. These words add, contrast and conclude: even so, therefore, moreover, on the other hand. With them come three phrases for a conversation: honestly, I mean, and you are right.",
-    grammar:{title:"Where a connector sits",body:"Most of these open their sentence: hala ere joango naiz is even so, I will go, and gainera, oso polita da is moreover, it is very nice. Aldiz is the exception. It comes after the first word: ni aldiz etxean geratuko naiz is I, on the other hand, will stay at home. Beraz and hortaz both mean therefore. Arrazoia duzu, you are right, is literally you have the reason. Esan nahi dut, I mean, is literally I want to say."},
+    intro:"These words add, contrast, and conclude. They are even so, therefore, moreover, and on the other hand. With them come three phrases for a conversation, honestly, I mean, and you are right.",
+    grammar:{title:"Where a connector sits",body:"Most of these open their sentence. Hala ere, joango naiz is even so, I will go, and gainera, oso polita da is moreover, it is very nice. Aldiz is the exception. It comes after the first word, as in ni aldiz etxean geratuko naiz, I, on the other hand, will stay at home. Beraz and hortaz both mean therefore. Arrazoia duzu, you are right, is literally you have the reason. Esan nahi dut, I mean, is literally I want to say."},
     wordIds:["hala_ere","hortaz","beraz","gainera","aldiz","egia_esan","esan_nahi_dut","arrazoia_duzu","esaldi"],
-    tip:[["note","Most of these open their sentence."],["say","Hala ere joango naiz.","Even so, I will go."],["say","Gainera, oso polita da.","Moreover, it is very nice."],["warn","Aldiz is the exception. It comes after the first word."],["say","Ni aldiz etxean geratuko naiz.","I, on the other hand, will stay at home."],["note","Beraz and hortaz both mean therefore."],["say","Arrazoia duzu.","You are right.","Literally you have the reason."],["say","Esan nahi dut.","I mean.","Literally I want to say."]],
+    tip:[["note","Most of these open their sentence."],["say","Hala ere, joango naiz.","Even so, I will go."],["say","Gainera, oso polita da.","Moreover, it is very nice."],["warn","Aldiz is the exception. It comes after the first word."],["say","Ni aldiz etxean geratuko naiz.","I, on the other hand, will stay at home."],["note","Beraz and hortaz both mean therefore."],["say","Arrazoia duzu.","You are right.","Literally you have the reason."],["say","Esan nahi dut.","I mean.","Literally I want to say."]],
   },
   {
     id:"l33_kitchen",
     pro:true,
-    num:78,
+    num:80,
     title:"In the Basque Kitchen",
     titleEu:"Sukaldean",
     emoji:"🍲",
-    blurb:"How food is cooked, three dishes worth knowing, and one shout.",
-    intro:"How food is cooked: grilled, boiled, fried and baked. Then spice and bacon, three Basque dishes, and Txotx, the call you hear in a cider house.",
-    grammar:{title:"A cooking word is also an adjective",body:"Erre is to grill, and also grilled: txuleta errea is grilled steak. Egosi works the same way, so arrautza egosia is a boiled egg, and frijitu gives arrautza frijitua, a fried egg. Baked is labean egina, literally made in the oven, with the egin you know. Erre also means to burn. Txotx is the call when a barrel is opened, and the name of the wooden peg that plugs it."},
+    blurb:"How food is cooked, three Basque dishes, and the cider house call.",
+    intro:"How food is cooked, grilled, boiled, fried, or baked. Then spice and bacon, three Basque dishes, and Txotx, the call you hear in a cider house.",
+    grammar:{title:"A cooking word is also an adjective",body:"Erre is to grill, and also grilled, so txuleta errea is grilled steak. Egosi works the same way, so arrautza egosia is a boiled egg, and frijitu gives arrautza frijitua, a fried egg. Baked is labean egina, literally made in the oven, with the egin you know. Erre also means to burn. Txotx is the call when a barrel is opened, and the name of the wooden peg that plugs it."},
     wordIds:["erre","egosi","frijitu","labean_egina","espezia","urdaia","mamia","intxaursaltsa","piperrada","txotx"],
     tip:[["note","A cooking word is also an adjective. Erre is to grill, and also grilled."],["forms",[["erre","txuleta errea","grilled steak"],["egosi","arrautza egosia","a boiled egg"],["frijitu","arrautza frijitua","a fried egg"]]],["say","labean egina","baked","Literally made in the oven, with the egin you know."],["note","Erre also means to burn."],["note","Txotx is the call when a barrel is opened, and the name of the wooden peg that plugs it."]],
   },
   {
     id:"l83_pot",
     pro:true,
-    num:79,
+    num:81,
     title:"What Goes in the Pot",
     titleEu:"Lapikoan",
-    emoji:"🍲",
-    blurb:"Clams, cabbage, chili and the rest of what the classic dishes are made of.",
-    intro:"These are ingredients of the classic Basque dishes: the clams in hake in green sauce, the cabbage, chorizo, and blood sausage served with Tolosa beans, and the almond and cherry of the Basque cake. With them come lemon, beef, chili, paprika, vinegar, and quince.",
+    emoji:"🥘",
+    blurb:"Clams, cabbage, chili, and the rest of what the classic dishes are made of.",
+    intro:"These are ingredients of the classic Basque dishes. There are the clams in hake in green sauce, the cabbage, chorizo, and blood sausage served with Tolosa beans, and the almond and cherry of the Basque cake. With them come lemon, beef, chili, paprika, vinegar, and quince.",
     grammar:{title:"The ending that makes it food",body:"Behi is a cow and behikia is beef. Txerri is a pig and txerrikia is pork. The ending -ki makes the food, and it is the same ending as in izozkia, ice cream, from izotz, ice. Odolkia, blood sausage, is made with odol, blood. Two of these words change by region. In the north lemon is zitroina, and in the south many say almendra for almond. Ozpinetako describes something pickled in vinegar."},
     wordIds:["txirla","aza","limoia","gerezia","behikia","pipermina","piperrautsa","ozpina","odolkia","txorizoa","arbendola","irasagarra"],
     tip:[["pair",["behi","a cow"],["behikia","beef"]],["pair",["txerri","a pig"],["txerrikia","pork"]],["note","The ending -ki makes the food, and it is the same ending as in izozkia, ice cream, from izotz, ice."],["note","Odolkia, blood sausage, is made with odol, blood."],["note","Two of these words change by region."],["pair",["zitroina","lemon, in the north"],["almendra","almond, as many say in the south"]],["note","Ozpinetako describes something pickled in vinegar."]],
@@ -7925,12 +8498,12 @@ var LESSONS=[
   {
     id:"l34_land",
     pro:true,
-    num:80,
+    num:82,
     title:"The Land and the Coast",
     titleEu:"Lurra eta itsasoa",
     emoji:"🌊",
     blurb:"Cliffs, coastline, horizon, and the countryside between.",
-    intro:"The edge where land meets sea: coastline, cliffs and the horizon. With them come nature and the environment, the countryside and the scrub, an ecosystem, and the formal word for a bird.",
+    intro:"The edge where land meets sea, with the coastline, the cliffs, and the horizon. With them come nature, the environment, the countryside, the scrub, an ecosystem, and the formal word for a bird.",
     grammar:{title:"itsas-, the joining form of itsasoa",body:"When itsasoa, the sea, joins another word it shortens to itsas-. Itsasertza, coastline, is sea plus ertz, edge, and itsasontzia, the ship you know, is sea plus vessel. Zerumuga, horizon, is zeru, sky, plus muga, border. Haitzak are cliffs or rocks, and labarrak are sea cliffs. Hegaztia is the formal word for a bird, where txoria is the everyday one. Hegan egin, to fly, is literally to do flying."},
     wordIds:["natura","ingurumena","zerumuga","itsasertza","haitzak","labarrak","sasia","landa","ekosistema","hegaztia"],
     tip:[["note","When itsasoa, the sea, joins another word it shortens to itsas-."],["build",[["itsas-","sea"],["ertz","edge"]],"itsasertza","coastline"],["build",[["itsas-","sea"],["ontzi","vessel"]],"itsasontzia","the ship you know"],["build",[["zeru","sky"],["muga","border"]],"zerumuga","horizon"],["pair",["haitzak","cliffs or rocks"],["labarrak","sea cliffs"]],["pair",["hegaztia","the formal word for a bird"],["txoria","the everyday one"]],["note","Hegan egin, to fly, is literally to do flying."]],
@@ -7938,168 +8511,168 @@ var LESSONS=[
   {
     id:"l35_feelings",
     pro:true,
-    num:81,
-    title:"How You Feel",
-    titleEu:"Sentimenduak",
+    num:83,
+    title:"More Feelings",
+    titleEu:"Sentimendu gehiago",
     emoji:"💚",
-    blurb:"Worried, proud, hopeful, and brave enough to keep going.",
-    intro:"More feelings: worried, proud, stressed and moved, with hope, courage, pride, loneliness and love. Two verbs come with them: saiatu, to try, and sentitu, to feel.",
-    grammar:{title:"States, things, and one verb with two meanings",body:"The states take egon, as before: harro nago is I am proud, and kezkatuta nago is I am worried. The things take have: esperantza dut is I have hope. Harrotasuna, pride, and maitasuna, love, use the -tasuna of askatasuna. Keep harrotasuna apart from harrokeria, which is arrogance. Sentitzen dut means I feel, and it is also how you say I am sorry."},
+    blurb:"Worried, proud, hopeful, and more feelings.",
+    intro:"More feelings. Worried, proud, stressed, and moved, with hope, courage, pride, loneliness, and love. Two verbs come with them, saiatu, to try, and sentitu, to feel.",
+    grammar:{title:"States, things, and one verb with two meanings",body:"The states take egon, as before, so harro nago is I am proud, and kezkatuta nago is I am worried. The things take have, so esperantza dut is I have hope. Esperantza is the everyday word, and the academy prefers itxaropena, from itxaron, to wait. Harrotasuna, pride, and maitasuna, love, use the -tasuna of askatasuna. Keep harrotasuna apart from harrokeria, which is arrogance. Sentitzen dut is I am sorry. It also means I feel when you name the feeling, as in bakardadea sentitzen dut. With a describing word it takes naiz, as in pozik sentitzen naiz."},
     wordIds:["kezkatu","harro","esperantza","adorea","larrituta","hunkituta","saiatu","sentitu","harrotasuna","bakardadea","maitasuna"],
-    tip:[["note","The states take egon, as before."],["pair",["harro nago","I am proud"],["kezkatuta nago","I am worried"]],["say","Esperantza dut.","I have hope.","The things take have."],["note","Harrotasuna, pride, and maitasuna, love, use the -tasuna of askatasuna."],["warn","Keep harrotasuna apart from harrokeria, which is arrogance."],["say","Sentitzen dut.","I feel. Also: I am sorry.","One verb with two meanings."]],
+    tip:[["note","The states take egon, as before."],["pair",["harro nago","I am proud"],["kezkatuta nago","I am worried"]],["say","Esperantza dut.","I have hope.","The things take have."],["note","Esperantza is the everyday word. The academy prefers itxaropena, from itxaron, to wait."],["note","Harrotasuna, pride, and maitasuna, love, use the -tasuna of askatasuna."],["warn","Keep harrotasuna apart from harrokeria, which is arrogance."],["say","Sentitzen dut.","I am sorry.","It also means I feel when you name the feeling, as in bakardadea sentitzen dut. With a describing word it takes naiz, as in pozik sentitzen naiz."]],
   },
   {
     id:"l45_motion",
     pro:true,
-    num:82,
-    title:"Coming, Going and Staying",
+    num:84,
+    title:"Coming and Going",
     titleEu:"Joan eta etorri",
     emoji:"\uD83D\uDEB6",
     blurb:"The verbs of movement, and the words for where they take you.",
-    intro:"Five verbs of movement: joan, to go, etorri, to come, ibili, to walk, eraman, to carry, and jarraitu, to continue. They have appeared in these lessons all along without being taught. With them come the route, the crossroads, the destination and a shelter.",
-    grammar:{title:"Which verb goes with a verb of movement",body:"Going, coming and walking put nothing on the receiving end, so they take naiz: joango naiz is I will go, and etorri naiz is I have come. Eraman, to carry, has a thing carried, so it takes dut: eramango dut is I will take it. Bide, the road in autobidea, builds two words here: ibilbidea, a route, and bidegurutzea, a crossroads. Helmuga, the finish line, is heldu, to arrive, plus muga, limit. Joan-etorri, go-come, is a round trip."},
-    wordIds:["joan","etorri","ibili","eraman","jarraitu","ibilbidea","bidegurutzea","helmuga","aterpea","mugaldea","asegurua","zerbitzu_ordua"],
-    tip:[["note","Going, coming and walking put nothing on the receiving end, so they take naiz."],["pair",["joango naiz","I will go"],["etorri naiz","I have come"]],["say","Eramango dut.","I will take it.","Eraman, to carry, has a thing carried, so it takes dut."],["note","Bide, the road in autobidea, builds two words here."],["pair",["ibilbidea","a route"],["bidegurutzea","a crossroads"]],["build",[["heldu","to arrive"],["muga","limit"]],"helmuga","the finish line"],["note","Joan-etorri, go-come, is a round trip."]],
+    intro:"You know joan, to go, and etorri, to come. Three more verbs of movement join them here, ibili, to walk, eraman, to carry, and jarraitu, to continue. With them come the route, the crossroads, the finish line, a shelter, the border area, insurance, and opening hours.",
+    grammar:{title:"Which verb goes with a verb of movement",body:"Going, coming, and walking put nothing on the receiving end, so they take naiz. Joango naiz is I will go, and etorri naiz is I have come. Eraman, to carry, has a thing carried, so it takes dut, and eramango dut is I will take it. Bide, the road in autobidea, builds two words here, ibilbidea, a route, and bidegurutzea, a crossroads. Helmuga, the finish line, is heldu, to arrive, plus muga, limit. Joan-etorri, go-come, is a round trip."},
+    wordIds:["ibili","eraman","jarraitu","ibilbidea","bidegurutzea","helmuga","aterpea","mugaldea","asegurua","zerbitzu_ordua"],
+    tip:[["note","Going, coming, and walking put nothing on the receiving end, so they take naiz."],["pair",["joango naiz","I will go"],["etorri naiz","I have come"]],["say","Eramango dut.","I will take it.","Eraman, to carry, has a thing carried, so it takes dut."],["note","Bide, the road in autobidea, builds two words here."],["pair",["ibilbidea","a route"],["bidegurutzea","a crossroads"]],["build",[["heldu","to arrive"],["muga","limit"]],"helmuga","the finish line"],["note","Joan-etorri, go-come, is a round trip."]],
   },
   {
     id:"l46_pastfuture",
     pro:true,
-    num:83,
+    num:85,
     title:"The Past and the Future",
     titleEu:"Iragana eta etorkizuna",
     emoji:"\uD83D\uDD70\uFE0F",
     blurb:"Looking back, looking forward, and the words in between.",
-    intro:"The past and the future, a period or a turn, the calendar, and four ways to place something in time: at the same time, occasionally, half an hour, and within a month.",
-    grammar:{title:"Etorkizuna, the time that is coming",body:"Etorkizuna, the future, is etorri, to come, plus -kizun: that which will come. Egutegia, calendar, is egun, day, plus the -tegi of liburutegia. The -ko of buruko mina turns iragana into iraganeko, of the past. Barru means within, and it works with any time: hilabete bat barru is in a month, and aste bat barru is in a week. Aldia is a period or a turn: nire aldia da is it is my turn."},
+    intro:"The past, the future, a period or a turn, the calendar, and four ways to place something in time, at the same time, occasionally, half an hour, and within a month.",
+    grammar:{title:"Etorkizuna, the time that is coming",body:"Etorkizuna, the future, is etorri, to come, plus -kizun, literally that which will come. Egutegia, calendar, is egun, day, plus the -tegi of liburutegia. Egun loses its n, and etorri keeps only etor-. The -ko of buruko mina turns iragana into iraganeko, of the past. Barru means within, and it works with any time, so hilabete bat barru is in a month, and aste bat barru is in a week. Aldia is a period or a turn, so nire aldia da is it is my turn."},
     wordIds:["iragana","etorkizuna","aldia","egutegia","iraganeko","aldi_berean","noizbehinka","ordu_erdia","hilabete_bat_barru"],
-    tip:[["build",[["etorri","to come"],["-kizun",""]],"etorkizuna","the future"],["note","Literally that which will come."],["build",[["egun","day"],["-tegi",""]],"egutegia","calendar"],["note","The same -tegi as in liburutegia."],["note","The -ko of buruko mina turns iragana into iraganeko, of the past."],["note","Barru means within, and it works with any time."],["pair",["hilabete bat barru","in a month"],["aste bat barru","in a week"]],["say","Nire aldia da.","It is my turn.","Aldia is a period or a turn."]],
+    tip:[["build",[["etorri","to come"],["-kizun",""]],"etorkizuna","the future"],["note","Literally that which will come."],["build",[["egun","day"],["-tegi",""]],"egutegia","calendar"],["note","The same -tegi as in liburutegia. Egun loses its n, and etorri keeps only etor-."],["note","The -ko of buruko mina turns iragana into iraganeko, of the past."],["note","Barru means within, and it works with any time."],["pair",["hilabete bat barru","in a month"],["aste bat barru","in a week"]],["say","Nire aldia da.","It is my turn.","Aldia is a period or a turn."]],
   },
   {
     id:"l47_measuring",
     pro:true,
-    num:84,
+    num:86,
     title:"Measuring and Percentages",
     titleEu:"Neurriak eta ehunekoak",
     emoji:"\uD83D\uDCCA",
     blurb:"Fractions, percentages, and the numbers in news reports.",
-    intro:"You can count. This is the vocabulary for what people do with numbers: halves and thirds, percentages, amounts, and the way figures get reported.",
-    grammar:{title:"Ehuneko, out of a hundred",body:"Ehunekoa, percentage, is ehun, a hundred, plus the -ko of buruko mina: of a hundred. The number comes after it, so ehuneko berrogeita hamar is fifty percent and ehuneko hogei is twenty. Laurdena, a quarter, is the word you know from the clock, built on four. Herena is a third. Bikoitza, double, is bi plus -koitz, fold. Batuketa, addition, completes the four operations, built with -keta like the other three."},
-    wordIds:["bikoitza","ehunekoa","laurdena","herena","milioia","milioiak","ehun_mila","neurria","kopurua","zenbakiketa","batuketak","ehuneko_berrogeita_hamar","azken_urtean","aldaketa_ehunekoa"],
-    tip:[["build",[["ehun","a hundred"],["-ko",""]],"ehunekoa","percentage"],["note","The -ko of buruko mina: of a hundred. The number comes after it."],["pair",["ehuneko berrogeita hamar","fifty percent"],["ehuneko hogei","twenty percent"]],["note","Laurdena, a quarter, is the word you know from the clock, built on four. Herena is a third."],["build",[["bi","two"],["-koitz","fold"]],"bikoitza","double"],["note","Batuketa, addition, completes the four operations, built with -keta like the other three."]],
+    intro:"The words for what people do with numbers, such as halves and thirds, percentages, amounts, and how figures are reported.",
+    grammar:{title:"Ehuneko, out of a hundred",body:"Ehunekoa, percentage, is ehun, a hundred, plus -eko, the -ko of buruko mina after a consonant, so it means of a hundred. The number comes after it, so ehuneko berrogeita hamar is fifty percent and ehuneko hogei is twenty. Laurdena, a quarter, is the word you know from the clock, built on four. Herena is a third. Bikoitza, double, is bi plus -koitz, fold."},
+    wordIds:["bikoitza","ehunekoa","laurdena","herena","milioia","ehun_mila","neurria","kopurua","zenbakiketa","ehuneko_berrogeita_hamar","azken_urtean","aldaketa_ehunekoa"],
+    tip:[["build",[["ehun","a hundred"],["-eko","of"]],"ehunekoa","percentage"],["note","It is the -ko of buruko mina, with an e after a consonant, so it means of a hundred. The number comes after it."],["pair",["ehuneko berrogeita hamar","fifty percent"],["ehuneko hogei","twenty percent"]],["note","Laurdena, a quarter, is the word you know from the clock, built on four. Herena is a third."],["build",[["bi","two"],["-koitz","fold"]],"bikoitza","double"]],
   },
   {
     id:"l48_taste",
     pro:true,
-    num:85,
+    num:87,
     title:"Taste and Texture",
-    titleEu:"Gozoa eta gazia",
+    titleEu:"Gazia eta gogorra",
     emoji:"\uD83E\uDDC2",
-    blurb:"Sweet, salty, hard, stiff, and two words for a person's build.",
-    intro:"How a thing tastes or feels: sweet, salty and low-salt, whole, strong, hard and stiff. Then two words for a person's build, fat and thin.",
-    grammar:{title:"The salt inside the word",body:"Gazia, salty, is built on gatz, salt, and gatz gutxiko, low-salt, adds gutxi, little. Indartsua, strong, is indar, strength, plus the -tsu of eguzkitsua. Gozoa is sweet or delicious, like the goxoa you know. Osoa is whole, and oso, very, is the same word. Gogorra is hard as in tough: lan gogorra is hard work. Hard as in difficult is zaila."},
-    wordIds:["gozoa","gazia","gatz_gutxiko","osoa","indartsu","gogorra","zurruna","gizena","argala"],
-    tip:[["note","Gazia, salty, is built on gatz, salt, and gatz gutxiko, low-salt, adds gutxi, little."],["build",[["indar","strength"],["-tsu",""]],"indartsua","strong"],["note","The same -tsu as in eguzkitsua."],["note","Gozoa is sweet or delicious, like the goxoa you know."],["pair",["osoa","whole"],["oso","very: the same word"]],["pair",["gogorra","hard as in tough"],["zaila","hard as in difficult"]],["say","lan gogorra","hard work"]],
+    blurb:"Salty, hard, stiff, and two words for a person's build.",
+    intro:"How a thing tastes or feels. Salty and low-salt, whole, strong, hard, and stiff. Then two words for a person's build, fat and thin.",
+    grammar:{title:"The salt inside the word",body:"Gazia, salty, is built on gatz, salt, and gatz gutxiko, low-salt, adds gutxi, little. Indartsua, strong, is indar, strength, plus the -tsu of eguzkitsua. Osoa is whole, and oso, very, is the same word. Gogorra is hard as in tough, as in lan gogorra, hard work. Hard as in difficult is zaila."},
+    wordIds:["gazia","gatz_gutxiko","osoa","indartsu","gogorra","zurruna","gizena","argala"],
+    tip:[["note","Gazia, salty, is built on gatz, salt, and gatz gutxiko, low-salt, adds gutxi, little."],["build",[["indar","strength"],["-tsu",""]],"indartsua","strong"],["note","The same -tsu as in eguzkitsua."],["pair",["osoa","whole"],["oso","very, the same word"]],["pair",["gogorra","hard as in tough"],["zaila","hard as in difficult"]],["say","lan gogorra","hard work"]],
   },
   {
     id:"l49_character",
     pro:true,
-    num:86,
+    num:88,
     title:"What People Are Like",
     titleEu:"Nolakoa den jendea",
     emoji:"\uD83D\uDE42",
     blurb:"Curious, lazy, tiring, kind-hearted, and the ending behind them.",
-    intro:"Words for what people and things are like: amazing, strange and curious, tiring, lazy, lively, bare and kind-hearted. One ending, -garri, builds two of them.",
-    grammar:{title:"Garri, the ending that causes",body:"The -garri of interesgarria means causing. Nekagarria, tiring, is what causes tiredness. Harrigarria, amazing, is harri, stone, plus -garri: so surprising it turns you to stone. Bihozbera, kind-hearted, is bihotz, heart, plus bera, soft. Arraroa and bitxia both mean unusual, but arraroa is the more negative. Bitxia is curious in a good way, and bitxi is also a jewel. Nagia is lazy, and nagikeria is laziness, with the -keria of harrokeria."},
+    intro:"Words for what people and things are like. Amazing, strange, curious, tiring, lazy, lively, bare, and kind-hearted. One ending, -garri, builds two of them.",
+    grammar:{title:"Garri, the ending that causes",body:"The -garri of interesgarria means causing. Nekagarria, tiring, is what causes tiredness. Harrigarria, amazing, is harri, stone, plus -garri, so surprising it turns you to stone. Bihozbera, kind-hearted, is bihotz, heart, plus bera, soft, and the tz of bihotz becomes z. Arraroa and bitxia both mean unusual, but arraroa is the more negative. Bitxia is curious in a good way, and bitxi is also a jewel. Nagia is lazy, and nagikeria is laziness, with the -keria of harrokeria."},
     wordIds:["harrigarria","arraroa","bitxia","nekagarria","biluzia","bizia","nagi","bihotzbera"],
-    tip:[["note","The -garri of interesgarria means causing."],["note","Nekagarria, tiring, is what causes tiredness."],["build",[["harri","stone"],["-garri",""]],"harrigarria","amazing"],["note","So surprising it turns you to stone."],["build",[["bihotz","heart"],["bera","soft"]],"bihozbera","kind-hearted"],["pair",["arraroa","unusual, and the more negative"],["bitxia","curious in a good way"]],["note","Bitxi is also a jewel."],["note","Nagia is lazy, and nagikeria is laziness, with the -keria of harrokeria."]],
+    tip:[["note","The -garri of interesgarria means causing."],["note","Nekagarria, tiring, is what causes tiredness."],["build",[["harri","stone"],["-garri",""]],"harrigarria","amazing"],["note","So surprising it turns you to stone."],["build",[["bihotz","heart"],["bera","soft"]],"bihozbera","kind-hearted"],["note","The tz of bihotz becomes z."],["pair",["arraroa","unusual, and the more negative"],["bitxia","curious in a good way"]],["note","Bitxi is also a jewel."],["note","Nagia is lazy, and nagikeria is laziness, with the -keria of harrokeria."]],
   },
   {
     id:"l50_shades",
     pro:true,
-    num:87,
+    num:89,
     title:"Shades of Color",
     titleEu:"Koloreen tonuak",
     emoji:"\uD83C\uDFA8",
     blurb:"Scarlet, jet black, bluish, and how Basque gets there.",
-    intro:"You know the colors. Here are three ways to change their strength: say the color twice, add -xka, or follow it with argia or iluna. Gold, silver and cream are here too.",
-    grammar:{title:"Saying it twice, and saying it softly",body:"Repeating a color makes it absolute. Gorri-gorria is scarlet, beltz-beltza is jet black, and zuri-zuria is pure white. The ending -xka does the opposite: urdinxka is bluish, as berdexka was greenish. Argia and iluna still do their work: hori argia is pale yellow, and more iluna is dark purple. For a color named after a thing, add kolorea: zilar kolorea is silver, and krema kolorea is cream."},
+    intro:"Three ways to change a color's strength are saying it twice, adding -xka, or following it with argia or iluna. Gold, silver, and cream are here too.",
+    grammar:{title:"Saying it twice, and saying it softly",body:"Repeating a color makes it absolute. Gorri-gorria is scarlet, beltz-beltza is jet black, and zuri-zuria is pure white. The ending -xka does the opposite. Urdinxka is bluish, as berdexka was greenish. Argia and iluna still do their work, so hori argia is pale yellow, and more iluna is dark purple. For a color named after a thing, add kolorea, so zilar kolorea is silver, and krema kolorea is cream."},
     wordIds:["urrea","urdinaxka","gorrigorria","beltz_beltza","zuri_zuria","more_iluna","hori_argia","berde_iluna","zilarra_kolorea","krema_kolorea"],
-    tip:[["note","Repeating a color makes it absolute."],["forms",[["gorri-gorria","scarlet"],["beltz-beltza","jet black"],["zuri-zuria","pure white"]]],["note","The ending -xka does the opposite: urdinxka is bluish, as berdexka was greenish."],["note","Argia and iluna still do their work."],["pair",["hori argia","pale yellow"],["more iluna","dark purple"]],["note","For a color named after a thing, add kolorea."],["pair",["zilar kolorea","silver"],["krema kolorea","cream"]]],
+    tip:[["note","Repeating a color makes it absolute."],["forms",[["gorri-gorria","scarlet"],["beltz-beltza","jet black"],["zuri-zuria","pure white"]]],["note","The ending -xka does the opposite. Urdinxka is bluish, as berdexka was greenish."],["note","Argia and iluna still do their work."],["pair",["hori argia","pale yellow"],["more iluna","dark purple"]],["note","For a color named after a thing, add kolorea."],["pair",["zilar kolorea","silver"],["krema kolorea","cream"]]],
   },
   {
     id:"l51_working",
     pro:true,
-    num:88,
+    num:90,
     title:"Work and a Living",
     titleEu:"Lana eta bizibidea",
     emoji:"\uD83D\uDCBC",
     blurb:"Salaries, contracts, companies, and the paperwork around them.",
-    intro:"The vocabulary of working life, from the job offer to retirement: profession and salary, company and organization, industry, a deal, the report, the contract, the resume and the union.",
-    grammar:{title:"Lanbidea, the work path",body:"Lanbidea, profession, is lan plus bide, the path in ibilbidea: the work path. To ask what someone does, say zein da zure lanbidea? Lan eskaintza, a job offer, is lan plus eskaintza, offer. Erakundea, organization, is built on eratu, to form or organize. Soldata, negozioa and erretiroa are loans from Romance or Spanish."},
+    intro:"The words of working life, from the job offer to retirement. There are profession, salary, company, organization, industry, a deal, the report, the contract, the resume, and the union.",
+    grammar:{title:"Lanbidea, the work path",body:"Lanbidea, profession, is lan plus bide, the path in ibilbidea, so it is the work path. To ask what someone does, say zein da zure lanbidea? Lan eskaintza, a job offer, is lan plus eskaintza, offer. Erakundea, organization, is built on eratu, to form or organize. Soldata, negozioa, and erretiroa are loans from Romance or Spanish."},
     wordIds:["lanbidea","soldata","enpresa","erakundea","industria","negozioa","txostena","kontratua","lan_eskaintza","curriculum","erretiroa","sindikatu"],
-    tip:[["build",[["lan","work"],["bide","path"]],"lanbidea","profession"],["note","Literally the work path. Bide is the path in ibilbidea."],["say","Zein da zure lanbidea?","What is your profession?","To ask what someone does."],["build",[["lan","work"],["eskaintza","offer"]],"lan eskaintza","a job offer"],["note","Erakundea, organization, is built on eratu, to form or organize."],["note","Soldata, negozioa and erretiroa are loans from Romance or Spanish."]],
+    tip:[["build",[["lan","work"],["bide","path"]],"lanbidea","profession"],["note","Literally the work path. Bide is the path in ibilbidea."],["say","Zein da zure lanbidea?","What is your profession?","To ask what someone does."],["build",[["lan","work"],["eskaintza","offer"]],"lan eskaintza","a job offer"],["note","Erakundea, organization, is built on eratu, to form or organize."],["note","Soldata, negozioa, and erretiroa are loans from Romance or Spanish."]],
   },
   {
     id:"l52_insidebody",
     pro:true,
-    num:89,
+    num:91,
     title:"Inside the Body",
     titleEu:"Barruko gorputza",
     emoji:"\uD83E\uDEC1",
     blurb:"Organs, muscles, and the words for when something is wrong.",
     intro:"The first body lessons covered what you can point at. This one goes under the skin, and adds the words you would need at a doctor's.",
-    grammar:{title:"Fire, flame and fever",body:"Sukarra, fever, is su, fire, plus gar, flame. Sendagaia, medicine, is from sendatu, to heal, like sendagilea, the doctor. Giltzurrunak, kidneys, and tripak, guts, are usually said in the plural. The hurts pattern still works: tripako mina dut is I have a stomach ache, and giltzadurako mina dut is I have joint pain. Gibela is the liver, and in eastern dialects gibel also means the back of something."},
+    grammar:{title:"Fever, medicine, and the hurts pattern",body:"Sukarra is fever. Sendagaia, medicine, is from sendatu, to heal, like sendagilea, the doctor. Giltzurrunak, kidneys, and tripak, guts, are usually said in the plural. The hurts pattern still works, so tripako mina dut is I have a stomach ache, and giltzadurako mina dut is I have joint pain. Gibela is the liver, and in eastern dialects gibel also means the back of something."},
     wordIds:["maskuria","gibela","birika","giltzurrunak","tripak","giltzadura","zauria","sukarra","sendagaia","muskulu","tendoia","azkura"],
-    tip:[["build",[["su","fire"],["gar","flame"]],"sukarra","fever"],["note","Sendagaia, medicine, is from sendatu, to heal, like sendagilea, the doctor."],["note","Giltzurrunak, kidneys, and tripak, guts, are usually said in the plural."],["note","The hurts pattern still works."],["pair",["tripako mina dut","I have a stomach ache"],["giltzadurako mina dut","I have joint pain"]],["note","Gibela is the liver, and in eastern dialects gibel also means the back of something."]],
+    tip:[["note","Sendagaia, medicine, is from sendatu, to heal, like sendagilea, the doctor."],["note","Giltzurrunak, kidneys, and tripak, guts, are usually said in the plural."],["note","The hurts pattern still works."],["pair",["tripako mina dut","I have a stomach ache"],["giltzadurako mina dut","I have joint pain"]],["note","Gibela is the liver, and in eastern dialects gibel also means the back of something."]],
   },
   {
     id:"l53_familychanges",
     pro:true,
-    num:90,
+    num:92,
     title:"How Families Change",
     titleEu:"Familia aldatzen denean",
     emoji:"\uD83D\uDC8D",
     blurb:"Marriage, widowhood, divorce, adoption, and growing up.",
-    intro:"The earlier family lessons named who people are to each other. This one covers what happens to a family over a lifetime: wedding and divorce, widowhood, adoption, single parents, the extended family, and childhood.",
-    grammar:{title:"Gabe, the word for without",body:"Ezkongabea, single, is ezkondu, to marry, plus the gabe you met among the small words: without marrying. Seme-alaba, a child of either sex, simply joins semea and alaba. Familia zabala, extended family, is literally wide family, and guraso bakarra is a parent alone. Alarguna is one word for widow and widower. Haurtzaroa, childhood, is haur, child, plus -tzaro, the period of something."},
+    intro:"The earlier family lessons named who people are to each other. This one covers what happens to a family over a lifetime, wedding, divorce, widowhood, adoption, single parents, the extended family, and childhood.",
+    grammar:{title:"Gabe, the word for without",body:"Ezkongabea, single, is ezkondu, to marry, plus the gabe you met among the small words, literally without marrying. Ezkondu drops its -du first. Seme-alaba, a child of either sex, simply joins semea and alaba. Familia zabala, extended family, is literally wide family, and guraso bakarra is a parent alone. Alarguna is one word for widow and widower. Haurtzaroa, childhood, is haur, child, plus -tzaro, the period of something."},
     wordIds:["ezkontza","alargun","adopzioa","dibortzioa","ezkongabea","dibortziatua","familia_zabala","haurtzaroa","guraso_bakarra","seme_alaba_adoptatu"],
-    tip:[["build",[["ezkondu","to marry"],["gabe","without"]],"ezkongabea","single"],["note","Literally without marrying. It is the gabe you met among the small words."],["note","Seme-alaba, a child of either sex, simply joins semea and alaba."],["pair",["familia zabala","extended family: literally wide family"],["guraso bakarra","a parent alone"]],["note","Alarguna is one word for widow and widower."],["build",[["haur","child"],["-tzaro","the period of something"]],"haurtzaroa","childhood"]],
+    tip:[["build",[["ezkondu","to marry"],["gabe","without"]],"ezkongabea","single"],["note","Literally without marrying. It is the gabe you met among the small words. Ezkondu drops its -du first."],["note","Seme-alaba, a child of either sex, simply joins semea and alaba."],["pair",["familia zabala","extended family, literally wide family"],["guraso bakarra","a parent alone"]],["note","Alarguna is one word for widow and widower."],["build",[["haur","child"],["-tzaro","the period of something"]],"haurtzaroa","childhood"]],
   },
   {
     id:"l54_tradition",
     pro:true,
-    num:91,
+    num:93,
     title:"Culture and Tradition",
     titleEu:"Kultura eta ohiturak",
     emoji:"\uD83C\uDFB6",
     blurb:"Bertsolaris, the txalaparta, championships, and what they are for.",
-    intro:"Some of these have no English equivalent, because the thing itself has none: the bertsolari, the txalaparta, the txapela. With them come cuisine, custom, ritual and sculpture, a championship, and the verb ikasi, to learn.",
+    intro:"Three things with no English name, the bertsolari, the txalaparta, and the txapela. With them come cuisine, custom, ritual, and sculpture, a championship, and the verb ikasi, to learn.",
     grammar:{title:"Txapela, and the contests named after it",body:"Txapelketa, championship, is txapela, the beret, plus -keta, because the winner receives a txapela. A bertsolaria improvises sung verse in strict meter and rhyme on a given theme, and the national championship is held every four years. Sukaldaritza, cuisine, is built on sukaldea, the kitchen. Aberri Eguna, Basque Homeland Day, is aberri, homeland, plus eguna, day. Ikasi, to learn, is the word this app is named for."},
-    wordIds:["sukaldaritza","errialdea","txapelketa","bertsolaria","ohitura","erritu","ikasi","txalaparta","aberri_eguna","eskultura","txapela"],
+    wordIds:["sukaldaritza","txapelketa","bertsolaria","ohitura","erritu","ikasi","txalaparta","aberri_eguna","eskultura","txapela"],
     tip:[["build",[["txapela","the beret"],["-keta",""]],"txapelketa","championship"],["note","The winner receives a txapela."],["note","A bertsolaria improvises sung verse in strict meter and rhyme on a given theme, and the national championship is held every four years."],["note","Sukaldaritza, cuisine, is built on sukaldea, the kitchen."],["build",[["aberri","homeland"],["eguna","day"]],"Aberri Eguna","Basque Homeland Day"],["note","Ikasi, to learn, is the word this app is named for."]],
   },
   {
     id:"l55_joygrief",
     pro:true,
-    num:92,
+    num:94,
     title:"Joy and Grief",
     titleEu:"Poza eta nahigabea",
     emoji:"\uD83D\uDCA7",
     blurb:"The far ends of feeling, and how Basque builds them.",
-    intro:"A short lesson on the strongest feelings: joy and tears, disappointment and grief.",
-    grammar:{title:"Poz, and the shapes it takes",body:"Poz is joy. Pozgarria, pleasing, is poz plus the -garri of nekagarria: joy-causing. Pozez betea, overjoyed, is literally filled with joy. Nahigabea, disappointment, is nahi, to want, plus gabe, without: lacking what you want. Atsekabea is heavier, the word for grief and mourning."},
+    intro:"A short lesson on the strongest feelings, joy, tears, sorrow, and grief.",
+    grammar:{title:"Poz, and the shapes it takes",body:"Poz is joy. Pozgarria, pleasing, is poz plus the -garri of nekagarria, literally joy-causing. Pozez betea, overjoyed, is literally filled with joy. Nahigabea, sorrow, is nahi plus gabe, without. Atsekabea is a near-synonym, often used for mourning."},
     wordIds:["pozgarria","malkoak","poza_betea","nahigabea","atsekabea"],
-    tip:[["note","Poz is joy."],["build",[["poz","joy"],["-garri",""]],"pozgarria","pleasing"],["note","Literally joy-causing, with the -garri of nekagarria."],["say","pozez betea","overjoyed","Literally filled with joy."],["build",[["nahi","to want"],["gabe","without"]],"nahigabea","disappointment"],["note","Literally lacking what you want. Atsekabea is heavier, the word for grief and mourning."]],
+    tip:[["note","Poz is joy."],["build",[["poz","joy"],["-garri",""]],"pozgarria","pleasing"],["note","Literally joy-causing, with the -garri of nekagarria."],["say","pozez betea","overjoyed","Literally filled with joy."],["build",[["nahi","to want"],["gabe","without"]],"nahigabea","sorrow"],["note","Atsekabea is a near-synonym, often used for mourning."]],
   },
   {
     id:"l56_democracy",
     pro:true,
-    num:93,
+    num:95,
     title:"Democracy and Rights",
     titleEu:"Demokrazia eta eskubideak",
     emoji:"\uD83D\uDDF3\uFE0F",
     blurb:"Elections, law, parties, and the words a ballot needs.",
-    intro:"Political vocabulary: democracy, elections, equality and rights, the law and the party. With them come three verbs: aukeratu, to choose, aldatu, to change, and lortu, to achieve.",
+    intro:"Political words, democracy, elections, equality, rights, the law, and the party. With them come three verbs, aukeratu, to choose, aldatu, to change, and lortu, to achieve.",
     grammar:{title:"Eskubideak, the hand path",body:"Eskubideak, rights, is esku, hand, plus bide, path, the bide of ibilbidea and lanbidea. Hauteskundeak, elections, is built on hautatu, to choose. Both words are said in the plural. Berdintasuna, equality, is berdin, equal, plus the -tasuna of askatasuna. Lortu dut! is I did it."},
     wordIds:["demokrazia","hauteskundeak","berdintasuna","eskubideak","legea","alderdia","aukeratu","aldatu","lortu"],
     tip:[["build",[["esku","hand"],["bide","path"]],"eskubideak","rights"],["note","It is the bide of ibilbidea and lanbidea."],["note","Hauteskundeak, elections, is built on hautatu, to choose. Both words are said in the plural."],["build",[["berdin","equal"],["-tasuna",""]],"berdintasuna","equality"],["note","The same -tasuna as in askatasuna."],["say","Lortu dut!","I did it!"]],
@@ -8107,51 +8680,51 @@ var LESSONS=[
   {
     id:"l57_peoples",
     pro:true,
-    num:94,
+    num:96,
     title:"A Language and Its People",
     titleEu:"Hizkuntza eta herria",
     emoji:"\uD83D\uDDE3\uFE0F",
     blurb:"Language policy, normalization, and the words for people in general.",
-    intro:"Words for a language and the people who speak it: language policy, normalization and a social movement, the human being and humanity, an inhabitant, and war.",
-    grammar:{title:"Giza, the human prefix",body:"Giza is the joining form of gizon and means human. Gizakia is a human being, and gizadia is humanity. Gizarte, society, is giza plus arte, the space between, as in lagunartea. Normalizazioa is the process of making Basque normal in daily life. Hizkuntza politika, language policy, covers official status, the language of schooling and public signs. Biztanlea, inhabitant, is from bizi, to live."},
+    intro:"Words for a language and the people who speak it, such as language policy, normalization, a social movement, the human being, humanity, an inhabitant, and war.",
+    grammar:{title:"Giza, the human prefix",body:"Giza is the joining form of gizon and means human. Gizakia is a human being, and gizadia is humanity. Gizarte, society, is giza plus arte, the space between, as in lagunartea. Normalizazioa is the process of making Basque normal in daily life. Hizkuntza politika, language policy, covers official status, the language of schooling, and public signs. Biztanlea, inhabitant, is from bizi, to live."},
     wordIds:["hizkuntza_politika","normalizazioa","gizarte_mugimendua","gizakia","gizadia","gerra","biztanlea"],
-    tip:[["note","Giza is the joining form of gizon and means human."],["pair",["gizakia","a human being"],["gizadia","humanity"]],["build",[["giza","human"],["arte","the space between"]],"gizarte","society"],["note","The same arte as in lagunartea."],["note","Normalizazioa is the process of making Basque normal in daily life."],["note","Hizkuntza politika, language policy, covers official status, the language of schooling and public signs."],["note","Biztanlea, inhabitant, is from bizi, to live."]],
+    tip:[["note","Giza is the joining form of gizon and means human."],["pair",["gizakia","a human being"],["gizadia","humanity"]],["build",[["giza","human"],["arte","the space between"]],"gizarte","society"],["note","The same arte as in lagunartea."],["note","Normalizazioa is the process of making Basque normal in daily life."],["note","Hizkuntza politika, language policy, covers official status, the language of schooling, and public signs."],["note","Biztanlea, inhabitant, is from bizi, to live."]],
   },
   {
     id:"l76_streets",
     pro:true,
-    num:95,
+    num:97,
     title:"Streets and Traffic",
     titleEu:"Kaleak eta trafikoa",
     emoji:"🚦",
-    blurb:"Crossing town on foot, on a bike, or stuck behind everyone else.",
-    intro:"Kalea is any street. These are its parts and what is on it: the sidewalk, the road, the avenue, the bike path, the pedestrian, the traffic, and the garbage.",
-    grammar:{title:"Bide, the way inside three of these",body:"Bidea is a way or a path. Errepidea is a built road for vehicles. Etorbidea, avenue, is etorri, to come, plus bide. Bidegorria, bike path, is bide plus gorri, red, for the red surface they are paved with. Oinezkoa, pedestrian, is from oin, foot. Trafikoa also carries the sense of smuggling."},
+    blurb:"Crossing town on foot, by bike, or by car.",
+    intro:"Kalea is any street. These are its parts and what is on it, the sidewalk, the road, the avenue, the bike path, the pedestrian, the traffic, and the garbage.",
+    grammar:{title:"Bide, the way inside three of these",body:"Bidea is a way or a path. Errepidea is a built road for vehicles. Etorbidea, avenue, is etorri, to come, plus bide, and etorri keeps only etor-, as in etorkizuna. Bidegorria, bike path, is bide plus gorri, red, for the red surface they are paved with. Oinezkoa, pedestrian, is from oin, foot. Trafikoa also means trade, and illegal trafficking, as in jendeen trafikoa."},
     wordIds:["espaloia","errepidea","etorbidea","bidegorria","oinezkoa","trafikoa","zaborra"],
-    tip:[["pair",["bidea","a way or a path"],["errepidea","a built road for vehicles"]],["build",[["etorri","to come"],["bide","way"]],"etorbidea","avenue"],["build",[["bide","way"],["gorri","red"]],"bidegorria","bike path"],["note","It is named for the red surface they are paved with."],["note","Oinezkoa, pedestrian, is from oin, foot."],["note","Trafikoa also carries the sense of smuggling."]],
+    tip:[["pair",["bidea","a way or a path"],["errepidea","a built road for vehicles"]],["build",[["etorri","to come"],["bide","way"]],"etorbidea","avenue"],["note","Etorri keeps only etor-, as in etorkizuna."],["build",[["bide","way"],["gorri","red"]],"bidegorria","bike path"],["note","It is named for the red surface they are paved with."],["note","Oinezkoa, pedestrian, is from oin, foot."],["note","Trafikoa also means trade, and illegal trafficking, as in jendeen trafikoa."]],
   },
   {
     id:"l77_oldtown",
     pro:true,
-    num:96,
+    num:98,
     title:"The Old Town",
     titleEu:"Alde zaharra",
     emoji:"🏰",
     blurb:"The castle, the tower, the market, and the buildings a town is run from.",
-    intro:"These are the buildings of an old town: the castle, the tower, the town hall, the school, and the cemetery. The sixth word is azoka, the market.",
-    grammar:{title:"Etxea hides inside the names of buildings",body:"Udaletxea, town hall, is udal, town council, plus etxe, house. Ikastetxea, a school as a building or institution, is ikasi, to learn, plus etxe. Jatetxea, the eating house, is built the same way. Hilerria is hil, dead, plus herri, town. This is not the hil of hilabetea, which means moon or month. An azoka is a market, and also a fair for particular goods. Basque towns kept dorretxeak, fortified tower houses, through the clan wars."},
+    intro:"These are the buildings of an old town, the castle, the tower, the town hall, the school, and the cemetery. The sixth word is azoka, the market.",
+    grammar:{title:"Etxea hides inside the names of buildings",body:"Udaletxea, town hall, is udal, town council, plus etxe, house. Ikastetxea, a school as a building or institution, is ikasi, to learn, plus etxe. Jatetxea, the eating house, is built the same way. Ikasi becomes ikast-, and jan becomes jat-, before etxe. Hilerria is hil, dead, plus herri, town. This is not the hil of hilabetea, which means moon or month. An azoka is a market, and also a fair for particular goods. Basque towns kept dorretxeak, fortified tower houses, through the clan wars."},
     wordIds:["hilerria","gaztelua","dorrea","azoka","udaletxea","ikastetxea"],
-    tip:[["build",[["udal","town council"],["etxe","house"]],"udaletxea","town hall"],["build",[["ikasi","to learn"],["etxe","house"]],"ikastetxea","a school as a building or institution"],["note","Jatetxea, the eating house, is built the same way."],["build",[["hil","dead"],["herri","town"]],"hilerria","cemetery"],["warn","This is not the hil of hilabetea, which means moon or month."],["note","An azoka is a market, and also a fair for particular goods."],["note","Basque towns kept dorretxeak, fortified tower houses, through the clan wars."]],
+    tip:[["build",[["udal","town council"],["etxe","house"]],"udaletxea","town hall"],["build",[["ikasi","to learn"],["etxe","house"]],"ikastetxea","a school as a building or institution"],["note","Jatetxea, the eating house, is built the same way. Ikasi becomes ikast-, and jan becomes jat-, before etxe."],["build",[["hil","dead"],["herri","town"]],"hilerria","cemetery"],["warn","This is not the hil of hilabetea, which means moon or month."],["note","An azoka is a market, and also a fair for particular goods."],["note","Basque towns kept dorretxeak, fortified tower houses, through the clan wars."]],
   },
   {
     id:"l78_cityrun",
     pro:true,
-    num:97,
+    num:99,
     title:"How a Town Is Run",
     titleEu:"Hiriko zerbitzuak",
     emoji:"🏗️",
-    blurb:"Planning, building, trade, and the two uniforms you hope not to need.",
-    intro:"This is the vocabulary of how a town is run: urban planning, infrastructure, construction, and trade, then the firefighter and the municipal police. The seventh word is the service station.",
+    blurb:"Planning, building, trade, and the town's services.",
+    intro:"How a town is run, with urban planning, infrastructure, construction, and trade, then the firefighter and the municipal police. The seventh word is the service station.",
     grammar:{title:"Long words are usually short words stacked up",body:"Most of these are built on words you have. Hirigintza, urban planning, is from hiri, the city. Eraikuntza, construction, shares its root with eraikina, a building. Merkataritza, trade, shares its root with merkatua, the market. Udaltzaingoa, the municipal police, is from udal, the town council, as in udaletxea. Azpiegitura is literally the structure underneath. In suhiltzailea, su is fire, and the rest of the word is the one who kills it."},
     wordIds:["hirigintza","azpiegitura","eraikuntza","merkataritza","zerbitzugunea","suhiltzailea","udaltzaingoa"],
     tip:[["note","Most of these are built on words you have."],["say","hirigintza","urban planning","From hiri, the city."],["say","eraikuntza","construction","It shares its root with eraikina, a building."],["say","merkataritza","trade","It shares its root with merkatua, the market."],["say","udaltzaingoa","the municipal police","From udal, the town council, as in udaletxea."],["note","Azpiegitura is literally the structure underneath."],["note","In suhiltzailea, su is fire, and the rest of the word is the one who kills it."]],
@@ -8159,90 +8732,90 @@ var LESSONS=[
   {
     id:"l79_house",
     pro:true,
-    num:98,
+    num:100,
     title:"The Shape of a House",
     titleEu:"Baserria eta etxea",
     emoji:"🏡",
     blurb:"Roof, walls, stairs, and the farmhouse a great many surnames came from.",
-    intro:"You have the rooms already. This is the building around them: the roof, the wall, the stairs, the balcony, the attic, the entrance hall, the chimney, the garden, and the key. With them comes baserria, the Basque farmhouse.",
-    grammar:{title:"Why so many Basque surnames are houses",body:"A baserria is the Basque farmhouse, house and farm together. Countless Basque surnames are the name of a baserri, which is why so many families are named after a house. Etxeberria just means the new house. Lorategia is lore, flower, plus -tegi: the flower place. Several of these words have a second meaning. Eskailera is also a ladder, giltza is also a wrench, and ataria is also a threshold. Horma means ice in several dialects."},
+    intro:"The building around the rooms, the roof, the wall, the stairs, the balcony, the attic, the entrance hall, the chimney, the garden, and the key. With them comes baserria, the Basque farmhouse.",
+    grammar:{title:"Why so many Basque surnames are houses",body:"A baserria is the Basque farmhouse, house and farm together. Many Basque surnames are the name of a baserri. Etxeberria means the new house. Lorategia is built on lora, a form of lore, flower, plus -tegi, literally the flower place. Several of these words have a second meaning. Eskailera is also a ladder, giltza is also a wrench, and ataria is also a threshold. Horma also means ice."},
     wordIds:["teilatua","horma","eskailera","balkoia","lorategia","baserria","ganbara","ataria","tximinia","giltza"],
-    tip:[["note","A baserria is the Basque farmhouse, house and farm together."],["note","Countless Basque surnames are the name of a baserri, which is why so many families are named after a house. Etxeberria just means the new house."],["build",[["lore","flower"],["-tegi",""]],"lorategia","garden"],["note","Literally the flower place."],["note","Several of these words have a second meaning."],["forms",[["eskailera","also a ladder"],["giltza","also a wrench"],["ataria","also a threshold"]]],["note","Horma means ice in several dialects."]],
+    tip:[["note","A baserria is the Basque farmhouse, house and farm together."],["note","Many Basque surnames are the name of a baserri. Etxeberria means the new house."],["build",[["lora","flower, a form of lore"],["-tegi",""]],"lorategia","garden"],["note","Literally the flower place."],["note","Several of these words have a second meaning."],["forms",[["eskailera","also a ladder"],["giltza","also a wrench"],["ataria","also a threshold"]]],["note","Horma also means ice."]],
   },
   {
     id:"l80_fittings",
     pro:true,
-    num:99,
+    num:101,
     title:"Machines and Fittings",
     titleEu:"Etxeko gailuak",
     emoji:"🔌",
-    blurb:"The cold one, the hot one, the one that washes and the one that lifts.",
-    intro:"Four of these are built on gailu, device: the refrigerator, the heater, the washing machine, and the elevator. The other six are the oven, the shower, the bathtub, the lock, the doorbell, and furniture.",
-    grammar:{title:"Gailua means device, and it builds appliances",body:"Hozkailua is hotz, cold, plus gailu, written with a k here. Berogailua is bero, hot, plus gailu. Garbigailua is garbi, clean, plus gailu. Igogailua is igo, to go up, plus gailu. Bainuontzia is bainu, bath, plus ontzi, vessel. It is the bainu of bainugela. The giltza goes in the sarraila. Mahaia, aulkia, and ohea are all altzariak."},
+    blurb:"The fridge, the heater, the washing machine, the elevator, and the rest of the house.",
+    intro:"Four of these are built on gailu, device. They are the refrigerator, the heater, the washing machine, and the elevator. The other six are the oven, the shower, the bathtub, the lock, the doorbell, and furniture.",
+    grammar:{title:"Gailua means device, and it builds appliances",body:"Hozkailua is hotz, cold, plus gailu. Hotz becomes hoz-, and gailu becomes -kailu. Berogailua is bero, hot, plus gailu. Garbigailua is garbi, clean, plus gailu. Igogailua is igo, to go up, plus gailu. Bainuontzia is bainu, bath, plus ontzi, vessel. It is the bainu of bainugela. The giltza goes in the sarraila. Mahaia, aulkia, and ohea are all altzariak."},
     wordIds:["hozkailua","labea","dutxa","igogailua","garbigailua","berogailua","sarraila","txirrina","altzaria","bainuontzia"],
-    tip:[["build",[["hotz","cold"],["gailu","device"]],"hozkailua","refrigerator"],["note","Gailu is written with a k here."],["build",[["bero","hot"],["gailu","device"]],"berogailua","heater"],["build",[["garbi","clean"],["gailu","device"]],"garbigailua","washing machine"],["build",[["igo","to go up"],["gailu","device"]],"igogailua","elevator"],["build",[["bainu","bath"],["ontzi","vessel"]],"bainuontzia","bathtub"],["note","It is the bainu of bainugela."],["note","The giltza goes in the sarraila."],["note","Mahaia, aulkia, and ohea are all altzariak."]],
+    tip:[["build",[["hotz","cold"],["gailu","device"]],"hozkailua","refrigerator"],["note","Hotz becomes hoz-, and gailu becomes -kailu."],["build",[["bero","hot"],["gailu","device"]],"berogailua","heater"],["build",[["garbi","clean"],["gailu","device"]],"garbigailua","washing machine"],["build",[["igo","to go up"],["gailu","device"]],"igogailua","elevator"],["build",[["bainu","bath"],["ontzi","vessel"]],"bainuontzia","bathtub"],["note","It is the bainu of bainugela."],["note","The giltza goes in the sarraila."],["note","Mahaia, aulkia, and ohea are all altzariak."]],
   },
   {
     id:"l81_wild",
     pro:true,
-    num:100,
+    num:102,
     title:"Wild Neighbors",
     titleEu:"Animalia basatiak",
     emoji:"🦊",
     blurb:"The fox, the hare, the owl, and the shepherd with the flock.",
-    intro:"These are the animals outside the farmyard: the bee, the fox, the hare, the owl, the crow, the seagull, and the lizard. With them come the nest, the shepherd, and the flock.",
-    grammar:{title:"Ardia is inside artaldea",body:"Artaldea, a flock of sheep, is ardi, sheep, plus talde, group. Artzaina is the shepherd. Basque shepherds took their latxa sheep to the high pastures each summer, and many emigrated to herd in the American West. Untxia is the rabbit, and erbia is the hare, the bigger, wilder one. Azeria used as an adjective means sly. In some dialects muskerra is also the color green."},
-    wordIds:["erlea","azeria","erbia","hontza","belea","kaioa","muskerra","habia","artzaina","artaldea"],
-    tip:[["build",[["ardi","sheep"],["talde","group"]],"artaldea","a flock of sheep"],["note","Artzaina is the shepherd. Basque shepherds took their latxa sheep to the high pastures each summer, and many emigrated to herd in the American West."],["pair",["untxia","the rabbit"],["erbia","the hare, the bigger, wilder one"]],["note","Azeria used as an adjective means sly."],["note","In some dialects muskerra is also the color green."]],
+    intro:"These are the animals outside the farmyard, the fox, the hare, the owl, the crow, the seagull, and the lizard. With them come the nest, the shepherd, and the flock.",
+    grammar:{title:"Ardia is inside artaldea",body:"Ardi shortens to ar-. Artaldea, a flock of sheep, is ar- plus talde, group, and artzaina is ar- plus zain, guard, the one who guards the sheep. Basque shepherds took their latxa sheep to the high pastures each summer, and many emigrated to herd in the American West. Untxia is the rabbit, and erbia is the hare, the bigger, wilder one. Azeria used as an adjective means sly. In literary Basque muskerra can also mean green."},
+    wordIds:["azeria","erbia","hontza","belea","kaioa","muskerra","habia","artzaina","artaldea"],
+    tip:[["build",[["ardi","sheep"],["talde","group"]],"artaldea","a flock of sheep"],["note","Ardi shortens to ar-. Artaldea is ar- plus talde, group, and artzaina is ar- plus zain, guard, the one who guards the sheep."],["note","Basque shepherds took their latxa sheep to the high pastures each summer, and many emigrated to herd in the American West."],["pair",["untxia","the rabbit"],["erbia","the hare, the bigger, wilder one"]],["note","Azeria used as an adjective means sly."],["note","In literary Basque muskerra can also mean green."]],
   },
   {
     id:"l82_classes",
     pro:true,
-    num:101,
+    num:103,
     title:"Classes of Animal",
     titleEu:"Ugaztunak eta narrastiak",
     emoji:"🐾",
     blurb:"Mammal, reptile, amphibian, insect, and what eats what.",
-    intro:"These words sort the animals you already know into groups: mammal, reptile, amphibian, and insect. With them come species, carnivore, herbivore, wild, and abeltzaintza, livestock farming.",
-    grammar:{title:"The ending that marks the eater",body:"Haragijalea is the meat eater and belarjalea is the grass eater: haragi is meat and belar is grass. Now sort the animals you have. Balea and izurdea are ugaztunak. Sugea and muskerra are narrastiak. Igela is an anfibioa. Eulia and erlea are intsektuak. Basatia, wild, has basoa, the forest, in its root. Its opposite is maskota, a pet."},
+    intro:"These words sort the animals you already know into groups, mammal, reptile, amphibian, and insect. With them come species, carnivore, herbivore, wild, and abeltzaintza, livestock farming.",
+    grammar:{title:"The ending that marks the eater",body:"The ending -jale, the eater, is jan plus the -le of irakurlea. Haragijalea eats meat, and belarjalea eats grass. Now sort the animals you have. Balea and izurdea are ugaztunak. Sugea and muskerra are narrastiak. Igela is an anfibioa. Eulia and erlea are intsektuak. Basatia, wild, has basoa, the forest, in its root. Its opposite is etxekoa, domestic."},
     wordIds:["ugaztuna","narrastia","anfibioa","intsektua","espeziea","haragijalea","belarjalea","abeltzaintza","basatia"],
-    tip:[["pair",["haragijalea","the meat eater: haragi is meat"],["belarjalea","the grass eater: belar is grass"]],["note","Now sort the animals you have."],["forms",[["ugaztunak","balea and izurdea"],["narrastiak","sugea and muskerra"],["anfibioa","igela"],["intsektuak","eulia and erlea"]]],["note","Basatia, wild, has basoa, the forest, in its root. Its opposite is maskota, a pet."]],
+    tip:[["note","-jale, the eater, is jan plus the -le of irakurlea. Haragijalea eats meat, and belarjalea eats grass."],["pair",["haragijalea","the meat eater, from haragi, meat"],["belarjalea","the grass eater, from belar, grass"]],["note","Now sort the animals you have."],["forms",[["ugaztunak","balea and izurdea"],["narrastiak","sugea and muskerra"],["anfibioa","igela"],["intsektuak","eulia and erlea"]]],["note","Basatia, wild, has basoa, the forest, in its root. Its opposite is etxekoa, domestic."]],
   },
   {
     id:"l30_lineage",
     pro:true,
-    num:102,
+    num:104,
     title:"The Family Line",
     titleEu:"Gure arbasoak",
-    emoji:"🌳",
+    emoji:"🧬",
     blurb:"Ancestors, descendants, and the house that holds them.",
-    intro:"Ancestors and descendants, a generation, kinship, inheritance, the in-laws, and the house that holds them. In Basque culture the family home has its own name and is passed down, which is why so many surnames are the names of farmhouses.",
-    grammar:{title:"The line through the house",body:"Belaunaldia, generation, is belaun, knee, plus aldi, a period, the aldi of eguraldia. Belaunaldiz belaunaldi is from generation to generation. Ondorengoa, descendant, is built on ondoren, after. Ahaidetasuna, kinship, is ahaide, a relative, plus the -tasuna of askatasuna. Herentzia, inheritance, came from Spanish, and the native legal word is jaraunspena. In traditional Basque law the farmhouse went to one heir, to keep it whole."},
+    intro:"Ancestors and descendants, a generation, kinship, inheritance, the in-laws, and the house that holds them. In Basque culture the family home has its own name and is passed down, and many surnames are the names of farmhouses. Arbola, tree, is here for the Tree of Gernika.",
+    grammar:{title:"The line through the house",body:"Belaunaldia, generation, is belaun, knee, and in older use a generation, plus aldi, a period, the aldi of eguraldia. Belaunaldiz belaunaldi is from generation to generation. Ondorengoa, descendant, is built on ondoren, after. Ahaidetasuna, kinship, is ahaide, a relative, plus the -tasuna of askatasuna. Herentzia is the everyday southern word for inheritance. The academy prefers oinordekotza, and jaraunspena is also used. In traditional Basque law the farmhouse went to one heir, to keep it whole."},
     wordIds:["arbasoak","ondorengoa","belaunaldia","etxea_ondarea","arbola","ahaidetasuna","heredentzia","senide_hurbilak","suhia","erraina"],
-    tip:[["build",[["belaun","knee"],["aldi","a period"]],"belaunaldia","generation"],["note","It is the aldi of eguraldia."],["say","belaunaldiz belaunaldi","from generation to generation"],["note","Ondorengoa, descendant, is built on ondoren, after."],["build",[["ahaide","a relative"],["-tasuna",""]],"ahaidetasuna","kinship"],["note","The same -tasuna as in askatasuna."],["pair",["herentzia","inheritance, from Spanish"],["jaraunspena","the native legal word"]],["note","In traditional Basque law the farmhouse went to one heir, to keep it whole."]],
+    tip:[["build",[["belaun","knee, and in older use a generation"],["aldi","a period"]],"belaunaldia","generation"],["note","It is the aldi of eguraldia."],["say","belaunaldiz belaunaldi","from generation to generation"],["note","Ondorengoa, descendant, is built on ondoren, after."],["build",[["ahaide","a relative"],["-tasuna",""]],"ahaidetasuna","kinship"],["note","The same -tasuna as in askatasuna."],["note","Herentzia is the everyday southern word for inheritance. The academy prefers oinordekotza, and jaraunspena is also used."],["note","In traditional Basque law the farmhouse went to one heir, to keep it whole."]],
   },
   {
     id:"l31_leaving",
     pro:true,
-    num:103,
+    num:105,
     title:"Leaving and Returning",
     titleEu:"Joatea eta itzultzea",
     emoji:"✈️",
     blurb:"The vocabulary of leaving, and of coming back.",
-    intro:"The words for leaving and for coming back: diaspora, exile and the return home, a long road, a border, and the embassy, visa and customs on the way. Basque communities settled in Argentina, the United States, Uruguay, Mexico and Australia.",
-    grammar:{title:"Building a long word, one piece at a time",body:"Aberri is homeland. Add -ra, to, and you have aberrira, to the homeland. Add -tze, which makes a noun of an action, and you have aberriratzea, the return home. Mugitzea, moving, ends the same way. Mugarik gabe, without borders, is muga, border, with the gabe you know. Bide is here twice more: bide luzea is a long road, and bidezidorra is a narrow path or shortcut."},
+    intro:"The words for leaving and for coming back, such as diaspora, exile, and the return home, a long road, a border, and the embassy, visa, and customs on the way. Basque communities settled in Argentina, the United States, Uruguay, Mexico, and Australia.",
+    grammar:{title:"Building a long word, one piece at a time",body:"Aberri is homeland. Add -ra, to, and you have aberrira, to the homeland. Add -tze, which makes a noun of an action, and you have aberriratzea, the return home. Mugitzea, moving, ends the same way. Mugarik gabe, without borders, is muga, border, with the gabe you know. Bide is here twice more. Bide luzea is a long road, and bidezidorra is a narrow path or shortcut."},
     wordIds:["diaspora","erbesteratua","aberriratze","mugitzea","bide_luzea","mugarik_gabe","enbaxada","bisa","aduana","bidezidor"],
-    tip:[["note","Building a long word, one piece at a time. Aberri is homeland."],["forms",[["aberri","homeland"],["aberrira","to the homeland: add -ra, to"],["aberriratzea","the return home: add -tze, which makes a noun of an action"]]],["note","Mugitzea, moving, ends the same way."],["say","mugarik gabe","without borders","Muga, border, with the gabe you know."],["note","Bide is here twice more."],["pair",["bide luzea","a long road"],["bidezidorra","a narrow path or shortcut"]]],
+    tip:[["note","Building a long word, one piece at a time. Aberri is homeland."],["forms",[["aberri","homeland"],["aberrira","to the homeland, with -ra, to"],["aberriratzea","the return home, with -tze, which makes a noun of an action"]]],["note","Mugitzea, moving, ends the same way."],["say","mugarik gabe","without borders","Muga, border, with the gabe you know."],["note","Bide is here twice more."],["pair",["bide luzea","a long road"],["bidezidorra","a narrow path or shortcut"]]],
   },
   {
     id:"l32_language",
     pro:true,
-    num:104,
+    num:106,
     title:"The Language Itself",
     titleEu:"Gure hizkuntza",
     emoji:"📖",
     blurb:"Standard Basque, the dialects, and what carries them.",
-    intro:"Euskara is one language with many local forms. In 1968, at Arantzazu, the Basque language academy, Euskaltzaindia, created a single written standard. Around those two come heritage, identity, tradition and modernity, the lauburu, Basque literature and cinema, and Bilbo's Great Week.",
+    intro:"Euskara is one language with many local forms. In 1968, at Arantzazu, Euskaltzaindia, the Basque language academy, laid the foundations of a single written standard. Around those two come heritage, identity, tradition, modernity, the lauburu, Basque literature, Basque cinema, and Bilbo's Great Week.",
     grammar:{title:"Batua and euskalkia",body:"Euskara Batua is Unified Basque. Batua is from batu, to unite, the verb behind batuketa, and it is now taught in all schools. Euskalkia is a dialect, and Koldo Zuazo's 1998 classification names six. Lauburua, the Basque cross, is lau, four, plus buru, heads, and its original meaning is not known. The first book printed in Basque was by Bernat Etxepare, in 1545."},
     wordIds:["euskara_batua","euskalkia","ondarea","identitatea","tradizioa","modernitatea","lauburu","euskal_literatura","euskal_zinema","aste_nagusia"],
     tip:[["note","Euskara Batua is Unified Basque. Batua is from batu, to unite, the verb behind batuketa, and it is now taught in all schools."],["note","Euskalkia is a dialect, and Koldo Zuazo's 1998 classification names six."],["build",[["lau","four"],["buru","heads"]],"lauburua","the Basque cross"],["note","Its original meaning is not known."],["note","The first book printed in Basque was by Bernat Etxepare, in 1545."]],
@@ -8250,184 +8823,184 @@ var LESSONS=[
   {
     id:"l36_society",
     pro:true,
-    num:105,
+    num:107,
     title:"Society and the Common Good",
     titleEu:"Gizartea",
     emoji:"⚖️",
-    blurb:"The words for living together: rights, debate, consequences.",
-    intro:"The civic words, for how people live alongside each other: society, power and justice, citizenship, a minority, human rights, debate, a solution, a consequence and an influence.",
-    grammar:{title:"Long words from parts you have",body:"Gizartea, society, is giza plus arte, as you saw. Giza eskubideak, human rights, joins giza to the eskubideak you know. Herritartasuna, citizenship, is herritar, citizen, plus -tasuna. Konponbidea, solution, is konpondu, to fix, plus bide: the fixing path. Gutxiengoa, minority, is built on gutxien, fewest."},
+    blurb:"The words for living together, such as rights, debate, and consequences.",
+    intro:"The civic words, for how people live alongside each other. There are society, power, justice, citizenship, a minority, human rights, debate, a solution, a consequence, and an influence.",
+    grammar:{title:"Long words from parts you have",body:"Gizartea, society, is giza plus arte, as you saw. Giza eskubideak, human rights, joins giza to the eskubideak you know. Herritartasuna, citizenship, is herritar, citizen, plus -tasuna. Konponbidea, solution, is konpondu, to fix, plus bide, literally the fixing path. Konpondu drops its -du first, as ezkondu does in ezkongabea. Gutxiengoa, minority, is built on gutxien, fewest."},
     wordIds:["gizartea","boterea","justizia","herritartasuna","gutxiengoa","giza_eskubideak","eztabaida","konponbidea","ondorioa","eragina"],
-    tip:[["build",[["giza","human"],["arte","the space between"]],"gizartea","society"],["note","You have seen both parts before."],["note","Giza eskubideak, human rights, joins giza to the eskubideak you know."],["build",[["herritar","citizen"],["-tasuna",""]],"herritartasuna","citizenship"],["build",[["konpondu","to fix"],["bide","path"]],"konponbidea","solution"],["note","Literally the fixing path."],["note","Gutxiengoa, minority, is built on gutxien, fewest."]],
+    tip:[["build",[["giza","human"],["arte","the space between"]],"gizartea","society"],["note","You have seen both parts before."],["note","Giza eskubideak, human rights, joins giza to the eskubideak you know."],["build",[["herritar","citizen"],["-tasuna",""]],"herritartasuna","citizenship"],["build",[["konpondu","to fix"],["bide","path"]],"konponbidea","solution"],["note","Literally the fixing path. Konpondu drops its -du first, as ezkondu does in ezkongabea."],["note","Gutxiengoa, minority, is built on gutxien, fewest."]],
   },
   {
     id:"l37_feelings2",
     pro:true,
-    num:106,
+    num:108,
     title:"The Harder Feelings",
     titleEu:"Sentimendu gogorrak",
     emoji:"🕊️",
     blurb:"Regret, longing, compassion, and the weight of missing something.",
-    intro:"Words for the difficult feelings: nostalgia and melancholy, heartache, regret, despair, compassion, frustration, hatred, jealousy and a fit of anger. One lighter phrase closes the list: atsegin dut, I like it.",
-    grammar:{title:"Feelings you can take apart",body:"Bihotz-mina, heartache, is bihotz, heart, plus mina, pain. Haserrealdia, a fit of anger, is haserre plus aldi, a period. Etsipena, despair, is the opposite of esperantza. Damu naiz is I am sorry, and it means real remorse, deeper than barkatu. Nostalgia, melankolia and jelosia are loans, and nostalgia is the same word as in English."},
-    wordIds:["nostalgia","melankoliia","mina","damua","etsipena","errukia","sumindura","gorrotoa","jelosia","haserrealdi","atsegin_dut"],
-    tip:[["build",[["bihotz","heart"],["mina","pain"]],"bihotz-mina","heartache"],["build",[["haserre","angry"],["aldi","a period"]],"haserrealdia","a fit of anger"],["note","Etsipena, despair, is the opposite of esperantza."],["say","Damu naiz.","I am sorry.","It means real remorse, deeper than barkatu."],["note","Nostalgia, melankolia and jelosia are loans, and nostalgia is the same word as in English."]],
+    intro:"Words for the difficult feelings. Nostalgia and melancholy, heartache, regret, despair, compassion, frustration, hatred, jealousy, and a fit of anger.",
+    grammar:{title:"Feelings you can take apart",body:"Bihotz-mina, heartache, is bihotz, heart, plus mina, pain. Haserrealdia, a fit of anger, is haserre plus aldi, a period. Etsipena, despair, is the opposite of itxaropena, hope. Damu dut is I am sorry, and it means real remorse, deeper than barkatu. Nostalgia, melankolia, and jelosia are loans, and nostalgia is the same word as in English."},
+    wordIds:["nostalgia","melankoliia","mina","damua","etsipena","errukia","sumindura","gorrotoa","jelosia","haserrealdi"],
+    tip:[["build",[["bihotz","heart"],["mina","pain"]],"bihotz-mina","heartache"],["build",[["haserre","angry"],["aldi","a period"]],"haserrealdia","a fit of anger"],["note","Etsipena, despair, is the opposite of itxaropena, hope."],["say","Damu dut.","I am sorry.","It means real remorse, deeper than barkatu."],["note","Nostalgia, melankolia, and jelosia are loans, and nostalgia is the same word as in English."]],
   },
   {
     id:"l38_world",
     pro:true,
-    num:107,
+    num:109,
     title:"The Living World",
     titleEu:"Mundu bizia",
     emoji:"🌍",
     blurb:"Climate, habitat, wildlife, and the words for when it goes wrong.",
-    intro:"Climate change, biodiversity and habitat. Wildlife and a nature reserve. Earthquake, floods and drought. A temperate climate, and sea level.",
-    grammar:{title:"Two words side by side, and three joined",body:"Many of these are two words set side by side. Klima aldaketa, climate change, has the aldaketa of aldatu, and itsas maila, sea level, has the itsas- you know. Klima epela, a temperate climate, uses epela, lukewarm. Others are joined into one. Lurrikara, earthquake, is lurra, earth, plus ikara, trembling. Basabizitza, wildlife, is basa, wild, plus bizitza, life. Lehortea, drought, is built on lehor, dry."},
+    intro:"Climate change, biodiversity, and habitat. Wildlife and natural areas. Earthquake, floods, and drought. A temperate climate, and sea level.",
+    grammar:{title:"Two words side by side, and three joined",body:"Many of these are two words set side by side. Klima aldaketa, climate change, has the aldaketa of aldatu, and itsas maila, sea level, has the itsas- you know. Klima epela, a temperate climate, uses epela, lukewarm. Others are joined into one. Lurrikara, earthquake, is lurra, earth, plus ikara, trembling. Basabizitza, wildlife, is basa, wild, plus bizitza, life. Lehortea, drought, is built on lehor, dry. The -te marks a stretch of time, as in gosete, famine, a time of hunger."},
     wordIds:["klima_aldaketa","biodibertsitatea","habitat","espazio_naturala","basabizitza","lurrikara","uholdeak","lehortea","klima_epela","itsas_maila"],
-    tip:[["note","Many of these are two words set side by side."],["say","klima aldaketa","climate change","It has the aldaketa of aldatu."],["say","itsas maila","sea level","It has the itsas- you know."],["say","klima epela","a temperate climate","It uses epela, lukewarm."],["note","Others are joined into one."],["build",[["lurra","earth"],["ikara","trembling"]],"lurrikara","earthquake"],["build",[["basa","wild"],["bizitza","life"]],"basabizitza","wildlife"],["note","Lehortea, drought, is built on lehor, dry."]],
+    tip:[["note","Many of these are two words set side by side."],["say","klima aldaketa","climate change","It has the aldaketa of aldatu."],["say","itsas maila","sea level","It has the itsas- you know."],["say","klima epela","a temperate climate","It uses epela, lukewarm."],["note","Others are joined into one."],["build",[["lurra","earth"],["ikara","trembling"]],"lurrikara","earthquake"],["build",[["basa","wild"],["bizitza","life"]],"basabizitza","wildlife"],["note","Lehortea, drought, is built on lehor, dry. The -te marks a stretch of time, as in gosete, famine, a time of hunger."]],
   },
   {
     id:"l64_enterprise",
     pro:true,
-    num:108,
+    num:110,
     title:"Enterprise and Strategy",
     titleEu:"Enpresa eta estrategia",
     emoji:"\uD83D\uDCC8",
     blurb:"Goals, budgets, investment, and the words a plan is written in.",
-    intro:"The language of running an organization: the entrepreneur, a goal, an opportunity, a condition, the budget, an investment, a negotiation and a strategy.",
-    grammar:{title:"Helburua, the head you are heading to",body:"Helburua, goal, is heldu, to arrive, plus buru, head: the head you are heading to. You met heldu inside helmuga, the finish line. Aukera is an opportunity, and aukeratu, to choose, is built on it. Enpresaria, entrepreneur, adds -ari to enpresa. Negoziaketa, negotiation, ends in the -keta of batuketa. Baldintzarik gabe, without conditions, is unconditionally."},
+    intro:"The language of running an organization. The business owner, a goal, an opportunity, a condition, the budget, an investment, a negotiation, and a strategy.",
+    grammar:{title:"Helburua, the end you reach",body:"Helburua, goal, is hel-, from heldu, to arrive, plus buru. Buru, head, also means the end of something, so a helburua is the end you are trying to reach. You met heldu inside helmuga, the finish line. Aukera is an opportunity, and aukeratu, to choose, is built on it. Enpresaria, business owner, adds -ari to enpresa, and the a at the end of enpresa drops before -ari. Negoziazioa, negotiation, comes from negoziatu, to negotiate. Baldintzarik gabe, without conditions, is unconditionally."},
     wordIds:["enpresaria","helburua","aukera","baldintza","aurrekontua","inbertsioa","negoziaketa","estrategia"],
-    tip:[["build",[["heldu","to arrive"],["buru","head"]],"helburua","goal"],["note","Literally the head you are heading to. You met heldu inside helmuga, the finish line."],["pair",["aukera","an opportunity"],["aukeratu","to choose, built on it"]],["note","Enpresaria, entrepreneur, adds -ari to enpresa."],["note","Negoziaketa, negotiation, ends in the -keta of batuketa."],["say","baldintzarik gabe","unconditionally","Literally without conditions."]],
+    tip:[["build",[["hel-","from heldu, to arrive"],["buru","head, and also end"]],"helburua","goal"],["note","Buru, head, also means the end of something. A helburua is the end you are trying to reach. You met heldu inside helmuga, the finish line."],["pair",["aukera","an opportunity"],["aukeratu","to choose, built on it"]],["note","Enpresaria, business owner, adds -ari to enpresa. The a at the end of enpresa drops before -ari."],["note","Negoziazioa, negotiation, comes from negoziatu, to negotiate."],["say","baldintzarik gabe","unconditionally","Literally without conditions."]],
   },
   {
     id:"l65_labor",
     pro:true,
-    num:109,
+    num:111,
     title:"Organized Labor",
-    titleEu:"Langileen mundua",
+    titleEu:"Sindikalismoa",
     emoji:"\uD83D\uDEE0\uFE0F",
     blurb:"Strikes, unions, cooperatives, and the economy around them.",
-    intro:"Strike and unionism, the cooperative, productivity, competition and competitiveness, and statistics.",
-    grammar:{title:"Mondragon, and the words around it",body:"The Mondragon Corporation, founded in the Basque Country in 1956, is the world's largest worker cooperative. ELA and LAB are the main Basque unions. To go on strike is grebara joan. Lehiakortasuna, competitiveness, is lehia, competition, plus -kortasuna. Konpetentzia means competition between businesses and also competence in a person, and the sentence tells you which."},
+    intro:"Strike, unionism, the cooperative, productivity, competition, competitiveness, and statistics.",
+    grammar:{title:"Mondragon, and the words around it",body:"The Mondragon Corporation, founded in the Basque Country in 1956, is the world's largest worker cooperative. ELA and LAB are the main Basque unions. To go on strike is grebara joan. Lehiakortasuna, competitiveness, is lehiakor, competitive, plus -tasuna, and lehiakor is lehia, competition, plus -kor, which marks a tendency. Konpetentzia mostly means competence, a skill someone has. In the south it also means competition between businesses, though the standard word for that is lehia."},
     wordIds:["greba","sindikalismoa","kooperatiba","produktibitatea","konpetentzia","lehiakortasuna","estatistika"],
-    tip:[["note","The Mondragon Corporation, founded in the Basque Country in 1956, is the world's largest worker cooperative."],["note","ELA and LAB are the main Basque unions."],["say","grebara joan","to go on strike"],["build",[["lehia","competition"],["-kortasuna",""]],"lehiakortasuna","competitiveness"],["warn","Konpetentzia means competition between businesses and also competence in a person, and the sentence tells you which."]],
+    tip:[["note","The Mondragon Corporation, founded in the Basque Country in 1956, is the world's largest worker cooperative."],["note","ELA and LAB are the main Basque unions."],["say","grebara joan","to go on strike"],["build",[["lehia","competition"],["-kor","inclined to"]],"lehiakor","competitive"],["note","-kor marks a tendency."],["build",[["lehiakor","competitive"],["-tasuna","-ness"]],"lehiakortasuna","competitiveness"],["warn","Konpetentzia mostly means competence, a skill someone has. In the south it also means competition between businesses, though the standard word for that is lehia."]],
   },
   {
     id:"l66_data",
     pro:true,
-    num:110,
+    num:112,
     title:"Numbers and Data",
     titleEu:"Zenbakiak eta datuak",
     emoji:"\uD83D\uDD22",
     blurb:"Averages, variables, proportions, and one false friend worth knowing.",
-    intro:"The vocabulary of figures in reports: number, zero and whole number, a calculation and a formula, proportion, data, an index, a variable, an average and a standard deviation. One word here is a false friend: bilioia.",
-    grammar:{title:"Bilioia, and batez beste",body:"Bilioia is a million millions, as in Spanish, not the American billion. For that, Basque says mila milioi, a thousand million. Batez bestekoa, average, comes from the phrase batez beste, literally one with another. Gutxi gora-behera, approximately, is gutxi, little, plus gora-behera, up and down. Zenbakia, number, is from zenbat, how many, and zenbaki osoa, a whole number, uses the osoa you know."},
+    intro:"The vocabulary of figures in reports. Number, zero, whole number, a calculation, a formula, proportion, data, an index, a variable, an average, and a standard deviation. One word here is a false friend, bilioia.",
+    grammar:{title:"Bilioia, and batez beste",body:"Bilioia is a million millions, as in Spanish, not the English billion. For that, Basque says mila milioi, a thousand million. Batez bestekoa, average, comes from the phrase batez beste, literally one with another. Gutxi gorabehera, approximately, is gutxi, little, plus gorabehera, which is gora, up, plus behera, down. Zenbakia, number, is from zenbat, how many, and zenbaki osoa, a whole number, uses the osoa you know."},
     wordIds:["zenbakia","bilioia","zerozero","zenbaki_osoa","kalkulua","formula","proportzioa","gutxi_gora_behera","datuak","indizea","aldagai","batez_bestekoa","desbideratze_estandarra"],
-    tip:[["warn","Bilioia is a million millions, as in Spanish, not the American billion. For that, Basque says mila milioi, a thousand million."],["note","Batez bestekoa, average, comes from the phrase batez beste, literally one with another."],["build",[["gutxi","little"],["gora-behera","up and down"]],"gutxi gora-behera","approximately"],["note","Zenbakia, number, is from zenbat, how many, and zenbaki osoa, a whole number, uses the osoa you know."]],
+    tip:[["warn","Bilioia is a million millions, as in Spanish, not the English billion. For that, Basque says mila milioi, a thousand million."],["note","Batez bestekoa, average, comes from the phrase batez beste, literally one with another."],["build",[["gora","up"],["behera","down"]],"gorabehera","up and down"],["build",[["gutxi","little"],["gorabehera","up and down"]],"gutxi gorabehera","approximately"],["note","Zenbakia, number, is from zenbat, how many, and zenbaki osoa, a whole number, uses the osoa you know."]],
   },
   {
     id:"l67_systems",
     pro:true,
-    num:111,
+    num:113,
     title:"The Body's Systems",
     titleEu:"Gorputzaren sistemak",
     emoji:"\uD83E\uDE7B",
     blurb:"Breathing, digestion, surgery, and the words a diagnosis uses.",
-    intro:"Medical vocabulary: surgery, blood pressure, digestion and breathing, the immune and nervous systems, cancer and diabetes, and physical activity. Some of these are international terms, and some are plain Basque compounds.",
-    grammar:{title:"Living pain, and the sick house",body:"Minbizia, cancer, is min, pain, plus bizi, living: a living pain. Erietxea, hospital, is eri, a sick person, plus etxea, house. It is a native word but rare in everyday speech, where people say ospitalea. The same eri is in hotzeria, a cold. Ebakuntza, surgery, is from ebaki, to cut. Arnasketa, breathing, is arnasa, breath, plus -keta."},
+    intro:"Medical vocabulary. Surgery, blood pressure, digestion, breathing, the immune system, the nervous system, cancer, diabetes, and physical activity. Some of these are international terms, and some are plain Basque compounds.",
+    grammar:{title:"A sharp pain, and the sick house",body:"Minbizia, cancer, is min, pain, plus bizi, sharp. Min bizi is a sharp pain. Erietxea, hospital, is eri, a sick person, plus etxea, house. It is a native word but rare in everyday speech, where people say ospitalea. The same eri is in hotzeria, a cold. Ebakuntza, surgery, is from ebaki, to cut. Arnasketa, breathing, is arnasa, breath, plus -keta, and the a of arnasa drops."},
     wordIds:["ebakuntza","immunitate_sistema","odol_presioa","digestioa","arnasaketa","nerbio_sistema","minbizia","diabetesa","erietxea","jarduera_fisikoa"],
-    tip:[["build",[["min","pain"],["bizi","living"]],"minbizia","cancer"],["note","Literally a living pain."],["build",[["eri","a sick person"],["etxea","house"]],"erietxea","hospital"],["note","It is a native word but rare in everyday speech, where people say ospitalea. The same eri is in hotzeria, a cold."],["note","Ebakuntza, surgery, is from ebaki, to cut."],["build",[["arnasa","breath"],["-keta",""]],"arnasketa","breathing"]],
+    tip:[["build",[["min","pain"],["bizi","sharp"]],"minbizia","cancer"],["note","Min bizi is a sharp pain."],["build",[["eri","a sick person"],["etxea","house"]],"erietxea","hospital"],["note","It is a native word but rare in everyday speech, where people say ospitalea. The same eri is in hotzeria, a cold."],["note","Ebakuntza, surgery, is from ebaki, to cut."],["build",[["arnas-","breath"],["-keta",""]],"arnasketa","breathing"],["note","The a of arnasa drops before -keta."]],
   },
   {
     id:"l68_gastronomy",
     pro:true,
-    num:112,
+    num:114,
     title:"Gastronomy",
     titleEu:"Gastronomia",
     emoji:"\uD83C\uDF73",
     blurb:"Txokos, tasting menus, pil-pil, and where ingredients come from.",
-    intro:"Food was an early lesson. This is the vocabulary of Basque gastronomy: the txoko, the recipe and its ingredients, pil-pil, a tasting, a cooking technique, local products, reserving a table, and the wine cellar.",
-    grammar:{title:"Where the wine is kept",body:"Ardandegia, wine cellar, is ardo, wine, plus -tegi, written -degi here as in kiroldegia. Txokoa is a private gastronomic society where members cook and eat together. Pil-pil is named for the sound of its gentle bubbling: salt cod swirled slowly in olive oil and garlic until it emulsifies. Dastaketa, a tasting, is dastatu, to taste, plus -keta. Mahaia erreserbatu is to reserve a table."},
+    intro:"Food was an early lesson. This is the vocabulary of Basque gastronomy. There are the txoko, the recipe, the ingredient, pil-pil, a tasting, a cooking technique, local products, reserving a table, and the wine cellar.",
+    grammar:{title:"Where the wine is kept",body:"Ardandegia, wine cellar, is ardo, wine, plus -tegi, place. Ardo becomes ardan- here, and after n, -tegi is written -degi, as in kiroldegia. Txokoa is a private gastronomic society where members cook and eat together. Pil-pil is named for the sound of its gentle bubbling. Salt cod is swirled slowly in olive oil and garlic until the sauce emulsifies. Dastaketa, a tasting, is dastatu, to taste, plus -keta, and the -tu of dastatu drops. Mahaia erreserbatu is to reserve a table."},
     wordIds:["gastronomia","txoko","errezeta","pil_pil","mahaia_erreserbatu","dastaketa","osagai","sukalde_teknika","bertako_produktua","ardandegi"],
-    tip:[["build",[["ardo","wine"],["-tegi",""]],"ardandegia","wine cellar"],["note","-tegi is written -degi here, as in kiroldegia."],["note","Txokoa is a private gastronomic society where members cook and eat together."],["note","Pil-pil is named for the sound of its gentle bubbling: salt cod swirled slowly in olive oil and garlic until it emulsifies."],["build",[["dastatu","to taste"],["-keta",""]],"dastaketa","a tasting"],["say","mahaia erreserbatu","to reserve a table"]],
+    tip:[["build",[["ardo","wine"],["-tegi","place"]],"ardandegia","wine cellar"],["note","Ardo becomes ardan- here, and after n, -tegi is written -degi, as in kiroldegia."],["note","Txokoa is a private gastronomic society where members cook and eat together."],["note","Pil-pil is named for the sound of its gentle bubbling. Salt cod is swirled slowly in olive oil and garlic until the sauce emulsifies."],["build",[["dasta-","from dastatu, to taste"],["-keta",""]],"dastaketa","a tasting"],["note","The -tu of dastatu drops before -keta."],["say","mahaia erreserbatu","to reserve a table"]],
   },
   {
     id:"l69_eras",
     pro:true,
-    num:113,
+    num:115,
     title:"Eras and Deadlines",
     titleEu:"Garaiak eta epeak",
     emoji:"\u23F3",
     blurb:"Centuries, decades, durations, and the edge of a deadline.",
-    intro:"These are the words for long stretches of time and their limits: an era, a century, a decade, a period and its deadline, duration and expiration, a schedule, and a chronology.",
-    grammar:{title:"Epe and muga, a period and its limit",body:"Epea is a period and muga is a limit, so epemuga is a deadline. It is the same muga as in helmuga and zerumuga. Iraupena, duration, is iraun, to last, plus -pena. Iraungitzea, expiration, is from a different verb, iraungi, to expire. Hamarkada is hamar, ten, plus -kada. Ordutegia is ordu, hour, plus -tegi, as in egutegia. Garaian is at the time. For on time the word is garaiz."},
-    wordIds:["epea","iraungitzea","garaian","iraupena","garaia","mendea","hamarkada","ordutegia","muga_epea","kronologia","iraganeko_geroa"],
-    tip:[["build",[["epe","a period"],["muga","a limit"]],"epemuga","a deadline"],["note","It is the same muga as in helmuga and zerumuga."],["build",[["iraun","to last"],["-pena",""]],"iraupena","duration"],["warn","Iraungitzea, expiration, is from a different verb, iraungi, to expire."],["build",[["hamar","ten"],["-kada",""]],"hamarkada","decade"],["build",[["ordu","hour"],["-tegi",""]],"ordutegia","schedule"],["note","The same -tegi as in egutegia."],["pair",["garaian","at the time"],["garaiz","on time"]]],
+    intro:"These are the words for long stretches of time and their limits. There are an era, a century, a decade, a period, a deadline, duration, expiration, a schedule, and a chronology.",
+    grammar:{title:"Epe and muga, a period and its limit",body:"Epea is a period and muga is a limit, so epemuga is a deadline. It is the same muga as in helmuga and zerumuga. Iraupena, duration, is iraun, to last, plus -pena, and the n of iraun drops before -pen. Iraungitzea, expiration, is from a different verb, iraungi, to expire. Hamarkada is hamar, ten, plus -kada. Ordutegia is ordu, hour, plus -tegi, as in egutegia. Garaian is at the time. For on time the word is garaiz."},
+    wordIds:["epea","iraungitzea","garaian","iraupena","garaia","mendea","hamarkada","ordutegia","muga_epea","kronologia"],
+    tip:[["build",[["epe","a period"],["muga","a limit"]],"epemuga","a deadline"],["note","It is the same muga as in helmuga and zerumuga."],["build",[["iraun","to last"],["-pena",""]],"iraupena","duration"],["note","The n of iraun drops before -pen."],["warn","Iraungitzea, expiration, is from a different verb, iraungi, to expire."],["build",[["hamar","ten"],["-kada",""]],"hamarkada","decade"],["build",[["ordu","hour"],["-tegi",""]],"ordutegia","schedule"],["note","The same -tegi as in egutegia."],["pair",["garaian","at the time"],["garaiz","on time"]]],
   },
   {
     id:"l70_nuance",
     pro:true,
-    num:114,
+    num:116,
     title:"Nuance and Shade",
     titleEu:"Ñabardurak",
     emoji:"\uD83D\uDD8C\uFE0F",
     blurb:"Indigo, turquoise, garnet, and the word for a shade itself.",
-    intro:"This is the last of the color vocabulary: indigo, turquoise, garnet, olive green, and beige, then vivid, colorless, shiny, and faded. With them comes ñabardura, the word for a shade.",
-    grammar:{title:"Gabe again, and ñabar",body:"Ñabardura, a nuance or a shade of color, is a native Basque word: ñabar, variegated or many-colored, plus -dura. It is also used for a subtle difference in meaning. Koloregabea is kolore plus gabea, without, the same gabe as in ezkongabea. Distiratsua is distira, shine, plus -tsu, full of, as in indartsua. Kolorea galdu, to fade, is literally to lose color. Bizia in kolore biziak also means alive."},
+    intro:"This is the last of the color vocabulary. There are indigo, turquoise, garnet, olive green, and beige, then vivid, colorless, shiny, and faded. With them comes ñabardura, the word for a shade.",
+    grammar:{title:"Gabe again, and ñabar",body:"Ñabardura, a nuance or a shade of color, is ñabar, variegated or many-colored, plus -dura. Ñabar is a form of nabar, the standard spelling of the adjective, and the noun is always ñabardura. It is also used for a subtle difference in meaning. Koloregabea is kolore plus gabea, without, the same gabe as in ezkongabea. Distiratsua is distira, shine, plus -tsu, full of, as in indartsua. Kolorea galdu, to fade, is literally to lose color. Bizia in kolore biziak also means alive."},
     wordIds:["kolorea_galdu","ñabardura","indigo","turkoisa","granatea","oliba_berdea","beixa","kolore_biziak","koloregabea","distiratsua"],
-    tip:[["build",[["ñabar","variegated or many-colored"],["-dura",""]],"ñabardura","a nuance or a shade of color"],["note","It is a native Basque word, and it is also used for a subtle difference in meaning."],["build",[["kolore","color"],["gabea","without"]],"koloregabea","colorless"],["note","The same gabe as in ezkongabea."],["build",[["distira","shine"],["-tsu","full of"]],"distiratsua","shiny"],["note","As in indartsua."],["say","kolorea galdu","to fade","Literally to lose color."],["note","Bizia in kolore biziak also means alive."]],
+    tip:[["build",[["ñabar","variegated or many-colored"],["-dura",""]],"ñabardura","a nuance or a shade of color"],["note","Ñabar is a form of nabar, variegated, the standard spelling of the adjective. The noun is always ñabardura, and it is also used for a subtle difference in meaning."],["build",[["kolore","color"],["gabea","without"]],"koloregabea","colorless"],["note","The same gabe as in ezkongabea."],["build",[["distira","shine"],["-tsu","full of"]],"distiratsua","shiny"],["note","As in indartsua."],["say","kolorea galdu","to fade","Literally to lose color."],["note","Bizia in kolore biziak also means alive."]],
   },
   {
     id:"l71_courtesy",
     pro:true,
-    num:115,
+    num:117,
     title:"Courtesy and Good Wishes",
     titleEu:"Adeitasuna",
     emoji:"\uD83E\uDD1D",
     blurb:"Welcomes, toasts, apologies, and the word that ends them.",
-    intro:"You have had kaixo, agur, and barkatu since the first lesson. These are the words for more formal moments: a warm welcome, a greeting sent to someone, a formal apology, a wish of good luck, and a toast.",
-    grammar:{title:"\"On\", the good that ends a wish",body:"\"On\" means good, and it ends a wish: egun on, good day, and zorte on, good luck. Gabon is from gau, night, and \"on\". Ongi etorri, welcome, is ongi, well, plus etorri, to come. Osasuna means health, and said over a raised glass it is the toast. Topa! is the other common one. Agur is the word you say, and agurra is the noun, a greeting or a farewell. Barkamen eske is more formal and serious than barkatu."},
+    intro:"You have had kaixo, agur, and barkatu since the first lesson. These are the words for more formal moments, a warm welcome, a greeting sent to someone, a formal apology, a wish of good luck, and a toast.",
+    grammar:{title:"\"On\", the good that ends a wish",body:"\"On\" means good, and it ends a wish, as in egun on, good day, and zorte on, good luck. Gabon is from gau, night, and \"on\". Ongi etorri, welcome, is ongi, well, plus etorri, to come. Osasuna means health, and said over a raised glass it is the toast. Topa! is the other common one. Agur is the word you say, and agurra is the noun, a greeting or a farewell. Barkamen eske is more formal and serious than barkatu. It is barkamen, forgiveness, plus eske, asking for, as in laguntza eske nator, I come asking for help."},
     wordIds:["harrera_ona","agurra","adeitasuna","ongi_etorri","zorte_on","osasun","barkamen_eske"],
-    tip:[["note","\"On\" means good, and it ends a wish."],["pair",["egun on","good day"],["zorte on","good luck"]],["build",[["gau","night"],["on","good"]],"gabon","good evening, good night"],["build",[["ongi","well"],["etorri","to come"]],"ongi etorri","welcome"],["note","Osasuna means health, and said over a raised glass it is the toast. Topa! is the other common one."],["pair",["agur","the word you say"],["agurra","the noun: a greeting or a farewell"]],["note","Barkamen eske is more formal and serious than barkatu."]],
+    tip:[["note","\"On\" means good, and it ends a wish."],["pair",["egun on","good day"],["zorte on","good luck"]],["build",[["gau","night"],["on","good"]],"gabon","good evening, good night"],["build",[["ongi","well"],["etorri","to come"]],"ongi etorri","welcome"],["note","Osasuna means health, and said over a raised glass it is the toast. Topa! is the other common one."],["pair",["agur","the word you say"],["agurra","the noun, a greeting or a farewell"]],["note","Barkamen eske is more formal and serious than barkatu."],["build",[["barkamen","forgiveness"],["eske","asking for"]],"barkamen eske","asking forgiveness"],["say","Laguntza eske nator.","I come asking for help."]],
   },
   {
     id:"l72_pairs",
     pro:true,
-    num:116,
-    title:"Rich, Poor and Precise",
+    num:118,
+    title:"Rich, Poor, and Precise",
     titleEu:"Aberatsa eta pobrea",
     emoji:"\u2696\uFE0F",
     blurb:"Adjectives that come as opposites and are easier to learn in pairs.",
-    intro:"Most of these come with their opposite, which is the easiest way to learn them: rich and poor, weak and strong, correct and wrong. The seventh is zehatza, precise.",
-    grammar:{title:"Words that come in pairs",body:"Learn these two at a time: aberatsa and pobrea, ahula and sendoa, zuzena and okerra. You met zuzen as straight ahead. With the article, zuzena also means correct or just, and zuzendu is to correct or to direct. Okerra is both wrong and crooked. Pobrea is from Spanish, and the Basque word txiroa is also used. Sendoa also means healthy or solid. Zehatz-mehatz means precisely."},
+    intro:"Most of these come with their opposite, which is the easiest way to learn them. They are rich and poor, weak and strong, and correct and wrong. The seventh is zehatza, precise.",
+    grammar:{title:"Words that come in pairs",body:"Learn these two at a time, aberatsa and pobrea, ahula and sendoa, and zuzena and okerra. You met zuzen as straight ahead. As an adjective it also means correct or just, and zuzendu is to correct or to direct. Okerra is both wrong and crooked. Pobrea comes from Latin, like Spanish pobre. Txiroa means the same. Sendoa also means healthy or solid. Zehatz-mehatz means precisely."},
     wordIds:["aberatsa","pobrea","zuzena","okerra","ahula","sendoa","zehatza"],
-    tip:[["note","Learn these two at a time."],["forms",[["aberatsa","pobrea"],["ahula","sendoa"],["zuzena","okerra"]]],["note","You met zuzen as straight ahead. With the article, zuzena also means correct or just, and zuzendu is to correct or to direct."],["note","Okerra is both wrong and crooked."],["note","Pobrea is from Spanish, and the Basque word txiroa is also used."],["note","Sendoa also means healthy or solid."],["say","zehatz-mehatz","precisely"]],
+    tip:[["note","Learn these two at a time."],["forms",[["aberatsa","pobrea"],["ahula","sendoa"],["zuzena","okerra"]]],["note","You met zuzen as straight ahead. As an adjective it also means correct or just, and zuzendu is to correct or to direct."],["note","Okerra is both wrong and crooked."],["note","Pobrea comes from Latin, like Spanish pobre. Txiroa means the same."],["note","Sendoa also means healthy or solid."],["say","zehatz-mehatz","precisely"]],
   },
   {
     id:"l73_cannot",
     pro:true,
-    num:117,
+    num:119,
     title:"What Cannot Be",
     titleEu:"Ezinezkoa",
     emoji:"\uD83E\uDDE9",
     blurb:"Unbearable, essential, contradictory, and the word for cannot.",
-    intro:"These are abstract adjectives: unbearable, essential, ancient, complex, controversial, sustainable, and contradictory. Two of them are built on ezin, cannot.",
-    grammar:{title:"Ezin, the word for cannot",body:"Ezin means cannot. Jasanezina is jasan, to endure, plus ezin: cannot be endured. Its opposite is jasangarria, bearable. Ezinbestekoa is ezin plus beste, other: it cannot be otherwise. Eztabaidagarria is eztabaida, debate, plus -garri. You met -garri as causing, in nekagarria. Here it means worthy of. Kontraesankorra is kontraesan, contradiction, plus -korra, and iraunkorra, lasting, has the same ending. For ancient, antzinakoa is the more common form."},
+    intro:"These are abstract adjectives, unbearable, essential, ancient, complex, controversial, sustainable, and contradictory. Two of them are built on ezin, cannot.",
+    grammar:{title:"Ezin, the word for cannot",body:"Ezin means cannot. Jasanezina is jasan, to endure, plus ezin, so it cannot be endured. Its opposite is jasangarria, bearable. Ezinbestekoa is ezin plus beste, other, so it cannot be otherwise. Eztabaidagarria is eztabaida, debate, plus -garri. You met -garri as causing, in nekagarria. Here it means can be, so eztabaidagarria is debatable. Kontraesankorra is kontraesan, contradiction, plus -korra, and iraunkorra, lasting, has the same ending. The -kor marks a tendency, as in lehiakor. Antzinateko, from antzinate, antiquity, is the narrower word for of antiquity."},
     wordIds:["jasanezina","ezinbestekoa","antzinatekoa","konplexua","eztabaidagarria","iraunkorra","kontraesankorra"],
-    tip:[["note","Ezin means cannot."],["build",[["jasan","to endure"],["ezin","cannot"]],"jasanezina","unbearable"],["note","Literally cannot be endured. Its opposite is jasangarria, bearable."],["build",[["ezin","cannot"],["beste","other"]],"ezinbestekoa","essential"],["note","Literally it cannot be otherwise."],["build",[["eztabaida","debate"],["-garri",""]],"eztabaidagarria","controversial"],["note","You met -garri as causing, in nekagarria. Here it means worthy of."],["note","Kontraesankorra is kontraesan, contradiction, plus -korra, and iraunkorra, lasting, has the same ending."],["note","For ancient, antzinakoa is the more common form."]],
+    tip:[["note","Ezin means cannot."],["build",[["jasan","to endure"],["ezin","cannot"]],"jasanezina","unbearable"],["note","Literally cannot be endured. Its opposite is jasangarria, bearable."],["build",[["ezin","cannot"],["beste","other"]],"ezinbestekoa","essential"],["note","Literally it cannot be otherwise."],["build",[["eztabaida","debate"],["-garri",""]],"eztabaidagarria","controversial"],["note","You met -garri as causing, in nekagarria. Here it means can be, so eztabaidagarria is debatable."],["note","Kontraesankorra is kontraesan, contradiction, plus -korra, and iraunkorra, lasting, has the same ending. -kor marks a tendency, as in lehiakor."],["note","Antzinateko, from antzinate, antiquity, is the narrower word for of antiquity."]],
   },
   {
     id:"l74_nation",
     pro:true,
-    num:118,
+    num:120,
     title:"Nation and Sovereignty",
     titleEu:"Herria eta burujabetza",
     emoji:"\uD83D\uDD4A\uFE0F",
     blurb:"The vocabulary of a debate that is still going on.",
-    intro:"These words are common in Basque public life, and people who disagree with each other all use them: patriot, nationalism, self-determination, sovereignty, coexistence, cultural diversity. With them come three everyday words: economy, importance, and problem.",
-    grammar:{title:"Aberri, and the words built on it",body:"Aberri means homeland, as in Aberri Eguna. Abertzalea, a patriot, is aberri plus -zalea, lover of. Abertzaletasuna is the specifically Basque term, beside the international nazionalismoa. Burujabetza, sovereignty, is buru, head, plus jabetza, ownership. Elkarbizitza is elkar, each other, plus bizitza, life. One caution: bortxa is violence or force, but the verb bortxatu today mainly means to rape."},
+    intro:"These words are common in Basque public life, and people who disagree with each other all use them. They are patriot, nationalism, self-determination, sovereignty, coexistence, and cultural diversity. With them come three everyday words, economy, importance, and problem.",
+    grammar:{title:"Aberri, and the words built on it",body:"Aberri means homeland, as in Aberri Eguna. Abertzalea, a patriot, is aberri plus -zalea, lover of. Aberri shortens to aber-, and -zale becomes -tzale after r. Abertzaletasuna is love of the homeland. In Basque public life it is the usual word for Basque nationalism. Nazionalismoa is the general word. Burujabetza, sovereignty, is buru, head, plus jabetza, ownership. Elkarbizitza is elkar, each other, plus bizitza, life. One caution. Bortxa is violence or force, and the everyday word for violence is indarkeria. Bortxatu means to force, and it is also the verb for to rape, so take care with it."},
     wordIds:["ekonomia","abertzalea","nazionalismoa","autodeterminazioa","garrantzia","arazo","bortxa","burujabetza","abertzaletasuna","kultura_aniztasuna","elkarbizitza"],
-    tip:[["note","Aberri means homeland, as in Aberri Eguna."],["build",[["aberri","homeland"],["-zalea","lover of"]],"abertzalea","a patriot"],["pair",["abertzaletasuna","the specifically Basque term"],["nazionalismoa","the international one"]],["build",[["buru","head"],["jabetza","ownership"]],"burujabetza","sovereignty"],["build",[["elkar","each other"],["bizitza","life"]],"elkarbizitza","coexistence"],["warn","One caution: bortxa is violence or force, but the verb bortxatu today mainly means to rape."]],
+    tip:[["note","Aberri means homeland, as in Aberri Eguna."],["build",[["aberri","homeland"],["-zalea","lover of"]],"abertzalea","a patriot"],["note","Aberri shortens to aber-, and -zale becomes -tzale after r."],["pair",["abertzaletasuna","love of the homeland, the usual word for Basque nationalism"],["nazionalismoa","the general word"]],["build",[["buru","head"],["jabetza","ownership"]],"burujabetza","sovereignty"],["build",[["elkar","each other"],["bizitza","life"]],"elkarbizitza","coexistence"],["note","Bortxa is violence or force. The everyday word for violence is indarkeria."],["warn","Bortxatu means to force, and it is also the verb for to rape, so take care with it."]],
   },
 ];
 
@@ -8503,6 +9076,14 @@ function lessonReviewWords(lessonId,srs,isPro,now){
 // already practiced the words that moved, so the new lesson counts as done
 // for them. Without this, everyone past the opening chapters would be sent
 // back to a lesson made of words they know.
+// The lesson that first teaches each word, by path order. A later lesson that
+// lists the same word shows it under "to review" with "From lesson N", so a
+// lesson built from known words does not claim they are new. Worked out from
+// LESSONS each time it is asked, so reordering the path keeps it right.
+function firstLessonFor(id){
+  for(var i=0;i<LESSONS.length;i++){if(LESSONS[i].wordIds.indexOf(id)!==-1)return LESSONS[i];}
+  return null;
+}
 var SPLIT_FROM={"l84_herethere":"l7_travel","l85_seeyou":"l04_meeting"};
 function withSplitLessons(done){
   var out=done.slice();
@@ -8531,10 +9112,10 @@ function firstUnfinishedLesson(doneLessons,isPro){
 //   ["forms", [[...2 or 3 cells]...]]   a small table
 function TipParts(props){
   var E=React.createElement;var parts=props.parts||[];
-  var ink="#4C1D95",soft="#6B5CA5",dark="#1A1A1A";
-  var chip={backgroundColor:"#E4DDFD",color:"#4C1D95",borderRadius:8,padding:"2px 8px",fontSize:14,fontWeight:800,whiteSpace:"nowrap"};
+  var ink="#093D24",soft="#3D7A5A",dark="#1A1A1A";
+  var chip={backgroundColor:"#D4EDE0",color:"#093D24",borderRadius:8,padding:"2px 8px",fontSize:14,fontWeight:800,whiteSpace:"nowrap"};
   var small={fontSize:12.5,color:soft,fontWeight:600};
-  function row(i,kids,extra){var st={padding:i===0?"0 0 9px":"9px 0",borderTop:i===0?"none":"1px solid #E4DDFD"};if(extra)for(var k in extra)st[k]=extra[k];return E("div",{key:i,style:st},kids);}
+  function row(i,kids,extra){var st={padding:i===0?"0 0 9px":"9px 0",borderTop:i===0?"none":"1px solid #D4EDE0"};if(extra)for(var k in extra)st[k]=extra[k];return E("div",{key:i,style:st},kids);}
   return E("div",null,parts.map(function(p,i){
     var kind=p[0];
     if(kind==="note")return row(i,E("p",{style:{margin:0,fontSize:14,color:ink,lineHeight:1.55,fontWeight:500}},p[1]));
@@ -8656,15 +9237,15 @@ function LearnScreen(props){
         var unlocked=isUnlocked(idx);
         var isDone=doneLessons.indexOf(lesson.id)!==-1;
         var isNext=!!nextLesson&&nextLesson.id===lesson.id;
-        return React.createElement("button",{key:lesson.id,onClick:function(){openLesson(lesson);},disabled:!unlocked&&!needsPro,style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:isNext?"2px solid #7C3AED":"none",borderRadius:18,padding:isNext?"14px":"16px",marginBottom:11,cursor:(unlocked||needsPro)?"pointer":"default",fontFamily:"inherit",boxShadow:isNext?"0 2px 12px rgba(124,58,237,0.18)":"0 1px 4px rgba(0,0,0,0.06)",opacity:(unlocked||needsPro)?1:0.55,position:"relative",overflow:"hidden"}},
-          React.createElement("div",{style:{position:"absolute",top:0,left:0,bottom:0,width:4,backgroundColor:isDone?"#19A85A":needsPro?"#F59E0B":unlocked?"#7C3AED":"#C7C7CC"}}),
+        return React.createElement("button",{key:lesson.id,onClick:function(){openLesson(lesson);},disabled:!unlocked&&!needsPro,style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:isNext?"2px solid #0E7A40":"none",borderRadius:18,padding:isNext?"14px":"16px",marginBottom:11,cursor:(unlocked||needsPro)?"pointer":"default",fontFamily:"inherit",boxShadow:isNext?"0 2px 12px rgba(14,122,64,0.18)":"0 1px 4px rgba(0,0,0,0.06)",opacity:(unlocked||needsPro)?1:0.55,position:"relative",overflow:"hidden"}},
+          React.createElement("div",{style:{position:"absolute",top:0,left:0,bottom:0,width:4,backgroundColor:isDone?"#19A85A":needsPro?"#F59E0B":unlocked?"#0E7A40":"#C7C7CC"}}),
           React.createElement("div",{style:{display:"flex",alignItems:"center",gap:13}},
-            React.createElement("div",{style:{width:48,height:48,borderRadius:14,backgroundColor:isDone?"#EDFAF3":needsPro?"#FEF3C7":unlocked?"#F5F3FF":"#ECECEF",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:(unlocked||needsPro)?24:18,fontWeight:(unlocked||needsPro)?400:900,color:(unlocked||needsPro)?"inherit":"#A0A0A8"}},(unlocked||needsPro)?lesson.emoji:String(lesson.num)),
+            React.createElement("div",{style:{width:48,height:48,borderRadius:14,backgroundColor:isDone?"#EDFAF3":needsPro?"#FEF3C7":unlocked?"#EDFAF3":"#ECECEF",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:(unlocked||needsPro)?24:18,fontWeight:(unlocked||needsPro)?400:900,color:(unlocked||needsPro)?"inherit":"#A0A0A8"}},(unlocked||needsPro)?lesson.emoji:String(lesson.num)),
             React.createElement("div",{style:{flex:1,minWidth:0}},
               React.createElement("div",{style:{display:"flex",alignItems:"center",gap:7}},
                 React.createElement("span",{style:{fontSize:11,fontWeight:800,color:"#8E8E93"}},"LESSON "+lesson.num),
                 isDone&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#19A85A"}},"\u2713"),
-                isNext&&React.createElement("span",{style:{fontSize:9.5,fontWeight:900,color:"#fff",backgroundColor:"#7C3AED",borderRadius:7,padding:"2px 7px",letterSpacing:0.5}},"NEXT")
+                isNext&&React.createElement("span",{style:{fontSize:9.5,fontWeight:900,color:"#fff",backgroundColor:"#0E7A40",borderRadius:7,padding:"2px 7px",letterSpacing:0.5}},"NEXT")
               ),
               React.createElement("p",{style:{margin:"1px 0 0",fontSize:17,fontWeight:900,color:(unlocked||needsPro)?"#1A1A1A":"#9A9AA2"}},lesson.title),
               React.createElement("p",{style:{margin:"1px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600}},(unlocked||needsPro)?lesson.blurb:"Finish Lesson "+LESSONS[prevOpenable(idx)].num+" to unlock")
@@ -8681,11 +9262,11 @@ function LearnScreen(props){
         React.createElement("span",{style:{fontSize:12,fontWeight:800,color:"#8E8E93"}},cs.done+" of "+cs.total)
       ),
       React.createElement("div",{style:{display:"flex",alignItems:"center",gap:7,marginTop:2}},
-        React.createElement("span",{style:{fontSize:10,fontWeight:900,letterSpacing:1,color:"#7C3AED",textTransform:"uppercase"}},"Chapter "+cs.chapter.n),
+        React.createElement("span",{style:{fontSize:10,fontWeight:900,letterSpacing:1,color:"#0E7A40",textTransform:"uppercase"}},"Chapter "+cs.chapter.n),
         (!isPro&&cs.lessons.length&&cs.lessons.every(function(l){return l.pro;}))?React.createElement("span",{style:{fontSize:9,fontWeight:900,color:"#fff",backgroundColor:"#F59E0B",borderRadius:20,padding:"2px 7px",letterSpacing:0.4}},"PRO"):null
       ),
       React.createElement("div",{style:{height:4,borderRadius:3,backgroundColor:"#E2E2E8",marginTop:8,overflow:"hidden"}},
-        React.createElement("div",{style:{height:"100%",width:pct+"%",background:"linear-gradient(90deg,#7C3AED,#A78BFA)",borderRadius:3,transition:"width 0.3s ease"}})
+        React.createElement("div",{style:{height:"100%",width:pct+"%",background:"linear-gradient(90deg,#0E7A40,#19A85A)",borderRadius:3,transition:"width 0.3s ease"}})
       )
     );
   }
@@ -8694,11 +9275,13 @@ function LearnScreen(props){
   if(selLesson){
     var lesson=selLesson;
     var words=lessonWords(lesson);
+    var newWords=words.filter(function(w){var f=firstLessonFor(w.id);return !f||f.id===lesson.id;});
+    var reviewWords=words.filter(function(w){var f=firstLessonFor(w.id);return f&&f.id!==lesson.id;});
     var isDone=doneLessons.indexOf(lesson.id)!==-1;
     return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}},
       // Header
-      React.createElement("div",{"data-hdr":1,id:"lesson-hdr",style:{background:"linear-gradient(135deg,#5B21B6,#7C3AED)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:22,paddingLeft:18,paddingRight:18}},
-        React.createElement("button",{"aria-label":"Back",onClick:function(){setSelLesson(null);window.scrollTo(0,0);},style:{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:14}},"\u2190"),
+      React.createElement("div",{"data-hdr":1,id:"lesson-hdr",style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:22,paddingLeft:18,paddingRight:18}},
+        React.createElement("button",{className:"hit44","aria-label":"Back",onClick:function(){setSelLesson(null);window.scrollTo(0,0);},style:{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:14}},"\u2190"),
         React.createElement("div",{style:{display:"flex",alignItems:"center",gap:8,marginBottom:4}},
           React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"3px 10px",borderRadius:12}},"Lesson "+lesson.num),
           isDone&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"3px 10px",borderRadius:12}},"\u2713 Done")
@@ -8717,21 +9300,25 @@ function LearnScreen(props){
           React.createElement("p",{style:{margin:0,fontSize:15,color:"#1A1A1A",lineHeight:1.6,fontWeight:500}},lesson.intro)
         ),
         // Grammar note
-        lesson.grammar&&React.createElement("div",{style:{backgroundColor:"#F5F3FF",borderRadius:18,padding:"16px 18px",marginBottom:18,border:"1.5px solid #DDD6FE"}},
+        lesson.grammar&&React.createElement("div",{style:{backgroundColor:"#EDFAF3",borderRadius:18,padding:"16px 18px",marginBottom:18,border:"1.5px solid #D4EDE0"}},
           React.createElement("div",{style:{display:"flex",alignItems:"center",gap:8,marginBottom:7}},
             React.createElement("span",{style:{fontSize:16}},"\uD83D\uDCA1"),
-            React.createElement("p",{style:{margin:0,fontSize:14,fontWeight:900,color:"#6D28D9"}},lesson.grammar.title)
+            React.createElement("p",{style:{margin:0,fontSize:14,fontWeight:900,color:"#0E7A40"}},lesson.grammar.title)
           ),
-          lesson.tip?React.createElement(TipParts,{parts:lesson.tip}):React.createElement("p",{style:{margin:0,fontSize:14,color:"#4C1D95",lineHeight:1.6,fontWeight:500}},lesson.grammar.body)
+          lesson.tip?React.createElement(TipParts,{parts:lesson.tip}):React.createElement("p",{style:{margin:0,fontSize:14,color:"#093D24",lineHeight:1.6,fontWeight:500}},lesson.grammar.body)
         ),
         // Vocab section heading
-        React.createElement("p",{style:{margin:"0 0 10px 4px",fontSize:13,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}},words.length+" words to learn"),
+        // New words first, then the ones an earlier lesson already taught.
+        [[newWords,newWords.length===1?"1 word to learn":newWords.length+" words to learn"],[reviewWords,reviewWords.length===1?"1 word to review":reviewWords.length+" words to review"]].filter(function(g){return g[0].length>0;}).map(function(g,gi){return React.createElement(React.Fragment,{key:gi},
+        React.createElement("p",{style:{margin:(gi>0?"16px":"0")+" 0 10px 4px",fontSize:13,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}},g[1]),
         // Vocab teaching cards
-        words.map(function(w,i){
+        g[0].map(function(w,i){
+          var from=firstLessonFor(w.id);var isReview=!!(from&&from.id!==lesson.id);
           return React.createElement("div",{key:w.id,style:{backgroundColor:"#fff",borderRadius:16,padding:"15px 16px",marginBottom:9,boxShadow:"0 1px 3px rgba(0,0,0,0.05)"}},
+            isReview&&React.createElement("p",{style:{display:"inline-block",margin:"0 0 8px",padding:"3px 11px",borderRadius:20,backgroundColor:"#EDFAF3",color:"#0E7A40",fontSize:12,fontWeight:800,letterSpacing:0.2}},"From lesson "+from.num),
             React.createElement("div",{style:{display:"flex",alignItems:"baseline",justifyContent:"space-between",gap:10}},
               React.createElement("p",{style:{margin:0,fontSize:20,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.3}},w.basque),
-              React.createElement("p",{style:{margin:0,fontSize:15,color:"#7C3AED",fontWeight:700,textAlign:"right",flexShrink:0}},w.english)
+              React.createElement("p",{style:{margin:0,fontSize:15,color:"#0E7A40",fontWeight:700,textAlign:"right",flexShrink:0}},w.english)
             ),
             w.pronunciation&&React.createElement("p",{style:{margin:"3px 0 0",fontSize:12,color:"#8E8E93",fontStyle:"italic"}},w.pronunciation),
             w.example&&w.example.basque&&React.createElement("div",{style:{marginTop:9,paddingTop:9,borderTop:"1px solid #F0F0F2"}},
@@ -8739,9 +9326,9 @@ function LearnScreen(props){
               React.createElement("p",{style:{margin:"2px 0 0",fontSize:12,color:"#8E8E93",fontStyle:"italic"}},w.example.english)
             )
           );
-        }),
+        }));}),
         // Practice button
-        React.createElement("button",{onClick:function(){sfx("start");haptic("medium");onPractice(lesson.wordIds,lesson.id);},style:{width:"100%",marginTop:14,border:"none",borderRadius:18,padding:"17px",fontSize:16,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,#5B21B6,#7C3AED)",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 #4C1D95",letterSpacing:-0.2}},"Practice these words \u2192"),
+        React.createElement("button",{onClick:function(){sfx("start");haptic("medium");onPractice(lesson.wordIds,lesson.id);},style:{width:"100%",marginTop:14,border:"none",borderRadius:18,padding:"17px",fontSize:16,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,#0E7A40,#19A85A)",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 #093D24",letterSpacing:-0.2}},"Practice these words \u2192"),
         isDone&&React.createElement("p",{style:{margin:"12px 0 0",textAlign:"center",fontSize:12,color:"#8E8E93",fontWeight:600}},"You have completed this lesson. Practice again anytime.")
       )
     );
@@ -8756,8 +9343,8 @@ function LearnScreen(props){
   });
   var currentChapter=(chapterStats.filter(function(cs){return cs.done<cs.total;})[0]||{}).chapter||null;
   return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}},
-    React.createElement("div",{"data-hdr":1,id:"learn-hdr",style:{background:"linear-gradient(135deg,#5B21B6,#7C3AED)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:24,paddingLeft:18,paddingRight:18}},
-      React.createElement("button",{"aria-label":"Back",onClick:onBack,style:{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:14}},"\u2190"),
+    React.createElement("div",{"data-hdr":1,id:"learn-hdr",style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:24,paddingLeft:18,paddingRight:18}},
+      React.createElement("button",{className:"hit44","aria-label":"Back",onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
       React.createElement("h1",{style:{margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},"Ikasbidea"),
       React.createElement("p",{style:{margin:"4px 0 14px",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}},"Your step-by-step path into Basque. Start at lesson one."),
       // Overall progress
@@ -8775,10 +9362,10 @@ function LearnScreen(props){
       // Resume card. With a path this long the list opens at chapter one every
       // time, so without this a learner scrolls past everything they have
       // already finished to reach the one they are actually on.
-      nextLesson?React.createElement("button",{onClick:function(){openLesson(nextLesson);},style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:"2px solid #7C3AED",borderRadius:16,padding:13,marginBottom:16,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 3px 14px rgba(124,58,237,0.18)"}},
-        React.createElement("div",{style:{fontSize:10,fontWeight:900,letterSpacing:1,color:"#7C3AED",textTransform:"uppercase"}},completedCount?"Continue where you left off":"Start here"),
+      nextLesson?React.createElement("button",{onClick:function(){openLesson(nextLesson);},style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:"2px solid #0E7A40",borderRadius:16,padding:13,marginBottom:16,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 3px 14px rgba(14,122,64,0.18)"}},
+        React.createElement("div",{style:{fontSize:10,fontWeight:900,letterSpacing:1,color:"#0E7A40",textTransform:"uppercase"}},completedCount?"Continue where you left off":"Start here"),
         React.createElement("div",{style:{display:"flex",alignItems:"center",gap:11,marginTop:7}},
-          React.createElement("div",{style:{width:46,height:46,borderRadius:13,backgroundColor:(nextLesson.pro&&!isPro)?"#FEF3C7":"#F5F3FF",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:23}},nextLesson.emoji),
+          React.createElement("div",{style:{width:46,height:46,borderRadius:13,backgroundColor:(nextLesson.pro&&!isPro)?"#FEF3C7":"#EDFAF3",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:23}},nextLesson.emoji),
           React.createElement("div",{style:{flex:1,minWidth:0}},
             React.createElement("div",{style:{display:"flex",alignItems:"center",gap:6}},
               React.createElement("span",{style:{fontSize:10.5,fontWeight:900,color:"#8E8E93"}},"LESSON "+nextLesson.num),
@@ -8787,7 +9374,7 @@ function LearnScreen(props){
             React.createElement("p",{style:{margin:"1px 0 0",fontSize:16,fontWeight:900,color:"#1A1A1A",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}},nextLesson.title),
             React.createElement("p",{style:{margin:"1px 0 0",fontSize:12,color:"#8E8E93",fontWeight:600,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}},nextLesson.blurb)
           ),
-          React.createElement("span",{style:{backgroundColor:"#7C3AED",color:"#fff",borderRadius:11,padding:"9px 13px",fontSize:12.5,fontWeight:900,flexShrink:0,whiteSpace:"nowrap"}},(nextLesson.pro&&!isPro)?"Unlock →":completedCount?"Continue →":"Start →")
+          React.createElement("span",{style:{backgroundColor:"#0E7A40",color:"#fff",borderRadius:11,padding:"9px 13px",fontSize:12.5,fontWeight:900,flexShrink:0,whiteSpace:"nowrap"}},(nextLesson.pro&&!isPro)?"Unlock →":completedCount?"Continue →":"Start →")
         )
       ):React.createElement("div",{style:{backgroundColor:"#EDFAF3",border:"2px solid #19A85A",borderRadius:16,padding:"16px 14px",marginBottom:16,textAlign:"center"}},
         React.createElement("p",{style:{margin:0,fontSize:16,fontWeight:900,color:"#0E7A40"}},"🎉 Path complete"),
@@ -8836,25 +9423,25 @@ function MenuScreen(props){
 
   return(
   <div style={{minHeight:"100vh",backgroundColor:"#F2F2F7"}}>
-    <div data-hdr="1" style={{background:"linear-gradient(135deg,#0E7A40,#19A85A)",padding:"calc(var(--sat) + 10px) 16px 18px"}}>
-      <button aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:10}}>←</button>
+    <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",padding:"calc(var(--sat) + 10px) 16px 18px"}}>
+      <button className="hit44" aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:10}}>←</button>
       <p style={{margin:0,fontSize:22,fontWeight:900,color:"#fff",letterSpacing:-0.4}}>Menu</p>
     </div>
 
     <div style={{padding:"16px 14px calc(30px + env(safe-area-inset-bottom, 0px))",display:"flex",flexDirection:"column",gap:10}}>
-      <Row emoji={"\uD83D\uDCAC"} title="Send feedback" sub="A word to add, a mistake, anything else" onClick={onFeedback}/>
+      <Row emoji={"\uD83D\uDCAC"} title="Send feedback" sub="A word to add, a mistake, or anything else" onClick={onFeedback}/>
       <Row emoji={sfxOn?"\uD83D\uDD0A":"\uD83D\uDD07"} title="Sound" sub="Effects while you answer"
            badge={sfxOn?"On":"Off"}
            onClick={function(){var nv=!sfxOn;setSfxOnState(nv);setSfxOn(nv);if(nv)sfx("correct");}}/>
-      <Row emoji={"\u2B50"} title="Rate this app" sub="It helps more than you would think" onClick={function(){openUrl(APP_STORE_REVIEW_URL);}}/>
+      <Row emoji={"\u2B50"} title="Rate this app" sub="Leave a rating on the App Store" onClick={function(){openUrl(APP_STORE_REVIEW_URL);}}/>
 
       <p style={{margin:"8px 0 0",fontSize:11,fontWeight:800,color:"#A1A1AA",letterSpacing:0.3,paddingLeft:4}}>ABOUT</p>
       <Row emoji={"\uD83C\uDF0D"} title="About this app and Basque" sub="The introduction, again" onClick={onReplayIntro}/>
       <Row emoji={"\uD83C\uDF10"} title="ikasiandgo.com" sub="The website" onClick={function(){openUrl("https://ikasiandgo.com");}}/>
 
       <div style={{display:"flex",justifyContent:"center",gap:16,marginTop:10}}>
-        <button onClick={function(){openUrl("https://ikasiandgo.com/privacy");}} style={{background:"none",border:"none",fontSize:11,color:"#A1A1AA",cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>Privacy Policy</button>
-        <button onClick={function(){openUrl("https://ikasiandgo.com/terms");}} style={{background:"none",border:"none",fontSize:11,color:"#A1A1AA",cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>Terms of Use</button>
+        <button className="hit44" onClick={function(){openUrl("https://ikasiandgo.com/privacy");}} style={{background:"none",border:"none",fontSize:11,color:"#A1A1AA",cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>Privacy Policy</button>
+        <button className="hit44" onClick={function(){openUrl("https://ikasiandgo.com/terms");}} style={{background:"none",border:"none",fontSize:11,color:"#A1A1AA",cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>Terms of Use</button>
       </div>
       <p style={{margin:"2px 0 0",fontSize:11,color:"#C7C7CC",textAlign:"center"}}>Ikasi &amp; Go™ v{VERSION}</p>
     </div>
@@ -8884,8 +9471,8 @@ function FeedbackScreen(props){
   ];
   return(
   <div style={{minHeight:"100vh",backgroundColor:"#F2F2F7"}}>
-    <div data-hdr="1" style={{background:"linear-gradient(135deg,#0E7A40,#19A85A)",padding:"calc(var(--sat) + 10px) 16px 18px"}}>
-      <button aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:10}}>←</button>
+    <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",padding:"calc(var(--sat) + 10px) 16px 18px"}}>
+      <button className="hit44" aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:10}}>←</button>
       <p style={{margin:0,fontSize:22,fontWeight:900,color:"#fff",letterSpacing:-0.4}}>Tell me</p>
       <p style={{margin:"3px 0 0",fontSize:13,color:"rgba(255,255,255,0.85)",fontWeight:600}}>This app is made by one person</p>
     </div>
@@ -9114,22 +9701,22 @@ function ProgressScreen(props){
 
   return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}},
     shareOverlay,
-    React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(135deg,#0E7A40,#19A85A)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:24,paddingLeft:18,paddingRight:18}},
-      React.createElement("button",{"aria-label":"Back",onClick:onBack,style:{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:14}},"\u2190"),
-      React.createElement("h1",{style:{margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},"Aurrerapena"),
-      React.createElement("p",{style:{margin:"4px 0 0",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}},"Your learning progress")
+    React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:24,paddingLeft:18,paddingRight:18}},
+      React.createElement("button",{className:"hit44","aria-label":"Back",onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
+      React.createElement("h1",{style:{margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},"Progress"),
+      React.createElement("p",{style:{margin:"4px 0 0",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}},"Your words, levels, and week")
     ),
     React.createElement("div",{style:{padding:"18px 16px calc(40px + env(safe-area-inset-bottom,0px))"}},
       // Hero stat row
       React.createElement("div",{style:{display:"flex",gap:10,marginBottom:18}},
-        statCard("\uD83D\uDD25",String(streak),streak===1?"day streak":"day streak","#F97316"),
-        statCard("\uD83C\uDFC6",String(longest),"longest","#9B5DE5"),
-        statCard("\u2705",String(totalSessions),totalSessions===1?"session":"sessions","#0891B2")
+        statCard("\uD83D\uDD25",String(streak),"day streak","#1A1A1A"),
+        statCard("\uD83C\uDFC6",String(longest),"best streak","#1A1A1A"),
+        statCard("\u2705",String(totalSessions),totalSessions===1?"session":"sessions","#1A1A1A")
       ),
 
       // Mastery overview with ring
       React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:20,padding:"20px",marginBottom:18,boxShadow:"0 1px 3px rgba(0,0,0,0.06)"}},
-        React.createElement("p",{style:{margin:"0 0 16px",fontSize:15,fontWeight:900,color:"#1A1A1A"}},"Vocabulary mastery"),
+        React.createElement("p",{style:{margin:"0 0 16px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},"Word Memory"),
         React.createElement("div",{style:{display:"flex",alignItems:"center",gap:20}},
           // SVG ring
           React.createElement("div",{style:{position:"relative",width:120,height:120,flexShrink:0}},
@@ -9144,11 +9731,12 @@ function ProgressScreen(props){
           ),
           // Legend
           React.createElement("div",{style:{flex:1}},
-            [["#19A85A","Mastered",srsStats.mastered||0],["#0891B2","Learning",srsStats.learning||0],["#D97706","Due",srsStats.due||0],["#D1D1D6","Not started",srsStats.unseen||0]].map(function(row,i){
+            // Same names and order as the tiles in the home Word Memory card.
+            [["#D97706","Due",srsStats.due||0],["#19A85A","Mastered",srsStats.mastered||0],["#8E8E93","Learning",srsStats.learning||0],["#D1D1D6","New",srsStats.unseen||0]].map(function(row,i){
               return React.createElement("div",{key:i,style:{display:"flex",alignItems:"center",gap:8,marginBottom:i<3?9:0}},
                 React.createElement("div",{style:{width:11,height:11,borderRadius:3,backgroundColor:row[0],flexShrink:0}}),
                 React.createElement("span",{style:{flex:1,fontSize:13,color:"#555",fontWeight:600}},row[1]),
-                React.createElement("span",{style:{fontSize:14,fontWeight:900,color:"#1A1A1A"}},row[2])
+                React.createElement("span",{style:{fontSize:14,fontWeight:900,color:"#1A1A1A"}},row[2].toLocaleString("en-US"))
               );
             })
           )
@@ -9157,7 +9745,7 @@ function ProgressScreen(props){
 
       // Per-level breakdown
       React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:20,padding:"20px",marginBottom:18,boxShadow:"0 1px 3px rgba(0,0,0,0.06)"}},
-        React.createElement("p",{style:{margin:"0 0 16px",fontSize:15,fontWeight:900,color:"#1A1A1A"}},"Progress by level"),
+        React.createElement("p",{style:{margin:"0 0 16px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},"Progress by level"),
         ["A1","A2","B1","B2"].map(function(lvl,i){
           var lv=perLevel[lvl],p=lv.t>0?Math.round(lv.m/lv.t*100):0;
           return React.createElement("div",{key:lvl,style:{marginBottom:i<3?14:0}},
@@ -9166,7 +9754,7 @@ function ProgressScreen(props){
                 React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:LEVEL_C[lvl],padding:"2px 9px",borderRadius:10}},lvl),
                 React.createElement("span",{style:{fontSize:13,fontWeight:700,color:"#8E8E93"}},(CL[lvl]||{}).title||"")
               ),
-              React.createElement("span",{style:{fontSize:13,fontWeight:800,color:lv.t>0?"#1A1A1A":"#C7C7CC"}},lv.t>0?lv.m+" / "+lv.t:"Pro")
+              React.createElement("span",{style:{fontSize:13,fontWeight:800,color:lv.t>0?"#1A1A1A":"#C7C7CC"}},lv.t>0?lv.m.toLocaleString("en-US")+" of "+lv.t.toLocaleString("en-US"):"Pro")
             ),
             React.createElement("div",{style:{height:8,backgroundColor:"#F0F0F2",borderRadius:4,overflow:"hidden"}},
               React.createElement("div",{style:{height:"100%",width:p+"%",backgroundColor:LEVEL_C[lvl],borderRadius:4,transition:"width 0.6s ease"}})
@@ -9177,7 +9765,7 @@ function ProgressScreen(props){
 
       // Weekly activity
       React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:20,padding:"20px",marginBottom:18,boxShadow:"0 1px 3px rgba(0,0,0,0.06)"}},
-        React.createElement("p",{style:{margin:"0 0 16px",fontSize:15,fontWeight:900,color:"#1A1A1A"}},"This week"),
+        React.createElement("p",{style:{margin:"0 0 16px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},"This week"),
         React.createElement("div",{style:{display:"flex",alignItems:"flex-end",justifyContent:"space-between",gap:6,height:90}},
           week.map(function(d,i){
             var h=d.count>0?Math.max(14,Math.round(d.count/maxCount*70)):4;
@@ -9195,10 +9783,10 @@ function ProgressScreen(props){
       React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:20,padding:"18px 20px",display:"flex",alignItems:"center",gap:14,boxShadow:"0 1px 3px rgba(0,0,0,0.06)"}},
         React.createElement("div",{style:{fontSize:30}},"\uD83D\uDCDA"),
         React.createElement("div",{style:{flex:1}},
-          React.createElement("p",{style:{margin:0,fontSize:15,fontWeight:900,color:"#1A1A1A"}},"Stories read"),
-          React.createElement("p",{style:{margin:"1px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600}},"Keep reading to build comprehension")
+          React.createElement("p",{style:{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}},"Stories read"),
+          React.createElement("p",{style:{margin:"1px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600}},"Out of "+(_STORIES||[]).length+" stories")
         ),
-        React.createElement("span",{style:{fontSize:26,fontWeight:900,color:"#0D9488",letterSpacing:-0.5}},String(storiesDone.length))
+        React.createElement("span",{style:{fontSize:26,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}},String(storiesDone.length))
       ),
 
       // Share progress button
@@ -9257,7 +9845,10 @@ function storiesOk(arr){
   return true;
 }
 
-var STORY_CATS={story:{label:"Story",color:"#0D9488",emoji:"📖"},folktale:{label:"Legend",color:"#9B5DE5",emoji:"🏔️"},dialogue:{label:"Dialogue",color:"#F97316",emoji:"💬"}};
+// Story, Legend, or Dialogue. They used to carry their own colors, which
+// clashed with the level colors (a dialogue was A1 orange, a legend B1
+// purple); 1.10 shows the type as a grey tag and the reader in brand green.
+var STORY_CATS={story:{label:"Story",emoji:"📖"},folktale:{label:"Legend",emoji:"🏔️"},dialogue:{label:"Dialogue",emoji:"💬"}};
 var STORY_LEVEL_C={A1:"#F97316",A2:"#0891B2",B1:"#9B5DE5",B2:"#F72585"};
 
 function StoryScreen(props){
@@ -9297,9 +9888,9 @@ function StoryScreen(props){
     _STORIES.forEach(function(s){if(byLevel[s.level])byLevel[s.level].push(s);});
     return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}},
       // Header
-      React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(135deg,#0D9488,#134E4A)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:24,paddingLeft:18,paddingRight:18,position:"relative"}},
-        React.createElement("button",{"aria-label":"Back",onClick:onBack,style:{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:14}},"\u2190"),
-        React.createElement("h1",{style:{margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},"Irakurri"),
+      React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:24,paddingLeft:18,paddingRight:18,position:"relative"}},
+        React.createElement("button",{className:"hit44","aria-label":"Back",onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
+        React.createElement("h1",{style:{margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},"Read"),
         React.createElement("p",{style:{margin:"4px 0 0",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}},"Read short stories in Basque. Tap any word for its meaning.")
       ),
       // Story cards by level
@@ -9316,7 +9907,7 @@ function StoryScreen(props){
               var cat=STORY_CATS[st.cat]||STORY_CATS.story;
               var isDone=doneStories.indexOf(st.id)!==-1;
               return React.createElement("button",{key:st.id,onClick:function(){if(locked){onUpgrade();}else{setSelStory(st);setShowTr(false);window.scrollTo(0,0);}},style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:"none",borderRadius:18,padding:"15px 16px",marginBottom:10,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 1px 4px rgba(0,0,0,0.06)",position:"relative",overflow:"hidden",opacity:locked?0.65:1}},
-                React.createElement("div",{style:{position:"absolute",top:0,left:0,bottom:0,width:4,backgroundColor:cat.color}}),
+                isDone&&React.createElement("div",{style:{position:"absolute",top:0,left:0,bottom:0,width:4,backgroundColor:"#19A85A"}}),
                 React.createElement("div",{style:{display:"flex",alignItems:"center",gap:13}},
                   React.createElement("span",{style:{fontSize:30,flexShrink:0}},st.emoji),
                   React.createElement("div",{style:{flex:1,minWidth:0}},
@@ -9326,8 +9917,8 @@ function StoryScreen(props){
                     ),
                     React.createElement("p",{style:{margin:"1px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600}},st.titleEn),
                     React.createElement("div",{style:{display:"flex",alignItems:"center",gap:6,marginTop:5}},
-                      React.createElement("span",{style:{fontSize:10,fontWeight:800,color:cat.color,backgroundColor:cat.color+"18",padding:"2px 8px",borderRadius:10}},cat.emoji+" "+cat.label),
-                      React.createElement("span",{style:{fontSize:11,color:"#C7C7CC",fontWeight:600}},st.lines.length+" lines")
+                      React.createElement("span",{style:{fontSize:10,fontWeight:800,color:"#555",backgroundColor:"#F2F2F7",padding:"2px 8px",borderRadius:10}},cat.emoji+" "+cat.label),
+                      React.createElement("span",{style:{fontSize:11,color:"#8E8E93",fontWeight:600}},st.lines.length+" lines")
                     )
                   ),
                   locked?React.createElement("span",{style:{fontSize:16,flexShrink:0}},"\uD83D\uDD12"):React.createElement("span",{style:{fontSize:18,color:"#D1D1D6",flexShrink:0}},"\u2192")
@@ -9347,9 +9938,9 @@ function StoryScreen(props){
   return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#FBFBFD",fontFamily:"Nunito,system-ui,sans-serif"}},
     wordPopup,
     // Reader header
-    React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(135deg,"+cat.color+","+(cat.color==="#0D9488"?"#134E4A":cat.color==="#9B5DE5"?"#5B21B6":"#C2510E")+")",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:20,paddingLeft:18,paddingRight:18}},
+    React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:20,paddingLeft:18,paddingRight:18}},
       React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:12}},
-        React.createElement("button",{"aria-label":"Back",onClick:function(){setSelStory(null);setTappedWord(null);window.scrollTo(0,0);},style:{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190"),
+        React.createElement("button",{className:"hit44","aria-label":"Back",onClick:function(){setSelStory(null);setTappedWord(null);window.scrollTo(0,0);},style:{background:"none",border:"none",width:44,height:44,margin:-5,padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
         React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"4px 11px",borderRadius:12}},st.level+" \u00B7 "+cat.label)
       ),
       React.createElement("div",{style:{display:"flex",alignItems:"center",gap:11}},
@@ -9363,10 +9954,11 @@ function StoryScreen(props){
     // Intro + translation toggle
     React.createElement("div",{style:{padding:"16px 18px 0"}},
       React.createElement("p",{style:{margin:"0 0 14px",fontSize:13,color:"#8E8E93",fontWeight:600,lineHeight:1.5,fontStyle:"italic"}},st.intro),
-      React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",backgroundColor:"#F2F2F7",borderRadius:14,padding:"10px 14px",marginBottom:18}},
+      // The whole row is the switch, not only the 28px track at its end.
+      React.createElement("button",{role:"switch","aria-checked":showTr,onClick:function(){setShowTr(function(v){return !v;});haptic("light");},style:{width:"100%",display:"flex",alignItems:"center",justifyContent:"space-between",backgroundColor:"#F2F2F7",borderRadius:14,padding:"10px 14px",marginBottom:18,border:"none",cursor:"pointer",fontFamily:"inherit",textAlign:"left"}},
         React.createElement("span",{style:{fontSize:13,fontWeight:700,color:"#1A1A1A"}},"\uD83D\uDCAC Show English translation"),
-        React.createElement("button",{"aria-label":"Toggle English translation",onClick:function(){setShowTr(function(v){return !v;});haptic("light");},style:{position:"relative",width:48,height:28,borderRadius:14,border:"none",cursor:"pointer",backgroundColor:showTr?cat.color:"#D1D1D6",transition:"background-color 0.2s",flexShrink:0}},
-          React.createElement("div",{style:{position:"absolute",top:3,left:showTr?23:3,width:22,height:22,borderRadius:"50%",backgroundColor:"#fff",transition:"left 0.2s",boxShadow:"0 1px 3px rgba(0,0,0,0.2)"}})
+        React.createElement("span",{"aria-hidden":true,style:{position:"relative",width:48,height:28,borderRadius:14,backgroundColor:showTr?"#19A85A":"#D1D1D6",transition:"background-color 0.2s",flexShrink:0}},
+          React.createElement("span",{style:{position:"absolute",top:3,left:showTr?23:3,width:22,height:22,borderRadius:"50%",backgroundColor:"#fff",transition:"left 0.2s",boxShadow:"0 1px 3px rgba(0,0,0,0.2)"}})
         )
       )
     ),
@@ -9376,7 +9968,7 @@ function StoryScreen(props){
         return React.createElement("div",{key:li,style:{marginBottom:showTr?16:13}},
           React.createElement("p",{style:{margin:0,fontSize:19,lineHeight:1.7,fontWeight:600,color:"#1A1A1A"}},
             line.w.map(function(tok,ti){
-              return React.createElement("span",{key:ti,onClick:function(){setTappedWord({eu:tok[0],en:tok[1]});},style:{cursor:"pointer",borderBottom:"1.5px dotted "+cat.color+"66",paddingBottom:1,marginRight:5,display:"inline-block"}},tok[0]);
+              return React.createElement("span",{key:ti,onClick:function(){setTappedWord({eu:tok[0],en:tok[1]});},style:{cursor:"pointer",borderBottom:"1.5px dotted #19A85A66",paddingBottom:1,marginRight:5,display:"inline-block"}},tok[0]);
             })
           ),
           showTr&&React.createElement("p",{style:{margin:"4px 0 0",fontSize:14,color:"#8E8E93",fontWeight:500,fontStyle:"italic",lineHeight:1.4,animation:"fadeIn 0.3s ease"}},line.tr)
@@ -9385,8 +9977,8 @@ function StoryScreen(props){
     ),
     // Finish button
     React.createElement("div",{style:{padding:"20px 18px calc(40px + env(safe-area-inset-bottom,0px))"}},
-      React.createElement("button",{onClick:function(){markDone(st.id);sfx("complete");haptic("success");setSelStory(null);setTappedWord(null);window.scrollTo(0,0);},style:{width:"100%",border:"none",borderRadius:18,padding:"16px",fontSize:16,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,"+cat.color+","+(cat.color==="#0D9488"?"#134E4A":cat.color==="#9B5DE5"?"#5B21B6":"#C2510E")+")",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 "+(cat.color==="#0D9488"?"#0B3D38":cat.color==="#9B5DE5"?"#4C1D95":"#92400E"),letterSpacing:-0.2}},
-        (doneStories.indexOf(st.id)!==-1?"\u2713 Read again":"Mark as read")+" \u2192"
+      React.createElement("button",{onClick:function(){markDone(st.id);sfx("complete");haptic("success");setSelStory(null);setTappedWord(null);window.scrollTo(0,0);},style:{width:"100%",border:"none",borderRadius:18,padding:"16px",fontSize:16,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,#0E7A40,#19A85A)",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 #093D24",letterSpacing:-0.2}},
+        (doneStories.indexOf(st.id)!==-1?"Back to stories":"Mark as read")+" \u2192"
       )
     )
   );
