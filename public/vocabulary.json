@@ -191,7 +191,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "AR-doh-ah",
-      "notes": "Ardoa = wine. The Basque Country is famous for Txakoli, a dry, lightly sparkling white wine. Ardo beltza = red wine. Ardo zuria = white wine.",
+      "notes": "Ardoa is wine. The Basque Country is famous for Txakoli, a dry, lightly sparkling white wine. Ardo beltza is red wine, and ardo zuria is white wine.",
       "example": {
         "basque": "Ardoa ona da.",
         "english": "The wine is good."
@@ -244,7 +244,7 @@
       "topic": "food",
       "pronunciation": "PEEN-choh-ah",
       "mcOnly": true,
-      "notes": "Pintxoa = pintxo (plural: pintxoak). A small snack, often served on bread and held with a toothpick. The name comes from Spanish pincho, a spike. Donostia is especially known for them.",
+      "notes": "Pintxoa is a pintxo, and the plural is pintxoak. It is a small snack, often served on bread and held with a toothpick. The name comes from Spanish pincho, a spike. Donostia is especially known for them.",
       "example": {
         "basque": "Bi pintxo, mesedez.",
         "english": "Two pintxos, please."
@@ -270,7 +270,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "ah-FAH-ree-ah",
-      "notes": "Dinner in Basque culture is typically lighter than lunch. The related verb is afaldu = to have dinner. Afalordua = dinnertime.",
+      "notes": "Dinner in Basque culture is typically lighter than lunch. The related verb is afaldu, to have dinner. Afalordua is dinnertime.",
       "example": {
         "basque": "Afaria ona da.",
         "english": "The dinner is good."
@@ -296,7 +296,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "oy-LAS-koh-ah",
-      "notes": "Oilaskoa = chicken. Oilasko errea = roast chicken. Oilasko saltsan = chicken in sauce. Oilasko salda = chicken broth.",
+      "notes": "Oilaskoa is chicken. Oilasko errea is roast chicken, oilasko saltsan is chicken in sauce, and oilasko salda is chicken broth.",
       "example": {
         "basque": "Oilaskoa ala arraina?",
         "english": "Chicken or fish?"
@@ -816,7 +816,7 @@
       "cefr": "A1",
       "topic": "nature",
       "pronunciation": "ee-BAI-ah",
-      "notes": "Ibaia is the river. Bilbo (Bilbao) sits on the Nerbioi (Nervión) river. Ibarra = valley.",
+      "notes": "Ibaia is the river. Bilbo, Bilbao, sits on the Nerbioi, the Nervión river. Ibarra is a valley.",
       "example": {
         "basque": "Ibaia luzea da.",
         "english": "The river is long."
@@ -985,7 +985,7 @@
       "cefr": "A1",
       "topic": "body",
       "pronunciation": "bee-OH-tsah",
-      "notes": "Bihotz is used in many expressions. Bihotz oneko = kind-hearted. Bihotzez = from the heart, sincerely.",
+      "notes": "Bihotz is used in many expressions. Bihotz oneko is kind-hearted, and bihotzez is from the heart, sincerely.",
       "example": {
         "basque": "Bihotza gorria da.",
         "english": "The heart is red."
@@ -998,7 +998,7 @@
       "cefr": "A1",
       "topic": "body",
       "pronunciation": "AH-oh-ah",
-      "notes": "Ahoa = the mouth. Aho = mouth (root). Ahobete = a mouthful. Aho batez = unanimously (with one mouth). Ahoz = orally.",
+      "notes": "Ahoa is the mouth, and aho is the root. Ahobete is a mouthful, and ahoz is orally. Aho batez is unanimously, literally with one mouth.",
       "example": {
         "basque": "Aho bat eta bi begi.",
         "english": "One mouth and two eyes."
@@ -1310,7 +1310,7 @@
       "cefr": "A1",
       "topic": "work",
       "pronunciation": "LAH-nah",
-      "notes": "Lan egin = to work. Langile = worker. Lantegia = factory/workplace.",
+      "notes": "Lan egin is to work. Langile is a worker, and lantegia is a factory or workplace.",
       "example": {
         "basque": "Lana ona da.",
         "english": "The work is good."
@@ -1336,7 +1336,7 @@
       "cefr": "A1",
       "topic": "culture",
       "pronunciation": "lee-BOO-roo-ah",
-      "notes": "Liburua comes from Latin liber. Liburutegia = library (literally book-place).",
+      "notes": "Liburua comes from Latin liber. Liburutegia is a library, literally book-place.",
       "example": {
         "basque": "Liburua interesgarria da.",
         "english": "The book is interesting."
@@ -1388,7 +1388,7 @@
       "cefr": "A1",
       "topic": "culture",
       "pronunciation": "EUS-kal ER-ree-ah",
-      "notes": "Euskal Herria = the Basque Country. Literally the country of Basque, the language (herria = country or people). It covers seven provinces across Spain and France.",
+      "notes": "Euskal Herria is the Basque Country. It is literally the country of Basque, the language, and herria is country or people. It covers seven provinces across Spain and France.",
       "example": {
         "basque": "Euskal Herria ederra da.",
         "english": "The Basque Country is beautiful."
@@ -1440,7 +1440,7 @@
       "cefr": "A1",
       "topic": "adjectives",
       "pronunciation": "CHEE-kee-ah",
-      "notes": "Txikia is the opposite of handia. Txikitu = to shrink/reduce. Txikitatik = from childhood (from being small).",
+      "notes": "Txikia is the opposite of handia. Txikitu is to shrink or reduce. Txikitatik is from childhood, literally from being small.",
       "example": {
         "basque": "Katua txikia da.",
         "english": "The cat is small."
@@ -3940,7 +3940,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "MEH-noo-ah",
-      "notes": "The menu. Eguneko menua = the set lunch menu.",
+      "notes": "Menua is the menu. Eguneko menua is the set lunch menu.",
       "example": {
         "basque": "Menua, mesedez.",
         "english": "The menu, please."
@@ -4201,7 +4201,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "NON-goh-ah SAH-rah",
-      "notes": "Nongo = of where + -a (article) = where-from-person. Answer with -koa: Bilbokoa naiz = I am from Bilbao.",
+      "notes": "Nongoa is nongo, of where, plus the article -a, so it is literally the where-from person. The answer ends in -koa, as in Bilbokoa naiz, \"I am from Bilbao.\"",
       "example": {
         "basque": "Nongoa zara zu?",
         "english": "Where are you from?"
@@ -4214,7 +4214,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "SEN-bat OOR-teh dee-TOO-soo",
-      "notes": "Literally how many years do you have? Basque uses have, not be, for age. Hogei urte ditut = I am twenty.",
+      "notes": "Literally \"How many years do you have?\" Basque uses have, not be, for age. Hogei urte ditut is \"I am twenty.\"",
       "mcOnly": true,
       "example": {
         "basque": "Zenbat urte dituzu, Mikel?",
@@ -4280,7 +4280,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "ar-ROW-tsah",
-      "notes": "Egg. Arrautzak = eggs (plural). Arrautza frijitua = fried egg. Arrautzopila = omelette.",
+      "notes": "Arrautza is an egg, and arrautzak is the plural. Arrautza frijitua is a fried egg, and arrautzopila is an omelette.",
       "example": {
         "basque": "Arrautza bat nahi dut.",
         "english": "I want an egg."
@@ -4410,7 +4410,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "ES doot oo-LER-tsen",
-      "notes": "A phrase every learner needs. Mesedez errepikatu = please repeat. Poliki esaidazu = say it slowly.",
+      "notes": "A phrase every learner needs. Mesedez errepikatu is \"Please repeat\", and poliki esaidazu is \"Say it slowly.\"",
       "mcOnly": true,
       "example": {
         "basque": "Ez dut ulertzen. Mesedez errepikatu.",
@@ -5779,7 +5779,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "PEESH-kah bat",
-      "notes": "A little or a bit. Pixka = small amount. Pixka bat gehiago = a little more. Euskara pixka bat badakit = I know a little Basque.",
+      "notes": "Pixka bat is a little or a bit, and pixka is a small amount. Pixka bat gehiago is a little more. Euskara pixka bat badakit is \"I know a little Basque.\"",
       "example": {
         "basque": "Bai, pixka bat.",
         "english": "Yes, a little."
@@ -5818,7 +5818,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "bah-DAH-keet",
-      "notes": "I know. Ba- is an affirmative prefix + dakit (I know, from jakin). Ez dakit = I don't know. Badakizu? = Do you know? Bai, badakit = Yes, I know. The ba- prefix adds affirmation.",
+      "notes": "Badakit is I know. It joins the affirmative prefix ba- and dakit, I know, from jakin. The ba- prefix adds affirmation. Ez dakit is \"I don't know\", badakizu? is \"Do you know?\", and bai, badakit is \"Yes, I know.\"",
       "example": {
         "basque": "Bai, badakit.",
         "english": "Yes, I know."
@@ -6611,7 +6611,7 @@
       "cefr": "A1",
       "topic": "culture",
       "pronunciation": "foot-BOH-lah",
-      "notes": "Futbola = football. Athletic Club (Bilbao) only fields players born or trained in the Basque Country. Real Sociedad, from Donostia, is another major Basque club. Futbol-zelaia = soccer field.",
+      "notes": "Futbola is football. Athletic Club, of Bilbao, only fields players born or trained in the Basque Country. Real Sociedad, from Donostia, is another major Basque club. Futbol-zelaia is a soccer field.",
       "example": {
         "basque": "Futbola kirol bat da.",
         "english": "Soccer is a sport."
@@ -6624,7 +6624,7 @@
       "cefr": "A1",
       "topic": "culture",
       "pronunciation": "lee-boo-roo-TEH-ghee-ah",
-      "notes": "Liburutegia = library. Liburua = book + -tegi = place. Literally book-place. The Koldo Mitxelena library is in Donostia.",
+      "notes": "Liburutegia is a library. It joins liburua, book, and -tegi, place, so it is literally book-place. The Koldo Mitxelena library is in Donostia.",
       "example": {
         "basque": "Liburutegian nago.",
         "english": "I am at the library."
@@ -6650,7 +6650,7 @@
       "cefr": "A1",
       "topic": "culture",
       "pronunciation": "see-NEH-mah",
-      "notes": "Zinema = cinema or film. Zinema-aretoa = movie theater. Zinemara joan = to go to the movies. The San Sebastián International Film Festival (Donostia Zinemaldia) is held every September.",
+      "notes": "Zinema is cinema or film. Zinema-aretoa is a movie theater, and zinemara joan is to go to the movies. The San Sebastián International Film Festival, Donostia Zinemaldia, is held every September.",
       "example": {
         "basque": "Zinema gustatzen zait.",
         "english": "I like movies."
@@ -6832,7 +6832,7 @@
       "cefr": "A1",
       "topic": "culture",
       "pronunciation": "ee-rah-KOOR-ree",
-      "notes": "Irakurri = to read. Irakurtzen dut = I read. Irakurketa = reading (noun). Irakurle = reader. Irakurgarria = readable/worth reading.",
+      "notes": "Irakurri is to read, and irakurtzen dut is \"I read.\" Irakurketa is reading, the noun, and irakurle is a reader. Irakurgarria is readable or worth reading.",
       "example": {
         "basque": "Irakurri, mesedez.",
         "english": "Read, please."
@@ -6845,7 +6845,7 @@
       "cefr": "A1",
       "topic": "culture",
       "pronunciation": "ee-DAH-tsee",
-      "notes": "Idatzi = to write. Idazten dut = I write. Idazlea = writer/author. Idazketa = writing (noun). Idazki = written document. Idatzia = written (adjective).",
+      "notes": "Idatzi is to write, and idazten dut is \"I write.\" Idazlea is a writer or author, idazketa is writing, the noun, and idazki is a written document. Idatzia is written, the adjective.",
       "example": {
         "basque": "Idatzi, mesedez.",
         "english": "Write, please."
@@ -6936,7 +6936,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "goh-SAH-ree-ah",
-      "notes": "Gosaria = breakfast. Gose (hunger) + -ari, a meal ending shared with bazkaria and afaria. Gosaldu = to have breakfast. Gosaria egin = to make breakfast. The three meals: gosaria (breakfast), bazkaria (lunch), afaria (dinner).",
+      "notes": "Gosaria is breakfast. It joins gose, hunger, and -ari, a meal ending shared with bazkaria and afaria. Gosaldu is to have breakfast, and gosaria egin is to make breakfast. The three meals are gosaria (breakfast), bazkaria (lunch), and afaria (dinner).",
       "example": {
         "basque": "Gosaria jan dut.",
         "english": "I have had breakfast."
@@ -8341,7 +8341,7 @@
       "cefr": "A1",
       "topic": "work",
       "pronunciation": "nah-GOO-see-ah",
-      "notes": "Boss or manager. Nagusi = main/chief (root). Also means the main one or the important one. Aste Nagusia = Great Week (main week).",
+      "notes": "Nagusia is a boss or manager. Nagusi is the root, meaning main or chief, so nagusia also means the main one or the important one. Aste Nagusia is Great Week, literally main week.",
       "example": {
         "basque": "Nire nagusia ona da.",
         "english": "My boss is good."
@@ -8705,7 +8705,7 @@
       "cefr": "A1",
       "topic": "work",
       "pronunciation": "meh-DEE-koo-ah",
-      "notes": "Doctor or physician. From Latin medicus. Medikuarengana joan = to go to the doctor. Medikua naiz = I am a doctor.",
+      "notes": "Medikua is a doctor or physician, from Latin medicus. Medikuarengana joan is to go to the doctor. Medikua naiz is \"I am a doctor.\"",
       "example": {
         "basque": "Medikua naiz.",
         "english": "I am a doctor."
@@ -8731,7 +8731,7 @@
       "cefr": "A1",
       "topic": "work",
       "pronunciation": "soo-kal-DAH-ree-ah",
-      "notes": "Cook or chef. Sukalde (kitchen) + -ari (person who does). Arzak, Berasategui and Aduriz are well-known Basque chefs. Sukaldari handia = great chef.",
+      "notes": "Sukaldaria is a cook or chef. It joins sukalde, kitchen, and -ari, the person who does something. Arzak, Berasategui, and Aduriz are well-known Basque chefs. Sukaldari handia is a great chef.",
       "example": {
         "basque": "Nire aita sukaldaria da.",
         "english": "My father is a cook."
@@ -8744,7 +8744,7 @@
       "cefr": "A1",
       "topic": "work",
       "pronunciation": "ah-boh-KAH-too-ah",
-      "notes": "Lawyer. From Spanish abogado. Abokatu ona = good lawyer. Abokatuarengana joan = to go to a lawyer.",
+      "notes": "Abokatua is a lawyer, from Spanish abogado. Abokatu ona is a good lawyer, and abokatuarengana joan is to go to a lawyer.",
       "example": {
         "basque": "Ane abokatua da.",
         "english": "Ane is a lawyer."
@@ -8757,7 +8757,7 @@
       "cefr": "A1",
       "topic": "work",
       "pronunciation": "ee-das-KAH-ree-ah",
-      "notes": "Secretary or administrator. Idaz- (write) + -kari. Idazkari nagusia = head secretary.",
+      "notes": "Idazkaria is a secretary or administrator. It joins idaz-, write, and -kari. Idazkari nagusia is head secretary.",
       "example": {
         "basque": "Idazkaria hemen dago.",
         "english": "The secretary is here."
@@ -9719,7 +9719,7 @@
       "cefr": "A1",
       "topic": "work",
       "pronunciation": "ar-kee-TEK-toh-ah",
-      "notes": "Architect. From Greek via Spanish arquitecto. The Guggenheim Bilbao, designed by Frank Gehry, made the city famous for architecture. Arkitektura = architecture.",
+      "notes": "Arkitektoa is an architect, from Greek via Spanish arquitecto. Arkitektura is architecture. The Guggenheim Bilbao, designed by Frank Gehry, made the city famous for architecture.",
       "example": {
         "basque": "Arkitektoa gaztea da.",
         "english": "The architect is young."
@@ -10538,7 +10538,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "goh-SAL-doo",
-      "notes": "To have breakfast. Gosal-, the combining form of gosari, + -du (verb suffix). Goizean gosaltzen dut = I have breakfast in the morning. Gosaria = breakfast (noun). The three meal verbs: gosaldu, bazkaldu, afaldu.",
+      "notes": "Gosaldu is to have breakfast. It joins gosal-, the combining form of gosari, and the verb suffix -du. Goizean gosaltzen dut is \"I have breakfast in the morning.\" Gosaria is breakfast, the noun. The three meal verbs are gosaldu, bazkaldu, and afaldu.",
       "example": {
         "basque": "Gosaldu dut.",
         "english": "I have had breakfast."
@@ -10551,7 +10551,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "bas-KAL-doo",
-      "notes": "To have lunch. Bazkal-, the combining form of bazkari, + -du. Eguerdian bazkaldu = to have lunch at midday. Bazkaria = lunch (noun). Lunch is the main meal in Basque culture.",
+      "notes": "Bazkaldu is to have lunch. It joins bazkal-, the combining form of bazkari, and -du. Eguerdian bazkaldu is to have lunch at midday. Bazkaria is lunch, the noun. Lunch is the main meal in Basque culture.",
       "example": {
         "basque": "Jatetxean bazkaldu dugu.",
         "english": "We had lunch at the restaurant."
@@ -10564,7 +10564,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "ah-FAL-doo",
-      "notes": "To have dinner. Afal-, the combining form of afari, + -du. Gauean afaldu = to have dinner in the evening. Afaria = dinner (noun). The three meal verbs, gosaldu, bazkaldu and afaldu, mirror the nouns gosaria, bazkaria and afaria.",
+      "notes": "Afaldu is to have dinner. It joins afal-, the combining form of afari, and -du. Gauean afaldu is to have dinner in the evening. Afaria is dinner, the noun. The three meal verbs, gosaldu, bazkaldu, and afaldu, mirror the nouns gosaria, bazkaria, and afaria.",
       "example": {
         "basque": "Afaldu dut.",
         "english": "I have had dinner."
@@ -12718,7 +12718,7 @@
       "cefr": "A1",
       "topic": "culture",
       "pronunciation": "ee-rah-KOOR-leh-ah",
-      "notes": "Irakurlea = irakurri (to read) plus -le, the ending that names the one who does something. Irakurle ona = a good reader. Irakurketa = reading, the activity. The same -le gives idazlea and entzulea.",
+      "notes": "Irakurlea is irakurri, to read, plus -le, the ending that names the one who does something. Irakurle ona is a good reader. Irakurketa is reading, the activity. The same -le gives idazlea and entzulea.",
       "example": {
         "basque": "Ane irakurlea da.",
         "english": "Ane is a reader."
@@ -12731,7 +12731,7 @@
       "cefr": "A1",
       "topic": "culture",
       "pronunciation": "ee-DAHS-leh-ah",
-      "notes": "Idazlea = idatzi (to write) plus -le. The verb shortens to idaz- before the ending. Idazle handia = a great writer. Idazkaria, a secretary, grows from the same root.",
+      "notes": "Idazlea is idatzi, to write, plus -le. The verb shortens to idaz- before the ending. Idazle handia is a great writer. Idazkaria, a secretary, grows from the same root.",
       "example": {
         "basque": "Mikel idazlea da.",
         "english": "Mikel is a writer."
@@ -12744,7 +12744,7 @@
       "cefr": "A1",
       "topic": "culture",
       "pronunciation": "en-TSOO-leh-ah",
-      "notes": "Entzulea = entzun (to listen) plus -le. Entzuleak means the audience, literally the listeners. Entzumena = hearing.",
+      "notes": "Entzulea is entzun, to listen, plus -le. Entzuleak means the audience, literally the listeners. Entzumena is hearing.",
       "example": {
         "basque": "Entzulea naiz.",
         "english": "I am a listener."
