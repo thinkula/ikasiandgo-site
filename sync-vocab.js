@@ -302,7 +302,9 @@ SITE_PAGES.forEach(function (name) {
   }
   const page = fs.readFileSync(p, "utf8");
   const stamped = page
-    .replace(/(<span data-count="words">)[^<]*(<\/span>)/g, "$1" + vocab.length + "$2")
+    // English pages write 1,081. The Spanish page keeps 1081: Spanish does
+    // not group a four-digit number.
+    .replace(/(<span data-count="words">)[^<]*(<\/span>)/g, "$1" + (name.indexOf("es/") === 0 ? String(vocab.length) : vocab.length.toLocaleString("en-US")) + "$2")
     .replace(/(<span data-count="topics">)[^<]*(<\/span>)/g, "$1" + topicCount + "$2")
     .replace(/(<span data-count="lessons">)[^<]*(<\/span>)/g, function (m, open, close) {
       return lessons ? open + lessons.total + close : m;
