@@ -452,7 +452,7 @@
       "cefr": "A1",
       "topic": "numbers",
       "pronunciation": "OH-gay (h is silent)",
-      "notes": "Hogei = 20. The base of the Basque vigesimal counting system. The even tens are multiples of hogei: berrogei=40, hirurogei=60, laurogei=80. Hogeiren bat = about twenty. Hogei urte = twenty years.",
+      "notes": "Hogei is 20, the base of the Basque vigesimal counting system. The even tens are multiples of hogei, so berrogei is 40, hirurogei is 60, and laurogei is 80. Hogeiren bat is about twenty, and hogei urte is twenty years.",
       "example": {
         "basque": "Hogei urte.",
         "english": "Twenty years."
@@ -465,7 +465,7 @@
       "cefr": "A1",
       "topic": "numbers",
       "pronunciation": "EH-oon",
-      "notes": "Ehun = 100. Ehun eta bat = 101. Berrehun = 200, hirurehun = 300, laurehun = 400. Hundreds are formed regularly even though 20-99 use the base-20 system.",
+      "notes": "Ehun is 100, and ehun eta bat is 101. Berrehun is 200, hirurehun is 300, and laurehun is 400. Hundreds are formed regularly even though 20 to 99 use the base-20 system.",
       "example": {
         "basque": "Ehun euro.",
         "english": "One hundred euros."
@@ -634,7 +634,7 @@
       "cefr": "A1",
       "topic": "family",
       "pronunciation": "lah-GOON-ah",
-      "notes": "Laguna = friend or companion. Adiskidea is also used for friend. Lagunartea = circle of friends. Lagundu = to help or accompany (same root). Nire laguna = my friend.",
+      "notes": "Laguna is a friend or companion. Adiskidea is also used for friend. Lagunartea is a circle of friends. Lagundu, to help or accompany, has the same root. Nire laguna is my friend.",
       "example": {
         "basque": "Ane nire laguna da.",
         "english": "Ane is my friend."
@@ -907,7 +907,7 @@
       "cefr": "A1",
       "topic": "nature",
       "pronunciation": "LOOR-rah",
-      "notes": "Lurra = the earth or ground. Lur = earth (root). Lurra jo = to hit the ground/fall. Lur jota egon = to be devastated or worn out.",
+      "notes": "Lurra is the earth or ground, and lur is the root. Lurra jo is to hit the ground or fall. Lur jota egon is to be devastated or worn out.",
       "example": {
         "basque": "Lurra bustia dago.",
         "english": "The ground is wet."
@@ -1102,7 +1102,7 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "ee-lah-BEH-teh-ah (h is silent)",
-      "notes": "Hilabetea = month. Hil = moon or month + bete = full. Literally a full moon cycle.",
+      "notes": "Hilabetea is a month. It joins hil, moon or month, and bete, full, so it is literally a full moon cycle.",
       "example": {
         "basque": "Hamabi hilabete.",
         "english": "Twelve months."
@@ -1115,7 +1115,7 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "OOR-teh-ah",
-      "notes": "Urtea = the year. Urte = year (root). Urteberri = New Year. Urtebete = one full year. Urtemuga = anniversary (year-limit).",
+      "notes": "Urtea is the year, and urte is the root. Urteberri is New Year, and urtebete is one full year. Urtemuga is an anniversary, literally year-limit.",
       "example": {
         "basque": "Urtea luzea da.",
         "english": "The year is long."
@@ -1232,7 +1232,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "os-TAH-too-ah",
-      "notes": "Ostatua = inn or lodging, a Romance loan (compare Spanish hostal). A modern hotel is hotela. Also used for traditional rural guesthouses.",
+      "notes": "Ostatua is an inn or lodging, a Romance loan. Compare Spanish hostal. A modern hotel is hotela. Ostatua is also used for traditional rural guesthouses.",
       "example": {
         "basque": "Ostatua erosoa da.",
         "english": "The inn is comfortable."
@@ -1349,7 +1349,7 @@
       "cefr": "A1",
       "topic": "society",
       "pronunciation": "oo-nee-ber-tsee-TAH-teh-ah",
-      "notes": "Unibertsitatea = university. The University of the Basque Country (UPV/EHU) is the public university and teaches in both Basque and Spanish.",
+      "notes": "Unibertsitatea is a university. The University of the Basque Country (UPV/EHU) is the public university and teaches in both Basque and Spanish.",
       "example": {
         "basque": "Unibertsitatea handia da.",
         "english": "The university is large."
@@ -2000,7 +2000,7 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "as-teh-AR-teh-ah",
-      "notes": "Asteartea = Tuesday. Aste = week + artea = middle/between. Literally between-the-week. The second day.",
+      "notes": "Asteartea is Tuesday, the second day. It joins aste, week, and artea, middle or between, so it is literally between-the-week.",
       "example": {
         "basque": "Asteartea dator.",
         "english": "Tuesday is coming."
@@ -2013,7 +2013,7 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "as-teh-as-KEH-nah",
-      "notes": "Asteazkena = Wednesday. Aste = week + azkena = last, usually explained as the last day of an old three-day week. Asteazkenean = on Wednesday.",
+      "notes": "Asteazkena is Wednesday. It joins aste, week, and azkena, last, usually explained as the last day of an old three-day week. Asteazkenean is on Wednesday.",
       "example": {
         "basque": "Asteazkena erdian dago.",
         "english": "Wednesday is in the middle."
@@ -2026,7 +2026,7 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "os-teh-GOO-nah",
-      "notes": "Osteguna = Thursday. Ostegunean = on Thursday. Ostegunero = every Thursday.",
+      "notes": "Osteguna is Thursday. Ostegunean is on Thursday, and ostegunero is every Thursday.",
       "example": {
         "basque": "Osteguna dator.",
         "english": "Thursday is coming."
@@ -3901,7 +3901,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "koh-MOO-nak",
-      "notes": "Komunak non daude? = Where are the restrooms? For the bathroom at home, with bath or shower, the word is bainugela.",
+      "notes": "Komunak non daude? is \"Where are the restrooms?\" For the bathroom at home, with bath or shower, the word is bainugela.",
       "example": {
         "basque": "Komunak non daude?",
         "english": "Where are the restrooms?"
@@ -3914,7 +3914,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "TAH-shee-ah",
-      "notes": "Taxi. In Basque x = sh sound, so taxia sounds like TAH-shee-ah not \"taxi\". Taxi bat nahi dut = I want a taxi.",
+      "notes": "Taxia is a taxi. In Basque x has a sh sound, so taxia sounds like TAH-shee-ah, not like English taxi. Taxi bat nahi dut is \"I want a taxi.\"",
       "example": {
         "basque": "Taxi bat nahi dut.",
         "english": "I want a taxi."
@@ -4005,7 +4005,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "ee-REH-kee-ah",
-      "notes": "Open. Irekita dago = it is open. The opposite is itxia (closed).",
+      "notes": "Irekia is open. Irekita dago is \"It is open.\" The opposite is itxia, closed.",
       "example": {
         "basque": "Jatetxea irekita dago?",
         "english": "Is the restaurant open?"
@@ -4018,7 +4018,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "EE-chee-ah",
-      "notes": "Closed. Itxita dago = it is closed. The opposite is irekia (open).",
+      "notes": "Itxia is closed. Itxita dago is \"It is closed.\" The opposite is irekia, open.",
       "example": {
         "basque": "Jatetxea itxita dago.",
         "english": "The restaurant is closed."
@@ -4057,7 +4057,7 @@
       "cefr": "A1",
       "topic": "body",
       "pronunciation": "bees-KAR-rah",
-      "notes": "The back. Bizkarreko mina dut = I have back pain.",
+      "notes": "Bizkarra is the back. Bizkarreko mina dut is \"I have back pain.\"",
       "example": {
         "basque": "Hau bizkarra da.",
         "english": "This is the back."
@@ -4070,7 +4070,7 @@
       "cefr": "A1",
       "topic": "body",
       "pronunciation": "sah-BEH-lah",
-      "notes": "Sabela = stomach or belly. Sabeleko mina dut = I have a stomach ache. Sabelalde = abdominal area. Sabelaldi = litter (of animals). Sabela bete = to fill one's belly.",
+      "notes": "Sabela is the stomach or belly. Sabeleko mina dut is \"I have a stomach ache.\" Sabelalde is the abdominal area, and sabelaldi is a litter of animals. Sabela bete is to fill one's belly.",
       "example": {
         "basque": "Sabela handia da.",
         "english": "The belly is big."
@@ -4083,7 +4083,7 @@
       "cefr": "A1",
       "topic": "body",
       "pronunciation": "OR-tsak (h is silent)",
-      "notes": "Teeth (plural). Singular: hortza. Hortzeko mina dut = I have a toothache (colloquially often hagineko mina).",
+      "notes": "Hortzak is teeth, and the singular is hortza. Hortzeko mina dut is \"I have a toothache\", and colloquially people often say hagineko mina.",
       "example": {
         "basque": "Hortzak zuriak dira.",
         "english": "The teeth are white."
@@ -4109,7 +4109,7 @@
       "cefr": "A1",
       "topic": "numbers",
       "pronunciation": "ah-MAH-bee (h is silent)",
-      "notes": "Hamar (10) + bi (2) = 12. Basque builds teen numbers as ten+number. Hamahiru=13, hamalau=14, hamabost=15.",
+      "notes": "Hamabi is hamar, ten, plus bi, two. Basque builds the teens as ten plus a number, so hamahiru is 13, hamalau is 14, and hamabost is 15.",
       "example": {
         "basque": "Hamabi egun.",
         "english": "Twelve days."
@@ -4122,7 +4122,7 @@
       "cefr": "A1",
       "topic": "numbers",
       "pronunciation": "ah-mah-BOST (h is silent)",
-      "notes": "Hamar (10) + bost (5) = 15. Quarter past/to is expressed with laurden: hirurak eta laurden = quarter past three.",
+      "notes": "Hamabost is hamar, ten, plus bost, five. Quarter past and quarter to use laurden, as in hirurak eta laurden, quarter past three.",
       "example": {
         "basque": "Hamabost minutu.",
         "english": "Fifteen minutes."
@@ -4319,7 +4319,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "TEH-ah",
-      "notes": "Tea. Te is the root: te beltza = black tea.",
+      "notes": "Tea is tea, and te is the root. Te beltza is black tea.",
       "example": {
         "basque": "Tea beroa da.",
         "english": "The tea is hot."
@@ -5311,7 +5311,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "bah-RAS-kee-ah",
-      "notes": "Vegetable. Barazki = vegetable (root). Barazkiak = vegetables (plural). Barazki salda = vegetable broth.",
+      "notes": "Barazkia is a vegetable, and barazki is the root. Barazkiak is the plural, and barazki salda is vegetable broth.",
       "example": {
         "basque": "Barazkiak osasuntsuak dira.",
         "english": "Vegetables are healthy."
@@ -5363,7 +5363,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "bah-rah-CHOO-ree-ah",
-      "notes": "Garlic. Baratxuri = garlic (root). Used in saltsa berdea, pil-pil and many other sauces. Baratxuri-atal bat = one clove of garlic. Often fried in oil first to flavor a dish.",
+      "notes": "Baratxuria is garlic, and baratxuri is the root. It is used in saltsa berdea, pil-pil, and many other sauces, and is often fried in oil first to flavor a dish. Baratxuri-atal bat is one clove of garlic.",
       "example": {
         "basque": "Baratxuria eta olioa.",
         "english": "Garlic and oil."
@@ -5402,7 +5402,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "ar-ROH-sah",
-      "notes": "Rice. From Arabic ar-ruzz via Spanish arroz. Arrozarekin = with rice. Arroz-esnea = rice pudding.",
+      "notes": "Arroza is rice, from Arabic ar-ruzz via Spanish arroz. Arrozarekin is with rice, and arroz-esnea is rice pudding.",
       "example": {
         "basque": "Arroza jan dut.",
         "english": "I have eaten rice."
@@ -5467,7 +5467,7 @@
       "cefr": "A1",
       "topic": "body",
       "pronunciation": "LEH-poh-ah",
-      "notes": "Neck. Lepo = neck (root). Lepokoa = necklace (neck-thing). Lepora hartu = to put on one's shoulders (to take responsibility). Leporaino nago = I'm up to my neck (swamped/fed up).",
+      "notes": "Lepoa is the neck, and lepo is the root. Lepokoa is a necklace, literally neck-thing. Lepora hartu is to put on one's shoulders, meaning to take responsibility. Leporaino nago is \"I'm up to my neck\", swamped or fed up.",
       "example": {
         "basque": "Hau lepoa da.",
         "english": "This is the neck."
@@ -5558,7 +5558,7 @@
       "cefr": "A1",
       "topic": "animals",
       "pronunciation": "AR-dee-ah",
-      "notes": "Sheep. Ardi = sheep (root). Idiazabal cheese (Idiazabal gazta) is made from sheep's milk. Artzaina = shepherd.",
+      "notes": "Ardia is a sheep, and ardi is the root. Idiazabal cheese, Idiazabal gazta, is made from sheep's milk. Artzaina is a shepherd.",
       "example": {
         "basque": "Ardiak mendian daude.",
         "english": "The sheep are in the mountains."
@@ -5649,7 +5649,7 @@
       "cefr": "A1",
       "topic": "family",
       "pronunciation": "goo-RAH-soh-ak",
-      "notes": "Parents (plural). Guraso = parent (singular). Gurasoek = the parents, as the ones doing something. Gurasoen etxea = the parents' house.",
+      "notes": "Gurasoak is parents, the plural, and guraso is one parent. Gurasoek is the parents as the ones doing something. Gurasoen etxea is the parents' house.",
       "example": {
         "basque": "Nire gurasoak etxean daude.",
         "english": "My parents are at home."
@@ -5870,7 +5870,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "GAH-tsah",
-      "notes": "Gatza = salt. Gatz = salt (root). Gazia = salty. Gazta (cheese) is popularly linked to gatz, though the etymology is uncertain. Gatzontzia = salt cellar. The salt valley of Añana, in Araba, is still worked.",
+      "notes": "Gatza is salt, and gatz is the root. Gazia is salty, and gatzontzia is a salt cellar. Gazta, cheese, is popularly linked to gatz, though the etymology is uncertain. The salt valley of Añana, in Araba, is still worked.",
       "example": {
         "basque": "Gatza, mesedez.",
         "english": "Salt, please."
@@ -5883,7 +5883,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "ah-SOO-kreh-ah",
-      "notes": "Azukrea = sugar. From Arabic as-sukkar via Spanish azúcar. Azukre = sugar (root). Azukre gehiegi = too much sugar. Gozoa = sweet.",
+      "notes": "Azukrea is sugar, from Arabic as-sukkar via Spanish azúcar. Azukre is the root. Azukre gehiegi is too much sugar. Gozoa is sweet.",
       "example": {
         "basque": "Kafean azukrea nahi duzu?",
         "english": "Do you want sugar in your coffee?"
@@ -6455,7 +6455,7 @@
       "cefr": "A1",
       "topic": "society",
       "pronunciation": "YEN-deh-ah",
-      "notes": "Jendea = people (collective noun). Jende = people (root). Jende asko = many people. Jende gutxi = few people. Jendartea = the public/society. Jendetza = crowd. Jendaurrean = in public (before people).",
+      "notes": "Jendea is people, a collective noun, and jende is the root. Jende asko is many people, and jende gutxi is few people. Jendartea is the public or society, and jendetza is a crowd. Jendaurrean is in public, literally before people.",
       "example": {
         "basque": "Jende asko dago hemen.",
         "english": "There are many people here."
@@ -6962,7 +6962,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "bah-NAH-nah",
-      "notes": "Same word as Spanish and English, though in everyday stores you will often hear platanoa, from Spanish plátano. Bananondoa = banana tree.",
+      "notes": "Banana is the same word as in Spanish and English, though in everyday stores you will often hear platanoa, from Spanish plátano. Bananondoa is a banana tree.",
       "example": {
         "basque": "Banana horia da.",
         "english": "The banana is yellow."
@@ -6975,7 +6975,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "tee-POO-lah",
-      "notes": "Tipula = onion. From Latin cepulla (little onion); Spanish cebolla is a cousin, not the source. Tipula betea = stuffed onion. Tipula-saltsa = onion sauce.",
+      "notes": "Tipula is an onion, from Latin cepulla, little onion. Spanish cebolla is a cousin, not the source. Tipula betea is stuffed onion, and tipula-saltsa is onion sauce.",
       "example": {
         "basque": "Tipula zuria da.",
         "english": "The onion is white."
@@ -7001,7 +7001,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "leh-CHOO-gah",
-      "notes": "Letxuga = lettuce. From Spanish lechuga. Letxuga entsalada = lettuce salad.",
+      "notes": "Letxuga is lettuce, from Spanish lechuga. Letxuga entsalada is lettuce salad.",
       "example": {
         "basque": "Letxuga entsaladan dago.",
         "english": "The lettuce is in the salad."
@@ -7274,7 +7274,7 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "mee-NOO-too-ah",
-      "notes": "Minutua = minute. Minutu = minute (root). Bost minutu = five minutes. Minutu bat = one minute. Minutuero = every minute. Ordubete = one hour (hour-full). Segundoa = second.",
+      "notes": "Minutua is minute, and minutu is the root. Bost minutu is five minutes, minutu bat is one minute, and minutuero is every minute. Ordubete is one hour, literally hour-full. Segundoa is second.",
       "example": {
         "basque": "Bost minutu barru.",
         "english": "In five minutes."
@@ -7287,7 +7287,7 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "seh-GOON-doh-ah",
-      "notes": "Segundoa = second (unit of time). From Spanish segundo. Segundo bat = one second. Segundoak igarotzen dira = seconds pass.",
+      "notes": "Segundoa is a second, the unit of time, from Spanish segundo. Segundo bat is one second. Segundoak igarotzen dira is \"Seconds pass.\"",
       "example": {
         "basque": "Segundo bat, mesedez.",
         "english": "One second, please."
@@ -8315,7 +8315,7 @@
       "cefr": "A1",
       "topic": "emotions",
       "pronunciation": "NEH-keh-ah",
-      "notes": "Tiredness or fatigue. Neke = tiredness (root). Nekatuta nago = I am tired. Nekagarria = tiring.",
+      "notes": "Nekea is tiredness or fatigue, and neke is the root. Nekatuta nago is \"I am tired.\" Nekagarria is tiring.",
       "example": {
         "basque": "Nekea ere pilatzen ari gara: neke fisikoa eta emozionala.",
         "english": "Tiredness is building up too, physical and emotional."
@@ -8796,7 +8796,7 @@
       "cefr": "A1",
       "topic": "society",
       "pronunciation": "al-KAH-teh-ah",
-      "notes": "Mayor, the usual word in the south. From Spanish alcalde. Alkate berria = new mayor. In the north the word is auzapeza.",
+      "notes": "Alkatea is the mayor, the usual word in the south, from Spanish alcalde. Alkate berria is the new mayor. In the north the word is auzapeza.",
       "example": {
         "basque": "Alkate berria hautatu dute.",
         "english": "They have elected a new mayor."
@@ -9693,7 +9693,7 @@
       "cefr": "A1",
       "topic": "emotions",
       "pronunciation": "MAI-teh ee-SAH-teh-ah",
-      "notes": "The act of loving someone. Maite = dear/beloved. Maite zaitut = I love you.",
+      "notes": "Maite izatea is the act of loving someone. Maite is dear or beloved. Maite zaitut is \"I love you.\"",
       "example": {
         "basque": "Maite izatea zoragarria da.",
         "english": "Loving is wonderful."
@@ -10096,7 +10096,7 @@
       "cefr": "A1",
       "topic": "numbers",
       "pronunciation": "OR-doo BAH-tah dah",
-      "notes": "It is one o'clock. Ordu = hour. Da = it is. Ordu bata = one o'clock. Ordu biak = two o'clock. Hirurak = three o'clock. Only one o'clock takes the singular da; the later hours are plural, so ordu biak dira = it is two o'clock.",
+      "notes": "Ordu bata da is \"It is one o'clock.\" Ordu is hour, and da is it is. Ordu bata is one o'clock, ordu biak is two o'clock, and hirurak is three o'clock. Only one o'clock takes the singular da. The later hours are plural, so ordu biak dira is \"It is two o'clock.\"",
       "example": {
         "basque": "Ordu bata da orain.",
         "english": "It is one o'clock now."
@@ -10109,7 +10109,7 @@
       "cefr": "A1",
       "topic": "numbers",
       "pronunciation": "OR-doo BEE-ak",
-      "notes": "Two o'clock. Ordu (hour) + biak (the two). Basque uses the definite plural for telling time. Ordu biak dira = it is two o'clock.",
+      "notes": "Ordu biak is two o'clock. It joins ordu, hour, and biak, the two. Basque uses the definite plural for telling time. Ordu biak dira is \"It is two o'clock.\"",
       "example": {
         "basque": "Ordu biak dira.",
         "english": "It is two o'clock."
@@ -10434,7 +10434,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "GEH-lah",
-      "notes": "Room. Logela = bedroom (lo=sleep + gela). Sukaldea = kitchen. Egongela = living room. Bainugela = bathroom. Gela bikoitza = double room.",
+      "notes": "Gela is a room. Logela is a bedroom, from lo, sleep, plus gela. Sukaldea is the kitchen, egongela is the living room, and bainugela is the bathroom. Gela bikoitza is a double room.",
       "example": {
         "basque": "Gela bat nahi dut.",
         "english": "I want a room."
@@ -10668,7 +10668,7 @@
       "cefr": "A1",
       "topic": "nature",
       "pronunciation": "eh-goos-KEE-tsoo-ah",
-      "notes": "Sunny. Eguzki (sun) + -tsu (full of). Eguzkitsu dago = it is sunny. Eguzki argitsua = bright sunshine.",
+      "notes": "Eguzkitsua is sunny. It joins eguzki, sun, and -tsu, full of. Eguzkitsu dago is \"It is sunny.\" Eguzki argitsua is bright sunshine.",
       "example": {
         "basque": "Eguzkitsu dago gaur.",
         "english": "It is sunny today."
@@ -11726,7 +11726,7 @@
       "cefr": "A1",
       "topic": "home",
       "pronunciation": "soo-KAL-deh-ah",
-      "notes": "Sukaldea comes from su (fire) + alde (side): the fire side of the house. In the traditional baserri farmhouse the kitchen hearth was the center of family life. Sukaldaria = cook, sukaldatu = to cook.",
+      "notes": "Sukaldea comes from su, fire, plus alde, side, so it is the fire side of the house. In the traditional baserri farmhouse the kitchen hearth was the center of family life. Sukaldaria is a cook, and sukaldatu is to cook.",
       "example": {
         "basque": "Ama sukaldean dago.",
         "english": "Mom is in the kitchen."
@@ -11752,7 +11752,7 @@
       "cefr": "A1",
       "topic": "home",
       "pronunciation": "bai-NOO-geh-lah (bai sounds like bye)",
-      "notes": "Bainugela = bainu (bath, from Latin balneum) + gela (room). Use bainugela for the room at home; komuna is the toilet itself and what you ask for in a bar: Non dago komuna?",
+      "notes": "Bainugela is bainu, bath, from Latin balneum, plus gela, room. Use bainugela for the room at home. Komuna is the toilet itself and what you ask for in a bar, as in Non dago komuna?",
       "example": {
         "basque": "Non dago bainugela?",
         "english": "Where is the bathroom?"
@@ -11765,7 +11765,7 @@
       "cefr": "A1",
       "topic": "home",
       "pronunciation": "mah-EYE-ah",
-      "notes": "Mahaia = table. The h is silent. Mahaia jarri = to set the table, and mahaikide = tablemate, someone you share a table with.",
+      "notes": "Mahaia is a table. The h is silent. Mahaia jarri is to set the table, and mahaikide is a tablemate, someone you share a table with.",
       "example": {
         "basque": "Mahai bat eta lau aulki.",
         "english": "One table and four chairs."
@@ -11791,7 +11791,7 @@
       "cefr": "A1",
       "topic": "home",
       "pronunciation": "SOH-fah",
-      "notes": "Sofa is an international loanword, ultimately from Arabic suffa, and it already ends in -a, so no article is added. Sofa covers both sofa and the sofa. Sofan etzanda = lying on the sofa.",
+      "notes": "Sofa is an international loanword, ultimately from Arabic suffa, and it already ends in -a, so no article is added. Sofa covers both sofa and the sofa. Sofan etzanda is lying on the sofa.",
       "example": {
         "basque": "Sofa berria da.",
         "english": "The sofa is new."
@@ -11830,7 +11830,7 @@
       "cefr": "A1",
       "topic": "home",
       "pronunciation": "lay-OH-ah",
-      "notes": "Leihoa = window. The h is silent. Leihotik begiratu = to look out the window, using the -tik ending (from, through).",
+      "notes": "Leihoa is a window. The h is silent. Leihotik begiratu is to look out the window, using the ending -tik, from or through.",
       "example": {
         "basque": "Ireki leihoa, mesedez.",
         "english": "Open the window, please."
@@ -12233,7 +12233,7 @@
       "cefr": "A1",
       "topic": "animals",
       "pronunciation": "SAH-goo-ah",
-      "notes": "Sagu = mouse (root). Like English, Basque uses sagua for the computer mouse too. Saguzar = bat, literally old mouse.",
+      "notes": "Sagu is mouse, the root. Like English, Basque uses sagua for the computer mouse too. Saguzar is a bat, literally old mouse.",
       "example": {
         "basque": "Sagua txikia da.",
         "english": "The mouse is small."
@@ -12298,7 +12298,7 @@
       "cefr": "A1",
       "topic": "animals",
       "pronunciation": "OH-lyoh-ah",
-      "notes": "Oilo = hen (root). Oilar = rooster and oilasko = chicken (the one on your plate). Oilo-ipurdia = goosebumps, literally hen bottom.",
+      "notes": "Oilo is hen, the root. Oilar is a rooster, and oilasko is chicken, the one on your plate. Oilo-ipurdia is goosebumps, literally hen bottom.",
       "example": {
         "basque": "Oiloa eta arrautza.",
         "english": "The hen and the egg."
@@ -12350,7 +12350,7 @@
       "cefr": "A1",
       "topic": "animals",
       "pronunciation": "EH-oo-lee-ah",
-      "notes": "Fly (the insect). Euli = fly (root); eltxoa is the mosquito. Mandeulia, the horsefly, is mando (mule) + euli.",
+      "notes": "Eulia is a fly, the insect, and euli is the root. Eltxoa is the mosquito. Mandeulia, the horsefly, is mando, mule, plus euli.",
       "example": {
         "basque": "Eulia sukaldean dago.",
         "english": "The fly is in the kitchen."
@@ -12571,7 +12571,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "koh-LYAH-rah",
-      "notes": "Koilara shares a Latin root (cochlearium) with Spanish cuchara. Dialects also say goilara or kutxara. Koilarakada = a spoonful.",
+      "notes": "Koilara shares a Latin root, cochlearium, with Spanish cuchara. Dialects also say goilara or kutxara. Koilarakada is a spoonful.",
       "example": {
         "basque": "Koilara bat nahi dut.",
         "english": "I want a spoon."
@@ -12584,7 +12584,7 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "sar-DESH-kah",
-      "notes": "Sardexka = sarde (pitchfork or hayfork) + the diminutive -xka: literally a little pitchfork. In everyday speech many people say tenedorea, the Spanish loan.",
+      "notes": "Sardexka is sarde, a pitchfork or hayfork, plus the diminutive -xka, so it is literally a little pitchfork. In everyday speech many people say tenedorea, the Spanish loan.",
       "example": {
         "basque": "Sardexka bat eta labana bat, mesedez.",
         "english": "A fork and a knife, please."
@@ -12757,7 +12757,7 @@
       "cefr": "A1",
       "topic": "body",
       "pronunciation": "sah-PAH-tah",
-      "notes": "Zapata is a Romance loan, cousin of Spanish zapato, and its final -a is part of the word itself, so it never takes a second article. Usually plural: zapatak, a pair of shoes. The native umbrella word is oinetakoak (footwear), from oin = foot, and a zapatari is a shoemaker.",
+      "notes": "Zapata is a Romance loan, cousin of Spanish zapato, and its final -a is part of the word itself, so it never takes a second article. It is usually plural, as in zapatak, a pair of shoes. The native umbrella word is oinetakoak, footwear, from oin, foot, and a zapatari is a shoemaker.",
       "example": {
         "basque": "Nire zapatak berriak dira.",
         "english": "My shoes are new."
@@ -12822,7 +12822,7 @@
       "cefr": "A1",
       "topic": "body",
       "pronunciation": "gor-POO-tsah",
-      "notes": "Gorputz likely comes from Latin corpus, borrowed in Roman times. Gorputz eta arima = body and soul. Gorputz adarrak = limbs (literally body branches).",
+      "notes": "Gorputz likely comes from Latin corpus, borrowed in Roman times. Gorputz eta arima is body and soul. Gorputz adarrak is limbs, literally body branches.",
       "example": {
         "basque": "Gorputza handia da.",
         "english": "The body is big."
