@@ -208,7 +208,9 @@ function rcHasPro(ci){
 function rcProKind(ci){
   if(!ci)return null;
   var ids=ci.allPurchasedProductIdentifiers;
-  if(ids&&ids.indexOf&&ids.indexOf(RC_PRODUCT_ID)!==-1)return "lifetime";
+  // "both" is a lifetime owner who also holds a running subscription. Pro is
+  // permanent for them, and they still need the row that leads to canceling.
+  if(ids&&ids.indexOf&&ids.indexOf(RC_PRODUCT_ID)!==-1)return rcSubActive(ci)?"both":"lifetime";
   var e=ci.entitlements&&ci.entitlements.active;
   if((e&&e[RC_ENTITLEMENT])||rcSubActive(ci))return "sub";
   return null;
@@ -9500,7 +9502,7 @@ function MenuScreen(props){
            onClick={function(){var nv=!sfxOn;setSfxOnState(nv);setSfxOn(nv);if(nv)sfx("correct");}}/>
       <Row emoji={"\u2B50"} title="Rate this app" sub="Leave a rating on the App Store" onClick={function(){openUrl(APP_STORE_REVIEW_URL);}}/>
       {/* Apple's own page. Only a subscriber has anything to manage there. */}
-      {proKind==="sub"&&<Row emoji={"\uD83D\uDCB3"} title="Manage subscription" sub="Change or cancel it in your Apple account" onClick={function(){openUrl("https://apps.apple.com/account/subscriptions");}}/>}
+      {(proKind==="sub"||proKind==="both")&&<Row emoji={"\uD83D\uDCB3"} title="Manage subscription" sub="Change or cancel it in your Apple account" onClick={function(){openUrl("https://apps.apple.com/account/subscriptions");}}/>}
 
       <p style={{margin:"8px 0 0",fontSize:11,fontWeight:800,color:"#A1A1AA",letterSpacing:0.3,paddingLeft:4}}>ABOUT</p>
       <Row emoji={"\uD83C\uDF0D"} title="About this app and Basque" sub="The introduction, again" onClick={onReplayIntro}/>
