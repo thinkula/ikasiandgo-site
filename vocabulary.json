@@ -1492,7 +1492,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "in-teh-res-GAR-ree-ah",
-      "notes": "The suffix -garri means causing or worthy of: interesgarri = causing interest. Harrigarri = amazing (causing wonder).",
+      "notes": "The suffix -garri means causing or worthy of. Interesgarri is causing interest, and harrigarri is amazing, causing wonder.",
       "example": {
         "basque": "Ideia interesgarria zirudien.",
         "english": "The idea seemed interesting."
@@ -1531,7 +1531,7 @@
       "cefr": "A2",
       "topic": "emotions",
       "pronunciation": "lah-SAI-ah",
-      "notes": "Lasaia = calm. Lasaitu = to calm down. Lasai egon = stay calm. Lasaitasuna = calmness. Opposite of urduri (nervous).",
+      "notes": "Lasaia is calm. Lasaitu is to calm down, lasai egon is stay calm, and lasaitasuna is calmness. It is the opposite of urduri, nervous.",
       "example": {
         "basque": "Lasai nago.",
         "english": "I am calm."
@@ -1544,7 +1544,7 @@
       "cefr": "A2",
       "topic": "emotions",
       "pronunciation": "ah-SER-reh (h is silent)",
-      "notes": "Haserre = angry (adjective). Haserrea = anger (noun). Haserre nago = I am angry.",
+      "notes": "Haserre is angry, the adjective, and haserrea is anger, the noun. Haserre nago means \"I am angry.\"",
       "example": {
         "basque": "Haserre nago.",
         "english": "I am angry."
@@ -1557,7 +1557,7 @@
       "cefr": "A2",
       "topic": "emotions",
       "pronunciation": "oor-DOO-ree",
-      "notes": "Urduri = nervous/anxious. Urduritu = to become nervous. Urduritasuna = nervousness.",
+      "notes": "Urduri is nervous or anxious. Urduritu is to become nervous, and urduritasuna is nervousness.",
       "example": {
         "basque": "Urduri nago.",
         "english": "I am nervous."
@@ -1570,7 +1570,7 @@
       "cefr": "A2",
       "topic": "emotions",
       "pronunciation": "ar-REE-too (h is silent)",
-      "notes": "Harritu = to surprise or to be surprised (verb). Harrituta nago = I am surprised. Harrigarria = amazing/astonishing. Harri = stone, as if turned to stone with surprise.",
+      "notes": "Harritu is a verb, to surprise or to be surprised. Harrituta nago means \"I am surprised.\" Harrigarria is amazing or astonishing. Harri is stone, as if turned to stone with surprise.",
       "example": {
         "basque": "Harrituta nago.",
         "english": "I am surprised."
@@ -1596,7 +1596,7 @@
       "cefr": "A2",
       "topic": "emotions",
       "pronunciation": "LOH-tsah",
-      "notes": "Lotsa = shame or embarrassment. Lotsatu = to be embarrassed. Lotsagarria = shameful. Lotsagabea = shameless (without shame).",
+      "notes": "Lotsa is shame or embarrassment. Lotsatu is to be embarrassed, lotsagarria is shameful, and lotsagabea is shameless, without shame.",
       "example": {
         "basque": "Lotsa ematen dit.",
         "english": "It embarrasses me."
@@ -1922,7 +1922,7 @@
       "cefr": "A2",
       "topic": "work",
       "pronunciation": "ee-rah-kas-LEH-ah",
-      "notes": "Irakaslea = teacher. Irakatsi = to teach. Irakaskuntza = education/teaching. Ikastola teachers helped revive Basque in the 20th century.",
+      "notes": "Irakaslea is teacher. Irakatsi is to teach, and irakaskuntza is education or teaching. Ikastola teachers helped revive Basque in the 20th century.",
       "example": {
         "basque": "Irakaslea ona da.",
         "english": "The teacher is good."
@@ -1961,7 +1961,7 @@
       "cefr": "A2",
       "topic": "work",
       "pronunciation": "bee-LEH-rah",
-      "notes": "Bilera = meeting. Bildu = to meet/gather. Batzorde bilera = committee meeting. Bilerara joan = to go to a meeting.",
+      "notes": "Bilera is meeting. Bildu is to meet or gather. Batzorde bilera is committee meeting, and bilerara joan is to go to a meeting.",
       "example": {
         "basque": "Bilera luze bat dago.",
         "english": "There is a long meeting."
@@ -1974,7 +1974,7 @@
       "cefr": "A2",
       "topic": "work",
       "pronunciation": "lan-ghee-LEH-ah",
-      "notes": "Langilea = worker. Lan = work + -gile = maker/doer. Langileria = the working class. Langile mugimendua = labor movement.",
+      "notes": "Langilea is worker. It is lan, work, plus -gile, maker or doer. Langileria is the working class, and langile mugimendua is labor movement.",
       "example": {
         "basque": "Langileak lantegian daude.",
         "english": "The workers are in the factory."
@@ -2365,7 +2365,7 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "KAH-too-ah",
-      "notes": "Katua = cat. Katu = cat (root). From Latin cattus. Katuak zazpi bizi ditu = a cat has seven lives (Basque follows the Spanish version of the saying).",
+      "notes": "Katua is cat, and katu is the root. It comes from Latin cattus. Katuak zazpi bizi ditu means \"A cat has seven lives.\" Basque follows the Spanish version of the saying.",
       "example": {
         "basque": "Katua lasaia da.",
         "english": "The cat is calm."
@@ -2691,7 +2691,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "GAR-bee-ah",
-      "notes": "Garbia = clean or pure. Garbitu = to clean. Garbitasuna = cleanliness/purity. Garbiketa = cleaning. Garbi hitz egin = to speak clearly.",
+      "notes": "Garbia is clean or pure. Garbitu is to clean, garbitasuna is cleanliness or purity, and garbiketa is cleaning. Garbi hitz egin is to speak clearly.",
       "example": {
         "basque": "Ura garbia da.",
         "english": "The water is clean."
@@ -2743,7 +2743,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "nor-MAH-lah",
-      "notes": "Normala = normal. Normalean = normally/usually. Normalizazioa = normalization, the term used for restoring the everyday use of Basque.",
+      "notes": "Normala is normal. Normalean is normally or usually. Normalizazioa is normalization, the term used for restoring the everyday use of Basque.",
       "example": {
         "basque": "Egoera normala da.",
         "english": "The situation is normal."
@@ -3810,7 +3810,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "ah-LAI-ah",
-      "notes": "Alaia = cheerful or joyful. Alaitasuna = cheerfulness/joy. Alaigarri = cheering/uplifting. Alai ibili = to go about cheerfully.",
+      "notes": "Alaia is cheerful or joyful. Alaitasuna is cheerfulness or joy, and alaigarri is cheering or uplifting. Alai ibili is to go about cheerfully.",
       "example": {
         "basque": "Neska alaia da.",
         "english": "The girl is cheerful."
@@ -5051,7 +5051,7 @@
       "cefr": "A2",
       "topic": "work",
       "pronunciation": "eets-OR-doo-ah (h is silent)",
-      "notes": "Appointment or meeting. Hitz = word + ordua = hour. Literally word-time. Hitzordua eman = to give an appointment. Also used for doctor appointments.",
+      "notes": "Hitzordua is appointment or meeting. It is hitz, word, plus ordua, hour, so it is literally word-time. Hitzordua eman is to give an appointment. It is also used for doctor appointments.",
       "example": {
         "basque": "Bihar hitzordua dut.",
         "english": "I have an appointment tomorrow."
@@ -5584,7 +5584,7 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "OH-tsoh-ah",
-      "notes": "Wolf. Otso = wolf (root). Otsaila (February) is usually explained as otso + hil (month), the wolf month.",
+      "notes": "Otsoa is wolf, and otso is the root. Otsaila, February, is usually explained as otso plus hil, month, the wolf month.",
       "example": {
         "basque": "Otsoa mendian dago.",
         "english": "The wolf is on the mountain."
@@ -5727,7 +5727,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "eh-PEH-lah",
-      "notes": "Warm or lukewarm. Epel = lukewarm (root). Between beroa (hot) and hotza (cold). Eguraldi epela = mild weather. Ur epela = lukewarm water. Epeltasuna = warmth.",
+      "notes": "Epela is warm or lukewarm, and epel is the root. It sits between beroa, hot, and hotza, cold. Eguraldi epela is mild weather, ur epela is lukewarm water, and epeltasuna is warmth.",
       "example": {
         "basque": "Ura epela da.",
         "english": "The water is lukewarm."
@@ -6091,7 +6091,7 @@
       "cefr": "A2",
       "topic": "emotions",
       "pronunciation": "ah-lai-tah-SOO-nah",
-      "notes": "Alaitasuna = happiness or cheerfulness (noun). Alai = cheerful (adjective). Alaigarri = cheering. Zer alaitasun! = What happiness!",
+      "notes": "Alaitasuna is the noun, happiness or cheerfulness. Alai is the adjective, cheerful, and alaigarri is cheering. Zer alaitasun! means \"What happiness!\"",
       "example": {
         "basque": "Alaitasuna zabaltzen du.",
         "english": "He spreads happiness."
@@ -6104,7 +6104,7 @@
       "cefr": "A2",
       "topic": "emotions",
       "pronunciation": "KES-kah",
-      "notes": "Kezka = worry or concern (noun). Kezkatu = to worry (verb). Kezkagarria = worrying. Kezkaz = with worry. Kezka nagusia = main concern.",
+      "notes": "Kezka is the noun, worry or concern, and kezkatu is the verb, to worry. Kezkagarria is worrying, kezkaz is with worry, and kezka nagusia is main concern.",
       "example": {
         "basque": "Kezka handia dut.",
         "english": "I have a big worry."
@@ -6312,7 +6312,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "oh-sah-SOON-tsoo-ah",
-      "notes": "Osasuntsua = healthy. Osasun = health + -tsu (full of) + -a (article). Literally full of health. Elikagai osasuntsuak = healthy foods. Osasuntsuki = healthily. The opposite is gaixoa (sick/ill).",
+      "notes": "Osasuntsua is healthy. It is osasun, health, plus -tsu, full of, plus the article -a, so it is literally full of health. Elikagai osasuntsuak is healthy foods, and osasuntsuki is healthily. The opposite is gaixoa, sick or ill.",
       "example": {
         "basque": "Janaria osasuntsua da.",
         "english": "The food is healthy."
@@ -6429,7 +6429,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "goo-chee-AH-goh",
-      "notes": "Gutxiago = less or fewer. Gutxi = few/little (root). Gutxienez = at least. Gutxi gorabehera = more or less/approximately. Gutxiegi = too little. Opposite of gehiago (more).",
+      "notes": "Gutxiago is less or fewer, and gutxi, few or little, is the root. Gutxienez is at least, gutxi gorabehera is more or less or approximately, and gutxiegi is too little. It is the opposite of gehiago, more.",
       "example": {
         "basque": "Gutxiago jan behar dut.",
         "english": "I need to eat less."
@@ -6442,7 +6442,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "nah-EE-koh-ah",
-      "notes": "Nahikoa = enough. Nahi = want + -ko + -a; roughly: as much as one wants = enough. Nahikoa da = that is enough. Ez da nahikoa = it is not enough. Nahiko = quite/fairly (also common).",
+      "notes": "Nahikoa is enough. It is nahi, want, plus -ko plus -a, roughly as much as one wants. Nahikoa da means \"That is enough,\" and Ez da nahikoa means \"It is not enough.\" Nahiko, quite or fairly, is also common.",
       "example": {
         "basque": "Nahikoa da, eskerrik asko.",
         "english": "That is enough, thank you."
@@ -6754,7 +6754,7 @@
       "cefr": "A2",
       "topic": "emotions",
       "pronunciation": "as-per-TOO-tah",
-      "notes": "Aspertuta = bored. Aspertu = to bore/get bored (verb). Aspergarria = boring. Aspertu egin naiz = I got bored. Zer aspergarria! = How boring!",
+      "notes": "Aspertuta is bored. Aspertu is the verb, to bore or get bored, and aspergarria is boring. Aspertu egin naiz means \"I got bored,\" and Zer aspergarria! means \"How boring!\"",
       "example": {
         "basque": "Aspertuta nago.",
         "english": "I am bored."
@@ -6780,7 +6780,7 @@
       "cefr": "A2",
       "topic": "emotions",
       "pronunciation": "loh-tsah-TOO-tah",
-      "notes": "Lotsatuta = embarrassed or ashamed. Lotsatu = to embarrass/be ashamed (verb). Lotsagarria = shameful. Gorri jarri = to turn red (with embarrassment). Lotsatuta nago = I am embarrassed.",
+      "notes": "Lotsatuta is embarrassed or ashamed. Lotsatu is the verb, to embarrass or be ashamed, and lotsagarria is shameful. Gorri jarri is to turn red with embarrassment. Lotsatuta nago means \"I am embarrassed.\"",
       "example": {
         "basque": "Lotsatuta nago.",
         "english": "I am embarrassed."
@@ -7769,7 +7769,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "sah-BAH-lah",
-      "notes": "Zabala = wide or broad. Zabal = wide (root). Zabaldu = to widen/open. Zabalera = width. Zabalik = open (ate zabalik = open door). Zabalgunea = widening/expansion. Common in place names: Zabalondo, Zabalgana.",
+      "notes": "Zabala is wide or broad, and zabal is the root. Zabaldu is to widen or open, zabalera is width, and zabalik is open, as in ate zabalik, open door. Zabalgunea is widening or expansion. It is common in place names such as Zabalondo and Zabalgana.",
       "example": {
         "basque": "Kalea zabala da.",
         "english": "The street is wide."
@@ -7795,7 +7795,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "LEH-oo-nah",
-      "notes": "Leuna = smooth, gentle, or soft to the touch. Leun = smooth (root). Leundu = to smooth/soften. Leuntasuna = smoothness. Azal leuna = smooth skin. Doinu leuna = gentle melody. Haize leuna = gentle breeze. Often used for textures and manner.",
+      "notes": "Leuna is smooth, gentle, or soft to the touch, and leun is the root. Leundu is to smooth or soften, and leuntasuna is smoothness. Azal leuna is smooth skin, doinu leuna is gentle melody, and haize leuna is gentle breeze. It is often used for textures and manner.",
       "example": {
         "basque": "Zorua ez da erabat leuna.",
         "english": "The floor is not completely smooth."
@@ -9810,7 +9810,7 @@
       "cefr": "A2",
       "topic": "work",
       "pronunciation": "en-PLEH-goo-ah",
-      "notes": "Employment or job. From Spanish empleo. Enplegu bila = job hunting. Langabezia = unemployment. Enplegu aukera = job opportunity.",
+      "notes": "Enplegua is employment or job, from Spanish empleo. Enplegu bila is job hunting, langabezia is unemployment, and enplegu aukera is job opportunity.",
       "example": {
         "basque": "Enplegu bila ari naiz.",
         "english": "I am looking for employment."
@@ -10499,7 +10499,7 @@
       "cefr": "A2",
       "topic": "emotions",
       "pronunciation": "ar-ree-DOO-rah (h is silent)",
-      "notes": "Surprise or astonishment (noun). Harritu = to surprise (verb). Harridura handiz = with great surprise. Harrigarria = surprising. Zer harridura! = What a surprise! The noun form for harritu.",
+      "notes": "Harridura is surprise or astonishment, the noun form for harritu, the verb to surprise. Harridura handiz is with great surprise, and harrigarria is surprising. Zer harridura! means \"What a surprise!\"",
       "example": {
         "basque": "Harridura handiz jaso zuen albistea.",
         "english": "He received the news with great surprise."
@@ -10616,7 +10616,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "beh-TEH-reek",
-      "notes": "Full after eating. Bete (full) + -rik (state). Beterik nago = I am full. Jan ondoren beterik nago = I am full after eating. The opposite of being hungry (gose).",
+      "notes": "Beterik is full after eating. It is bete, full, plus -rik, which marks a state. Beterik nago means \"I am full,\" and Jan ondoren beterik nago means \"I am full after eating.\" It is the opposite of being hungry, gose.",
       "example": {
         "basque": "Beterik nago, ezin dut gehiago jan.",
         "english": "I am full, I cannot eat any more."
@@ -12155,7 +12155,7 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "ah-OON-tsah",
-      "notes": "Ahuntz = goat (root). Aker = billy goat, and akelarre, the word for a witch gathering made infamous by the Basque witch trials, comes from aker + larre, the billy goat meadow. Ahuntz-gazta = goat cheese.",
+      "notes": "Ahuntz is the root for goat. Aker is billy goat, and akelarre, the word for a witch gathering made infamous by the Basque witch trials, comes from aker plus larre, the billy goat meadow. Ahuntz-gazta is goat cheese.",
       "example": {
         "basque": "Ahuntza beltza da.",
         "english": "The goat is black."
@@ -12181,7 +12181,7 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "AHS-toh-ah",
-      "notes": "Asto = donkey (root). Also a common affectionate insult: astoa zara! = you are such a donkey. Astakeria = a foolish act, built with the suffix -keria.",
+      "notes": "Asto is the root for donkey. It is also a common affectionate insult, as in Astoa zara!, \"You are such a donkey.\" Astakeria is a foolish act, built with the suffix -keria.",
       "example": {
         "basque": "Astoa txikia da, baina oso indartsua.",
         "english": "The donkey is small, but very strong."
@@ -12194,7 +12194,7 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "OON-chee-ah",
-      "notes": "Untxi = rabbit (root), ultimately from Latin cuniculus, the same source as Spanish conejo. Kume = animal young, so untxikume = baby rabbit.",
+      "notes": "Untxi is the root for rabbit, ultimately from Latin cuniculus, the same source as Spanish conejo. Kume is animal young, so untxikume is baby rabbit.",
       "example": {
         "basque": "Untxia zuria da.",
         "english": "The rabbit is white."
@@ -12207,7 +12207,7 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "oh-RAY-nah",
-      "notes": "Orein = deer (root). Red deer roam the Irati forest, one of the largest beech woods in Europe, where people gather each autumn to hear the stags bellow. Orkatz = roe deer, the smaller cousin.",
+      "notes": "Orein is the root for deer. Red deer roam the Irati forest, one of the largest beech woods in Europe, where people gather each autumn to hear the stags bellow. Orkatz is roe deer, the smaller cousin.",
       "example": {
         "basque": "Oreina basoan bizi da.",
         "english": "The deer lives in the forest."
@@ -12246,7 +12246,7 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "ar-rah-TOY-ah",
-      "notes": "Arratoi = rat (root), a Romance loan. Old Basque avoided words beginning with r, so borrowings grew an extra vowel in front, the same reason Rome is Erroma in Basque. The size split matches English: sagua for the small one, arratoia for the big one.",
+      "notes": "Arratoi is the root for rat, a Romance loan. Old Basque avoided words beginning with r, so borrowings grew an extra vowel in front, the same reason Rome is Erroma in Basque. The size split matches English, with sagua for the small one and arratoia for the big one.",
       "example": {
         "basque": "Arratoiak gazta jan du.",
         "english": "The rat ate the cheese."
@@ -12259,7 +12259,7 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "OO-soh-ah",
-      "notes": "Uso = pigeon or dove (root); Basque uses one word for both. The autumn pigeon migration through the Pyrenean passes is a centuries-old tradition, and in Etxalar hunters still net them from usategiak (pigeon towers). Uso zuria = white dove, a peace symbol.",
+      "notes": "Uso is the root for pigeon or dove. Basque uses one word for both. The autumn pigeon migration through the Pyrenean passes is a centuries-old tradition, and in Etxalar hunters still net them from usategiak, pigeon towers. Uso zuria is white dove, a peace symbol.",
       "example": {
         "basque": "Usoak hegan egiten du.",
         "english": "The pigeon flies."
@@ -12272,7 +12272,7 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "ah-AH-teh-ah",
-      "notes": "Ahate = duck (root), from Latin anatem. Duck dishes such as magret and confit belong to the cooking of Iparralde, the northern Basque Country. Ahatekume = duckling.",
+      "notes": "Ahate is the root for duck, from Latin anatem. Duck dishes such as magret and confit belong to the cooking of Iparralde, the northern Basque Country. Ahatekume is duckling.",
       "example": {
         "basque": "Ahatea uretan dago.",
         "english": "The duck is in the water."
