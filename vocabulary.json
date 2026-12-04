@@ -2717,7 +2717,7 @@
       "cefr": "B1",
       "topic": "adjectives",
       "pronunciation": "GAH-see-ah",
-      "notes": "Gazia = salty. Gatz = salt (root). Gatzontzi = salt cellar. Gazta (cheese) is popularly linked to gatz, though the etymology is debated. Itsasoa gazia da = the sea is salty.",
+      "notes": "Gazia is salty, and gatz, salt, is the root. Gatzontzi is salt cellar. Gazta, cheese, is popularly linked to gatz, though the etymology is debated. Itsasoa gazia da means \"The sea is salty.\"",
       "example": {
         "basque": "Itsasoa gazia da.",
         "english": "The sea is salty."
@@ -2730,7 +2730,7 @@
       "cefr": "B1",
       "topic": "adjectives",
       "pronunciation": "OH-soh-ah",
-      "notes": "Osoa = whole or complete. Osotasuna = wholeness/completeness. Osotu = to complete. Oso = very (same word used as an adverb).",
+      "notes": "Osoa is whole or complete. Osotasuna is wholeness or completeness, and osotu is to complete. Oso, very, is the same word used as an adverb.",
       "example": {
         "basque": "Aste osoa.",
         "english": "The whole week."
@@ -2756,7 +2756,7 @@
       "cefr": "B1",
       "topic": "adjectives",
       "pronunciation": "in-DAR-tsoo-ah",
-      "notes": "Indartsu = strong. Indar = strength/force (root). Indarra = the force. Indartu = to strengthen. Indar handia = great strength.",
+      "notes": "Indartsu is strong, and indar, strength or force, is the root. Indarra is the force. Indartu is to strengthen, and indar handia is great strength.",
       "example": {
         "basque": "Gizona indartsua da.",
         "english": "The man is strong."
@@ -3784,7 +3784,7 @@
       "cefr": "B1",
       "topic": "adjectives",
       "pronunciation": "ar-ree-GAR-ree-ah (h is silent)",
-      "notes": "Harrigarria = amazing or astonishing. Harri = stone + -garri. Turned to stone with amazement. Zer harrigarria! = How amazing!",
+      "notes": "Harrigarria is amazing or astonishing. It is harri, stone, plus -garri, as if turned to stone with amazement. Zer harrigarria! means \"How amazing!\"",
       "example": {
         "basque": "Harrigarria da!",
         "english": "It is amazing!"
@@ -5090,7 +5090,7 @@
       "cefr": "B1",
       "topic": "adjectives",
       "pronunciation": "ar-RAH-roh-ah",
-      "notes": "Strange or unusual. Arraro = strange (root). Arraroa iruditzen zait = it seems strange to me. More negative than bitxia (curious/interesting). Arrarotasuna = strangeness.",
+      "notes": "Arraroa is strange or unusual, and arraro is the root. Arraroa iruditzen zait means \"It seems strange to me.\" It is more negative than bitxia, curious or interesting. Arrarotasuna is strangeness.",
       "example": {
         "basque": "Arraroa da hori.",
         "english": "That is strange."
@@ -5740,7 +5740,7 @@
       "cefr": "B1",
       "topic": "adjectives",
       "pronunciation": "bee-loo-SEE-ah",
-      "notes": "Naked or bare. Biluz = naked (root). Biluzi = to undress. Biluzirik = naked (adverb). Mendi biluzia = bare mountain. Used both literally and figuratively. Egia biluzia = the naked truth.",
+      "notes": "Biluzia is naked or bare, and biluz is the root. Biluzi is to undress, and biluzirik is the adverb, naked. Mendi biluzia is bare mountain. It is used both literally and figuratively. Egia biluzia is the naked truth.",
       "example": {
         "basque": "Zuhaitza biluzik dago neguan.",
         "english": "The tree is bare in winter."
@@ -5753,7 +5753,7 @@
       "cefr": "B1",
       "topic": "adjectives",
       "pronunciation": "BEE-see-ah",
-      "notes": "Lively, vivid, or intense (adjective). Do not confuse with bizi (to live, verb). Bizi-bizia = very lively. Kolore bizia = vivid color. Musika bizia = lively music. Bizitasuna = liveliness. The same root gives us bizitza (life) and bizirik (alive).",
+      "notes": "Bizia is lively, vivid, or intense, an adjective. Do not confuse it with bizi, the verb to live. Bizi-bizia is very lively. Kolore bizia is vivid color, and musika bizia is lively music. Bizitasuna is liveliness. The same root gives us bizitza, life, and bizirik, alive.",
       "example": {
         "basque": "Kolore bizia du.",
         "english": "It has a vivid color."
@@ -6143,7 +6143,7 @@
       "cefr": "B1",
       "topic": "colors",
       "pronunciation": "OOR-reh-ah",
-      "notes": "Urrea = gold (color and metal). Urrezko = golden. Urre kolorea = gold color.",
+      "notes": "Urrea is gold, the color and the metal. Urrezko is golden, and urre kolorea is gold color.",
       "example": {
         "basque": "Urrea distiratsua da.",
         "english": "Gold is shiny."
@@ -6156,7 +6156,7 @@
       "cefr": "B1",
       "topic": "colors",
       "pronunciation": "oor-DEENSH-kah",
-      "notes": "Urdinxka = bluish or blue-gray. The -xka suffix makes approximate colors: berdexka=greenish, urdinxka=bluish.",
+      "notes": "Urdinxka is bluish or blue-gray. The suffix -xka makes approximate colors, so berdexka is greenish and urdinxka is bluish.",
       "example": {
         "basque": "Zerua urdinxka dago.",
         "english": "The sky is bluish."
@@ -6299,7 +6299,7 @@
       "cefr": "B1",
       "topic": "adjectives",
       "pronunciation": "ar-GAH-lah",
-      "notes": "Argala = thin or slim. Argal = thin (root). Argaldu = to lose weight/become thin. Argaltasuna = thinness. Do not confuse with argia (bright/clever). Oso argala = very thin.",
+      "notes": "Argala is thin or slim, and argal is the root. Argaldu is to lose weight or become thin, and argaltasuna is thinness. Do not confuse it with argia, bright or clever. Oso argala is very thin.",
       "example": {
         "basque": "Katua argala da.",
         "english": "The cat is thin."
@@ -6338,7 +6338,7 @@
       "cefr": "B1",
       "topic": "adjectives",
       "pronunciation": "NAH-ghee-ah",
-      "notes": "Lazy. Nagi = lazy (adjective). Nagikeria = laziness (noun). Nagi egon = to be lazy. Nagi da = he/she is lazy. The adjective is the form you will use most in everyday speech.",
+      "notes": "Nagi is lazy, the adjective. Nagikeria is laziness, the noun. Nagi egon is to be lazy, and Nagi da means \"He or she is lazy.\" The adjective is the form you will use most in everyday speech.",
       "example": {
         "basque": "Ez izan nagi, lan egin!",
         "english": "Do not be lazy, get to work!"
@@ -6351,7 +6351,7 @@
       "cefr": "B1",
       "topic": "adjectives",
       "pronunciation": "bee-os-BEH-rah",
-      "notes": "Bihozbera = kind-hearted or tender-hearted. Bihotz (heart) + bera (soft/tender), with the tz softening to z in the compound: literally soft-hearted. The variant bihotzbera is also seen, but bihozbera is the standard form.",
+      "notes": "Bihozbera is kind-hearted or tender-hearted. It is bihotz, heart, plus bera, soft or tender, with the tz softening to z in the compound, so it is literally soft-hearted. The variant bihotzbera is also seen, but bihozbera is the standard form.",
       "example": {
         "basque": "Oso bihozbera da.",
         "english": "She is very kind-hearted."
@@ -6403,7 +6403,7 @@
       "cefr": "B1",
       "topic": "numbers",
       "pronunciation": "bee-KOI-tsah",
-      "notes": "Bikoitza = double. Bi = two + -koitz (fold). Hirukoitza = triple. Bikoiztu = to double. Bikoitza ordaindu = to pay double. The -koitz suffix: bikoitz=double, hirukoitz=triple, laukoitz=quadruple.",
+      "notes": "Bikoitza is double. It is bi, two, plus -koitz, fold. Hirukoitza is triple. Bikoiztu is to double, and bikoitza ordaindu is to pay double. The suffix -koitz gives bikoitz, double, hirukoitz, triple, and laukoitz, quadruple.",
       "example": {
         "basque": "Prezioa bikoitza da.",
         "english": "The price is double."
@@ -7587,7 +7587,7 @@
       "cefr": "B1",
       "topic": "numbers",
       "pronunciation": "eh-OO-neh-koh-ah",
-      "notes": "Ehunekoa = percentage. Ehun = hundred + -eko (of) + -a. Literally of-a-hundred. Ehuneko berrogeita hamar = fifty percent.",
+      "notes": "Ehunekoa is percentage. It is ehun, hundred, plus -eko, of, plus -a, so it is literally of-a-hundred. Ehuneko berrogeita hamar is fifty percent.",
       "example": {
         "basque": "Ehuneko berrogeita hamar ados daude.",
         "english": "Fifty percent are in agreement."
@@ -7808,7 +7808,7 @@
       "cefr": "B1",
       "topic": "adjectives",
       "pronunciation": "soor-ROO-nah",
-      "notes": "Zurruna = stiff, rigid, or inflexible. Zurrun = stiff (root). Zurrundu = to stiffen. Muskulu zurrunak = stiff muscles. Jarrera zurruna = rigid attitude. Do not confuse with gogorra (hard/tough). Zurrun egon = to be stiff.",
+      "notes": "Zurruna is stiff, rigid, or inflexible, and zurrun is the root. Zurrundu is to stiffen. Muskulu zurrunak is stiff muscles, and jarrera zurruna is rigid attitude. Do not confuse it with gogorra, hard or tough. Zurrun egon is to be stiff.",
       "example": {
         "basque": "Zutoina bezain zurrun gelditu zen.",
         "english": "He stood as stiff as a post."
@@ -8380,7 +8380,7 @@
       "cefr": "B1",
       "topic": "numbers",
       "pronunciation": "EH-oon MEE-lah",
-      "notes": "One hundred thousand. Ehun (100) + mila (1000) = 100,000. Berrehun mila = 200,000. The greater Basque Country has a population of about hiru milioi (three million).",
+      "notes": "Ehun mila is one hundred thousand. It is ehun, 100, plus mila, 1000, which gives 100,000. Berrehun mila is 200,000. The greater Basque Country has a population of about hiru milioi, three million.",
       "example": {
         "basque": "Ehun mila lagun bizi dira hemen.",
         "english": "One hundred thousand people live here."
@@ -8393,7 +8393,7 @@
       "cefr": "B1",
       "topic": "numbers",
       "pronunciation": "mee-lee-OY-ah",
-      "notes": "Million. From Spanish millón. Bi milioi = two million. Milioika = millions of. Used in economic and demographic contexts.",
+      "notes": "Milioia is million, from Spanish millón. Bi milioi is two million, and milioika is millions of. It is used in economic and demographic contexts.",
       "example": {
         "basque": "Hiru milioi lagun inguru bizi dira Euskal Herrian.",
         "english": "About three million people live in the Basque Country."
@@ -9641,7 +9641,7 @@
       "cefr": "B1",
       "topic": "colors",
       "pronunciation": "BER-deh ee-LOO-nah",
-      "notes": "Dark green or forest green. Berde (green) + iluna (dark). Berde ilun kolorea = dark green color. Pinua berde iluna da = the pine is dark green.",
+      "notes": "Berde iluna is dark green or forest green. It is berde, green, plus iluna, dark. Berde ilun kolorea is dark green color. Pinua berde iluna da means \"The pine is dark green.\"",
       "example": {
         "basque": "Basoa berde iluna da udazken hasieran.",
         "english": "The forest is dark green at the start of autumn."
@@ -9654,7 +9654,7 @@
       "cefr": "B1",
       "topic": "colors",
       "pronunciation": "see-LAR koh-LOH-reh-ah",
-      "notes": "Silver color. Zilar (silver) + kolorea. Zilarrezko = made of silver. Zilar kolorekoa = silver colored.",
+      "notes": "Zilar kolorea is silver color. It is zilar, silver, plus kolorea. Zilarrezko is made of silver, and zilar kolorekoa is silver colored.",
       "example": {
         "basque": "Itsasoa zilar kolorekoa da gauean.",
         "english": "The sea is silver colored at night."
@@ -9667,7 +9667,7 @@
       "cefr": "B1",
       "topic": "numbers",
       "pronunciation": "NEH-oor-ree-ah",
-      "notes": "Measure or measurement. Neurtu = to measure. Neurria hartu = to take a measure. Neurri batean = to some extent. Also used figuratively: neurria gainditu = to exceed the limit/measure.",
+      "notes": "Neurria is measure or measurement. Neurtu is to measure, and neurria hartu is to take a measure. Neurri batean is to some extent. It is also used figuratively, as in neurria gainditu, to exceed the limit or measure.",
       "example": {
         "basque": "Neurri zehatzak hartu behar ditugu.",
         "english": "We need to take precise measurements."
@@ -9680,7 +9680,7 @@
       "cefr": "B1",
       "topic": "numbers",
       "pronunciation": "koh-POO-roo-ah",
-      "notes": "Amount or quantity. Kopuru handian = in large quantities. Kopurua handitu = to increase the amount. Zenbateko kopurua? = What amount?",
+      "notes": "Kopurua is amount or quantity. Kopuru handian is in large quantities, and kopurua handitu is to increase the amount. Zenbateko kopurua? means \"What amount?\"",
       "example": {
         "basque": "Kopuru nahikoa badugu.",
         "english": "We have a sufficient amount."
@@ -9849,7 +9849,7 @@
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "GATS GOO-chee-koh",
-      "notes": "Low-salt or low-sodium. Gatz (salt) + gutxi (little) + -ko. Gatz gutxiko dieta = low-salt diet.",
+      "notes": "Gatz gutxiko is low-salt or low-sodium. It is gatz, salt, plus gutxi, little, plus -ko. Gatz gutxiko dieta is low-salt diet.",
       "example": {
         "basque": "Gatz gutxiko elikadura gomendatzen dut.",
         "english": "I recommend a low-salt diet."
@@ -9862,7 +9862,7 @@
       "cefr": "B1",
       "topic": "numbers",
       "pronunciation": "sen-bah-KEH-tah",
-      "notes": "Counting. Zenbatu (to count) + -keta. Oinarrizko zenbaketa = basic counting. Aritmetika = arithmetic.",
+      "notes": "Zenbaketa is counting. It is zenbatu, to count, plus -keta. Oinarrizko zenbaketa is basic counting. Aritmetika is arithmetic.",
       "example": {
         "basque": "Zenbaketa ikasi behar dute haurrek.",
         "english": "Children need to learn counting."
@@ -9914,7 +9914,7 @@
       "cefr": "B1",
       "topic": "colors",
       "pronunciation": "KREH-mah koh-LOH-reh-ah",
-      "notes": "Cream color. Krema (cream) + kolorea (color). Krema kolorekoa = cream colored.",
+      "notes": "Krema kolorea is cream color. It is krema, cream, plus kolorea, color. Krema kolorekoa is cream colored.",
       "example": {
         "basque": "Hormak krema kolorekoak dira.",
         "english": "The walls are cream colored."
@@ -10252,7 +10252,7 @@
       "cefr": "B1",
       "topic": "numbers",
       "pronunciation": "eh-REH-nah (h is silent)",
-      "notes": "One third. Heren = third (as a fraction). Bi heren = two thirds. Hiru heren = three thirds = a whole. With erdia (half) and laurdena (quarter) it completes the basic fractions.",
+      "notes": "Herena is one third. Heren is third, as a fraction. Bi heren is two thirds, and hiru heren is three thirds, a whole. With erdia, half, and laurdena, quarter, it completes the basic fractions.",
       "example": {
         "basque": "Lurraren herena oihanez estalita dago.",
         "english": "A third of the land is covered by forest."
@@ -10278,7 +10278,7 @@
       "cefr": "B1",
       "topic": "numbers",
       "pronunciation": "AS-ken OOR-teh-an",
-      "notes": "In the last year. Azken (last/final) + urtean (in the year). Azken urtean igoera = increase in the last year.",
+      "notes": "Azken urtean is in the last year. It is azken, last or final, plus urtean, in the year. Azken urtean igoera is increase in the last year.",
       "example": {
         "basque": "Azken urtean prezioek gora egin dute.",
         "english": "Prices have risen in the last year."
@@ -10291,7 +10291,7 @@
       "cefr": "B1",
       "topic": "numbers",
       "pronunciation": "al-dah-KEH-tah eh-OO-neh-koh-ah",
-      "notes": "Percentage change. Aldaketa (change) + ehunekoa (percentage). Aldaketa ehuneko positiboa = positive percentage change.",
+      "notes": "Aldaketa ehunekoa is percentage change. It is aldaketa, change, plus ehunekoa, percentage. Aldaketa ehuneko positiboa is positive percentage change.",
       "example": {
         "basque": "Aldaketa ehunekoa positiboa da aurten.",
         "english": "The percentage change is positive this year."
