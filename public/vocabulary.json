@@ -2648,14 +2648,14 @@
     {
       "id": "larrituta",
       "basque": "Larrituta",
-      "english": "Stressed",
+      "english": "Distressed / Upset",
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "lar-ree-TOO-tah",
-      "notes": "Larrituta is stressed or upset. Larritu is to become worried or stressed, and larritasuna is anxiety or distress. Larria, serious or grave, is the root.",
+      "notes": "Larrituta is distressed or upset. Larritu is to become worried or distressed, and larritasuna is anxiety or distress. Larria, serious or grave, is the root.",
       "example": {
         "basque": "Larrituta nago.",
-        "english": "I am stressed."
+        "english": "I am distressed."
       }
     },
     {
@@ -3371,7 +3371,7 @@
       "notes": "Esan and mintzatu differ. Esan is to say something specific, as in esan dit, \"He told me.\" Mintzatu is to speak in general.",
       "example": {
         "basque": "Zer esan nahi duzu?",
-        "english": "What do you want to say?"
+        "english": "What do you mean?"
       }
     },
     {
@@ -4474,14 +4474,14 @@
     {
       "id": "hori_iluna",
       "basque": "Hori iluna",
-      "english": "Golden / Dark yellow",
+      "english": "Dark yellow",
       "cefr": "A2",
       "topic": "colors",
       "pronunciation": "OH-ree ee-LOO-nah (h is silent)",
-      "notes": "Hori iluna is dark yellow or gold. Urre kolorea is gold color, from urre, gold.",
+      "notes": "Hori iluna is dark yellow. Urre kolorea is gold color, from urre, gold.",
       "example": {
         "basque": "Hostoak hori ilunak dira udazkenean.",
-        "english": "The leaves are golden in autumn."
+        "english": "The leaves are dark yellow in autumn."
       }
     },
     {
@@ -4545,7 +4545,7 @@
       "pronunciation": "ain-TSEE-rah",
       "notes": "Aintzira is the standard word for lake, and in everyday speech many people say lakua. Natural lakes are rare in the Basque Country. Arreo, in Araba, is the best-known one, and most other lakes are reservoirs, urtegiak.",
       "example": {
-        "basque": "Aintzira lasaia dago.",
+        "basque": "Aintzira lasai dago.",
         "english": "The lake is calm."
       }
     },
@@ -8128,14 +8128,14 @@
     },
     {
       "id": "mina",
-      "basque": "Bihotz-mina",
-      "english": "Heartache / Heartbreak",
+      "basque": "Bihozmina",
+      "english": "Heartache / Sorrow",
       "cefr": "B2",
       "topic": "emotions",
-      "pronunciation": "bee-OTS MEE-nah",
-      "notes": "Bihotz-mina is heartache, bihotz, heart, plus mina, pain. Bihotz-mina dut is I have heartache.",
+      "pronunciation": "bee-os-MEE-nah",
+      "notes": "Bihozmina is heartache or sorrow, from bihotz, heart, plus mina, pain, with the tz softening to z in the compound. Bihozmina dut is I have heartache.",
       "example": {
-        "basque": "Bihotz-mina sentitzen dut zu gabe.",
+        "basque": "Bihozmina sentitzen dut zu gabe.",
         "english": "I feel heartache without you."
       }
     },
@@ -8318,7 +8318,7 @@
       "notes": "Nekea is tiredness or fatigue, and neke is the root. Nekatuta nago is \"I am tired.\" Nekagarria is tiring.",
       "example": {
         "basque": "Nekea ere pilatzen ari gara: neke fisikoa eta emozionala.",
-        "english": "Tiredness is building up too, physical and emotional."
+        "english": "We are building up tiredness too, physical and emotional."
       }
     },
     {
@@ -8564,8 +8564,8 @@
       "pronunciation": "gas-troh-noh-MEE-ah",
       "notes": "Gastronomy. Donostia (San Sebastián) is often cited for its number of Michelin stars per inhabitant.",
       "example": {
-        "basque": "Euskal gastronomia munduan ospetsua da.",
-        "english": "Basque gastronomy is famous in the world."
+        "basque": "Euskal gastronomia mundu osoan ospetsua da.",
+        "english": "Basque gastronomy is famous around the world."
       }
     },
     {
@@ -8695,7 +8695,7 @@
       "notes": "Kultura aniztasuna is cultural diversity. It is kultura, culture, plus aniztasuna, diversity.",
       "example": {
         "basque": "Kultura aniztasuna aberastasuna da.",
-        "english": "Cultural diversity is a richness."
+        "english": "Cultural diversity is wealth."
       }
     },
     {
@@ -10150,7 +10150,7 @@
       "pronunciation": "say-GAR-reh-nah",
       "notes": "Seigarrena is sixth. It is sei, six, plus -garrena, the ordinal suffix. The ordinal suffix -garren or -garrena applies to all numbers. The pattern runs lehena, 1st, bigarrena, 2nd, hirugarrena, 3rd, laugarrena, 4th, bosgarrena, 5th, and seigarrena, 6th.",
       "example": {
-        "basque": "Seigarrena iritsi zen lasterketan.",
+        "basque": "Seigarren iritsi zen lasterketan.",
         "english": "He arrived sixth in the race."
       }
     },
@@ -10473,9 +10473,9 @@
       "cefr": "B1",
       "topic": "work",
       "pronunciation": "er-reh-TEE-roh-ah",
-      "notes": "Erretiroa is retirement, from Spanish retiro. Erretirora joan is to retire, erretiro adina is retirement age, and erretiro pentsioa is retirement pension.",
+      "notes": "Erretiroa is retirement, from Spanish retiro. Erretiroa hartu is to retire, erretiro adina is retirement age, and erretiro pentsioa is retirement pension.",
       "example": {
-        "basque": "Erretirora joango naiz hurrengo urtean.",
+        "basque": "Datorren urtean erretiroa hartuko dut.",
         "english": "I will retire next year."
       }
     },
@@ -10800,8 +10800,8 @@
       "pronunciation": "SOO-ek",
       "notes": "Zuek is a rebuilt plural. Once zu had shifted from plural to polite singular, Basque added the plural -ek to create a new you all. Its verbs get their own endings, as in zuek zarete, you all are, and zuek zaudete.",
       "example": {
-        "basque": "Zuek zarete.",
-        "english": "You all are."
+        "basque": "Zuek lagunak zarete.",
+        "english": "You all are friends."
       }
     },
     {
@@ -15466,7 +15466,7 @@
             ],
             [
               "bakailaoa",
-              "the salted cod"
+              "the cod"
             ],
             [
               "prestatzen",
@@ -15477,7 +15477,7 @@
               "(does)."
             ]
           ],
-          "tr": "Mother prepares the salted cod."
+          "tr": "Mother prepares the cod."
         },
         {
           "w": [
