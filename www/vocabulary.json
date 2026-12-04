@@ -1687,7 +1687,7 @@
       "cefr": "A2",
       "topic": "culture",
       "pronunciation": "moo-SEE-kah",
-      "notes": "Musika = music. Musikaria = musician. Musikal = musical. Basque traditional music uses the txalaparta (wooden percussion) and trikitixa (accordion).",
+      "notes": "Musika is music. Musikaria is musician, and musikal is musical. Basque traditional music uses the txalaparta, a wooden percussion instrument, and the trikitixa, an accordion.",
       "example": {
         "basque": "Musika entzutea gustatzen zait.",
         "english": "I like listening to music."
@@ -1700,7 +1700,7 @@
       "cefr": "A2",
       "topic": "culture",
       "pronunciation": "DAN-tsah",
-      "notes": "Dantza = dance. Dantzaria = dancer. The aurresku is a traditional dance of honor, performed at festivals and weddings.",
+      "notes": "Dantza is dance, and dantzaria is dancer. The aurresku is a traditional dance of honor, performed at festivals and weddings.",
       "example": {
         "basque": "Dantza egiten dut.",
         "english": "I dance."
@@ -4452,7 +4452,7 @@
       "cefr": "A2",
       "topic": "colors",
       "pronunciation": "oor-DEEN ee-LOO-nah",
-      "notes": "Dark blue. Urdin = blue + iluna = dark. Itsas urdina = sea blue.",
+      "notes": "Urdin iluna is dark blue. It is urdin, blue, plus iluna, dark. Itsas urdina is sea blue.",
       "example": {
         "basque": "Alkandora urdin iluna daramat.",
         "english": "I am wearing a dark blue shirt."
@@ -4478,7 +4478,7 @@
       "cefr": "A2",
       "topic": "colors",
       "pronunciation": "OH-ree ee-LOO-nah (h is silent)",
-      "notes": "Dark yellow or gold. Urre kolorea = gold color (from urre = gold).",
+      "notes": "Hori iluna is dark yellow or gold. Urre kolorea is gold color, from urre, gold.",
       "example": {
         "basque": "Hostoak hori ilunak dira udazkenean.",
         "english": "The leaves are golden in autumn."
@@ -4504,7 +4504,7 @@
       "cefr": "A2",
       "topic": "colors",
       "pronunciation": "SOO-ree OH-ree-ah",
-      "notes": "Cream or off-white. Compound colors in Basque are formed by combining two color words. Zuri = white + horia = yellow = cream.",
+      "notes": "Zuri-horia is cream or off-white. Compound colors in Basque are formed by combining two color words. Zuri, white, plus horia, yellow, gives cream.",
       "example": {
         "basque": "Pareta zuri-horia da.",
         "english": "The wall is cream colored."
@@ -4816,7 +4816,7 @@
       "cefr": "A2",
       "topic": "culture",
       "pronunciation": "PEEN-choh POH-teh",
-      "notes": "The Basque tradition of going bar to bar eating pintxos and drinking. Common on Thursday and Friday evenings in many towns. Pote = drink. Bars set one low price for a pintxo and a drink together, and the custom is to have one and move on to the next bar.",
+      "notes": "The Basque tradition of going bar to bar eating pintxos and drinking. It is common on Thursday and Friday evenings in many towns. Pote is drink. Bars set one low price for a pintxo and a drink together, and the custom is to have one and move on to the next bar.",
       "example": {
         "basque": "Ostegun gauean pintxo-pote egingo dugu.",
         "english": "We will do pintxo-pote on Thursday evening."
@@ -5831,7 +5831,7 @@
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "ER-reh",
-      "notes": "Erre = to grill, roast, or smoke. Txuleta errea = grilled steak. Erretegia = grill restaurant. Erre also means to burn or to smoke cigarettes. Egurra erre = to burn wood. The rr = rolled r.",
+      "notes": "Erre is to grill, roast, or smoke. Txuleta errea is grilled steak, and erretegia is grill restaurant. Erre also means to burn or to smoke cigarettes. Egurra erre is to burn wood. The rr is a rolled r.",
       "example": {
         "basque": "Haragia erretzen dut.",
         "english": "I grill the meat."
@@ -5844,7 +5844,7 @@
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "eh-GOH-see",
-      "notes": "Egosi = to boil or cook. Arrautza egosia = boiled egg. Barazkiak egosi = boil the vegetables.",
+      "notes": "Egosi is to boil or cook. Arrautza egosia is boiled egg. Barazkiak egosi is boil the vegetables.",
       "example": {
         "basque": "Patatak egosi ditut.",
         "english": "I have boiled the potatoes."
@@ -5857,7 +5857,7 @@
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "free-YEE-too",
-      "notes": "Frijitu = to fry. Arrautza frijitua = fried egg. Frijitua = fried (adjective). Patata frijituak = French fries. From Spanish freír.",
+      "notes": "Frijitu is to fry, from Spanish freír. Arrautza frijitua is fried egg. Frijitua is the adjective, fried. Patata frijituak is French fries.",
       "example": {
         "basque": "Arrautza bat frijitu nahi dut.",
         "english": "I want to fry an egg."
@@ -6507,7 +6507,7 @@
       "cefr": "A2",
       "topic": "society",
       "pronunciation": "goh-BER-noo-ah",
-      "notes": "Gobernua = government. From Spanish gobierno. Gobernu = government (root). Eusko Jaurlaritza = the Basque Government (not gobernua, since it uses the native term). Gobernuko = governmental.",
+      "notes": "Gobernua is government, from Spanish gobierno, and gobernu is the root. Eusko Jaurlaritza is the Basque Government. It is not called gobernua, since it uses the native term. Gobernuko is governmental.",
       "example": {
         "basque": "Gobernua aldatu da.",
         "english": "The government has changed."
@@ -6520,7 +6520,7 @@
       "cefr": "A2",
       "topic": "society",
       "pronunciation": "poh-LEE-tee-kah",
-      "notes": "Politika = politics or policy. Politikaria = politician. Politiko = political. Euskal politika = Basque politics.",
+      "notes": "Politika is politics or policy. Politikaria is politician, and politiko is political. Euskal politika is Basque politics.",
       "example": {
         "basque": "Politika zaila da.",
         "english": "Politics is difficult."
@@ -6637,7 +6637,7 @@
       "cefr": "A2",
       "topic": "culture",
       "pronunciation": "an-TSER-kee-ah",
-      "notes": "Antzerkia = theater or theatrical play. Antzerkigilea = playwright. Antzezlea = actor. Antzeztu = to perform/act. Basque theater has old roots in the pastorala, the folk theater of Zuberoa.",
+      "notes": "Antzerkia is theater or a theatrical play. Antzerkigilea is playwright, antzezlea is actor, and antzeztu is to perform or act. Basque theater has old roots in the pastorala, the folk theater of Zuberoa.",
       "example": {
         "basque": "Antzerkia ikustera joango naiz.",
         "english": "I will go to see a play."
@@ -7118,7 +7118,7 @@
       "cefr": "B1",
       "topic": "greetings",
       "pronunciation": "BEH-ras",
-      "notes": "Beraz = so, therefore, or then. Beraz, zer egin dezakegu? = So what can we do? Hortaz is a synonym.",
+      "notes": "Beraz is so, therefore, or then. Beraz, zer egin dezakegu? means \"So what can we do?\" Hortaz is a synonym.",
       "example": {
         "basque": "Beraz, ados gaude.",
         "english": "So we are agreed."
@@ -7131,7 +7131,7 @@
       "cefr": "B1",
       "topic": "greetings",
       "pronunciation": "gai-NEH-rah",
-      "notes": "Gainera = moreover, besides, or in addition. Gain = top/above + -era. Gainera, merkeagoa da = moreover it is cheaper.",
+      "notes": "Gainera is moreover, besides, or in addition. It is gain, top or above, plus -era. Gainera, merkeagoa da means \"Moreover it is cheaper.\"",
       "example": {
         "basque": "Gainera, oso polita da.",
         "english": "Moreover, it is very nice."
@@ -7144,7 +7144,7 @@
       "cefr": "B1",
       "topic": "greetings",
       "pronunciation": "AL-dees",
-      "notes": "Aldiz = on the other hand, however, or in contrast. Aldi = time/turn + -z. Ni aldiz ez noa = I on the other hand am not going. Baina (but) is the simpler word.",
+      "notes": "Aldiz is on the other hand, however, or in contrast. It is aldi, time or turn, plus -z. Ni aldiz ez noa means \"I on the other hand am not going.\" Baina, but, is the simpler word.",
       "example": {
         "basque": "Ni aldiz etxean geratuko naiz.",
         "english": "I, on the other hand, will stay at home."
@@ -7157,7 +7157,7 @@
       "cefr": "A2",
       "topic": "culture",
       "pronunciation": "moo-SEE-kah TRES-nah",
-      "notes": "Musika tresna = musical instrument. Tresna = tool/instrument. Musika tresnak jotzea = to play musical instruments. Basque instruments include txalaparta, trikitixa, txirula (flute), and alboka (horn).",
+      "notes": "Musika tresna is musical instrument. Tresna is tool or instrument. Musika tresnak jotzea is to play musical instruments. Basque instruments include the txalaparta, the trikitixa, the txirula, a flute, and the alboka, a horn.",
       "example": {
         "basque": "Musika tresna bat jotzen duzu?",
         "english": "Do you play a musical instrument?"
@@ -7196,7 +7196,7 @@
       "cefr": "A2",
       "topic": "culture",
       "pronunciation": "mar-GOH-lah-nah",
-      "notes": "Margolana = painting (artwork). Margotu = to paint. Margolaria = painter/artist. Margo = paint/color (root).",
+      "notes": "Margolana is painting, the artwork. Margotu is to paint, and margolaria is painter or artist. Margo, paint or color, is the root.",
       "example": {
         "basque": "Margolana ederra da.",
         "english": "The painting is beautiful."
@@ -7417,7 +7417,7 @@
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "MAH-mee-ah",
-      "notes": "Mamia = curd or junket, a traditional Basque dessert made from sheep's milk and rennet, traditionally in a wooden kaiku, and served with honey.",
+      "notes": "Mamia is curd or junket, a traditional Basque dessert made from sheep's milk and rennet, traditionally in a wooden kaiku, and served with honey.",
       "example": {
         "basque": "Mamia gozoa da.",
         "english": "The curd is delicious."
@@ -7469,7 +7469,7 @@
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "oor-DAI-ah",
-      "notes": "Urdaia = cured pork fat, lard, or bacon. Urdaiazpikoa = ham (pig's thigh). Do not confuse: urdaia is fat/lard, urdaiazpikoa is cured ham.",
+      "notes": "Urdaia is cured pork fat, lard, or bacon. Urdaiazpikoa is ham, the pig's thigh. Do not confuse them. Urdaia is fat or lard, and urdaiazpikoa is cured ham.",
       "example": {
         "basque": "Urdaia erosi dut merkatuan.",
         "english": "I bought bacon at the market."
@@ -7704,7 +7704,7 @@
       "cefr": "B1",
       "topic": "greetings",
       "pronunciation": "EH-san NAH-ee doot",
-      "notes": "Esan nahi dut = I mean, or what I mean is. Esan = to say + nahi = want + dut = I have/do. Literally I want to say. Zer esan nahi duzu? = What do you mean? Hori esan nahi dut = That is what I mean.",
+      "notes": "Esan nahi dut is I mean, or what I mean is. It is esan, to say, plus nahi, want, plus dut, I have or do, so it is literally \"I want to say.\" Zer esan nahi duzu? means \"What do you mean?\" Hori esan nahi dut means \"That is what I mean.\"",
       "example": {
         "basque": "Esan nahi dut, ez dakit ziur.",
         "english": "What I mean is I am not sure."
@@ -7743,7 +7743,7 @@
       "cefr": "B1",
       "topic": "greetings",
       "pronunciation": "ar-rah-SOY-ah DOO-soo",
-      "notes": "Arrazoia duzu = you are right (literally you have the reason). Arrazoirik ez duzu = you are wrong. Arrazoi = reason + duzu = you have. Arrazoi osoa = completely right. Egia da = it is true.",
+      "notes": "Arrazoia duzu means \"You are right,\" literally \"You have the reason.\" Arrazoirik ez duzu means \"You are wrong.\" It is arrazoi, reason, plus duzu, you have. Arrazoi osoa is completely right. Egia da means \"It is true.\"",
       "example": {
         "basque": "Arrazoia duzu, barkatu.",
         "english": "You are right, I am sorry."
@@ -8458,7 +8458,7 @@
       "cefr": "A2",
       "topic": "colors",
       "pronunciation": "mar-ROY-ah",
-      "notes": "Brown. From Spanish marrón. Marroi iluna = dark brown.",
+      "notes": "Marroia is brown, from Spanish marrón. Marroi iluna is dark brown.",
       "example": {
         "basque": "Aulkia marroia da.",
         "english": "The chair is brown."
@@ -9784,7 +9784,7 @@
       "cefr": "A2",
       "topic": "colors",
       "pronunciation": "koh-LOH-reh AR-ghee-ah",
-      "notes": "Light color or pale color. Kolore (color) + argia (light). Kolore argiak = light colors. Argia (light) and iluna (dark) can follow any color.",
+      "notes": "Kolore argia is light color or pale color. It is kolore, color, plus argia, light. Kolore argiak is light colors. Argia, light, and iluna, dark, can follow any color.",
       "example": {
         "basque": "Kolore argiak gustuko ditut udan.",
         "english": "I like light colors in summer."
@@ -9836,7 +9836,7 @@
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "LAH-beh-an EH-ghee-nah",
-      "notes": "Baked or oven-cooked. Labe (oven) + -an egina (made in). Labean egindako ogia = oven-baked bread. Labea = oven.",
+      "notes": "Labean egina is baked or oven-cooked. It is labe, oven, plus -an egina, made in. Labean egindako ogia is oven-baked bread. Labea is oven.",
       "example": {
         "basque": "Labean egindako arraina oso goxoa da.",
         "english": "Oven-baked fish is very delicious."
@@ -10681,7 +10681,7 @@
       "cefr": "A2",
       "topic": "culture",
       "pronunciation": "kee-rol-DEH-ghee-ah",
-      "notes": "Sports center or gym. Kirol (sport) + -tegi (place). Kiroldegira joan = to go to the sports center. Igerileku = swimming pool.",
+      "notes": "Kiroldegia is sports center or gym. It is kirol, sport, plus -tegi, place. Kiroldegira joan is to go to the sports center. Igerileku is swimming pool.",
       "example": {
         "basque": "Astelehen eta asteazkenetan kiroldegira joaten naiz.",
         "english": "I go to the sports center on Mondays and Wednesdays."
@@ -10694,7 +10694,7 @@
       "cefr": "A2",
       "topic": "culture",
       "pronunciation": "lee-teh-rah-TOO-rah",
-      "notes": "Literature. International term. Euskal literatura = Basque literature. Literatura saria = literary prize. Bernardo Atxaga's Obabakoak is one of the best-known works of Basque literature abroad.",
+      "notes": "Literatura is literature, an international term. Euskal literatura is Basque literature, and literatura saria is literary prize. Bernardo Atxaga's Obabakoak is one of the best-known works of Basque literature abroad.",
       "example": {
         "basque": "Literatura irakurtzea gustuko dut.",
         "english": "I like reading literature."
@@ -12064,7 +12064,7 @@
       "cefr": "A2",
       "topic": "city",
       "pronunciation": "oo-DAH-lah",
-      "notes": "Strictly, udala is the municipality or town council; the building is the udaletxea (udal + etxe, council house). The udala often funds euskara classes and the town festivals. Alkatea = mayor.",
+      "notes": "Strictly, udala is the municipality or town council. The building is the udaletxea, from udal plus etxe, council house. The udala often funds euskara classes and the town festivals. Alkatea is mayor.",
       "example": {
         "basque": "Udalak jaiak antolatzen ditu.",
         "english": "The town council organizes the festivals."
@@ -12116,7 +12116,7 @@
       "cefr": "A2",
       "topic": "city",
       "pronunciation": "ee-geh-ree-leh-KOO-ah",
-      "notes": "A transparent compound: igeri (swimming) + leku (place). Igeri egin = to swim, literally to do swimming. Compare aparkalekua (parking place), built with the same -leku.",
+      "notes": "A transparent compound of igeri, swimming, plus leku, place. Igeri egin is to swim, literally to do swimming. Compare aparkalekua, parking place, built with the same -leku.",
       "example": {
         "basque": "Igerilekuan igeri egiten dut.",
         "english": "I swim in the swimming pool."
@@ -13941,7 +13941,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "CHEER-lah",
-      "notes": "Txirla = clam. Legatza saltsa berdean, hake in green sauce, is made with txirlak and parsley.",
+      "notes": "Txirla is clam. Legatza saltsa berdean, hake in green sauce, is made with txirlak and parsley.",
       "example": {
         "basque": "Txirlak freskoak dira.",
         "english": "The clams are fresh."
@@ -13954,7 +13954,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "AH-sah",
-      "notes": "Aza = cabbage. Tolosa's black beans are served with boiled cabbage, chorizo and blood sausage, the sides known as sakramentuak.",
+      "notes": "Aza is cabbage. Tolosa's black beans are served with boiled cabbage, chorizo, and blood sausage, the sides known as sakramentuak.",
       "example": {
         "basque": "Aza berdea da.",
         "english": "The cabbage is green."
@@ -13967,7 +13967,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "lee-MOY-ah",
-      "notes": "Limoia = lemon. Its peel flavors arroz-esnea, rice pudding, along with cinnamon. In the northern Basque Country the word is zitroina.",
+      "notes": "Limoia is lemon. Its peel flavors arroz-esnea, rice pudding, along with cinnamon. In the northern Basque Country the word is zitroina.",
       "example": {
         "basque": "Limoia horia da.",
         "english": "The lemon is yellow."
@@ -13993,7 +13993,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "beh-EE-kee-ah",
-      "notes": "Behikia = beef: behi (cow) + -ki, the meat suffix, as in txerrikia (pork).",
+      "notes": "Behikia is beef. It is behi, cow, plus -ki, the meat suffix, as in txerrikia, pork.",
       "example": {
         "basque": "Behikia erosi dut harategian.",
         "english": "I bought beef at the butcher shop."
@@ -14006,7 +14006,7 @@
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "pee-PER-mee-nah",
-      "notes": "Pipermina = chili pepper. The gilda pintxo is an olive, an anchovy and pickled chilies from Ibarra, and a dried one goes into bakailaoa pil-pilean.",
+      "notes": "Pipermina is chili pepper. The gilda pintxo is an olive, an anchovy, and pickled chilies from Ibarra, and a dried one goes into bakailaoa pil-pilean.",
       "example": {
         "basque": "Pipermina gorria da.",
         "english": "The chili is red."
@@ -14032,7 +14032,7 @@
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "os-PEE-nah",
-      "notes": "Ozpina = vinegar. Ozpinetako describes something pickled in it.",
+      "notes": "Ozpina is vinegar. Ozpinetako describes something pickled in it.",
       "example": {
         "basque": "Ozpina behar dut.",
         "english": "I need vinegar."
@@ -14045,7 +14045,7 @@
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "oh-DOL-kee-ah",
-      "notes": "Odolkia = blood sausage, made with pig's blood (odol). Boiled, it is one of the sides served with Tolosa beans.",
+      "notes": "Odolkia is blood sausage, made with pig's blood, odol. Boiled, it is one of the sides served with Tolosa beans.",
       "example": {
         "basque": "Odolkia jan dut.",
         "english": "I ate blood sausage."
@@ -14058,7 +14058,7 @@
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "choh-REE-soh-ah",
-      "notes": "Txorizoa = chorizo. Boiled, it is one of the sides served with Tolosa beans.",
+      "notes": "Txorizoa is chorizo. Boiled, it is one of the sides served with Tolosa beans.",
       "example": {
         "basque": "Txorizoa jan dut.",
         "english": "I ate chorizo."
@@ -14071,7 +14071,7 @@
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "ar-BEN-doh-lah",
-      "notes": "Arbendola = almond. In the southern Basque Country many say almendra. Ground almond goes into the dough of euskal pastela.",
+      "notes": "Arbendola is almond. In the southern Basque Country many say almendra. Ground almond goes into the dough of euskal pastela.",
       "example": {
         "basque": "Arbendolak gustatzen zaizkit.",
         "english": "I like almonds."
@@ -14084,7 +14084,7 @@
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "ee-RAH-sah-gar-rah",
-      "notes": "Irasagarra = quince. It is mostly made into irasagar-gozokia, quince paste, which a cider house serves with cheese and walnuts.",
+      "notes": "Irasagarra is quince. It is mostly made into irasagar-gozokia, quince paste, which a cider house serves with cheese and walnuts.",
       "example": {
         "basque": "Irasagarra horia da.",
         "english": "The quince is yellow."
