@@ -138,7 +138,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "gah-BON",
-      "notes": "Gabon is the usual after-dark greeting in the south, whether you are arriving or leaving. It completes the day cycle: egun on (morning), arratsalde on (afternoon), gabon (night). Gabon gaua is Christmas Eve, Gabonak is the Christmas season, and Eguberri is Christmas Day.",
+      "notes": "Gabon is the usual after-dark greeting in the south, whether you are arriving or leaving. It completes the day cycle of egun on in the morning, arratsalde on in the afternoon, and gabon at night. Gabon gaua is Christmas Eve, Gabonak is the Christmas season, and Eguberri is Christmas Day.",
       "example": {
         "basque": "Gabon, Jon.",
         "english": "Good night, Jon."
@@ -400,7 +400,7 @@
       "cefr": "A1",
       "topic": "numbers",
       "pronunciation": "SAHS-pee",
-      "notes": "Basque z is a soft s sound, so zazpi sounds like SAHS-pee. Zazpi is a charged number in Basque culture: Zazpiak Bat, the seven are one, is the classic motto for the seven Basque provinces.",
+      "notes": "Basque z is a soft s sound, so zazpi sounds like SAHS-pee. Zazpi is a charged number in Basque culture. Zazpiak Bat, the seven are one, is the classic motto for the seven Basque provinces.",
       "example": {
         "basque": "Zazpi egun.",
         "english": "Seven days."
@@ -582,7 +582,7 @@
       "cefr": "A1",
       "topic": "family",
       "pronunciation": "ah-LAH-bah",
-      "notes": "Do not confuse alaba (daughter) with Araba (Álava), the Basque province: similar sound, different word.",
+      "notes": "Do not confuse alaba, daughter, with Araba (Álava), the Basque province. The sound is similar, but the word is different.",
       "example": {
         "basque": "Miren alaba da.",
         "english": "Miren is the daughter."
@@ -790,7 +790,7 @@
       "cefr": "A1",
       "topic": "nature",
       "pronunciation": "MEN-dee-ah",
-      "notes": "Mendia fills Basque surnames and place names: Mendizabal (broad mountain), Mendieta (place of mountains).",
+      "notes": "Mendia fills Basque surnames and place names, such as Mendizabal, broad mountain, and Mendieta, place of mountains.",
       "example": {
         "basque": "Mendia ederra da.",
         "english": "The mountain is beautiful."
@@ -3002,7 +3002,7 @@
       "cefr": "B2",
       "topic": "culture",
       "pronunciation": "eus-KAL-kee-ah",
-      "notes": "Euskalkia is a dialect. Koldo Zuazo's 1998 classification names six: western, central, Navarrese, eastern Navarrese, Navarrese-Lapurdian, and Souletin (Zuberoan). The foundations of Unified Basque were laid in 1968.",
+      "notes": "Euskalkia is a dialect. Koldo Zuazo's 1998 classification names six, which are western, central, Navarrese, eastern Navarrese, Navarrese-Lapurdian, and Souletin (Zuberoan). The foundations of Unified Basque were laid in 1968.",
       "example": {
         "basque": "Euskararen euskalkiak eta hizkerak.",
         "english": "The dialects and local varieties of Basque."
@@ -3407,7 +3407,7 @@
       "cefr": "A1",
       "topic": "emotions",
       "pronunciation": "goos-TAH-tsen SIGHT",
-      "notes": "Literally it is pleasing to me. The thing you like is the subject: kafea gustatzen zait is I like coffee. For more than one thing the verb becomes zaizkit: sagarrak gustatzen zaizkit, I like apples.",
+      "notes": "Literally \"It is pleasing to me.\" The thing you like is the subject, so Kafea gustatzen zait means \"I like coffee.\" For more than one thing the verb becomes zaizkit, as in Sagarrak gustatzen zaizkit, \"I like apples.\"",
       "example": {
         "basque": "Kafea gustatzen zait.",
         "english": "I like coffee."
@@ -3849,7 +3849,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "OR (h is silent)",
-      "notes": "Hor is there, near you. Basque has three words for here and there, by distance: hemen near me, hor near you, and han away from us both. Japanese has a similar three-way split.",
+      "notes": "Hor is there, near you. Basque has three words for here and there, by distance. They are hemen near me, hor near you, and han away from us both. Japanese has a similar three-way split.",
       "example": {
         "basque": "Hor dago.",
         "english": "It is there (near you)."
@@ -4044,7 +4044,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "poh-lee-SEE-ah",
-      "notes": "Police. The Basque Country's own regional police force is the Ertzaintza; town police are udaltzainak.",
+      "notes": "Polizia is police. The Basque Country's own regional police force is the Ertzaintza, and town police are udaltzainak.",
       "example": {
         "basque": "Non dago polizia?",
         "english": "Where are the police?"
@@ -4491,7 +4491,7 @@
       "cefr": "A2",
       "topic": "colors",
       "pronunciation": "ber-DESH-kah",
-      "notes": "Greenish or olive. The -xka suffix means somewhat/a bit, a diminutive used for approximate colors and sizes.",
+      "notes": "Berdexka is greenish or olive. The -xka suffix means somewhat or a bit, a diminutive used for approximate colors and sizes.",
       "example": {
         "basque": "Kolore berdexka du.",
         "english": "It has a greenish color."
@@ -7951,7 +7951,7 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "ah-sah-ROH-ah",
-      "notes": "November. Azaro is usually explained as hazi (seed) + aro (season), the sowing month; the word also means sowing season.",
+      "notes": "Azaroa is November. Azaro is usually explained as hazi, seed, plus aro, season, the sowing month. The word also means sowing season.",
       "example": {
         "basque": "Azaroan euri asko egiten du.",
         "english": "It rains a lot in November."
@@ -8094,7 +8094,7 @@
       "cefr": "B2",
       "topic": "culture",
       "pronunciation": "low-BOO-roo-ah (low rhymes with now)",
-      "notes": "The Basque cross: four curved arms turning around a center. Lau (four) + buru (heads). Carved on old houses and on gravestones across the Basque Country. Its original meaning is not known, and the four provinces and four elements are later explanations rather than documented ones.",
+      "notes": "The Basque cross, four curved arms turning around a center. It is lau, four, plus buru, heads. It is carved on old houses and on gravestones across the Basque Country. Its original meaning is not known, and the four provinces and four elements are later explanations rather than documented ones.",
       "example": {
         "basque": "Lauburua Euskal Herriko sinboloa da.",
         "english": "The lauburu is a symbol of the Basque Country."
@@ -8432,7 +8432,7 @@
       "cefr": "B1",
       "topic": "family",
       "pronunciation": "fah-MEE-lee-ah sah-BAH-lah",
-      "notes": "Extended family. Familia (family) + zabala (wide/broad).",
+      "notes": "Familia zabala is extended family. It is familia, family, plus zabala, wide or broad.",
       "example": {
         "basque": "Familia zabalarekin biltzen gara Gabonetan.",
         "english": "We gather with the extended family at Christmas."
@@ -8783,7 +8783,7 @@
       "cefr": "A1",
       "topic": "society",
       "pronunciation": "ow-sah-PEH-sah",
-      "notes": "Mayor. Auzo (neighborhood) + apez (priest). The word first meant an abbot or a senior council member. This is the usual term in the northern Basque Country; in the south alkatea is used.",
+      "notes": "Auzapeza is mayor. It is auzo, neighborhood, plus apez, priest. The word first meant an abbot or a senior council member. This is the usual term in the northern Basque Country, and in the south alkatea is used.",
       "example": {
         "basque": "Auzapeza hemen dago.",
         "english": "The mayor is here."
@@ -9173,7 +9173,7 @@
       "cefr": "B2",
       "topic": "food",
       "pronunciation": "ber-TAH-koh proh-DOOK-too-ah",
-      "notes": "Local product. Bertako (local/from here) + produktua (product).",
+      "notes": "Bertako produktua is local product. It is bertako, local or from here, plus produktua, product.",
       "example": {
         "basque": "Bertako produktuak erabiltzen ditugu beti.",
         "english": "We always use local products."
@@ -9550,7 +9550,7 @@
       "cefr": "B2",
       "topic": "body",
       "pronunciation": "eh-ree-EH-cheh-ah",
-      "notes": "Hospital. Eri (sick person) + etxea (house), literally sick-house. A native synonym of ospitalea, rare in everyday speech; the usual terms are ospitalea and osasun-zentroa.",
+      "notes": "Erietxea is hospital. It is eri, sick person, plus etxea, house, literally sick-house. It is a native synonym of ospitalea, rare in everyday speech. The usual terms are ospitalea and osasun-zentroa.",
       "example": {
         "basque": "Erietxean hitzordua hartu dut.",
         "english": "I have made an appointment at the hospital."
@@ -9563,7 +9563,7 @@
       "cefr": "B2",
       "topic": "family",
       "pronunciation": "EH-cheh on-DAH-reh-ah",
-      "notes": "Family homestead or ancestral property. Etxe (house) + ondarea (heritage/legacy). In Basque culture the family home has its own name and is passed down through generations. Surnames like Etxeberria, Etxebarria come from homestead names.",
+      "notes": "Etxe-ondarea is family homestead or ancestral property. It is etxe, house, plus ondarea, heritage or legacy. In Basque culture the family home has its own name and is passed down through generations. Surnames like Etxeberria and Etxebarria come from homestead names.",
       "example": {
         "basque": "Gure etxe-ondareak mendeetan iraun du.",
         "english": "Our family homestead has lasted for centuries."
@@ -9628,7 +9628,7 @@
       "cefr": "B1",
       "topic": "colors",
       "pronunciation": "OH-ree AR-ghee-ah (h is silent)",
-      "notes": "Light yellow or pale yellow. Hori (yellow) + argia (light/bright). Adding argia (light) or iluna (dark) to a color makes a new shade.",
+      "notes": "Hori argia is light yellow or pale yellow. It is hori, yellow, plus argia, light or bright. Adding argia, light, or iluna, dark, to a color makes a new shade.",
       "example": {
         "basque": "Hori argia gustuko dut.",
         "english": "I like light yellow."
@@ -9771,7 +9771,7 @@
       "cefr": "A2",
       "topic": "family",
       "pronunciation": "es-kon-TEE-deh-ah",
-      "notes": "Spouse. Ezkon (married) + kidea (companion). Gender-neutral term for husband or wife. More formal than senarra/emaztea. Used in official and legal contexts.",
+      "notes": "Ezkontidea is spouse. It is ezkon, married, plus kidea, companion. It is a gender-neutral term for husband or wife, more formal than senarra or emaztea. It is used in official and legal contexts.",
       "example": {
         "basque": "Nire ezkontidea medikua da.",
         "english": "My spouse is a doctor."
@@ -10720,7 +10720,7 @@
       "cefr": "B2",
       "topic": "time",
       "pronunciation": "ee-rah-GAH-neh-koh GEH-roh-ah",
-      "notes": "A compositional phrase: iragana (past) + geroa (future), the future as seen from the past, what was to come. It is built from its parts rather than a fixed term.",
+      "notes": "A compositional phrase of iragana, past, plus geroa, future. It is the future as seen from the past, what was to come. It is built from its parts rather than a fixed term.",
       "example": {
         "basque": "Iraganeko geroa ezin zuten aurreikusi.",
         "english": "They could not foresee what was to come."
@@ -10798,7 +10798,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "SOO-ek",
-      "notes": "Zuek is a rebuilt plural: once zu had shifted from plural to polite singular, Basque added the plural -ek to create a new you all. Its verbs get their own endings: zuek zarete (you all are), zuek zaudete.",
+      "notes": "Zuek is a rebuilt plural. Once zu had shifted from plural to polite singular, Basque added the plural -ek to create a new you all. Its verbs get their own endings, as in zuek zarete, you all are, and zuek zaudete.",
       "example": {
         "basque": "Zuek zarete.",
         "english": "You all are."
@@ -10811,7 +10811,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "OO-rah (h is silent)",
-      "notes": "Hura does double duty as he, she, or it and as the far demonstrative, because Basque has no separate third person pronoun. It is step three of a distance system keyed to the speakers: hau (near me), hori (near you), hura (away from both), like Spanish este, ese, aquel. Plural: haiek.",
+      "notes": "Hura does double duty as he, she, or it and as the far demonstrative, because Basque has no separate third person pronoun. It is step three of a distance system keyed to the speakers, with hau near me, hori near you, and hura away from both, like Spanish este, ese, aquel. The plural is haiek.",
       "example": {
         "basque": "Hura Miren da.",
         "english": "She is Miren."
@@ -10837,7 +10837,7 @@
       "cefr": "A1",
       "topic": "family",
       "pronunciation": "NEE-reh",
-      "notes": "Nire is my: nire ama is my mother. It goes before the noun and does not change for the plural: nire lagunak is my friends.",
+      "notes": "Nire is my, as in nire ama, my mother. It goes before the noun and does not change for the plural, as in nire lagunak, my friends.",
       "example": {
         "basque": "Nire izena Ane da.",
         "english": "My name is Ane."
@@ -10850,7 +10850,7 @@
       "cefr": "A1",
       "topic": "family",
       "pronunciation": "SOO-reh",
-      "notes": "Zure is your, for the zu you: zure izena is your name.",
+      "notes": "Zure is your, for the zu you, as in zure izena, your name.",
       "example": {
         "basque": "Zure aita hemen dago.",
         "english": "Your father is here."
@@ -10863,7 +10863,7 @@
       "cefr": "A1",
       "topic": "family",
       "pronunciation": "GOO-reh",
-      "notes": "Gure is our: gure familia is our family. Aita Gurea is the Our Father.",
+      "notes": "Gure is our, as in gure familia, our family. Aita Gurea is the Our Father.",
       "example": {
         "basque": "Hau gure ama da.",
         "english": "This is our mother."
@@ -10928,7 +10928,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "ARK (h is silent)",
-      "notes": "Hark is the doing form of hura, and like hura it covers he, she, and it alike. Hura nire ama da keeps the bare form; hark ura edan du takes the -k.",
+      "notes": "Hark is the doing form of hura, and like hura it covers he, she, and it alike. Hura nire ama da keeps the bare form, and hark ura edan du takes the -k.",
       "example": {
         "basque": "Hark ura edan du.",
         "english": "She has drunk the water."
@@ -10967,7 +10967,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "DOO-soo",
-      "notes": "Duzu is du plus -zu, the ending that stands for zu. Behind a participle it does the same job dut does: zuk kafea edan duzu, you have drunk the coffee.",
+      "notes": "Duzu is du plus -zu, the ending that stands for zu. Behind a participle it does the same job dut does, as in Zuk kafea edan duzu, \"You have drunk the coffee.\"",
       "example": {
         "basque": "Zuk ogia duzu.",
         "english": "You have the bread."
@@ -11203,7 +11203,7 @@
       "cefr": "B1",
       "topic": "greetings",
       "pronunciation": "SEN",
-      "notes": "Zen is the past of da, and it is the past form you will meet most, for the same reason da is. Keep it apart from zuen, which is the have-verb: the u is the difference.",
+      "notes": "Zen is the past of da, and it is the past form you will meet most, for the same reason da is. Keep it apart from zuen, which is the have-verb. The u is the difference.",
       "example": {
         "basque": "Nire aitona medikua zen.",
         "english": "My grandfather was a doctor."
@@ -11216,7 +11216,7 @@
       "cefr": "B1",
       "topic": "greetings",
       "pronunciation": "ghee-NEN",
-      "notes": "Ginen is the past of gara. The g of gu runs through all of these: gara, ginen, dugu, genuen.",
+      "notes": "Ginen is the past of gara. The g of gu runs through all of these, gara, ginen, dugu, and genuen.",
       "example": {
         "basque": "Lagunak ginen.",
         "english": "We were friends."
@@ -11229,7 +11229,7 @@
       "cefr": "B1",
       "topic": "greetings",
       "pronunciation": "NOO-en",
-      "notes": "Nuen is the past of dut and does the same two jobs: that I had something, and that I did something to something. Ogia jan nuen is I ate the bread.",
+      "notes": "Nuen is the past of dut and does the same two jobs. It says that I had something, and that I did something to something. Ogia jan nuen means \"I ate the bread.\"",
       "example": {
         "basque": "Ogia jan nuen.",
         "english": "I ate the bread."
@@ -11268,7 +11268,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "EE-sahn",
-      "notes": "Izan is one of the two Basque verbs for to be, the one for identity: who you are, where you are from, what you do. Its present forms are naiz, zara, da, gara, zarete and dira, and each stands on its own without a pronoun. The other to be is egon, which covers where you are and how you feel at this moment.",
+      "notes": "Izan is one of the two Basque verbs for to be, the one for identity, meaning who you are, where you are from, and what you do. Its present forms are naiz, zara, da, gara, zarete, and dira, and each stands on its own without a pronoun. The other to be is egon, which covers where you are and how you feel at this moment.",
       "example": {
         "basque": "Mikel naiz.",
         "english": "I am Mikel."
@@ -11281,7 +11281,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "NIGHS",
-      "notes": "Naiz is the form of izan for ni, I. The verb already carries the person, so naiz by itself is a complete I am and ni is added only for emphasis. Use it for what you are and where you are from: Bilbokoa naiz, I am from Bilbao. For how you feel right now, Basque switches to egon and nago.",
+      "notes": "Naiz is the form of izan for ni, I. The verb already carries the person, so naiz by itself is a complete I am and ni is added only for emphasis. Use it for what you are and where you are from, as in Bilbokoa naiz, \"I am from Bilbao.\" For how you feel right now, Basque switches to egon and nago.",
       "example": {
         "basque": "Ane naiz.",
         "english": "I am Ane."
@@ -11307,7 +11307,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "DAH",
-      "notes": "Da is the form of izan for hura, he, she, or it. It is one of the most common verb forms in Basque. It ends a great many sentences, because the verb goes last: hau ura da, this is water. Its egon counterpart is dago.",
+      "notes": "Da is the form of izan for hura, he, she, or it. It is one of the most common verb forms in Basque. It ends a great many sentences, because the verb goes last, as in Hau ura da, \"This is water.\" Its egon counterpart is dago.",
       "example": {
         "basque": "Hura Jon da.",
         "english": "He is Jon."
@@ -11385,7 +11385,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "DAH-goh",
-      "notes": "Dago is the form of egon for hura, he, she, or it. It is the form most learners meet first, inside non dago, where is it. It answers with a place: han dago, it is over there. Its izan counterpart is da.",
+      "notes": "Dago is the form of egon for hura, he, she, or it. It is the form most learners meet first, inside non dago, where is it. It answers with a place, as in Han dago, \"It is over there.\" Its izan counterpart is da.",
       "example": {
         "basque": "Mikel han dago.",
         "english": "Mikel is over there."
@@ -11515,7 +11515,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "AH-lah",
-      "notes": "Ala is the or of questions offering a real choice: Kafea ala tea? expects you to pick one. With edo the same question asks whether you want either one at all.",
+      "notes": "Ala is the or of questions offering a real choice. Kafea ala tea? expects you to pick one. With edo the same question asks whether you want either one at all.",
       "example": {
         "basque": "Bai ala ez?",
         "english": "Yes or no?"
@@ -11621,7 +11621,7 @@
       "topic": "family",
       "pronunciation": "OO-meh-ah",
       "mcOnly": true,
-      "notes": "Ume is the everyday colloquial word for kid; haurra is the more neutral word for a child or baby. The same root shows up in animal offspring words like katakume (kitten) and txakurkume (puppy).",
+      "notes": "Ume is the everyday colloquial word for kid, and haurra is the more neutral word for a child or baby. The same root shows up in animal offspring words like katakume, kitten, and txakurkume, puppy.",
       "example": {
         "basque": "Umea pozik dago.",
         "english": "The kid is happy."
@@ -11634,7 +11634,7 @@
       "cefr": "A2",
       "topic": "family",
       "pronunciation": "ah-dee-neh-KOH-ah",
-      "notes": "Built from adin (age) + -eko (of): literally the one of age. It is the respectful term used on signs and in services, gentler than zaharra (old); adinekoen egoitza is a retirement home.",
+      "notes": "Built from adin, age, plus -eko, of, so it is literally the one of age. It is the respectful term used on signs and in services, gentler than zaharra, old. Adinekoen egoitza is a retirement home.",
       "example": {
         "basque": "Adinekoa gurekin bizi da.",
         "english": "The elderly person lives with us."
@@ -11648,7 +11648,7 @@
       "topic": "family",
       "pronunciation": "per-TSOH-nah",
       "mcOnly": true,
-      "notes": "A Latin loanword (persona) and the everyday word for a person; it already ends in -a, so the article form stays Pertsona. For humankind in the abstract, Basque prefers gizakia (human being).",
+      "notes": "A Latin loanword, from persona, and the everyday word for a person. It already ends in -a, so the article form stays Pertsona. For humankind in the abstract, Basque prefers gizakia, human being.",
       "example": {
         "basque": "Pertsona ona zara.",
         "english": "You are a good person."
@@ -11661,7 +11661,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "ar-rah-TSAL-deh ON",
-      "notes": "The standard afternoon greeting, used from around midday until dark: egun on in the morning, arratsalde on in the afternoon, gabon at night. Arratsalde combines arrats (dusk, evening) and alde (part), the evening part of the day.",
+      "notes": "The standard afternoon greeting, used from around midday until dark. It is egun on in the morning, arratsalde on in the afternoon, and gabon at night. Arratsalde combines arrats, dusk or evening, and alde, part, the evening part of the day.",
       "example": {
         "basque": "Arratsalde on, Miren!",
         "english": "Good afternoon, Miren!"
@@ -11674,7 +11674,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "ahs-pahl-DEE-koh",
-      "notes": "Literally of long ago: aspaldi (a long time ago) + -ko (of). Said to someone you have not seen in ages, almost always as Kaixo, aspaldiko!",
+      "notes": "Literally of long ago, from aspaldi, a long time ago, plus -ko, of. Said to someone you have not seen in ages, almost always as Kaixo, aspaldiko!",
       "example": {
         "basque": "Kaixo, aspaldiko!",
         "english": "Hello, long time no see!"
@@ -11687,7 +11687,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "bee-AR AR-teh",
-      "notes": "Bihar (tomorrow) + arte (until): literally until tomorrow. The pattern works with any time word: gero arte (see you later), laster arte (see you soon).",
+      "notes": "Bihar, tomorrow, plus arte, until, so it is literally until tomorrow. The pattern works with any time word, as in gero arte, see you later, and laster arte, see you soon.",
       "example": {
         "basque": "Agur, bihar arte!",
         "english": "Goodbye, see you tomorrow!"
@@ -12077,7 +12077,7 @@
       "cefr": "A2",
       "topic": "city",
       "pronunciation": "ahn-tsoh-KEE-ah",
-      "notes": "Keep the pair apart: antzerkia is theater as an art form, antzokia the building where you watch it, and antzezlana is the play itself. The Arriaga antzokia in Bilbo and the Victoria Eugenia in Donostia are landmark theaters.",
+      "notes": "Keep the pair apart. Antzerkia is theater as an art form, antzokia is the building where you watch it, and antzezlana is the play itself. The Arriaga antzokia in Bilbo and the Victoria Eugenia in Donostia are landmark theaters.",
       "example": {
         "basque": "Gaur antzokira goaz.",
         "english": "We are going to the theater today."
@@ -12337,7 +12337,7 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "chee-meh-LEH-tah",
-      "notes": "Butterfly. In Iparralde (the French Basque Country) you may hear pinpilinpauxa; mitxeleta is another variant.",
+      "notes": "Tximeleta is butterfly. In Iparralde, the French Basque Country, you may hear pinpilinpauxa, and mitxeleta is another variant.",
       "example": {
         "basque": "Tximeleta lorean dago.",
         "english": "The butterfly is on the flower."
@@ -12376,7 +12376,7 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "BAH-leh-ah",
-      "notes": "Whale. Basque sailors were among the first commercial whalers in Europe, hunting from coastal watchtowers in the Middle Ages and reaching Newfoundland by the 1500s; the Red Bay station in Canada is now a UNESCO site. Several Basque coastal towns still show a balea on their coat of arms.",
+      "notes": "Balea is whale. Basque sailors were among the first commercial whalers in Europe, hunting from coastal watchtowers in the Middle Ages and reaching Newfoundland by the 1500s. The Red Bay station in Canada is now a UNESCO site. Several Basque coastal towns still show a balea on their coat of arms.",
       "example": {
         "basque": "Balea oso handia da.",
         "english": "The whale is very big."
@@ -12926,7 +12926,7 @@
       "cefr": "A2",
       "topic": "nature",
       "pronunciation": "ee-LYAR-ghee-ah",
-      "notes": "The etymology is debated: possibly hil (month) + argi (light), the light of the month, though some read it as the light of the dead, since hil also means to die. In Basque mythology the moon is Ilargi Amandrea, Grandmother Moon, daughter of Mother Earth. Ilazki is a dialect variant.",
+      "notes": "The etymology is debated. It is possibly hil, month, plus argi, light, the light of the month, though some read it as the light of the dead, since hil also means to die. In Basque mythology the moon is Ilargi Amandrea, Grandmother Moon, daughter of Mother Earth. Ilazki is a dialect variant.",
       "example": {
         "basque": "Ilargi betea dago gaur gauean.",
         "english": "There is a full moon tonight."
@@ -13018,7 +13018,7 @@
       "cefr": "A1",
       "topic": "city",
       "pronunciation": "mer-kah-TOO-ah",
-      "notes": "Merkatua: market. Merkataritza, trade or commerce, is built on the same root.",
+      "notes": "Merkatua is market. Merkataritza, trade or commerce, is built on the same root.",
       "example": {
         "basque": "Non dago merkatua?",
         "english": "Where is the market?"
@@ -13057,7 +13057,7 @@
       "cefr": "A1",
       "topic": "city",
       "pronunciation": "ah-rah-TEH-ghee-ah (h is silent)",
-      "notes": "Harategia: butcher shop. Haragi (meat) + -tegi (place for).",
+      "notes": "Harategia is butcher shop. It is haragi, meat, plus -tegi, place for.",
       "example": {
         "basque": "Harategia handia da.",
         "english": "The butcher shop is big."
@@ -13096,7 +13096,7 @@
       "cefr": "B1",
       "topic": "city",
       "pronunciation": "es-pah-LOY-ah",
-      "notes": "Espaloia: sidewalk, the raised part of the street for people on foot.",
+      "notes": "Espaloia is sidewalk, the raised part of the street for people on foot.",
       "example": {
         "basque": "Espaloirik gabeko kalea.",
         "english": "A street with no sidewalk."
@@ -13122,7 +13122,7 @@
       "cefr": "B1",
       "topic": "city",
       "pronunciation": "eh-tor-BEE-deh-ah",
-      "notes": "Etorbidea: avenue. Etorri (to come) + bide (way).",
+      "notes": "Etorbidea is avenue. It is etorri, to come, plus bide, way.",
       "example": {
         "basque": "Etorbidea luzea eta zabala da.",
         "english": "The avenue is long and wide."
@@ -13135,7 +13135,7 @@
       "cefr": "B1",
       "topic": "city",
       "pronunciation": "bee-deh-GOR-ree-ah",
-      "notes": "Bidegorria: bike path. Bide (way) + gorri (red), for the red surface they are paved with.",
+      "notes": "Bidegorria is bike path. It is bide, way, plus gorri, red, for the red surface they are paved with.",
       "example": {
         "basque": "Bidegorria hiriaz haratago luzatzeko asmoa dute.",
         "english": "They plan to extend the bike path beyond the city."
@@ -13148,7 +13148,7 @@
       "cefr": "B1",
       "topic": "city",
       "pronunciation": "oy-NES-koh-ah",
-      "notes": "Oinezkoa: a pedestrian, someone on foot. From oin, the foot.",
+      "notes": "Oinezkoa is a pedestrian, someone on foot. It comes from oin, the foot.",
       "example": {
         "basque": "Oinezkoentzako kaleak.",
         "english": "Streets for pedestrians."
@@ -13174,7 +13174,7 @@
       "cefr": "B1",
       "topic": "city",
       "pronunciation": "sah-BOR-rah",
-      "notes": "Zaborra: garbage or waste. Also used figuratively, as garbage is in English.",
+      "notes": "Zaborra is garbage or waste. It is also used figuratively, as garbage is in English.",
       "example": {
         "basque": "Etxeko zaborrak.",
         "english": "Household garbage."
@@ -13187,7 +13187,7 @@
       "cefr": "B1",
       "topic": "city",
       "pronunciation": "ee-ler-REE-ah (h is silent)",
-      "notes": "Hilerria: cemetery. Hil (dead) + herri (town): the town of the dead.",
+      "notes": "Hilerria is cemetery. It is hil, dead, plus herri, town, the town of the dead.",
       "example": {
         "basque": "Hiriak hilerri handi bat zirudien.",
         "english": "The city looked like one big cemetery."
@@ -13213,7 +13213,7 @@
       "cefr": "B1",
       "topic": "city",
       "pronunciation": "DOR-reh-ah",
-      "notes": "Dorrea: tower. Basque towns kept dorretxeak, fortified tower houses, through the clan wars.",
+      "notes": "Dorrea is tower. Basque towns kept dorretxeak, fortified tower houses, through the clan wars.",
       "example": {
         "basque": "Gazteluko dorre nagusian.",
         "english": "In the main tower of the castle."
@@ -13226,7 +13226,7 @@
       "cefr": "B2",
       "topic": "city",
       "pronunciation": "ee-ree-GHEEN-tsah (h is silent)",
-      "notes": "Hirigintza: urban planning. From hiri, the city.",
+      "notes": "Hirigintza is urban planning. It comes from hiri, the city.",
       "example": {
         "basque": "Udaleko Hirigintza Batzordea.",
         "english": "The council's Urban Planning Commission."
@@ -13239,7 +13239,7 @@
       "cefr": "B2",
       "topic": "city",
       "pronunciation": "ahs-pee-eh-ghee-TOO-rah",
-      "notes": "Azpiegitura: infrastructure, literally the structure underneath.",
+      "notes": "Azpiegitura is infrastructure, literally the structure underneath.",
       "example": {
         "basque": "Burdinbidea ezartzeko azpiegitura lanak.",
         "english": "Infrastructure works for laying the railway."
@@ -13252,7 +13252,7 @@
       "cefr": "B2",
       "topic": "city",
       "pronunciation": "eh-rye-KOON-tsah",
-      "notes": "Eraikuntza: construction. Eraikina, a building, comes from the same root.",
+      "notes": "Eraikuntza is construction. Eraikina, a building, comes from the same root.",
       "example": {
         "basque": "Eraikuntzan erabiltzen diren ekaiak.",
         "english": "The materials used in construction."
@@ -13265,7 +13265,7 @@
       "cefr": "B2",
       "topic": "city",
       "pronunciation": "mer-kah-tah-REE-tsah",
-      "notes": "Merkataritza: trade or commerce. Merkatua, the market, shares its root.",
+      "notes": "Merkataritza is trade or commerce. Merkatua, the market, shares its root.",
       "example": {
         "basque": "Hiritarrak merkataritzatik bizi ziren.",
         "english": "The townspeople lived from trade."
@@ -13278,7 +13278,7 @@
       "cefr": "B1",
       "topic": "city",
       "pronunciation": "oo-dah-LEH-cheh-ah",
-      "notes": "Udaletxea: town hall. Udal (town council) + etxe (house), the council's house.",
+      "notes": "Udaletxea is town hall. It is udal, town council, plus etxe, house, the council's house.",
       "example": {
         "basque": "Udaletxeko batzar aretoan.",
         "english": "In the assembly hall of the town hall."
@@ -13291,7 +13291,7 @@
       "cefr": "B1",
       "topic": "city",
       "pronunciation": "ee-kahs-TEH-cheh-ah",
-      "notes": "Ikastetxea: a school as a building or institution. Ikasi (to learn) + etxe (house). An ikastola is a school that teaches in Basque.",
+      "notes": "Ikastetxea is a school as a building or institution. It is ikasi, to learn, plus etxe, house. An ikastola is a school that teaches in Basque.",
       "example": {
         "basque": "Ikastetxeko zuzendari eta irakasleak.",
         "english": "The school's director and teachers."
@@ -13304,7 +13304,7 @@
       "cefr": "B1",
       "topic": "city",
       "pronunciation": "ah-SOH-kah",
-      "notes": "Azoka: a market. It is also a fair for particular goods, such as a record fair.",
+      "notes": "Azoka is a market. It is also a fair for particular goods, such as a record fair.",
       "example": {
         "basque": "Azoka eguna zen Gernikan.",
         "english": "It was market day in Gernika."
@@ -13317,7 +13317,7 @@
       "cefr": "B2",
       "topic": "city",
       "pronunciation": "ser-bee-tsoo-GOO-neh-ah",
-      "notes": "Zerbitzugunea: a service station, where cars fill up with fuel.",
+      "notes": "Zerbitzugunea is a service station, where cars fill up with fuel.",
       "example": {
         "basque": "Gasolina zerbitzugune gehienak itxi behar izan dituzte.",
         "english": "They have had to close most of the gas stations."
@@ -13330,7 +13330,7 @@
       "cefr": "B2",
       "topic": "city",
       "pronunciation": "soo-eel-tsai-LEH-ah",
-      "notes": "Suhiltzailea: firefighter. Su is fire, and the rest of the word is the one who kills it.",
+      "notes": "Suhiltzailea is firefighter. Su is fire, and the rest of the word is the one who kills it.",
       "example": {
         "basque": "Suhiltzaileei deitu.",
         "english": "To call the firefighters."
@@ -13343,7 +13343,7 @@
       "cefr": "B2",
       "topic": "city",
       "pronunciation": "oo-dahl-TSAIN-goh-ah",
-      "notes": "Udaltzaingoa: the municipal police, the town's own force. From udal, the town council.",
+      "notes": "Udaltzaingoa is the municipal police, the town's own force. It comes from udal, the town council.",
       "example": {
         "basque": "Donostiako Udaltzaingora deitu zuten erasoaren berri emateko.",
         "english": "They called the Donostia municipal police to report the attack."
@@ -13356,7 +13356,7 @@
       "cefr": "B1",
       "topic": "home",
       "pronunciation": "tay-LAH-too-ah",
-      "notes": "Teilatua: roof, properly a tiled one.",
+      "notes": "Teilatua is roof, properly a tiled one.",
       "example": {
         "basque": "Teilatu gainetik inguru guztiari begira egon nintzen.",
         "english": "I stood on the roof looking at everything around."
@@ -13382,7 +13382,7 @@
       "cefr": "B1",
       "topic": "home",
       "pronunciation": "es-kai-LEH-rah",
-      "notes": "Eskailera: stairs, and also a ladder.",
+      "notes": "Eskailera is stairs, and also a ladder.",
       "example": {
         "basque": "Eskaileretan behera jaitsi.",
         "english": "To go down the stairs."
@@ -13395,7 +13395,7 @@
       "cefr": "B1",
       "topic": "home",
       "pronunciation": "bahl-KOY-ah",
-      "notes": "Balkoia: balcony.",
+      "notes": "Balkoia is balcony.",
       "example": {
         "basque": "Udaletxeko balkoi nagusian.",
         "english": "On the main balcony of the town hall."
@@ -13408,7 +13408,7 @@
       "cefr": "B1",
       "topic": "home",
       "pronunciation": "loh-rah-TEH-ghee-ah",
-      "notes": "Lorategia: garden. Lore (flower) + -tegi (place for), the flower place.",
+      "notes": "Lorategia is garden. It is lore, flower, plus -tegi, place for, the flower place.",
       "example": {
         "basque": "Bilboko parke eta lorategiak.",
         "english": "The parks and gardens of Bilbao."
@@ -13421,7 +13421,7 @@
       "cefr": "B1",
       "topic": "home",
       "pronunciation": "ohs-kai-LOO-ah (h is silent)",
-      "notes": "Hozkailua: refrigerator. Hotz (cold) + gailu (device), the cold device.",
+      "notes": "Hozkailua is refrigerator. It is hotz, cold, plus gailu, device, the cold device.",
       "example": {
         "basque": "Hozkailuaren izozkailua.",
         "english": "The refrigerator's freezer."
@@ -13434,7 +13434,7 @@
       "cefr": "B1",
       "topic": "home",
       "pronunciation": "LAH-beh-ah",
-      "notes": "Labea: oven, and also a furnace. Labean egina means oven-baked.",
+      "notes": "Labea is oven, and also a furnace. Labean egina means oven-baked.",
       "example": {
         "basque": "Labetik atera berriak.",
         "english": "Fresh out of the oven."
@@ -13447,7 +13447,7 @@
       "cefr": "B1",
       "topic": "home",
       "pronunciation": "GHEEL-tsah",
-      "notes": "Giltza: key. The same word is a wrench, and in music a clef.",
+      "notes": "Giltza is key. The same word is a wrench, and in music a clef.",
       "example": {
         "basque": "Etxeko giltza.",
         "english": "The house key."
@@ -13460,7 +13460,7 @@
       "cefr": "B1",
       "topic": "home",
       "pronunciation": "DOO-chah",
-      "notes": "Dutxa: shower. Bainugela is the room it stands in.",
+      "notes": "Dutxa is shower. Bainugela is the room it stands in.",
       "example": {
         "basque": "Dutxa hotza hartu.",
         "english": "To take a cold shower."
@@ -13486,7 +13486,7 @@
       "cefr": "B2",
       "topic": "home",
       "pronunciation": "ee-goh-gai-LOO-ah",
-      "notes": "Igogailua: elevator. Igo (to go up) + gailu (device), the going-up device.",
+      "notes": "Igogailua is elevator. It is igo, to go up, plus gailu, device, the going-up device.",
       "example": {
         "basque": "Igogailua solairu guztietan gelditzen zen.",
         "english": "The elevator stopped at every floor."
@@ -13499,7 +13499,7 @@
       "cefr": "B2",
       "topic": "home",
       "pronunciation": "gahn-BAH-rah",
-      "notes": "Ganbara: attic or storage room, the space under the roof.",
+      "notes": "Ganbara is attic or storage room, the space under the roof.",
       "example": {
         "basque": "Etxeak hiru solairu ditu, sotoa eta ganbara alde batera utzita.",
         "english": "The house has three floors, not counting the cellar and the attic."
@@ -13512,7 +13512,7 @@
       "cefr": "B2",
       "topic": "home",
       "pronunciation": "gar-bee-gai-LOO-ah",
-      "notes": "Garbigailua: washing machine. Garbi (clean) + gailu (device). The same gailu ending builds hozkailua and igogailua.",
+      "notes": "Garbigailua is washing machine. It is garbi, clean, plus gailu, device. The same gailu ending builds hozkailua and igogailua.",
       "example": {
         "basque": "Garbigailuan erabiltzeko garbigarria.",
         "english": "Detergent for the washing machine."
@@ -13525,7 +13525,7 @@
       "cefr": "B2",
       "topic": "home",
       "pronunciation": "beh-roh-gai-LOO-ah",
-      "notes": "Berogailua: heater. Bero (hot) + gailu (device).",
+      "notes": "Berogailua is heater. It is bero, hot, plus gailu, device.",
       "example": {
         "basque": "Berogailua piztuta dago.",
         "english": "The heater is on."
@@ -13538,7 +13538,7 @@
       "cefr": "B2",
       "topic": "home",
       "pronunciation": "sar-RAI-lah",
-      "notes": "Sarraila: lock. The giltza goes in it.",
+      "notes": "Sarraila is lock. The giltza goes in it.",
       "example": {
         "basque": "Giltza sarrailan sartu.",
         "english": "To put the key in the lock."
@@ -13551,7 +13551,7 @@
       "cefr": "B2",
       "topic": "home",
       "pronunciation": "cheer-REE-nah",
-      "notes": "Txirrina: doorbell or bell.",
+      "notes": "Txirrina is doorbell or bell.",
       "example": {
         "basque": "Etxeko txirrina behin eta berriz entzuten da.",
         "english": "The doorbell rings again and again."
@@ -13577,7 +13577,7 @@
       "cefr": "B2",
       "topic": "home",
       "pronunciation": "bai-noo-ON-tsee-ah",
-      "notes": "Bainuontzia: bathtub. Bainu (bath) + ontzi (vessel), the bath vessel.",
+      "notes": "Bainuontzia is bathtub. It is bainu, bath, plus ontzi, vessel, the bath vessel.",
       "example": {
         "basque": "Bainugelan sartu eta bainuontziko txorrota ireki zuen.",
         "english": "He went into the bathroom and turned on the bathtub tap."
@@ -13590,7 +13590,7 @@
       "cefr": "B2",
       "topic": "home",
       "pronunciation": "ah-TAH-ree-ah",
-      "notes": "Ataria: the doorway or entrance hall of a building. It also means a threshold, and on the internet a portal.",
+      "notes": "Ataria is the doorway or entrance hall of a building. It also means a threshold, and on the internet a portal.",
       "example": {
         "basque": "Udaletxeko atarian bertan.",
         "english": "Right in the entrance of the town hall."
@@ -13603,7 +13603,7 @@
       "cefr": "B2",
       "topic": "home",
       "pronunciation": "chee-mee-NEE-ah",
-      "notes": "Tximinia: chimney. Over a baserri kitchen it carried the smoke of the open hearth.",
+      "notes": "Tximinia is chimney. Over a baserri kitchen it carried the smoke of the open hearth.",
       "example": {
         "basque": "Fabriketako tximinia luzeak.",
         "english": "The tall chimneys of the factories."
@@ -13616,7 +13616,7 @@
       "cefr": "A1",
       "topic": "animals",
       "pronunciation": "ER-leh-ah",
-      "notes": "Erlea: bee. Ezti means honey.",
+      "notes": "Erlea is bee. Ezti means honey.",
       "example": {
         "basque": "Erlea lorean dago.",
         "english": "The bee is on the flower."
@@ -13629,7 +13629,7 @@
       "cefr": "B1",
       "topic": "animals",
       "pronunciation": "ah-seh-REE-ah",
-      "notes": "Azeria: fox. Used as an adjective it means sly or astute, as in English.",
+      "notes": "Azeria is fox. Used as an adjective it means sly or astute, as in English.",
       "example": {
         "basque": "Sartu zen zango punten gainean, azeria oilategian bezala.",
         "english": "He came in on tiptoe, like a fox in the henhouse."
@@ -13642,7 +13642,7 @@
       "cefr": "B1",
       "topic": "animals",
       "pronunciation": "ER-bee-ah",
-      "notes": "Erbia: hare. Untxia is the rabbit, erbia the bigger, wilder one.",
+      "notes": "Erbia is hare. Untxia is the rabbit, and erbia is the bigger, wilder one.",
       "example": {
         "basque": "Erbia baino arinago.",
         "english": "Faster than a hare."
@@ -13655,7 +13655,7 @@
       "cefr": "B1",
       "topic": "animals",
       "pronunciation": "ON-tsah (h is silent)",
-      "notes": "Hontza: owl. It hunts at night, like the saguzarra.",
+      "notes": "Hontza is owl. It hunts at night, like the saguzarra.",
       "example": {
         "basque": "Hontzaren ulua aditu zenuen.",
         "english": "You heard the owl's hoot."
@@ -13681,7 +13681,7 @@
       "cefr": "B1",
       "topic": "animals",
       "pronunciation": "KAI-oh-ah",
-      "notes": "Kaioa: seagull.",
+      "notes": "Kaioa is seagull.",
       "example": {
         "basque": "Kaioen garrasiak.",
         "english": "The cries of the seagulls."
@@ -13707,7 +13707,7 @@
       "cefr": "B1",
       "topic": "animals",
       "pronunciation": "ar-TSAI-nah",
-      "notes": "Artzaina: shepherd. Basque shepherds took their latxa sheep to the high pastures each summer, and many emigrated to herd in the American West.",
+      "notes": "Artzaina is shepherd. Basque shepherds took their latxa sheep to the high pastures each summer, and many emigrated to herd in the American West.",
       "example": {
         "basque": "Artaldeak artzainari jarraitzen dio.",
         "english": "The flock follows the shepherd."
@@ -13720,7 +13720,7 @@
       "cefr": "B1",
       "topic": "animals",
       "pronunciation": "AH-bee-ah (h is silent)",
-      "notes": "Habia: a bird's nest.",
+      "notes": "Habia is a bird's nest.",
       "example": {
         "basque": "Udaberrian habia bila joaten ginen.",
         "english": "In spring we used to go looking for nests."
@@ -13733,7 +13733,7 @@
       "cefr": "B2",
       "topic": "animals",
       "pronunciation": "oo-gahs-TOO-nah",
-      "notes": "Ugaztuna: mammal. Izurdea and balea are ugaztunak too, not fish.",
+      "notes": "Ugaztuna is mammal. Izurdea and balea are ugaztunak too, not fish.",
       "example": {
         "basque": "Behiak eta zaldiak ugaztunak dira.",
         "english": "Cows and horses are mammals."
@@ -13746,7 +13746,7 @@
       "cefr": "B2",
       "topic": "animals",
       "pronunciation": "nar-ras-TEE-ah",
-      "notes": "Narrastia: reptile. Sugea and muskerra are narrastiak.",
+      "notes": "Narrastia is reptile. Sugea and muskerra are narrastiak.",
       "example": {
         "basque": "Sugeak narrastiak dira, eta orobat muskerrak.",
         "english": "Snakes are reptiles, and so are lizards."
@@ -13759,7 +13759,7 @@
       "cefr": "B2",
       "topic": "animals",
       "pronunciation": "ahn-fee-BEE-oh-ah",
-      "notes": "Anfibioa: amphibian. Igela and apoa are anfibioak.",
+      "notes": "Anfibioa is amphibian. Igela and apoa are anfibioak.",
       "example": {
         "basque": "Igela eta apoa anfibioak dira.",
         "english": "The frog and the toad are amphibians."
@@ -13785,7 +13785,7 @@
       "cefr": "B2",
       "topic": "animals",
       "pronunciation": "es-peh-SEE-eh-ah",
-      "notes": "Espeziea: species, in the sense biology uses.",
+      "notes": "Espeziea is species, in the sense biology uses.",
       "example": {
         "basque": "Mundu osoko anfibioen espezieen heren bat desagertzeko zorian da.",
         "english": "A third of the world's amphibian species are close to disappearing."
@@ -13798,7 +13798,7 @@
       "cefr": "B2",
       "topic": "animals",
       "pronunciation": "ah-rah-ghee-yah-LEH-ah (h is silent)",
-      "notes": "Haragijalea: carnivore. Haragi is meat.",
+      "notes": "Haragijalea is carnivore. Haragi is meat.",
       "example": {
         "basque": "Ugaztun haragijaleak.",
         "english": "Carnivorous mammals."
@@ -13824,7 +13824,7 @@
       "cefr": "B2",
       "topic": "animals",
       "pronunciation": "ah-bel-TSAIN-tsah",
-      "notes": "Abeltzaintza: livestock farming, the keeping of animals. It and nekazaritza, agriculture, are the two halves of the baserri economy.",
+      "notes": "Abeltzaintza is livestock farming, the keeping of animals. It and nekazaritza, agriculture, are the two halves of the baserri economy.",
       "example": {
         "basque": "Galiziako klima hezeak lur langintza eta abeltzaintza bereziak sortu ditu.",
         "english": "Galicia's damp climate has produced its own kind of farming and livestock raising."
@@ -13837,7 +13837,7 @@
       "cefr": "B2",
       "topic": "animals",
       "pronunciation": "ar-tahl-DEH-ah",
-      "notes": "Artaldea: a flock of sheep. Ardi (sheep) + talde (group).",
+      "notes": "Artaldea is a flock of sheep. It is ardi, sheep, plus talde, group.",
       "example": {
         "basque": "Artzaina bere artaldearekin.",
         "english": "The shepherd with his flock."
