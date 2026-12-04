@@ -3121,7 +3121,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "oo-LER-too",
-      "notes": "Ulertu = to understand. Ulertzen dut = I understand. Ulertu al duzu? = Did you understand? Ulertzeko erraza = easy to understand. Ulerterraz = comprehensible. Ulertezina = incomprehensible.",
+      "notes": "Ulertu is to understand. Ulertzen dut is \"I understand\", and ulertu al duzu? is \"Did you understand?\" Ulertzeko erraza is easy to understand, ulerterraz is comprehensible, and ulertezina is incomprehensible.",
       "example": {
         "basque": "Ulertzen duzu?",
         "english": "Do you understand?"
@@ -3147,7 +3147,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "lah-GOON-doo",
-      "notes": "Lagundu = to help or accompany. From lagun (friend, companion). Lagunduko dizut = I will help you.",
+      "notes": "Lagundu is to help or accompany, from lagun, a friend or companion. Lagunduko dizut is \"I will help you.\"",
       "example": {
         "basque": "Lagunduko dizut.",
         "english": "I will help you."
@@ -3212,7 +3212,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "pen-TSAH-too",
-      "notes": "Pentsatu = to think. Pentsamendu = thought/idea. Pentsalari = thinker/philosopher. Zer pentsatzen duzu? = What do you think?",
+      "notes": "Pentsatu is to think. Pentsamendu is a thought or idea, and pentsalari is a thinker or philosopher. Zer pentsatzen duzu? is \"What do you think?\"",
       "example": {
         "basque": "Zer pentsatzen duzu?",
         "english": "What do you think?"
@@ -3251,7 +3251,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "EH-man",
-      "notes": "Eman = to give. Eman iezadazu = give it to me. Eskua eman = to shake hands (give the hand). Adore eman = to encourage (give courage). Beldurra eman = to frighten (give fear).",
+      "notes": "Eman is to give. Eman iezadazu is \"Give it to me.\" Eskua eman is to shake hands, literally give the hand. Adore eman is to encourage, literally give courage, and beldurra eman is to frighten, literally give fear.",
       "example": {
         "basque": "Eman iezadazu.",
         "english": "Give it to me."
@@ -3264,7 +3264,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "AR-too (h is silent)",
-      "notes": "Hartu = to take or receive. Hartzaile = receiver. Harrera = reception/welcome. Hartu-eman = give and take.",
+      "notes": "Hartu is to take or receive. Hartzaile is a receiver, and harrera is a reception or welcome. Hartu-eman is give and take.",
       "example": {
         "basque": "Hartu ezazu.",
         "english": "Take it."
@@ -3277,7 +3277,7 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "eh-TOR-ree",
-      "notes": "Etorri = to come. Etorri naiz = I have come. Etorriko naiz = I will come. Etorri zara? = Have you come? / Did you come? Ongi etorri = welcome!",
+      "notes": "Etorri is to come. Etorri naiz is \"I have come\", and etorriko naiz is \"I will come.\" Etorri zara? is \"Have you come?\" or \"Did you come?\" Ongi etorri is \"Welcome!\"",
       "example": {
         "basque": "Noiz etorriko zara?",
         "english": "When will you come?"
@@ -3290,7 +3290,7 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "YOH-ahn",
-      "notes": "Joan = to go. Nora joaten zara? = Where do you go? Joango naiz = I will go. Joan-etorri = round trip (go-come).",
+      "notes": "Joan is to go. Nora joaten zara? is \"Where do you go?\" Joango naiz is \"I will go.\" Joan-etorri is a round trip, literally go-come.",
       "example": {
         "basque": "Joango naiz.",
         "english": "I will go."
@@ -3355,7 +3355,7 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "ee-KOO-see",
-      "notes": "Ikusi = to see. Ikusle = spectator/viewer. Ikusgarria = spectacular (worth seeing). Ikusiko dugu = we will see. Ikusi arte = see you later!",
+      "notes": "Ikusi is to see. Ikusle is a spectator or viewer, and ikusgarria is spectacular, literally worth seeing. Ikusiko dugu is \"We will see.\" Ikusi arte is \"See you later!\"",
       "example": {
         "basque": "Ikusiko dugu.",
         "english": "We will see."
@@ -3368,7 +3368,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "EH-san",
-      "notes": "Esan vs mintzatu: esan = to say something specific (esan dit = he told me), mintzatu = to speak in general.",
+      "notes": "Esan and mintzatu differ. Esan is to say something specific, as in esan dit, \"He told me.\" Mintzatu is to speak in general.",
       "example": {
         "basque": "Zer esan nahi duzu?",
         "english": "What do you want to say?"
@@ -3381,7 +3381,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "YAH-keen",
-      "notes": "Jakin = to know. Jakintsu = wise/knowledgeable. Jakinduria = wisdom/knowledge. Ez dakit = I do not know. Jakinarazi = to inform/notify.",
+      "notes": "Jakin is to know. Jakintsu is wise or knowledgeable, and jakinduria is wisdom or knowledge. Ez dakit is \"I do not know.\" Jakinarazi is to inform or notify.",
       "example": {
         "basque": "Ez dakit.",
         "english": "I do not know."
@@ -3420,7 +3420,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "BEH-ar",
-      "notes": "Behar = need/must. Behar dut = I need/I must. Zer behar duzu? = What do you need? Beharrezkoa = necessary.",
+      "notes": "Behar is need or must. Behar dut is \"I need\" or \"I must\", and zer behar duzu? is \"What do you need?\" Beharrezkoa is necessary.",
       "example": {
         "basque": "Berandutu da, joan behar dut.",
         "english": "It is late, I must go."
@@ -3706,7 +3706,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "EH-gheen",
-      "notes": "Egin = to do or make. It builds many verbs out of nouns. Lan egin = to work. Hitz egin = to speak. Barre egin = to laugh. Negar egin = to cry. Egin dezagun = let's do it!",
+      "notes": "Egin is to do or make. It builds many verbs out of nouns. Lan egin is to work, hitz egin is to speak, barre egin is to laugh, and negar egin is to cry. Egin dezagun is \"Let's do it!\"",
       "example": {
         "basque": "Zer egiten duzu?",
         "english": "What do you do?"
@@ -3719,7 +3719,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "GAH-beh",
-      "notes": "Gabe = without, and it comes after the word it takes away: zu gabe = without you, lan gabe = out of work. It builds adjectives too, so ezkongabea is unmarried and koloregabea colorless. Gabezia = a lack of something.",
+      "notes": "Gabe is without, and it comes after the word it takes away. Zu gabe is without you, and lan gabe is out of work. It builds adjectives too, so ezkongabea is unmarried and koloregabea is colorless. Gabezia is a lack of something.",
       "example": {
         "basque": "Kafea esnerik gabe nahi dut.",
         "english": "I want the coffee without milk."
@@ -3862,7 +3862,7 @@
       "cefr": "A2",
       "topic": "time",
       "pronunciation": "BEH-tee",
-      "notes": "Beti = always. Betirako = forever. Betiko = eternal/permanent. Beti bezala = as always.",
+      "notes": "Beti is always. Betirako is forever, and betiko is eternal or permanent. Beti bezala is as always.",
       "example": {
         "basque": "Beti pozik dago.",
         "english": "He is always happy."
@@ -3875,7 +3875,7 @@
       "cefr": "A2",
       "topic": "time",
       "pronunciation": "ee-NOYS",
-      "notes": "Inoiz = ever (questions/conditionals) or never (with ez). Inoiz joan zara? = Have you ever gone? Inoiz ez = never. Also used before superlatives: inoiz egin den film onena = the best film ever made. Do not confuse with sekula (never, emphatic).",
+      "notes": "Inoiz is ever in questions and conditionals, and never with ez. Inoiz joan zara? is \"Have you ever gone?\" Inoiz ez is never. It is also used before superlatives, as in inoiz egin den film onena, the best film ever made. Do not confuse it with sekula, an emphatic never.",
       "example": {
         "basque": "Inoiz joan zara Bilbora?",
         "english": "Have you ever been to Bilbao?"
@@ -3888,7 +3888,7 @@
       "cefr": "A2",
       "topic": "time",
       "pronunciation": "seh-KOO-lah",
-      "notes": "Sekula = never (emphatic). Sekula ez dut ikusi = I have never ever seen it. More emphatic than inoiz ez. From Latin saecula (ages/forever).",
+      "notes": "Sekula is never, with emphasis. Sekula ez dut ikusi is \"I have never ever seen it.\" It is more emphatic than inoiz ez. It comes from Latin saecula, ages or forever.",
       "example": {
         "basque": "Sekula ez dut ikusi.",
         "english": "I have never seen it."
@@ -4135,7 +4135,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "OH-gay-tah ah-MAR (h is silent)",
-      "notes": "Hogei (20) + ta (and) + hamar (10) = 30. The tens are built on twenties.",
+      "notes": "Hogeita hamar is hogei, twenty, plus ta, and, plus hamar, ten. The tens are built on twenties.",
       "example": {
         "basque": "Hogeita hamar urte.",
         "english": "Thirty years."
@@ -4161,7 +4161,7 @@
       "cefr": "A2",
       "topic": "time",
       "pronunciation": "OR-doo bah-TEH-an",
-      "notes": "At one o'clock. Ordu bietan = at two o'clock. Zer ordu da? = What time is it? Ordu erdi = half an hour; half past uses eta erdiak. Ordua hartu = to make an appointment (hitzordua = appointment). Ordutegia = schedule.",
+      "notes": "Ordu batean is at one o'clock, and ordu bietan is at two o'clock. Zer ordu da? is \"What time is it?\" Ordu erdi is half an hour, and half past uses eta erdiak. Ordua hartu is to make an appointment, and hitzordua is an appointment. Ordutegia is a schedule.",
       "example": {
         "basque": "Ordu batean elkartuko gara.",
         "english": "We will meet at one o'clock."
@@ -4595,7 +4595,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "ber-ROH-gay-tah ah-MAR",
-      "notes": "50 = two-twenties + ten. Berrogei = 40 (two twenties) + ta (and) + hamar (10) = 50. The vigesimal system: 20, 40, 60, 80 are the key round numbers in Basque.",
+      "notes": "Berrogeita hamar is two twenties and ten. It joins berrogei, 40 or two twenties, ta, and, and hamar, 10. In the vigesimal system, 20, 40, 60, and 80 are the key round numbers in Basque.",
       "example": {
         "basque": "Berrogeita hamar euro balio du.",
         "english": "It costs fifty euros."
@@ -4608,7 +4608,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "ee-roo-ROH-gay (h is silent)",
-      "notes": "60 = three twenties (hiru=3 + hogei=20). The vigesimal system: laurogei=80 (four twenties). French keeps traces of the same system: quatre-vingts (80) = four twenties, quatre-vingt-dix (90) = four twenties and ten.",
+      "notes": "Hirurogei is three twenties, from hiru, three, and hogei, twenty. In the same vigesimal system, laurogei is 80, four twenties. French keeps traces of the system, with quatre-vingts (80), four twenties, and quatre-vingt-dix (90), four twenties and ten.",
       "example": {
         "basque": "Ordu batek hirurogei minutu ditu.",
         "english": "An hour has sixty minutes."
@@ -4621,7 +4621,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "low-ROH-gay-tah ah-MAR (low rhymes with now)",
-      "notes": "90 = four-twenties + ten. Laurogei=80, laurogeita hamar=90. The complete round numbers: hogei=20, berrogei=40, hirurogei=60, laurogei=80, ehun=100.",
+      "notes": "Laurogeita hamar is four twenties and ten. Laurogei is 80, and laurogeita hamar is 90. The complete round numbers are hogei (20), berrogei (40), hirurogei (60), laurogei (80), and ehun (100).",
       "example": {
         "basque": "Laurogeita hamar urte ditu.",
         "english": "She is ninety years old."
@@ -5194,7 +5194,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "ah-mah-EE-roo (h is silent)",
-      "notes": "Hamar (10) + hiru (3) = 13. The teen numbers follow this pattern: hamabi=12, hamahiru=13, hamalau=14, hamabost=15, hamasei=16, hamazazpi=17. Three are irregular: 11 (hamaika), 18 (hemezortzi) and 19 (hemeretzi).",
+      "notes": "Hamahiru is hamar, ten, plus hiru, three. The teens follow this pattern, so hamabi is 12, hamahiru is 13, hamalau is 14, hamabost is 15, hamasei is 16, and hamazazpi is 17. Three are irregular, 11 (hamaika), 18 (hemezortzi), and 19 (hemeretzi).",
       "example": {
         "basque": "Hamahiru urte ditu.",
         "english": "He is thirteen years old."
@@ -5207,7 +5207,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "ah-mah-LOW (rhymes with now; h is silent)",
-      "notes": "Hamar (10) + lau (4) = 14. Once you know the single digits and hamar, most Basque teen numbers follow the pattern: hamar + digit.",
+      "notes": "Hamalau is hamar, ten, plus lau, four. Once you know the single digits and hamar, most Basque teens follow the pattern of hamar plus a digit.",
       "example": {
         "basque": "Hamalau egun barru.",
         "english": "In fourteen days."
@@ -5233,7 +5233,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "ee-roo-ROH-gay-tah ah-MAR (h is silent)",
-      "notes": "70 = three-twenties + ten. Hirurogei (60) + ta (and) + hamar (10) = 70. The round numbers of the Basque base-twenty system: 20, 40, 60, 80, 100.",
+      "notes": "Hirurogeita hamar is three twenties and ten. It joins hirurogei, 60, ta, and, and hamar, 10. The round numbers of the Basque base-twenty system are 20, 40, 60, 80, and 100.",
       "example": {
         "basque": "Hirurogeita hamar euro.",
         "english": "Seventy euros."
@@ -5246,7 +5246,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "low-ROH-gay (low rhymes with now)",
-      "notes": "80 = four twenties (lau=4 + hogei=20). Compare: French quatre-vingts = 80.",
+      "notes": "Laurogei is four twenties, from lau, four, and hogei, twenty. Compare French quatre-vingts for 80.",
       "example": {
         "basque": "Laurogei kilogramo.",
         "english": "Eighty kilograms."
@@ -5259,7 +5259,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "ah-mah-SAY (h is silent)",
-      "notes": "Hamar (10) + sei (6) = 16. The teen series: hamabi=12, hamahiru=13, hamalau=14, hamabost=15, hamasei=16.",
+      "notes": "Hamasei is hamar, ten, plus sei, six. The teen series runs hamabi (12), hamahiru (13), hamalau (14), hamabost (15), and hamasei (16).",
       "example": {
         "basque": "Hamasei urte ditu.",
         "english": "She is sixteen years old."
@@ -5272,7 +5272,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "ah-mah-SAS-pee (h is silent)",
-      "notes": "Hamar (10) + zazpi (7) = 17. Both z sounds are pronounced like a crisp s.",
+      "notes": "Hamazazpi is hamar, ten, plus zazpi, seven. Both z sounds are pronounced like a crisp s.",
       "example": {
         "basque": "Hamazazpi egun barru.",
         "english": "In seventeen days."
@@ -6273,7 +6273,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "OH-ree dah (h is silent)",
-      "notes": "Hori da! = That's it! / Exactly! / That's right! Also: Hori bai! = Now that's something! Hori ez = That's not it.",
+      "notes": "Hori da! is \"That's it!\", \"Exactly!\", or \"That's right!\" Hori bai! is \"Now that's something!\" Hori ez is \"That's not it.\"",
       "example": {
         "basque": "Hori da, oso ondo!",
         "english": "That's it, very good!"
@@ -6390,7 +6390,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "ER-dee-ah",
-      "notes": "Erdia = half. Erdi = half (root). Ordu erdia = half an hour. Erdiak = half past (telling time). Erdibitu = to halve. Erditik = from the middle.",
+      "notes": "Erdia is half, and erdi is the root. Ordu erdia is half an hour, and erdiak is half past in telling time. Erdibitu is to halve, and erditik is from the middle.",
       "example": {
         "basque": "Ordu erdia pasa da.",
         "english": "Half an hour has passed."
@@ -6897,7 +6897,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "ah-KAH-tsah",
-      "notes": "Akatsa = mistake or error. Akats = fault/flaw (root). Akatsik gabe = without errors. Akatsetatik ikasi = to learn from mistakes.",
+      "notes": "Akatsa is a mistake or error, and akats is the root, a fault or flaw. Akatsik gabe is without errors. Akatsetatik ikasi is to learn from mistakes.",
       "example": {
         "basque": "Akats bat egin dut.",
         "english": "I made a mistake."
@@ -7326,7 +7326,7 @@
       "cefr": "A2",
       "topic": "time",
       "pronunciation": "eh-reh-neh-GOON (h is silent)",
-      "notes": "Herenegun = the day before yesterday. Atzo = yesterday, herenegun = two days ago. Herenegungoa = of the day before yesterday. Other single words for relative days: etzi (day after tomorrow), etzidamu (three days from now).",
+      "notes": "Herenegun is the day before yesterday. Atzo is yesterday, and herenegun is two days ago. Herenegungoa is of the day before yesterday. Other single words for relative days are etzi, the day after tomorrow, and etzidamu, three days from now.",
       "example": {
         "basque": "Herenegun ikusi nuen.",
         "english": "I saw it the day before yesterday."
@@ -7613,7 +7613,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "beer-REE-tan (rolled rr)",
-      "notes": "Birritan = twice or two times. Hirugarrenez = for the third time. Behin = once. Behin eta berriz = once and again = repeatedly. Birritan pentsatu = to think twice.",
+      "notes": "Birritan is twice or two times. Behin is once, and hirugarrenez is for the third time. Behin eta berriz is once and again, meaning repeatedly. Birritan pentsatu is to think twice.",
       "example": {
         "basque": "Birritan esan dizut.",
         "english": "I told you twice."
@@ -7756,7 +7756,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "es NAH-goh see-OOR",
-      "notes": "Ez nago ziur = I am not sure. Ziur = sure/certain. Ni ere ez nago ziur = I am not sure either. Agian = perhaps (related expression). Seguruenik = probably. Ziurtasuna = certainty.",
+      "notes": "Ez nago ziur is \"I am not sure.\" Ziur is sure or certain, and ziurtasuna is certainty. Ni ere ez nago ziur is \"I am not sure either.\" Two related words are agian, perhaps, and seguruenik, probably.",
       "example": {
         "basque": "Ez nago ziur erantzunaz.",
         "english": "I am not sure about the answer."
@@ -9875,7 +9875,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "bah-too-KEH-tah",
-      "notes": "Addition in mathematics. Batu (to add/join) + -keta. Batuketa egin = to do addition. Ken = minus; kenketa = subtraction. Biderketa = multiplication. Zatiketa = division.",
+      "notes": "Batuketa is addition in mathematics. It joins batu, to add or join, and -keta. Batuketa egin is to do addition. Ken is minus, and kenketa is subtraction. Biderketa is multiplication, and zatiketa is division.",
       "example": {
         "basque": "Batuketa sinplea da matematikan.",
         "english": "Addition is simple in mathematics."
@@ -10226,7 +10226,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "bee-der-KEH-tah",
-      "notes": "Multiplication. Bider = times/multiplied by. Biderketa taula = multiplication table. Bi bider hiru sei da = two times three is six.",
+      "notes": "Biderketa is multiplication. Bider is times or multiplied by. Biderketa taula is a multiplication table. Bi bider hiru sei da is \"Two times three is six.\"",
       "example": {
         "basque": "Biderketa taula ikasi behar duzu.",
         "english": "You need to learn the multiplication table."
@@ -10239,7 +10239,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "sah-tee-KEH-tah",
-      "notes": "Division. Zati = part, and the word for divided by. Zatiketa egin = to do division. Hamar zati bi bost da = ten divided by two is five. Zatikia = fraction.",
+      "notes": "Zatiketa is division. Zati is part, and it is also the word for divided by. Zatiketa egin is to do division. Hamar zati bi bost da is \"Ten divided by two is five.\" Zatikia is a fraction.",
       "example": {
         "basque": "Zatiketa matematikako oinarria da.",
         "english": "Division is a foundation of mathematics."
@@ -11999,7 +11999,7 @@
       "cefr": "A2",
       "topic": "city",
       "pronunciation": "eh-rye-KEE-nah",
-      "notes": "From eraiki (to build), itself the causative of jaiki (to rise), so an eraikin is literally something made to rise. Eraikin berria = new building.",
+      "notes": "Eraikina comes from eraiki, to build, itself the causative of jaiki, to rise, so an eraikin is literally something made to rise. Eraikin berria is a new building.",
       "example": {
         "basque": "Eraikin hori oso altua da.",
         "english": "That building is very tall."
