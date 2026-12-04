@@ -1609,7 +1609,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "SER BER-ree",
-      "notes": "Zer berri? = What is new? Berri = news/new. The same word means both. Berria = the news/something new.",
+      "notes": "Zer berri? is \"What is new?\" Berri is news and also new, and the same word means both. Berria is the news or something new.",
       "example": {
         "basque": "Zer berri? Dena ondo?",
         "english": "What is new? All good?"
@@ -1622,7 +1622,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "MEE-lah ES-ker",
-      "notes": "Mila esker = a thousand thanks. Mila = thousand. A common alternative to eskerrik asko.",
+      "notes": "Mila esker is a thousand thanks. Mila is thousand. It is a common alternative to eskerrik asko.",
       "example": {
         "basque": "Mila esker zure laguntzagatik.",
         "english": "Many thanks for your help."
@@ -2104,7 +2104,7 @@
       "cefr": "A2",
       "topic": "family",
       "pronunciation": "seh-NAR-rah",
-      "notes": "Senarra = husband. Senar = husband (root). Senar-emazteak = husband and wife (a married couple).",
+      "notes": "Senarra is a husband, and senar is the root. Senar-emazteak is husband and wife, a married couple.",
       "example": {
         "basque": "Senarra etxean dago.",
         "english": "The husband is at home."
@@ -2117,7 +2117,7 @@
       "cefr": "A2",
       "topic": "family",
       "pronunciation": "eh-mas-TEH-ah",
-      "notes": "Emaztea = wife. Emazte = wife (root). Emaztearen = wife's. Modern Basque also uses bikotekidea (partner) more neutrally.",
+      "notes": "Emaztea is a wife, and emazte is the root. Emaztearen is wife's. Modern Basque also uses bikotekidea, partner, more neutrally.",
       "example": {
         "basque": "Emaztea langilea da.",
         "english": "The wife is hardworking."
@@ -3654,7 +3654,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "ser-GAH-teek",
-      "notes": "Zergatik = why. Zergati = reason (root). Zergatik ez? = Why not?",
+      "notes": "Zergatik is why. Zergati, reason, is the root. Zergatik ez? is \"Why not?\"",
       "example": {
         "basque": "Zergatik etorri zara?",
         "english": "Why did you come?"
@@ -4148,7 +4148,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "leh-EH-nah",
-      "notes": "Lehena = first. Bigarrena = second. Hirugarrena = third. Ordinals use -garren suffix after 1st.",
+      "notes": "Lehena is first. Bigarrena is second, and hirugarrena is third. After first, ordinals use the suffix -garren.",
       "example": {
         "basque": "Lehena naiz.",
         "english": "I am first."
@@ -4634,7 +4634,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "bee-GAR-reh-nah",
-      "notes": "Second (ordinal). The -garren suffix makes ordinals: bigarrena=2nd, hirugarrena=3rd, laugarrena=4th. Exception: lehena (not batgarrena) for first. Bigarren postua = second place.",
+      "notes": "Bigarrena is second, the ordinal. The suffix -garren makes ordinals, so bigarrena is 2nd, hirugarrena is 3rd, and laugarrena is 4th. The exception is first, which is lehena, not batgarrena. Bigarren postua is second place.",
       "example": {
         "basque": "Bigarrena naiz.",
         "english": "I am second."
@@ -4673,7 +4673,7 @@
       "cefr": "A2",
       "topic": "family",
       "pronunciation": "leh-en-GOO-soo-ah",
-      "notes": "Lehengusua = male cousin. Lehen = first. The female cousin is lehengusina.",
+      "notes": "Lehengusua is a male cousin. Lehen is first. The female cousin is lehengusina.",
       "example": {
         "basque": "Nire lehengusua Bilbon bizi da.",
         "english": "My cousin lives in Bilbao."
@@ -4686,7 +4686,7 @@
       "cefr": "A2",
       "topic": "family",
       "pronunciation": "leh-en-goo-SEE-nah",
-      "notes": "Lehengusina = female cousin. The male cousin is lehengusua. One of the few Basque words with a distinct masculine and feminine form, like errege/erregina (king/queen).",
+      "notes": "Lehengusina is a female cousin, and the male cousin is lehengusua. It is one of the few Basque words with a distinct masculine and feminine form, like errege and erregina, king and queen.",
       "example": {
         "basque": "Nire lehengusina Donostian bizi da.",
         "english": "My cousin lives in Donostia."
@@ -4699,7 +4699,7 @@
       "cefr": "A2",
       "topic": "family",
       "pronunciation": "seh-nee-TAR-teh-ah",
-      "notes": "Relatives or extended family. Senide = relative/sibling. Senitartekoak = family members.",
+      "notes": "Senitartea is relatives or extended family. Senide is a relative or sibling. Senitartekoak is family members.",
       "example": {
         "basque": "Senitartea bildu da gaur.",
         "english": "The family has gathered today."
@@ -4751,7 +4751,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "ah-GHEE-an",
-      "notes": "Maybe or perhaps. Agian etorriko naiz = maybe I will come. Beharbada is another word for maybe.",
+      "notes": "Agian is maybe or perhaps. Agian etorriko naiz is \"Maybe I will come.\" Beharbada is another word for maybe.",
       "example": {
         "basque": "Agian bihar eguraldi ona izango da.",
         "english": "Maybe tomorrow the weather will be good."
@@ -4764,7 +4764,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "soh-ree-OH-nak",
-      "notes": "Congratulations or happy birthday! Zorion = happiness, from zori (fortune) + on (good), literally good fortune. Zorioneko = lucky/happy. Zorionez = luckily/fortunately.",
+      "notes": "Zorionak is congratulations, or happy birthday. Zorion is happiness, from zori, fortune, plus on, good, so it is literally good fortune. Zorioneko is lucky or happy, and zorionez is luckily or fortunately.",
       "example": {
         "basque": "Zorionak zure urtebetetzeagatik!",
         "english": "Happy birthday!"
@@ -5038,7 +5038,7 @@
       "cefr": "A2",
       "topic": "work",
       "pronunciation": "lan-KEE-deh-ah",
-      "notes": "Colleague or coworker. Lan = work + kidea = companion. Lankide ona = good colleague. Lankidetza = cooperation. Lantaldea = team.",
+      "notes": "Lankidea is a colleague or coworker. It joins lan, work, and kidea, companion. Lankide ona is a good colleague. Lankidetza is cooperation, and lantaldea is a team.",
       "example": {
         "basque": "Nire lankideak oso onak dira.",
         "english": "My colleagues are very good."
@@ -5597,7 +5597,7 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "AR-tsah (h is silent)",
-      "notes": "Bear. Hartz = bear (root). Brown bears (hartz arrea) still live in the Pyrenees. Hartzak = bears (plural).",
+      "notes": "Hartza is a bear, and hartz is the root. Hartzak is the plural. Brown bears, hartz arrea, still live in the Pyrenees.",
       "example": {
         "basque": "Hartza Pirinioetan bizi da.",
         "english": "The bear lives in the Pyrenees."
@@ -5610,7 +5610,7 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "sah-goo-SAR-rah",
-      "notes": "Bat. Sagu = mouse + zahar = old: old mouse. Saguzarrak = bats (plural). Saguzarrek intsektuak jaten dituzte = bats eat insects.",
+      "notes": "Saguzarra is a bat. It joins sagu, mouse, and zahar, old, so it is literally old mouse. Saguzarrak is the plural. Saguzarrek intsektuak jaten dituzte is \"Bats eat insects.\"",
       "example": {
         "basque": "Saguzarrek gauez hegan egiten dute.",
         "english": "Bats fly at night."
@@ -5623,7 +5623,7 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "ee-GEH-lah",
-      "notes": "Frog. Igel = frog (root). Igelak = frogs (plural).",
+      "notes": "Igela is a frog, and igel is the root. Igelak is the plural.",
       "example": {
         "basque": "Igela ibaiaren ondoan dago.",
         "english": "The frog is near the river."
@@ -6364,7 +6364,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "low-GAR-reh-nah (low rhymes with now)",
-      "notes": "Fourth (ordinal). Lau (4) + -garren + -a. Laugarren aldia = the fourth time. Ordinals in Basque: lehena=1st, bigarrena=2nd, hirugarrena=3rd, laugarrena=4th, bosgarrena=5th.",
+      "notes": "Laugarrena is fourth, the ordinal. It joins lau, four, -garren, and -a. Laugarren aldia is the fourth time. The ordinals run lehena (1st), bigarrena (2nd), hirugarrena (3rd), laugarrena (4th), and bosgarrena (5th).",
       "example": {
         "basque": "Laugarrena naiz.",
         "english": "I am fourth."
@@ -6377,7 +6377,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "bos-GAR-reh-nah",
-      "notes": "Fifth (ordinal). Bost (5) + -garren + -a. Bosgarren solairua = the fifth floor. The -garren suffix makes any Basque number into an ordinal. Exception: lehena (not batgarrena) for first.",
+      "notes": "Bosgarrena is fifth, the ordinal. It joins bost, five, -garren, and -a. Bosgarren solairua is the fifth floor. The suffix -garren makes any Basque number into an ordinal. The exception is first, which is lehena, not batgarrena.",
       "example": {
         "basque": "Bosgarren solairuan bizi naiz.",
         "english": "I live on the fifth floor."
@@ -6793,7 +6793,7 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "SOO-geh-ah",
-      "notes": "Sugea = snake. Suge = snake (root). Sugegorria = viper (literally red snake). Herensuge is the serpent-dragon of Basque legend, and Sugaar a serpent deity.",
+      "notes": "Sugea is a snake, and suge is the root. Sugegorria is a viper, literally red snake. Herensuge is the serpent-dragon of Basque legend, and Sugaar is a serpent deity.",
       "example": {
         "basque": "Sugea ikusten dut.",
         "english": "I see a snake."
@@ -6871,7 +6871,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "gal-DEH-rah",
-      "notes": "Galdera = question (noun). Galdetu = to ask (verb). Galdegin = to ask (another verb). Galdera bat dut = I have a question. Galderak egin = to ask questions. Galdetegi = questionnaire.",
+      "notes": "Galdera is a question, the noun. Galdetu is to ask, and galdegin is another verb for to ask. Galdera bat dut is \"I have a question.\" Galderak egin is to ask questions. Galdetegi is a questionnaire.",
       "example": {
         "basque": "Galdera bat dut.",
         "english": "I have a question."
@@ -6884,7 +6884,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "eh-RAN-tsoo-nah",
-      "notes": "Erantzuna = answer or response (noun). Erantzun = to answer (verb). Erantzulea = respondent. Erantzuna eman = to give an answer. Erantzukizuna = responsibility (the answer/accountability).",
+      "notes": "Erantzuna is an answer or response, the noun. Erantzun is to answer, the verb. Erantzulea is a respondent. Erantzuna eman is to give an answer. Erantzukizuna is responsibility, the sense of answering for something.",
       "example": {
         "basque": "Erantzuna badakit.",
         "english": "I know the answer."
@@ -7248,7 +7248,7 @@
       "cefr": "A2",
       "topic": "nature",
       "pronunciation": "chee-MEES-tah",
-      "notes": "Tximista = lightning. The final -a is part of the word: tximista bat = a bolt of lightning. Trumoia = thunder. Tximistargia = lightning flash.",
+      "notes": "Tximista is lightning. The final -a is part of the word, so tximista bat is a bolt of lightning. Trumoia is thunder. Tximistargia is a lightning flash.",
       "example": {
         "basque": "Tximistak jotzen du.",
         "english": "Lightning strikes."
@@ -7717,7 +7717,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "NOH-lah eh-SAH-ten dah",
-      "notes": "Nola esaten da...? = How do you say...? Nola esaten da euskaraz? = How do you say it in Basque? Nola idazten da? = How do you write it?",
+      "notes": "Nola esaten da...? is \"How do you say...?\" Nola esaten da euskaraz? is \"How do you say it in Basque?\" Nola idazten da? is \"How do you write it?\"",
       "example": {
         "basque": "Nola esaten da hori euskaraz?",
         "english": "How do you say that in Basque?"
@@ -10174,7 +10174,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "sor-tsee-GAR-reh-nah",
-      "notes": "Eighth. Zortzi (eight) + -garrena. Zortzigarren postua = eighth place. Used for floors, positions and rankings.",
+      "notes": "Zortzigarrena is eighth. It joins zortzi, eight, and -garrena. Zortzigarren postua is eighth place. It is used for floors, positions, and rankings.",
       "example": {
         "basque": "Zortzigarren postuan amaitu zuen lasterketa.",
         "english": "He finished the race in eighth place."
@@ -10187,7 +10187,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "beh-deh-rah-tsee-GAR-reh-nah",
-      "notes": "Ninth. Bederatzi (nine) + -garrena. Bederatzigarren postuan = in ninth place.",
+      "notes": "Bederatzigarrena is ninth. It joins bederatzi, nine, and -garrena. Bederatzigarren postuan is in ninth place.",
       "example": {
         "basque": "Bederatzigarrena naiz zerrendan.",
         "english": "I am ninth on the list."
@@ -10200,7 +10200,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "ah-mar-GAR-reh-nah (h is silent)",
-      "notes": "Tenth. Hamar (ten) + -garrena. Hamargarren postuan = in tenth place. Hamargarrena = the tenth.",
+      "notes": "Hamargarrena is tenth, or the tenth. It joins hamar, ten, and -garrena. Hamargarren postuan is in tenth place.",
       "example": {
         "basque": "Hamargarren solairuan lan egiten dut.",
         "english": "I work on the tenth floor."
@@ -10655,7 +10655,7 @@
       "cefr": "A2",
       "topic": "nature",
       "pronunciation": "ten-peh-rah-TOO-rah",
-      "notes": "Temperature. From Spanish temperatura. Tenperatura altua = high temperature. Tenperatura baxua = low temperature. Zenbat gradu daude? = How many degrees is it?",
+      "notes": "Tenperatura is temperature, from Spanish temperatura. Tenperatura altua is a high temperature, and tenperatura baxua is a low temperature. Zenbat gradu daude? is \"How many degrees is it?\"",
       "example": {
         "basque": "Gaur tenperatura altua dago.",
         "english": "Today the temperature is high."
@@ -11856,7 +11856,7 @@
       "cefr": "A2",
       "topic": "home",
       "pronunciation": "sah-BAI-ah (BAI sounds like bye)",
-      "notes": "Sabaia means ceiling, and in the baserri farmhouse the same word also names the hayloft. Nearby vocabulary: ganbara = attic, teilatua = roof.",
+      "notes": "Sabaia means ceiling, and in the baserri farmhouse the same word also names the hayloft. Two nearby words are ganbara, attic, and teilatua, roof.",
       "example": {
         "basque": "Sabaia zuria da.",
         "english": "The ceiling is white."
@@ -11869,7 +11869,7 @@
       "cefr": "A2",
       "topic": "home",
       "pronunciation": "SOH-roo-ah",
-      "notes": "Zorua comes from Latin solum, like Spanish suelo. Mind the vowel: zorua = the floor, zoroa = the crazy one. Lurra (earth) also works for the ground.",
+      "notes": "Zorua comes from Latin solum, like Spanish suelo. Mind the vowel. Zorua is the floor, and zoroa is the crazy one. Lurra, earth, also works for the ground.",
       "example": {
         "basque": "Zorua garbi dago.",
         "english": "The floor is clean."
@@ -11882,7 +11882,7 @@
       "cefr": "A2",
       "topic": "home",
       "pronunciation": "ah-PAH-lah",
-      "notes": "Apala the noun is a shelf; apal the adjective means low or humble, so context tells you which one you have. Apalategia = bookcase, literally shelf place.",
+      "notes": "Apala the noun is a shelf. Apal the adjective means low or humble, so context tells you which one you have. Apalategia is a bookcase, literally shelf place.",
       "example": {
         "basque": "Liburuak apalean daude.",
         "english": "The books are on the shelf."
@@ -11895,7 +11895,7 @@
       "cefr": "A2",
       "topic": "home",
       "pronunciation": "lan-PAH-rah",
-      "notes": "Lanpara comes from Spanish lámpara and already ends in -a, so no extra article is added. Lanpara piztu = to turn on the lamp, lanpara itzali = to turn it off. Argia = light.",
+      "notes": "Lanpara comes from Spanish lámpara and already ends in -a, so no extra article is added. Lanpara piztu is to turn on the lamp, and lanpara itzali is to turn it off. Argia is light.",
       "example": {
         "basque": "Lanpara piztu dut.",
         "english": "I have turned on the lamp."
@@ -11908,7 +11908,7 @@
       "cefr": "A2",
       "topic": "home",
       "pronunciation": "ees-PEE-loo-ah",
-      "notes": "Ispilua descends from Latin speculum, the same source as Spanish espejo. Ispiluan begiratu = to look in the mirror.",
+      "notes": "Ispilua descends from Latin speculum, the same source as Spanish espejo. Ispiluan begiratu is to look in the mirror.",
       "example": {
         "basque": "Ispilua bainugelan dago.",
         "english": "The mirror is in the bathroom."
@@ -11960,7 +11960,7 @@
       "cefr": "A2",
       "topic": "home",
       "pronunciation": "MAHN-tah",
-      "notes": "Manta is borrowed from Spanish and ends in -a already, so no article is added. Manta azpian = under the blanket. Tapakia is another word for a blanket or cover.",
+      "notes": "Manta is borrowed from Spanish and ends in -a already, so no article is added. Manta azpian is under the blanket. Tapakia is another word for a blanket or cover.",
       "example": {
         "basque": "Manta bat behar dut.",
         "english": "I need a blanket."
@@ -12939,7 +12939,7 @@
       "cefr": "A2",
       "topic": "nature",
       "pronunciation": "ee-SAR-rah",
-      "notes": "Izar = star and a popular given name for girls. Izarra is also a Basque liqueur from Baiona (Bayonne); the name means the star. Zeru izarratua = starry sky.",
+      "notes": "Izar is star, and a popular given name for girls. Izarra is also a Basque liqueur from Baiona, Bayonne, and the name means the star. Zeru izarratua is a starry sky.",
       "example": {
         "basque": "Gauean izarrak ikusten ditugu.",
         "english": "At night we see the stars."
