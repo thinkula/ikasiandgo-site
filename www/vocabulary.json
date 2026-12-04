@@ -1661,7 +1661,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "bah-kai-LAH-oh-ah",
-      "notes": "Bakailaoa = cod, most often eaten salted. Bakailaoa pil-pilean and bakailaoa bizkaitar erara are two well-known dishes. Euskara Batua spelling is bakailaoa, from Spanish bacalao.",
+      "notes": "Bakailaoa is cod, most often eaten salted. Bakailaoa pil-pilean and bakailaoa bizkaitar erara are two well-known dishes. The Euskara Batua spelling is bakailaoa, from Spanish bacalao.",
       "example": {
         "basque": "Bakailaoa ohikoa da.",
         "english": "Cod is common."
@@ -2078,7 +2078,7 @@
       "cefr": "A2",
       "topic": "time",
       "pronunciation": "GOI-seh-an",
-      "notes": "Goizean = in the morning. Goiz = morning (root). Goizeko = of the morning. Goizero = every morning. Goiz jaiki = to get up early.",
+      "notes": "Goizean is in the morning, and goiz is the root, morning. Goizeko is of the morning, and goizero is every morning. Goiz jaiki is to get up early.",
       "example": {
         "basque": "Goizean jaiki naiz.",
         "english": "I got up in the morning."
@@ -2091,7 +2091,7 @@
       "cefr": "A2",
       "topic": "time",
       "pronunciation": "ar-rah-tsal-DEH-an",
-      "notes": "Arratsaldean = in the afternoon. Arratsalde = afternoon/evening. Arratsaldeko = of the afternoon. Arratsaldero = every afternoon.",
+      "notes": "Arratsaldean is in the afternoon. Arratsalde is afternoon or evening. Arratsaldeko is of the afternoon, and arratsaldero is every afternoon.",
       "example": {
         "basque": "Arratsaldean etorri da.",
         "english": "He came in the afternoon."
@@ -2169,7 +2169,7 @@
       "cefr": "A2",
       "topic": "society",
       "pronunciation": "ees-KOON-tsah (h is silent)",
-      "notes": "Hizkuntza = language. Hizkuntzalari = linguist. Hizkuntza politika = language policy. Euskara is the hizkuntza of the Basques.",
+      "notes": "Hizkuntza is language. Hizkuntzalari is a linguist, and hizkuntza politika is language policy. Euskara is the hizkuntza of the Basques.",
       "example": {
         "basque": "Hizkuntza ederra da.",
         "english": "The language is beautiful."
@@ -2195,7 +2195,7 @@
       "cefr": "A2",
       "topic": "society",
       "pronunciation": "ees-TOH-ree-ah (h is silent)",
-      "notes": "Historia = history. Historikoa = historic. Historialaria = historian.",
+      "notes": "Historia is history. Historikoa is historic, and historialaria is a historian.",
       "example": {
         "basque": "Historia luzea da.",
         "english": "The history is long."
@@ -2208,7 +2208,7 @@
       "cefr": "A2",
       "topic": "society",
       "pronunciation": "as-kah-tah-SOO-nah",
-      "notes": "Askatasuna = freedom or liberty. Aske = free (root). Askatu = to free/liberate. Askatasunez = freely. Askatasunaren aldeko = in favor of freedom.",
+      "notes": "Askatasuna is freedom or liberty, and aske is the root, free. Askatu is to free or liberate. Askatasunez is freely, and askatasunaren aldeko is in favor of freedom.",
       "example": {
         "basque": "Askatasuna nahi dugu.",
         "english": "We want freedom."
@@ -2221,7 +2221,7 @@
       "cefr": "A2",
       "topic": "society",
       "pronunciation": "el-kar-tah-SOO-nah",
-      "notes": "Elkartasuna = solidarity. Elkartu = to unite/join together. Elkar = each other. Elkartasunez = with solidarity.",
+      "notes": "Elkartasuna is solidarity. Elkartu is to unite or join together, and elkar is each other. Elkartasunez is with solidarity.",
       "mcOnly": true,
       "example": {
         "basque": "Elkartasuna garrantzitsua da.",
@@ -2248,7 +2248,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "ee-LOO-nah",
-      "notes": "Iluna = dark. Ilundu = to get dark. Ilunabar = dusk/twilight. Iluntasun = darkness. Ilunpean = in the dark/in secret.",
+      "notes": "Iluna is dark. Ilundu is to get dark, and ilunabar is dusk or twilight. Iluntasun is darkness. Ilunpean is in the dark or in secret.",
       "example": {
         "basque": "Gaua iluna da.",
         "english": "The night is dark."
@@ -2261,7 +2261,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "as-KAR-rah",
-      "notes": "Azkarra = fast or sharp. Azkar ibili = to move fast. Oso azkarra = very sharp/clever. Also means quick-witted.",
+      "notes": "Azkarra is fast or sharp. Azkar ibili is to move fast. Oso azkarra is very sharp or clever. It also means quick-witted.",
       "example": {
         "basque": "Ikaslea azkarra da.",
         "english": "The student is sharp."
@@ -2287,7 +2287,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "gah-res-TEE-ah",
-      "notes": "Garestia = expensive. Garesti = expensively. Garestitu = to become expensive.",
+      "notes": "Garestia is expensive. Garesti is expensively, and garestitu is to become expensive.",
       "example": {
         "basque": "Kotxea garestia da.",
         "english": "The car is expensive."
@@ -2300,7 +2300,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "MER-keh-ah",
-      "notes": "Merkea = cheap or affordable. Merke = cheaply. Merkatua = market (from Latin mercatus, same root as English merchant). Merketu = to become cheaper. Opposite: garestia (expensive).",
+      "notes": "Merkea is cheap or affordable. Merke is cheaply, and merketu is to become cheaper. Merkatua is a market, from Latin mercatus, the same root as English merchant. The opposite is garestia, expensive.",
       "example": {
         "basque": "Janaria merkea da.",
         "english": "The food is cheap."
@@ -2313,7 +2313,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "er-RAH-sah",
-      "notes": "Erraza = easy. Erraz = easily (adverb). Erraztasuna = ease/facility. Erraztu = to make easier. Opposite of zaila (difficult).",
+      "notes": "Erraza is easy. Erraz is easily, the adverb. Erraztasuna is ease or facility, and erraztu is to make easier. It is the opposite of zaila, difficult.",
       "example": {
         "basque": "Ariketa erraza da.",
         "english": "The exercise is easy."
@@ -2339,7 +2339,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "oh-SEH-nah",
-      "notes": "Ozena = loud. Ozen = loudly. Ozendu = to get louder. Ozentasuna = loudness.",
+      "notes": "Ozena is loud. Ozen is loudly, ozendu is to get louder, and ozentasuna is loudness.",
       "example": {
         "basque": "Musika ozena da.",
         "english": "The music is loud."
@@ -2352,7 +2352,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "ee-SEE-lah",
-      "notes": "Isila = quiet or silent. Isilik = quietly. Isildu = to go silent. Isilpean = in secret (under silence). Isiltasuna = silence.",
+      "notes": "Isila is quiet or silent. Isilik is quietly, and isildu is to go silent. Isilpean is in secret, literally under silence. Isiltasuna is silence.",
       "example": {
         "basque": "Gaua isila da.",
         "english": "The night is quiet."
@@ -2665,7 +2665,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "BEH-roh-ah",
-      "notes": "Beroa = hot or warm. Bero = heat (root). Berotasuna = warmth. Berokia = coat/jacket (literally the warming thing). Berogailua = heater.",
+      "notes": "Beroa is hot or warm, and bero is the root, heat. Berotasuna is warmth. Berokia is a coat or jacket, literally the warming thing. Berogailua is a heater.",
       "example": {
         "basque": "Ura beroa da.",
         "english": "The water is hot."
@@ -2678,7 +2678,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "OH-tsah (h is silent)",
-      "notes": "Hotza = cold. Hotz = cold (root). Hotzikara = shiver (cold-shake). Hotzikaraz = with shivers. Hotz egiten du = it is cold. Opposite: beroa.",
+      "notes": "Hotza is cold, and hotz is the root. Hotzikara is a shiver, literally cold-shake, and hotzikaraz is with shivers. Hotz egiten du is \"It is cold.\" The opposite is beroa.",
       "example": {
         "basque": "Negua hotza da.",
         "english": "Winter is cold."
@@ -2704,7 +2704,7 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "GOH-soh-ah",
-      "notes": "Gozoa = sweet or delicious. Gozoki = candy/sweet treat. Gozotasuna = sweetness. Gozatu = to enjoy. Gozamenak = pleasures.",
+      "notes": "Gozoa is sweet or delicious. Gozoki is candy or a sweet treat, and gozotasuna is sweetness. Gozatu is to enjoy, and gozamenak is pleasures.",
       "example": {
         "basque": "Fruta gozoa da.",
         "english": "The fruit is sweet."
@@ -4986,7 +4986,7 @@
       "cefr": "A2",
       "topic": "time",
       "pronunciation": "oo-dah-BER-ree-ah",
-      "notes": "Spring. Uda = summer + berria = new. Literally new summer. Udaberrian = in spring.",
+      "notes": "Udaberria is spring. It joins uda, summer, and berria, new, so it is literally new summer. Udaberrian is in spring.",
       "example": {
         "basque": "Udaberrian loreak agertzen dira.",
         "english": "In spring the flowers appear."
@@ -5025,7 +5025,7 @@
       "cefr": "A2",
       "topic": "time",
       "pronunciation": "NEH-goo-ah",
-      "notes": "Winter. Neguan = in winter. Neguak = winters. Winter brings snow (elurra) to the mountains and rain to the coast. Ski resorts operate in the Pyrenees. Neguko jaiak = winter festivals.",
+      "notes": "Negua is winter. Neguan is in winter, and neguak is winters. Winter brings snow, elurra, to the mountains and rain to the coast. Ski resorts operate in the Pyrenees. Neguko jaiak is winter festivals.",
       "example": {
         "basque": "Neguan hotza egiten du.",
         "english": "In winter it is cold."
@@ -5337,7 +5337,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "CHER-ree-ah",
-      "notes": "Pig or pork. Txerri haragia = pork. Txistorra = a thin Basque sausage of pork and paprika.",
+      "notes": "Txerria is pig or pork. Txerri haragia is pork. Txistorra is a thin Basque sausage of pork and paprika.",
       "example": {
         "basque": "Txerria baserrian dago.",
         "english": "The pig is on the farm."
@@ -5415,7 +5415,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "pres-TAH-too",
-      "notes": "Prestatu = to prepare or get ready. Afaria prestatu = to prepare dinner. Janaria prestatu = to prepare food. Also used outside cooking: bidaia prestatu = to prepare a trip.",
+      "notes": "Prestatu is to prepare or get ready. Afaria prestatu is to prepare dinner, and janaria prestatu is to prepare food. It is also used outside cooking, as in bidaia prestatu, to prepare a trip.",
       "example": {
         "basque": "Afaria prestatzen ari naiz.",
         "english": "I am preparing dinner."
@@ -5909,7 +5909,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "choo-LEH-tah",
-      "notes": "Txuleta = steak or chop. A txuleta is usually a thick bone-in rib steak from an older cow, grilled over charcoal. It is the main course at a sagardotegi.",
+      "notes": "Txuleta is a steak or chop. A txuleta is usually a thick bone-in rib steak from an older cow, grilled over charcoal. It is the main course at a sagardotegi.",
       "example": {
         "basque": "Txuleta ongi eginda nahi dut.",
         "english": "I want the steak well done."
@@ -5922,7 +5922,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "es-neh-GAI-nah",
-      "notes": "Esnegaina = cream (also written esne-gaina). Esne = milk + gaina = top. Literally the top of the milk. Used in Basque desserts including goxua and intxaursaltsa. Krema is also used in modern Basque.",
+      "notes": "Esnegaina is cream, also written esne-gaina. It joins esne, milk, and gaina, top, so it is literally the top of the milk. It is used in Basque desserts including goxua and intxaursaltsa. Krema is also used in modern Basque.",
       "example": {
         "basque": "Esnegaina gehitu dut.",
         "english": "I added cream."
@@ -6078,7 +6078,7 @@
       "cefr": "A2",
       "topic": "society",
       "pronunciation": "BAH-keh-ah",
-      "notes": "Bakea = peace. Bake = peace (root). Bakean bizi = to live in peace. Bake hitzarmena = peace agreement. Bake prozesua = peace process. Baketsu = peaceful.",
+      "notes": "Bakea is peace, and bake is the root. Bakean bizi is to live in peace. Bake hitzarmena is a peace agreement, and bake prozesua is a peace process. Baketsu is peaceful.",
       "example": {
         "basque": "Bakean bizi nahi dugu.",
         "english": "We want to live in peace."
@@ -7027,7 +7027,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "AN-choh-ah",
-      "notes": "Antxoa = anchovy. Getaria and Ondarroa are fishing ports known for anchovy. The Gilda pintxo is built around antxoa, olive and pickled pepper. Antxoa olioan = anchovy in oil.",
+      "notes": "Antxoa is anchovy. Getaria and Ondarroa are fishing ports known for anchovy. The Gilda pintxo is built around antxoa, olive, and pickled pepper. Antxoa olioan is anchovy in oil.",
       "example": {
         "basque": "Antxoa Gildaren osagaia da.",
         "english": "Anchovy is an ingredient of the Gilda pintxo."
@@ -7053,7 +7053,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "een-CHOWR-rah",
-      "notes": "Intxaurra = walnut. Intxaur = walnut (root). Intxaursaltsa = walnut cream sauce (Christmas dessert). Intxaurrondoa = walnut tree. Intxaurrak biltzea = gathering walnuts in autumn.",
+      "notes": "Intxaurra is a walnut, and intxaur is the root. Intxaursaltsa is walnut cream sauce, a Christmas dessert. Intxaurrondoa is a walnut tree. Intxaurrak biltzea is gathering walnuts in autumn.",
       "example": {
         "basque": "Intxaurrak gustatzen zaizkit.",
         "english": "I like walnuts."
@@ -7391,7 +7391,7 @@
       "cefr": "A2",
       "topic": "society",
       "pronunciation": "bees-TAN-leh-ak",
-      "notes": "Biztanleak = inhabitants or population (plural). Biztanle = inhabitant (singular). Biztanleria = population. Bilboko biztanleak = inhabitants of Bilbao. The Basque Country has about 3 million inhabitants across the 7 territories.",
+      "notes": "Biztanleak is inhabitants or population, the plural, and biztanle is one inhabitant. Biztanleria is population. Bilboko biztanleak is the inhabitants of Bilbao. The Basque Country has about 3 million inhabitants across the 7 territories.",
       "example": {
         "basque": "Biztanle asko dago hirian.",
         "english": "There are many inhabitants in the city."
@@ -7404,7 +7404,7 @@
       "cefr": "A2",
       "topic": "society",
       "pronunciation": "el-KAR-teh-ah",
-      "notes": "Elkartea = association, club, or society. Elkar = each other/together. Elkartu = to unite/join together. Sports clubs, cultural societies and choirs are all elkarteak. Gazte elkartea = youth association.",
+      "notes": "Elkartea is an association, club, or society. Elkar is each other or together, and elkartu is to unite or join together. Sports clubs, cultural societies, and choirs are all elkarteak. Gazte elkartea is a youth association.",
       "example": {
         "basque": "Elkarte bateko kide naiz.",
         "english": "I am a member of an association."
@@ -7443,7 +7443,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "bah-bar-ROON-ak (rolled rr)",
-      "notes": "Babarrunak = beans (plural). Babarrun = bean (singular). Tolosako babarrunak are dark, almost black beans grown around Tolosa.",
+      "notes": "Babarrunak is beans, the plural, and babarrun is one bean. Tolosako babarrunak are dark, almost black beans grown around Tolosa.",
       "example": {
         "basque": "Tolosako babarrunak ezagunak dira.",
         "english": "Tolosa beans are well known."
@@ -12454,7 +12454,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "eh-DAH-ree-ah",
-      "notes": "Edaria = edan (to drink) + -ari, the same suffix that builds janaria (food) from jan (to eat). Edari freskagarria = soft drink, literally refreshing drink.",
+      "notes": "Edaria is edan, to drink, plus -ari, the same suffix that builds janaria, food, from jan, to eat. Edari freskagarria is a soft drink, literally refreshing drink.",
       "example": {
         "basque": "Edari hotz bat nahi dut.",
         "english": "I want a cold drink."
@@ -12506,7 +12506,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "ee-SOS-kee-ah",
-      "notes": "Izozkia = izotz (ice) + -ki, the suffix that turns a thing into a foodstuff (compare txerrikia, pork). The tz of izotz softens to z before the k. Related: hotza = cold.",
+      "notes": "Izozkia is izotz, ice, plus -ki, the suffix that turns a thing into a foodstuff. Compare txerrikia, pork. The tz of izotz softens to z before the k. A related word is hotza, cold.",
       "example": {
         "basque": "Umeak izozkia jaten du.",
         "english": "The child eats ice cream."
@@ -12545,7 +12545,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "eh-dah-LON-tsee-ah",
-      "notes": "Edan (to drink) + ontzi (vessel) = drinking vessel. Ontzi is everywhere. Itsasontzia = ship (sea vessel), ontziak garbitu = to wash the dishes. Colloquially basoa (from Spanish vaso) is also common.",
+      "notes": "Edalontzia is edan, to drink, plus ontzi, vessel, so it is a drinking vessel. Ontzi is everywhere. Itsasontzia is a ship, literally sea vessel, and ontziak garbitu is to wash the dishes. Colloquially basoa, from Spanish vaso, is also common.",
       "example": {
         "basque": "Edalontzia urez bete dut.",
         "english": "I filled the glass with water."
@@ -12610,7 +12610,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "pas-TEH-lah",
-      "notes": "Pastela = cake in general, a Romance loan. Euskal pastela is the gateau Basque, a buttery cake from Lapurdi filled with pastry cream or black cherry jam. Not to be confused with opila, a bun or sweet roll, or tarta, a layered celebration cake.",
+      "notes": "Pastela is cake in general, a Romance loan. Euskal pastela is the gateau Basque, a buttery cake from Lapurdi filled with pastry cream or black cherry jam. It is not to be confused with opila, a bun or sweet roll, or tarta, a layered celebration cake.",
       "example": {
         "basque": "Amonak pastela egin du.",
         "english": "Grandma has made a cake."
@@ -12624,7 +12624,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "cher-REE-kee-ah",
-      "notes": "Txerrikia = txerri (pig) + -ki, the meat suffix: compare behikia (beef) from behi (cow). You will also hear txerri-haragia, literally pig meat. Oilaskoa (chicken) skips the suffix. The animal word covers the meat too.",
+      "notes": "Txerrikia is txerri, pig, plus -ki, the meat suffix. Compare behikia, beef, from behi, cow. You will also hear txerri-haragia, literally pig meat. Oilaskoa, chicken, skips the suffix. The animal word covers the meat too.",
       "example": {
         "basque": "Txerrikia erosi dut harategian.",
         "english": "I bought pork at the butcher shop."
@@ -13928,7 +13928,7 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "per-reh-SHEE-lah",
-      "notes": "Perrexila = parsley. It is what turns saltsa berdea, green sauce, green.",
+      "notes": "Perrexila is parsley. It is what turns saltsa berdea, green sauce, green.",
       "example": {
         "basque": "Perrexila berdea da.",
         "english": "The parsley is green."
