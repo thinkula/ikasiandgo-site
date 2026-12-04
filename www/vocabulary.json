@@ -2378,7 +2378,7 @@
       "cefr": "B1",
       "topic": "time",
       "pronunciation": "ee-rah-GAH-nah",
-      "notes": "Iragana = the past. Iraganeko = of the past. Iragana ezin da aldatu = the past cannot be changed.",
+      "notes": "Iragana is the past. Iraganeko is of the past. Iragana ezin da aldatu means \"The past cannot be changed.\"",
       "example": {
         "basque": "Iragana aldaezina da.",
         "english": "The past is unchangeable."
@@ -2391,7 +2391,7 @@
       "cefr": "B1",
       "topic": "time",
       "pronunciation": "eh-tor-kee-SOO-nah",
-      "notes": "The future. Etorkizuneko = future (adjective). Etorkizunean = in the future. From etorri (to come) + -kizun (that which will).",
+      "notes": "Etorkizuna is the future. Etorkizuneko is the adjective, future, and etorkizunean is in the future. It comes from etorri, to come, plus -kizun, that which will.",
       "example": {
         "basque": "Etorkizuna argitsua da.",
         "english": "The future is bright."
@@ -2404,7 +2404,7 @@
       "cefr": "B1",
       "topic": "time",
       "pronunciation": "AL-dee-ah",
-      "notes": "Aldia = a period or turn. Nire aldia da = it is my turn. Aldi berean = at the same time.",
+      "notes": "Aldia is a period or turn. Nire aldia da means \"It is my turn.\" Aldi berean is at the same time.",
       "example": {
         "basque": "Nire aldia da.",
         "english": "It is my turn."
@@ -2456,7 +2456,7 @@
       "cefr": "B1",
       "topic": "nature",
       "pronunciation": "nah-TOO-rah",
-      "notes": "Natura = nature. Naturala = natural. Naturatik = from nature. Landscape words fill Basque place names and surnames: mendi (mountain), ibai (river), haritz (oak), harri (stone).",
+      "notes": "Natura is nature. Naturala is natural, and naturatik is from nature. Landscape words fill Basque place names and surnames, such as mendi, mountain, ibai, river, haritz, oak, and harri, stone.",
       "example": {
         "basque": "Natura ederra da.",
         "english": "Nature is beautiful."
@@ -2600,7 +2600,7 @@
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "kes-KAH-too",
-      "notes": "Kezkatu = to worry. Kezka = worry/concern (root). Kezkatzea = worrying. Kezkagarria = worrying/concerning. Kezkatu naiz = I got worried. Kezkatuta nago = I am worried.",
+      "notes": "Kezkatu is to worry, and kezka, worry or concern, is the root. Kezkatzea is worrying, and kezkagarria is worrying or concerning. Kezkatu naiz means \"I got worried,\" and Kezkatuta nago means \"I am worried.\"",
       "example": {
         "basque": "Kezkatuta nago.",
         "english": "I am worried."
@@ -2613,7 +2613,7 @@
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "AR-roh (h is silent)",
-      "notes": "Harro = proud. Harrotasun = pride. Harrotu = to become proud. Harro egon = to be proud of. Oso harro nago = I am very proud.",
+      "notes": "Harro is proud. Harrotasun is pride, harrotu is to become proud, and harro egon is to be proud of. Oso harro nago means \"I am very proud.\"",
       "example": {
         "basque": "Harro nago.",
         "english": "I am proud."
@@ -2639,7 +2639,7 @@
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "ah-DOH-reh-ah",
-      "notes": "Adorea = courage. Adoretsu = courageous. Adoretu = to encourage. Adorea hartu = take courage.",
+      "notes": "Adorea is courage. Adoretsu is courageous, and adoretu is to encourage. Adorea hartu is take courage.",
       "example": {
         "basque": "Adorea hartu.",
         "english": "Take courage."
@@ -2652,7 +2652,7 @@
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "lar-ree-TOO-tah",
-      "notes": "Larrituta = stressed or upset. Larritu = to become worried/stressed. Larritasuna = anxiety/distress. Larria = serious/grave (root).",
+      "notes": "Larrituta is stressed or upset. Larritu is to become worried or stressed, and larritasuna is anxiety or distress. Larria, serious or grave, is the root.",
       "example": {
         "basque": "Larrituta nago.",
         "english": "I am stressed."
@@ -3186,7 +3186,7 @@
       "cefr": "B1",
       "topic": "travel",
       "pronunciation": "yar-RAI-too",
-      "notes": "Jarraitu = to continue or follow. Jarraipen = continuation. Jarraitzailea = follower. Jarraitu ezazu = continue. Also used for following someone.",
+      "notes": "Jarraitu is to continue or follow. Jarraipen is continuation, and jarraitzailea is follower. Jarraitu ezazu means \"Continue.\" It is also used for following someone.",
       "example": {
         "basque": "Jarraitu ezazu.",
         "english": "Continue."
@@ -3199,7 +3199,7 @@
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "sai-AH-too",
-      "notes": "Saiatu = to try. Saiakera = attempt/essay. Saialdia = try/attempt. Saiatu naiz = I tried.",
+      "notes": "Saiatu is to try. Saiakera is attempt or essay, and saialdia is try or attempt. Saiatu naiz means \"I tried.\"",
       "example": {
         "basque": "Saiatzen ari naiz.",
         "english": "I am trying."
@@ -3693,7 +3693,7 @@
       "cefr": "B1",
       "topic": "travel",
       "pronunciation": "ee-BEE-lee",
-      "notes": "Ibili = to walk or go around. Ibiltzen naiz = I walk. Non ibiltzen zara? = Where do you usually walk? Ibilaldi = walk/outing. Ibilgailua = vehicle (a walking thing).",
+      "notes": "Ibili is to walk or go around. Ibiltzen naiz means \"I walk,\" and Non ibiltzen zara? means \"Where do you usually walk?\" Ibilaldi is walk or outing. Ibilgailua is vehicle, a walking thing.",
       "example": {
         "basque": "Mendian ibiltzen naiz.",
         "english": "I walk in the mountains."
@@ -3732,7 +3732,7 @@
       "cefr": "B1",
       "topic": "travel",
       "pronunciation": "eh-RAH-man",
-      "notes": "Eraman = to carry or take somewhere. Eramango dut = I will take it. Eramaile = carrier/bearer. Do not confuse with hartu (to take/receive).",
+      "notes": "Eraman is to carry or take somewhere. Eramango dut means \"I will take it.\" Eramaile is carrier or bearer. Do not confuse it with hartu, to take or receive.",
       "example": {
         "basque": "Eraman nazazu hara.",
         "english": "Take me there."
@@ -4569,7 +4569,7 @@
       "cefr": "B1",
       "topic": "nature",
       "pronunciation": "eh-koh-sis-TEH-mah",
-      "notes": "Ecosystem. Ekologia = ecology. The Basque Country spans Atlantic, mountain, and near-Mediterranean ecosystems in a small area.",
+      "notes": "Ekosistema is ecosystem. Ekologia is ecology. The Basque Country spans Atlantic, mountain, and near-Mediterranean ecosystems in a small area.",
       "example": {
         "basque": "Ekosistema babestu behar dugu.",
         "english": "We must protect the ecosystem."
@@ -4856,7 +4856,7 @@
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "ar-roh-tah-SOO-nah (h is silent)",
-      "notes": "Pride (noun). Harro = proud (adjective). Harrotasunez = with pride. Do not confuse with harrokeria (arrogance/vanity), which is negative.",
+      "notes": "Harrotasuna is pride, the noun. Harro is proud, the adjective. Harrotasunez is with pride. Do not confuse it with harrokeria, arrogance or vanity, which is negative.",
       "example": {
         "basque": "Harrotasunez bizi gara.",
         "english": "We live with pride."
@@ -4869,7 +4869,7 @@
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "bah-kar-DAH-deh-ah",
-      "notes": "Loneliness or solitude. Bakar = alone (root). Bakardadean = in solitude.",
+      "notes": "Bakardadea is loneliness or solitude, and bakar, alone, is the root. Bakardadean is in solitude.",
       "example": {
         "basque": "Bakardadea sentitzen dut batzuetan.",
         "english": "I sometimes feel loneliness."
@@ -5181,7 +5181,7 @@
       "cefr": "B1",
       "topic": "travel",
       "pronunciation": "ah-TER-peh-ah",
-      "notes": "Shelter or refuge. Mendiko aterpea = mountain hut.",
+      "notes": "Aterpea is shelter or refuge. Mendiko aterpea is mountain hut.",
       "example": {
         "basque": "Aterpea bilatzen ari naiz.",
         "english": "I am looking for shelter."
@@ -5714,7 +5714,7 @@
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "mai-tah-SOO-nah",
-      "notes": "Love (noun). Maitatu = to love. Maitea = loved one/beloved. Maite zaitut = I love you. Maitasunezko = of love/loving. Maitasuna is the abstract noun. Compare maite (the adjective/verb).",
+      "notes": "Maitasuna is love, the abstract noun. Maitatu is to love, and maitea is loved one or beloved. Maite zaitut means \"I love you.\" Maitasunezko is of love or loving. Compare maite, the adjective or verb.",
       "example": {
         "basque": "Maitasuna indartsua da.",
         "english": "Love is powerful."
@@ -6182,7 +6182,7 @@
       "cefr": "B1",
       "topic": "nature",
       "pronunciation": "seh-roo-MOO-gah",
-      "notes": "Zerumuga = horizon. Zeru = sky + muga = border/limit. Literally the sky-border. Zerumuga urrunean = on the far horizon.",
+      "notes": "Zerumuga is horizon. It is zeru, sky, plus muga, border or limit, so it is literally the sky-border. Zerumuga urrunean is on the far horizon.",
       "example": {
         "basque": "Zerumuga ikusten da.",
         "english": "The horizon is visible."
@@ -6195,7 +6195,7 @@
       "cefr": "B1",
       "topic": "nature",
       "pronunciation": "ee-tsah-SER-tsah",
-      "notes": "Itsasertza = coastline. Itsas = sea + ertz = edge. The Basque coastline has rocky cliffs (labarrak), sandy beaches (hondartzak) and fishing harbors (portuak). Itsasertzeko = coastal.",
+      "notes": "Itsasertza is coastline. It is itsas, sea, plus ertz, edge. The Basque coastline has rocky cliffs, labarrak, sandy beaches, hondartzak, and fishing harbors, portuak. Itsasertzeko is coastal.",
       "example": {
         "basque": "Itsasertza ederra da.",
         "english": "The coastline is beautiful."
@@ -6208,7 +6208,7 @@
       "cefr": "B1",
       "topic": "nature",
       "pronunciation": "AI-tsak (h is silent)",
-      "notes": "Haitzak = cliffs or rocks (plural). Haitz = rock/cliff (singular). Haitzulo = cave (cliff-hole).",
+      "notes": "Haitzak is cliffs or rocks, the plural. Haitz is rock or cliff, the singular. Haitzulo is cave, a cliff-hole.",
       "example": {
         "basque": "Haitzak altuak dira.",
         "english": "The cliffs are tall."
@@ -6234,7 +6234,7 @@
       "cefr": "B1",
       "topic": "nature",
       "pronunciation": "LAH-bar-rak",
-      "notes": "Labarrak = sea cliffs (plural). Labar = cliff (singular). The flysch cliffs at Zumaia show millions of years of rock layers.",
+      "notes": "Labarrak is sea cliffs, the plural. Labar is cliff, the singular. The flysch cliffs at Zumaia show millions of years of rock layers.",
       "example": {
         "basque": "Labarrak ikusgarriak dira.",
         "english": "The sea cliffs are spectacular."
@@ -6728,7 +6728,7 @@
       "cefr": "B1",
       "topic": "travel",
       "pronunciation": "el-MOO-gah (h is silent)",
-      "notes": "Helmuga is heldu, to arrive, plus muga, limit: the finish line of a race. It also means a goal or aim. Helmugara iritsi = to reach the finish line.",
+      "notes": "Helmuga is heldu, to arrive, plus muga, limit. It is the finish line of a race, and it also means a goal or aim. Helmugara iritsi is to reach the finish line.",
       "example": {
         "basque": "Helmugara iritsi gara.",
         "english": "We have reached the finish line."
@@ -6767,7 +6767,7 @@
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "oon-kee-TOO-tah (h is silent)",
-      "notes": "Hunkituta = emotionally moved or touched. Hunkitu = to move/touch emotionally. Hunkigarria = moving/touching. Hunkituta nago = I am moved. Used when something beautiful or sad affects you deeply.",
+      "notes": "Hunkituta is emotionally moved or touched. Hunkitu is to move or touch emotionally, and hunkigarria is moving or touching. Hunkituta nago means \"I am moved.\" It is used when something beautiful or sad affects you deeply.",
       "example": {
         "basque": "Hunkituta nago.",
         "english": "I am deeply moved."
@@ -6819,7 +6819,7 @@
       "cefr": "B1",
       "topic": "nature",
       "pronunciation": "SAH-see-ah",
-      "notes": "Sasia = bushes or scrubland. Sasi = bush/bramble (root). Masustak sasietan biltzen dira = blackberries are picked from brambles. Common Basque surname element: Sasiburu, Sasiain. Sasijakintsu = know-it-all (sasi- as a prefix means pseudo-/false).",
+      "notes": "Sasia is bushes or scrubland, and sasi, bush or bramble, is the root. Masustak sasietan biltzen dira means \"Blackberries are picked from brambles.\" It is a common element in Basque surnames such as Sasiburu and Sasiain. Sasijakintsu is know-it-all, since sasi- as a prefix means pseudo- or false.",
       "example": {
         "basque": "Sasia bide ondoan dago.",
         "english": "The bushes are alongside the path."
@@ -6910,7 +6910,7 @@
       "cefr": "B1",
       "topic": "animals",
       "pronunciation": "eh-GAHS-tee-ah (h is silent)",
-      "notes": "Hegaztia = bird (more formal/scientific term). Hegan egin = to fly (literally to do flying). Hegazkin = aircraft (flying machine). Txoria is the everyday word for bird; hegaztia appears in nature writing, biology, and formal contexts.",
+      "notes": "Hegaztia is bird, the more formal or scientific term. Hegan egin is to fly, literally to do flying. Hegazkin is aircraft, a flying machine. Txoria is the everyday word for bird. Hegaztia appears in nature writing, biology, and formal contexts.",
       "example": {
         "basque": "Hegaztiak hegan egiten dute.",
         "english": "Birds fly."
@@ -7652,7 +7652,7 @@
       "cefr": "B1",
       "topic": "travel",
       "pronunciation": "ah-seh-GOO-roo-ah",
-      "notes": "Asegurua = insurance. From Spanish seguro. Bidaia asegurua = travel insurance. Aseguru medikoa = medical insurance. Asegurua egin = to take out insurance. Aseguratua = insured.",
+      "notes": "Asegurua is insurance, from Spanish seguro. Bidaia asegurua is travel insurance, and aseguru medikoa is medical insurance. Asegurua egin is to take out insurance. Aseguratua is insured.",
       "example": {
         "basque": "Bidaia asegurua dut.",
         "english": "I have travel insurance."
@@ -7665,7 +7665,7 @@
       "cefr": "B1",
       "topic": "travel",
       "pronunciation": "ser-BEE-tsoo OR-doo-ah",
-      "notes": "Zerbitzu ordua = service time or opening hours. Zerbitzu = service + ordua = time/hour. Harrera = check-in (hotel reception). Sarrera ordua = check-in time. Irteera ordua = check-out time.",
+      "notes": "Zerbitzu ordua is service time or opening hours. It is zerbitzu, service, plus ordua, time or hour. Harrera is check-in, the hotel reception. Sarrera ordua is check-in time, and irteera ordua is check-out time.",
       "example": {
         "basque": "Zerbitzu ordua goizeko bederatzietatik arratsaldeko seietara da.",
         "english": "The service hours are from nine in the morning to six in the afternoon."
@@ -8484,7 +8484,7 @@
       "cefr": "B1",
       "topic": "time",
       "pronunciation": "ee-rah-GAH-neh-koh",
-      "notes": "Past (as adjective). Iragana = the past (noun). Iraganeko gertaerak = past events. The -ko ending turns a noun into a modifier, the same pattern as etxeko (of the house) and gaurko (of today).",
+      "notes": "Iraganeko is past, as an adjective. Iragana is the past, the noun. Iraganeko gertaerak is past events. The -ko ending turns a noun into a modifier, the same pattern as etxeko, of the house, and gaurko, of today.",
       "example": {
         "basque": "Iraganeko akatsak ez ditut ahaztu.",
         "english": "I have not forgotten the mistakes of the past."
@@ -9953,7 +9953,7 @@
       "cefr": "B1",
       "topic": "time",
       "pronunciation": "OR-doo ER-dee-ah",
-      "notes": "Half an hour. Ordu (hour) + erdia (half). Ordu erdi barru = in half an hour. Ordu erdian = in half an hour.",
+      "notes": "Ordu erdia is half an hour. It is ordu, hour, plus erdia, half. Ordu erdi barru is in half an hour, and so is ordu erdian.",
       "example": {
         "basque": "Ordu erdi barru iritsiko naiz.",
         "english": "I will arrive in half an hour."
@@ -9966,7 +9966,7 @@
       "cefr": "B1",
       "topic": "time",
       "pronunciation": "ee-lah-BEH-teh bat BAR-roo (h is silent)",
-      "notes": "In one month or within a month. Hilabete (month) + bat (one) + barru (within/inside). Barru = within/inside. This pattern works with any time: aste bat barru = in a week, urte bat barru = in a year.",
+      "notes": "Hilabete bat barru is in one month or within a month. It is hilabete, month, plus bat, one, plus barru, within or inside. This pattern works with any time. Aste bat barru is in a week, and urte bat barru is in a year.",
       "example": {
         "basque": "Hilabete bat barru itzuliko naiz.",
         "english": "I will return within a month."
@@ -12874,7 +12874,7 @@
       "cefr": "B1",
       "topic": "nature",
       "pronunciation": "LAN-dah",
-      "notes": "Landa is an ancient loan, probably from Gaulish landa, a distant cousin of English land (both descend from the same prehistoric Indo-European root). Landa eremua = rural area, and landetxea = country house or farmstead lodging. Common in surnames like Landa and Landaburu.",
+      "notes": "Landa is an ancient loan, probably from Gaulish landa, a distant cousin of English land. Both descend from the same prehistoric Indo-European root. Landa eremua is rural area, and landetxea is country house or farmstead lodging. It is common in surnames like Landa and Landaburu.",
       "example": {
         "basque": "Landan bizi nahi dut.",
         "english": "I want to live in the countryside."
