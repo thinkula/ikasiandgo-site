@@ -152,7 +152,7 @@
       "topic": "greetings",
       "pronunciation": "GOW ON",
       "mcOnly": true,
-      "notes": "Gau (night) + on (good). You will hear it in the evening, but gabon is the usual after-dark greeting, arriving or parting. Learners can safely stick to gabon.",
+      "notes": "Gau on is gau, night, plus on, good. You will hear it in the evening, but gabon is the usual after-dark greeting, arriving or parting. Learners can safely stick to gabon.",
       "example": {
         "basque": "Gau on, Ane.",
         "english": "Good evening, Ane."
@@ -595,7 +595,7 @@
       "cefr": "A1",
       "topic": "family",
       "pronunciation": "ah-MOH-nah",
-      "notes": "Amona combines ama (mother) + ona (good). Literally good mother.",
+      "notes": "Amona combines ama, mother, and ona, good. It is literally good mother.",
       "example": {
         "basque": "Egun on, amona!",
         "english": "Good morning, Grandmother!"
@@ -608,7 +608,7 @@
       "cefr": "A1",
       "topic": "family",
       "pronunciation": "ai-TOH-nah",
-      "notes": "Aitona combines aita (father) + ona (good). Literally good father.",
+      "notes": "Aitona combines aita, father, and ona, good. It is literally good father.",
       "example": {
         "basque": "Gabon, aitona.",
         "english": "Good night, Grandfather."
@@ -7821,7 +7821,7 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "oor-TAR-ree-lah",
-      "notes": "January. Usually analyzed as urte (year) + hil (month), the month that starts the year.",
+      "notes": "Urtarrila is January. It is usually analyzed as urte, year, plus hil, month, the month that starts the year.",
       "example": {
         "basque": "Urtarrila, otsaila, martxoa.",
         "english": "January, February, March."
@@ -7834,7 +7834,7 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "oh-TSAI-lah",
-      "notes": "February. Usually explained as otso (wolf) + hil (month), the wolf month.",
+      "notes": "Otsaila is February. It is usually explained as otso, wolf, plus hil, month, the wolf month.",
       "example": {
         "basque": "Otsailean hotz egiten du.",
         "english": "It is cold in February."
@@ -7925,7 +7925,7 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "ee-RAI-lah",
-      "notes": "September. Usually explained as ira (fern) + hil (month). The apple harvest for cider begins.",
+      "notes": "Iraila is September. It is usually explained as ira, fern, plus hil, month. The apple harvest for cider begins.",
       "example": {
         "basque": "Irailean eskola hasten da.",
         "english": "School starts in September."
@@ -7977,7 +7977,7 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "boo-roo-yah-BEH-tsah",
-      "notes": "Sovereignty or self-rule. Buru (head) + jabetza (ownership).",
+      "notes": "Burujabetza is sovereignty or self-rule. It is buru, head, plus jabetza, ownership.",
       "example": {
         "basque": "Burujabetzaren aldeko mugimendua indartsua da.",
         "english": "The movement for sovereignty is strong."
@@ -8367,7 +8367,7 @@
       "cefr": "A2",
       "topic": "family",
       "pronunciation": "bee-koh-teh-KEE-deh-ah",
-      "notes": "Partner or significant other. Bikote (couple) + kidea (member). Gender-neutral term for a romantic partner. More neutral than senarra (husband) or emaztea (wife).",
+      "notes": "Bikotekidea is partner or significant other. It is bikote, couple, plus kidea, member. It is a gender-neutral term for a romantic partner, more neutral than senarra, husband, or emaztea, wife.",
       "example": {
         "basque": "Nire bikotekidearekin bizi naiz.",
         "english": "I live with my partner."
@@ -8692,7 +8692,7 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "kool-TOO-rah ah-nees-tah-SOO-nah",
-      "notes": "Cultural diversity. Kultura (culture) + aniztasuna (diversity).",
+      "notes": "Kultura aniztasuna is cultural diversity. It is kultura, culture, plus aniztasuna, diversity.",
       "example": {
         "basque": "Kultura aniztasuna aberastasuna da.",
         "english": "Cultural diversity is a richness."
@@ -8939,7 +8939,7 @@
       "cefr": "B2",
       "topic": "colors",
       "pronunciation": "oh-LEE-bah BER-deh-ah",
-      "notes": "Olive green. Oliba (olive) + berdea (green).",
+      "notes": "Oliba berdea is olive green. It is oliba, olive, plus berdea, green.",
       "example": {
         "basque": "Mendia oliba berdea da udazkenean.",
         "english": "The mountain is olive green in autumn."
@@ -9121,7 +9121,7 @@
       "cefr": "B2",
       "topic": "food",
       "pronunciation": "mah-EYE-ah er-reh-ser-BAH-too",
-      "notes": "To reserve a table. Mahai (table) + erreserbatu (to reserve).",
+      "notes": "Mahaia erreserbatu is to reserve a table. It is mahai, table, plus erreserbatu, to reserve.",
       "example": {
         "basque": "Gaueko zortzietarako mahaia erreserbatu dut.",
         "english": "I have reserved a table for eight o'clock in the evening."
@@ -11581,7 +11581,7 @@
       "cefr": "A1",
       "topic": "family",
       "pronunciation": "eh-mah-KOO-meh-ah",
-      "notes": "Emakume is often explained as eme (female) + kume (offspring), though the exact origin is debated. Andrea (lady) is a common alternative, used as a respectful term and in names like Andre Maria (the Virgin Mary).",
+      "notes": "Emakume is often explained as eme, female, plus kume, offspring, though the exact origin is debated. Andrea, lady, is a common alternative, used as a respectful term and in names like Andre Maria, the Virgin Mary.",
       "example": {
         "basque": "Emakumea medikua da.",
         "english": "The woman is a doctor."
