@@ -1765,7 +1765,7 @@
       "cefr": "A2",
       "topic": "culture",
       "pronunciation": "chah-PEH-lah",
-      "notes": "The Basque beret, a symbol of cultural identity worn by men and women. Txapelketa = championship (literally beret-contest, since the winner receives a txapela). Comes in many colors though black is traditional.",
+      "notes": "The Basque beret, a symbol of cultural identity worn by men and women. Txapelketa is championship, literally beret-contest, since the winner receives a txapela. It comes in many colors, though black is traditional.",
       "example": {
         "basque": "Txapela janztea ohikoa da.",
         "english": "Wearing the beret is customary."
@@ -2417,7 +2417,7 @@
       "cefr": "B1",
       "topic": "family",
       "pronunciation": "es-KON-tsah",
-      "notes": "Ezkontza = wedding. Ezkondu = to marry. Ezkontide = spouse. Ezkongai = engaged person.",
+      "notes": "Ezkontza is wedding. Ezkondu is to marry, ezkontide is spouse, and ezkongai is engaged person.",
       "example": {
         "basque": "Ezkontza ederra zen.",
         "english": "The wedding was beautiful."
@@ -2483,7 +2483,7 @@
       "cefr": "B1",
       "topic": "work",
       "pronunciation": "lan-BEE-deh-ah",
-      "notes": "Lanbidea = profession. Lan = work + bide = path. Literally the work-path. What is your profession? = Zein da zure lanbidea?",
+      "notes": "Lanbidea is profession. It is lan, work, plus bide, path, so it is literally the work-path. Zein da zure lanbidea? means \"What is your profession?\"",
       "example": {
         "basque": "Irakaslea zen lanbidez.",
         "english": "She was a teacher by profession."
@@ -2496,7 +2496,7 @@
       "cefr": "B1",
       "topic": "work",
       "pronunciation": "sol-DAH-tah",
-      "notes": "Soldata = salary or wage. A Romance loan, related to Spanish sueldo. Soldata igoera = pay raise. Gutxieneko soldata = minimum wage.",
+      "notes": "Soldata is salary or wage, a Romance loan related to Spanish sueldo. Soldata igoera is pay raise, and gutxieneko soldata is minimum wage.",
       "example": {
         "basque": "Soldata txikia da.",
         "english": "The salary is small."
@@ -2509,7 +2509,7 @@
       "cefr": "B1",
       "topic": "work",
       "pronunciation": "en-PREH-sah",
-      "notes": "Enpresa = company. Enpresaria = entrepreneur. Enpresa txikia = small business. The Basque Country has a strong tradition of cooperatives, such as Mondragon.",
+      "notes": "Enpresa is company. Enpresaria is entrepreneur, and enpresa txikia is small business. The Basque Country has a strong tradition of cooperatives, such as Mondragon.",
       "example": {
         "basque": "Enpresa txikia da.",
         "english": "The company is small."
@@ -2522,7 +2522,7 @@
       "cefr": "B1",
       "topic": "work",
       "pronunciation": "eh-rah-KOON-deh-ah",
-      "notes": "Erakundea = organization. Eratu = to form/organize (root). Erakunde publikoa = public institution. Erakunde soziala = social organization.",
+      "notes": "Erakundea is organization, and eratu, to form or organize, is the root. Erakunde publikoa is public institution, and erakunde soziala is social organization.",
       "example": {
         "basque": "Nazioarteko erakundeak.",
         "english": "International organizations."
@@ -2535,7 +2535,7 @@
       "cefr": "B1",
       "topic": "work",
       "pronunciation": "in-DOOS-tree-ah",
-      "notes": "Industria = industry. Industriala = industrial. Bilbo (Bilbao) was once a major steel and shipbuilding center.",
+      "notes": "Industria is industry, and industriala is industrial. Bilbo (Bilbao) was once a major steel and shipbuilding center.",
       "example": {
         "basque": "Industrian lan egin.",
         "english": "To work in industry."
@@ -2548,7 +2548,7 @@
       "cefr": "B1",
       "topic": "culture",
       "pronunciation": "chah-pel-KEH-tah",
-      "notes": "Championship. Txapela = beret + -keta = contest. The national bertsolari championship (Bertsolari Txapelketa Nagusia) is held every four years. Its 2022 final was sung in a full arena in Iruñea (Pamplona).",
+      "notes": "Txapelketa is championship. It is txapela, beret, plus -keta, contest. The national bertsolari championship, Bertsolari Txapelketa Nagusia, is held every four years. Its 2022 final was sung in a full arena in Iruñea (Pamplona).",
       "example": {
         "basque": "Nik hamazazpi urte nituela, egin zen bertsolari-txapelketa bat.",
         "english": "When I was seventeen, a bertsolari championship was held."
@@ -2561,7 +2561,7 @@
       "cefr": "B1",
       "topic": "culture",
       "pronunciation": "ber-tsoh-LAH-ree-ah",
-      "notes": "Bertsolaria = verse singer (bertsolaritza practitioner). Improvises in strict meter and rhyme on given themes. The national championship is held every four years.",
+      "notes": "Bertsolaria is verse singer, a practitioner of bertsolaritza. A bertsolari improvises in strict meter and rhyme on given themes. The national championship is held every four years.",
       "example": {
         "basque": "Bertsolaria bikaina da.",
         "english": "The verse singer is excellent."
@@ -2574,7 +2574,7 @@
       "cefr": "B1",
       "topic": "culture",
       "pronunciation": "oh-EE-too-rah",
-      "notes": "Ohitura = custom or habit. Ohitu = to get used to. Ohiturak eta balioak = customs and values.",
+      "notes": "Ohitura is custom or habit. Ohitu is to get used to. Ohiturak eta balioak is customs and values.",
       "example": {
         "basque": "Antzinako ohiturak.",
         "english": "Ancient customs."
@@ -2587,7 +2587,7 @@
       "cefr": "B1",
       "topic": "culture",
       "pronunciation": "er-REE-too-ah",
-      "notes": "Erritu = ritual. Errituzko = ritual/ceremonial.",
+      "notes": "Erritu is ritual. Errituzko is ritual or ceremonial.",
       "example": {
         "basque": "Ehorzte errituak.",
         "english": "Funeral rites."
@@ -4228,7 +4228,7 @@
       "cefr": "B1",
       "topic": "work",
       "pronunciation": "neh-goh-SEE-oh-ah",
-      "notes": "Business or a deal. Negozio ona = good business. Negozioak egin = to do business. From Spanish negocio.",
+      "notes": "Negozioa is business or a deal, from Spanish negocio. Negozio ona is good business, and negozioak egin is to do business.",
       "example": {
         "basque": "Negozio ona da.",
         "english": "It is good business."
@@ -4725,7 +4725,7 @@
       "cefr": "B1",
       "topic": "family",
       "pronunciation": "ah-dop-SEE-oh-ah",
-      "notes": "Adoption. Adoptatu = to adopt. Adoptatutako haurra = adopted child.",
+      "notes": "Adopzioa is adoption. Adoptatu is to adopt, and adoptatutako haurra is adopted child.",
       "example": {
         "basque": "Adopzioa aukera ederra da.",
         "english": "Adoption is a wonderful option."
@@ -4843,7 +4843,7 @@
       "cefr": "B1",
       "topic": "culture",
       "pronunciation": "ah-BER-ree eh-GOON-ah",
-      "notes": "Basque Homeland Day, celebrated on Easter Sunday. Aberri = homeland + eguna = day. A major political and cultural celebration, with demonstrations across the Basque Country and the diaspora.",
+      "notes": "Aberri Eguna is Basque Homeland Day, celebrated on Easter Sunday. It is aberri, homeland, plus eguna, day. It is a major political and cultural celebration, with demonstrations across the Basque Country and the diaspora.",
       "example": {
         "basque": "Aberri Egunean manifestazioa dago.",
         "english": "There is a demonstration on Basque Homeland Day."
@@ -5064,7 +5064,7 @@
       "cefr": "B1",
       "topic": "work",
       "pronunciation": "chos-TEH-nah",
-      "notes": "Report or document. Txostena idatzi = to write a report. Urteko txostena = annual report. Official documents in the Basque public administration are issued in Basque alongside Spanish.",
+      "notes": "Txostena is report or document. Txostena idatzi is to write a report, and urteko txostena is annual report. Official documents in the Basque public administration are issued in Basque alongside Spanish.",
       "example": {
         "basque": "Txostena prestatu behar dut.",
         "english": "I need to prepare the report."
@@ -5077,7 +5077,7 @@
       "cefr": "B1",
       "topic": "work",
       "pronunciation": "kon-TRAH-too-ah",
-      "notes": "Contract. Kontratua sinatu = to sign a contract. Lan-kontratua = work contract. Aldi baterako kontratua = temporary contract.",
+      "notes": "Kontratua is contract. Kontratua sinatu is to sign a contract, lan-kontratua is work contract, and aldi baterako kontratua is temporary contract.",
       "example": {
         "basque": "Kontratua sinatu dut.",
         "english": "I have signed the contract."
@@ -5506,7 +5506,7 @@
       "cefr": "B1",
       "topic": "body",
       "pronunciation": "mas-KOO-ree-ah",
-      "notes": "Maskuria = bladder (gernu-maskuria = urinary bladder). Do not confuse with sabela (stomach/belly) or sabelaldea (abdominal area).",
+      "notes": "Maskuria is bladder, and gernu-maskuria is urinary bladder. Do not confuse it with sabela, stomach or belly, or sabelaldea, abdominal area.",
       "example": {
         "basque": "Gernu-maskurian arazoak ditut.",
         "english": "I have problems with my bladder."
@@ -5532,7 +5532,7 @@
       "cefr": "B1",
       "topic": "body",
       "pronunciation": "bee-REE-kah",
-      "notes": "Lung. Birikak = lungs (plural). Biriketako gaixotasuna = lung disease. Birika osasuntsuak = healthy lungs.",
+      "notes": "Birika is lung, and birikak is lungs, the plural. Biriketako gaixotasuna is lung disease, and birika osasuntsuak is healthy lungs.",
       "example": {
         "basque": "Birikak garbi ditu.",
         "english": "Her lungs are clear."
@@ -5636,7 +5636,7 @@
       "cefr": "B1",
       "topic": "family",
       "pronunciation": "dee-bor-TSEE-oh-ah",
-      "notes": "Divorce. Dibortziatu = to divorce. Dibortziatua = divorced. From Spanish divorcio. Spain legalized divorce in 1981.",
+      "notes": "Dibortzioa is divorce, from Spanish divorcio. Dibortziatu is to divorce, and dibortziatua is divorced. Spain legalized divorce in 1981.",
       "example": {
         "basque": "Dibortzioa eskatu dute.",
         "english": "They have filed for divorce."
@@ -6026,7 +6026,7 @@
       "cefr": "B1",
       "topic": "body",
       "pronunciation": "gheel-tsoo-ROON-ak",
-      "notes": "Giltzurrunak = kidneys (plural). Giltzurrun = kidney (singular). Giltzurruneko harriak = kidney stones. Gernubideak = urinary tract.",
+      "notes": "Giltzurrunak is kidneys, the plural, and giltzurrun is kidney, the singular. Giltzurruneko harriak is kidney stones. Gernubideak is urinary tract.",
       "example": {
         "basque": "Giltzurrunak ondo daude.",
         "english": "The kidneys are fine."
@@ -7209,7 +7209,7 @@
       "cefr": "B1",
       "topic": "culture",
       "pronunciation": "es-kool-TOO-rah",
-      "notes": "Eskultura = sculpture. Eskultore = sculptor. Eduardo Chillida and Jorge Oteiza are well-known Basque sculptors. Chillida Leku, a museum near Donostia (San Sebastián), shows Chillida's large works outdoors.",
+      "notes": "Eskultura is sculpture, and eskultore is sculptor. Eduardo Chillida and Jorge Oteiza are well-known Basque sculptors. Chillida Leku, a museum near Donostia (San Sebastián), shows Chillida's large works outdoors.",
       "example": {
         "basque": "Eskultura bikaina da.",
         "english": "The sculpture is magnificent."
@@ -7261,7 +7261,7 @@
       "cefr": "B1",
       "topic": "body",
       "pronunciation": "TREE-pak",
-      "notes": "Tripak = guts or intestines (plural). Tripa = gut (singular). Tripako mina dut = I have a stomach ache. Tripakiak = Basque tripe stew (a traditional dish). Also colloquially: tripa bete = full belly.",
+      "notes": "Tripak is guts or intestines, the plural, and tripa is gut, the singular. Tripako mina dut means \"I have a stomach ache.\" Tripakiak is Basque tripe stew, a traditional dish. Colloquially, tripa bete is full belly.",
       "example": {
         "basque": "Tripako mina dut.",
         "english": "I have a stomach ache."
@@ -7509,7 +7509,7 @@
       "cefr": "B1",
       "topic": "body",
       "pronunciation": "gheel-tsah-DOO-rah",
-      "notes": "Giltzadura = joint (body). Giltzadurak zaintzea = to care for joints. Giltza = key. Giltzadurako mina = joint pain.",
+      "notes": "Giltzadura is joint, in the body. Giltzadurak zaintzea is to care for joints. Giltza is key. Giltzadurako mina is joint pain.",
       "example": {
         "basque": "Giltzadurako mina dut.",
         "english": "I have joint pain."
@@ -7522,7 +7522,7 @@
       "cefr": "B1",
       "topic": "body",
       "pronunciation": "SOW-ree-ah",
-      "notes": "Zauria = wound or injury. Zauri = wound (root). Zauritua = injured/wounded. Zauria sendatu = to heal a wound. Zauritu = to injure/wound. Zauririk gabe = unharmed.",
+      "notes": "Zauria is wound or injury, and zauri is the root. Zauritua is injured or wounded, and zauritu is to injure or wound. Zauria sendatu is to heal a wound, and zauririk gabe is unharmed.",
       "example": {
         "basque": "Zauria sendatzen ari da.",
         "english": "The wound is healing."
@@ -7548,7 +7548,7 @@
       "cefr": "B1",
       "topic": "body",
       "pronunciation": "sen-dah-GAI-ah",
-      "notes": "Sendagaia = medicine or remedy, from sendatu (to heal). Sendagilea = doctor (healer). In everyday speech botika covers both the medicine and the pharmacy; farmazia is the pharmacy itself. Sendagai naturalak = natural remedies.",
+      "notes": "Sendagaia is medicine or remedy, from sendatu, to heal. Sendagilea is doctor, a healer. In everyday speech botika covers both the medicine and the pharmacy, and farmazia is the pharmacy itself. Sendagai naturalak is natural remedies.",
       "example": {
         "basque": "Sendagaia hartu behar dut.",
         "english": "I need to take medicine."
@@ -8419,7 +8419,7 @@
       "cefr": "B1",
       "topic": "family",
       "pronunciation": "dee-bor-tsee-ah-TOO-ah",
-      "notes": "Divorced. From Spanish divorciado. Dibortziatu = to divorce. Dibortzioa = divorce.",
+      "notes": "Dibortziatua is divorced, from Spanish divorciado. Dibortziatu is to divorce, and dibortzioa is divorce.",
       "example": {
         "basque": "Nire gurasoak dibortziatu ziren.",
         "english": "My parents got divorced."
@@ -8445,7 +8445,7 @@
       "cefr": "B1",
       "topic": "family",
       "pronunciation": "owr-TSAH-roh-ah (h is silent)",
-      "notes": "Childhood. Haur (child) + -tzaroa (period of). Haurtzaroko oroimenak = childhood memories. Haurtzaro zoriontsu = happy childhood.",
+      "notes": "Haurtzaroa is childhood. It is haur, child, plus -tzaroa, period of. Haurtzaroko oroimenak is childhood memories, and haurtzaro zoriontsu is happy childhood.",
       "example": {
         "basque": "Haurtzaroan mendian jolasten nintzen.",
         "english": "In childhood I played in the mountains."
@@ -9888,7 +9888,7 @@
       "cefr": "B1",
       "topic": "family",
       "pronunciation": "goo-RAH-soh bah-KAR-rah",
-      "notes": "Single parent. Guraso (parent) + bakarra (alone/single). Guraso bakarreko familia = single-parent family.",
+      "notes": "Guraso bakarra is single parent. It is guraso, parent, plus bakarra, alone or single. Guraso bakarreko familia is single-parent family.",
       "example": {
         "basque": "Guraso bakarreko familia asko daude.",
         "english": "There are many single-parent families."
@@ -9927,7 +9927,7 @@
       "cefr": "B1",
       "topic": "body",
       "pronunciation": "moos-KOO-loo-ah",
-      "notes": "Muscle. From Spanish músculo. Muskulu-mina = muscle pain. Muskuluak landu = to work the muscles. Muskulu-lesio = muscle injury.",
+      "notes": "Muskulua is muscle, from Spanish músculo. Muskulu-mina is muscle pain, muskuluak landu is to work the muscles, and muskulu-lesio is muscle injury.",
       "example": {
         "basque": "Muskuluak entrenatu behar ditut.",
         "english": "I need to train my muscles."
@@ -9940,7 +9940,7 @@
       "cefr": "B1",
       "topic": "body",
       "pronunciation": "ten-DOY-ah",
-      "notes": "Tendon. From Spanish tendón. Tendoi-lesio = tendon injury. Akilesen tendoia = Achilles tendon.",
+      "notes": "Tendoia is tendon, from Spanish tendón. Tendoi-lesio is tendon injury, and Akilesen tendoia is Achilles tendon.",
       "example": {
         "basque": "Tendoi-lesio bat dut belaunean.",
         "english": "I have a tendon injury in my knee."
@@ -9979,7 +9979,7 @@
       "cefr": "B1",
       "topic": "work",
       "pronunciation": "LAN es-KAIN-tsah",
-      "notes": "Job offer. Lan (work) + eskaintza (offer). Lan eskaintza bat jaso = to receive a job offer. Lan eskaintzak bilatu = to look for job offers.",
+      "notes": "Lan eskaintza is job offer. It is lan, work, plus eskaintza, offer. Lan eskaintza bat jaso is to receive a job offer, and lan eskaintzak bilatu is to look for job offers.",
       "example": {
         "basque": "Lan eskaintza on bat jaso dut.",
         "english": "I have received a good job offer."
@@ -9992,7 +9992,7 @@
       "cefr": "B1",
       "topic": "work",
       "pronunciation": "koo-ree-KOO-loo-mah",
-      "notes": "Resume or CV. International term also written as curriculum vitae. Curriculuma bidali = to send a resume. Curriculuma eguneratu = to update the resume.",
+      "notes": "Curriculuma is resume or CV, an international term also written as curriculum vitae. Curriculuma bidali is to send a resume, and curriculuma eguneratu is to update the resume.",
       "example": {
         "basque": "Nire curriculuma bidali dut.",
         "english": "I have sent my resume."
@@ -10473,7 +10473,7 @@
       "cefr": "B1",
       "topic": "work",
       "pronunciation": "er-reh-TEE-roh-ah",
-      "notes": "Retirement. From Spanish retiro. Erretirora joan = to retire. Erretiro adina = retirement age. Erretiro pentsioa = retirement pension.",
+      "notes": "Erretiroa is retirement, from Spanish retiro. Erretirora joan is to retire, erretiro adina is retirement age, and erretiro pentsioa is retirement pension.",
       "example": {
         "basque": "Erretirora joango naiz hurrengo urtean.",
         "english": "I will retire next year."
@@ -10486,7 +10486,7 @@
       "cefr": "B1",
       "topic": "work",
       "pronunciation": "seen-dee-KAH-too-ah",
-      "notes": "Labor union. ELA and LAB are the main Basque unions. Sindikatuan sartu = to join a union. Sindikatu kidea = union member.",
+      "notes": "Sindikatua is labor union. ELA and LAB are the main Basque unions. Sindikatuan sartu is to join a union, and sindikatu kidea is union member.",
       "example": {
         "basque": "Sindikatuan nago nire eskubideak babesteko.",
         "english": "I am in the union to protect my rights."
