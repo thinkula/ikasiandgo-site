@@ -5684,14 +5684,14 @@
     {
       "id": "sumindura",
       "basque": "Sumindura",
-      "english": "Frustration / Resentment",
+      "english": "Anger / Fury",
       "cefr": "B2",
       "topic": "emotions",
       "pronunciation": "soo-min-DOO-rah",
-      "notes": "Sumindura is frustration or deep resentment. Sumindu is to become irritated or exasperated, sumin is irritation, and sumingarria is infuriating.",
+      "notes": "Sumindura is intense anger or fury. Sumindu is to become irritated or exasperated, sumin is irritation, and sumingarria is infuriating.",
       "example": {
         "basque": "Sumindura handia sentitzen dut.",
-        "english": "I feel great frustration."
+        "english": "I feel great anger."
       }
     },
     {
@@ -7784,7 +7784,7 @@
       "pronunciation": "ES-too-ah",
       "notes": "Estua is narrow or tight. Estu egon is to be in a tight spot, and estualdia is a tight moment. Estutasuna is distress or a tight spot.",
       "example": {
-        "basque": "Bide estua da.",
+        "basque": "Bidea estua da.",
         "english": "The road is narrow."
       }
     },
@@ -8588,9 +8588,9 @@
       "cefr": "B2",
       "topic": "food",
       "pronunciation": "er-reh-SEH-tah",
-      "notes": "Errezeta is recipe, from Spanish receta. Errezeta jarraitu is to follow a recipe.",
+      "notes": "Errezeta is recipe, from Spanish receta. Errezetari jarraitu is to follow a recipe.",
       "example": {
-        "basque": "Amaren errezeta jarraituko dut.",
+        "basque": "Amaren errezetari jarraituko diot.",
         "english": "I will follow my mother's recipe."
       }
     },
@@ -9962,14 +9962,14 @@
     {
       "id": "hilabete_bat_barru",
       "basque": "Hilabete bat barru",
-      "english": "In one month / Within a month",
+      "english": "In one month",
       "cefr": "B1",
       "topic": "time",
       "pronunciation": "ee-lah-BEH-teh bat BAR-roo (h is silent)",
-      "notes": "Hilabete bat barru is in one month or within a month. It is hilabete, month, plus bat, one, plus barru, within or inside. This pattern works with any time. Aste bat barru is in a week, and urte bat barru is in a year.",
+      "notes": "Hilabete bat barru is in one month, once a month has passed. It is hilabete, month, plus bat, one, plus barru, inside, which after a span of time means once that time has passed. This pattern works with any time. Aste bat barru is in a week, and urte bat barru is in a year.",
       "example": {
         "basque": "Hilabete bat barru itzuliko naiz.",
-        "english": "I will return within a month."
+        "english": "I will return in a month."
       }
     },
     {
@@ -14517,15 +14517,19 @@
               "and"
             ],
             [
-              "beroa",
+              "bero",
               "hot"
             ],
             [
-              "da.",
-              "it is."
+              "egiten",
+              "makes"
+            ],
+            [
+              "du.",
+              "it."
             ]
           ],
-          "tr": "The sun is out and it is hot."
+          "tr": "The sun is out and it is hot. (lit. it makes hot)"
         },
         {
           "w": [
@@ -15206,7 +15210,7 @@
               "dance"
             ],
             [
-              "dute.",
+              "dira.",
               "do."
             ]
           ],
@@ -15215,7 +15219,7 @@
         {
           "w": [
             [
-              "Bertsolariak",
+              "Bertsolariek",
               "The verse-singers"
             ],
             [
