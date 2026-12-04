@@ -1791,7 +1791,7 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "BEE-deh-ah",
-      "notes": "Bidea = path, way, road, or method/means. Bide eman = to allow/give way. Bidegabea = unjust (without a way). Autobidea = highway. Burubidea = judgment/course of action.",
+      "notes": "Bidea is a path, way, or road, and also a method or means. Bide eman is to allow or give way. Bidegabea is unjust, literally without a way. Autobidea is a highway. Burubidea is judgment or a course of action.",
       "example": {
         "basque": "Bidea luzea da.",
         "english": "The road is long."
@@ -1804,7 +1804,7 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "MAH-pah",
-      "notes": "Mapa = map. From Spanish mapa. Euskal Herriko mapa = map of the Basque Country.",
+      "notes": "Mapa is a map, from Spanish mapa. Euskal Herriko mapa is a map of the Basque Country.",
       "example": {
         "basque": "Mapa behar dut.",
         "english": "I need a map."
@@ -1817,7 +1817,7 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "gel-TOH-kee-ah",
-      "notes": "Geltokia = station. Gelditu = to stop, so geltokia is literally the stopping place. Autobus geltokia = bus station.",
+      "notes": "Geltokia is a station. Gelditu is to stop, so geltokia is literally the stopping place. Autobus geltokia is a bus station.",
       "example": {
         "basque": "Geltokia hurbil dago.",
         "english": "The station is nearby."
@@ -1830,7 +1830,7 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "KOH-cheh-ah",
-      "notes": "Kotxea comes from Spanish coche, and it is common in everyday speech. In writing, the Basque Language Academy recommends autoa instead. Kotxea aparkatu = to park the car.",
+      "notes": "Kotxea comes from Spanish coche, and it is common in everyday speech. In writing, the Basque Language Academy recommends autoa instead. Kotxea aparkatu is to park the car.",
       "example": {
         "basque": "Kotxea aparkatu dut.",
         "english": "I parked the car."
@@ -1843,7 +1843,7 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "ee-tsah-SON-tsee-ah",
-      "notes": "Itsasontzia = ship (itsaso=sea + ontzia=vessel). Basque cod fishermen were working Newfoundland waters in the 1500s.",
+      "notes": "Itsasontzia is a ship, from itsaso, sea, and ontzia, vessel. Basque cod fishermen were working Newfoundland waters in the 1500s.",
       "example": {
         "basque": "Itsasontzia handia da.",
         "english": "The ship is large."
@@ -1869,7 +1869,7 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "oh-sah-SOO-nah",
-      "notes": "Osasuna = health. Also the name of the Iruñea (Pamplona) soccer club. Osasun ona = good health. Osasuntsu = healthy. Osasuna! is also the toast, like cheers.",
+      "notes": "Osasuna is health. It is also the name of the soccer club of Iruñea, Pamplona. Osasun ona is good health, and osasuntsu is healthy. Osasuna! is also the toast, like cheers.",
       "mcOnly": true,
       "example": {
         "basque": "Osasuna zaindu behar duzu.",
@@ -1883,7 +1883,7 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "sen-dah-ghee-LEH-ah",
-      "notes": "Sendagilea = doctor. Sendatu = to heal. Sendabidea = remedy/cure (healing-path). Sendagile is literally the one who heals.",
+      "notes": "Sendagilea is a doctor. Sendatu is to heal, so sendagile is literally the one who heals. Sendabidea is a remedy or cure, literally healing-path.",
       "example": {
         "basque": "Sendagilea etorri da.",
         "english": "The doctor has come."
@@ -1896,7 +1896,7 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "os-pee-TAH-leh-ah",
-      "notes": "Ospitalea = hospital. From Latin hospitale. Osakidetza is the Basque public health service.",
+      "notes": "Ospitalea is a hospital, from Latin hospitale. Osakidetza is the Basque public health service.",
       "example": {
         "basque": "Ospitalea hurbil dago.",
         "english": "The hospital is nearby."
@@ -1909,7 +1909,7 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "ar-NAH-sah",
-      "notes": "Arnasa = breath. Arnasa hartu = to take a breath/breathe in. Arnasgune = breathing space. Arnastu = to breathe.",
+      "notes": "Arnasa is breath. Arnasa hartu is to take a breath or breathe in. Arnasgune is a breathing space. Arnastu is to breathe.",
       "example": {
         "basque": "Arnasa hartu.",
         "english": "Take a breath."
@@ -3758,7 +3758,7 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "BEE-see",
-      "notes": "Bizi = to live. Bizi naiz = I am alive / I live. Non bizi zara? = Where do you live? Bizirik = alive. Bizitza = life/livelihood.",
+      "notes": "Bizi is to live. Bizi naiz is \"I am alive\" or \"I live.\" Non bizi zara? is \"Where do you live?\" Bizirik is alive. Bizitza is life or livelihood.",
       "example": {
         "basque": "Non bizi zara?",
         "english": "Where do you live?"
@@ -3953,7 +3953,7 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "fak-TOO-rah",
-      "notes": "Faktura = invoice, the formal document used in business. In a restaurant ask for the bill with Kontua, mesedez.",
+      "notes": "Faktura is an invoice, the formal document used in business. In a restaurant ask for the bill with Kontua, mesedez.",
       "example": {
         "basque": "Faktura, mesedez.",
         "english": "The invoice, please."
@@ -4384,7 +4384,7 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "sor-BAL-dah",
-      "notes": "Shoulder. Sorbaldak = shoulders. Sorbalda zabal = broad-shouldered.",
+      "notes": "Sorbalda is the shoulder, and sorbaldak is shoulders. Sorbalda zabal is broad-shouldered.",
       "example": {
         "basque": "Sorbaldetako mina dut.",
         "english": "My shoulders hurt."
@@ -4530,7 +4530,7 @@
       "cefr": "A2",
       "topic": "nature",
       "pronunciation": "ah-REE-tsah (h is silent)",
-      "notes": "Oak. The Gernikako Arbola (Tree of Gernika) is an oak under which the assemblies of Bizkaia met, and the symbol of Basque freedoms. Haritz = oak (root).",
+      "notes": "Haritza is the oak, and haritz is the root. The Gernikako Arbola, the Tree of Gernika, is an oak under which the assemblies of Bizkaia met, and the symbol of Basque freedoms.",
       "example": {
         "basque": "Haritza Euskal Herriaren sinboloa da.",
         "english": "The oak is a symbol of the Basque Country."
@@ -4556,7 +4556,7 @@
       "cefr": "A2",
       "topic": "nature",
       "pronunciation": "men-dee-ler-ROH-ah",
-      "notes": "Mountain range. Mendi = mountain + lerroa = row/line. The Pyrenees are Pirinioak in Basque.",
+      "notes": "Mendilerroa is a mountain range. It joins mendi, mountain, and lerroa, row or line. The Pyrenees are Pirinioak in Basque.",
       "example": {
         "basque": "Mendilerroa ederra da.",
         "english": "The mountain range is beautiful."
@@ -5155,7 +5155,7 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "pah-sah-POR-teh-ah",
-      "notes": "Passport. Pasaportea galdu dut = I have lost my passport. Pasaportea berritu = to renew a passport.",
+      "notes": "Pasaportea is a passport. Pasaportea galdu dut is \"I have lost my passport.\" Pasaportea berritu is to renew a passport.",
       "example": {
         "basque": "Pasaportea non dago?",
         "english": "Where is the passport?"
@@ -5480,7 +5480,7 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "beh-LOW-nak (LOW rhymes with now)",
-      "notes": "Knees (plural). Belaun = knee (singular). Belaunetan = on one's knees. Belaunikatu = to kneel. Belaunaldi = generation, from belaun (knee; in older Basque also a link of lineage) + aldi (period).",
+      "notes": "Belaunak is knees, the plural, and belaun is one knee. Belaunetan is on one's knees, and belaunikatu is to kneel. Belaunaldi is a generation, from belaun, knee, which in older Basque was also a link of lineage, plus aldi, period.",
       "example": {
         "basque": "Belaunetako mina dut.",
         "english": "My knees hurt."
@@ -5493,7 +5493,7 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "AH-tsak (h is silent)",
-      "notes": "Fingers (plural). Hatz = finger (singular). Behatza (oineko hatza) = toe. Oinatza = footprint. Hatz erakuslea = index finger (pointing finger). Hatz txikia = little finger. Hatzaz erakutsi = to point at.",
+      "notes": "Hatzak is fingers, the plural, and hatz is one finger. Behatza, or oineko hatza, is a toe. Oinatza is a footprint. Hatz erakuslea is the index finger, literally pointing finger, and hatz txikia is the little finger. Hatzaz erakutsi is to point at.",
       "example": {
         "basque": "Hatzak garbitu behar ditut.",
         "english": "I need to clean my fingers."
@@ -5948,7 +5948,7 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "oo-KON-doh-ah",
-      "notes": "Ukondoa = elbow. Ukondo = elbow (root). Ukondoaz jo = to elbow/nudge. Ukondoka = by elbowing through.",
+      "notes": "Ukondoa is the elbow, and ukondo is the root. Ukondoaz jo is to elbow or nudge. Ukondoka is by elbowing through.",
       "example": {
         "basque": "Ukondoko mina dut.",
         "english": "My elbow hurts."
@@ -5961,7 +5961,7 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "es-koo-moo-TOOR-rah",
-      "notes": "Eskumuturra = wrist. Esku = hand + mutur = snout/tip. Literally the tip of the hand. Eskumuturreko mina = wrist pain. Erlojua eskumuturrean = watch on the wrist.",
+      "notes": "Eskumuturra is the wrist. It joins esku, hand, and mutur, snout or tip, so it is literally the tip of the hand. Eskumuturreko mina is wrist pain. Erlojua eskumuturrean is a watch on the wrist.",
       "example": {
         "basque": "Eskumuturra apurtu dut.",
         "english": "I broke my wrist."
@@ -5974,7 +5974,7 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "boo-lar-RAL-deh-ah",
-      "notes": "Bularraldea = chest. Bular = chest/breast (root). Bularra = chest. Bularreko mina = chest pain. Bular-hezurra = breastbone; saihets-hezurra = rib. Bulartsu = brave/gutsy. Bularrez bular = chest to chest.",
+      "notes": "Bularraldea is the chest. Bular is the root, chest or breast, and bularra is the chest. Bularreko mina is chest pain. Bular-hezurra is the breastbone, and saihets-hezurra is a rib. Bulartsu is brave or gutsy. Bularrez bular is chest to chest.",
       "example": {
         "basque": "Bularraldeko mina dut.",
         "english": "I have chest pain."
@@ -5987,7 +5987,7 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "ah-SAH-lah",
-      "notes": "Azala = skin or cover/surface. Azal = skin/peel/bark/cover (root). Frutaren azala = fruit skin/peel. Liburuaren azala = book cover. Azaleko = superficial/surface-level.",
+      "notes": "Azala is skin, or a cover or surface. Azal is the root, covering skin, peel, bark, and cover. Frutaren azala is fruit skin or peel, and liburuaren azala is a book cover. Azaleko is superficial or surface-level.",
       "example": {
         "basque": "Azala leuna du.",
         "english": "He has smooth skin."
@@ -6013,7 +6013,7 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "eh-SOOR-rah (h is silent)",
-      "notes": "Hezurra = bone. Hezur = bone (root). Hezurra hautsi = to break a bone. Hezurdura = skeleton. Hezurretaraino = to the bone.",
+      "notes": "Hezurra is a bone, and hezur is the root. Hezurra hautsi is to break a bone. Hezurdura is a skeleton. Hezurretaraino is to the bone.",
       "example": {
         "basque": "Hezurra hautsi dut.",
         "english": "I have broken a bone."
@@ -6221,7 +6221,7 @@
       "cefr": "A2",
       "topic": "nature",
       "pronunciation": "LAR-reh-ah",
-      "notes": "Larrea = meadow or pasture. Larre = pasture (root). Larratu = to put animals out to pasture. Many place names include -larre.",
+      "notes": "Larrea is a meadow or pasture, and larre is the root. Larratu is to put animals out to pasture. Many place names include -larre.",
       "example": {
         "basque": "Ardiak larrean daude.",
         "english": "The sheep are in the meadow."
@@ -6663,7 +6663,7 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "gar-RAI-oh poo-BLEE-koh-ah",
-      "notes": "Garraio publikoa = public transportation. Garraio = transport + publikoa = public. Metro, autobus, trena = metro, bus, train. Euskotren and Metro Bilbao are two of the operators.",
+      "notes": "Garraio publikoa is public transportation. It joins garraio, transport, and publikoa, public. Metro, autobus, and trena are metro, bus, and train. Euskotren and Metro Bilbao are two of the operators.",
       "example": {
         "basque": "Garraio publikoa erabiltzen dut.",
         "english": "I use public transportation."
@@ -6676,7 +6676,7 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "sar-REH-rah",
-      "notes": "Sarrera = entrance, entry, or ticket. Sartu = to enter (root). Sarrera librea = free entry. Sarrera erosi = to buy a ticket. Sarrera nagusia = main entrance. Irteera = exit (opposite).",
+      "notes": "Sarrera is an entrance, an entry, or a ticket. Sartu, to enter, is the root. Sarrera librea is free entry, sarrera erosi is to buy a ticket, and sarrera nagusia is the main entrance. The opposite is irteera, exit.",
       "example": {
         "basque": "Bi sarrera erosi ditut.",
         "english": "I have bought two tickets."
@@ -6715,7 +6715,7 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "ow-toh-BEE-deh-ah",
-      "notes": "Autobidea = highway, the standard Basque compound (auto = car + bide = road). In everyday speech many people say the Spanish loan autopista. The AP-8 runs along the Basque coast. Peajea = toll.",
+      "notes": "Autobidea is a highway, the standard Basque compound of auto, car, and bide, road. In everyday speech many people say the Spanish loan autopista. The AP-8 runs along the Basque coast. Peajea is a toll.",
       "example": {
         "basque": "Autobidetik joan nintzen.",
         "english": "I took the highway."
@@ -6741,7 +6741,7 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "bee-dai-AH-ree-ah",
-      "notes": "Bidaiaria = traveler or passenger. Bidaia = journey + -ari (one who does). After izan the -a can also be dropped: bidaiari naiz = I am a traveler. Bidaiariak = travelers.",
+      "notes": "Bidaiaria is a traveler or passenger. It joins bidaia, journey, and -ari, one who does. After izan the -a can also be dropped, as in bidaiari naiz, \"I am a traveler.\" Bidaiariak is travelers.",
       "example": {
         "basque": "Bidaiari asko daude geltokian.",
         "english": "There are many travelers at the station."
@@ -7561,7 +7561,7 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "oh-SAH-soon SEN-troh-ah",
-      "notes": "Osasun zentroa = health center or clinic. Osasun = health + zentroa = center. Anbulatorioa is also used. Hitzordua eskatu = to make an appointment.",
+      "notes": "Osasun zentroa is a health center or clinic. It joins osasun, health, and zentroa, center. Anbulatorioa is also used. Hitzordua eskatu is to make an appointment.",
       "example": {
         "basque": "Osasun zentrora joan behar dut.",
         "english": "I need to go to the health center."
@@ -7678,7 +7678,7 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "GAL-doo",
-      "notes": "Galdu = to lose or to miss. Galduta nago = I am lost. Pasaportea galdu dut = I lost my passport. Trena galdu dut = I missed the train. Ez galdu! / Ez ezazu galdu! = don't lose it!",
+      "notes": "Galdu is to lose or to miss. Galduta nago is \"I am lost.\" Pasaportea galdu dut is \"I lost my passport\", and trena galdu dut is \"I missed the train.\" Ez galdu! or Ez ezazu galdu! is \"Don't lose it!\"",
       "example": {
         "basque": "Galduta nago.",
         "english": "I am lost."
@@ -7691,7 +7691,7 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "bee-DAI-ah eh-GHEE-teh-ah",
-      "notes": "Bidaia egitea = to travel (the activity). Bidaia = journey + egin = to do. Bidaiatzen dut = I travel. Bidaiak egitea = to go on trips. Maiz bidaiatzen duzu? = Do you travel often? Bidaiari = traveler.",
+      "notes": "Bidaia egitea is to travel, the activity. It joins bidaia, journey, and egin, to do. Bidaiatzen dut is \"I travel.\" Bidaiak egitea is to go on trips. Maiz bidaiatzen duzu? is \"Do you travel often?\" Bidaiari is a traveler.",
       "example": {
         "basque": "Bidaia egitea asko gustatzen zait.",
         "english": "I like traveling very much."
@@ -10343,7 +10343,7 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "MEE-nah",
-      "notes": "Pain (physical). Min egin = to hurt. Non mina duzu? = Where does it hurt? Buruko mina = headache. Sabeleko mina = stomachache. Hortzetako mina = toothache. The root min appears in many compounds.",
+      "notes": "Mina is pain, the physical kind. Min egin is to hurt. Non mina duzu? is \"Where does it hurt?\" Buruko mina is a headache, sabeleko mina is a stomachache, and hortzetako mina is a toothache. The root min appears in many compounds.",
       "example": {
         "basque": "Hanketan mina dut.",
         "english": "I have pain in my legs."
@@ -10356,7 +10356,7 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "gai-shoh-tah-SOO-nah",
-      "notes": "Illness or disease. Gaixo (sick) + -tasuna. Gaixotasun larria = serious illness. Gaixotasun kronikoa = chronic disease. Gaixotzea = to get sick.",
+      "notes": "Gaixotasuna is an illness or disease. It joins gaixo, sick, and -tasuna. Gaixotasun larria is a serious illness, and gaixotasun kronikoa is a chronic disease. Gaixotzea is to get sick.",
       "example": {
         "basque": "Gaixotasun bat dut eta medikuarengana joan behar dut.",
         "english": "I have an illness and I need to go to the doctor."
@@ -10369,7 +10369,7 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "es-TOO-lah",
-      "notes": "Cough. Eztul egin = to cough. Eztul lehorra = dry cough.",
+      "notes": "Eztula is a cough. Eztul egin is to cough. Eztul lehorra is a dry cough.",
       "example": {
         "basque": "Eztul asko egiten dut.",
         "english": "I cough a lot."
@@ -10382,7 +10382,7 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "BOO-roo-koh MEE-nah",
-      "notes": "Headache. Buru (head) + -ko (of) + mina (pain). Buruko min handia = bad headache. Migraina = migraine.",
+      "notes": "Buruko mina is a headache. It joins buru, head, -ko, of, and mina, pain. Buruko min handia is a bad headache. Migraina is a migraine.",
       "example": {
         "basque": "Buruko mina dut eta etzanda egon behar dut.",
         "english": "I have a headache and I need to lie down."
@@ -10447,7 +10447,7 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "eh-gas-KEEN char-TEH-lah (h is silent)",
-      "notes": "Plane ticket. Hegazkin (plane) + txartela (ticket/card). Joaneko txartela = one-way ticket. Joan-etorriko txartela = round-trip ticket. Txartela erosi = to buy a ticket.",
+      "notes": "Hegazkin txartela is a plane ticket. It joins hegazkin, plane, and txartela, ticket or card. Joaneko txartela is a one-way ticket, and joan-etorriko txartela is a round-trip ticket. Txartela erosi is to buy a ticket.",
       "example": {
         "basque": "Hegazkin txartela erosi behar dut.",
         "english": "I need to buy a plane ticket."
@@ -12638,7 +12638,7 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "oh-TSEH-ree-ah (h is silent)",
-      "notes": "Hotzeria = hotz (cold) + eri (sick), the old native word for illness that also gives eritasuna (illness). Hotzeria harrapatu = to catch a cold. Not the same as hotza, the temperature; colloquially the loan katarroa is also common.",
+      "notes": "Hotzeria is hotz, cold, plus eri, sick, the old native word for illness that also gives eritasuna, illness. Hotzeria harrapatu is to catch a cold. It is not the same as hotza, the temperature. Colloquially the loan katarroa is also common.",
       "example": {
         "basque": "Hotzeria harrapatu dut.",
         "english": "I have caught a cold."
@@ -12861,7 +12861,7 @@
       "cefr": "A2",
       "topic": "nature",
       "pronunciation": "on-DAR-tsah (h is silent)",
-      "notes": "Hondartza = hondar (sand) + -tza, a suffix of abundance, so a beach is literally a place of plentiful sand. Kontxa is the best-known beach in Donostia (San Sebastián).",
+      "notes": "Hondartza is hondar, sand, plus -tza, a suffix of abundance, so a beach is literally a place of plentiful sand. Kontxa is the best-known beach in Donostia, San Sebastián.",
       "example": {
         "basque": "Hondartzara goaz.",
         "english": "We are going to the beach."
@@ -12887,7 +12887,7 @@
       "cefr": "A2",
       "topic": "nature",
       "pronunciation": "OS-toh-ah (h is silent)",
-      "notes": "Hosto = leaf. Hosto erorkorra = deciduous (leaf falling).",
+      "notes": "Hosto is leaf. Hosto erorkorra is deciduous, literally leaf falling.",
       "example": {
         "basque": "Hostoak erortzen dira udazkenean.",
         "english": "The leaves fall in autumn."
@@ -12900,7 +12900,7 @@
       "cefr": "A2",
       "topic": "nature",
       "pronunciation": "AR-ree-ah (h is silent)",
-      "notes": "Harri = stone. Harrijasotzaileak (stone lifters) compete in herri kirolak, the rural sports, lifting stone blocks onto the shoulder. Harritu (to be amazed) literally means turned to stone, and place names like Arrieta mean place of stones.",
+      "notes": "Harri is stone. Harrijasotzaileak, stone lifters, compete in herri kirolak, the rural sports, lifting stone blocks onto the shoulder. Harritu, to be amazed, literally means turned to stone, and place names like Arrieta mean place of stones.",
       "example": {
         "basque": "Harria astuna da.",
         "english": "The stone is heavy."
