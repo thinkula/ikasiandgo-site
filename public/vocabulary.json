@@ -5027,7 +5027,7 @@
       "pronunciation": "NEH-goo-ah",
       "notes": "Negua is winter. Neguan is in winter, and neguak is winters. Winter brings snow, elurra, to the mountains and rain to the coast. Ski resorts operate in the Pyrenees. Neguko jaiak is winter festivals.",
       "example": {
-        "basque": "Neguan hotza egiten du.",
+        "basque": "Neguan hotz egiten du.",
         "english": "In winter it is cold."
       }
     },
@@ -5684,14 +5684,14 @@
     {
       "id": "sumindura",
       "basque": "Sumindura",
-      "english": "Anger / Fury",
+      "english": "Fury / Intense anger",
       "cefr": "B2",
       "topic": "emotions",
       "pronunciation": "soo-min-DOO-rah",
       "notes": "Sumindura is intense anger or fury. Sumindu is to become irritated or exasperated, sumin is irritation, and sumingarria is infuriating.",
       "example": {
         "basque": "Sumindura handia sentitzen dut.",
-        "english": "I feel great anger."
+        "english": "I feel great fury."
       }
     },
     {
@@ -6912,7 +6912,7 @@
       "pronunciation": "eh-GAHS-tee-ah (h is silent)",
       "notes": "Hegaztia is bird, the more formal or scientific term. Hegan egin is to fly, literally to do flying. Hegazkin is aircraft, a flying machine. Txoria is the everyday word for bird. Hegaztia appears in nature writing, biology, and formal contexts.",
       "example": {
-        "basque": "Hegaztiak hegan egiten dute.",
+        "basque": "Hegaztiek hegan egiten dute.",
         "english": "Birds fly."
       }
     },
@@ -8133,7 +8133,7 @@
       "cefr": "B2",
       "topic": "emotions",
       "pronunciation": "bee-os-MEE-nah",
-      "notes": "Bihozmina is heartache or sorrow, from bihotz, heart, plus mina, pain, with the tz softening to z in the compound. Bihozmina dut is I have heartache.",
+      "notes": "Bihozmina is heartache or sorrow, from bihotz, heart, plus mina, pain, with the tz softening to z in the compound. Bihozmina dut means \"I have heartache.\"",
       "example": {
         "basque": "Bihozmina sentitzen dut zu gabe.",
         "english": "I feel heartache without you."
@@ -10148,7 +10148,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "say-GAR-reh-nah",
-      "notes": "Seigarrena is sixth. It is sei, six, plus -garrena, the ordinal suffix. The ordinal suffix -garren or -garrena applies to all numbers. The pattern runs lehena, 1st, bigarrena, 2nd, hirugarrena, 3rd, laugarrena, 4th, bosgarrena, 5th, and seigarrena, 6th.",
+      "notes": "Seigarrena is sixth. It is sei, six, plus -garrena, the ordinal suffix. The ordinal suffix -garren or -garrena applies to all numbers. The pattern runs lehena, 1st, bigarrena, 2nd, hirugarrena, 3rd, laugarrena, 4th, bosgarrena, 5th, and seigarrena, 6th. Without the -a, seigarren on its own means in sixth place.",
       "example": {
         "basque": "Seigarren iritsi zen lasterketan.",
         "english": "He arrived sixth in the race."
