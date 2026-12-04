@@ -2837,7 +2837,7 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "boh-TEH-reh-ah",
-      "notes": "Boterea = power or authority. Boteretsu = powerful. Boteredun = powerful person. Botere = power (root).",
+      "notes": "Boterea is power or authority, and botere is the root. Boteretsu is powerful, and boteredun is powerful person.",
       "mcOnly": true,
       "example": {
         "basque": "Boterea arduraz erabili behar da.",
@@ -2851,7 +2851,7 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "yoos-tee-SEE-ah",
-      "notes": "Justizia = justice. Justiziazkoa = just/fair. Injustizia = injustice. From Latin justitia.",
+      "notes": "Justizia is justice, from Latin justitia. Justiziazkoa is just or fair, and injustizia is injustice.",
       "mcOnly": true,
       "example": {
         "basque": "Justizia lortu behar dugu.",
@@ -2878,7 +2878,7 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "er-ree-tar-tah-SOO-nah (h is silent)",
-      "notes": "Herritartasuna = citizenship. Herritar = citizen/townsperson. Herri = town/people. Herritartasun agiria = citizenship document.",
+      "notes": "Herritartasuna is citizenship. Herritar is citizen or townsperson, and herri is town or people. Herritartasun agiria is citizenship document.",
       "mcOnly": true,
       "example": {
         "basque": "Herritartasuna eskuratu dut.",
@@ -2920,7 +2920,7 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "GHEE-sah es-koo-BEE-deh-ak",
-      "notes": "Giza eskubideak = human rights. Giza = human + eskubideak = rights (literally hand-paths). Giza eskubideen adierazpena = Declaration of Human Rights.",
+      "notes": "Giza eskubideak is human rights. It is giza, human, plus eskubideak, rights, literally hand-paths. Giza eskubideen adierazpena is Declaration of Human Rights.",
       "mcOnly": true,
       "example": {
         "basque": "Giza eskubideak babestu behar dira.",
@@ -3015,7 +3015,7 @@
       "cefr": "B2",
       "topic": "nature",
       "pronunciation": "KLEE-mah ahl-dah-KEH-tah",
-      "notes": "Klima aldaketa = climate change. Klima = climate + aldaketa = change. Aldatu = to change.",
+      "notes": "Klima aldaketa is climate change. It is klima, climate, plus aldaketa, change. Aldatu is to change.",
       "mcOnly": true,
       "example": {
         "basque": "Klima aldaketa arazo larria da.",
@@ -3055,7 +3055,7 @@
       "cefr": "B2",
       "topic": "work",
       "pronunciation": "proh-dook-tee-bee-TAH-teh-ah",
-      "notes": "Produktibitatea = productivity. Produktibo = productive.",
+      "notes": "Produktibitatea is productivity. Produktibo is productive.",
       "mcOnly": true,
       "example": {
         "basque": "Produktibitatea handitzen da.",
@@ -3095,7 +3095,7 @@
       "cefr": "B2",
       "topic": "work",
       "pronunciation": "es-tah-TEES-tee-kah",
-      "notes": "Estatistika = statistics. Estatistikoa = statistical. Eustat is the official Basque statistics agency.",
+      "notes": "Estatistika is statistics, and estatistikoa is statistical. Eustat is the official Basque statistics agency.",
       "example": {
         "basque": "Estatistika interesgarria da.",
         "english": "Statistics are interesting."
@@ -3524,7 +3524,7 @@
       "cefr": "B2",
       "topic": "work",
       "pronunciation": "ow-KEH-rah",
-      "notes": "Aukera = opportunity or option. Aukeratu = to choose (verb from this root). Aukera ona = good opportunity. Aukerak eta baliabideak = opportunities and resources.",
+      "notes": "Aukera is opportunity or option. Aukeratu, to choose, is the verb from this root. Aukera ona is good opportunity, and aukerak eta baliabideak is opportunities and resources.",
       "example": {
         "basque": "Aukera ona da.",
         "english": "It is a good opportunity."
@@ -3550,7 +3550,7 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "kon-pon-BEE-deh-ah",
-      "notes": "Konponbidea = solution. Konpondu = to fix/solve (root) + bide = path. Literally the fixing-path. Konponbide egokia = appropriate solution.",
+      "notes": "Konponbidea is solution. It is konpondu, to fix or solve, the root, plus bide, path, so it is literally the fixing-path. Konponbide egokia is appropriate solution.",
       "example": {
         "basque": "Konponbidea aurkitu dugu.",
         "english": "We found a solution."
@@ -3563,7 +3563,7 @@
       "cefr": "B2",
       "topic": "work",
       "pronunciation": "bal-DEEN-tsah",
-      "notes": "Baldintza = condition or requirement. Baldintzatu = to condition/restrict. Baldintzarik gabe = unconditionally. Lan baldintzak = working conditions.",
+      "notes": "Baldintza is condition or requirement. Baldintzatu is to condition or restrict, and baldintzarik gabe is unconditionally. Lan baldintzak is working conditions.",
       "example": {
         "basque": "Baldintzak onak dira.",
         "english": "The conditions are good."
@@ -3576,7 +3576,7 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "on-doh-REE-oh-ah",
-      "notes": "Ondorioa = consequence or conclusion. Ondorio = consequence (root). Ondorioztatu = to conclude. Hortaz ondoriozta dezakegu = from this we can conclude.",
+      "notes": "Ondorioa is consequence or conclusion, and ondorio is the root. Ondorioztatu is to conclude. Hortaz ondoriozta dezakegu means \"From this we can conclude.\"",
       "example": {
         "basque": "Ondorioak larriak dira.",
         "english": "The consequences are serious."
@@ -4254,7 +4254,7 @@
       "cefr": "B2",
       "topic": "work",
       "pronunciation": "owr-reh-KON-too-ah",
-      "notes": "Budget or budget allocation. Aurrekontu mugatua = limited budget.",
+      "notes": "Aurrekontua is budget or budget allocation. Aurrekontu mugatua is limited budget.",
       "example": {
         "basque": "Aurrekontua txikia da.",
         "english": "The budget is small."
@@ -4267,7 +4267,7 @@
       "cefr": "B2",
       "topic": "work",
       "pronunciation": "in-ber-TSEE-oh-ah",
-      "notes": "Investment. Inbertitu = to invest. Inbertitzaile = investor.",
+      "notes": "Inbertsioa is investment. Inbertitu is to invest, and inbertitzaile is investor.",
       "example": {
         "basque": "Inbertsioa garrantzitsua da.",
         "english": "Investment is important."
@@ -4582,7 +4582,7 @@
       "cefr": "B2",
       "topic": "nature",
       "pronunciation": "bee-oh-dee-ber-tsee-TAH-teh-ah",
-      "notes": "Biodiversity. Biodibertsitatearen galera = loss of biodiversity.",
+      "notes": "Biodibertsitatea is biodiversity. Biodibertsitatearen galera is loss of biodiversity.",
       "example": {
         "basque": "Biodibertsitatea galtzen ari da.",
         "english": "Biodiversity is being lost."
@@ -5688,7 +5688,7 @@
       "cefr": "B2",
       "topic": "emotions",
       "pronunciation": "soo-min-DOO-rah",
-      "notes": "Frustration or deep resentment. Sumindu = to become irritated/exasperated. Sumin = irritation. Sumingarria = infuriating.",
+      "notes": "Sumindura is frustration or deep resentment. Sumindu is to become irritated or exasperated, sumin is irritation, and sumingarria is infuriating.",
       "example": {
         "basque": "Sumindura handia sentitzen dut.",
         "english": "I feel great frustration."
@@ -7990,7 +7990,7 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "goo-chee-EN-goh-ah",
-      "notes": "Minority. Gutxien (fewest) + -go. Gutxiengo hizkuntzak = minority languages.",
+      "notes": "Gutxiengoa is minority. It is gutxien, fewest, plus -go. Gutxiengo hizkuntzak is minority languages.",
       "example": {
         "basque": "Gutxiengoen eskubideak babestu behar dira.",
         "english": "The rights of minorities must be protected."
@@ -8016,7 +8016,7 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "es-tah-BAI-dah",
-      "notes": "Debate or argument. Eztabaidatu = to debate. Used for both political debate and personal argument. Eztabaida publikoa = public debate.",
+      "notes": "Eztabaida is debate or argument, and eztabaidatu is to debate. It is used for both political debate and personal argument. Eztabaida publikoa is public debate.",
       "example": {
         "basque": "Eztabaida politikoa bizia da.",
         "english": "The political debate is lively."
@@ -8120,7 +8120,7 @@
       "cefr": "B2",
       "topic": "emotions",
       "pronunciation": "nos-TAL-ghee-ah",
-      "notes": "Nostalgia. Same as English/Spanish. Nostalgikoa = nostalgic.",
+      "notes": "Nostalgia is nostalgia, the same as in English and Spanish. Nostalgikoa is nostalgic.",
       "example": {
         "basque": "Nostalgia sentitzen dut herriaren berri entzutean.",
         "english": "I feel nostalgia when I hear news of the village."
@@ -8601,7 +8601,7 @@
       "cefr": "B2",
       "topic": "numbers",
       "pronunciation": "sen-BAH-kee-ah",
-      "notes": "Number (mathematical). From zenbat (how many). Zenbaki bikoitiak = even numbers. Zenbaki bakoitiak = odd numbers. Zenbaki lehenak = prime numbers.",
+      "notes": "Zenbakia is number, in the mathematical sense, from zenbat, how many. Zenbaki bikoitiak is even numbers, zenbaki bakoitiak is odd numbers, and zenbaki lehenak is prime numbers.",
       "example": {
         "basque": "Zenbaki lehenak ikertzen ditut.",
         "english": "I study prime numbers."
@@ -8809,7 +8809,7 @@
       "cefr": "B2",
       "topic": "numbers",
       "pronunciation": "bee-lee-OY-ah",
-      "notes": "A million millions (10^12), like Spanish billón. The US billion (10^9) is mila milioi in Basque. Bilioi bat euro = one trillion euros in US terms. Used in macroeconomic contexts.",
+      "notes": "A million millions (10^12), like Spanish billón. The US billion (10^9) is mila milioi in Basque. Bilioi bat euro is one trillion euros in US terms. It is used in macroeconomic contexts.",
       "example": {
         "basque": "Munduko ekonomiak ehun bilioi dolar inguru balio du.",
         "english": "The world economy is worth about one hundred trillion dollars."
@@ -9030,7 +9030,7 @@
       "cefr": "B2",
       "topic": "nature",
       "pronunciation": "bah-sah-bee-SEE-tsah",
-      "notes": "Wildlife. Basa (wild) + bizitza (life). Basabizitzaren babesa = wildlife protection. Brown bears (hartzak) survive in the nearby Pyrenees, where reinforcement releases have taken place.",
+      "notes": "Basabizitza is wildlife. It is basa, wild, plus bizitza, life. Basabizitzaren babesa is wildlife protection. Brown bears, hartzak, survive in the nearby Pyrenees, where reinforcement releases have taken place.",
       "example": {
         "basque": "Basabizitza aberatsa dago Pirinio inguruan.",
         "english": "There is rich wildlife around the Pyrenees."
@@ -9043,7 +9043,7 @@
       "cefr": "B2",
       "topic": "nature",
       "pronunciation": "loor-ree-KAH-rah",
-      "notes": "Earthquake. Lurra (earth) + ikara (trembling). Lurrikara txikiak = small earthquakes. The Pyrenees experience occasional seismic activity. Lurrikararen ondorioak = earthquake consequences.",
+      "notes": "Lurrikara is earthquake. It is lurra, earth, plus ikara, trembling. Lurrikara txikiak is small earthquakes. The Pyrenees experience occasional seismic activity. Lurrikararen ondorioak is earthquake consequences.",
       "example": {
         "basque": "Lurrikara txiki bat sentitu genuen atzo.",
         "english": "We felt a small earthquake yesterday."
@@ -9056,7 +9056,7 @@
       "cefr": "B2",
       "topic": "nature",
       "pronunciation": "oo-ol-DEH-ak",
-      "notes": "Floods (plural). Uholde = flood (singular). The floods of August 1983 hit Bilbo (Bilbao) and much of the Basque Country. Uholdeen arriskua = flood risk.",
+      "notes": "Uholdeak is floods, the plural, and uholde is flood, the singular. The floods of August 1983 hit Bilbo (Bilbao) and much of the Basque Country. Uholdeen arriskua is flood risk.",
       "example": {
         "basque": "Uholdeek eragin handia izan dute herrian.",
         "english": "The floods have had a big impact on the town."
@@ -9069,7 +9069,7 @@
       "cefr": "B2",
       "topic": "nature",
       "pronunciation": "leh-OR-teh-ah",
-      "notes": "Drought. Lehor (dry) + -tea. Lehortearen ondorioak = drought consequences. Lehorte larria = severe drought.",
+      "notes": "Lehortea is drought. It is lehor, dry, plus -tea. Lehortearen ondorioak is drought consequences, and lehorte larria is severe drought.",
       "example": {
         "basque": "Lehortea dela eta urak murriztu dira.",
         "english": "Due to the drought the water levels have decreased."
@@ -9095,7 +9095,7 @@
       "cefr": "B2",
       "topic": "nature",
       "pronunciation": "ee-TSAS MAI-lah",
-      "notes": "Sea level. Itsas (sea) + maila (level). Itsas mailaren igoera = sea level rise. Itsas mailatik gorago = above sea level.",
+      "notes": "Itsas maila is sea level. It is itsas, sea, plus maila, level. Itsas mailaren igoera is sea level rise, and itsas mailatik gorago is above sea level.",
       "example": {
         "basque": "Itsas mailak gora egin du azken hamarkadetan.",
         "english": "Sea level has risen in recent decades."
@@ -9277,7 +9277,7 @@
       "cefr": "B2",
       "topic": "emotions",
       "pronunciation": "gor-ROH-toh-ah",
-      "notes": "Hatred or hate. Gorroto = hate (root). Gorroto dut = I hate it. Gorrotoz betea = full of hate.",
+      "notes": "Gorrotoa is hatred or hate, and gorroto is the root. Gorroto dut means \"I hate it.\" Gorrotoz betea is full of hate.",
       "example": {
         "basque": "Gorrotoa ez da konponbidea.",
         "english": "Hatred is not the solution."
@@ -9303,7 +9303,7 @@
       "cefr": "B2",
       "topic": "emotions",
       "pronunciation": "yeh-loh-SEE-ah",
-      "notes": "Jealousy. A Romance loan (compare French jalousie, Spanish celos). Jeloskorra = jealous person. Jeloskor egon = to be jealous. Used in both romantic and competitive contexts.",
+      "notes": "Jelosia is jealousy, a Romance loan. Compare French jalousie and Spanish celos. Jeloskorra is jealous person, and jeloskor egon is to be jealous. It is used in both romantic and competitive contexts.",
       "example": {
         "basque": "Jelosia ez da sentimendu ona.",
         "english": "Jealousy is not a good feeling."
@@ -9316,7 +9316,7 @@
       "cefr": "B2",
       "topic": "emotions",
       "pronunciation": "ah-ser-reh-AL-dee-ah (h is silent)",
-      "notes": "Fit of anger or tantrum. Haserre (anger) + aldi (period/episode). Haserrealdi batean = in a fit of anger. Haserrealdi handia = big tantrum. Used for uncontrolled emotional outbursts.",
+      "notes": "Haserrealdia is fit of anger or tantrum. It is haserre, anger, plus aldi, period or episode. Haserrealdi batean is in a fit of anger, and haserrealdi handia is big tantrum. It is used for uncontrolled emotional outbursts.",
       "example": {
         "basque": "Haserrealdi batean esan zuen hori.",
         "english": "He said that in a fit of anger."
@@ -9329,7 +9329,7 @@
       "cefr": "B2",
       "topic": "emotions",
       "pronunciation": "meh-lan-koh-LEE-ah",
-      "notes": "Melancholy. From Greek via Spanish. Melankoliko = melancholic. A reflective sadness distinct from active grief.",
+      "notes": "Melankolia is melancholy, from Greek via Spanish. Melankoliko is melancholic. It is a reflective sadness distinct from active grief.",
       "example": {
         "basque": "Melankolia sentitzen dut neguan.",
         "english": "I feel melancholy in winter."
@@ -10031,7 +10031,7 @@
       "cefr": "B2",
       "topic": "numbers",
       "pronunciation": "in-DEE-seh-ah",
-      "notes": "Index or rate. From Spanish índice. Langabezia indizea = unemployment rate. Prezio indizea = price index. Jaiotza tasa = birth rate. Used in economic and social statistics.",
+      "notes": "Indizea is index or rate, from Spanish índice. Langabezia indizea is unemployment rate, and prezio indizea is price index. Jaiotza tasa is birth rate. It is used in economic and social statistics.",
       "example": {
         "basque": "Langabezia indizea jaitsi da.",
         "english": "The unemployment rate has fallen."
@@ -10304,7 +10304,7 @@
       "cefr": "B2",
       "topic": "numbers",
       "pronunciation": "al-dah-GAI-ah",
-      "notes": "Variable (in mathematics or statistics). Aldagai askea = independent variable. Aldagai mendekoa = dependent variable. Aldagaiak = variables.",
+      "notes": "Aldagaia is variable, in mathematics or statistics. Aldagai askea is independent variable, and aldagai mendekoa is dependent variable. Aldagaiak is variables.",
       "example": {
         "basque": "Aldagai bat baino gehiago dago formulan.",
         "english": "There is more than one variable in the formula."
@@ -10330,7 +10330,7 @@
       "cefr": "B2",
       "topic": "numbers",
       "pronunciation": "des-bee-deh-RAH-tseh es-tan-DAR-rah",
-      "notes": "Standard deviation. Desbideratu (to deviate) + estandarra (standard). Desbideratze txikia = small deviation.",
+      "notes": "Desbideratze estandarra is standard deviation. It is desbideratu, to deviate, plus estandarra, standard. Desbideratze txikia is small deviation.",
       "example": {
         "basque": "Desbideratze estandarra txikia da lagin honetan.",
         "english": "The standard deviation is small in this sample."
