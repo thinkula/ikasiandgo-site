@@ -2769,7 +2769,7 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "ees-KOON-tsah poh-LEE-tee-kah (h is silent)",
-      "notes": "Hizkuntza politika = language policy: official status, the language of schooling and public signage.",
+      "notes": "Hizkuntza politika is language policy, which covers official status, the language of schooling, and public signage.",
       "mcOnly": true,
       "example": {
         "basque": "Euskal Herriko eta Kataluniako hizkuntza-politikak aztertuko dira tesian.",
@@ -2783,7 +2783,7 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "nor-mah-lee-sah-SEE-oh-ah",
-      "notes": "Normalizazioa = normalization, specifically the process of making Basque normal in daily life.",
+      "notes": "Normalizazioa is normalization, specifically the process of making Basque normal in daily life.",
       "mcOnly": true,
       "example": {
         "basque": "Normalizazioa prozesua da.",
@@ -2948,7 +2948,7 @@
       "cefr": "B2",
       "topic": "culture",
       "pronunciation": "ee-den-tee-TAH-teh-ah",
-      "notes": "Identity. Euskal identitatea = Basque identity. The word euskalduna, Basque speaker, ties identity to the language.",
+      "notes": "Identitatea is identity. Euskal identitatea is Basque identity. The word euskalduna, Basque speaker, ties identity to the language.",
       "mcOnly": true,
       "example": {
         "basque": "Identitaterik gabe ez gara ez pertsona ez herri.",
@@ -2962,7 +2962,7 @@
       "cefr": "B2",
       "topic": "culture",
       "pronunciation": "trah-dee-SEE-oh-ah",
-      "notes": "Tradizioa = tradition. Tradizional = traditional. Tradizioak gorde = to preserve traditions.",
+      "notes": "Tradizioa is tradition, and tradizional is traditional. Tradizioak gorde is to preserve traditions.",
       "example": {
         "basque": "Gure tradizioak bizirik daude belaunaldiz belaunaldi.",
         "english": "Our traditions are alive from generation to generation."
@@ -2975,7 +2975,7 @@
       "cefr": "B2",
       "topic": "culture",
       "pronunciation": "moh-der-nee-TAH-teh-ah",
-      "notes": "Modernitatea = modernity. Moderno = modern.",
+      "notes": "Modernitatea is modernity. Moderno is modern.",
       "mcOnly": true,
       "example": {
         "basque": "Nire ikuspuntutik modernitatea eta etorkizuna bide berriak jorratzen saiatzean dago.",
@@ -3160,7 +3160,7 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "ow-keh-RAH-too",
-      "notes": "Aukeratu = to choose. Aukera = option/opportunity (root). Aukeratze = choosing. Zein aukeratzen duzu? = Which do you choose?",
+      "notes": "Aukeratu is to choose, and aukera, option or opportunity, is the root. Aukeratze is choosing. Zein aukeratzen duzu? means \"Which do you choose?\"",
       "example": {
         "basque": "Aukeratu ezazu.",
         "english": "Choose."
@@ -3173,7 +3173,7 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "al-DAH-too",
-      "notes": "Aldatu = to change. Aldaketa = change (noun). Aldakorra = changeable. Dena aldatu da = everything has changed.",
+      "notes": "Aldatu is to change. Aldaketa is the noun, change, and aldakorra is changeable. Dena aldatu da means \"Everything has changed.\"",
       "example": {
         "basque": "Hiria asko aldatu da azken urteetan.",
         "english": "The city has changed a lot in recent years."
@@ -3771,7 +3771,7 @@
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "pos-GAR-ree-ah",
-      "notes": "Pozgarria = joyful or pleasing. Poz = joy + -garri (causing). Literally joy-causing. Similar formation: harrigarria (astonishing), nekagarria (tiring).",
+      "notes": "Pozgarria is joyful or pleasing. It is poz, joy, plus -garri, causing, so it is literally joy-causing. Harrigarria, astonishing, and nekagarria, tiring, are formed the same way.",
       "example": {
         "basque": "Albiste pozgarria da.",
         "english": "It is joyful news."
@@ -4882,7 +4882,7 @@
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "MAL-koh-ak",
-      "notes": "Tears (plural). Malko = tear (singular). Malkoak isuri = to shed tears. Malkotan = in tears.",
+      "notes": "Malkoak is tears, the plural, and malko is tear, the singular. Malkoak isuri is to shed tears, and malkotan is in tears.",
       "example": {
         "basque": "Malkoak irteten zaizkio.",
         "english": "Tears come from her eyes."
@@ -4895,7 +4895,7 @@
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "POH-ses BEH-teh-ah",
-      "notes": "Overjoyed or full of joy. Pozez betea = literally filled with joy: poz (joy) + the instrumental -ez + betea (full). A more intense way to say pozik (happy).",
+      "notes": "Pozez betea is overjoyed or full of joy, literally filled with joy. It is poz, joy, plus the instrumental -ez, plus betea, full. It is a more intense way to say pozik, happy.",
       "example": {
         "basque": "Pozez beteta nago albiste honekin.",
         "english": "I am overjoyed with this news."
@@ -4908,7 +4908,7 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "deh-moh-KRAH-see-ah",
-      "notes": "Democracy. Demokratikoa = democratic. The assemblies of Bizkaia met under the Tree of Gernika. The Basque Parliament has its seat in Gasteiz (Vitoria).",
+      "notes": "Demokrazia is democracy, and demokratikoa is democratic. The assemblies of Bizkaia met under the Tree of Gernika. The Basque Parliament has its seat in Gasteiz (Vitoria).",
       "example": {
         "basque": "Demokrazia garrantzitsua da.",
         "english": "Democracy is important."
@@ -4934,7 +4934,7 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "ber-deen-tah-SOO-nah",
-      "notes": "Equality. Berdin = equal/same. Genero-berdintasuna = gender equality. Berdintasunezko = egalitarian.",
+      "notes": "Berdintasuna is equality. Berdin is equal or same. Genero-berdintasuna is gender equality, and berdintasunezko is egalitarian.",
       "example": {
         "basque": "Berdintasuna lortu nahi dugu.",
         "english": "We want to achieve equality."
@@ -6039,7 +6039,7 @@
       "cefr": "B2",
       "topic": "family",
       "pronunciation": "SOO-ee-ah",
-      "notes": "Suhia = son-in-law. Suhi = son-in-law (root). Suhi-errainak = son- and daughter-in-law. Suhia etxera etorri da = the son-in-law has come home.",
+      "notes": "Suhia is son-in-law, and suhi is the root. Suhi-errainak is son- and daughter-in-law. Suhia etxera etorri da means \"The son-in-law has come home.\"",
       "example": {
         "basque": "Haserretu nintzen nire suhiarekin.",
         "english": "I got angry with my son-in-law."
@@ -6052,7 +6052,7 @@
       "cefr": "B2",
       "topic": "family",
       "pronunciation": "er-RAI-nah",
-      "notes": "Erraina = daughter-in-law. Errain = daughter-in-law (root). Suhi-errainak = son- and daughter-in-law. Aitaginarreba eta amaginarreba = father- and mother-in-law. Erraina etxean bizi da = the daughter-in-law lives at home.",
+      "notes": "Erraina is daughter-in-law, and errain is the root. Suhi-errainak is son- and daughter-in-law. Aitaginarreba eta amaginarreba is father- and mother-in-law. Erraina etxean bizi da means \"The daughter-in-law lives at home.\"",
       "example": {
         "basque": "Erraina ama berria da.",
         "english": "The daughter-in-law is a new mother."
@@ -6494,7 +6494,7 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "LEH-geh-ah",
-      "notes": "Legea = law. Lege = law (root). Legezko = lawful/legal. Legea hautsi = to break the law. Legelaria = lawyer. Lege organikoa = organic law. The foruak are the historic Basque charters of law.",
+      "notes": "Legea is law, and lege is the root. Legezko is lawful or legal, and legea hautsi is to break the law. Legelaria is lawyer, and lege organikoa is organic law. The foruak are the historic Basque charters of law.",
       "example": {
         "basque": "Legea errespetatu behar da.",
         "english": "The law must be respected."
@@ -6533,7 +6533,7 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "al-DER-dee-ah",
-      "notes": "Alderdia = political party. Alderdi = party/side (root). EAJ-PNV (Basque Nationalist Party) and EH Bildu are two of the main Basque parties. Alderdikeria = partisanship. Alderdi politikoa = political party.",
+      "notes": "Alderdia is political party, and alderdi, party or side, is the root. EAJ-PNV, the Basque Nationalist Party, and EH Bildu are two of the main Basque parties. Alderdikeria is partisanship, and alderdi politikoa is political party.",
       "example": {
         "basque": "Alderdi politikoa hautatu dut.",
         "english": "I have chosen a political party."
@@ -6546,7 +6546,7 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "ghee-SAH-kee-ah",
-      "notes": "Gizakia = human being. Giza- (human, combining form of gizon) + -ki. Gizaki = human (root). Giza = human (prefix). Gizakiak = humans. Giza eskubideak = human rights. Gizatasuna = humanity/humanness.",
+      "notes": "Gizakia is human being, and gizaki is the root. It is giza-, human, the combining form of gizon, plus -ki. Giza is the prefix, human. Gizakiak is humans, giza eskubideak is human rights, and gizatasuna is humanity or humanness.",
       "example": {
         "basque": "Gizaki guztiak berdinak dira.",
         "english": "All human beings are equal."
@@ -7639,7 +7639,7 @@
       "cefr": "B2",
       "topic": "travel",
       "pronunciation": "en-bah-SHAH-dah",
-      "notes": "Enbaxada = embassy. From Spanish embajada. Enbaxadorea = ambassador. Kontsulatua = consulate. Enbaxadan erregistratu = to register at the embassy.",
+      "notes": "Enbaxada is embassy, from Spanish embajada. Enbaxadorea is ambassador, and kontsulatua is consulate. Enbaxadan erregistratu is to register at the embassy.",
       "example": {
         "basque": "Enbaxadara joan behar dut.",
         "english": "I need to go to the embassy."
@@ -8263,7 +8263,7 @@
       "cefr": "B2",
       "topic": "travel",
       "pronunciation": "BEE-sah",
-      "notes": "Visa. International term. Bisa eskatu = to apply for a visa. Within the Schengen area most Europeans travel without a visa.",
+      "notes": "Bisa is visa, an international term. Bisa eskatu is to apply for a visa. Within the Schengen area most Europeans travel without a visa.",
       "example": {
         "basque": "Bisa behar dut herrialde horretara joateko.",
         "english": "I need a visa to travel to that country."
@@ -8276,7 +8276,7 @@
       "cefr": "B2",
       "topic": "travel",
       "pronunciation": "ah-doo-AH-nah",
-      "notes": "Customs. From Spanish aduana. Aduana kontrola = customs control.",
+      "notes": "Aduana is customs, from Spanish aduana. Aduana kontrola is customs control.",
       "example": {
         "basque": "Aduanan gelditu ninduten.",
         "english": "They stopped me at customs."
@@ -8289,7 +8289,7 @@
       "cefr": "B2",
       "topic": "family",
       "pronunciation": "on-doh-REN-goh-ah",
-      "notes": "Descendant or heir. Ondoren (after/following) + -goa. Ondorengo = successor.",
+      "notes": "Ondorengoa is descendant or heir. It is ondoren, after or following, plus -goa. Ondorengo is successor.",
       "example": {
         "basque": "Euskal diasporaren ondorengoak mundu osoan daude.",
         "english": "The descendants of the Basque diaspora are all over the world."
@@ -8302,7 +8302,7 @@
       "cefr": "B2",
       "topic": "family",
       "pronunciation": "ar-BOH-lah",
-      "notes": "Arbola = tree, a Romance loan beside the native zuhaitza. Gernikako Arbola (Tree of Gernika) is an oak, the symbol of Basque freedoms. A family tree is usually zuhaitz genealogikoa.",
+      "notes": "Arbola is tree, a Romance loan beside the native zuhaitza. Gernikako Arbola, the Tree of Gernika, is an oak, the symbol of Basque freedoms. A family tree is usually zuhaitz genealogikoa.",
       "example": {
         "basque": "Gernikako Arbola haritz bat da.",
         "english": "The Tree of Gernika is an oak."
@@ -9433,7 +9433,7 @@
       "cefr": "B2",
       "topic": "travel",
       "pronunciation": "moo-GHEE-tseh-ah",
-      "notes": "To move or migration. Mugitu (to move) + -tzea (verbal noun). Mugitzeko askatasuna = freedom of movement. Biztanleriaren mugimendua = population movement.",
+      "notes": "Mugitzea is to move or migration. It is mugitu, to move, plus -tzea, the verbal noun ending. Mugitzeko askatasuna is freedom of movement. Biztanleriaren mugimendua is population movement.",
       "example": {
         "basque": "Mugitzeko askatasuna eskubide bat da.",
         "english": "Freedom of movement is a right."
@@ -9459,7 +9459,7 @@
       "cefr": "B2",
       "topic": "travel",
       "pronunciation": "moo-GAH-reek GAH-beh",
-      "notes": "Without borders or borderless. Muga (border) + -rik gabe (without). Mugarik gabeko mundua = a borderless world. The Schengen area removed routine checks at the French-Spanish border.",
+      "notes": "Mugarik gabe is without borders or borderless. It is muga, border, plus -rik gabe, without. Mugarik gabeko mundua is a borderless world. The Schengen area removed routine checks at the French-Spanish border.",
       "example": {
         "basque": "Mugarik gabeko Europa batean bizi gara.",
         "english": "We live in a borderless Europe."
@@ -9472,7 +9472,7 @@
       "cefr": "B2",
       "topic": "travel",
       "pronunciation": "ah-ber-ree-RAH-tseh-ah",
-      "notes": "Repatriation or return to the homeland. Aberri (homeland) + -ra (to) + -tze, the ending that makes a noun of the action. Aberriratzeko gogoa = desire to return to the homeland. Aberri Eguna celebrates the homeland.",
+      "notes": "Aberriratzea is repatriation or return to the homeland. It is aberri, homeland, plus -ra, to, plus -tze, the ending that makes a noun of the action. Aberriratzeko gogoa is desire to return to the homeland. Aberri Eguna celebrates the homeland.",
       "example": {
         "basque": "Aberriratze programek emigranteei laguntzen diete.",
         "english": "Repatriation programs help emigrants."
@@ -9485,7 +9485,7 @@
       "cefr": "B2",
       "topic": "travel",
       "pronunciation": "BEE-deh LOO-seh-ah",
-      "notes": "Long road or long journey. Bide (road/path) + luzea (long). Both literal and metaphorical. Bide luzea dago oraindik = there is still a long road ahead.",
+      "notes": "Bide luzea is long road or long journey, both literal and metaphorical. It is bide, road or path, plus luzea, long. Bide luzea dago oraindik means \"There is still a long road ahead.\"",
       "example": {
         "basque": "Bide luzea dago helmugaraino.",
         "english": "There is a long road to the destination."
@@ -9576,7 +9576,7 @@
       "cefr": "B2",
       "topic": "family",
       "pronunciation": "beh-low-NAL-dee-ah (low rhymes with now)",
-      "notes": "Generation. Belaun (knee/generation) + -aldia. Belaunaldi berriak = new generations. Belaunaldiz belaunaldi = from generation to generation.",
+      "notes": "Belaunaldia is generation. It is belaun, knee or generation, plus -aldia. Belaunaldi berriak is new generations, and belaunaldiz belaunaldi is from generation to generation.",
       "example": {
         "basque": "Belaunaldiz belaunaldi transmititu da euskara.",
         "english": "Basque has been transmitted from generation to generation."
@@ -9589,7 +9589,7 @@
       "cefr": "B2",
       "topic": "family",
       "pronunciation": "ah-ai-deh-tah-SOO-nah",
-      "notes": "Kinship or family relationship. Ahaide (relative/kin) + -tasuna. Ahaide hurbilak = close relatives. Ahaidetasun loturak = kinship ties.",
+      "notes": "Ahaidetasuna is kinship or family relationship. It is ahaide, relative or kin, plus -tasuna. Ahaide hurbilak is close relatives, and ahaidetasun loturak is kinship ties.",
       "example": {
         "basque": "Ahaidetasun lotura estua dugu familia guztiarekin.",
         "english": "We have close kinship ties with the whole family."
@@ -9732,7 +9732,7 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "ghee-SAH-dee-ah",
-      "notes": "Humanity or mankind. Giza (human) + -dia. Gizadiaren historia = the history of humanity. Gizadiari lagundu = to help humanity.",
+      "notes": "Gizadia is humanity or mankind. It is giza, human, plus -dia. Gizadiaren historia is the history of humanity, and gizadiari lagundu is to help humanity.",
       "example": {
         "basque": "Gizadia planeta honetan bizi da.",
         "english": "Humanity lives on this planet."
@@ -10044,7 +10044,7 @@
       "cefr": "B2",
       "topic": "family",
       "pronunciation": "ar-BAH-soh-ak",
-      "notes": "Ancestors. Arbaso = ancestor (singular). Arbasoak = ancestors (plural). Arbasoen lurra = the land of our ancestors.",
+      "notes": "Arbasoak is ancestors, the plural, and arbaso is ancestor, the singular. Arbasoen lurra is the land of our ancestors.",
       "example": {
         "basque": "Gure arbasoek euskaraz hitz egiten zuten.",
         "english": "Our ancestors spoke Basque."
@@ -10707,7 +10707,7 @@
       "cefr": "B2",
       "topic": "family",
       "pronunciation": "seh-NEE-deh oor-BEE-lak",
-      "notes": "Close relatives or next of kin. Senide (relative/family member) + hurbilak (close ones). Nire senide hurbilena = my closest relative.",
+      "notes": "Senide hurbilak is close relatives or next of kin. It is senide, relative or family member, plus hurbilak, close ones. Nire senide hurbilena is my closest relative.",
       "example": {
         "basque": "Senide hurbilei jakinarazi behar diegu.",
         "english": "We need to inform the close relatives."
@@ -12965,7 +12965,7 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "bees-tan-LEH-ah",
-      "notes": "From bizi (to live): the one who lives somewhere. Biztanleria = population. News and statistics count everything in biztanleko, per inhabitant.",
+      "notes": "From bizi, to live, so the one who lives somewhere. Biztanleria is population. News and statistics count everything in biztanleko, per inhabitant.",
       "example": {
         "basque": "Bilbok 350.000 biztanle inguru ditu.",
         "english": "Bilbao has about 350,000 inhabitants."
