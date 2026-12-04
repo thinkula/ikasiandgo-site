@@ -1518,7 +1518,7 @@
       "cefr": "A2",
       "topic": "emotions",
       "pronunciation": "MAI-teh",
-      "notes": "Maite = love/beloved. Maite zaitut = I love you. Maitea = beloved/sweetheart. Maite izatea = to love someone.",
+      "notes": "Maite is love or beloved. Maite zaitut means \"I love you.\" Maitea is beloved or sweetheart, and maite izatea is to love someone.",
       "example": {
         "basque": "Maite dut euskara.",
         "english": "I love Basque."
@@ -1778,7 +1778,7 @@
       "cefr": "B1",
       "topic": "culture",
       "pronunciation": "er-ree-AL-deh-ah (h is silent)",
-      "notes": "Herrialdea = territory or region. Euskal Herria has 7 historical territories (herrialdeak), 4 in Spain, 3 in France. The same word also means a country.",
+      "notes": "Herrialdea is territory or region. Euskal Herria has 7 historical territories, herrialdeak, 4 in Spain and 3 in France. The same word also means a country.",
       "example": {
         "basque": "Herrialdea ederra da.",
         "english": "The region is beautiful."
@@ -3069,7 +3069,7 @@
       "cefr": "B2",
       "topic": "time",
       "pronunciation": "EH-peh-ah",
-      "notes": "Period or timeframe. Epe = period (root). Epe laburrean = in the short term. Epe luzera = long-term. Epe batean = within a period. Broader than epemuga, which is a specific deadline.",
+      "notes": "Epea is period or timeframe, and epe is the root. Epe laburrean is in the short term, epe luzera is long-term, and epe batean is within a period. It is broader than epemuga, which is a specific deadline.",
       "example": {
         "basque": "Epe laburrean konponduko da.",
         "english": "It will be resolved in the short term."
@@ -7574,7 +7574,7 @@
       "cefr": "B2",
       "topic": "body",
       "pronunciation": "eh-bah-KOON-tsah",
-      "notes": "Ebakuntza = surgery or surgical operation. Ebaki = to cut (root). Ebakuntza egin = to perform surgery. Ebakuntza gela = operating room.",
+      "notes": "Ebakuntza is surgery or surgical operation, and ebaki, to cut, is the root. Ebakuntza egin is to perform surgery, and ebakuntza gela is operating room.",
       "example": {
         "basque": "Biharko ebakuntzarako prestatu behar dut.",
         "english": "I need to prepare for tomorrow's surgery."
@@ -8211,7 +8211,7 @@
       "cefr": "B2",
       "topic": "adjectives",
       "pronunciation": "seh-AH-tsah",
-      "notes": "Precise or exact. Zehatz-mehatz = precisely/exactly. Zehaztu = to specify.",
+      "notes": "Zehatza is precise or exact. Zehatz-mehatz is precisely or exactly, and zehaztu is to specify.",
       "example": {
         "basque": "Datu zehatzak behar ditugu.",
         "english": "We need precise data."
@@ -8224,7 +8224,7 @@
       "cefr": "B2",
       "topic": "adjectives",
       "pronunciation": "kon-trah-eh-san-KOR-rah",
-      "notes": "Contradictory. Kontraesan (contradiction) + -korra. Mezua kontraesankorra da = the message is contradictory.",
+      "notes": "Kontraesankorra is contradictory. It is kontraesan, contradiction, plus -korra. Mezua kontraesankorra da means \"The message is contradictory.\"",
       "example": {
         "basque": "Bere argudioak kontraesankorrak dira.",
         "english": "His arguments are contradictory."
@@ -8354,7 +8354,7 @@
       "cefr": "A2",
       "topic": "family",
       "pronunciation": "LOH-bak",
-      "notes": "Nieces and nephews (plural). Loba = niece/nephew (singular), another form of iloba. Lobatxoa = little niece/nephew.",
+      "notes": "Lobak is nieces and nephews, the plural. Loba is niece or nephew, the singular, another form of iloba. Lobatxoa is little niece or nephew.",
       "example": {
         "basque": "Nire lobak maite ditut.",
         "english": "I love my nieces and nephews."
@@ -8523,7 +8523,7 @@
       "cefr": "B2",
       "topic": "greetings",
       "pronunciation": "ar-REH-rah OH-nah eh-GHEEN (h is silent)",
-      "notes": "To welcome or give a warm reception. Harrera = reception. Harrera ona egin zioten = they gave him a warm welcome.",
+      "notes": "Harrera ona egin is to welcome or give a warm reception. Harrera is reception. Harrera ona egin zioten means \"They gave him a warm welcome.\"",
       "example": {
         "basque": "Harrera ona egin ziguten etxean.",
         "english": "They gave us a warm welcome at home."
@@ -8549,7 +8549,7 @@
       "cefr": "B2",
       "topic": "greetings",
       "pronunciation": "ah-day-tah-SOO-nah",
-      "notes": "Courtesy or politeness. Adeitsua = courteous. Adeitasunez = politely. Adeitasun handiz = with great courtesy.",
+      "notes": "Adeitasuna is courtesy or politeness. Adeitsua is courteous, adeitasunez is politely, and adeitasun handiz is with great courtesy.",
       "example": {
         "basque": "Adeitasunez hitz egin behar dugu.",
         "english": "We must speak with courtesy."
@@ -8588,7 +8588,7 @@
       "cefr": "B2",
       "topic": "food",
       "pronunciation": "er-reh-SEH-tah",
-      "notes": "Recipe. From Spanish receta. Errezeta jarraitu = to follow a recipe.",
+      "notes": "Errezeta is recipe, from Spanish receta. Errezeta jarraitu is to follow a recipe.",
       "example": {
         "basque": "Amaren errezeta jarraituko dut.",
         "english": "I will follow my mother's recipe."
@@ -8640,7 +8640,7 @@
       "cefr": "B2",
       "topic": "time",
       "pronunciation": "gah-RAI-an",
-      "notes": "At the time or in due time. Garai (era/period) + -an (in). For 'on time' the more common word is garaiz (e.g. garaiz iritsi = to arrive on time).",
+      "notes": "Garaian is at the time or in due time. It is garai, era or period, plus -an, in. For on time, the more common word is garaiz, as in garaiz iritsi, to arrive on time.",
       "example": {
         "basque": "Bere garaian azaldu nuen arazo hori.",
         "english": "I explained that problem at the time."
@@ -8653,7 +8653,7 @@
       "cefr": "B2",
       "topic": "time",
       "pronunciation": "ee-ROW-peh-nah",
-      "notes": "Duration or lifespan. Iraun (to last) + -pena. Iraupen luzea = long duration. Hizkuntzaren iraupena = the survival/duration of the language.",
+      "notes": "Iraupena is duration or lifespan. It is iraun, to last, plus -pena. Iraupen luzea is long duration. Hizkuntzaren iraupena is the survival or duration of the language.",
       "example": {
         "basque": "Proiektuaren iraupena bi urte da.",
         "english": "The duration of the project is two years."
@@ -8679,7 +8679,7 @@
       "cefr": "B2",
       "topic": "body",
       "pronunciation": "ar-nas-KEH-tah",
-      "notes": "Breathing or respiration. Arnasa (breath) + -keta. Arnasa hartu = to breathe in. Arnasa bota = to breathe out. Arnasaren erritmoa = breathing rhythm.",
+      "notes": "Arnasketa is breathing or respiration. It is arnasa, breath, plus -keta. Arnasa hartu is to breathe in, and arnasa bota is to breathe out. Arnasaren erritmoa is breathing rhythm.",
       "example": {
         "basque": "Arnasketa-ariketak egiten ditut lasaitzeko.",
         "english": "I do breathing exercises to relax."
@@ -8952,7 +8952,7 @@
       "cefr": "B2",
       "topic": "colors",
       "pronunciation": "BAY-shah",
-      "notes": "Beige. From French beige via Spanish. Beix is the base form: horma beixa = a beige wall.",
+      "notes": "Beixa is beige, from French beige via Spanish. Beix is the base form, as in horma beixa, a beige wall.",
       "example": {
         "basque": "Horma beixa da.",
         "english": "The wall is beige."
@@ -8991,7 +8991,7 @@
       "cefr": "B2",
       "topic": "colors",
       "pronunciation": "dees-tee-RAH-tsoo-ah",
-      "notes": "Shiny or glossy. Distira (shine/gloss) + -tsu. Distiratsua da = it is shiny. Distira eman = to make shine.",
+      "notes": "Distiratsua is shiny or glossy. It is distira, shine or gloss, plus -tsu. Distiratsua da means \"It is shiny.\" Distira eman is to make shine.",
       "example": {
         "basque": "Pintura distiratsua erabili dut hormarako.",
         "english": "I used glossy paint for the wall."
@@ -9134,7 +9134,7 @@
       "cefr": "B2",
       "topic": "food",
       "pronunciation": "das-tah-KEH-tah",
-      "notes": "Tasting or degustation. Dastatu (to taste) + -keta. Dastaketa menua = tasting menu. Ardo dastaketa = wine tasting.",
+      "notes": "Dastaketa is tasting or degustation. It is dastatu, to taste, plus -keta. Dastaketa menua is tasting menu, and ardo dastaketa is wine tasting.",
       "example": {
         "basque": "Dastaketa menua hartu genuen jatetxe horretan.",
         "english": "We had the tasting menu at that restaurant."
@@ -9160,7 +9160,7 @@
       "cefr": "B2",
       "topic": "food",
       "pronunciation": "soo-kal-dah-REE-tsah tek-NEE-kah",
-      "notes": "Cooking technique. Sukaldaritza (cooking) + teknika. The New Basque Cuisine movement began in the 1970s. Teknika berriak = new techniques.",
+      "notes": "Sukaldaritza teknika is cooking technique. It is sukaldaritza, cooking, plus teknika. The New Basque Cuisine movement began in the 1970s. Teknika berriak is new techniques.",
       "example": {
         "basque": "Sukaldaritza teknika berriak ikasten ari naiz.",
         "english": "I am learning new cooking techniques."
@@ -9225,7 +9225,7 @@
       "cefr": "B2",
       "topic": "greetings",
       "pronunciation": "oh-sah-SOO-nah",
-      "notes": "Cheers or to your health, the Basque toast. Osasuna = health. Said when raising a glass. Topa! is the other common toast. Osasunaren alde = for health.",
+      "notes": "Osasuna! is cheers or to your health, the Basque toast. Osasuna is health. It is said when raising a glass. Topa! is the other common toast. Osasunaren alde is for health.",
       "example": {
         "basque": "Osasuna! Topa egin dezagun.",
         "english": "Cheers! Let us make a toast."
@@ -9251,7 +9251,7 @@
       "cefr": "B2",
       "topic": "emotions",
       "pronunciation": "ah-TSEH-gheen doot",
-      "notes": "I like it or I enjoy it. Atsegin (pleasure) + dut (I have). Atsegin dut zure laguntza = I appreciate your help.",
+      "notes": "Atsegin dut means \"I like it\" or \"I enjoy it.\" It is atsegin, pleasure, plus dut, I have. Atsegin dut zure laguntza means \"I appreciate your help.\"",
       "example": {
         "basque": "Oso atsegin dut zurekin hitz egitea.",
         "english": "I very much enjoy talking with you."
@@ -9342,7 +9342,7 @@
       "cefr": "B2",
       "topic": "time",
       "pronunciation": "gah-RAI-ah",
-      "notes": "Era, age or period. Garai (time/era) + -a. Industrializazio garaia = industrialization era. Garai batean = in a certain era.",
+      "notes": "Garaia is era, age, or period. It is garai, time or era, plus -a. Industrializazio garaia is industrialization era, and garai batean is in a certain era.",
       "example": {
         "basque": "Garai hartan Bilbo hiri industrial handia zen.",
         "english": "In that era Bilbao was a great industrial city."
@@ -9368,7 +9368,7 @@
       "cefr": "B2",
       "topic": "time",
       "pronunciation": "ah-mar-KAH-dah (h is silent)",
-      "notes": "Decade. Hamar (ten) + -kada. Azken hamarkadan = in the last decade. Hamarkada batean = in a decade.",
+      "notes": "Hamarkada is decade. It is hamar, ten, plus -kada. Azken hamarkadan is in the last decade, and hamarkada batean is in a decade.",
       "example": {
         "basque": "Azken hamarkadan asko aldatu da gizartea.",
         "english": "Society has changed a lot in the last decade."
@@ -9381,7 +9381,7 @@
       "cefr": "B2",
       "topic": "time",
       "pronunciation": "or-doo-TEH-ghee-ah",
-      "notes": "Schedule or timetable. Ordu (hour) + -tegi. Ordutegi estua = tight schedule. Ordutegi malgu = flexible schedule. Garraio publikoaren ordutegia = public transportation schedule.",
+      "notes": "Ordutegia is schedule or timetable. It is ordu, hour, plus -tegi. Ordutegi estua is tight schedule, and ordutegi malgu is flexible schedule. Garraio publikoaren ordutegia is public transportation schedule.",
       "example": {
         "basque": "Ordutegia aldatu behar dugu bilera egiteko.",
         "english": "We need to change the schedule to have the meeting."
@@ -9394,7 +9394,7 @@
       "cefr": "B2",
       "topic": "time",
       "pronunciation": "eh-peh-MOO-gah",
-      "notes": "Deadline. Epe (period) + muga (limit). Epemugara iritsi = to reach the deadline. Epemuga gainditu = to miss the deadline.",
+      "notes": "Epemuga is deadline. It is epe, period, plus muga, limit. Epemugara iritsi is to reach the deadline, and epemuga gainditu is to miss the deadline.",
       "example": {
         "basque": "Epemuga bihar da eta ez nago prest.",
         "english": "The deadline is tomorrow and I am not ready."
@@ -9511,7 +9511,7 @@
       "cefr": "B2",
       "topic": "body",
       "pronunciation": "ner-BEE-oh sees-TEH-mah",
-      "notes": "Nervous system. Nerbio (nerve) + sistema. Nerbio sistema zentrala = central nervous system. Nerbio sistema periferikoa = peripheral nervous system.",
+      "notes": "Nerbio sistema is nervous system. It is nerbio, nerve, plus sistema. Nerbio sistema zentrala is central nervous system, and nerbio sistema periferikoa is peripheral nervous system.",
       "example": {
         "basque": "Nerbio sistemak gorputzaren mugimenduak kontrolatzen ditu.",
         "english": "The nervous system controls the body's movements."
@@ -9758,7 +9758,7 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "el-kar-bee-SEE-tsah",
-      "notes": "Coexistence. Elkar (each other) + bizitza (life). Elkarbizitza baketsua = peaceful coexistence.",
+      "notes": "Elkarbizitza is coexistence. It is elkar, each other, plus bizitza, life. Elkarbizitza baketsua is peaceful coexistence.",
       "example": {
         "basque": "Elkarbizitza baketsua nahi dugu.",
         "english": "We want peaceful coexistence."
@@ -10057,7 +10057,7 @@
       "cefr": "B2",
       "topic": "body",
       "pronunciation": "yar-doo-EH-rah fee-SEE-koh-ah",
-      "notes": "Physical activity. Jarduera (activity) + fisikoa (physical). Jarduera fisiko nahikoa ez egitea = not doing enough physical activity.",
+      "notes": "Jarduera fisikoa is physical activity. It is jarduera, activity, plus fisikoa, physical. Jarduera fisiko nahikoa ez egitea is not doing enough physical activity.",
       "example": {
         "basque": "Jarduera fisikoa egitea garrantzitsua da osasunerako.",
         "english": "Doing physical activity is important for health."
@@ -10148,7 +10148,7 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "say-GAR-reh-nah",
-      "notes": "Sixth. Sei (six) + -garrena (ordinal suffix). The ordinal suffix -garren/-garrena applies to all numbers. The pattern: lehena=1st, bigarrena=2nd, hirugarrena=3rd, laugarrena=4th, bosgarrena=5th, seigarrena=6th.",
+      "notes": "Seigarrena is sixth. It is sei, six, plus -garrena, the ordinal suffix. The ordinal suffix -garren or -garrena applies to all numbers. The pattern runs lehena, 1st, bigarrena, 2nd, hirugarrena, 3rd, laugarrena, 4th, bosgarrena, 5th, and seigarrena, 6th.",
       "example": {
         "basque": "Seigarrena iritsi zen lasterketan.",
         "english": "He arrived sixth in the race."
@@ -11554,7 +11554,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "NON-goh-ah",
-      "notes": "Nongoa stacks non (where) + -ko (the suffix for of or from) + -a (article): literally the one from where. Answers reuse the pattern: Bilbokoa naiz = I am from Bilbao. People also carry the gentilic -tar or -ar: bilbotar (a Bilbao native), donostiar (from San Sebastián).",
+      "notes": "Nongoa stacks non, where, plus -ko, the suffix for of or from, plus the article -a, so it is literally the one from where. Answers reuse the pattern, as in Bilbokoa naiz, \"I am from Bilbao.\" People also carry the gentilic -tar or -ar, as in bilbotar, a Bilbao native, and donostiar, from San Sebastián.",
       "example": {
         "basque": "Nongoa zara? Bilbokoa naiz.",
         "english": "Where are you from? I am from Bilbao."
