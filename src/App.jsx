@@ -3080,6 +3080,11 @@ function EsSoon(props){
   if(LANG!=="es")return null;
   return React.createElement("p",{style:{margin:props.margin||"0 0 4px",fontSize:10,fontWeight:800,color:"#B45309",letterSpacing:0.3,textTransform:"uppercase"}},"Próximamente en español");
 }
+// A topic key as a short label: its first word, in the current language.
+function topicShort(t){
+  if(LANG==="es")return String(TL[t]||t).split(" ")[0];
+  return String(t).charAt(0).toUpperCase()+String(t).slice(1);
+}
 function lastSeenText(iso){
   if(LANG==="es"){
     if(!iso)return "No vista nunca";
@@ -3405,7 +3410,7 @@ function PairsScreen(props){
   // pairs down to 45s for eight, and with 5s off for every miss, first looks
   // included, a player who never forgot a card and took two seconds a move
   // won the Hard board about one time in eleven.
-  var SIZES=[{key:'small',label:'Easy',pairs:4,timedSecs:60},{key:'medium',label:'Medium',pairs:6,timedSecs:90},{key:'large',label:'Hard',pairs:8,timedSecs:120}];
+  var SIZES=[{key:'small',label:TX('Easy','Fácil'),pairs:4,timedSecs:60},{key:'medium',label:TX('Medium','Medio'),pairs:6,timedSecs:90},{key:'large',label:TX('Hard','Difícil'),pairs:8,timedSecs:120}];
   var _t=useState('greetings');var topic=_t[0];var setTopic=_t[1];
   var _sz=useState('medium');var size=_sz[0];var setSize=_sz[1];
   var _mode=useState('classic');var mode=_mode[0];var setMode=_mode[1];
@@ -3647,23 +3652,23 @@ function PairsScreen(props){
       {/* ── Header ── */}
       <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,background:"linear-gradient(160deg,#0E7A40,#19A85A)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:14}}>
         {/* An arrow to go back to the games, a cross to quit a round partway. */}
-        <button className="hit44" aria-label={(started&&!won&&!failed)?"Close":"Back"} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{(started&&!won&&!failed)?"✕":"←"}</button>
+        <button className="hit44" aria-label={(started&&!won&&!failed)?TX("Close","Cerrar"):TX("Back","Atrás")} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{(started&&!won&&!failed)?"✕":"←"}</button>
         <div style={{flex:1}}>
-          <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Memory Pairs</p>
+          <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>{TX("Memory Pairs","Parejas")}</p>
           <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.75)",fontWeight:600,textTransform:"capitalize"}}>
-            {started&&moves>0?matched.length+"/"+pairCount+" matched":topic+" · "+sizeCfg.label}
+            {started&&moves>0?matched.length+"/"+pairCount+TX(" matched"," emparejadas"):topicShort(topic)+" · "+sizeCfg.label}
           </p>
         </div>
         <div style={{display:"flex",gap:5,alignItems:"center"}}>
           <div style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid transparent"}}>
             <p style={{margin:0,fontSize:15,fontWeight:900,color:"#fff",lineHeight:1}}>{moves}</p>
-            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.75)",fontWeight:700}}>MOVES</p>
+            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.75)",fontWeight:700}}>{TX("MOVES","JUGADAS")}</p>
           </div>
           <div style={{backgroundColor:timerDanger?"#FEF2F2":started?"#EDFAF3":"rgba(255,255,255,0.15)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid "+(timerDanger?"#FCA5A5":started?"#BBF7D0":"transparent"),transition:"all 0.3s"}}>
             <p style={{margin:0,fontSize:15,fontWeight:900,color:timerDanger?"#EF4444":started?"#0E7A40":"rgba(255,255,255,0.7)",lineHeight:1,animation:timerDanger?"waitingDot 0.5s ease-in-out infinite":"none"}}>{started?timeStr:(isTimed?sizeCfg.timedSecs+"s":"--")}</p>
-            <p style={{margin:0,fontSize:11,color:(timerDanger||started)?"#6B7280":"rgba(255,255,255,0.75)",fontWeight:700}}>{isTimed?"LEFT":"TIME"}</p>
+            <p style={{margin:0,fontSize:11,color:(timerDanger||started)?"#6B7280":"rgba(255,255,255,0.75)",fontWeight:700}}>{isTimed?TX("LEFT","QUEDAN"):TX("TIME","TIEMPO")}</p>
           </div>
-          <button className="hit44" aria-label="Settings" onClick={openSettings} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",fontSize:15}}>⚙️</button>
+          <button className="hit44" aria-label={TX("Settings","Ajustes")} onClick={openSettings} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",fontSize:15}}>⚙️</button>
         </div>
       </div>
 
@@ -3688,7 +3693,7 @@ function PairsScreen(props){
             return(
               <button key={t} disabled={started} data-active={active?"true":"false"} onClick={function(){if(started)return;if(!isFree){onUpgrade();return;}setTopic(t);}}
                 style={{flexShrink:0,fontSize:12,padding:"9px 13px",borderRadius:20,border:"1.5px solid "+(active?"#19A85A":"#E8E8E8"),backgroundColor:active?"#19A85A":"#fff",color:active?"#fff":isFree?"#555":"#CCC",cursor:"pointer",fontWeight:700,fontFamily:"inherit",transition:"all 0.15s"}}>
-                {!isFree?"🔒 ":""}{t.charAt(0).toUpperCase()+t.slice(1)}
+                {!isFree?"🔒 ":""}{topicShort(t)}
               </button>
             );
           })}
@@ -3702,8 +3707,8 @@ function PairsScreen(props){
         {isTimed&&(
           <div style={{height:26,marginBottom:8,display:"flex",alignItems:"center",justifyContent:"center"}}>
             {penalty
-              ?<span key="pen" style={{fontSize:13,fontWeight:900,color:"#EF4444",backgroundColor:"#FEF2F2",padding:"3px 14px",borderRadius:20,border:"1px solid #FECACA",animation:"popIn 0.2s ease"}}>⏱️ -{penalty} {penalty===1?"second":"seconds"}!</span>
-              :<span key="rule" style={{fontSize:11,fontWeight:800,color:"#EF4444",backgroundColor:"#FEF2F2",padding:"4px 14px",borderRadius:20,border:"1px solid #FECACA"}}>⏱️ Timed · {fmtT(sizeCfg.timedSecs)} · -5s per mismatch</span>}
+              ?<span key="pen" style={{fontSize:13,fontWeight:900,color:"#EF4444",backgroundColor:"#FEF2F2",padding:"3px 14px",borderRadius:20,border:"1px solid #FECACA",animation:"popIn 0.2s ease"}}>⏱️ -{penalty} {TX(penalty===1?"second":"seconds",penalty===1?"segundo":"segundos")}!</span>
+              :<span key="rule" style={{fontSize:11,fontWeight:800,color:"#EF4444",backgroundColor:"#FEF2F2",padding:"4px 14px",borderRadius:20,border:"1px solid #FECACA"}}>{TX("⏱️ Timed · ","⏱️ Con tiempo · ")}{fmtT(sizeCfg.timedSecs)}{TX(" · -5s per mismatch"," · -5 s por fallo")}</span>}
           </div>
         )}
 
@@ -3729,7 +3734,7 @@ function PairsScreen(props){
             var fzMax=sizeCfg.pairs<=4?17:sizeCfg.pairs<=6?14:13;
             return(
               <div key={card.uid} data-card="1" role="button" tabIndex={isMatched?-1:0} aria-disabled={isMatched}
-                aria-label={show?(card.text+", "+(card.type==='basque'?"Basque":"English")+(isMatched?", matched":"")):("Card "+(idx+1)+" of "+cards.length+", face down")}
+                aria-label={show?(card.text+", "+(card.type==='basque'?TX("Basque","euskera"):TX("English","español"))+(isMatched?TX(", matched",", emparejada"):"")):TX("Card "+(idx+1)+" of "+cards.length+", face down","Carta "+(idx+1)+" de "+cards.length+", boca abajo")}
                 onKeyDown={function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();onFlip(idx);}}}
                 onClick={function(){onFlip(idx);}}
                 style={{
@@ -3778,7 +3783,7 @@ function PairsScreen(props){
             </div>
             <span style={{fontSize:11,fontWeight:700,color:"#8E8E93"}}>{matched.length}/{pairCount}</span>
           </div>
-          <button onClick={function(){buildGame();}} style={{fontSize:12,color:"#8E8E93",fontWeight:700,background:"none",border:"1.5px solid "+("#D1D1D6"),borderRadius:20,padding:"10px 16px",cursor:"pointer",fontFamily:"inherit"}}>Shuffle ↺</button>
+          <button onClick={function(){buildGame();}} style={{fontSize:12,color:"#8E8E93",fontWeight:700,background:"none",border:"1.5px solid "+("#D1D1D6"),borderRadius:20,padding:"10px 16px",cursor:"pointer",fontFamily:"inherit"}}>{TX("Shuffle ↺","Barajar ↺")}</button>
         </div>
       </div>
 
@@ -3789,10 +3794,10 @@ function PairsScreen(props){
             <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"12px auto 0"}}/>
             <div style={{padding:"20px 24px 0",textAlign:"center"}}>
               <div style={{width:72,height:72,borderRadius:"50%",background:"linear-gradient(135deg,#991B1B,#EF4444)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:34,boxShadow:"0 8px 24px rgba(239,68,68,0.3)"}}>⏰</div>
-              <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>Time's up!</p>
+              <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{TX("Time's up!","¡Se acabó el tiempo!")}</p>
               <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93"}}>{matched.length} of {pairCount} pairs matched · {sizeCfg.label}</p>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:16}}>
-                {[{v:matched.length+"/"+pairCount,l:"Matched",c:"#1A1A1A"},{v:moves,l:"Moves",c:"#F97316"}].map(function(s){return(
+                {[{v:matched.length+"/"+pairCount,l:TX("Matched","Emparejadas"),c:"#1A1A1A"},{v:moves,l:TX("Moves","Jugadas"),c:"#F97316"}].map(function(s){return(
                   <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 6px"}}>
                     <p style={{margin:0,fontSize:22,fontWeight:900,color:s.c,lineHeight:1}}>{s.v}</p>
                     <p style={{margin:"3px 0 0",fontSize:11,color:"#8E8E93",fontWeight:700}}>{s.l}</p>
@@ -3800,11 +3805,11 @@ function PairsScreen(props){
                 );})}
               </div>
               <div style={{display:"flex",gap:10}}>
-                <button onClick={function(){buildGame();}} style={{flex:1,padding:"15px",borderRadius:18,border:"none",backgroundColor:"#EF4444",color:"#fff",fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #991B1B"}}>Try again</button>
-                <button onClick={function(){setMode('classic');buildGame();}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>Classic mode</button>
+                <button onClick={function(){buildGame();}} style={{flex:1,padding:"15px",borderRadius:18,border:"none",backgroundColor:"#EF4444",color:"#fff",fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #991B1B"}}>{TX("Try again","Intentar de nuevo")}</button>
+                <button onClick={function(){setMode('classic');buildGame();}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{TX("Classic mode","Modo clásico")}</button>
               </div>
               {/* The sheet covers the header, close button and all. */}
-              <button onClick={onBack} style={{marginTop:12,background:"none",border:"none",color:"#8E8E93",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit",padding:"6px 12px"}}>Back to games</button>
+              <button onClick={onBack} style={{marginTop:12,background:"none",border:"none",color:"#8E8E93",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit",padding:"6px 12px"}}>{TX("Back to games","Volver a los juegos")}</button>
             </div>
           </div>
         </div>
@@ -3818,10 +3823,10 @@ function PairsScreen(props){
             <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"12px auto 0"}}/>
             <div style={{padding:"20px 24px 0",textAlign:"center"}}>
               <div style={{width:72,height:72,borderRadius:"50%",background:starred?"linear-gradient(135deg,#F97316,#FBBF24)":"linear-gradient(135deg,#0E7A40,#19A85A)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:34,boxShadow:starred?"0 8px 24px rgba(249,115,22,0.35)":"0 8px 24px rgba(25,168,90,0.3)"}}>{starred?"⭐":"🎉"}</div>
-              <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{newBest==="both"?"Best on both counts!":newBest==="moves"?"Fewest moves yet!":newBest==="time"?"Fastest yet!":"All matched!"}</p>
-              <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93",fontWeight:600,textTransform:"capitalize"}}>{topic} · {sizeCfg.label}{isTimed?" · ⏱️ Timed":""}</p>
+              <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{newBest==="both"?TX("Best on both counts!","¡Récord en las dos cosas!"):newBest==="moves"?TX("Fewest moves yet!","¡Tu menor número de jugadas!"):newBest==="time"?TX("Fastest yet!","¡Tu mejor tiempo!"):TX("All matched!","¡Todas emparejadas!")}</p>
+              <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93",fontWeight:600,textTransform:"capitalize"}}>{topicShort(topic)} · {sizeCfg.label}{isTimed?TX(" · ⏱️ Timed"," · ⏱️ Con tiempo"):""}</p>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:10,marginBottom:16}}>
-                {[{v:moves,l:"Moves",c:"#1A1A1A"},{v:finalTimeStr,l:isTimed?"Used":"Time",c:"#19A85A"},{v:pairCount,l:"Pairs",c:"#F97316"}].map(function(s){return(
+                {[{v:moves,l:TX("Moves","Jugadas"),c:"#1A1A1A"},{v:finalTimeStr,l:isTimed?TX("Used","Usado"):TX("Time","Tiempo"),c:"#19A85A"},{v:pairCount,l:TX("Pairs","Parejas"),c:"#F97316"}].map(function(s){return(
                   <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 8px"}}>
                     <p style={{margin:0,fontSize:22,fontWeight:900,color:s.c,lineHeight:1}}>{s.v}</p>
                     <p style={{margin:"3px 0 0",fontSize:11,color:"#8E8E93",fontWeight:700}}>{s.l}</p>
@@ -3832,13 +3837,13 @@ function PairsScreen(props){
                 <p style={{margin:0,fontSize:13,fontWeight:800,color:"#19A85A"}}>⏱️ {secs}s to spare!</p>
               </div>}
               {/* Left out when it would only repeat the numbers above it. */}
-              {(bestMoves>0||bestTime>0)&&newBest!=="first"&&newBest!=="both"&&<p style={{margin:"0 0 16px",fontSize:12,color:"#8E8E93",fontWeight:600}}>Best here: fewest {bestMoves} moves · fastest {fmtT(bestTime)}</p>}
+              {(bestMoves>0||bestTime>0)&&newBest!=="first"&&newBest!=="both"&&<p style={{margin:"0 0 16px",fontSize:12,color:"#8E8E93",fontWeight:600}}>{TX("Best here: fewest "+bestMoves+" moves · fastest "+fmtT(bestTime),"Tu mejor marca aquí: "+bestMoves+" jugadas · "+fmtT(bestTime))}</p>}
               <div style={{display:"flex",gap:10}}>
-                <button onClick={function(){buildGame();}} style={{flex:1,padding:"15px",borderRadius:18,border:"none",backgroundColor:"#19A85A",color:"#fff",fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #0E7A40"}}>Play again</button>
-                <button onClick={function(){var next=TOPICS_LIST[(TOPICS_LIST.indexOf(topic)+1)%TOPICS_LIST.length];setTopic(next);}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>Next topic</button>
+                <button onClick={function(){buildGame();}} style={{flex:1,padding:"15px",borderRadius:18,border:"none",backgroundColor:"#19A85A",color:"#fff",fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #0E7A40"}}>{TX("Play again","Jugar otra vez")}</button>
+                <button onClick={function(){var next=TOPICS_LIST[(TOPICS_LIST.indexOf(topic)+1)%TOPICS_LIST.length];setTopic(next);}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{TX("Next topic","Siguiente tema")}</button>
               </div>
               {/* The sheet covers the header, close button and all. */}
-              <button onClick={onBack} style={{marginTop:12,background:"none",border:"none",color:"#8E8E93",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit",padding:"6px 12px"}}>Back to games</button>
+              <button onClick={onBack} style={{marginTop:12,background:"none",border:"none",color:"#8E8E93",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit",padding:"6px 12px"}}>{TX("Back to games","Volver a los juegos")}</button>
             </div>
           </div>
         </div>
@@ -3850,36 +3855,36 @@ function PairsScreen(props){
           <div style={{backgroundColor:"#fff",borderTopLeftRadius:28,borderTopRightRadius:28,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",paddingBottom:40}} onClick={function(e){e.stopPropagation();}}>
             <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"12px auto 16px"}}/>
             <div style={{padding:"0 20px"}}>
-              <p style={{margin:"0 0 10px",fontSize:16,fontWeight:900,color:"#1A1A1A"}}>Mode</p>
+              <p style={{margin:"0 0 10px",fontSize:16,fontWeight:900,color:"#1A1A1A"}}>{TX("Mode","Modo")}</p>
               <div style={{display:"flex",gap:8,marginBottom:20}}>
                 <button onClick={function(){setMode('classic');closeSettings();}}
                   style={{flex:1,padding:"12px 8px",borderRadius:14,border:"2px solid "+(mode==='classic'?"#19A85A":"#E8E8E8"),backgroundColor:mode==='classic'?"#EDFAF3":"#F2F2F7",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
                   <p style={{margin:0,fontSize:18}}>🃏</p>
-                  <p style={{margin:"4px 0 0",fontSize:12,fontWeight:900,color:mode==='classic'?"#19A85A":"#555"}}>Classic</p>
-                  <p style={{margin:"1px 0 0",fontSize:11,color:"#8E8E93"}}>No time limit</p>
+                  <p style={{margin:"4px 0 0",fontSize:12,fontWeight:900,color:mode==='classic'?"#19A85A":"#555"}}>{TX("Classic","Clásico")}</p>
+                  <p style={{margin:"1px 0 0",fontSize:11,color:"#8E8E93"}}>{TX("No time limit","Sin límite de tiempo")}</p>
                 </button>
                 <button onClick={function(){setMode('timed');closeSettings();}}
                   style={{flex:1,padding:"12px 8px",borderRadius:14,border:"2px solid "+(mode==='timed'?"#EF4444":"#E8E8E8"),backgroundColor:mode==='timed'?"#FEF2F2":"#F2F2F7",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
                   <p style={{margin:0,fontSize:18}}>⏱️</p>
-                  <p style={{margin:"4px 0 0",fontSize:12,fontWeight:900,color:mode==='timed'?"#EF4444":"#555"}}>Timed</p>
-                  <p style={{margin:"1px 0 0",fontSize:11,color:"#8E8E93"}}>Race the clock</p>
+                  <p style={{margin:"4px 0 0",fontSize:12,fontWeight:900,color:mode==='timed'?"#EF4444":"#555"}}>{TX("Timed","Con tiempo")}</p>
+                  <p style={{margin:"1px 0 0",fontSize:11,color:"#8E8E93"}}>{TX("Race the clock","Contra el reloj")}</p>
                 </button>
               </div>
-              <p style={{margin:"0 0 10px",fontSize:16,fontWeight:900,color:"#1A1A1A"}}>Difficulty</p>
+              <p style={{margin:"0 0 10px",fontSize:16,fontWeight:900,color:"#1A1A1A"}}>{TX("Difficulty","Dificultad")}</p>
               <div style={{display:"flex",gap:10,marginBottom:20}}>
                 {availSizes.map(function(s){var act=s.key===effSize;return(
                   <button key={s.key} onClick={function(){setSize(s.key);closeSettings();}}
                     style={{flex:1,padding:"14px 8px",borderRadius:16,border:"2px solid "+(act?"#19A85A":"#E8E8E8"),backgroundColor:act?"#EDFAF3":"#F2F2F7",cursor:"pointer",fontFamily:"inherit",textAlign:"center",transition:"all 0.15s"}}>
                     <p style={{margin:0,fontSize:20,fontWeight:900,color:act?"#19A85A":"#1A1A1A"}}>{s.pairs}</p>
                     <p style={{margin:"2px 0 0",fontSize:11,color:act?"#19A85A":"#8E8E93",fontWeight:700}}>{s.label}</p>
-                    <p style={{margin:"1px 0 0",fontSize:11,color:"#C7C7CC",fontWeight:600}}>{isTimed?s.timedSecs+"s limit":"pairs"}</p>
+                    <p style={{margin:"1px 0 0",fontSize:11,color:"#C7C7CC",fontWeight:600}}>{isTimed?s.timedSecs+TX("s limit"," s de límite"):TX("pairs","parejas")}</p>
                   </button>
                 );})}
               </div>
               {(bestMoves>0||bestTime>0)&&(
                 <div style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 14px",display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}>
-                  <span style={{fontSize:12,color:"#8E8E93",fontWeight:600,textTransform:"capitalize"}}>{topic} · {sizeCfg.label}</span>
-                  <span style={{fontSize:12,color:"#19A85A",fontWeight:800,textAlign:"right"}}>Fewest {bestMoves} moves · fastest {fmtT(bestTime)}</span>
+                  <span style={{fontSize:12,color:"#8E8E93",fontWeight:600,textTransform:"capitalize"}}>{topicShort(topic)} · {sizeCfg.label}</span>
+                  <span style={{fontSize:12,color:"#19A85A",fontWeight:800,textAlign:"right"}}>{TX("Fewest "+bestMoves+" moves · fastest "+fmtT(bestTime),"Mínimo "+bestMoves+" jugadas · mejor tiempo "+fmtT(bestTime))}</span>
                 </div>
               )}
             </div>
@@ -4047,9 +4052,9 @@ function TapScreen(props){
   // written before those topics had words above the beginner level.
   var TOPICS_LIST=['greetings','food','numbers','family','colors','nature','body','time','travel','emotions','work','culture','society','adjectives','home','city','animals'];
   var DIFFICULTIES=[
-    {key:'easy',label:'Easy',secs:6,levels:['A1'],color:'#19A85A'},
-    {key:'medium',label:'Medium',secs:4,levels:['A1','A2'],color:'#F97316'},
-    {key:'hard',label:'Hard',secs:3,levels:['A1','A2','B1','B2'],color:'#EF4444'},
+    {key:'easy',label:TX('Easy','Fácil'),secs:6,levels:['A1'],color:'#19A85A'},
+    {key:'medium',label:TX('Medium','Medio'),secs:4,levels:['A1','A2'],color:'#F97316'},
+    {key:'hard',label:TX('Hard','Difícil'),secs:3,levels:['A1','A2','B1','B2'],color:'#EF4444'},
   ];
   var _t=useState('greetings');var topic=_t[0];var setTopic=_t[1];
   var _d=useState('easy');var diff=_d[0];var setDiff=_d[1];
@@ -4223,7 +4228,7 @@ function TapScreen(props){
   // it can only say the timer sped up when the timer actually did. On Hard it
   // used to announce "Getting faster" through three rounds at a flat 3s.
   var curSecs=getTimerSecs(total),openSecs=getTimerSecs(0),fastSecs=getTimerSecs(ROUNDS-1);
-  var speedNote=fastSecs<openSecs&&curSecs<=fastSecs?"⚡ Max speed!":curSecs<openSecs?"Getting faster…":"";
+  var speedNote=fastSecs<openSecs&&curSecs<=fastSecs?TX("⚡ Max speed!","⚡ ¡Velocidad máxima!"):curSecs<openSecs?TX("Getting faster…","Cada vez más rápido…"):"";
   // Measured against the record the run started with. Against `best` this is
   // always false, because beating the record is what raised `best`, so the
   // "New best!" line and the star it goes with had never once appeared.
@@ -4236,26 +4241,26 @@ function TapScreen(props){
       {/* ── Header ── */}
       <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,background:"linear-gradient(160deg,#C2510E,#F97316)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:14}}>
         {/* An arrow to go back to the games, a cross to quit a round partway. */}
-        <button className="hit44" aria-label={active?"Close":"Back"} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{active?"✕":"←"}</button>
+        <button className="hit44" aria-label={active?TX("Close","Cerrar"):TX("Back","Atrás")} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{active?"✕":"←"}</button>
         <div style={{flex:1}}>
           {/* The header is the game's own color in both states, like the
               other games, and the title and topic stay readable through a
               round, which is when a player might check what they picked. */}
-          <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Tap the Word</p>
-          <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.8)",fontWeight:600,textTransform:"capitalize"}}>{topic} · {diffCfg.label}</p>
+          <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>{TX("Tap the Word","Toca la palabra")}</p>
+          <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.8)",fontWeight:600,textTransform:"capitalize"}}>{topicShort(topic)} · {diffCfg.label}</p>
         </div>
         <div style={{display:"flex",gap:5,alignItems:"center"}}>
           {active&&(
             <div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid rgba(255,255,255,0.3)"}}>
               <p style={{margin:0,fontSize:15,fontWeight:900,color:"#fff",lineHeight:1}}>{score}</p>
-              <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.75)",fontWeight:700}}>PTS</p>
+              <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.75)",fontWeight:700}}>{TX("PTS","PTOS")}</p>
             </div>
           )}
           {/* Locked during a round. Flipping it on a live question showed the
               Basque answer as the prompt, with the English just read among
               the cards. */}
-          <button className="hit44" disabled={active} aria-label="Switch direction" onClick={function(){if(active)return;setDir(function(d){return d==='en'?'eu':'en';});}} style={{fontSize:11,fontWeight:800,color:"#fff",backgroundColor:"rgba(255,255,255,0.15)",border:"1px solid rgba(255,255,255,0.3)",borderRadius:16,padding:"4px 10px",cursor:active?"default":"pointer",fontFamily:"inherit",opacity:active?0.45:1}}>
-            {dir==='en'?"EN→EU":"EU→EN"}
+          <button className="hit44" disabled={active} aria-label={TX("Switch direction","Cambiar de sentido")} onClick={function(){if(active)return;setDir(function(d){return d==='en'?'eu':'en';});}} style={{fontSize:11,fontWeight:800,color:"#fff",backgroundColor:"rgba(255,255,255,0.15)",border:"1px solid rgba(255,255,255,0.3)",borderRadius:16,padding:"4px 10px",cursor:active?"default":"pointer",fontFamily:"inherit",opacity:active?0.45:1}}>
+            {dir==='en'?TX("EN→EU","ES→EU"):TX("EU→EN","EU→ES")}
           </button>
         </div>
       </div>
@@ -4268,7 +4273,7 @@ function TapScreen(props){
               var act=t===topic;var free=true;// depth-gate: games run on A1, all topics free
               return(<button key={t} onClick={function(){if(!free){onUpgrade();return;}setTopic(t);setWon(false);clearInterval(timerRef.current);}}
                 style={{flexShrink:0,fontSize:12,padding:"9px 13px",borderRadius:20,border:"1.5px solid "+(act?"#F97316":"#E8E8E8"),backgroundColor:act?"#F97316":"#fff",color:act?"#fff":free?"#555":"#CCC",cursor:"pointer",fontWeight:700,fontFamily:"inherit",transition:"all 0.15s"}}>
-                {!free?"🔒 ":""}{t.charAt(0).toUpperCase()+t.slice(1)}
+                {!free?"🔒 ":""}{topicShort(t)}
               </button>);
             })}
           </div>
@@ -4281,7 +4286,7 @@ function TapScreen(props){
               </button>);
             })}
           </div>
-          {!isPro&&<p style={{margin:0,padding:"0 14px 7px",fontSize:11,color:"#8E8E93",fontWeight:600}}>All three speeds use beginner words. Medium and Hard add harder words in the full version.</p>}
+          {!isPro&&<p style={{margin:0,padding:"0 14px 7px",fontSize:11,color:"#8E8E93",fontWeight:600}}>{TX("All three speeds use beginner words. Medium and Hard add harder words in the full version.","Las tres velocidades usan palabras de principiante. Medio y Difícil añaden palabras más difíciles en la versión completa.")}</p>}
         </div>
       )}
 
@@ -4291,20 +4296,20 @@ function TapScreen(props){
         {!active&&!won&&(
           <div style={{textAlign:"center",paddingTop:24}}>
             <div style={{width:80,height:80,borderRadius:"50%",background:"linear-gradient(135deg,#C2510E,#F97316)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 16px",fontSize:36,boxShadow:"0 8px 24px rgba(249,115,22,0.35)"}}>⚡</div>
-            <p style={{fontSize:22,fontWeight:900,color:"#1A1A1A",margin:"0 0 6px",letterSpacing:-0.5}}>Tap the Word</p>
-            <p style={{fontSize:13,color:"#8E8E93",margin:"0 0 28px",lineHeight:1.6}}>Tap the correct translation<br/>before the timer runs out.</p>
+            <p style={{fontSize:22,fontWeight:900,color:"#1A1A1A",margin:"0 0 6px",letterSpacing:-0.5}}>{TX("Tap the Word","Toca la palabra")}</p>
+            <p style={{fontSize:13,color:"#8E8E93",margin:"0 0 28px",lineHeight:1.6}}>{TX("Tap the correct translation","Toca la traducción correcta")}<br/>{TX("before the timer runs out.","antes de que se acabe el tiempo.")}</p>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:28,maxWidth:280,margin:"0 auto 28px"}}>
               {/* "to start", not "per round": the clock drops twice on the way
                   through, and on every difficulty it ends faster than this. */}
-              {[{l:"10",s:"rounds"},{l:diffCfg.secs+"s",s:"to start"},{l:"+3",s:"combo bonus"},{l:"↔",s:"both directions"}].map(function(p){return(
+              {[{l:"10",s:TX("rounds","rondas")},{l:diffCfg.secs+"s",s:TX("to start","al empezar")},{l:"+3",s:TX("combo bonus","extra por racha")},{l:"↔",s:TX("both directions","los dos sentidos")}].map(function(p){return(
                 <div key={p.l} style={{backgroundColor:"#fff",borderRadius:14,padding:"12px 8px",boxShadow:"0 1px 4px rgba(0,0,0,0.07)",textAlign:"center"}}>
                   <p style={{margin:0,fontSize:20,fontWeight:900,color:"#F97316"}}>{p.l}</p>
                   <p style={{margin:0,fontSize:11,color:"#8E8E93",fontWeight:700}}>{p.s}</p>
                 </div>
               );})}
             </div>
-            {best>0&&<p style={{fontSize:12,color:"#8E8E93",fontWeight:700,marginBottom:20}}>Personal best: {best} pts · {diffCfg.label}</p>}
-            <button onClick={start} style={{padding:"17px 56px",borderRadius:20,border:"none",backgroundColor:"#F97316",color:"#fff",fontSize:18,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 5px 0 #C2510E",letterSpacing:-0.3}}>Start</button>
+            {best>0&&<p style={{fontSize:12,color:"#8E8E93",fontWeight:700,marginBottom:20}}>{TX("Personal best: "+best+" pts · ","Tu mejor marca: "+best+" ptos · ")}{diffCfg.label}</p>}
+            <button onClick={start} style={{padding:"17px 56px",borderRadius:20,border:"none",backgroundColor:"#F97316",color:"#fff",fontSize:18,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 5px 0 #C2510E",letterSpacing:-0.3}}>{TX("Start","Empezar")}</button>
           </div>
         )}
 
@@ -4333,7 +4338,7 @@ function TapScreen(props){
             {/* Prompt card */}
             <div style={{backgroundColor:"#fff",borderRadius:22,padding:"24px 20px",marginBottom:14,textAlign:"center",border:"1px solid #E8E8E8",animation:shake?"shake 0.4s ease":"none"}}>
               <p style={{margin:"0 0 6px",fontSize:11,fontWeight:800,color:isFlipped?"#19A85A":"#8E8E93",textTransform:"uppercase",letterSpacing:1}}>
-                {isFlipped?"Basque → tap English":"English → tap Basque"}
+                {isFlipped?TX("Basque → tap English","Euskera → toca el español"):TX("English → tap Basque","Español → toca el euskera")}
               </p>
               <p style={{margin:0,fontSize:(isFlipped?question.basque:question.english).length>18?20:(isFlipped?question.basque:question.english).length>12?24:28,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5,lineHeight:1.2}}>
                 {isFlipped?question.basque:question.english}
@@ -4341,7 +4346,7 @@ function TapScreen(props){
               {sel&&(
                 <p style={{margin:"10px 0 0",fontSize:11,color:"#AEAEB2",fontWeight:600}}>
                   {question.pronunciation}
-                  {sel==="__timeout__"&&<span style={{color:"#EF4444",fontWeight:800,marginLeft:6}}>time's up</span>}
+                  {sel==="__timeout__"&&<span style={{color:"#EF4444",fontWeight:800,marginLeft:6}}>{TX("time's up","se acabó el tiempo")}</span>}
                 </p>
               )}
             </div>
@@ -4365,8 +4370,8 @@ function TapScreen(props){
                   <button key={word.id} onClick={function(){pick(word);}}
                     style={{padding:"18px 12px",borderRadius:18,border:"1.5px solid "+border,backgroundColor:bg,cursor:showResult?"default":"pointer",fontFamily:"inherit",textAlign:"center",transition:"all 0.18s cubic-bezier(0.34,1.56,0.64,1)",transform:sc,minHeight:72,boxShadow:!showResult?"0 2px 8px rgba(0,0,0,0.06)":isCorrectOpt?"0 0 20px rgba(34,197,94,0.4)":isPicked?"0 0 20px rgba(239,68,68,0.3)":"none"}}>
                     <p style={{margin:0,fontSize:displayText.length>14?11:displayText.length>9?13:16,fontWeight:900,color:textColor,lineHeight:1.3,wordBreak:"break-word"}}>{displayText}</p>
-                    {isCorrectOpt&&showResult&&!isPicked&&<p style={{margin:"4px 0 0",fontSize:11,color:"rgba(255,255,255,0.7)",fontWeight:800}}>✓ CORRECT</p>}
-                    {isTimeout&&isCorrectOpt&&<p style={{margin:"4px 0 0",fontSize:11,color:"rgba(255,255,255,0.7)",fontWeight:800}}>✓ WAS THIS</p>}
+                    {isCorrectOpt&&showResult&&!isPicked&&<p style={{margin:"4px 0 0",fontSize:11,color:"rgba(255,255,255,0.7)",fontWeight:800}}>{TX("✓ CORRECT","✓ CORRECTA")}</p>}
+                    {isTimeout&&isCorrectOpt&&<p style={{margin:"4px 0 0",fontSize:11,color:"rgba(255,255,255,0.7)",fontWeight:800}}>{TX("✓ WAS THIS","✓ ERA ESTA")}</p>}
                   </button>
                 );
               })}
@@ -4395,10 +4400,10 @@ function TapScreen(props){
               <div style={{width:72,height:72,borderRadius:"50%",background:isRecord?"linear-gradient(135deg,#C2510E,#F97316)":correct===ROUNDS?"linear-gradient(135deg,#0E7A40,#19A85A)":"linear-gradient(135deg,#475569,#94A3B8)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:34,boxShadow:isRecord?"0 8px 24px rgba(249,115,22,0.35)":correct===ROUNDS?"0 8px 24px rgba(34,197,94,0.3)":"none"}}>
                 {correct===ROUNDS?"🏆":isRecord?"⭐":"⚡"}
               </div>
-              <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{correct===ROUNDS?"Perfect!":isRecord?"New best!":"Round done"}</p>
-              <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93",fontWeight:600,textTransform:"capitalize"}}>{topic} · {diffCfg.label}</p>
+              <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{correct===ROUNDS?TX("Perfect!","¡Perfecto!"):isRecord?TX("New best!","¡Nuevo récord!"):TX("Round done","Ronda terminada")}</p>
+              <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93",fontWeight:600,textTransform:"capitalize"}}>{topicShort(topic)} · {diffCfg.label}</p>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 1fr",gap:8,marginBottom:16}}>
-                {[{v:score,l:"Points",c:"#F97316"},{v:correct+"/"+ROUNDS,l:"Correct",c:"#1A1A1A"},{v:Math.round(correct/ROUNDS*100)+"%",l:"Accuracy",c:"#19A85A"},{v:best,l:"Best",c:"#8E8E93"}].map(function(s){return(
+                {[{v:score,l:TX("Points","Puntos"),c:"#F97316"},{v:correct+"/"+ROUNDS,l:TX("Correct","Aciertos"),c:"#1A1A1A"},{v:Math.round(correct/ROUNDS*100)+"%",l:TX("Accuracy","Precisión"),c:"#19A85A"},{v:best,l:TX("Best","Récord"),c:"#8E8E93"}].map(function(s){return(
                   <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"10px 6px"}}>
                     <p style={{margin:0,fontSize:18,fontWeight:900,color:s.c,lineHeight:1}}>{s.v}</p>
                     <p style={{margin:"3px 0 0",fontSize:11,color:"#8E8E93",fontWeight:700}}>{s.l}</p>
@@ -4407,7 +4412,7 @@ function TapScreen(props){
               </div>
               {missed.length>0&&(
                 <div style={{textAlign:"left",marginBottom:16}}>
-                  <p style={{margin:"0 0 6px",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.8}}>Missed this round</p>
+                  <p style={{margin:"0 0 6px",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.8}}>{TX("Missed this round","Falladas en esta ronda")}</p>
                   <div style={{maxHeight:150,overflowY:"auto",borderRadius:14,border:"1px solid #E8E8E8"}}>
                     {missed.map(function(w,i){return(
                       <div key={w.id} style={{display:"flex",justifyContent:"space-between",gap:10,padding:"8px 12px",borderTop:i?"1px solid #F2F2F7":"none"}}>
@@ -4419,12 +4424,12 @@ function TapScreen(props){
                 </div>
               )}
               <div style={{display:"flex",gap:10}}>
-                <button onClick={start} style={{flex:1,padding:"15px",borderRadius:18,border:"none",backgroundColor:"#F97316",color:"#fff",fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #C2510E"}}>Play again</button>
-                <button onClick={function(){var next=TOPICS_LIST[(TOPICS_LIST.indexOf(topic)+1)%TOPICS_LIST.length];setTopic(next);setWon(false);}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>Next topic</button>
+                <button onClick={start} style={{flex:1,padding:"15px",borderRadius:18,border:"none",backgroundColor:"#F97316",color:"#fff",fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #C2510E"}}>{TX("Play again","Jugar otra vez")}</button>
+                <button onClick={function(){var next=TOPICS_LIST[(TOPICS_LIST.indexOf(topic)+1)%TOPICS_LIST.length];setTopic(next);setWon(false);}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{TX("Next topic","Siguiente tema")}</button>
               </div>
               {/* The sheet covers the header, close button and all, so it
                   needs its own way out. */}
-              <button onClick={onBack} style={{marginTop:12,background:"none",border:"none",color:"#8E8E93",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit",padding:"6px 12px"}}>Back to games</button>
+              <button onClick={onBack} style={{marginTop:12,background:"none",border:"none",color:"#8E8E93",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit",padding:"6px 12px"}}>{TX("Back to games","Volver a los juegos")}</button>
             </div>
           </div>
         </div>
