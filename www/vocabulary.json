@@ -170,7 +170,7 @@
       "id": "gau_on",
       "basque": "Gau on",
       "english": "Good evening",
-      "spanish": "Buenas noches (saludo)",
+      "spanish": "Buenas noches (lit. buena noche)",
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "GOW ON",
@@ -292,7 +292,7 @@
       "id": "bazkaria",
       "basque": "Bazkaria",
       "english": "Lunch",
-      "spanish": "Almuerzo / Comida del mediodía",
+      "spanish": "Comida (del mediodía) / Almuerzo",
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "bas-KAH-ree-ah",
@@ -300,7 +300,7 @@
       "example": {
         "basque": "Bazkaria jan dut.",
         "english": "I have eaten lunch.",
-        "spanish": "He almorzado."
+        "spanish": "He comido."
       }
     },
     {
@@ -1635,7 +1635,7 @@
       "example": {
         "basque": "Eguraldia txarra da.",
         "english": "The weather is bad.",
-        "spanish": "El tiempo es malo."
+        "spanish": "Hace mal tiempo."
       }
     },
     {
@@ -8603,7 +8603,7 @@
       "example": {
         "basque": "Onddoak biltzera joaten naiz udazkenean.",
         "english": "I go mushroom picking in autumn.",
-        "spanish": "En otoño voy a recoger hongos."
+        "spanish": "En otoño suelo ir a recoger hongos."
       }
     },
     {
@@ -8640,7 +8640,7 @@
       "id": "txotx",
       "basque": "Txotx",
       "english": "Txotx (cider barrel signal)",
-      "spanish": "Txotx (señal de la barrica de sidra)",
+      "spanish": "Txotx (aviso al abrir la barrica de sidra)",
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "CHOHTCH",
@@ -8821,7 +8821,7 @@
       "id": "asegurua",
       "basque": "Asegurua",
       "english": "Insurance",
-      "spanish": "Seguro",
+      "spanish": "Seguro (póliza)",
       "cefr": "B1",
       "topic": "travel",
       "pronunciation": "ah-seh-GOO-roo-ah",
@@ -9376,7 +9376,7 @@
       "id": "mina",
       "basque": "Bihozmina",
       "english": "Heartache / Sorrow",
-      "spanish": "Dolor de corazón / Congoja",
+      "spanish": "Pesar / Congoja",
       "cefr": "B2",
       "topic": "emotions",
       "pronunciation": "bee-os-MEE-nah",
@@ -10126,7 +10126,7 @@
       "id": "auzapeza",
       "basque": "Auzapeza",
       "english": "Mayor",
-      "spanish": "Alcalde",
+      "spanish": "Alcalde (norte de Euskal Herria)",
       "cefr": "A1",
       "topic": "society",
       "pronunciation": "ow-sah-PEH-sah",
@@ -10141,7 +10141,7 @@
       "id": "alkatea",
       "basque": "Alkatea",
       "english": "Mayor (southern usage)",
-      "spanish": "Alcalde (uso del sur)",
+      "spanish": "Alcalde (sur de Euskal Herria)",
       "cefr": "A1",
       "topic": "society",
       "pronunciation": "al-KAH-teh-ah",
@@ -10464,7 +10464,7 @@
       "example": {
         "basque": "Lehortea dela eta urak murriztu dira.",
         "english": "Due to the drought the water levels have decreased.",
-        "spanish": "Debido a la sequía, las aguas han disminuido."
+        "spanish": "Debido a la sequía, ha bajado el nivel del agua."
       }
     },
     {
@@ -10614,7 +10614,7 @@
       "example": {
         "basque": "Ongi etorri gure etxera!",
         "english": "Welcome to our house!",
-        "spanish": "¡Bienvenidos a nuestra casa!"
+        "spanish": "¡Bienvenido a nuestra casa!"
       }
     },
     {
@@ -11011,7 +11011,7 @@
       "id": "erietxea",
       "basque": "Erietxea",
       "english": "Hospital (native term)",
-      "spanish": "Hospital (término vasco)",
+      "spanish": "Hospital (palabra de raíz vasca)",
       "cefr": "B2",
       "topic": "body",
       "pronunciation": "eh-ree-EH-cheh-ah",
@@ -11814,7 +11814,7 @@
       "example": {
         "basque": "Zatiketa matematikako oinarria da.",
         "english": "Division is a foundation of mathematics.",
-        "spanish": "La división es una base de las matemáticas."
+        "spanish": "La división es una de las bases de las matemáticas."
       }
     },
     {
@@ -11829,7 +11829,7 @@
       "example": {
         "basque": "Lurraren herena oihanez estalita dago.",
         "english": "A third of the land is covered by forest.",
-        "spanish": "Un tercio de la tierra está cubierto de selva."
+        "spanish": "Un tercio de la tierra está cubierto de bosque."
       }
     },
     {
@@ -12751,7 +12751,7 @@
       "id": "ez_dut",
       "basque": "Ez dut",
       "english": "I do not / I have not",
-      "spanish": "No lo he hecho / No lo tengo",
+      "spanish": "No lo tengo / No he (+ verbo)",
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "ES DOOT",
@@ -12888,7 +12888,7 @@
       "id": "hona",
       "basque": "Hona",
       "english": "To here",
-      "spanish": "Hacia aquí / Acá",
+      "spanish": "Hacia aquí",
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "OH-nah (h is silent)",
@@ -16445,7 +16445,7 @@
           "tr": "I am hungry.",
           "wEs": [
             "Hambriento",
-            "estoy."
+            "soy."
           ],
           "trEs": "Tengo hambre."
         },
@@ -17182,8 +17182,8 @@
               "Wine"
             ],
             [
-              "gorria",
-              "red"
+              "beltza",
+              "black"
             ],
             [
               "eta",
@@ -17197,7 +17197,7 @@
           "tr": "Red wine and water.",
           "wEs": [
             "Vino",
-            "rojo",
+            "negro",
             "y",
             "agua."
           ],
@@ -18018,10 +18018,10 @@
           "wEs": [
             "Los hombres",
             "peces",
-            "pescan",
+            "capturan",
             "(ellos)."
           ],
-          "trEs": "Los hombres pescan peces."
+          "trEs": "Los hombres capturan peces."
         },
         {
           "w": [
@@ -18625,7 +18625,7 @@
           "tr": "On Christmas Eve he came down to the town.",
           "wEs": [
             "Navidad",
-            "en la noche de",
+            "en la noche",
             "al pueblo",
             "bajaba",
             "(él)."
@@ -19221,7 +19221,7 @@
             "en la mesa",
             "está."
           ],
-          "trEs": "El abuelo está en la mesa."
+          "trEs": "El abuelo está a la mesa."
         },
         {
           "w": [
@@ -19465,11 +19465,11 @@
             ],
             [
               "Hala",
-              "Even"
+              "So"
             ],
             [
               "ere,",
-              "so,"
+              "even,"
             ],
             [
               "saiatzen",
@@ -19484,10 +19484,10 @@
           "wEs": [
             "No",
             "todo.",
-            "Aun",
-            "así,",
-            "intentando",
-            "estoy."
+            "Así",
+            "aun,",
+            "intento",
+            "(yo)."
           ],
           "trEs": "No todo. Aun así, lo intento."
         },
