@@ -106,6 +106,12 @@ for (const s of stories) {
         process.exit(1);
       }
     }
+    // Spanish glosses ride beside the pairs, one per word, so the pairs keep
+    // their two-element shape for app versions that know nothing of Spanish.
+    if (ln.wEs !== undefined && (!Array.isArray(ln.wEs) || ln.wEs.length !== ln.w.length || ln.wEs.some((g) => typeof g !== "string" || !g))) {
+      console.error("sync-vocab: " + where + " line " + (i + 1) + " has Spanish glosses that do not match its words.");
+      process.exit(1);
+    }
   }
 }
 
