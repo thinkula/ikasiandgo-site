@@ -3188,6 +3188,9 @@ function BrowseScreen(props){
                   {srs&&srs.lastSeen&&(
                     <p style={{margin:"8px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600}}>Last seen {/^(Today|Yesterday)$/.test(relDate(srs.lastSeen))?relDate(srs.lastSeen).toLowerCase():/ago$/.test(relDate(srs.lastSeen))?relDate(srs.lastSeen):"on "+relDate(srs.lastSeen)}</p>
                   )}
+                  {/* Opens a mail draft that already names the word, so a correction
+                      takes one tap from where the mistake was seen. */}
+                  <button className="hit44" onClick={function(e){e.stopPropagation();reportMistake(word);}} style={{background:"none",border:"none",padding:0,margin:"8px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600,cursor:"pointer",fontFamily:"inherit",textDecoration:"underline",display:"block"}}>Report a mistake</button>
                 </div>
               ))}
             </div>
@@ -9600,6 +9603,14 @@ function MenuScreen(props){
       <p style={{margin:"2px 0 0",fontSize:11,color:"#C7C7CC",textAlign:"center"}}>Ikasi &amp; Go™ v{VERSION}</p>
     </div>
   </div>);
+}
+
+// A correction for one word. Nothing is sent from the app: this opens a draft
+// in the mail app with the word already named.
+function reportMistake(word){
+  var subject="Ikasi & Go: a correction";
+  var body="Word: "+(word&&word.basque||"")+" ("+(word&&word.english||"")+")\n\nWhat I think is wrong, and what it should be:\n\n\n---\nIkasi & Go "+VERSION;
+  try{window.location.href="mailto:hello@ikasiandgo.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);}catch(e){}
 }
 
 function FeedbackScreen(props){
