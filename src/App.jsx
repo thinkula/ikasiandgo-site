@@ -285,7 +285,7 @@ async function maybeAskForRating(score){
     setTimeout(function(){try{InAppReview.requestReview();}catch(e){}},1400);
   }catch(e){}
 }
-// "How did you hear about Ikasi & Go?" Asked once, after the person has
+// "Where did you first hear about Ikasi & Go?" Asked once, after the person has
 // finished at least one session, and never again whatever they do with it.
 // The privacy policy describes exactly this, so three things must stay true:
 // it appears once, Skip sends nothing, and only the chosen option is sent.
@@ -298,7 +298,7 @@ const HEARD_OPTIONS=[
   {key:"friend",label:"A friend or family member"},
   {key:"teacher",label:"A teacher or class"},
   {key:"social",label:"Social media"},
-  {key:"search",label:"I searched the App Store"},
+  {key:"search",label:"I found it in the App Store"},
   {key:"web",label:"A website or article"},
   {key:"other",label:"Something else"}
 ];
@@ -326,9 +326,9 @@ async function heardShouldAsk(){
 function HeardSheet(props){
   var onPick=props.onPick,onSkip=props.onSkip;
   return(
-    <div role="dialog" aria-label="How did you hear about Ikasi & Go?" style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.65)",zIndex:480,display:"flex",alignItems:"flex-end",justifyContent:"center"}} onClick={function(e){if(e.target===e.currentTarget)onSkip();}}>
+    <div role="dialog" aria-label="Where did you first hear about Ikasi & Go?" style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.65)",zIndex:480,display:"flex",alignItems:"flex-end",justifyContent:"center"}} onClick={function(e){if(e.target===e.currentTarget)onSkip();}}>
       <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",padding:"28px 24px calc(28px + env(safe-area-inset-bottom, 0px))",boxShadow:"0 -8px 40px rgba(0,0,0,0.25)",maxHeight:"90vh",overflowY:"auto"}}>
-        <h2 style={{margin:"0 0 6px",fontSize:20,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.4,lineHeight:1.25,textAlign:"center"}}>How did you hear about Ikasi &amp; Go?</h2>
+        <h2 style={{margin:"0 0 6px",fontSize:20,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.4,lineHeight:1.25,textAlign:"center"}}>Where did you first hear about Ikasi &amp; Go?</h2>
         <p style={{margin:"0 0 18px",fontSize:13,color:"#6B6B70",lineHeight:1.5,fontWeight:500,textAlign:"center"}}>One question, asked once. Your answer is anonymous.</p>
         {HEARD_OPTIONS.map(function(o){return(
           <button key={o.key} onClick={function(){onPick(o.key);}} style={{display:"block",width:"100%",textAlign:"left",backgroundColor:"#F7F7FA",border:"1.5px solid #E8E8ED",borderRadius:16,padding:"15px 18px",marginBottom:10,fontSize:15,fontWeight:700,color:"#1A1A1A",cursor:"pointer",fontFamily:"inherit"}}>{o.label}</button>
