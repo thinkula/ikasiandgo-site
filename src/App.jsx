@@ -1468,6 +1468,21 @@ const SEED_VOCAB=[
 ];
 /* SEED_VOCAB:END */
 const CEFR_ORDER=["A1","A2","B1","B2"];
+// In Spanish a card is handed to the rest of the app with its Spanish meaning
+// and example translation in the fields every screen and game already reads,
+// so none of them needs to know which language is showing. The English stays
+// on english_en for the few rules that parse it. A card with no Spanish yet
+// keeps its English. The pronunciation guides are respelled for English
+// readers, so they are left out.
+function locWord(w){
+  if(LANG!=="es"||!w||w._loc)return w;
+  var c={};for(var k in w)c[k]=w[k];
+  c._loc=1;c.english_en=w.english;c.pronunciation="";
+  if(w.spanish)c.english=w.spanish;
+  if(w.example){var e={};for(var j in w.example)e[j]=w.example[j];if(w.example.spanish)e.english=w.example.spanish;c.example=e;}
+  return c;
+}
+if(LANG==="es"){for(var _li=0;_li<SEED_VOCAB.length;_li++)SEED_VOCAB[_li]=locWord(SEED_VOCAB[_li]);}
 var _VOCAB=SEED_VOCAB;
 function getWC(){var o={};["A1","A2","B1","B2"].forEach(function(l){o[l]=_VOCAB.filter(function(w){return w.cefr===l;}).length;});return o;}
 var _WC=getWC();
@@ -1487,6 +1502,7 @@ function mergeVocab(live){
   var seen={},out=[];
   live.forEach(function(w){
     if(!w||!w.id||seen[w.id])return;seen[w.id]=true;
+    w=locWord(w);
     var sw=seedById[w.id];
     if(sw&&CEFR_ORDER.indexOf(sw.cefr)!==-1&&CEFR_ORDER.indexOf(sw.cefr)<CEFR_ORDER.indexOf(w.cefr)){
       var c={};for(var k in w)c[k]=w[k];c.cefr=sw.cefr;out.push(c);
@@ -1571,8 +1587,9 @@ function pickDistractors(vocab,word,field){
   // first; when there are too few of them, the ones there are go in first,
   // as with the punctuation above, and the rest come from everything else.
   var kindOf=function(w){
-    var e=(w.english||"").replace(/\([^)]*\)/g,"").trim();
-    if(/o.clock|^quarter (past|to)\b|^half past\b/i.test(w.english||""))return "clock";
+    var en=w.english_en||w.english||"";
+    var e=en.replace(/\([^)]*\)/g,"").trim();
+    if(/o.clock|^quarter (past|to)\b|^half past\b/i.test(en))return "clock";
     if(/^to /i.test(e))return "verb";
     if(/^(i|you|he|she|it|we|they)\b/i.test(e)&&e.split(/\s+/).length>=2)return "person";
     return "other";
@@ -1719,7 +1736,7 @@ function isOtherCard(typed,target,word){
   }
   return false;
 }
-function scoreSession(results){var total=results.length,correct=0,close=0,wrong=0;for(var i=0;i<results.length;i++){var r=results[i];if(r.correct)correct++;else if(r.wasClose)close++;else wrong++;}var acc=total>0?Math.round(correct/total*100):0;var grade=acc===100?{label:TX("Perfect!","¡Perfecto!"),emoji:"*"}:acc>=80?{label:"Excellent",emoji:"*"}:acc>=60?{label:"Good",emoji:"!"}:{label:"Keep trying",emoji:"~"};var mw=[],cw=[],mid={};for(var j=0;j<results.length;j++){var r2=results[j];if(!r2.correct&&r2.question&&r2.question.word){var w=r2.question.word;if(!r2.wasClose&&!mid[w.id]){mw.push(w);mid[w.id]=1;}else if(r2.wasClose&&!mid[w.id]){cw.push(w);mid[w.id]=1;}}}return{total:total,correct:correct,closeButWrong:close,genuinelyWrong:wrong,accuracy:acc,grade:grade,missedWords:mw,closeWords:cw};}
+function scoreSession(results){var total=results.length,correct=0,close=0,wrong=0;for(var i=0;i<results.length;i++){var r=results[i];if(r.correct)correct++;else if(r.wasClose)close++;else wrong++;}var acc=total>0?Math.round(correct/total*100):0;var grade=acc===100?{label:TX("Perfect!","¡Perfecto!"),emoji:"*"}:acc>=80?{label:TX("Excellent","Excelente"),emoji:"*"}:acc>=60?{label:TX("Good","Bien"),emoji:"!"}:{label:TX("Keep trying","Sigue intentándolo"),emoji:"~"};var mw=[],cw=[],mid={};for(var j=0;j<results.length;j++){var r2=results[j];if(!r2.correct&&r2.question&&r2.question.word){var w=r2.question.word;if(!r2.wasClose&&!mid[w.id]){mw.push(w);mid[w.id]=1;}else if(r2.wasClose&&!mid[w.id]){cw.push(w);mid[w.id]=1;}}}return{total:total,correct:correct,closeButWrong:close,genuinelyWrong:wrong,accuracy:acc,grade:grade,missedWords:mw,closeWords:cw};}
 // The app icon, served from the bundle so it works offline. This used to be a
 // hand-drawn green glyph that predated the icon redesign, which left the header
 // showing one mark while the home screen showed another.
@@ -1932,10 +1949,10 @@ function App(){
         (async function(){
           try{
             var cached=await STORE.get("vocab_cache");
-            if(cached&&cached.value){try{var cv=JSON.parse(cached.value);if(cv&&cv.vocabulary){_VOCAB=mergeVocab(cv.vocabulary);_WC=getWC();if(storiesOk(cv.stories))_STORIES=cv.stories;setVocabVersion(function(v){return v+1;});}}catch(e){}}
+            if(cached&&cached.value){try{var cv=JSON.parse(cached.value);if(cv&&cv.vocabulary){_VOCAB=mergeVocab(cv.vocabulary);_WC=getWC();if(storiesOk(cv.stories))_STORIES=locStories(cv.stories);setVocabVersion(function(v){return v+1;});}}catch(e){}}
             var res=await fetch(VOCAB_URL);
             var fresh=false;
-            if(res.ok){var vj=await res.json();if(vj&&vj.vocabulary&&vj.vocabulary.length>=750){fresh=true;var prevLen=_VOCAB.length;_VOCAB=mergeVocab(vj.vocabulary);_WC=getWC();if(storiesOk(vj.stories))_STORIES=vj.stories;setVocabVersion(function(v){return v+1;});if(vj.vocabulary.length!==prevLen){setToast("vocabulary_loaded");setTimeout(function(){setToast(null);},2500);}STORE.set("vocab_cache",JSON.stringify(vj)).catch(function(){});}}
+            if(res.ok){var vj=await res.json();if(vj&&vj.vocabulary&&vj.vocabulary.length>=750){fresh=true;var prevLen=_VOCAB.length;_VOCAB=mergeVocab(vj.vocabulary);_WC=getWC();if(storiesOk(vj.stories))_STORIES=locStories(vj.stories);setVocabVersion(function(v){return v+1;});if(vj.vocabulary.length!==prevLen){setToast("vocabulary_loaded");setTimeout(function(){setToast(null);},2500);}STORE.set("vocab_cache",JSON.stringify(vj)).catch(function(){});}}
             setVocabNet(fresh?"ok":"offline");
           }catch(e){setVocabNet("offline");setToast("offline");setTimeout(function(){setToast(null);},3000);}
         })();
@@ -2113,7 +2130,7 @@ async function recordSession(){var today=dayAgo(0),yest=dayAgo(1),ns=streak;try{
   var isLoadingVocab=!isBooting&&vocabNet==="loading"&&vocabVersion===0&&screen==="home";
 return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backgroundColor:"#F2F2F7",minHeight:"100vh"}}>
     {isLoadingVocab&&<div style={{position:"fixed",top:0,left:0,right:0,height:3,zIndex:9998,background:"linear-gradient(90deg,#19A85A,#22C070,#19A85A)",backgroundSize:"200% 100%",animation:"shimmer 1.5s infinite"}}/>}
-    {toast&&<div style={{position:"fixed",top:"calc(env(safe-area-inset-top) + 12px)",left:"50%",transform:"translateX(-50%)",zIndex:9999,backgroundColor:toast==="offline"?"#555":toast==="loading"?"#8E8E93":"#19A85A",color:"#fff",fontSize:13,fontWeight:700,padding:"10px 20px",borderRadius:24,boxShadow:"0 4px 16px rgba(0,0,0,0.2)",whiteSpace:"nowrap",pointerEvents:"none"}}>{toast==="offline"?"Offline. Showing saved words.":toast==="loading"?"Loading...":toast==="restored"?"Purchase restored. Pro is unlocked.":toast==="thanks"?"Thank you. That helps.":"Vocabulary updated!"}</div>}
+    {toast&&<div style={{position:"fixed",top:"calc(env(safe-area-inset-top) + 12px)",left:"50%",transform:"translateX(-50%)",zIndex:9999,backgroundColor:toast==="offline"?"#555":toast==="loading"?"#8E8E93":"#19A85A",color:"#fff",fontSize:13,fontWeight:700,padding:"10px 20px",borderRadius:24,boxShadow:"0 4px 16px rgba(0,0,0,0.2)",whiteSpace:"nowrap",pointerEvents:"none"}}>{toast==="offline"?TX("Offline. Showing saved words.","Sin conexión. Mostrando las palabras guardadas."):toast==="loading"?TX("Loading...","Cargando..."):toast==="restored"?TX("Purchase restored. Pro is unlocked.","Compra restaurada. Pro está desbloqueado."):toast==="thanks"?TX("Thank you. That helps.","Gracias. Es de gran ayuda."):TX("Vocabulary updated!","¡Vocabulario actualizado!")}</div>}
     {isBooting&&(
       <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7"}}>
         {/* Header skeleton */}
@@ -2154,8 +2171,8 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
       </div>
     )}
   {!isBooting&&screen==="home"&&<HomeScreen proPrice={rcPrice} onStart={startQuiz} isPro={isProOrTrial} isTrialActive={isTrialActive} trialUntil={trialUntil} trialEnded={trialUsed&&!isTrialActive&&!isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} streak={streak} longest={longest} streakLoaded={streakLoaded} dailyGoal={dailyGoal} todayCount={todayCount} streakFrozen={streakFrozen} lastOpened={lastOpened} onSetDailyGoal={function(g){setDailyGoal(g);STORE.set("daily_goal",String(g)).catch(function(){});}} onUseStreakFreeze={armStreakFreeze} srsStats={srsStats} srsLoaded={srsLoaded} dueWords={dueWords} onReview={function(){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");}} onBrowse={function(wordId){_BROWSE_KEEP=null;setBrowseWord(typeof wordId==="string"?wordId:null);setScreen("browse");}} onGames={function(){setScreen("games");}} onStories={function(){setScreen("story");}} onProgress={function(){setScreen("progress");}} onLearn={function(){setScreen("learn");}} onUpgrade={function(){setScreen("paywall");}} onReplayIntro={function(){setShowOnb(true);}} onFeedback={function(){setScreen("feedback");}} onMenu={function(){setScreen("menu");}} totalSessions={totalSess} srsData={srsData} vocabVersion={vocabVersion} offline={vocabNet==="offline"}/>}
-    {screen==="quiz"&&<QuizScreen questions={questions} onFinish={finishQuiz} onExit={leaveQuiz} srsData={srsData} quizTopic={cfg?cfg.topic:"all"} quizLevel={cfg?cfg.cefr:null} quizLabel={mistakesRound?"Practice mistakes":quizOrigin==="learn"?"Lesson practice":quizOrigin==="review"?"Review":cfg?null:"Practice"} onAutoSave={function(res){updateSRS(res).catch(function(){});}}/>}
-    {screen==="results"&&<ResultsScreen results={results} streak={streak} longest={longest} totalSessions={totalSess} srsStats={srsStats} isPro={isProOrTrial} sessionHistory={sessionHistory} isLesson={quizOrigin==="learn"} lessonDone={lessonJustDone} masteredBefore={masteredBefore.current} milestoneSeen={milestoneSeen.current} onMilestone={function(m){milestoneSeen.current=m;STORE.set("milestone_seen",String(m)).catch(function(){});}} memoryChanged={srsChanges.current>0} planned={partialRun} nextLabel={quizOrigin==="browse"?"Practice again \u2192":quizOrigin==="review"?(dueWords.length?"Review "+Math.min(dueWords.length,20)+" more \u2192":"Done \u2192"):null} onRetry={function(ids){if(ids&&ids.length){if(cfg){startQuiz(cfg,ids,true);}else if(customQuizWords&&customQuizWords.length){var filt=customQuizWords.filter(function(w){return ids.indexOf(w.id)!==-1;});if(filt.length)startCustomQuiz(filt,quizOrigin,true);else startCustomQuiz(customQuizWords,quizOrigin);}else if(quizOrigin==="learn"){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}else{if(quizOrigin==="review"){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");else{setQuizOrigin(null);setScreen("home");}}else if(cfg)startQuiz(cfg,[]);else if(customBase.current&&customBase.current.length)startCustomQuiz(customBase.current,quizOrigin);else if(customQuizWords&&customQuizWords.length)startCustomQuiz(customQuizWords,quizOrigin);else if(quizOrigin==="learn"){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}}} onHome={function(){var toBrowse=quizOrigin==="browse";setQuizOrigin(null);setScreen(toBrowse?"browse":"home");}} homeLabel={quizOrigin==="browse"?"Back to words":null} onBackToLessons={function(){setQuizOrigin(null);setScreen("learn");}} onUpgrade={function(){setScreen("paywall");}} streakFrozen={streakFrozen} onUseStreakFreeze={armStreakFreeze}/>}
+    {screen==="quiz"&&<QuizScreen questions={questions} onFinish={finishQuiz} onExit={leaveQuiz} srsData={srsData} quizTopic={cfg?cfg.topic:"all"} quizLevel={cfg?cfg.cefr:null} quizLabel={mistakesRound?TX("Practice mistakes","Practicar errores"):quizOrigin==="learn"?TX("Lesson practice","Práctica de la lección"):quizOrigin==="review"?TX("Review","Repaso"):cfg?null:TX("Practice","Práctica")} onAutoSave={function(res){updateSRS(res).catch(function(){});}}/>}
+    {screen==="results"&&<ResultsScreen results={results} streak={streak} longest={longest} totalSessions={totalSess} srsStats={srsStats} isPro={isProOrTrial} sessionHistory={sessionHistory} isLesson={quizOrigin==="learn"} lessonDone={lessonJustDone} masteredBefore={masteredBefore.current} milestoneSeen={milestoneSeen.current} onMilestone={function(m){milestoneSeen.current=m;STORE.set("milestone_seen",String(m)).catch(function(){});}} memoryChanged={srsChanges.current>0} planned={partialRun} nextLabel={quizOrigin==="browse"?TX("Practice again \u2192","Practicar otra vez \u2192"):quizOrigin==="review"?(dueWords.length?TX("Review "+Math.min(dueWords.length,20)+" more \u2192","Repasar "+Math.min(dueWords.length,20)+" más \u2192"):TX("Done \u2192","Listo \u2192")):null} onRetry={function(ids){if(ids&&ids.length){if(cfg){startQuiz(cfg,ids,true);}else if(customQuizWords&&customQuizWords.length){var filt=customQuizWords.filter(function(w){return ids.indexOf(w.id)!==-1;});if(filt.length)startCustomQuiz(filt,quizOrigin,true);else startCustomQuiz(customQuizWords,quizOrigin);}else if(quizOrigin==="learn"){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}else{if(quizOrigin==="review"){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");else{setQuizOrigin(null);setScreen("home");}}else if(cfg)startQuiz(cfg,[]);else if(customBase.current&&customBase.current.length)startCustomQuiz(customBase.current,quizOrigin);else if(customQuizWords&&customQuizWords.length)startCustomQuiz(customQuizWords,quizOrigin);else if(quizOrigin==="learn"){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}}} onHome={function(){var toBrowse=quizOrigin==="browse";setQuizOrigin(null);setScreen(toBrowse?"browse":"home");}} homeLabel={quizOrigin==="browse"?TX("Back to words","Volver a las palabras"):null} onBackToLessons={function(){setQuizOrigin(null);setScreen("learn");}} onUpgrade={function(){setScreen("paywall");}} streakFrozen={streakFrozen} onUseStreakFreeze={armStreakFreeze}/>}
     {screen==="paywall"&&<PaywallScreen
     trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays}
     vocabCount={VOCABULARY.length}
@@ -2588,9 +2605,9 @@ function QuizScreen(props){
   if(!q)return(
     <div style={{display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",height:"100vh",padding:24,textAlign:"center"}}>
       <p style={{fontSize:32,marginBottom:12}}>🤔</p>
-      <p style={{fontSize:18,fontWeight:800,color:"#1A1A1A",margin:"0 0 8px"}}>No words available</p>
-      <p style={{fontSize:14,color:"#8E8E93",margin:"0 0 24px"}}>Try a different topic or level.</p>
-      <button onClick={onExit} style={{border:"none",borderRadius:14,padding:"14px 28px",backgroundColor:"#19A85A",color:"#fff",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>Go back</button>
+      <p style={{fontSize:18,fontWeight:800,color:"#1A1A1A",margin:"0 0 8px"}}>{TX("No words available","No hay palabras disponibles")}</p>
+      <p style={{fontSize:14,color:"#8E8E93",margin:"0 0 24px"}}>{TX("Try a different topic or level.","Prueba con otro tema o nivel.")}</p>
+      <button onClick={onExit} style={{border:"none",borderRadius:14,padding:"14px 28px",backgroundColor:"#19A85A",color:"#fff",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{TX("Go back","Volver")}</button>
     </div>
   );
   // Whether the banner shows, and whether this question is drawn as multiple
@@ -2623,8 +2640,8 @@ function QuizScreen(props){
   },[idx,q.id]);
   var snz=!!(isSnoozed&&origType==="typing");var snoozeCorrect=snz?q.word.basque:q.correct;
   
-  var correctMsg=result&&result.correct?CORRECT_MSGS[idx%CORRECT_MSGS.length]:"Correct!";
-  var resLabel=result?(result.correct?correctMsg:result.wasClose?"So close!":"Not quite"):null;
+  var correctMsg=result&&result.correct?CORRECT_MSGS[idx%CORRECT_MSGS.length]:TX("Correct!","¡Correcto!");
+  var resLabel=result?(result.correct?correctMsg:result.wasClose?TX("So close!","¡Casi!"):TX("Not quite","No del todo")):null;
   // The answered-state explanation. For multiple choice it renders BELOW the
   // options so the four choices never move when you tap one; on the smallest
   // iPhone that keeps option D clear of the sticky Continue bar. Typing
@@ -2638,8 +2655,8 @@ function QuizScreen(props){
                 </div>
                 <div style={{flex:1}}>
                   <p style={{margin:0,fontSize:16,fontWeight:900,color:result.correct?"#19A85A":result.wasClose?"#D97706":"#EF4444",letterSpacing:-0.2}}>{resLabel}</p>
-                  {!result.correct&&!isType&&snoozeCorrect&&<p style={{margin:"2px 0 0",fontSize:13,color:"#1A1A1A",fontWeight:700}}>The answer is <span style={{color:result.wasClose?"#D97706":"#EF4444",fontWeight:900}}>{snoozeCorrect}</span></p>}
-                  {isType&&!result.correct&&result.userAnswer&&<p style={{margin:"2px 0 0",fontSize:12,color:"#8E8E93"}}>You typed "{result.userAnswer}"</p>}
+                  {!result.correct&&!isType&&snoozeCorrect&&<p style={{margin:"2px 0 0",fontSize:13,color:"#1A1A1A",fontWeight:700}}>{TX("The answer is ","La respuesta es ")}<span style={{color:result.wasClose?"#D97706":"#EF4444",fontWeight:900}}>{snoozeCorrect}</span></p>}
+                  {isType&&!result.correct&&result.userAnswer&&<p style={{margin:"2px 0 0",fontSize:12,color:"#8E8E93"}}>{TX("You typed","Has escrito")} "{result.userAnswer}"</p>}
                 </div>
                 {result.correct&&correctStreak>=3&&(
                   <div style={{flexShrink:0,backgroundColor:"#19A85A",borderRadius:14,padding:"4px 10px",animation:"streakPop 0.4s cubic-bezier(0.34,1.56,0.64,1) 0.15s both"}}>
@@ -2649,9 +2666,10 @@ function QuizScreen(props){
               </div>
               {/* Pronunciation */}
               <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:q.word.notes||q.word.example?8:0}}>
-                <span style={{fontSize:12,fontWeight:700,color:"#8E8E93",backgroundColor:"#F2F2F7",padding:"4px 12px",borderRadius:20}}>{q.word.pronunciation}</span>
-                {q.word.notes&&<button className="hit44" onClick={function(){setShowNote(function(n){return !n;});}} style={{background:showNote?"#EDFAF3":"#F2F2F7",border:"none",cursor:"pointer",fontSize:12,fontWeight:700,color:showNote?"#19A85A":"#8E8E93",padding:"4px 12px",borderRadius:20,fontFamily:"inherit"}}>ⓘ Note</button>}
+                <span style={{fontSize:12,fontWeight:700,color:"#8E8E93",backgroundColor:"#F2F2F7",padding:"4px 12px",borderRadius:20,visibility:q.word.pronunciation?"visible":"hidden"}}>{q.word.pronunciation}</span>
+                {q.word.notes&&<button className="hit44" onClick={function(){setShowNote(function(n){return !n;});}} style={{background:showNote?"#EDFAF3":"#F2F2F7",border:"none",cursor:"pointer",fontSize:12,fontWeight:700,color:showNote?"#19A85A":"#8E8E93",padding:"4px 12px",borderRadius:20,fontFamily:"inherit"}}>{TX("ⓘ Note","ⓘ Nota")}</button>}
               </div>
+              {showNote&&q.word.notes&&<EsSoon/>}
               {showNote&&q.word.notes&&<p style={{margin:"0 0 8px",fontSize:12,color:"#555",lineHeight:1.65,backgroundColor:"#F2F2F7",borderRadius:10,padding:"8px 12px"}}>{q.word.notes}</p>}
               {q.word.example&&q.word.example.basque&&(
                 <div style={{backgroundColor:"#F2F2F7",borderRadius:12,padding:"10px 12px",borderLeft:"3px solid "+lc}}>
@@ -2675,7 +2693,7 @@ function QuizScreen(props){
     <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,paddingTop:56,paddingLeft:14,paddingRight:14,paddingBottom:12,backgroundColor:"#fff",flexShrink:0}}>
       <button className="hit44" style={{background:"#F2F2F7",border:"none",color:"#555",fontSize:15,cursor:"pointer",padding:0,fontFamily:"inherit",width:34,height:34,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}} onClick={function(){if(idx>0||latest.current.length>0)setConfirmExit(true);else onExit();}}>✕</button>
       <div style={{flex:1,display:"flex",flexDirection:"column",gap:4}}>
-        <div role="progressbar" aria-label="Quiz progress" aria-valuenow={idx+1} aria-valuemin={1} aria-valuemax={questions.length} aria-valuetext={"Question "+(idx+1)+" of "+questions.length} style={{height:6,backgroundColor:"#E8E8E8",borderRadius:3,overflow:"hidden"}}>
+        <div role="progressbar" aria-label={TX("Quiz progress","Progreso del test")} aria-valuenow={idx+1} aria-valuemin={1} aria-valuemax={questions.length} aria-valuetext={TX("Question "+(idx+1)+" of "+questions.length,"Pregunta "+(idx+1)+" de "+questions.length)} style={{height:6,backgroundColor:"#E8E8E8",borderRadius:3,overflow:"hidden"}}>
           <div style={{height:"100%",borderRadius:3,background:"linear-gradient(90deg,"+ld+","+lc+")",width:(((idx+(result?1:0))/questions.length)*100)+"%",transition:"width 0.5s cubic-bezier(0.34,1.56,0.64,1)"}}/>
         </div>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}>
@@ -2693,8 +2711,8 @@ function QuizScreen(props){
 
     {snoozedNow&&(
       <div style={{backgroundColor:"#FFF8F0",padding:"8px 16px",display:"flex",alignItems:"center",justifyContent:"space-between",flexShrink:0,borderBottom:"1px solid #FCD34D"}}>
-        <span style={{fontSize:12,fontWeight:600,color:"#D97706"}}>⏱️ Typing snoozed ({snoozeDisplay} left)</span>
-        <button onClick={function(){setSnoozeUntil(null);}} style={{background:"none",border:"none",color:"#D97706",fontSize:11,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>Resume</button>
+        <span style={{fontSize:12,fontWeight:600,color:"#D97706"}}>{TX("⏱️ Typing snoozed ("+snoozeDisplay+" left)","⏱️ Escritura en pausa (quedan "+snoozeDisplay+")")}</span>
+        <button onClick={function(){setSnoozeUntil(null);}} style={{background:"none",border:"none",color:"#D97706",fontSize:11,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{TX("Resume","Reanudar")}</button>
       </div>
     )}
 
@@ -2703,8 +2721,8 @@ function QuizScreen(props){
 
       {/* Mode chip */}
       <div style={{display:"flex",alignItems:"center",gap:6}}>
-        <span style={{fontSize:11,fontWeight:800,padding:"4px 12px",borderRadius:20,color:"#555",backgroundColor:"#E8E8E8",letterSpacing:0.2}}>{isFB?"Complete the sentence":isMC?(snz?"Choose the Basque word":"Choose the meaning"):"Type in Basque"}</span>
-        {isNewWord&&<span style={{fontSize:11,fontWeight:800,color:"#0E7A40",backgroundColor:"#EDFAF3",padding:"3px 8px",borderRadius:12}}>NEW</span>}
+        <span style={{fontSize:11,fontWeight:800,padding:"4px 12px",borderRadius:20,color:"#555",backgroundColor:"#E8E8E8",letterSpacing:0.2}}>{isFB?TX("Complete the sentence","Completa la frase"):isMC?(snz?TX("Choose the Basque word","Elige la palabra en euskera"):TX("Choose the meaning","Elige el significado")):TX("Type in Basque","Escribe en euskera")}</span>
+        {isNewWord&&<span style={{fontSize:11,fontWeight:800,color:"#0E7A40",backgroundColor:"#EDFAF3",padding:"3px 8px",borderRadius:12}}>{TX("NEW","NUEVA")}</span>}
       </div>
 
       {/* ── Question card ── */}
@@ -2718,12 +2736,12 @@ function QuizScreen(props){
           {/* MC / Typing question */}
           {(isMC||isType||result)&&!isFB&&(
             <div style={{textAlign:"center"}}>
-              {q.review&&<p style={{display:"inline-block",margin:"0 0 12px",padding:"3px 11px",borderRadius:20,backgroundColor:"#EDFAF3",color:"#0E7A40",fontSize:12,fontWeight:800,letterSpacing:0.2}}>From an earlier lesson</p>}
+              {q.review&&<p style={{display:"inline-block",margin:"0 0 12px",padding:"3px 11px",borderRadius:20,backgroundColor:"#EDFAF3",color:"#0E7A40",fontSize:12,fontWeight:800,letterSpacing:0.2}}>{TX("From an earlier lesson","De una lección anterior")}</p>}
               <h2 style={{margin:"0 0 10px",fontSize:isMC&&!snz?(q.word.basque.length>14?26:q.word.basque.length>10?32:40):30,fontWeight:800,color:"#1A1A1A",letterSpacing:-0.3,wordBreak:"break-word",lineHeight:1.2}}>{isMC&&!snz?q.word.basque:q.prompt}</h2>
-              {isMC&&!result&&<p style={{margin:0,fontSize:12,color:"#B8B8C0",fontWeight:600,letterSpacing:0.2}}>{snz?"Which is the Basque word?":"What does this mean in English?"}</p>}
-              {isType&&!result&&<p style={{margin:"4px 0 0",fontSize:11,color:lc,fontWeight:800,letterSpacing:0.5,textTransform:"uppercase"}}>→ type in Basque</p>}
+              {isMC&&!result&&<p style={{margin:0,fontSize:12,color:"#B8B8C0",fontWeight:600,letterSpacing:0.2}}>{snz?TX("Which is the Basque word?","¿Cuál es la palabra en euskera?"):TX("What does this mean in English?","¿Qué significa?")}</p>}
+              {isType&&!result&&<p style={{margin:"4px 0 0",fontSize:11,color:lc,fontWeight:800,letterSpacing:0.5,textTransform:"uppercase"}}>{TX("→ type in Basque","→ escribe en euskera")}</p>}
               {result&&isMC&&<p style={{margin:"4px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600,fontStyle:"italic"}}>{q.word.pronunciation}</p>}
-              {result&&isType&&!result.correct&&<p style={{margin:"6px 0 0",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>Answer</p>}
+              {result&&isType&&!result.correct&&<p style={{margin:"6px 0 0",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>{TX("Answer","Respuesta")}</p>}
               {result&&isType&&<p style={{margin:result&&isType&&!result.correct?"1px 0 0":"6px 0 0",fontSize:24,fontWeight:900,color:lc,letterSpacing:-0.3}}>{q.word.basque}</p>}
             </div>
           )}
@@ -2749,19 +2767,19 @@ function QuizScreen(props){
           {/* Typing input */}
           {isType&&!result&&(
             <div style={{marginTop:12}}>
-              <input ref={inputRef} aria-label="Type your answer in Basque" style={{width:"100%",border:"2px solid #E8E8E8",borderRadius:16,padding:"15px 18px",fontSize:18,fontWeight:600,color:"#1A1A1A",outline:"none",boxSizing:"border-box",fontFamily:"inherit",backgroundColor:"#F2F2F7"}} placeholder="Type in Basque…" value={typed} onChange={function(e){if(!result)setTyped(e.target.value);}} onKeyDown={function(e){if(e.key==="Enter"&&typed.trim()&&!result)submit(typed);}} autoFocus autoComplete="off" autoCapitalize="off" autoCorrect="off" enterKeyHint="go" spellCheck={false}/>
+              <input ref={inputRef} aria-label={TX("Type your answer in Basque","Escribe tu respuesta en euskera")} style={{width:"100%",border:"2px solid #E8E8E8",borderRadius:16,padding:"15px 18px",fontSize:18,fontWeight:600,color:"#1A1A1A",outline:"none",boxSizing:"border-box",fontFamily:"inherit",backgroundColor:"#F2F2F7"}} placeholder={TX("Type in Basque…","Escribe en euskera…")} value={typed} onChange={function(e){if(!result)setTyped(e.target.value);}} onKeyDown={function(e){if(e.key==="Enter"&&typed.trim()&&!result)submit(typed);}} autoFocus autoComplete="off" autoCapitalize="off" autoCorrect="off" enterKeyHint="go" spellCheck={false}/>
               {/* Check sits under the field, where the keyboard cannot cover
                   it. It used to be in the bottom bar, behind the keyboard, and
                   the only way to answer was the keyboard's own arrow key. */}
-              <button style={{width:"100%",marginTop:10,border:"none",borderRadius:14,padding:"13px",fontSize:15,fontWeight:900,cursor:ready?"pointer":"default",background:ready?"linear-gradient(135deg,"+ld+","+lc+")":"#F2F2F7",color:ready?"#fff":"#C7C7CC",fontFamily:"inherit",boxShadow:ready?"0 3px 0 "+ld:"none",transition:"all 0.15s",letterSpacing:-0.2}} onClick={function(){if(typed.trim())submit(typed);}}>Check</button>
+              <button style={{width:"100%",marginTop:10,border:"none",borderRadius:14,padding:"13px",fontSize:15,fontWeight:900,cursor:ready?"pointer":"default",background:ready?"linear-gradient(135deg,"+ld+","+lc+")":"#F2F2F7",color:ready?"#fff":"#C7C7CC",fontFamily:"inherit",boxShadow:ready?"0 3px 0 "+ld:"none",transition:"all 0.15s",letterSpacing:-0.2}} onClick={function(){if(typed.trim())submit(typed);}}>{TX("Check","Comprobar")}</button>
               <div style={{display:"flex",alignItems:"center",gap:8,marginTop:8}}>
-                <span style={{fontSize:11,fontWeight:700,color:"#AEAEB2"}}>Insert</span>
-                <button aria-label="Insert ñ" onClick={function(){if(result)return;var el=inputRef.current;if(el&&typeof el.selectionStart==="number"){var s=el.selectionStart,e2=el.selectionEnd;var nv=typed.slice(0,s)+"ñ"+typed.slice(e2);setTyped(nv);setTimeout(function(){try{el.focus();el.setSelectionRange(s+1,s+1);}catch(err){}},0);}else{setTyped(typed+"ñ");}}} className="hit44" style={{border:"1.5px solid #E8E8E8",borderRadius:10,padding:"9px 18px",fontSize:17,fontWeight:700,color:"#1A1A1A",background:"#fff",cursor:"pointer",fontFamily:"inherit",lineHeight:1}}>ñ</button>
+                <span style={{fontSize:11,fontWeight:700,color:"#AEAEB2"}}>{TX("Insert","Insertar")}</span>
+                <button aria-label={TX("Insert ñ","Insertar ñ")} onClick={function(){if(result)return;var el=inputRef.current;if(el&&typeof el.selectionStart==="number"){var s=el.selectionStart,e2=el.selectionEnd;var nv=typed.slice(0,s)+"ñ"+typed.slice(e2);setTyped(nv);setTimeout(function(){try{el.focus();el.setSelectionRange(s+1,s+1);}catch(err){}},0);}else{setTyped(typed+"ñ");}}} className="hit44" style={{border:"1.5px solid #E8E8E8",borderRadius:10,padding:"9px 18px",fontSize:17,fontWeight:700,color:"#1A1A1A",background:"#fff",cursor:"pointer",fontFamily:"inherit",lineHeight:1}}>ñ</button>
               </div>
               <div style={{display:"flex",justifyContent:"space-between",marginTop:10,alignItems:"center"}}>
-                <button onClick={function(){haptic("light");submit("_SKIP_");}} style={{background:"none",border:"1px solid #E8E8E8",color:"#8E8E93",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",padding:"10px 16px",borderRadius:20}}>I don't know</button>
+                <button onClick={function(){haptic("light");submit("_SKIP_");}} style={{background:"none",border:"1px solid #E8E8E8",color:"#8E8E93",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",padding:"10px 16px",borderRadius:20}}>{TX("I don't know","No lo sé")}</button>
                 {/* Typing questions turn into multiple choice for the next 15 minutes. */}
-                <button className="hit44" onClick={function(){setSnoozeUntil(new Date(Date.now()+15*60*1000));}} style={{background:"none",border:"none",color:"#8E8E93",cursor:"pointer",fontFamily:"inherit",fontSize:12,fontWeight:700,textDecoration:"underline",padding:0}}>Show choices instead</button>
+                <button className="hit44" onClick={function(){setSnoozeUntil(new Date(Date.now()+15*60*1000));}} style={{background:"none",border:"none",color:"#8E8E93",cursor:"pointer",fontFamily:"inherit",fontSize:12,fontWeight:700,textDecoration:"underline",padding:0}}>{TX("Show choices instead","Mostrar opciones")}</button>
               </div>
             </div>
           )}
@@ -2799,8 +2817,8 @@ function QuizScreen(props){
       <div style={{position:"fixed",inset:0,pointerEvents:"none",zIndex:90,display:"flex",alignItems:"center",justifyContent:"center"}}>
         <div style={{animation:"streakPop 0.5s cubic-bezier(0.34,1.56,0.64,1)",backgroundColor:"rgba(25,168,90,0.95)",borderRadius:24,padding:"18px 28px",boxShadow:"0 12px 40px rgba(25,168,90,0.4)",textAlign:"center"}}>
           <p style={{margin:0,fontSize:40,lineHeight:1}}>🔥</p>
-          <p style={{margin:"6px 0 0",fontSize:22,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>{correctStreak} in a row!</p>
-          <p style={{margin:"2px 0 0",fontSize:13,fontWeight:700,color:"rgba(255,255,255,0.85)"}}>You're on fire</p>
+          <p style={{margin:"6px 0 0",fontSize:22,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>{TX(correctStreak+" in a row!","¡"+correctStreak+" seguidas!")}</p>
+          <p style={{margin:"2px 0 0",fontSize:13,fontWeight:700,color:"rgba(255,255,255,0.85)"}}>{TX("You're on fire","Estás en racha")}</p>
         </div>
         {[0,1,2,3,4,5].map(function(si){var angle=si*60;var dist=90;var x=Math.cos(angle*Math.PI/180)*dist;var y=Math.sin(angle*Math.PI/180)*dist;return(
           <span key={si} style={{position:"absolute",left:"calc(50% + "+x+"px)",top:"calc(50% + "+y+"px)",fontSize:24,animation:"sparkle 0.7s ease "+(si*0.05)+"s both"}}>✨</span>
@@ -2813,16 +2831,16 @@ function QuizScreen(props){
       {!result?(
         isAnyMC?(
           <p style={{textAlign:"center",fontSize:12,color:"#C7C7CC",fontWeight:700,margin:0}}>
-            {doneCount>0?correctCount+" of "+doneCount+" correct":"Tap an answer above"}
+            {doneCount>0?TX(correctCount+" of "+doneCount+" correct",correctCount+" de "+doneCount+" correctas"):TX("Tap an answer above","Toca una respuesta arriba")}
           </p>
         ):(
           <p style={{textAlign:"center",fontSize:12,color:"#C7C7CC",fontWeight:700,margin:0}}>
-            {doneCount>0?correctCount+" of "+doneCount+" correct":"Type your answer above"}
+            {doneCount>0?TX(correctCount+" of "+doneCount+" correct",correctCount+" de "+doneCount+" correctas"):TX("Type your answer above","Escribe tu respuesta arriba")}
           </p>
         )
       ):(
         <button style={{width:"100%",border:"none",borderRadius:16,padding:"16px",fontSize:16,fontWeight:900,cursor:"pointer",background:result.correct?"linear-gradient(135deg,#0E7A40,#19A85A)":result.wasClose?"linear-gradient(135deg,#B45309,#F59E0B)":"linear-gradient(135deg,#2C2C2E,#555)",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 "+(result.correct?"#0B5C30":result.wasClose?"#92400E":"#1A1A1A"),letterSpacing:-0.2,animation:"riseSoft 0.22s ease-out"}} onClick={function(){advance();}}>
-          {idx+1>=questions.length?"See results 🎉":result.correct?"Nice! Continue →":"Continue →"}
+          {idx+1>=questions.length?TX("See results 🎉","Ver resultados 🎉"):result.correct?TX("Nice! Continue →","¡Bien! Continuar →"):TX("Continue →","Continuar →")}
         </button>
       )}
     </div>
@@ -2831,16 +2849,16 @@ function QuizScreen(props){
     {confirmExit&&(
       <div style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.55)",display:"flex",alignItems:"center",justifyContent:"center",zIndex:100,padding:"0 24px"}}>
         <div style={{backgroundColor:"#fff",borderRadius:24,padding:"28px 24px",width:"100%",maxWidth:360,textAlign:"center"}}>
-          <p style={{margin:"0 0 6px",fontSize:16,fontWeight:800,color:"#1A1A1A"}}>Leave this quiz?</p>
-          <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93"}}>{latest.current.length} of {questions.length} answered</p>
-          <button style={{width:"100%",border:"none",borderRadius:14,padding:"14px",fontSize:14,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,"+ld+","+lc+")",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 "+ld,marginBottom:10}} onClick={function(){setConfirmExit(false);}}>Keep going →</button>
-          <button style={{width:"100%",backgroundColor:"#fff",color:"#EF4444",border:"1.5px solid #FECACA",borderRadius:14,padding:"13px",fontSize:14,cursor:"pointer",fontFamily:"inherit",fontWeight:700,marginBottom:latest.current.length>0?8:0}} onClick={function(){onExit(latest.current);}}>Leave quiz</button>
-          {latest.current.length>0&&<button style={{width:"100%",backgroundColor:"transparent",border:"none",color:lc,borderRadius:14,padding:"8px",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}} onClick={function(){onFinish(latest.current);}}>See score so far →</button>}
+          <p style={{margin:"0 0 6px",fontSize:16,fontWeight:800,color:"#1A1A1A"}}>{TX("Leave this quiz?","¿Salir de este test?")}</p>
+          <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93"}}>{TX(latest.current.length+" of "+questions.length+" answered",latest.current.length+" de "+questions.length+" respondidas")}</p>
+          <button style={{width:"100%",border:"none",borderRadius:14,padding:"14px",fontSize:14,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,"+ld+","+lc+")",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 "+ld,marginBottom:10}} onClick={function(){setConfirmExit(false);}}>{TX("Keep going →","Seguir →")}</button>
+          <button style={{width:"100%",backgroundColor:"#fff",color:"#EF4444",border:"1.5px solid #FECACA",borderRadius:14,padding:"13px",fontSize:14,cursor:"pointer",fontFamily:"inherit",fontWeight:700,marginBottom:latest.current.length>0?8:0}} onClick={function(){onExit(latest.current);}}>{TX("Leave quiz","Salir")}</button>
+          {latest.current.length>0&&<button style={{width:"100%",backgroundColor:"transparent",border:"none",color:lc,borderRadius:14,padding:"8px",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}} onClick={function(){onFinish(latest.current);}}>{TX("See score so far →","Ver la puntuación hasta ahora →")}</button>}
         </div>
       </div>
     )}
   </div>);}
-function Ring(props){var acc=props.acc||0;var _s0=useState(0);var d=_s0[0];var setD=_s0[1];useEffect(function(){if(acc===0){setD(0);return;}var st=null,fr=null;function step(ts){if(!st)st=ts;var p=Math.min((ts-st)/800,1);setD(Math.round(p*acc));if(p<1)fr=requestAnimationFrame(step);}fr=requestAnimationFrame(step);return function(){cancelAnimationFrame(fr);};},[acc]);var r=52,circ=2*Math.PI*r,off=circ-(d/100)*circ,rc=acc>=80?"#19A85A":acc>=50?"#F59E0B":"#FF7B89";return(<div style={{position:"relative",width:136,height:136,marginBottom:8}}><svg width="136" height="136" viewBox="-3 -3 116 116"><circle cx="55" cy="55" r={r} fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="9"/><circle cx="55" cy="55" r={r} fill="none" stroke={rc} strokeWidth="9" strokeDasharray={circ} strokeDashoffset={off} strokeLinecap="round" transform="rotate(-90 55 55)" style={{transition:"stroke-dashoffset 0.05s linear"}}/></svg><div style={{position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center"}}>{props.emoji&&<span style={{fontSize:18,lineHeight:1,marginBottom:1}}>{props.emoji}</span>}<span style={{fontSize:props.emoji?16:22,fontWeight:900,color:"#fff",lineHeight:1}}>{d}%</span><span style={{fontSize:11,color:"rgba(255,255,255,0.7)",textTransform:"uppercase",letterSpacing:0.8,fontWeight:600}}>score</span></div></div>);}
+function Ring(props){var acc=props.acc||0;var _s0=useState(0);var d=_s0[0];var setD=_s0[1];useEffect(function(){if(acc===0){setD(0);return;}var st=null,fr=null;function step(ts){if(!st)st=ts;var p=Math.min((ts-st)/800,1);setD(Math.round(p*acc));if(p<1)fr=requestAnimationFrame(step);}fr=requestAnimationFrame(step);return function(){cancelAnimationFrame(fr);};},[acc]);var r=52,circ=2*Math.PI*r,off=circ-(d/100)*circ,rc=acc>=80?"#19A85A":acc>=50?"#F59E0B":"#FF7B89";return(<div style={{position:"relative",width:136,height:136,marginBottom:8}}><svg width="136" height="136" viewBox="-3 -3 116 116"><circle cx="55" cy="55" r={r} fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="9"/><circle cx="55" cy="55" r={r} fill="none" stroke={rc} strokeWidth="9" strokeDasharray={circ} strokeDashoffset={off} strokeLinecap="round" transform="rotate(-90 55 55)" style={{transition:"stroke-dashoffset 0.05s linear"}}/></svg><div style={{position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center"}}>{props.emoji&&<span style={{fontSize:18,lineHeight:1,marginBottom:1}}>{props.emoji}</span>}<span style={{fontSize:props.emoji?16:22,fontWeight:900,color:"#fff",lineHeight:1}}>{d}%</span><span style={{fontSize:11,color:"rgba(255,255,255,0.7)",textTransform:"uppercase",letterSpacing:0.8,fontWeight:600}}>{TX("score","aciertos")}</span></div></div>);}
 function MCard(props){var word=props.word,result=props.result;var _s0=useState(false);var open=_s0[0];var setOpen=_s0[1];return(<div style={{backgroundColor:"#fff",borderRadius:14,marginBottom:8,border:"1px solid #E8E8E8",overflow:"hidden"}}><div style={{display:"flex",alignItems:"center",gap:10,padding:"10px 14px"}}><div style={{flex:1,minWidth:0}}><p style={{margin:0,fontSize:15,fontWeight:800,color:"#1A1A1A"}}>{word.basque}</p><p style={{margin:"1px 0 0",fontSize:12,color:"#8E8E93"}}>{word.english}</p></div>{result&&result.userAnswer&&<span style={{fontSize:11,color:"#8E8E93",backgroundColor:"#F2F2F7",padding:"2px 8px",borderRadius:10,flexShrink:0,fontWeight:600}}>"{result.userAnswer}"</span>}{(word.notes||word.example)&&<button style={{padding:"9px 12px",borderRadius:8,backgroundColor:open?"#EDFAF3":"#F2F2F7",border:"none",color:open?"#19A85A":"#8E8E93",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",flexShrink:0}} onClick={function(){setOpen(function(o){return !o;});}}>{open?"▲":"▼"}</button>}</div>{open&&(<div style={{padding:"8px 14px 12px",borderTop:"1px solid #F2F2F7"}}>{word.example&&<div style={{backgroundColor:"#EDFAF3",borderRadius:8,padding:"8px 10px",marginBottom:6}}><p style={{margin:0,fontSize:13,fontWeight:700,color:"#1A1A1A"}}>{word.example.basque}</p><p style={{margin:"2px 0 0",fontSize:12,color:"#8E8E93",fontStyle:"italic"}}>{word.example.english}</p></div>}{word.notes&&<p style={{margin:0,fontSize:13,color:"#555",lineHeight:1.5}}>{word.notes}</p>}</div>)}</div>);}
 function ResultsScreen(props){
   var VOCABULARY=_VOCAB;
@@ -2859,11 +2877,11 @@ function ResultsScreen(props){
   var last7=sessionHistory.slice(-7);
   var nextMilestone=streak<3?3:streak<7?7:streak<14?14:streak<30?30:0;
   var milestoneDays=nextMilestone>0?(nextMilestone-streak):0;
-  var milestoneEl=nextMilestone>0?React.createElement("p",{style:{margin:0,fontSize:11,color:"#AEAEB2",fontWeight:600}},milestoneDays+" day"+(milestoneDays!==1?"s":"")+" to "+nextMilestone+"-day streak"):null;
+  var milestoneEl=nextMilestone>0?React.createElement("p",{style:{margin:0,fontSize:11,color:"#AEAEB2",fontWeight:600}},TX(milestoneDays+" day"+(milestoneDays!==1?"s":"")+" to "+nextMilestone+"-day streak",(milestoneDays===1?"Falta 1 día":"Faltan "+milestoneDays+" días")+" para una racha de "+nextMilestone+" días")):null;
   // Today's bar is the darker shade of the same score color as the others,
   // so a low score today no longer shows green.
   var todayAcc=last7[last7.length-1]?(last7[last7.length-1].acc||0):0;
-  var trendChart=sessionHistory.length>2&&last7.length>0?React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:14,padding:"12px 14px",border:"1px solid #E8E8E8",marginBottom:10}},React.createElement("p",{style:{margin:"0 0 8px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},"Last "+last7.length+" sessions"),React.createElement("div",{style:{display:"flex",alignItems:"flex-end",gap:4,height:56}},last7.map(function(s,i){var h=Math.max(4,Math.round(((s.acc||0)/100)*56));var isLast=i===last7.length-1;return React.createElement("div",{key:i,style:{flex:1,height:h,borderRadius:3,backgroundColor:(s.acc||0)>=80?(isLast?"#19A85A":"#74C69D"):(s.acc||0)>=60?(isLast?"#D97706":"#F59E0B"):(isLast?"#EF4444":"#FFAAB4"),transition:"height 0.5s ease",transitionDelay:(i*50)+"ms"}});})),React.createElement("div",{style:{display:"flex",justifyContent:"space-between",marginTop:4}},React.createElement("p",{style:{margin:0,fontSize:11,color:"#AEAEB2"}},"Oldest"),React.createElement("p",{style:{margin:0,fontSize:11,color:todayAcc>=80?"#19A85A":todayAcc>=60?"#D97706":"#EF4444",fontWeight:700}},"Today "+todayAcc+"%"))):null;
+  var trendChart=sessionHistory.length>2&&last7.length>0?React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:14,padding:"12px 14px",border:"1px solid #E8E8E8",marginBottom:10}},React.createElement("p",{style:{margin:"0 0 8px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},TX("Last "+last7.length+" sessions","Últimas "+last7.length+" sesiones")),React.createElement("div",{style:{display:"flex",alignItems:"flex-end",gap:4,height:56}},last7.map(function(s,i){var h=Math.max(4,Math.round(((s.acc||0)/100)*56));var isLast=i===last7.length-1;return React.createElement("div",{key:i,style:{flex:1,height:h,borderRadius:3,backgroundColor:(s.acc||0)>=80?(isLast?"#19A85A":"#74C69D"):(s.acc||0)>=60?(isLast?"#D97706":"#F59E0B"):(isLast?"#EF4444":"#FFAAB4"),transition:"height 0.5s ease",transitionDelay:(i*50)+"ms"}});})),React.createElement("div",{style:{display:"flex",justifyContent:"space-between",marginTop:4}},React.createElement("p",{style:{margin:0,fontSize:11,color:"#AEAEB2"}},TX("Oldest","Más antigua")),React.createElement("p",{style:{margin:0,fontSize:11,color:todayAcc>=80?"#19A85A":todayAcc>=60?"#D97706":"#EF4444",fontWeight:700}},TX("Today ","Hoy ")+todayAcc+"%"))):null;
   var masteredCount=srsStats?srsStats.learned:0;
   var milestones=[25,50,100,200,500];
   // A milestone is crossed when the count was under it before this quiz and is
@@ -2877,10 +2895,10 @@ function ResultsScreen(props){
   useEffect(function(){if(hitMilestone&&props.onMilestone)props.onMilestone(hitMilestone);},[]);
   var bestAcc=sessionHistory.length>1?Math.max.apply(null,sessionHistory.slice(0,sessionHistory.length-1).map(function(s){return s.acc||s.accuracy||0;})):0;
   var isPersonalBest=!props.planned&&acc>0&&acc>=80&&acc>bestAcc&&sessionHistory.length>1;
-  var smsg=streak>=30?"You made it to 30 days! 🏆":streak>=14?"Two weeks strong 💪":streak>=7?"On fire! Keep it going 🔥":streak>=3?"Building a great habit!":streak===2?"Day 2, you're on a roll!":streak===1?"Great start! Come back tomorrow.":"Every session counts!";
-  var tabs=[["summary","Summary"]];
-  if(score.missedWords.length+score.closeWords.length>0)tabs.push(["missed","Missed"+(score.missedWords.length>0?" ("+score.missedWords.length+")":" ≈("+score.closeWords.length+")")]);
-  tabs.push(["all","All ("+results.length+")"]);
+  var smsg=LANG==="es"?(streak>=30?"¡Has llegado a 30 días! 🏆":streak>=14?"Dos semanas seguidas 💪":streak>=7?"¡Imparable! Sigue así 🔥":streak>=3?"¡Estás creando un gran hábito!":streak===2?"Día 2, ¡vas lanzado!":streak===1?"¡Buen comienzo! Vuelve mañana.":"¡Cada sesión cuenta!"):(streak>=30?"You made it to 30 days! 🏆":streak>=14?"Two weeks strong 💪":streak>=7?"On fire! Keep it going 🔥":streak>=3?"Building a great habit!":streak===2?"Day 2, you're on a roll!":streak===1?"Great start! Come back tomorrow.":"Every session counts!");
+  var tabs=[["summary",TX("Summary","Resumen")]];
+  if(score.missedWords.length+score.closeWords.length>0)tabs.push(["missed",TX("Missed","Falladas")+(score.missedWords.length>0?" ("+score.missedWords.length+")":" ≈("+score.closeWords.length+")")]);
+  tabs.push(["all",TX("All (","Todas (")+results.length+")"]);
   return(<div style={{maxWidth:"var(--shell)",margin:"0 auto",backgroundColor:"#F2F2F7",minHeight:"100vh",animation:"fadeIn 0.2s ease"}}>
     {acc===100&&!props.planned&&<Confetti/>}
     <div data-hdr="1" style={{background:heroGrad,paddingTop:64,paddingLeft:20,paddingRight:20,paddingBottom:28,display:"flex",flexDirection:"column",alignItems:"center",borderBottomLeftRadius:32,borderBottomRightRadius:32}}>
@@ -2888,10 +2906,10 @@ function ResultsScreen(props){
           session gets the ring alone, as before. */}
       {isLesson&&props.lessonDone&&<Lauburu size={34} color="rgba(255,255,255,0.92)"/>}
       <Ring acc={acc}/>
-      <h1 style={{margin:"4px 0 3px",fontSize:26,fontWeight:900,color:"#fff",letterSpacing:-0.5,animation:acc===100&&!props.planned?"popIn 0.5s 0.8s ease both":"none"}}>{props.planned?"Stopped early":score.grade.label}</h1>
-      <p style={{margin:"0 0 20px",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}}>{score.correct} of {score.total} correct.{props.planned?" "+score.total+" of "+props.planned+" answered.":isPersonalBest?" 🌟 Personal best!":""}</p>
+      <h1 style={{margin:"4px 0 3px",fontSize:26,fontWeight:900,color:"#fff",letterSpacing:-0.5,animation:acc===100&&!props.planned?"popIn 0.5s 0.8s ease both":"none"}}>{props.planned?TX("Stopped early","Terminado antes de tiempo"):score.grade.label}</h1>
+      <p style={{margin:"0 0 20px",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}}>{TX(score.correct+" of "+score.total+" correct.",score.correct+" de "+score.total+" correctas.")}{props.planned?TX(" "+score.total+" of "+props.planned+" answered."," "+score.total+" de "+props.planned+" respondidas."):isPersonalBest?TX(" 🌟 Personal best!"," 🌟 ¡Tu mejor resultado!"):""}</p>
       <div style={{display:"flex",backgroundColor:"rgba(255,255,255,0.2)",borderRadius:18,overflow:"hidden",width:"100%"}}>
-        {[{n:score.correct,l:"Correct"},{n:score.closeButWrong,l:"Almost"},{n:score.genuinelyWrong,l:"Missed"}].map(function(item,i){return(
+        {[{n:score.correct,l:TX("Correct","Correctas")},{n:score.closeButWrong,l:TX("Almost","Casi")},{n:score.genuinelyWrong,l:TX("Missed","Falladas")}].map(function(item,i){return(
           <div key={item.l} style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",padding:"12px 8px",borderLeft:i>0?"1px solid rgba(255,255,255,0.25)":"none"}}>
             <span style={{fontSize:22,fontWeight:900,color:"#fff"}}>{item.n}</span>
             <span style={{fontSize:11,fontWeight:700,color:"rgba(255,255,255,0.75)",textTransform:"uppercase",letterSpacing:0.5}}>{item.l}</span>
@@ -2902,22 +2920,22 @@ function ResultsScreen(props){
     <div style={{display:"flex",alignItems:"center",gap:14,padding:"14px 20px",backgroundColor:"#fff",margin:"0 16px",borderRadius:"0 0 20px 20px",boxShadow:"0 6px 16px rgba(0,0,0,0.1)",marginTop:-2,position:"relative",zIndex:1}}>
       <span style={{fontSize:streak>=7?36:28,filter:streak>=7?"drop-shadow(0 0 8px rgba(255,140,0,0.6))":"none",transition:"all 0.3s"}}>{streak>=7?"🔥":streak>=3?"⚡":streak>=1?"⭐":"😴"}</span>
       <div style={{flex:1}}>
-        <p style={{margin:0,fontSize:14,fontWeight:800,color:"#1A1A1A"}}>{streak} day streak {streak===longest&&streak>1?" ⭐ best!":""}</p>
-        <p style={{margin:0,fontSize:12,color:"#8E8E93"}}>{totalSessions===1?"Welcome to Ikasi & Go! Great first session!":smsg}</p>
+        <p style={{margin:0,fontSize:14,fontWeight:800,color:"#1A1A1A"}}>{TX(streak+" day streak ","Racha de "+streak+(streak===1?" día ":" días "))}{streak===longest&&streak>1?TX(" ⭐ best!"," ⭐ ¡récord!"):""}</p>
+        <p style={{margin:0,fontSize:12,color:"#8E8E93"}}>{totalSessions===1?TX("Welcome to Ikasi & Go! Great first session!","¡Te damos la bienvenida a Ikasi & Go! ¡Gran primera sesión!"):smsg}</p>
         {milestoneEl}
         {isPro&&streak>=3&&!props.streakFrozen&&(
-          <button onClick={function(){if(props.onUseStreakFreeze)props.onUseStreakFreeze();}} style={{marginTop:6,background:"none",border:"1px solid #E8E8E8",borderRadius:20,padding:"4px 12px",fontSize:11,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>❄️ Use streak freeze</button>
+          <button onClick={function(){if(props.onUseStreakFreeze)props.onUseStreakFreeze();}} style={{marginTop:6,background:"none",border:"1px solid #E8E8E8",borderRadius:20,padding:"4px 12px",fontSize:11,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>{TX("❄️ Use streak freeze","❄️ Usar protector de racha")}</button>
         )}
-        {props.streakFrozen&&<p style={{margin:"4px 0 0",fontSize:11,color:"#0891B2",fontWeight:700}}>❄️ Streak freeze active</p>}
-        {totalSessions>0&&<p style={{margin:0,fontSize:11,color:"#AEAEB2",fontWeight:600}}>Session {totalSessions} · {score.total} words practiced</p>}
+        {props.streakFrozen&&<p style={{margin:"4px 0 0",fontSize:11,color:"#0891B2",fontWeight:700}}>{TX("❄️ Streak freeze active","❄️ Protector de racha activo")}</p>}
+        {totalSessions>0&&<p style={{margin:0,fontSize:11,color:"#AEAEB2",fontWeight:600}}>{TX("Session "+totalSessions+" · "+score.total+" words practiced","Sesión "+totalSessions+" · "+score.total+" palabras practicadas")}</p>}
       </div>
     </div>
     <div style={{padding:"14px 16px calc(100px + env(safe-area-inset-bottom, 0px))",minHeight:"50vh"}}>
       {hitMilestone&&(
         <div style={{backgroundColor:"#EDFAF3",borderRadius:14,padding:"12px 16px",marginBottom:12,border:"1px solid #C6EFD8",textAlign:"center"}}>
           <p style={{margin:"0 0 2px",fontSize:20}}>🏆</p>
-          <p style={{margin:"0 0 2px",fontSize:15,fontWeight:900,color:"#19A85A"}}>{hitMilestone} words learned!</p>
-          <p style={{margin:0,fontSize:12,color:"#3D9970"}}>Amazing milestone. Keep it up!</p>
+          <p style={{margin:"0 0 2px",fontSize:15,fontWeight:900,color:"#19A85A"}}>{TX(hitMilestone+" words learned!","¡"+hitMilestone+" palabras aprendidas!")}</p>
+          <p style={{margin:0,fontSize:12,color:"#3D9970"}}>{TX("Amazing milestone. Keep it up!","Un gran logro. ¡Sigue así!")}</p>
         </div>
       )}
       <div style={{display:"flex",gap:8,marginBottom:14}}>
@@ -2941,12 +2959,12 @@ function ResultsScreen(props){
           {trendChart}
   {srsStats&&(srsStats.mastered>0||srsStats.learning>0)&&(
             <div style={{backgroundColor:"#fff",borderRadius:14,padding:"12px 14px",border:"1px solid #E8E8E8"}}>
-              <p style={{margin:"0 0 8px",fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{props.memoryChanged?"Word Memory, updated":"Word Memory"}</p>
+              <p style={{margin:"0 0 8px",fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{props.memoryChanged?TX("Word Memory, updated","Memoria de palabras, actualizada"):TX("Word Memory","Memoria de palabras")}</p>
               <div style={{display:"flex",gap:6}}>
                 {/* Same four counts, names, and order as the home Word Memory tiles. */}
-                {[{n:srsStats.due,l:"due",c:"#D97706"},{n:srsStats.mastered,l:"mastered",c:"#19A85A"},{n:srsStats.learning,l:"learning",c:"#8E8E93"},{n:srsStats.unseen,l:"new",c:"#AEAEB2"}].map(function(s,i){return(
+                {[{n:srsStats.due,l:TX("due","pendientes"),c:"#D97706"},{n:srsStats.mastered,l:TX("mastered","dominadas"),c:"#19A85A"},{n:srsStats.learning,l:TX("learning","aprendiendo"),c:"#8E8E93"},{n:srsStats.unseen,l:TX("new","nuevas"),c:"#AEAEB2"}].map(function(s,i){return(
                   <div key={i} style={{flex:1,textAlign:"center",padding:"8px 4px",borderRadius:10,backgroundColor:"#fff"}}>
-                    <p style={{margin:0,fontSize:18,fontWeight:900,color:s.c}}>{(s.n||0).toLocaleString("en-US")}</p>
+                    <p style={{margin:0,fontSize:18,fontWeight:900,color:s.c}}>{numFmt(s.n||0)}</p>
                     <p style={{margin:0,fontSize:11,color:s.c,fontWeight:600}}>{s.l}</p>
                   </div>
                 );})}
@@ -2956,8 +2974,8 @@ function ResultsScreen(props){
           {!isPro&&(
             <button onClick={onUpgrade} style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,backgroundColor:"#FFF8F0",border:"1.5px solid #F59E0B",borderRadius:14,padding:"12px 16px",cursor:"pointer",fontFamily:"inherit",width:"100%"}}>
               <div style={{textAlign:"left"}}>
-                <p style={{margin:0,fontSize:13,fontWeight:800,color:"#D97706"}}>Unlock A2, B1, and B2 words</p>
-                <p style={{margin:0,fontSize:11,color:"#8E8E93"}}>Retry missed words and more with Pro</p>
+                <p style={{margin:0,fontSize:13,fontWeight:800,color:"#D97706"}}>{TX("Unlock A2, B1, and B2 words","Desbloquea las palabras de A2, B1 y B2")}</p>
+                <p style={{margin:0,fontSize:11,color:"#8E8E93"}}>{TX("Retry missed words and more with Pro","Repite las palabras falladas y mucho más con Pro")}</p>
               </div>
               <span style={{color:"#D97706",fontWeight:900,fontSize:16,flexShrink:0}}>{"›"}</span>
             </button>
@@ -2979,7 +2997,7 @@ function ResultsScreen(props){
                 <p style={{margin:0,fontSize:13,fontWeight:700,color:"#1A1A1A"}}>{r.question&&r.question.word?r.question.word.basque:""}</p>
                 <p style={{margin:0,fontSize:11,color:"#8E8E93"}}>{r.question&&r.question.word?r.question.word.english:""}</p>
               </div>
-              {r.question&&<span style={{fontSize:11,fontWeight:700,color:"#AEAEB2",backgroundColor:"#F2F2F7",padding:"2px 6px",borderRadius:8,flexShrink:0,marginRight:4}}>{r.question.mode==="multipleChoice"?"MC":r.question.mode==="fillBlank"?"FB":"Type"}</span>}
+              {r.question&&<span style={{fontSize:11,fontWeight:700,color:"#AEAEB2",backgroundColor:"#F2F2F7",padding:"2px 6px",borderRadius:8,flexShrink:0,marginRight:4}}>{r.question.mode==="multipleChoice"?"MC":r.question.mode==="fillBlank"?"FB":TX("Type","Escrita")}</span>}
               {!r.correct&&r.userAnswer&&<span style={{fontSize:11,color:"#AEAEB2",flexShrink:0}}>"{r.userAnswer}"</span>}
             </div>
           );})}
@@ -2988,13 +3006,13 @@ function ResultsScreen(props){
       <div style={{display:"flex",gap:10,marginTop:16}}>
         {isPro&&(score.genuinelyWrong>0||score.closeButWrong>0)?(
           <button style={{flex:2,backgroundColor:"#19A85A",color:"#fff",border:"none",borderRadius:14,padding:"14px",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #0E7A40"}} onClick={function(){onRetry(score.missedWords.concat(score.closeWords).map(function(w){return w.id;}).filter(function(v,i,a){return a.indexOf(v)===i;}));}}>
-            Practice mistakes ({score.missedWords.length+score.closeWords.length})
+            {TX("Practice mistakes","Practicar errores")} ({score.missedWords.length+score.closeWords.length})
           </button>
         ):(!isPro&&(score.genuinelyWrong>0||score.closeButWrong>0))?(
-          <button style={{flex:1,backgroundColor:"#fff",color:"#333",border:"1.5px solid #E8E8E8",borderRadius:14,padding:"14px",fontSize:15,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 3px 0 #CCC"}} onClick={function(){onUpgrade&&onUpgrade();}}>Get Pro</button>
+          <button style={{flex:1,backgroundColor:"#fff",color:"#333",border:"1.5px solid #E8E8E8",borderRadius:14,padding:"14px",fontSize:15,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 3px 0 #CCC"}} onClick={function(){onUpgrade&&onUpgrade();}}>{TX("Get Pro","Hazte Pro")}</button>
         ):null}
-        <button style={{flex:1,backgroundColor:"#fff",color:"#555",border:"1.5px solid #E8E8E8",borderRadius:14,padding:"14px",fontSize:14,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}} onClick={function(){onHome();}}>{props.homeLabel||"Home"}</button>
-        <button style={(isPro&&(score.genuinelyWrong>0||score.closeButWrong>0))?{flex:2,backgroundColor:"#fff",color:"#0E7A40",border:"1.5px solid #19A85A",borderRadius:14,padding:"14px",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}:{flex:2,backgroundColor:"#19A85A",color:"#fff",border:"none",borderRadius:16,padding:"14px",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #0E7A40",letterSpacing:-0.3}} onClick={function(){if(isLesson){onBackToLessons&&onBackToLessons();}else{onRetry([]);}}}>{isLesson?"Back to lessons \u2192":props.nextLabel||"New quiz \u2192"}</button>
+        <button style={{flex:1,backgroundColor:"#fff",color:"#555",border:"1.5px solid #E8E8E8",borderRadius:14,padding:"14px",fontSize:14,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}} onClick={function(){onHome();}}>{props.homeLabel||TX("Home","Inicio")}</button>
+        <button style={(isPro&&(score.genuinelyWrong>0||score.closeButWrong>0))?{flex:2,backgroundColor:"#fff",color:"#0E7A40",border:"1.5px solid #19A85A",borderRadius:14,padding:"14px",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}:{flex:2,backgroundColor:"#19A85A",color:"#fff",border:"none",borderRadius:16,padding:"14px",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #0E7A40",letterSpacing:-0.3}} onClick={function(){if(isLesson){onBackToLessons&&onBackToLessons();}else{onRetry([]);}}}>{isLesson?TX("Back to lessons \u2192","Volver a las lecciones \u2192"):props.nextLabel||TX("New quiz \u2192","Nuevo test \u2192")}</button>
       </div>
     </div>
   </div>);}
@@ -3056,6 +3074,25 @@ function OnboardingScreen(props){
       </div>
     </div>
   );
+}
+// A small tag for content that is still in English when the app is in Spanish.
+function EsSoon(props){
+  if(LANG!=="es")return null;
+  return React.createElement("p",{style:{margin:props.margin||"0 0 4px",fontSize:10,fontWeight:800,color:"#B45309",letterSpacing:0.3,textTransform:"uppercase"}},"Próximamente en español");
+}
+function lastSeenText(iso){
+  if(LANG==="es"){
+    if(!iso)return "No vista nunca";
+    var d0=new Date(iso);var n0=Math.floor((new Date()-d0)/86400000);
+    if(n0<=0)return "Vista hoy";
+    if(n0===1)return "Vista ayer";
+    if(n0<7)return "Vista hace "+n0+" días";
+    if(n0<14)return "Vista hace 1 semana";
+    if(n0<30)return "Vista hace "+Math.floor(n0/7)+" semanas";
+    return "Vista el "+d0.toLocaleDateString("es-ES");
+  }
+  var r=relDate(iso);
+  return "Last seen "+(/^(Today|Yesterday)$/.test(r)?r.toLowerCase():/ago$/.test(r)?r:"on "+r);
 }
 function relDate(iso){
   if(!iso)return"Never";var d=new Date(iso);var now=new Date();
@@ -3130,32 +3167,32 @@ function BrowseScreen(props){
         <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:14}}>
           {/* The visible circle and pill keep their size; the buttons around them
               are 44px tall so they meet Apple's minimum tap size. */}
-          <button className="hit44" aria-label="Back" style={{background:"none",border:"none",width:44,height:44,margin:-5,padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}} onClick={onBack}><span style={{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>←</span></button>
-          <h1 style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",flex:1,letterSpacing:-0.3}}>Browse</h1>
-          <button aria-label={sortBy==="az"?"Sorted A to Z. Sort due words first":"Due words first. Sort A to Z"} onClick={function(){setSortBy(function(s){return s==="az"?"status":"az";});}} style={{background:"none",border:"none",height:44,margin:"-10px 0",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center"}}>
-            <span style={{background:"rgba(255,255,255,0.2)",borderRadius:20,padding:"5px 12px",fontSize:11,fontWeight:700,color:"#fff"}}>{sortBy==="az"?"A-Z":"Due first"}</span>
+          <button className="hit44" aria-label={TX("Back","Atrás")} style={{background:"none",border:"none",width:44,height:44,margin:-5,padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}} onClick={onBack}><span style={{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>←</span></button>
+          <h1 style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",flex:1,letterSpacing:-0.3}}>{TX("Browse","Explorar")}</h1>
+          <button aria-label={sortBy==="az"?TX("Sorted A to Z. Sort due words first","Ordenadas de la A a la Z. Ordenar por pendientes"):TX("Due words first. Sort A to Z","Pendientes primero. Ordenar de la A a la Z")} onClick={function(){setSortBy(function(s){return s==="az"?"status":"az";});}} style={{background:"none",border:"none",height:44,margin:"-10px 0",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center"}}>
+            <span style={{background:"rgba(255,255,255,0.2)",borderRadius:20,padding:"5px 12px",fontSize:11,fontWeight:700,color:"#fff"}}>{sortBy==="az"?"A-Z":TX("Due first","Pendientes")}</span>
           </button>
           <span style={{fontSize:12,fontWeight:700,color:"rgba(255,255,255,0.85)"}}>{filtered.length.toLocaleString("en-US")}</span>
         </div>
         <div style={{position:"relative"}}>
-          <input style={{width:"100%",border:"none",borderRadius:12,padding:"11px 40px 11px 14px",fontSize:15,fontWeight:500,color:"#1A1A1A",outline:"none",boxSizing:"border-box",backgroundColor:"rgba(255,255,255,0.95)"}} placeholder="Search Basque or English..." value={query} onChange={function(e){setQuery(e.target.value);setExpanded(null);setShowAll(false);}} autoComplete="off" spellCheck={false}/>
-          {query.length>0&&<button aria-label="Clear search" onClick={function(){setQuery("");}} style={{position:"absolute",right:0,top:"50%",transform:"translateY(-50%)",background:"none",border:"none",color:"#AEAEB2",fontSize:15,cursor:"pointer",width:44,height:44,padding:0,fontFamily:"inherit"}}>✕</button>}
+          <input style={{width:"100%",border:"none",borderRadius:12,padding:"11px 40px 11px 14px",fontSize:15,fontWeight:500,color:"#1A1A1A",outline:"none",boxSizing:"border-box",backgroundColor:"rgba(255,255,255,0.95)"}} placeholder={TX("Search Basque or English...","Busca en euskera o en español...")} value={query} onChange={function(e){setQuery(e.target.value);setExpanded(null);setShowAll(false);}} autoComplete="off" spellCheck={false}/>
+          {query.length>0&&<button aria-label={TX("Clear search","Borrar la búsqueda")} onClick={function(){setQuery("");}} style={{position:"absolute",right:0,top:"50%",transform:"translateY(-50%)",background:"none",border:"none",color:"#AEAEB2",fontSize:15,cursor:"pointer",width:44,height:44,padding:0,fontFamily:"inherit"}}>✕</button>}
         </div>
       </div>
       <div style={{backgroundColor:"#fff",borderBottom:"1px solid #E8E8E8",padding:"10px 16px",flexShrink:0}}>
         <div className="hscroll" style={{display:"flex",alignItems:"center",gap:8,marginBottom:8,overflowX:"auto",WebkitMaskImage:"linear-gradient(to right,black 0,black calc(100% - 20px),transparent 100%)"}}>
-          <span style={{fontSize:11,fontWeight:800,color:"#AEAEB2",textTransform:"uppercase",flexShrink:0}}>Level</span>
+          <span style={{fontSize:11,fontWeight:800,color:"#AEAEB2",textTransform:"uppercase",flexShrink:0}}>{TX("Level","Nivel")}</span>
           {["all","A1","A2","B1","B2"].map(function(lv){var active=filterLvl===lv;var lk=lv;return(
             <button key={lv} onClick={function(){setFilterLvl(lk);setExpanded(null);setShowAll(false);}} style={{flexShrink:0,border:"1.5px solid",borderRadius:20,padding:"9px 14px",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",backgroundColor:active?(lv==="all"?"#19A85A":(CL[lv]?CL[lv].color:"#19A85A")):"#F2F2F7",color:active?"#fff":"#555",borderColor:active?(lv==="all"?"#0E7A40":(CL[lv]?CL[lv].dark:"#0E7A40")):"#E8E8E8"}}>
-              {lv==="all"?"All":lv}
+              {lv==="all"?TX("All","Todos"):lv}
             </button>
           );})}
         </div>
         <div className="hscroll" style={{display:"flex",alignItems:"center",gap:8,overflowX:"auto",paddingBottom:2,WebkitMaskImage:"linear-gradient(to right,black 0,black calc(100% - 20px),transparent 100%)"}}>
-          <span style={{fontSize:11,fontWeight:800,color:"#AEAEB2",textTransform:"uppercase",flexShrink:0}}>Topic</span>
+          <span style={{fontSize:11,fontWeight:800,color:"#AEAEB2",textTransform:"uppercase",flexShrink:0}}>{TX("Topic","Tema")}</span>
           {[{key:"all",label:"All"}].concat(TOPICS.filter(function(t){return t.key!=="all";})).map(function(t){var active=filterTopic===t.key;var tk=t.key;return(
             <button key={t.key} onClick={function(){setFilterTopic(filterTopic===tk&&tk!=="all"?"all":tk);setExpanded(null);setShowAll(false);}} style={{flexShrink:0,border:"1.5px solid",borderRadius:20,padding:"9px 14px",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",backgroundColor:active?"#19A85A":"#F2F2F7",color:active?"#fff":"#555",borderColor:active?"#0E7A40":"#E8E8E8"}}>
-              {t.key==="all"?"All":t.label.split(" ")[0]}
+              {t.key==="all"?TX("All","Todos"):t.label.split(" ")[0]}
             </button>
           );})}
         </div>
@@ -3164,19 +3201,19 @@ function BrowseScreen(props){
         {visible.length===0&&(
           <div style={{textAlign:"center",padding:"48px 16px",color:"#AEAEB2"}}>
             <p style={{fontSize:32,margin:"0 0 8px"}}>?</p>
-            <p style={{fontSize:15,fontWeight:600,margin:0}}>No words found</p>
+            <p style={{fontSize:15,fontWeight:600,margin:0}}>{TX("No words found","No se han encontrado palabras")}</p>
           </div>
         )}
         {quizzable.length>0&&(filterLvl!=="all"||filterTopic!=="all"||query)&&(
           <div style={{marginBottom:8,padding:"10px 14px",backgroundColor:"#EDFAF3",borderRadius:12,display:"flex",alignItems:"center",justifyContent:"space-between",border:"1px solid #D4EDE0"}}>
-            <span style={{fontSize:13,color:"#19A85A",fontWeight:600}}>{quizzable.length<filtered.length?quizzable.length.toLocaleString("en-US")+" of "+filtered.length.toLocaleString("en-US")+" unlocked":quizzable.length+" word"+(quizzable.length!==1?"s":"")+" match"}</span>
+            <span style={{fontSize:13,color:"#19A85A",fontWeight:600}}>{quizzable.length<filtered.length?TX(numFmt(quizzable.length)+" of "+numFmt(filtered.length)+" unlocked",numFmt(quizzable.length)+" de "+numFmt(filtered.length)+" desbloqueadas"):TX(quizzable.length+" word"+(quizzable.length!==1?"s":"")+" match",quizzable.length+(quizzable.length!==1?" palabras coinciden":" palabra coincide"))}</span>
             <button onClick={function(){_BROWSE_KEEP={query:query,lvl:filterLvl,topic:filterTopic};if(onQuiz)onQuiz(quizzable);}} style={{backgroundColor:"#19A85A",border:"none",borderRadius:10,padding:"7px 14px",fontSize:12,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}}>
-              Quiz {Math.min(quizzable.length,20)}
+              {TX("Quiz ","Test ")}{Math.min(quizzable.length,20)}
             </button>
           </div>
         )}
         {visible.map(function(word,wi){var prevTopic=wi>0?visible[wi-1].topic:null;var topicHeader=groupByTopic&&word.topic!==prevTopic?React.createElement("p",{key:"h"+word.topic,style:{margin:"14px 0 4px 2px",fontSize:11,fontWeight:800,color:"#AEAEB2",textTransform:"uppercase",letterSpacing:0.8}},TOPICS.find(function(t){return t.key===word.topic;})?TOPICS.find(function(t){return t.key===word.topic;}).label:word.topic):null;var srs=srsData[word.id];var sc=srs&&srs.score!=null?srs.score:-1;
-          var srsLabel=sc>=0?SRS_L[Math.min(sc,4)]:"Unseen";
+          var srsLabel=sc>=0?SRS_L[Math.min(sc,4)]:TX("Unseen","Sin ver");
           var srsColor=sc>=0?SRS_C[Math.min(sc,4)]:"#AEAEB2";
           var lvl=CL[word.cefr];var isOpen=expanded===word.id;var locked=!isPro&&!isFreeWord(word);
           return React.createElement(React.Fragment,{key:word.id},topicHeader,(
@@ -3207,13 +3244,14 @@ function BrowseScreen(props){
                       <p style={{margin:"2px 0 0",fontSize:12,color:"#8E8E93",fontStyle:"italic"}}>{word.example.english}</p>
                     </div>
                   )}
+                  {word.notes&&<EsSoon/>}
                   {word.notes&&<p style={{margin:0,fontSize:13,color:"#555",lineHeight:1.55,fontWeight:500}}>{word.notes}</p>}
                   {srs&&srs.lastSeen&&(
-                    <p style={{margin:"8px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600}}>Last seen {/^(Today|Yesterday)$/.test(relDate(srs.lastSeen))?relDate(srs.lastSeen).toLowerCase():/ago$/.test(relDate(srs.lastSeen))?relDate(srs.lastSeen):"on "+relDate(srs.lastSeen)}</p>
+                    <p style={{margin:"8px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600}}>{lastSeenText(srs.lastSeen)}</p>
                   )}
                   {/* Opens a mail draft that already names the word, so a correction
                       takes one tap from where the mistake was seen. */}
-                  <button className="hit44" onClick={function(e){e.stopPropagation();reportMistake(word);}} style={{background:"none",border:"none",padding:0,margin:"8px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600,cursor:"pointer",fontFamily:"inherit",textDecoration:"underline",display:"block"}}>Report a mistake</button>
+                  <button className="hit44" onClick={function(e){e.stopPropagation();reportMistake(word);}} style={{background:"none",border:"none",padding:0,margin:"8px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600,cursor:"pointer",fontFamily:"inherit",textDecoration:"underline",display:"block"}}>{TX("Report a mistake","Avisar de un error")}</button>
                 </div>
               ))}
             </div>
@@ -3222,14 +3260,14 @@ function BrowseScreen(props){
         })}
         {!showAll&&filtered.length>60&&(
           <button onClick={function(){setShowAll(true);}} style={{width:"100%",margin:"4px 0 8px",backgroundColor:"#fff",border:"1px solid #E8E8E8",borderRadius:12,padding:"12px",fontSize:13,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>
-            Show all {filtered.length.toLocaleString("en-US")} words
+            {TX("Show all "+numFmt(filtered.length)+" words","Mostrar las "+numFmt(filtered.length)+" palabras")}
           </button>
         )}
         {!isPro&&(
           <div style={{backgroundColor:"#fff",borderRadius:16,padding:"18px",border:"1.5px solid #F59E0B",marginTop:8,textAlign:"center"}}>
-            <p style={{margin:"0 0 4px",fontSize:15,fontWeight:800,color:"#1A1A1A"}}>Unlock more words</p>
-            <p style={{margin:"0 0 14px",fontSize:13,color:"#8E8E93"}}>A2, B1, and B2 levels with Pro</p>
-            <button style={{border:"none",borderRadius:14,padding:"12px 28px",backgroundColor:"#D97706",color:"#fff",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 3px 0 #92400E"}} onClick={onUpgrade}>Get Pro</button>
+            <p style={{margin:"0 0 4px",fontSize:15,fontWeight:800,color:"#1A1A1A"}}>{TX("Unlock more words","Desbloquea más palabras")}</p>
+            <p style={{margin:"0 0 14px",fontSize:13,color:"#8E8E93"}}>{TX("A2, B1, and B2 levels with Pro","Niveles A2, B1 y B2 con Pro")}</p>
+            <button style={{border:"none",borderRadius:14,padding:"12px 28px",backgroundColor:"#D97706",color:"#fff",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 3px 0 #92400E"}} onClick={onUpgrade}>{TX("Get Pro","Hazte Pro")}</button>
           </div>
         )}
       </div>
@@ -3253,26 +3291,26 @@ function PaywallScreen(props){
   var proLessons=LESSONS.filter(function(l){return !!l.pro;}).length;
   var proStories=(_STORIES||[]).filter(function(st){return st.level!=="A1";}).length;
   var features=[
-    {label:proWords+" more words",sub:"All of A2, B1, and B2, on top of the "+freeCount+" free A1 words"},
-    {label:proLessons+" more lessons",sub:"The rest of the guided path, and every lesson added later"},
-    {label:proStories+" more readings",sub:"Longer Basque stories at A2, B1, and B2"},
-    {label:"Memory Pairs and Tap the Word, unlocked",sub:"Free plays them with A1 words. Pro plays all "+vocabCount.toLocaleString("en-US")+"."},
-    {label:"Kalkulagailua",sub:"A math game for Basque numbers, from zero to a thousand"},
-    {label:"Retry missed words",sub:"Drill your weakest words until they stick"},
-    {label:"Cumulative mode",sub:"Mix lower levels into any session"},
-    {label:"Word Memory at every level",sub:"Spaced review for A2, B1, and B2 words too"},
+    {label:TX(proWords+" more words",proWords+" palabras más"),sub:TX("All of A2, B1, and B2, on top of the "+freeCount+" free A1 words","Todo A2, B1 y B2, además de las "+freeCount+" palabras gratuitas de A1")},
+    {label:TX(proLessons+" more lessons",proLessons+" lecciones más"),sub:TX("The rest of the guided path, and every lesson added later","El resto del camino guiado y todas las lecciones que se añadan después")},
+    {label:TX(proStories+" more readings",proStories+" lecturas más"),sub:TX("Longer Basque stories at A2, B1, and B2","Historias más largas en euskera en A2, B1 y B2")},
+    {label:TX("Memory Pairs and Tap the Word, unlocked","Parejas y Toca la palabra, desbloqueados"),sub:TX("Free plays them with A1 words. Pro plays all "+numFmt(vocabCount)+".","Gratis se juega con las palabras de A1. Con Pro, con las "+numFmt(vocabCount)+".")},
+    {label:"Kalkulagailua",sub:TX("A math game for Basque numbers, from zero to a thousand","Un juego de cálculo con los números en euskera, del cero al mil")},
+    {label:TX("Retry missed words","Repetir las palabras falladas"),sub:TX("Drill your weakest words until they stick","Practica las palabras que más te cuestan hasta que se te queden")},
+    {label:TX("Cumulative mode","Modo acumulativo"),sub:TX("Mix lower levels into any session","Mezcla niveles anteriores en cualquier sesión")},
+    {label:TX("Word Memory at every level","Memoria de palabras en todos los niveles"),sub:TX("Spaced review for A2, B1, and B2 words too","Repaso espaciado también para las palabras de A2, B1 y B2")},
   ];
   // A subscriber gets whatever Pro gains while the subscription runs. The
   // lifetime unlock makes its own, narrower promise in the callout above.
-  if(annual)features.unshift({label:"Everything new, as it arrives",sub:"New lessons, games, and features added while you subscribe"});
+  if(annual)features.unshift({label:TX("Everything new, as it arrives","Todo lo nuevo, en cuanto llega"),sub:TX("New lessons, games, and features added while you subscribe","Nuevas lecciones, juegos y funciones que se añadan mientras dure tu suscripción")});
   return(
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",backgroundColor:"#F2F2F7",minHeight:"100vh",display:"flex",flexDirection:"column",animation:"fadeIn 0.2s ease"}}>
       <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingTop:"max(36px, calc(env(safe-area-inset-top, 0px) + 8px))",paddingBottom:0,paddingLeft:"calc(var(--bleed-ofs) + 24px)",paddingRight:"calc(var(--bleed-ofs) + 24px)",textAlign:"center",flexShrink:0,position:"relative"}}>
-        <button onClick={onContinueFree} aria-label="Close" style={{position:"absolute",top:"calc(env(safe-area-inset-top, 20px) + 8px)",right:16,zIndex:10,background:"rgba(255,255,255,0.25)",border:"none",color:"#fff",width:36,height:36,borderRadius:"50%",cursor:"pointer",fontSize:18,fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",lineHeight:1}}>✕</button>
+        <button onClick={onContinueFree} aria-label={TX("Close","Cerrar")} style={{position:"absolute",top:"calc(env(safe-area-inset-top, 20px) + 8px)",right:16,zIndex:10,background:"rgba(255,255,255,0.25)",border:"none",color:"#fff",width:36,height:36,borderRadius:"50%",cursor:"pointer",fontSize:18,fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",lineHeight:1}}>✕</button>
         <Logo size={44}/>
         <h1 style={{margin:"14px 0 4px",fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.8,lineHeight:1.1}}>Ikasi Pro</h1>
-        <p style={{margin:"0 0 0",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:500}}>Every level, lesson, and story</p><div style={{display:"flex",gap:8,justifyContent:"center",marginTop:12,marginBottom:12,flexWrap:"wrap"}}>
-          {[vocabCount.toLocaleString("en-US")+" words","17 topics","A1 to B2","Spaced repetition"].map(function(s){return(
+        <p style={{margin:"0 0 0",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:500}}>{TX("Every level, lesson, and story","Todos los niveles, lecciones e historias")}</p><div style={{display:"flex",gap:8,justifyContent:"center",marginTop:12,marginBottom:12,flexWrap:"wrap"}}>
+          {[numFmt(vocabCount)+TX(" words"," palabras"),TX("17 topics","17 temas"),TX("A1 to B2","De A1 a B2"),TX("Spaced repetition","Repetición espaciada")].map(function(s){return(
             <span key={s} style={{fontSize:11,fontWeight:700,color:"rgba(255,255,255,0.9)",backgroundColor:"rgba(255,255,255,0.15)",padding:"4px 10px",borderRadius:20}}>{s}</span>
           );})}
         </div>
@@ -3284,17 +3322,17 @@ function PaywallScreen(props){
 
         {/* ── The one price ── */}
         <div style={{backgroundColor:"#fff",borderRadius:18,border:"2px solid #19A85A",boxShadow:"0 0 0 3px rgba(25,168,90,0.15)",padding:"18px 16px",margin:"12px 0 14px",textAlign:"center",position:"relative"}}>
-          <span style={{position:"absolute",top:-9,left:"50%",transform:"translateX(-50%)",fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"2px 10px",borderRadius:20,whiteSpace:"nowrap",letterSpacing:0.3}}>{annual?"⭐ YEARLY":"⭐ LIFETIME"}</span>
+          <span style={{position:"absolute",top:-9,left:"50%",transform:"translateX(-50%)",fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"2px 10px",borderRadius:20,whiteSpace:"nowrap",letterSpacing:0.3}}>{annual?TX("⭐ YEARLY","⭐ ANUAL"):TX("⭐ LIFETIME","⭐ PARA SIEMPRE")}</span>
           <p style={{margin:"4px 0 1px",fontSize:34,fontWeight:900,color:"#19A85A"}}>{price}</p>
-          <p style={{margin:0,fontSize:12,color:"#8E8E93",fontWeight:700}}>{annual?(trialAvailable?"per year, after "+trialDays+" days free":"per year"):"one-time purchase"}</p>
+          <p style={{margin:0,fontSize:12,color:"#8E8E93",fontWeight:700}}>{annual?(trialAvailable?TX("per year, after "+trialDays+" days free","al año, después de "+trialDays+" días gratis"):TX("per year","al año")):TX("one-time purchase","compra única")}</p>
         </div>
 
         {/* ── What the price buys, and for how long ── */}
         <div style={{backgroundColor:"#FFF7ED",borderRadius:14,padding:"12px 14px",marginBottom:16,border:"1.5px solid #FED7AA",display:"flex",gap:10,alignItems:"center"}}>
           <span style={{fontSize:20,flexShrink:0}}>⭐</span>
           <div>
-            <p style={{margin:"0 0 2px",fontSize:13,fontWeight:800,color:"#92400E"}}>{annual?(trialAvailable?trialDays+" days free, then "+price+" a year":"Ikasi Pro, one year"):"Pay once, use forever"}</p>
-            <p style={{margin:0,fontSize:11,color:"#B45309",fontWeight:500,lineHeight:1.45}}>{annual?(trialAvailable?"Your subscription starts with "+trialDays+" free days. After that it renews at "+price+" a year until you cancel. Cancel anytime in your Apple account settings.":"Renews every year at "+price+" until you cancel. Cancel anytime in your Apple account settings."):"All future vocabulary updates included."}</p>
+            <p style={{margin:"0 0 2px",fontSize:13,fontWeight:800,color:"#92400E"}}>{annual?(trialAvailable?TX(trialDays+" days free, then "+price+" a year",trialDays+" días gratis y después "+price+" al año"):TX("Ikasi Pro, one year","Ikasi Pro, un año")):TX("Pay once, use forever","Paga una vez, úsalo siempre")}</p>
+            <p style={{margin:0,fontSize:11,color:"#B45309",fontWeight:500,lineHeight:1.45}}>{annual?(trialAvailable?TX("Your subscription starts with "+trialDays+" free days. After that it renews at "+price+" a year until you cancel. Cancel anytime in your Apple account settings.","Tu suscripción empieza con "+trialDays+" días gratis. Después se renueva por "+price+" al año hasta que la canceles. Puedes cancelarla cuando quieras en los ajustes de tu cuenta de Apple."):TX("Renews every year at "+price+" until you cancel. Cancel anytime in your Apple account settings.","Se renueva cada año por "+price+" hasta que la canceles. Puedes cancelarla cuando quieras en los ajustes de tu cuenta de Apple.")):TX("All future vocabulary updates included.","Incluye todas las futuras actualizaciones de vocabulario.")}</p>
           </div>
         </div>
 
@@ -3313,23 +3351,23 @@ function PaywallScreen(props){
 
         {/* ── CTA buttons ── */}
         <button style={{width:"100%",border:"none",borderRadius:18,padding:"17px",fontSize:17,fontWeight:900,color:"#fff",cursor:"pointer",backgroundColor:"#D97706",boxShadow:"0 5px 0 #92400E",fontFamily:"inherit",marginBottom:trialAvailable&&annual?8:12}} onClick={onStart}>
-          {annual?(trialAvailable?"Start "+trialDays+"-day free trial":"Subscribe \u00B7 "+price+" a year"):"Unlock Lifetime \u00B7 "+price}
+          {annual?(trialAvailable?TX("Start "+trialDays+"-day free trial","Empezar la prueba gratuita de "+trialDays+" días"):TX("Subscribe \u00B7 "+price+" a year","Suscribirme \u00B7 "+price+" al año")):TX("Unlock Lifetime \u00B7 "+price,"Desbloquear para siempre \u00B7 "+price)}
         </button>
         {/* The trial belongs to the subscription and turns into the yearly
             charge. The price and the way out sit right under the button. */}
         {trialAvailable&&annual&&<p style={{textAlign:"center",fontSize:12,color:"#6B6B70",margin:"0 0 12px",lineHeight:1.45,fontWeight:600}}>Then {price} a year. Cancel at least 24 hours before the trial ends and you are not charged.</p>}
         <button style={{width:"100%",backgroundColor:"transparent",border:"none",color:"#8E8E93",fontSize:13,cursor:"pointer",fontFamily:"inherit",padding:"10px",fontWeight:500}} onClick={onContinueFree}>
-          Continue with free A1 words
+          {TX("Continue with free A1 words","Seguir con las palabras gratuitas de A1")}
         </button>
         <button style={{width:"100%",backgroundColor:"transparent",border:"none",color:"#8E8E93",fontSize:12,cursor:"pointer",fontFamily:"inherit",padding:"12px"}} onClick={onSubscribe}>
-          Restore purchases
+          {TX("Restore purchases","Restaurar compras")}
         </button>
         <p style={{textAlign:"center",fontSize:11,color:"#AEAEB2",margin:"8px 0 0",lineHeight:1.5}}>
-          {annual?freeCount+" A1 words always free. Ikasi Pro unlocks the rest. "+(trialAvailable?"Payment is charged to your Apple account when the free trial ends":"Payment is charged to your Apple account")+", and the subscription renews unless canceled at least 24 hours before the current period ends.":freeCount+" A1 words always free. One purchase unlocks the rest, forever."}
+          {annual?TX(freeCount+" A1 words always free. Ikasi Pro unlocks the rest. "+(trialAvailable?"Payment is charged to your Apple account when the free trial ends":"Payment is charged to your Apple account")+", and the subscription renews unless canceled at least 24 hours before the current period ends.",freeCount+" palabras de A1 siempre gratis. Ikasi Pro desbloquea el resto. "+(trialAvailable?"El pago se carga en tu cuenta de Apple cuando termina la prueba gratuita":"El pago se carga en tu cuenta de Apple")+" y la suscripción se renueva salvo que la canceles al menos 24 horas antes de que termine el periodo en curso."):TX(freeCount+" A1 words always free. One purchase unlocks the rest, forever.",freeCount+" palabras de A1 siempre gratis. Una sola compra desbloquea el resto, para siempre.")}
         </p>
         <div style={{display:"flex",justifyContent:"center",gap:16,marginTop:16}}>
-          <a className="hit44" href="https://ikasiandgo.com/privacy" target="_blank" style={{fontSize:11,color:"#A1A1AA",textDecoration:"none",fontFamily:"inherit"}}>Privacy Policy</a>
-          <a className="hit44" href="https://ikasiandgo.com/terms" target="_blank" style={{fontSize:11,color:"#A1A1AA",textDecoration:"none",fontFamily:"inherit"}}>Terms of Use</a>
+          <a className="hit44" href="https://ikasiandgo.com/privacy" target="_blank" style={{fontSize:11,color:"#A1A1AA",textDecoration:"none",fontFamily:"inherit"}}>{TX("Privacy Policy","Política de privacidad")}</a>
+          <a className="hit44" href="https://ikasiandgo.com/terms" target="_blank" style={{fontSize:11,color:"#A1A1AA",textDecoration:"none",fontFamily:"inherit"}}>{TX("Terms of Use","Condiciones de uso")}</a>
           <span style={{fontSize:11,color:"#C7C7CC"}}>v{VERSION}</span>
         </div>
       </div>
@@ -3882,7 +3920,7 @@ function GamesScreen(props){
           var d;try{d=JSON.parse(x.value);}catch(e){return;}
           if(d&&(d.moves||d.time))n++;
         });
-        if(n)setPairsBest(n+(n===1?" board":" boards"));
+        if(n)setPairsBest(n+TX(n===1?" board":" boards",n===1?" tablero":" tableros"));
       });
     }).catch(function(){});}catch(e){}
     // Tap keeps a separate record per topic and difficulty, 42 of them. This
@@ -3914,13 +3952,13 @@ function GamesScreen(props){
   },[]);
 
   var games=[
-    {id:"koloreak",emoji:"🎨",title:"Koloreak",desc:"Match Basque color words to real color swatches, and guess the color from the word",tag:"Colors",color:"#7C3AED",dark:"#4C1D95",fn:onKoloreak,best:kolBest,stats:["32 colors","A1-B2","Two modes"],pro:false},
-    {id:"txoko",emoji:"👨‍🍳",title:"Basque Kitchen",desc:"Cook 31 Basque dishes and meals by choosing the right Basque ingredients",tag:"Cooking",color:"#C2510E",dark:"#92400E",fn:onTxoko,best:txokoBest,stats:["31 dishes","5 steps each","A1-B2"],pro:false},
-    {id:"arbola",emoji:"🌳",title:"Arbola Familiarra",desc:"Build ten Basque family portraits by adding the right family members one by one",tag:"Family",color:"#0D9488",dark:"#134E4A",fn:onArbola,best:arbolaBest,stats:["10 families","5 or 6 members","A1-B2"],pro:false},
-    {id:"tap",emoji:"⚡",title:"Tap the Word",desc:"Tap the right translation before the timer runs out. Speed increases every 3 rounds",tag:"Speed",color:"#F97316",dark:"#C2510E",fn:onTap,best:tapBest,stats:["10 rounds","Gets faster","Combo points"],pro:false},
-    {id:"ordutegi",emoji:"🕐",title:"Ordutegi",desc:"Plan your day in Basque, using numbers and times in real-life scenarios",tag:"Numbers",color:"#0369A1",dark:"#0C4A6E",fn:onOrdutegi,best:ordBest,stats:["23 scenarios","Numbers & time","A1-B2"],pro:false},
-    {id:"kalkulua",emoji:"🧮",title:"Kalkulagailua",desc:"Work out the sum, then pick the answer written as a Basque number, from zero to a thousand",tag:"Math",color:"#4F46E5",dark:"#312E81",fn:onKalkulua,best:kalkBest,bestLabel:"Highest level",stats:["4 levels","+ − × ÷","0 to 1,000"],pro:true},
-    {id:"pairs",emoji:"🃏",title:"Memory Pairs",desc:"Flip cards to match Basque words with their English translations",tag:"Memory",color:"#19A85A",dark:"#0E7A40",fn:onPairs,best:pairsBest,bestLabel:"Cleared",stats:["4-8 pairs","Timed","All topics"],pro:false},
+    {id:"koloreak",emoji:"🎨",title:"Koloreak",desc:TX("Match Basque color words to real color swatches, and guess the color from the word","Relaciona los colores en euskera con muestras de color reales y adivina el color a partir de la palabra"),tag:TX("Colors","Colores"),soon:true,color:"#7C3AED",dark:"#4C1D95",fn:onKoloreak,best:kolBest,stats:[TX("32 colors","32 colores"),"A1-B2",TX("Two modes","Dos modos")],pro:false},
+    {id:"txoko",emoji:"👨‍🍳",title:TX("Basque Kitchen","Cocina vasca"),desc:TX("Cook 31 Basque dishes and meals by choosing the right Basque ingredients","Cocina 31 platos y comidas vascas eligiendo los ingredientes correctos en euskera"),tag:TX("Cooking","Cocina"),soon:true,color:"#C2510E",dark:"#92400E",fn:onTxoko,best:txokoBest,stats:[TX("31 dishes","31 platos"),TX("5 steps each","5 pasos cada uno"),"A1-B2"],pro:false},
+    {id:"arbola",emoji:"🌳",title:"Arbola Familiarra",desc:TX("Build ten Basque family portraits by adding the right family members one by one","Completa diez retratos de familia vascos añadiendo uno a uno a los familiares correctos"),tag:TX("Family","Familia"),soon:true,color:"#0D9488",dark:"#134E4A",fn:onArbola,best:arbolaBest,stats:[TX("10 families","10 familias"),TX("5 or 6 members","5 o 6 miembros"),"A1-B2"],pro:false},
+    {id:"tap",emoji:"⚡",title:TX("Tap the Word","Toca la palabra"),desc:TX("Tap the right translation before the timer runs out. Speed increases every 3 rounds","Toca la traducción correcta antes de que se acabe el tiempo. La velocidad aumenta cada 3 rondas"),tag:TX("Speed","Velocidad"),color:"#F97316",dark:"#C2510E",fn:onTap,best:tapBest,stats:[TX("10 rounds","10 rondas"),TX("Gets faster","Cada vez más rápido"),TX("Combo points","Puntos por combo")],pro:false},
+    {id:"ordutegi",emoji:"🕐",title:"Ordutegi",desc:TX("Plan your day in Basque, using numbers and times in real-life scenarios","Organiza tu día en euskera usando números y horas en situaciones reales"),tag:TX("Numbers","Números"),soon:true,color:"#0369A1",dark:"#0C4A6E",fn:onOrdutegi,best:ordBest,stats:[TX("23 scenarios","23 situaciones"),TX("Numbers & time","Números y horas"),"A1-B2"],pro:false},
+    {id:"kalkulua",emoji:"🧮",title:"Kalkulagailua",desc:TX("Work out the sum, then pick the answer written as a Basque number, from zero to a thousand","Haz la operación y elige la respuesta escrita como número en euskera, del cero al mil"),tag:TX("Math","Cálculo"),soon:true,color:"#4F46E5",dark:"#312E81",fn:onKalkulua,best:kalkBest,bestLabel:TX("Highest level","Nivel más alto"),stats:[TX("4 levels","4 niveles"),"+ − × ÷",TX("0 to 1,000","Del 0 al 1000")],pro:true},
+    {id:"pairs",emoji:"🃏",title:TX("Memory Pairs","Parejas"),desc:TX("Flip cards to match Basque words with their English translations","Da la vuelta a las cartas para emparejar las palabras en euskera con su traducción al español"),tag:TX("Memory","Memoria"),color:"#19A85A",dark:"#0E7A40",fn:onPairs,best:pairsBest,bestLabel:TX("Cleared","Completados"),stats:[TX("4-8 pairs","4-8 parejas"),TX("Timed","Con tiempo"),TX("All topics","Todos los temas")],pro:false},
   ];
 
   return(
@@ -3929,10 +3967,10 @@ function GamesScreen(props){
       {/* Header */}
       <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:12}}>
-          <button className="hit44" aria-label="Back" onClick={onBack} style={{background:"none",border:"none",width:44,height:44,margin:-5,padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><span style={{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>←</span></button>
+          <button className="hit44" aria-label={TX("Back","Atrás")} onClick={onBack} style={{background:"none",border:"none",width:44,height:44,margin:-5,padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><span style={{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>←</span></button>
           <div style={{flex:1}}>
-            <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Games</p>
-            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.55)",fontWeight:600}}>Learn Basque through play</p>
+            <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>{TX("Games","Juegos")}</p>
+            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.55)",fontWeight:600}}>{TX("Learn Basque through play","Aprende euskera jugando")}</p>
           </div>
         </div>
         {/* One tile per game: its record, and a way in. They used to be a
@@ -3942,17 +3980,17 @@ function GamesScreen(props){
         <div style={{display:"grid",gridTemplateColumns:"repeat(7,minmax(47px,1fr))",gap:4,overflowX:"auto",scrollbarWidth:"none",WebkitOverflowScrolling:"touch"}}>
           {[
             {emoji:"🎨",label:"Koloreak",id:"koloreak",sub:kolBest||""},
-            {emoji:"👨‍🍳",label:"Kitchen",id:"txoko",sub:txokoBest||""},
+            {emoji:"👨‍🍳",label:TX("Kitchen","Cocina"),id:"txoko",sub:txokoBest||""},
             {emoji:"🌳",label:"Arbola",id:"arbola",sub:arbolaBest||""},
-            {emoji:"⚡",label:"Tap",id:"tap",sub:tapBest||""},
+            {emoji:"⚡",label:TX("Tap","Toca"),id:"tap",sub:tapBest||""},
             {emoji:"🕐",label:"Ordutegi",id:"ordutegi",sub:ordBest||""},
             {emoji:"🧮",label:"Kalkulu",id:"kalkulua",sub:(!isPro?"PRO":kalkBest)||""},
-            {emoji:"🃏",label:"Pairs",id:"pairs",sub:pairsBest||""},
+            {emoji:"🃏",label:TX("Pairs","Parejas"),id:"pairs",sub:pairsBest||""},
           ].map(function(s){
             var g=games.find(function(x){return x.id===s.id;});
             var open=(!isPro&&g.pro)?onUpgrade:g.fn;
             return(
-            <button key={s.label} onClick={open} aria-label={"Play "+g.title+(s.sub?", "+s.sub:"")} style={{backgroundColor:"rgba(255,255,255,0.08)",borderRadius:10,padding:"7px 1px",textAlign:"center",border:"1px solid rgba(255,255,255,0.1)",cursor:"pointer",fontFamily:"inherit",color:"#fff",minWidth:0,display:"block",width:"100%"}}>
+            <button key={s.label} onClick={open} aria-label={TX("Play ","Jugar a ")+g.title+(s.sub?", "+s.sub:"")} style={{backgroundColor:"rgba(255,255,255,0.08)",borderRadius:10,padding:"7px 1px",textAlign:"center",border:"1px solid rgba(255,255,255,0.1)",cursor:"pointer",fontFamily:"inherit",color:"#fff",minWidth:0,display:"block",width:"100%"}}>
               <p style={{margin:0,fontSize:14,lineHeight:1}}>{s.emoji}</p>
               <p style={{margin:"4px 0 1px",fontSize:11,fontWeight:800,color:"#fff",letterSpacing:-0.2,whiteSpace:"nowrap"}}>{s.label}</p>
               {/* A game with no record yet shows an empty line, not a dot. */}
@@ -3977,6 +4015,7 @@ function GamesScreen(props){
               </div>
               <p style={{margin:"0 0 4px",fontSize:18,fontWeight:900,color:"#fff",letterSpacing:-0.3,position:"relative"}}>{g.title}</p>
               <p style={{margin:0,fontSize:12,color:"rgba(255,255,255,0.75)",fontWeight:500,lineHeight:1.4,position:"relative"}}>{g.desc}</p>
+              {g.soon&&LANG==="es"&&<span style={{display:"inline-block",marginTop:8,fontSize:10,fontWeight:800,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"3px 9px",borderRadius:10,letterSpacing:0.3,position:"relative"}}>PRÓXIMAMENTE EN ESPAÑOL</span>}
             </div>
             {/* Footer */}
             <div style={{backgroundColor:"#fff",padding:"10px 18px",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
@@ -3991,7 +4030,7 @@ function GamesScreen(props){
             {g.best&&(
               <div style={{backgroundColor:g.color+"18",padding:"6px 18px",borderTop:"1px solid "+g.color+"22",display:"flex",alignItems:"center",gap:6}}>
                 <span style={{fontSize:11}}>⭐</span>
-                <p style={{margin:0,fontSize:11,fontWeight:800,color:g.dark}}>{g.bestLabel||"Personal best"} {g.best}</p>
+                <p style={{margin:0,fontSize:11,fontWeight:800,color:g.dark}}>{g.bestLabel||TX("Personal best","Mejor marca")} {g.best}</p>
               </div>
             )}
           </button>
@@ -9420,14 +9459,14 @@ function LearnScreen(props){
             React.createElement("div",{style:{width:48,height:48,borderRadius:14,backgroundColor:isDone?"#EDFAF3":needsPro?"#FEF3C7":unlocked?"#EDFAF3":"#ECECEF",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:(unlocked||needsPro)?24:18,fontWeight:(unlocked||needsPro)?400:900,color:(unlocked||needsPro)?"inherit":"#A0A0A8"}},(unlocked||needsPro)?lesson.emoji:String(lesson.num)),
             React.createElement("div",{style:{flex:1,minWidth:0}},
               React.createElement("div",{style:{display:"flex",alignItems:"center",gap:7}},
-                React.createElement("span",{style:{fontSize:11,fontWeight:800,color:"#8E8E93"}},"LESSON "+lesson.num),
+                React.createElement("span",{style:{fontSize:11,fontWeight:800,color:"#8E8E93"}},TX("LESSON ","LECCIÓN ")+lesson.num),
                 isDone&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#19A85A"}},"\u2713"),
-                isNext&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#0E7A40",borderRadius:7,padding:"2px 7px",letterSpacing:0.5}},"NEXT")
+                isNext&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#0E7A40",borderRadius:7,padding:"2px 7px",letterSpacing:0.5}},TX("NEXT","SIGUIENTE"))
               ),
               React.createElement("p",{style:{margin:"1px 0 0",fontSize:17,fontWeight:900,color:(unlocked||needsPro)?"#1A1A1A":"#9A9AA2"}},lesson.title),
-              React.createElement("p",{style:{margin:"1px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600}},(unlocked||needsPro)?lesson.blurb:"Finish Lesson "+LESSONS[prevOpenable(idx)].num+" to unlock")
+              React.createElement("p",{style:{margin:"1px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600}},(unlocked||needsPro)?lesson.blurb:TX("Finish Lesson "+LESSONS[prevOpenable(idx)].num+" to unlock","Termina la lección "+LESSONS[prevOpenable(idx)].num+" para desbloquearla"))
             ),
-            needsPro?React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#F59E0B",borderRadius:20,padding:"3px 9px",flexShrink:0,letterSpacing:0.4}},"PRO"):unlocked?React.createElement("span",{style:{fontSize:18,color:"#D1D1D6",flexShrink:0}},"\u2192"):React.createElement("span",{style:{fontSize:12,fontWeight:800,color:"#B0B0B8",flexShrink:0,letterSpacing:0.3}},"LOCKED")
+            needsPro?React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#F59E0B",borderRadius:20,padding:"3px 9px",flexShrink:0,letterSpacing:0.4}},"PRO"):unlocked?React.createElement("span",{style:{fontSize:18,color:"#D1D1D6",flexShrink:0}},"\u2192"):React.createElement("span",{style:{fontSize:12,fontWeight:800,color:"#B0B0B8",flexShrink:0,letterSpacing:0.3}},TX("LOCKED","BLOQUEADA"))
           )
         );
         }
@@ -9436,10 +9475,10 @@ function LearnScreen(props){
     return React.createElement("div",{key:"ch"+cs.chapter.n,style:{margin:(cs.chapter.n===1?"2px":"22px")+" 2px 10px"}},
       React.createElement("div",{style:{display:"flex",alignItems:"baseline",justifyContent:"space-between"}},
         React.createElement("span",{style:{fontSize:17,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.3}},cs.chapter.name),
-        React.createElement("span",{style:{fontSize:12,fontWeight:800,color:"#8E8E93"}},cs.done+" of "+cs.total)
+        React.createElement("span",{style:{fontSize:12,fontWeight:800,color:"#8E8E93"}},cs.done+TX(" of "," de ")+cs.total)
       ),
       React.createElement("div",{style:{display:"flex",alignItems:"center",gap:7,marginTop:2}},
-        React.createElement("span",{style:{fontSize:11,fontWeight:900,letterSpacing:1,color:"#0E7A40",textTransform:"uppercase"}},"Chapter "+cs.chapter.n),
+        React.createElement("span",{style:{fontSize:11,fontWeight:900,letterSpacing:1,color:"#0E7A40",textTransform:"uppercase"}},TX("Chapter ","Capítulo ")+cs.chapter.n),
         (!isPro&&cs.lessons.length&&cs.lessons.every(function(l){return l.pro;}))?React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#F59E0B",borderRadius:20,padding:"2px 7px",letterSpacing:0.4}},"PRO"):null
       ),
       React.createElement("div",{style:{height:4,borderRadius:3,backgroundColor:"#E2E2E8",marginTop:8,overflow:"hidden"}},
@@ -9458,10 +9497,10 @@ function LearnScreen(props){
     return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}},
       // Header
       React.createElement("div",{"data-hdr":1,id:"lesson-hdr",style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:22,paddingLeft:18,paddingRight:18}},
-        React.createElement("button",{className:"hit44","aria-label":"Back",onClick:function(){setSelLesson(null);window.scrollTo(0,0);},style:{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:14}},"\u2190"),
+        React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:function(){setSelLesson(null);window.scrollTo(0,0);},style:{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:14}},"\u2190"),
         React.createElement("div",{style:{display:"flex",alignItems:"center",gap:8,marginBottom:4}},
-          React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"3px 10px",borderRadius:12}},"Lesson "+lesson.num),
-          isDone&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"3px 10px",borderRadius:12}},"\u2713 Done")
+          React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"3px 10px",borderRadius:12}},TX("Lesson ","Lección ")+lesson.num),
+          isDone&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"3px 10px",borderRadius:12}},TX("\u2713 Done","\u2713 Hecha"))
         ),
         React.createElement("div",{style:{display:"flex",alignItems:"center",gap:11}},
           React.createElement("span",{style:{fontSize:34}},lesson.emoji),
@@ -9477,7 +9516,8 @@ function LearnScreen(props){
           React.createElement("p",{style:{margin:0,fontSize:15,color:"#1A1A1A",lineHeight:1.6,fontWeight:500}},lesson.intro)
         ),
         // Grammar note
-        lesson.grammar&&React.createElement("div",{style:{backgroundColor:"#EDFAF3",borderRadius:18,padding:"16px 18px",marginBottom:18,border:"1.5px solid #D4EDE0"}},
+        LANG==="es"?React.createElement("p",{style:{margin:"0 0 10px",fontSize:12,fontWeight:700,color:"#B45309"}},"Por ahora, esta lección está en inglés."):null,
+      lesson.grammar&&React.createElement("div",{style:{backgroundColor:"#EDFAF3",borderRadius:18,padding:"16px 18px",marginBottom:18,border:"1.5px solid #D4EDE0"}},
           React.createElement("div",{style:{display:"flex",alignItems:"center",gap:8,marginBottom:7}},
             React.createElement("span",{style:{fontSize:16}},"\uD83D\uDCA1"),
             React.createElement("p",{style:{margin:0,fontSize:14,fontWeight:900,color:"#0E7A40"}},lesson.grammar.title)
@@ -9486,13 +9526,13 @@ function LearnScreen(props){
         ),
         // Vocab section heading
         // New words first, then the ones an earlier lesson already taught.
-        [[newWords,newWords.length===1?"1 word to learn":newWords.length+" words to learn"],[reviewWords,reviewWords.length===1?"1 word to review":reviewWords.length+" words to review"]].filter(function(g){return g[0].length>0;}).map(function(g,gi){return React.createElement(React.Fragment,{key:gi},
+        [[newWords,TX(newWords.length===1?"1 word to learn":newWords.length+" words to learn",newWords.length===1?"1 palabra nueva":newWords.length+" palabras nuevas")],[reviewWords,TX(reviewWords.length===1?"1 word to review":reviewWords.length+" words to review",reviewWords.length===1?"1 palabra de repaso":reviewWords.length+" palabras de repaso")]].filter(function(g){return g[0].length>0;}).map(function(g,gi){return React.createElement(React.Fragment,{key:gi},
         React.createElement("p",{style:{margin:(gi>0?"16px":"0")+" 0 10px 4px",fontSize:13,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}},g[1]),
         // Vocab teaching cards
         g[0].map(function(w,i){
           var from=firstLessonFor(w.id);var isReview=!!(from&&from.id!==lesson.id);
           return React.createElement("div",{key:w.id,style:{backgroundColor:"#fff",borderRadius:16,padding:"15px 16px",marginBottom:9,boxShadow:"0 1px 3px rgba(0,0,0,0.05)"}},
-            isReview&&React.createElement("p",{style:{display:"inline-block",margin:"0 0 8px",padding:"3px 11px",borderRadius:20,backgroundColor:"#EDFAF3",color:"#0E7A40",fontSize:12,fontWeight:800,letterSpacing:0.2}},"From lesson "+from.num),
+            isReview&&React.createElement("p",{style:{display:"inline-block",margin:"0 0 8px",padding:"3px 11px",borderRadius:20,backgroundColor:"#EDFAF3",color:"#0E7A40",fontSize:12,fontWeight:800,letterSpacing:0.2}},TX("From lesson ","De la lección ")+from.num),
             React.createElement("div",{style:{display:"flex",alignItems:"baseline",justifyContent:"space-between",gap:10}},
               React.createElement("p",{style:{margin:0,fontSize:20,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.3}},w.basque),
               React.createElement("p",{style:{margin:0,fontSize:15,color:"#0E7A40",fontWeight:700,textAlign:"right",flexShrink:0}},w.english)
@@ -9505,8 +9545,8 @@ function LearnScreen(props){
           );
         }));}),
         // Practice button
-        React.createElement("button",{onClick:function(){sfx("start");haptic("medium");onPractice(lesson.wordIds,lesson.id);},style:{width:"100%",marginTop:14,border:"none",borderRadius:18,padding:"17px",fontSize:16,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,#0E7A40,#19A85A)",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 #093D24",letterSpacing:-0.2}},"Practice these words \u2192"),
-        isDone&&React.createElement("p",{style:{margin:"12px 0 0",textAlign:"center",fontSize:12,color:"#8E8E93",fontWeight:600}},"You have completed this lesson. Practice again anytime.")
+        React.createElement("button",{onClick:function(){sfx("start");haptic("medium");onPractice(lesson.wordIds,lesson.id);},style:{width:"100%",marginTop:14,border:"none",borderRadius:18,padding:"17px",fontSize:16,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,#0E7A40,#19A85A)",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 #093D24",letterSpacing:-0.2}},TX("Practice these words \u2192","Practicar estas palabras \u2192")),
+        isDone&&React.createElement("p",{style:{margin:"12px 0 0",textAlign:"center",fontSize:12,color:"#8E8E93",fontWeight:600}},TX("You have completed this lesson. Practice again anytime.","Has completado esta lección. Puedes practicarla de nuevo cuando quieras."))
       )
     );
   }
@@ -9521,14 +9561,15 @@ function LearnScreen(props){
   var currentChapter=(chapterStats.filter(function(cs){return cs.done<cs.total;})[0]||{}).chapter||null;
   return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}},
     React.createElement("div",{"data-hdr":1,id:"learn-hdr",style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:24,paddingLeft:18,paddingRight:18}},
-      React.createElement("button",{className:"hit44","aria-label":"Back",onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
+      React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
       React.createElement("h1",{style:{margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},"Ikasbidea"),
-      React.createElement("p",{style:{margin:"4px 0 14px",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}},"Your step-by-step path into Basque. Start at lesson one."),
+      React.createElement("p",{style:{margin:"4px 0 14px",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}},TX("Your step-by-step path into Basque. Start at lesson one.","Tu camino paso a paso hacia el euskera. Empieza por la lección uno.")),
+      LANG==="es"?React.createElement("p",{style:{margin:"8px 0 0",fontSize:12,fontWeight:700,color:"rgba(255,255,255,0.92)"}},"Las lecciones están en inglés por ahora. Próximamente en español."):null,
       // Overall progress
       React.createElement("div",{style:{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:12,padding:"10px 14px"}},
         React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:6}},
-          React.createElement("span",{style:{fontSize:12,fontWeight:700,color:"#fff"}},currentChapter?("Chapter "+currentChapter.n+" of "+CHAPTERS.length):"Complete"),
-          React.createElement("span",{style:{fontSize:12,fontWeight:900,color:"#fff"}},completedCount+" / "+LESSONS.length+" lessons")
+          React.createElement("span",{style:{fontSize:12,fontWeight:700,color:"#fff"}},currentChapter?TX("Chapter "+currentChapter.n+" of "+CHAPTERS.length,"Capítulo "+currentChapter.n+" de "+CHAPTERS.length):TX("Complete","Completado")),
+          React.createElement("span",{style:{fontSize:12,fontWeight:900,color:"#fff"}},completedCount+" / "+LESSONS.length+TX(" lessons"," lecciones"))
         ),
         React.createElement("div",{style:{height:6,backgroundColor:"rgba(255,255,255,0.25)",borderRadius:3,overflow:"hidden"}},
           React.createElement("div",{style:{height:"100%",width:(LESSONS.length>0?Math.round(completedCount/LESSONS.length*100):0)+"%",backgroundColor:"#fff",borderRadius:3,transition:"width 0.5s ease"}})
@@ -9540,22 +9581,22 @@ function LearnScreen(props){
       // time, so without this a learner scrolls past everything they have
       // already finished to reach the one they are actually on.
       nextLesson?React.createElement("button",{onClick:function(){openLesson(nextLesson);},style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:"2px solid #0E7A40",borderRadius:16,padding:13,marginBottom:16,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 3px 14px rgba(14,122,64,0.18)"}},
-        React.createElement("div",{style:{fontSize:11,fontWeight:900,letterSpacing:1,color:"#0E7A40",textTransform:"uppercase"}},completedCount?"Continue where you left off":"Start here"),
+        React.createElement("div",{style:{fontSize:11,fontWeight:900,letterSpacing:1,color:"#0E7A40",textTransform:"uppercase"}},completedCount?TX("Continue where you left off","Continúa donde lo dejaste"):TX("Start here","Empieza aquí")),
         React.createElement("div",{style:{display:"flex",alignItems:"center",gap:11,marginTop:7}},
           React.createElement("div",{style:{width:46,height:46,borderRadius:13,backgroundColor:(nextLesson.pro&&!isPro)?"#FEF3C7":"#EDFAF3",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:23}},nextLesson.emoji),
           React.createElement("div",{style:{flex:1,minWidth:0}},
             React.createElement("div",{style:{display:"flex",alignItems:"center",gap:6}},
-              React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#8E8E93"}},"LESSON "+nextLesson.num),
+              React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#8E8E93"}},TX("LESSON ","LECCIÓN ")+nextLesson.num),
               (nextLesson.pro&&!isPro)&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#F59E0B",borderRadius:7,padding:"2px 7px",letterSpacing:0.4}},"PRO")
             ),
             React.createElement("p",{style:{margin:"1px 0 0",fontSize:16,fontWeight:900,color:"#1A1A1A",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}},nextLesson.title),
             React.createElement("p",{style:{margin:"1px 0 0",fontSize:12,color:"#8E8E93",fontWeight:600,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}},nextLesson.blurb)
           ),
-          React.createElement("span",{style:{backgroundColor:"#0E7A40",color:"#fff",borderRadius:11,padding:"9px 13px",fontSize:12.5,fontWeight:900,flexShrink:0,whiteSpace:"nowrap"}},(nextLesson.pro&&!isPro)?"Unlock →":completedCount?"Continue →":"Start →")
+          React.createElement("span",{style:{backgroundColor:"#0E7A40",color:"#fff",borderRadius:11,padding:"9px 13px",fontSize:12.5,fontWeight:900,flexShrink:0,whiteSpace:"nowrap"}},(nextLesson.pro&&!isPro)?TX("Unlock →","Desbloquear →"):completedCount?TX("Continue →","Continuar →"):TX("Start →","Empezar →"))
         )
       ):React.createElement("div",{style:{backgroundColor:"#EDFAF3",border:"2px solid #19A85A",borderRadius:16,padding:"16px 14px",marginBottom:16,textAlign:"center"}},
-        React.createElement("p",{style:{margin:0,fontSize:16,fontWeight:900,color:"#0E7A40"}},"🎉 Path complete"),
-        React.createElement("p",{style:{margin:"3px 0 0",fontSize:12.5,color:"#19A85A",fontWeight:600}},"You have finished every lesson. Keep the words alive with review.")
+        React.createElement("p",{style:{margin:0,fontSize:16,fontWeight:900,color:"#0E7A40"}},TX("🎉 Path complete","🎉 Camino completado")),
+        React.createElement("p",{style:{margin:"3px 0 0",fontSize:12.5,color:"#19A85A",fontWeight:600}},TX("You have finished every lesson. Keep the words alive with review.","Has terminado todas las lecciones. Mantén vivas las palabras con el repaso."))
       ),
       chapterStats.map(function(cs){
         return React.createElement(React.Fragment,{key:"chap"+cs.chapter.n},
@@ -9736,7 +9777,7 @@ function ProgressScreen(props){
       for(var i=0;i<hist.length;i++){
         if(hist[i].date===key){count++;if(typeof hist[i].acc==="number"){accSum+=hist[i].acc;accN++;}}
       }
-      days.push({label:["S","M","T","W","T","F","S"][dt.getDay()],count:count,acc:accN>0?Math.round(accSum/accN):null,isToday:k===0});
+      days.push({label:(LANG==="es"?["D","L","M","X","J","V","S"]:["S","M","T","W","T","F","S"])[dt.getDay()],count:count,acc:accN>0?Math.round(accSum/accN):null,isToday:k===0});
     }
     return days;
   },[hist]);
@@ -9760,10 +9801,10 @@ function ProgressScreen(props){
 
   // Build the share text (used for native share + clipboard fallback)
   function shareText(){
-    var lines=["I'm learning Basque (Euskara) with Ikasi & Go! 🇪🇺"];
-    if(streak>0)lines.push("🔥 "+streak+" day streak");
-    lines.push("📚 "+(srsStats.learned||0)+" words learned ("+pct+"%)");
-    if(storiesDone.length>0)lines.push("📖 "+storiesDone.length+" "+(storiesDone.length===1?"story":"stories")+" read");
+    var lines=[TX("I'm learning Basque (Euskara) with Ikasi & Go! 🇪🇺","¡Estoy aprendiendo euskera con Ikasi & Go! 🇪🇺")];
+    if(streak>0)lines.push(TX("🔥 "+streak+" day streak","🔥 Racha de "+streak+(streak===1?" día":" días")));
+    lines.push("📚 "+(srsStats.learned||0)+TX(" words learned ("," palabras aprendidas (")+pct+"%)");
+    if(storiesDone.length>0)lines.push(TX("📖 "+storiesDone.length+" "+(storiesDone.length===1?"story":"stories")+" read","📖 "+storiesDone.length+(storiesDone.length===1?" historia leída":" historias leídas")));
     lines.push("");
     lines.push("Ikasi eta ikasi! #Euskara #Basque");
     return lines.join("\n");
@@ -9789,12 +9830,12 @@ function ProgressScreen(props){
     x.font="900 64px Nunito, sans-serif";
     x.fillText("Ikasi & Go",W/2,290);
     x.fillStyle="#8E8E93";x.font="700 30px Nunito, sans-serif";
-    x.fillText("My Basque learning progress",W/2,345);
+    x.fillText(TX("My Basque learning progress","Mi progreso aprendiendo euskera"),W/2,345);
     // Big streak number
     x.fillStyle="#F97316";x.font="900 180px Nunito, sans-serif";
     x.fillText(String(streak),W/2,560);
     x.fillStyle="#1A1A1A";x.font="800 38px Nunito, sans-serif";
-    x.fillText(streak===1?"day streak 🔥":"day streak 🔥",W/2,620);
+    x.fillText(TX("day streak 🔥",streak===1?"día de racha 🔥":"días de racha 🔥"),W/2,620);
     // Divider
     x.strokeStyle="#EEE";x.lineWidth=2;x.beginPath();x.moveTo(200,680);x.lineTo(880,680);x.stroke();
     // Two stats row
@@ -9802,11 +9843,11 @@ function ProgressScreen(props){
     x.fillStyle="#19A85A";x.font="900 76px Nunito, sans-serif";
     x.fillText(String(srsStats.learned||0),330,800);
     x.fillStyle="#8E8E93";x.font="700 28px Nunito, sans-serif";
-    x.fillText("words learned",330,845);
+    x.fillText(TX("words learned","palabras aprendidas"),330,845);
     x.fillStyle="#9B5DE5";x.font="900 76px Nunito, sans-serif";
     x.fillText(String(longest),750,800);
     x.fillStyle="#8E8E93";x.font="700 28px Nunito, sans-serif";
-    x.fillText("longest streak",750,845);
+    x.fillText(TX("longest streak","racha más larga"),750,845);
     // Footer tagline
     x.fillStyle="#0E7A40";x.font="800 34px Nunito, sans-serif";
     x.fillText("Ikasi eta ikasi!",W/2,895);
@@ -9843,11 +9884,11 @@ function ProgressScreen(props){
   function copyText(txt){
     try{
       if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(txt).then(function(){setShareMsg("Copied to clipboard!");}).catch(function(){setShareMsg("Could not copy automatically.");});
+        navigator.clipboard.writeText(txt).then(function(){setShareMsg(TX("Copied to clipboard!","¡Copiado al portapapeles!"));}).catch(function(){setShareMsg(TX("Could not copy automatically.","No se ha podido copiar automáticamente."));});
         return;
       }
     }catch(e){}
-    setShareMsg("Could not copy automatically.");
+    setShareMsg(TX("Could not copy automatically.","No se ha podido copiar automáticamente."));
   }
 
   function downloadCard(){
@@ -9857,8 +9898,8 @@ function ProgressScreen(props){
       var a=document.createElement("a");
       a.href=url;a.download="ikasi-progress.png";
       document.body.appendChild(a);a.click();document.body.removeChild(a);
-      setShareMsg("Image saved!");
-    }catch(e){setShareMsg("Could not save image.");}
+      setShareMsg(TX("Image saved!","¡Imagen guardada!"));
+    }catch(e){setShareMsg(TX("Could not save image.","No se ha podido guardar la imagen."));}
   }
 
   // Share card preview overlay
@@ -9868,26 +9909,26 @@ function ProgressScreen(props){
       React.createElement("div",{style:{background:"linear-gradient(135deg,#0E7A40,#19A85A)",borderRadius:24,padding:"22px",marginBottom:14,boxShadow:"0 16px 50px rgba(0,0,0,0.4)"}},
         React.createElement("div",{style:{backgroundColor:"rgba(255,255,255,0.97)",borderRadius:18,padding:"24px 20px",textAlign:"center"}},
           React.createElement("p",{style:{margin:0,fontSize:24,fontWeight:900,color:"#0E7A40",letterSpacing:-0.5}},"Ikasi & Go"),
-          React.createElement("p",{style:{margin:"2px 0 16px",fontSize:12,fontWeight:700,color:"#8E8E93"}},"My Basque learning progress"),
+          React.createElement("p",{style:{margin:"2px 0 16px",fontSize:12,fontWeight:700,color:"#8E8E93"}},TX("My Basque learning progress","Mi progreso aprendiendo euskera")),
           React.createElement("p",{style:{margin:0,fontSize:64,fontWeight:900,color:"#F97316",letterSpacing:-2,lineHeight:1}},String(streak)),
-          React.createElement("p",{style:{margin:"2px 0 14px",fontSize:15,fontWeight:800,color:"#1A1A1A"}},"day streak \uD83D\uDD25"),
+          React.createElement("p",{style:{margin:"2px 0 14px",fontSize:15,fontWeight:800,color:"#1A1A1A"}},TX("day streak \uD83D\uDD25",streak===1?"día de racha \uD83D\uDD25":"días de racha \uD83D\uDD25")),
           React.createElement("div",{style:{height:1,backgroundColor:"#EEE",margin:"0 0 14px"}}),
           React.createElement("div",{style:{display:"flex",justifyContent:"space-around"}},
             React.createElement("div",null,
               React.createElement("p",{style:{margin:0,fontSize:26,fontWeight:900,color:"#19A85A",lineHeight:1}},String(srsStats.learned||0)),
-              React.createElement("p",{style:{margin:"2px 0 0",fontSize:11,fontWeight:700,color:"#8E8E93"}},"words learned")
+              React.createElement("p",{style:{margin:"2px 0 0",fontSize:11,fontWeight:700,color:"#8E8E93"}},TX("words learned","palabras aprendidas"))
             ),
             React.createElement("div",null,
               React.createElement("p",{style:{margin:0,fontSize:26,fontWeight:900,color:"#9B5DE5",lineHeight:1}},String(longest)),
-              React.createElement("p",{style:{margin:"2px 0 0",fontSize:11,fontWeight:700,color:"#8E8E93"}},"longest streak")
+              React.createElement("p",{style:{margin:"2px 0 0",fontSize:11,fontWeight:700,color:"#8E8E93"}},TX("longest streak","racha más larga"))
             )
           ),
           React.createElement("p",{style:{margin:"14px 0 0",fontSize:15,fontWeight:800,color:"#0E7A40"}},"Ikasi eta ikasi!")
         )
       ),
       // Action buttons
-      React.createElement("button",{onClick:doShare,style:{width:"100%",border:"none",borderRadius:16,padding:"15px",fontSize:16,fontWeight:900,cursor:"pointer",background:"#fff",color:"#0E7A40",fontFamily:"inherit",marginBottom:8}},"\uD83D\uDCE4 Share"),
-      React.createElement("button",{onClick:downloadCard,style:{width:"100%",border:"none",borderRadius:16,padding:"14px",fontSize:15,fontWeight:800,cursor:"pointer",background:"rgba(255,255,255,0.18)",color:"#fff",fontFamily:"inherit",marginBottom:shareMsg?10:0}},"\uD83D\uDCBE Save image"),
+      React.createElement("button",{onClick:doShare,style:{width:"100%",border:"none",borderRadius:16,padding:"15px",fontSize:16,fontWeight:900,cursor:"pointer",background:"#fff",color:"#0E7A40",fontFamily:"inherit",marginBottom:8}},TX("\uD83D\uDCE4 Share","\uD83D\uDCE4 Compartir")),
+      React.createElement("button",{onClick:downloadCard,style:{width:"100%",border:"none",borderRadius:16,padding:"14px",fontSize:15,fontWeight:800,cursor:"pointer",background:"rgba(255,255,255,0.18)",color:"#fff",fontFamily:"inherit",marginBottom:shareMsg?10:0}},TX("\uD83D\uDCBE Save image","\uD83D\uDCBE Guardar imagen")),
       shareMsg?React.createElement("p",{style:{margin:0,textAlign:"center",fontSize:13,fontWeight:700,color:"#fff"}},shareMsg):null
     )
   ):null;
@@ -9895,21 +9936,21 @@ function ProgressScreen(props){
   return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}},
     shareOverlay,
     React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:24,paddingLeft:18,paddingRight:18}},
-      React.createElement("button",{className:"hit44","aria-label":"Back",onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
-      React.createElement("h1",{style:{margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},"Progress"),
-      React.createElement("p",{style:{margin:"4px 0 0",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}},"Your words, levels, and week")
+      React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
+      React.createElement("h1",{style:{margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},TX("Progress","Progreso")),
+      React.createElement("p",{style:{margin:"4px 0 0",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}},TX("Your words, levels, and week","Tus palabras, tus niveles y tu semana"))
     ),
     React.createElement("div",{style:{padding:"18px 16px calc(40px + env(safe-area-inset-bottom,0px))"}},
       // Hero stat row
       React.createElement("div",{style:{display:"flex",gap:10,marginBottom:18}},
-        statCard("\uD83D\uDD25",String(streak),"day streak","#1A1A1A"),
-        statCard("\uD83C\uDFC6",String(longest),"best streak","#1A1A1A"),
-        statCard("\u2705",String(totalSessions),totalSessions===1?"session":"sessions","#1A1A1A")
+        statCard("\uD83D\uDD25",String(streak),TX("day streak",streak===1?"día de racha":"días de racha"),"#1A1A1A"),
+        statCard("\uD83C\uDFC6",String(longest),TX("best streak","mejor racha"),"#1A1A1A"),
+        statCard("\u2705",String(totalSessions),TX(totalSessions===1?"session":"sessions",totalSessions===1?"sesión":"sesiones"),"#1A1A1A")
       ),
 
       // Mastery overview with ring
       React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:20,padding:"20px",marginBottom:18,boxShadow:"0 1px 3px rgba(0,0,0,0.06)"}},
-        React.createElement("p",{style:{margin:"0 0 16px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},"Word Memory"),
+        React.createElement("p",{style:{margin:"0 0 16px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},TX("Word Memory","Memoria de palabras")),
         React.createElement("div",{style:{display:"flex",alignItems:"center",gap:20}},
           // SVG ring
           React.createElement("div",{style:{position:"relative",width:120,height:120,flexShrink:0}},
@@ -9919,17 +9960,17 @@ function ProgressScreen(props){
             ),
             React.createElement("div",{style:{position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center"}},
               React.createElement("p",{style:{margin:0,fontSize:28,fontWeight:900,color:"#1A1A1A",letterSpacing:-1,lineHeight:1}},pct+"%"),
-              React.createElement("p",{style:{margin:"2px 0 0",fontSize:11,fontWeight:700,color:"#8E8E93"}},"learned")
+              React.createElement("p",{style:{margin:"2px 0 0",fontSize:11,fontWeight:700,color:"#8E8E93"}},TX("learned","aprendidas"))
             )
           ),
           // Legend
           React.createElement("div",{style:{flex:1}},
             // Same names and order as the tiles in the home Word Memory card.
-            [["#D97706","Due",srsStats.due||0],["#19A85A","Mastered",srsStats.mastered||0],["#8E8E93","Learning",srsStats.learning||0],["#D1D1D6","New",srsStats.unseen||0]].map(function(row,i){
+            [["#D97706",TX("Due","Pendientes"),srsStats.due||0],["#19A85A",TX("Mastered","Dominadas"),srsStats.mastered||0],["#8E8E93",TX("Learning","Aprendiendo"),srsStats.learning||0],["#D1D1D6",TX("New","Nuevas"),srsStats.unseen||0]].map(function(row,i){
               return React.createElement("div",{key:i,style:{display:"flex",alignItems:"center",gap:8,marginBottom:i<3?9:0}},
                 React.createElement("div",{style:{width:11,height:11,borderRadius:3,backgroundColor:row[0],flexShrink:0}}),
                 React.createElement("span",{style:{flex:1,fontSize:13,color:"#555",fontWeight:600}},row[1]),
-                React.createElement("span",{style:{fontSize:14,fontWeight:900,color:"#1A1A1A"}},row[2].toLocaleString("en-US"))
+                React.createElement("span",{style:{fontSize:14,fontWeight:900,color:"#1A1A1A"}},numFmt(row[2]))
               );
             })
           )
@@ -9938,7 +9979,7 @@ function ProgressScreen(props){
 
       // Per-level breakdown
       React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:20,padding:"20px",marginBottom:18,boxShadow:"0 1px 3px rgba(0,0,0,0.06)"}},
-        React.createElement("p",{style:{margin:"0 0 16px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},"Progress by level"),
+        React.createElement("p",{style:{margin:"0 0 16px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},TX("Progress by level","Progreso por nivel")),
         ["A1","A2","B1","B2"].map(function(lvl,i){
           var lv=perLevel[lvl],p=lv.t>0?Math.round(lv.m/lv.t*100):0;
           return React.createElement("div",{key:lvl,style:{marginBottom:i<3?14:0}},
@@ -9947,7 +9988,7 @@ function ProgressScreen(props){
                 React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:LEVEL_C[lvl],padding:"2px 9px",borderRadius:10}},lvl),
                 React.createElement("span",{style:{fontSize:13,fontWeight:700,color:"#8E8E93"}},(CL[lvl]||{}).title||"")
               ),
-              React.createElement("span",{style:{fontSize:13,fontWeight:800,color:lv.t>0?"#1A1A1A":"#C7C7CC"}},lv.t>0?lv.m.toLocaleString("en-US")+" of "+lv.t.toLocaleString("en-US"):"Pro")
+              React.createElement("span",{style:{fontSize:13,fontWeight:800,color:lv.t>0?"#1A1A1A":"#C7C7CC"}},lv.t>0?numFmt(lv.m)+TX(" of "," de ")+numFmt(lv.t):"Pro")
             ),
             React.createElement("div",{style:{height:8,backgroundColor:"#F0F0F2",borderRadius:4,overflow:"hidden"}},
               React.createElement("div",{style:{height:"100%",width:p+"%",backgroundColor:LEVEL_C[lvl],borderRadius:4,transition:"width 0.6s ease"}})
@@ -9958,7 +9999,7 @@ function ProgressScreen(props){
 
       // Weekly activity
       React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:20,padding:"20px",marginBottom:18,boxShadow:"0 1px 3px rgba(0,0,0,0.06)"}},
-        React.createElement("p",{style:{margin:"0 0 16px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},"This week"),
+        React.createElement("p",{style:{margin:"0 0 16px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},TX("This week","Esta semana")),
         React.createElement("div",{style:{display:"flex",alignItems:"flex-end",justifyContent:"space-between",gap:6,height:90}},
           week.map(function(d,i){
             var h=d.count>0?Math.max(14,Math.round(d.count/maxCount*70)):4;
@@ -9976,14 +10017,14 @@ function ProgressScreen(props){
       React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:20,padding:"18px 20px",display:"flex",alignItems:"center",gap:14,boxShadow:"0 1px 3px rgba(0,0,0,0.06)"}},
         React.createElement("div",{style:{fontSize:30}},"\uD83D\uDCDA"),
         React.createElement("div",{style:{flex:1}},
-          React.createElement("p",{style:{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}},"Stories read"),
-          React.createElement("p",{style:{margin:"1px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600}},"Out of "+(_STORIES||[]).length+" stories")
+          React.createElement("p",{style:{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}},TX("Stories read","Historias leídas")),
+          React.createElement("p",{style:{margin:"1px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600}},TX("Out of "+(_STORIES||[]).length+" stories","De "+(_STORIES||[]).length+" historias"))
         ),
         React.createElement("span",{style:{fontSize:26,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}},String(storiesDone.length))
       ),
 
       // Share progress button
-      React.createElement("button",{onClick:function(){setShareMsg("");setShowShare(true);haptic("light");},style:{width:"100%",marginTop:18,border:"none",borderRadius:18,padding:"16px",fontSize:16,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,#0E7A40,#19A85A)",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 #0B5C30",letterSpacing:-0.2}},"\uD83D\uDCE4 Share my progress")
+      React.createElement("button",{onClick:function(){setShareMsg("");setShowShare(true);haptic("light");},style:{width:"100%",marginTop:18,border:"none",borderRadius:18,padding:"16px",fontSize:16,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,#0E7A40,#19A85A)",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 #0B5C30",letterSpacing:-0.2}},TX("\uD83D\uDCE4 Share my progress","\uD83D\uDCE4 Compartir mi progreso"))
     )
   );
 }
@@ -10010,7 +10051,24 @@ var SEED_STORIES=[
 // Stories arrive with the vocabulary payload, so they can be added without an
 // App Store release. SEED_STORIES is the copy bundled in the binary, used on a
 // first run with no network and whenever a remote payload fails validation.
-var _STORIES=SEED_STORIES;
+// Stories follow the same rule as the cards: Spanish, where a story has it,
+// goes into the fields the reader already shows.
+function locStories(arr){
+  if(LANG!=="es"||!Array.isArray(arr))return arr;
+  return arr.map(function(s){
+    if(!s||s._loc)return s;
+    var c={};for(var k in s)c[k]=s[k];c._loc=1;
+    if(s.titleEs)c.titleEn=s.titleEs;
+    if(Array.isArray(s.lines))c.lines=s.lines.map(function(ln){
+      var n={};for(var j in ln)n[j]=ln[j];
+      if(ln.trEs)n.tr=ln.trEs;
+      if(Array.isArray(ln.w))n.w=ln.w.map(function(p){return p&&p[2]?[p[0],p[2]]:p;});
+      return n;
+    });
+    return c;
+  });
+}
+var _STORIES=locStories(SEED_STORIES);
 
 // Decide whether a fetched payload's stories are safe to show. Remote content
 // is only ever allowed to ADD: it must still contain every bundled story, so a
@@ -10041,7 +10099,7 @@ function storiesOk(arr){
 // Story, Legend, or Dialogue. They used to carry their own colors, which
 // clashed with the level colors (a dialogue was A1 orange, a legend B1
 // purple); 1.10 shows the type as a grey tag and the reader in brand green.
-var STORY_CATS={story:{label:"Story",emoji:"📖"},folktale:{label:"Legend",emoji:"🏔️"},dialogue:{label:"Dialogue",emoji:"💬"}};
+var STORY_CATS={story:{label:TX("Story","Historia"),emoji:"📖"},folktale:{label:TX("Legend","Leyenda"),emoji:"🏔️"},dialogue:{label:TX("Dialogue","Diálogo"),emoji:"💬"}};
 var STORY_LEVEL_C={A1:"#F97316",A2:"#0891B2",B1:"#9B5DE5",B2:"#F72585"};
 
 function StoryScreen(props){
@@ -10082,9 +10140,9 @@ function StoryScreen(props){
     return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}},
       // Header
       React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:24,paddingLeft:18,paddingRight:18,position:"relative"}},
-        React.createElement("button",{className:"hit44","aria-label":"Back",onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
-        React.createElement("h1",{style:{margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},"Read"),
-        React.createElement("p",{style:{margin:"4px 0 0",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}},"Read short stories in Basque. Tap any word for its meaning.")
+        React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
+        React.createElement("h1",{style:{margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},TX("Read","Leer")),
+        React.createElement("p",{style:{margin:"4px 0 0",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}},TX("Read short stories in Basque. Tap any word for its meaning.","Lee historias cortas en euskera. Toca cualquier palabra para ver su significado."))
       ),
       // Story cards by level
       React.createElement("div",{style:{padding:"18px 16px calc(40px + env(safe-area-inset-bottom,0px))"}},
@@ -10111,7 +10169,7 @@ function StoryScreen(props){
                     React.createElement("p",{style:{margin:"1px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600}},st.titleEn),
                     React.createElement("div",{style:{display:"flex",alignItems:"center",gap:6,marginTop:5}},
                       React.createElement("span",{style:{fontSize:11,fontWeight:800,color:"#555",backgroundColor:"#F2F2F7",padding:"2px 8px",borderRadius:10}},cat.emoji+" "+cat.label),
-                      React.createElement("span",{style:{fontSize:11,color:"#8E8E93",fontWeight:600}},st.lines.length+" lines")
+                      React.createElement("span",{style:{fontSize:11,color:"#8E8E93",fontWeight:600}},st.lines.length+TX(" lines"," líneas"))
                     )
                   ),
                   locked?React.createElement("span",{style:{fontSize:16,flexShrink:0}},"\uD83D\uDD12"):React.createElement("span",{style:{fontSize:18,color:"#D1D1D6",flexShrink:0}},"\u2192")
@@ -10133,7 +10191,7 @@ function StoryScreen(props){
     // Reader header
     React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:20,paddingLeft:18,paddingRight:18}},
       React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:12}},
-        React.createElement("button",{className:"hit44","aria-label":"Back",onClick:function(){setSelStory(null);setTappedWord(null);window.scrollTo(0,0);},style:{background:"none",border:"none",width:44,height:44,margin:-5,padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
+        React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:function(){setSelStory(null);setTappedWord(null);window.scrollTo(0,0);},style:{background:"none",border:"none",width:44,height:44,margin:-5,padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
         React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"4px 11px",borderRadius:12}},st.level+" \u00B7 "+cat.label)
       ),
       React.createElement("div",{style:{display:"flex",alignItems:"center",gap:11}},
@@ -10149,7 +10207,7 @@ function StoryScreen(props){
       React.createElement("p",{style:{margin:"0 0 14px",fontSize:13,color:"#8E8E93",fontWeight:600,lineHeight:1.5,fontStyle:"italic"}},st.intro),
       // The whole row is the switch, not only the 28px track at its end.
       React.createElement("button",{role:"switch","aria-checked":showTr,onClick:function(){setShowTr(function(v){return !v;});haptic("light");},style:{width:"100%",display:"flex",alignItems:"center",justifyContent:"space-between",backgroundColor:"#F2F2F7",borderRadius:14,padding:"10px 14px",marginBottom:18,border:"none",cursor:"pointer",fontFamily:"inherit",textAlign:"left"}},
-        React.createElement("span",{style:{fontSize:13,fontWeight:700,color:"#1A1A1A"}},"\uD83D\uDCAC Show English translation"),
+        React.createElement("span",{style:{fontSize:13,fontWeight:700,color:"#1A1A1A"}},TX("\uD83D\uDCAC Show English translation","\uD83D\uDCAC Mostrar la traducción")),
         React.createElement("span",{"aria-hidden":true,style:{position:"relative",width:48,height:28,borderRadius:14,backgroundColor:showTr?"#19A85A":"#D1D1D6",transition:"background-color 0.2s",flexShrink:0}},
           React.createElement("span",{style:{position:"absolute",top:3,left:showTr?23:3,width:22,height:22,borderRadius:"50%",backgroundColor:"#fff",transition:"left 0.2s",boxShadow:"0 1px 3px rgba(0,0,0,0.2)"}})
         )
@@ -10171,7 +10229,7 @@ function StoryScreen(props){
     // Finish button
     React.createElement("div",{style:{padding:"20px 18px calc(40px + env(safe-area-inset-bottom,0px))"}},
       React.createElement("button",{onClick:function(){markDone(st.id);sfx("complete");haptic("success");setSelStory(null);setTappedWord(null);window.scrollTo(0,0);},style:{width:"100%",border:"none",borderRadius:18,padding:"16px",fontSize:16,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,#0E7A40,#19A85A)",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 #093D24",letterSpacing:-0.2}},
-        (doneStories.indexOf(st.id)!==-1?"Back to stories":"Mark as read")+" \u2192"
+        (doneStories.indexOf(st.id)!==-1?TX("Back to stories","Volver a las historias"):TX("Mark as read","Marcar como leída"))+" \u2192"
       )
     )
   );
