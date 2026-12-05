@@ -35,7 +35,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const { readLessons, readChapters } = require("./lessons");
+const { readLessons, readChapters, readLessonsEs, lessonHash } = require("./lessons");
 
 const ROOT = path.resolve(__dirname, "..");
 const APP = path.join(ROOT, "src/App.jsx");
@@ -63,10 +63,11 @@ const vocabData = JSON.parse(fs.readFileSync(VOCAB, "utf8"));
 const vocab = vocabData.vocabulary;
 const byId = new Map(vocab.map(w => [w.id, w]));
 
-let lessons, chapters;
+let lessons, chapters, spanish;
 try {
   lessons = readLessons(APP);
   chapters = readChapters(APP);
+  spanish = readLessonsEs(APP);
 } catch (e) {
   console.error("check-lessons: " + e.message);
   process.exit(1);
@@ -395,6 +396,100 @@ console.log("\ncheck-lessons: house style");
   }
   if (style.length) fail("not US English, or uses an em dash", "\n      " + style.join("\n      "));
   else ok("US spelling throughout, no em dashes");
+}
+
+/* ------------------------------------------------------------------- Spanish */
+
+// The Spanish lessons are a second copy of every lesson, kept beside the
+// English one, and a second copy drifts. Nothing in the app would notice a
+// Spanish tip with a row missing, a Basque word retyped with a slip in it, or
+// an English lesson rewritten while its Spanish still says the old thing. The
+// app would just show it. So the Spanish has to match the English row for row
+// and Basque cell for Basque cell, and it carries a fingerprint of the English
+// it was written from.
+console.log("\ncheck-lessons: Spanish");
+if (!spanish) {
+  warn("the app has no Spanish lessons");
+} else {
+  const probs = [];
+  const texts = [];                      // [where, Spanish text, English text]
+  const ids = new Set(lessons.map(l => l.id));
+  for (const id of Object.keys(spanish.lessons)) {
+    if (!ids.has(id)) probs.push(id + ": Spanish for a lesson that does not exist");
+  }
+  for (const l of lessons) {
+    const e = spanish.lessons[l.id];
+    if (!e) { probs.push(l.id + ": no Spanish"); continue; }
+    const want = lessonHash(l);
+    if (e.h !== want) {
+      probs.push(l.id + ": the English changed after the Spanish was written. " +
+                 "Bring the Spanish up to date, then set h to \"" + want + "\"");
+    }
+    for (const [k, en] of [["title", l.title], ["blurb", l.blurb], ["intro", l.intro], ["gtitle", l.gtitle]]) {
+      if (typeof e[k] !== "string" || !e[k].trim()) probs.push(l.id + ": Spanish " + k + " is empty");
+      else texts.push([l.id + " " + k, e[k], en]);
+    }
+    const en = l.tip || [], es = Array.isArray(e.tip) ? e.tip : [];
+    if (es.length !== en.length) {
+      probs.push(l.id + ": the Spanish tip has " + es.length + " rows and the English has " + en.length);
+      continue;
+    }
+    en.forEach((p, i) => {
+      const q = es[i], at = l.id + " tip row " + (i + 1);
+      const same = (a, b, what) => { if (a !== b) probs.push(at + ": the Basque " + what + " differs (" + a + " / " + b + ")"); };
+      const text = (a, b, what) => {
+        if (!a && !b) return;
+        if (!a !== !b || typeof b !== "string") probs.push(at + ": " + what + " is present in one language only");
+        else texts.push([at + " " + what, b, a]);
+      };
+      if (!Array.isArray(q) || q[0] !== p[0]) { probs.push(at + ": is " + (q && q[0]) + " in Spanish and " + p[0] + " in English"); return; }
+      if (q.length !== p.length) { probs.push(at + ": has a different number of parts"); return; }
+      if (p[0] === "note" || p[0] === "warn") text(p[1], q[1], "text");
+      else if (p[0] === "say") { same(p[1], q[1], "sentence"); text(p[2], q[2], "meaning"); text(p[3], q[3], "note"); }
+      else if (p[0] === "pair") {
+        for (const j of [1, 2]) { same(p[j][0], q[j][0], "word"); text(p[j][1], q[j][1], "gloss"); }
+      } else if (p[0] === "build") {
+        if (p[1].length !== q[1].length) { probs.push(at + ": has a different number of pieces"); return; }
+        p[1].forEach((c, j) => { same(c[0], q[1][j][0], "piece"); text(c[1], q[1][j][1], "gloss"); });
+        same(p[2], q[2], "word"); text(p[3], q[3], "meaning");
+      } else if (p[0] === "forms") {
+        if (p[1].length !== q[1].length) { probs.push(at + ": has a different number of lines"); return; }
+        p[1].forEach((r, j) => {
+          const t = q[1][j];
+          if (!Array.isArray(t) || t.length !== r.length) { probs.push(at + ": line " + (j + 1) + " has a different number of cells"); return; }
+          // The Basque form is the middle cell of three and the first of two.
+          const b = r.length === 3 ? 1 : 0;
+          same(r[b], t[b], "form");
+          r.forEach((cell, k) => { if (k !== b && t[k] !== cell) text(cell, t[k], "cell"); });
+        });
+      }
+    });
+  }
+  const names = new Set(chapters.map(c => c.name));
+  for (const c of chapters) {
+    const n = spanish.chapters[c.name];
+    if (typeof n !== "string" || !n.trim()) probs.push("chapter \"" + c.name + "\": no Spanish name");
+    else texts.push(["chapter " + c.n, n, c.name]);
+  }
+  for (const k of Object.keys(spanish.chapters)) {
+    if (!names.has(k)) probs.push("chapter \"" + k + "\": a Spanish name for a chapter that does not exist");
+  }
+  if (probs.length) fail("the Spanish lessons do not match the English", "\n      " + probs.join("\n      "));
+  else ok("every lesson and chapter has Spanish with the same rows and the same Basque", lessons.length + " lessons, " + chapters.length + " chapters");
+
+  // House style for the Spanish. No em dashes, as in the English, and no
+  // colons or semicolons (a colon between digits, as in a time, is fine).
+  // A whole sentence left identical to the English was never translated. (A
+  // title can be all Basque, and then it is the same in both.)
+  const style = [];
+  for (const [where, es, en] of texts) {
+    if (/[—–]/.test(es)) style.push(where + ": dash");
+    if (/;/.test(es) || /:(?!\d)/.test(es)) style.push(where + ": colon or semicolon");
+    if (/\s=\s/.test(es)) style.push(where + ": equals sign");
+    if (es === en && /\.$/.test(en) && en.split(" ").length > 4) style.push(where + ": identical to the English");
+  }
+  if (style.length) fail("Spanish lesson text breaks the house style", "\n      " + style.join("\n      "));
+  else ok("Spanish lesson text has no dashes, colons, or untranslated lines");
 }
 
 /* -------------------------------------------- runs the curriculum should cover */

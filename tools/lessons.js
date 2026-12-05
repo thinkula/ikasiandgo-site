@@ -69,7 +69,7 @@ function readLessons(appPath) {
     // The typed tip, when a lesson has one. It is flattened to sentences of
     // the form "x is y" so the prose gates read it the same way they read
     // the paragraph, and a word glossed in a row counts as glossed.
-    let tipText = "";
+    let tipText = "", tipRaw = null;
     const tAt = chunk.indexOf("\n    tip:[");
     if (tAt !== -1) {
       const from = tAt + "\n    tip:[".length;
@@ -88,6 +88,7 @@ function readLessons(appPath) {
         else throw new Error("the tip of lesson " + id[1] + " has an unknown piece: " + p[0]);
       }
       tipText = out.filter(Boolean).join(" ");
+      tipRaw = tip;
     }
     lessons.push({
       id: id[1],
@@ -100,6 +101,7 @@ function readLessons(appPath) {
       gtitle: g ? unescape(g[1]) : "",
       gbody: g ? unescape(g[2]) : "",
       tipText: tipText,
+      tip: tipRaw,
       wordIds: (w[1].match(/"([^"]+)"/g) || []).map(s => s.slice(1, -1)),
     });
   }
@@ -121,4 +123,34 @@ function readChapters(appPath) {
   return out;
 }
 
-module.exports = { readLessons, readChapters, unescape };
+// The Spanish for the lessons and the chapter names, which sit after the
+// LESSONS array as two JSON objects so they can be read here without a
+// JavaScript parser. Returns null when the app has no Spanish block at all.
+function readLessonsEs(appPath) {
+  const src = fs.readFileSync(appPath, "utf8");
+  const grab = (name, close) => {
+    const open = new RegExp("\\n(?:var|const)\\s+" + name + "\\s*=\\s*").exec(src);
+    if (!open) return null;
+    const from = open.index + open[0].length;
+    const end = src.indexOf("\n" + close + ";", from);
+    if (end === -1) throw new Error("could not find the end of " + name + " in src/App.jsx");
+    try { return JSON.parse(src.slice(from, end + 1 + close.length)); }
+    catch (e) { throw new Error(name + " is not valid JSON: " + e.message); }
+  };
+  const lessons = grab("LESSON_ES", "}");
+  const chapters = grab("CHAPTER_ES", "}");
+  if (!lessons && !chapters) return null;
+  if (!lessons || !chapters) throw new Error("LESSON_ES and CHAPTER_ES must both be present");
+  return { lessons, chapters };
+}
+
+// A short fingerprint of the English a Spanish lesson was written from. It is
+// stored beside the Spanish, so editing the English of a lesson fails the gate
+// until someone has looked at the Spanish again.
+function lessonHash(l) {
+  return require("crypto").createHash("sha1")
+    .update(JSON.stringify([l.title, l.blurb, l.intro, l.gtitle, l.tip]))
+    .digest("hex").slice(0, 8);
+}
+
+module.exports = { readLessons, readChapters, readLessonsEs, lessonHash, unescape };
