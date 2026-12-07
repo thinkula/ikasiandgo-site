@@ -9263,7 +9263,7 @@ var LESSON_ES={
  "blurb":"Los pronombres y por qué el euskera los omite tan a menudo.",
  "intro":"Estos son los pronombres. Ni es yo, zu es tú, gu es nosotros, zuek es vosotros, hura es él o ella y haiek es ellos. El euskera casi siempre los omite, igual que el español, porque el verbo ya indica quién actúa. Se usan para dar énfasis o marcar un contraste.",
  "gtitle":"Ni, zu, hi y hura",
- "tip":[["forms",[["ni","yo"],["zu","tú"],["hi","tú, de mucha confianza"],["gu","nosotros"],["zuek","vosotros"],["hura","él, ella"],["haiek","ellos"]]],["say","Ni naiz.","Soy yo, no otra persona.","Naiz ya significa soy por sí solo, así que añadir ni recalca el yo."],["note","Zu era en origen el plural, igual que el vos del español, que también empezó como plural. Pasó a ser el singular de todos los días, así que el euskera creó un plural nuevo, zuek."],["warn","Hi es el tú de mucha confianza, que se usa entre amigos íntimos y hermanos en algunas zonas y familias. Con cualquier otra persona puede sonar demasiado personal o incluso grosero, así que quédate con zu."],["note","Hura también es aquel de allí, porque el euskera no tiene un pronombre de tercera persona aparte. Haiek es su plural."]]
+ "tip":[["forms",[["ni","yo"],["zu","tú"],["hi","tú, de mucha confianza"],["gu","nosotros"],["zuek","vosotros"],["hura","él, ella"],["haiek","ellos"]]],["say","Ni naiz.","Soy yo, no otra persona.","Naiz ya significa soy por sí solo, así que, si añades ni, recalcas el yo."],["note","Zu era en origen el plural, igual que el vos del español, que también empezó como plural. Pasó a ser el singular de todos los días, así que el euskera creó un plural nuevo, zuek."],["warn","Hi es el tú de mucha confianza, que se usa entre amigos íntimos y hermanos en algunas zonas y familias. Con cualquier otra persona puede sonar demasiado personal o incluso grosero, así que quédate con zu."],["note","Hura también es aquel de allí, porque el euskera no tiene un pronombre de tercera persona aparte. Haiek es su plural."]]
 },
 "l75_izan":{
  "h":"c32d9498",
@@ -9279,21 +9279,21 @@ var LESSON_ES={
  "blurb":"Dónde, aquí y allí, y la pregunta non dago.",
  "intro":"Estas son cinco palabras para decir dónde está algo. Non es dónde, hemen es aquí, hor es ahí, cerca de ti, han es allí, lejos de los dos, y non dago pregunta dónde está algo.",
  "gtitle":"Dónde, aquí y allí",
- "tip":[["say","Non dago Ane?","¿Dónde está Ane?","Non pregunta dónde está algo."],["forms",[["hemen","aquí, junto a mí"],["hor","ahí, junto a ti"],["han","allí, lejos de los dos"]]],["say","Ane hemen dago.","Ane está aquí.","La respuesta mantiene el mismo dago."],["say","Hor dago.","Está ahí, cerca de ti."],["note","Nora pregunta adónde."]]
+ "tip":[["say","Non dago Ane?","¿Dónde está Ane?","Non pregunta dónde está algo."],["forms",[["hemen","aquí, cerca de mí"],["hor","ahí, cerca de ti"],["han","allí, lejos de los dos"]]],["say","Ane hemen dago.","Ane está aquí.","La respuesta mantiene el mismo dago."],["say","Hor dago.","Está ahí, cerca de ti."],["note","Nora pregunta adónde."]]
 },
 "l76_egon":{
  "h":"69108800",
  "title":"Dónde estás y cómo estás",
  "blurb":"Egon, el verbo estar, para decir dónde y cómo estás.",
- "intro":"El español dice estoy cansado y soy profesor con dos verbos distintos, y el euskera también. Izan es para lo que eres. Este es el otro verbo, egon, para dónde está algo y cómo está alguien.",
+ "intro":"El español dice estoy cansado y soy profesor con dos verbos distintos, y el euskera también. Izan es para lo que eres. Este es el otro verbo, egon, para decir dónde está algo y cómo está alguien.",
  "gtitle":"Dos verbos, una línea divisoria",
- "tip":[["note","Egon es estar, para dónde está algo y cómo está alguien. Un lugar siempre lleva egon, incluso uno que nunca cambia, como en Bilbo Bizkaian dago, \"Bilbao está en Bizkaia\"."],["forms",[["ni","nago","estoy"],["zu","zaude","estás"],["hura","dago","está"],["gu","gaude","estamos"],["zuek","zaudete","estáis"],["haiek","daude","están"]]],["say","Nongoa zara?","¿De dónde eres?","De dónde eres forma parte de quién eres, así que lleva izan."],["say","Non zaude?","¿Dónde estás?","Dónde estás lleva egon."],["note","Ya has usado dago, en non dago. Egon también significa quedarse."]]
+ "tip":[["note","Egon es estar, para decir dónde está algo y cómo está alguien. Un lugar siempre lleva egon, incluso uno que nunca cambia, como en Bilbo Bizkaian dago, \"Bilbao está en Bizkaia\"."],["forms",[["ni","nago","estoy"],["zu","zaude","estás"],["hura","dago","está"],["gu","gaude","estamos"],["zuek","zaudete","estáis"],["haiek","daude","están"]]],["say","Nongoa zara?","¿De dónde eres?","De dónde eres forma parte de quién eres, así que lleva izan."],["say","Non zaude?","¿Dónde estás?","Dónde estás lleva egon."],["note","Ya has usado dago, en non dago. Egon también significa quedarse."]]
 },
 "l03_pointing":{
  "h":"e6e3a1eb",
  "title":"Este, ese, y, pero",
  "blurb":"Señalar en tres pasos y las palabras pequeñas que unen una frase.",
- "intro":"El euskera señala en tres pasos, igual que el español, cerca de mí, cerca de ti y lejos de los dos. Esta lección trae también las pequeñas palabras de unión y, o y pero.",
+ "intro":"El euskera señala en tres pasos, igual que el español, cerca de mí, cerca de ti y lejos de los dos. Esta lección trae también las palabras pequeñas de unión y, o y pero.",
  "gtitle":"Tres pasos y dos maneras de decir o",
  "tip":[["forms",[["hau","este, cerca de mí"],["hori","ese, cerca de ti"],["hura","aquel, lejos de los dos"]]],["note","Son los mismos tres pasos que hemen, aquí, hor, ahí, y han, allí."],["say","etxe hau","esta casa","La palabra que señala va detrás de su sustantivo."],["say","lagun hauek","estos amigos","También lleva el plural, así que el sustantivo queda sin terminación."],["pair",["edo","el o de todos los días"],["ala","ofrece una elección real en una pregunta"]],["say","Kafea ala tea?","¿Café o té?","Ala espera que elijas uno."],["note","Eta significa y. Baina significa pero."]]
 },
@@ -9319,7 +9319,7 @@ var LESSON_ES={
  "blurb":"Las personas más cercanas a ti.",
  "intro":"La gente de casa. Madre, padre, abuela, abuelo, un hermano, una hermana, un hijo, una hija y un niño. Una de las palabras cambia según de quién sea la hermana. Ahizpa es la hermana de una mujer. La hermana de un hombre es arreba, que llega más adelante.",
  "gtitle":"El artículo al final",
- "tip":[["note","El euskera no tiene una palabra aparte para el o la. Añade -a al final del sustantivo."],["pair",["seme","hijo"],["semea","el hijo"]],["note","En una frase como hura haurra da, \"Es una niña\", el euskera mantiene la -a donde el español dice un o una."],["note","Ama y aita ya terminan en -a, así que se ven igual de las dos maneras."],["build",[["ama","madre"],["ona","buena"]],"amona","abuela"],["build",[["aita","padre"],["ona","bueno"]],"aitona","abuelo"]]
+ "tip":[["note","El euskera no tiene una palabra aparte para el o la. Añade -a al final del sustantivo."],["pair",["seme","hijo"],["semea","el hijo"]],["note","En una frase como hura haurra da, \"Es una niña\", el euskera mantiene la -a donde el español dice un o una."],["note","Ama y aita ya terminan en -a, así que quedan igual de las dos maneras."],["build",[["ama","madre"],["ona","buena"]],"amona","abuela"],["build",[["aita","padre"],["ona","bueno"]],"aitona","abuelo"]]
 },
 "l89_plural":{
  "h":"e8b9c38c",
@@ -9327,7 +9327,7 @@ var LESSON_ES={
  "blurb":"La terminación de plural -ak y los verbos que la acompañan.",
  "intro":"Una sola terminación hace el plural. Semea es el hijo y semeak es los hijos. Ya conoces cinco palabras en plural, hauek, horiek, haiek, dira y daude. Esta lección las pone a trabajar.",
  "gtitle":"La -a se convierte en -ak",
- "tip":[["build",[["seme","hijo"],["-ak","los o las, para más de uno"]],"semeak","los hijos"],["pair",["haurra","el niño"],["haurrak","los niños"]],["note","Una palabra que ya termina en -a solo añade la k, así que alaba da alabak."],["forms",[["uno","da","pasa a ser dira"],["uno, en un lugar","dago","pasa a ser daude"]]],["say","Haurrak hemen daude.","Los niños están aquí."],["say","Haiek anaiak dira.","Ellos son hermanos."],["note","Detrás de un número el sustantivo va sin terminación, como en bi seme, dos hijos. Con -ak se refiere a unos en concreto, así que bi semeak es los dos hijos."]]
+ "tip":[["build",[["seme","hijo"],["-ak","los o las, para más de uno"]],"semeak","los hijos"],["pair",["haurra","el niño"],["haurrak","los niños"]],["note","Una palabra que ya termina en -a solo añade la k, así que alaba pasa a ser alabak."],["forms",[["uno","da","pasa a ser dira"],["uno, en un lugar","dago","pasa a ser daude"]]],["say","Haurrak hemen daude.","Los niños están aquí."],["say","Haiek anaiak dira.","Ellos son hermanos."],["note","Detrás de un número el sustantivo va sin terminación, como en bi seme, dos hijos. Con -ak se refiere a unos en concreto, así que bi semeak es los dos hijos."]]
 },
 "l86_mine":{
  "h":"aaa2e65d",
@@ -9335,7 +9335,7 @@ var LESSON_ES={
  "blurb":"Mi, tu, nuestro y la palabra para nombre.",
  "intro":"Estas son las palabras para decir de quién es algo. Nire es mi, zure es tu, gure es nuestro y bere es su, de él o de ella. Con ellas llega izena, nombre, para que puedas decir quién eres.",
  "gtitle":"Van delante",
- "tip":[["note","Nire, zure, gure y bere van delante del sustantivo y no cambian en plural."],["pair",["nire ama","mi madre"],["nire lagunak","mis amigos"]],["note","Añade la -a y nire se convierte en nirea, el mío."],["note","Bere es su, de él o de ella, porque el euskera no distingue entre él y ella."],["note","En euskera estándar bere significa su propio, y remite a la persona de la que habla la frase. Para lo que es de otra persona, la palabra estándar es haren, aunque en Gipuzkoa y Bizkaia mucha gente dice bere para las dos cosas."],["say","Nire izena Ane da.","Mi nombre es Ane."],["note","Aita Gurea, el padrenuestro, lleva gure dentro."]]
+ "tip":[["note","Nire, zure, gure y bere van delante del sustantivo y no cambian en plural."],["pair",["nire ama","mi madre"],["nire lagunak","mis amigos"]],["note","Añade la -a y nire se convierte en nirea, el mío."],["note","Bere es su, tanto de él como de ella. El euskera no distingue entre él y ella."],["note","En euskera estándar bere significa su propio, y remite a la persona de la que habla la frase. Para lo que es de otra persona, la palabra estándar es haren, aunque en Gipuzkoa y Bizkaia mucha gente dice bere para las dos cosas."],["say","Nire izena Ane da.","Mi nombre es Ane."],["note","Aita Gurea, el padrenuestro, lleva gure dentro."]]
 },
 "l4_colors":{
  "h":"571845aa",
@@ -9343,7 +9343,7 @@ var LESSON_ES={
  "blurb":"Nueve colores y la palabra para color.",
  "intro":"Nueve colores y la propia palabra color. La bandera vasca, la ikurrina, es roja, verde y blanca, y los tres colores están aquí, gorria, berdea y zuria.",
  "gtitle":"Dónde va la -a",
- "tip":[["say","etxe gorria","la casa roja","El color va detrás de lo que describe, igual que en español."],["note","La -a se ha movido. Etxea pierde su artículo y lo lleva gorria, porque el artículo va al final de todo el grupo."],["warn","Cuidado con horia, amarillo, al lado de hori, ese."],["pair",["liburu horia","el libro amarillo"],["liburu hori","ese libro"]]]
+ "tip":[["say","etxe gorria","la casa roja","El color va detrás de lo que describe, igual que en español."],["note","La -a se ha movido. Etxea pierde su artículo y lo lleva gorria, porque el artículo va al final de todo el grupo."],["warn","No confundas horia, amarillo, con hori, ese."],["pair",["liburu horia","el libro amarillo"],["liburu hori","ese libro"]]]
 },
 "l5_food":{
  "h":"a702b6d3",
@@ -9357,9 +9357,9 @@ var LESSON_ES={
  "h":"1147e1fc",
  "title":"Días y semanas",
  "blurb":"Hoy, mañana, ayer y la palabra para cuándo.",
- "intro":"Empieza por tres. Gaur es hoy, bihar es mañana y atzo es ayer. A su alrededor están ahora, luego, día, noche, la semana, el fin de semana y noiz, la palabra para cuándo.",
+ "intro":"Empieza por tres. Gaur es hoy, bihar es mañana y atzo es ayer. A su alrededor están las palabras para ahora, luego, día, noche, semana y fin de semana, además de noiz, la palabra para cuándo.",
  "gtitle":"La semana y cada cuánto",
- "tip":[["build",[["aste","semana"],["buru","cabeza, y también final"]],"asteburua","el fin de semana"],["note","Se forma igual que el español fin de semana."],["note","Añade -ero para decir cada cuánto."],["pair",["egunero","todos los días"],["astero","todas las semanas"]],["note","Detrás de una e final las dos e se funden, así que aste da astero."],["warn","No confundas bihar, mañana, con behar, necesitar. Solo las separa una vocal."]]
+ "tip":[["build",[["aste","semana"],["buru","cabeza, y también fin"]],"asteburua","el fin de semana"],["note","Se forma igual que el español fin de semana."],["note","Añade -ero para decir cada cuánto."],["pair",["egunero","todos los días"],["astero","todas las semanas"]],["note","Detrás de una e final las dos e se funden, así que aste pasa a ser astero."],["warn","No confundas bihar, mañana, con behar, necesitar. Solo las separa una vocal."]]
 },
 "l7_travel":{
  "h":"9ff7d0c8",
@@ -9373,7 +9373,7 @@ var LESSON_ES={
  "h":"c60476f8",
  "title":"Voy, vas, va",
  "blurb":"Voy, vas y adónde.",
- "intro":"Joan es ir. Estas son cuatro de sus formas. Noa es voy, zoaz es vas, doa es va y goaz es vamos. Sirven para ir ahora. Para una costumbre, como voy todos los domingos, el euskera usa otra forma que verás más adelante.",
+ "intro":"Joan es ir. Estas son cuatro de sus formas. Noa es voy, zoaz es vas, doa es va y goaz es vamos. Se usan para decir que vas ahora mismo. Para una costumbre, como voy todos los domingos, el euskera usa otra forma que verás más adelante.",
  "gtitle":"La persona va dentro del verbo",
  "tip":[["note","Joan, ir, lleva la persona dentro, igual que naiz y nago."],["forms",[["ni","noa","voy"],["zu","zoaz","vas"],["hura","doa","va"],["gu","goaz","vamos"]]],["say","Etxera noa.","Voy a casa.","El lugar al que vas lleva -ra al final."],["say","Jatetxera goaz.","Vamos al restaurante."],["say","Nora zoaz?","¿Adónde vas?"]]
 },
@@ -9383,15 +9383,15 @@ var LESSON_ES={
  "blurb":"Tres terminaciones para a, de y en.",
  "intro":"Desde non dago sabes preguntar dónde está algo. Estas son las otras dos preguntas, adónde va y de dónde viene. En euskera las tres son terminaciones y no palabras aparte.",
  "gtitle":"La dirección va al final",
- "tip":[["note","El español pone la palabra pequeña delante, como en a casa, de casa y en casa. El euskera la pone al final."],["forms",[["-ra","etxera","a casa"],["-tik","etxetik","de casa"],["-an","etxean","en casa"]]],["note","Las palabras para preguntar llevan las mismas terminaciones."],["forms",[["non","dónde"],["nora","adónde"],["nondik","de dónde"]]],["note","Detrás de n, -tik se escribe -dik, como en nondik y hemendik."],["note","Hemen tiene una irregularidad. De aquí es hemendik, pero hacia aquí es hona, no hemenera."],["note","Los nombres de lugar llevan las terminaciones directamente, como en Bilbon, Bilbora y Bilbotik. Detrás de consonante, en es -en y a suele ser -era, como en Gasteizen y Gasteizera, mientras que de sigue siendo -tik, como en Gasteiztik."]]
+ "tip":[["note","El español pone la palabra pequeña delante, como en a casa, de casa y en casa. El euskera la pone al final."],["forms",[["-ra","etxera","a casa"],["-tik","etxetik","de casa"],["-an","etxean","en casa"]]],["note","Las palabras para preguntar llevan las mismas terminaciones."],["forms",[["non","dónde"],["nora","adónde"],["nondik","de dónde"]]],["note","Detrás de n, -tik se escribe -dik, como en nondik y hemendik."],["note","Hemen tiene una irregularidad. De aquí es hemendik, pero hacia aquí es hona, no hemenera."],["note","Los nombres de lugar llevan las terminaciones directamente, como en Bilbon, Bilbora y Bilbotik. Detrás de consonante, la terminación para en es -en y la terminación para a suele ser -era, como en Gasteizen y Gasteizera, mientras que para de sigue siendo -tik, como en Gasteiztik."]]
 },
 "l77_ergative":{
  "h":"929a59be",
  "title":"Quién lo hizo",
  "blurb":"La -k que marca a quien hace algo.",
- "intro":"Hasta ahora ni siempre ha sido ni. El español cambia el pronombre cuando la acción recae sobre ti, y yo pasa a ser me. El euskera también cambia el pronombre, pero marca a quien hace algo.",
+ "intro":"Hasta ahora el pronombre para yo siempre ha sido ni. El español cambia el pronombre cuando la acción recae sobre ti, y yo pasa a ser me. El euskera también cambia el pronombre, pero marca a quien hace algo.",
  "gtitle":"Quien lo hace lleva una -k",
- "tip":[["note","Cuando alguien le hace algo a algo, quien lo hace lleva una -k."],["forms",[["ni","pasa a ser nik"],["zu","pasa a ser zuk"],["gu","pasa a ser guk"],["hura","pasa a ser hark"],["hi","pasa a ser hik"]]],["note","Zuek y haiek se quedan como están."],["note","Los nombres también la llevan, como en Anek ogia jan du. Detrás de consonante es -ek, como en Mikelek."],["note","Con izan y egon nada recibe la acción, así que el pronombre va sin -k."],["pair",["ni naiz","yo soy"],["nik ogia jan dut","yo he comido el pan"]],["note","Ni etxera noa también mantiene ni sin -k, porque ir no le hace nada a nada."],["note","Dut es el verbo que acompaña a nik."],["note","El español marca a quien recibe la acción, y por eso yo pasa a ser me. El euskera marca a quien la hace y deja como está a quien la recibe, así que ogia es el mismo ogia que aprendiste con la comida."]]
+ "tip":[["note","Cuando alguien le hace algo a algo, quien lo hace lleva una -k."],["forms",[["ni","pasa a ser nik"],["zu","pasa a ser zuk"],["gu","pasa a ser guk"],["hura","pasa a ser hark"],["hi","pasa a ser hik"]]],["note","Zuek y haiek se quedan como están."],["note","Los nombres también la llevan, como en Anek ogia jan du. Detrás de consonante es -ek, como en Mikelek."],["note","Con izan y egon nada recibe la acción, así que el pronombre va sin -k."],["pair",["ni naiz","yo soy"],["nik ogia jan dut","yo he comido el pan"]],["note","Ni etxera noa también mantiene el pronombre sin -k, porque ir no le hace nada a nada."],["note","Dut es el verbo que acompaña a nik."],["note","El español marca a quien recibe la acción, y por eso yo pasa a ser me. El euskera marca a quien la hace y deja como está a quien la recibe, así que ogia es el mismo ogia que aprendiste con la comida."]]
 },
 "l78_ukan":{
  "h":"b942d93c",
@@ -9407,7 +9407,7 @@ var LESSON_ES={
  "blurb":"Lo quiero, me gusta y cómo se construye cada uno.",
  "intro":"Nahi dut es quiero y gustatzen zait es me gusta. Atsegin dut es otra manera de decir me gusta, y se construye con dut, como nahi dut.",
  "gtitle":"Querer lleva dut, gustar no",
- "tip":[["say","Kafe bat nahi dut.","Quiero un café.","Nahi dut es nahi, querer, más el dut que ya conoces. Para tú es nahi duzu."],["say","Kafea gustatzen zait.","Me gusta el café.","Gustatzen zait funciona al revés, igual que el español me gusta. Lo que te gusta es el sujeto."],["note","Por eso nunca es nik. Si añades un pronombre, es niri, a mí, como en niri kafea gustatzen zait."],["note","Para tú es gustatzen zaizu. Gustatzen zaizu? pregunta \"¿Te gusta?\"."],["say","Sagarrak gustatzen zaizkit.","Me gustan las manzanas.","Para más de una cosa el verbo pasa a ser zaizkit."],["note","Atsegin dut dice lo mismo con dut."]]
+ "tip":[["say","Kafe bat nahi dut.","Quiero un café.","Nahi dut es nahi, querer, más el dut que ya conoces. Quieres es nahi duzu."],["say","Kafea gustatzen zait.","Me gusta el café.","Gustatzen zait funciona al revés, igual que el español me gusta. Lo que te gusta es el sujeto."],["note","Por eso nunca es nik. Si añades un pronombre, es niri, a mí, como en niri kafea gustatzen zait."],["note","Te gusta es gustatzen zaizu. Gustatzen zaizu? pregunta \"¿Te gusta?\"."],["say","Sagarrak gustatzen zaizkit.","Me gustan las manzanas.","Para más de una cosa el verbo pasa a ser zaizkit."],["note","Atsegin dut dice lo mismo con dut."]]
 },
 "l16_conversation":{
  "h":"95426d91",
@@ -9415,7 +9415,7 @@ var LESSON_ES={
  "blurb":"Palabras para preguntar y frases útiles.",
  "intro":"Cuatro palabras para preguntar. Zer es qué, nor es quién, nola es cómo y zenbat es cuánto o cuántos. Con ellas llegan zer moduz, qué tal, y su respuesta ondo. Después, tres cosas que decir cuando te pierdes, no entiendo, despacio y ayuda.",
  "gtitle":"Las palabras para preguntar",
- "tip":[["note","La palabra que pregunta va justo delante del verbo."],["pair",["Nor da hori?","¿Quién es ese?"],["Zer nahi duzu?","¿Qué quieres?"]],["say","Nola duzu izena?","¿Cómo te llamas?","Literalmente cómo tienes el nombre."],["say","Zenbat da?","¿Cuánto es?","Zenbat da pregunta el precio."],["say","Ez dut ulertzen.","No entiendo.","Dilo cuando vayan demasiado rápido."],["say","Poliki hitz egin, mesedez.","Habla despacio, por favor."]]
+ "tip":[["note","La palabra para preguntar va justo delante del verbo."],["pair",["Nor da hori?","¿Quién es ese?"],["Zer nahi duzu?","¿Qué quieres?"]],["say","Nola duzu izena?","¿Cómo te llamas?","Literalmente cómo tienes el nombre."],["say","Zenbat da?","¿Cuánto es?","Zenbat da pregunta el precio."],["say","Ez dut ulertzen.","No entiendo.","Dilo cuando vayan demasiado rápido."],["say","Poliki hitz egin, mesedez.","Habla despacio, por favor."]]
 },
 "l04_meeting":{
  "h":"9a97f036",
@@ -9431,7 +9431,7 @@ var LESSON_ES={
  "blurb":"Cuatro verbos de todos los días, las personas que los hacen y un sustantivo muy útil.",
  "intro":"Cuatro verbos de todos los días, leer, escribir, escuchar y mirar. Tres de ellos te dan también la persona que lo hace. El sustantivo es hitza, palabra, que está dentro de dos expresiones corrientes.",
  "gtitle":"-le, quien lo hace",
- "tip":[["note","Añade -le a un verbo y obtienes la persona que lo hace."],["build",[["irakurri","leer"],["-le",""]],"irakurlea","un lector"],["build",[["entzun","escuchar"],["-le",""]],"entzulea","un oyente"],["build",[["idatzi","escribir"],["-le",""]],"idazlea","un escritor"],["note","Antes, cada verbo pierde su terminación y queda irakur-, entzu- e idaz-."],["say","hitza eman","prometer","Literalmente dar la palabra, como en español."],["say","hitz egin","hablar","Literalmente hacer palabra."]]
+ "tip":[["note","Añade -le a un verbo y obtienes la persona que lo hace."],["build",[["irakurri","leer"],["-le",""]],"irakurlea","un lector"],["build",[["entzun","escuchar"],["-le",""]],"entzulea","un oyente"],["build",[["idatzi","escribir"],["-le",""]],"idazlea","un escritor"],["note","Primero, cada verbo pierde su terminación y queda irakur-, entzu- e idaz-."],["say","hitza eman","prometer","Literalmente dar la palabra, como en español."],["say","hitz egin","hablar","Literalmente hacer palabra."]]
 },
 "l8_body":{
  "h":"314e9969",
@@ -9453,7 +9453,7 @@ var LESSON_ES={
  "h":"d1df8f3e",
  "title":"Los sentimientos",
  "blurb":"Cuatro sentimientos y las palabras para contento, triste, con hambre y cansado.",
- "intro":"Cuatro sentimientos. Poza es alegría, tristura es tristeza, beldurra es miedo y haserrea es enfado. Con ellos llegan las palabras para estar contento, triste, cansado y enfermo, y para tener hambre y sed. Cada tipo lleva uno de los tres verbos que ya tienes.",
+ "intro":"Cuatro sentimientos. Poza es alegría, tristura es tristeza, beldurra es miedo y haserrea es enfado. Con ellos llegan las palabras para estar contento, triste, cansado y enfermo, y para tener hambre y sed. Cada tipo lleva uno de los tres verbos que ya conoces.",
  "gtitle":"Beldurra dut, pozik nago, gose naiz",
  "tip":[["say","Beldurra dut.","Tengo miedo.","Con dut, igual que el español tengo miedo. La mayoría de los sentimientos se dicen en cambio con egon, como en pozik nago, triste nago y haserre nago."],["note","Un estado lleva egon."],["pair",["pozik nago","estoy contento"],["nekatuta nago","estoy cansado"]],["note","La -ik de pozik y gaixorik marca un estado, y también la -ta de nekatuta."],["note","El hambre y la sed van con izan, donde el español usa tener."],["pair",["gose naiz","tengo hambre"],["egarri naiz","tengo sed"]]]
 },
@@ -9461,15 +9461,15 @@ var LESSON_ES={
  "h":"2b900379",
  "title":"Describir cosas",
  "blurb":"Grande, pequeño, bueno, malo y más.",
- "intro":"Palabras para describir, casi todas en parejas. Handia y txikia, grande y pequeño. Ona y txarra, bueno y malo. Zaharra es viejo, berria es nuevo y gaztea es joven. Ederra es hermoso. Llegan dos más, gehiago, más, y zuzen, todo recto.",
+ "intro":"Palabras para describir, casi todas en parejas. Handia y txikia, grande y pequeño. Ona y txarra, bueno y malo. Zaharra es viejo, berria es nuevo y gaztea es joven. Ederra es hermoso. Llegan otras dos, gehiago, más, y zuzen, todo recto.",
  "gtitle":"Los adjetivos van detrás",
- "tip":[["say","etxe handia","la casa grande","La palabra que describe va detrás del sustantivo, igual que el color."],["build",[["handi","grande"],["-ago","más"]],"handiago","más grande"],["note","Para comparar, añade -ago. Gehiago, más, se forma igual, con gehi más -ago."],["warn","Ona es la excepción. Mejor es hobea, no onago. El mejor es regular, onena, como handiena, el más grande."],["say","Zer berri?","¿Qué hay de nuevo?","Berria también significa noticia."]]
+ "tip":[["say","etxe handia","la casa grande","La palabra que describe va detrás del sustantivo, igual que el color."],["build",[["handi","grande"],["-ago","más"]],"handiago","más grande"],["note","Para comparar, añade -ago. Gehiago, más, se forma igual, a partir de gehi y -ago."],["warn","Ona es la excepción. Mejor es hobea, no onago. El mejor es regular, onena, como handiena, el más grande."],["say","Zer berri?","¿Qué hay de nuevo?","Berria también significa noticia."]]
 },
 "l12_months":{
  "h":"fd31f57e",
  "title":"Los meses del año",
  "blurb":"De enero a diciembre.",
- "intro":"Los doce meses. Cinco nombres vienen del latín, martxoa, apirila, maiatza, abuztua y abendua. Los demás son vascos, y varios nombran las labores o el tiempo de la época, como uztaila, julio, de uzta, la cosecha.",
+ "intro":"Los doce meses. Cinco nombres vienen del latín, martxoa, apirila, maiatza, abuztua y abendua. Los demás son propios del euskera, y varios nombran las labores o el tiempo de la época, como uztaila, julio, de uzta, la cosecha.",
  "gtitle":"Hil, y cómo decir en un mes",
  "tip":[["note","Hil significa mes y cierra cuatro de los nombres, urtarrila, otsaila, uztaila e iraila."],["build",[["urte","año"],["hil","mes"]],"urtarrila","enero"],["build",[["otso","lobo"],["hil","mes"]],"otsaila","febrero"],["build",[["uzta","cosecha"],["hil","mes"]],"uztaila","julio"],["build",[["ira","helecho"],["hil","mes"]],"iraila","septiembre"],["note","Estas son las explicaciones habituales."],["note","Para decir en un mes, el nombre termina en -an o -ean."],["pair",["martxoan","en marzo"],["urtarrilean","en enero"]]]
 },
@@ -9479,15 +9479,15 @@ var LESSON_ES={
  "blurb":"Siete profesiones y las palabras para el trabajo, el lugar de trabajo y el jefe.",
  "intro":"Siete profesiones, con las palabras para el trabajo, el lugar de trabajo y el jefe. Para decir a qué te dedicas, usa izan, así que medikua naiz es \"Soy médico\".",
  "gtitle":"Decir tu profesión",
- "tip":[["say","Medikua naiz.","Soy médico.","La profesión mantiene su -a, aunque el español no pone artículo."],["say","Lantegian lan egiten dut.","Trabajo en la fábrica.","Trabajar es lan egin."],["note","La terminación -ari nombra a una persona por lo que hace."],["build",[["sukalde","cocina"],["-ari","quien lo hace"]],"sukaldaria","cocinero"],["note","La e final de sukalde cae delante de -ari."],["build",[["lan","trabajo"],["tegi","lugar"]],"lantegia","un lugar de trabajo"]]
+ "tip":[["say","Medikua naiz.","Soy médico.","La profesión mantiene su -a, aunque el español no pone artículo."],["say","Lantegian lan egiten dut.","Trabajo en la fábrica.","Trabajar es lan egin."],["note","La terminación -ari nombra a una persona por lo que hace."],["build",[["sukalde","cocina"],["-ari","quien lo hace"]],"sukaldaria","cocinero"],["note","La e final de sukalde cae delante de -ari."],["build",[["lan","trabajo"],["tegi","lugar"]],"lantegia","un taller o lugar de trabajo"]]
 },
 "l14_culture":{
  "h":"bad87cca",
  "title":"Lengua y cultura",
  "blurb":"Libros, deportes y el euskera.",
- "intro":"Euskara es la lengua y Euskal Herria es el país. A su alrededor llegan la bandera, los libros, la biblioteca, el cine, los deportes, el fútbol y la canción.",
+ "intro":"Euskara es la lengua y Euskal Herria es el país. A su alrededor están la bandera, los libros, la biblioteca, el cine, los deportes, el fútbol y la canción.",
  "gtitle":"El nombre viene de la lengua",
- "tip":[["note","Euskalduna es un vascohablante, literalmente el que tiene euskera. Cualquiera que lo hable es euskaldun. Quien lo aprende de adulto es un euskaldun berria, un nuevo vascohablante."],["note","Euskal Herria es literalmente el país del euskera, la lengua, y abarca siete provincias entre España y Francia."],["build",[["liburu","libro"],["tegi","lugar"]],"liburutegia","biblioteca"],["note","El mismo tegi que en lantegia."]]
+ "tip":[["note","Euskalduna es un vascohablante, literalmente el que tiene euskera. Cualquiera que lo hable es euskaldun. Quien lo aprende de adulto es un euskaldun berria, un nuevo vascohablante."],["note","Euskal Herria es literalmente el país del euskera y abarca siete provincias entre España y Francia."],["build",[["liburu","libro"],["tegi","lugar"]],"liburutegia","biblioteca"],["note","El mismo tegi que en lantegia."]]
 },
 "l15_morefood":{
  "h":"7537bd96",
@@ -9500,10 +9500,10 @@ var LESSON_ES={
 "l79_negation":{
  "h":"8dda34ca",
  "title":"Decir que no",
- "blurb":"La palabra para no y lo que le hace al resto de la frase.",
+ "blurb":"La palabra para decir no y lo que le hace al resto de la frase.",
  "intro":"El euskera tiene una sola palabra para no, ez. La palabra es fácil. La lección es lo que le hace al orden de la frase.",
  "gtitle":"Ez tira del verbo hacia delante",
- "tip":[["note","Ez va delante del verbo, y los dos se adelantan al resto de la frase."],["pair",["medikua naiz","soy médico"],["ez naiz medikua","no soy médico"]],["note","Con dut, ez y dut se adelantan juntos y el participio se queda al final."],["pair",["nik ogia jan dut","he comido el pan"],["nik ez dut ogia jan","no he comido el pan"]],["note","Por eso ez dut ulertzen tiene el orden que tiene."],["note","Badakit pierde su ba- en negativo, así que es ez dakit."],["pair",["ezer ez","nada"],["inor ez","nadie"]],["note","Solos son respuestas completas. Dentro de una frase el verbo mantiene su propio ez."],["say","Ez dut ezer jan.","No he comido nada."]]
+ "tip":[["note","Ez va delante del verbo, y los dos se adelantan al resto de la frase."],["pair",["medikua naiz","soy médico"],["ez naiz medikua","no soy médico"]],["note","Con dut, ez y dut se adelantan juntos y el participio se queda al final."],["pair",["nik ogia jan dut","he comido el pan"],["nik ez dut ogia jan","no he comido el pan"]],["note","Por eso ez dut ulertzen tiene el orden que tiene."],["note","Badakit pierde su ba- en negativo, así que queda ez dakit."],["pair",["ezer ez","nada"],["inor ez","nadie"]],["note","Solos son respuestas completas. Dentro de una frase el verbo mantiene su propio ez."],["say","Ez dut ezer jan.","No he comido nada."]]
 },
 "l17_tellingtime":{
  "h":"bac3d103",
@@ -9518,8 +9518,8 @@ var LESSON_ES={
  "title":"En el aeropuerto",
  "blurb":"Viajes, alojamiento y cómo orientarte.",
  "intro":"El aeropuerto, el avión, un alojamiento, una habitación, un taxi y los servicios. Abierto y cerrado también están aquí.",
- "gtitle":"Preguntar y leer la puerta",
- "tip":[["say","Komunak non daude?","¿Dónde están los servicios?","Komunak, servicios, es plural, así que la pregunta lleva daude."],["note","Una puerta indica un estado, con la misma -ta que nekatuta."],["pair",["irekita dago","está abierto"],["itxita dago","está cerrado"]],["note","La x de taxia suena como la sh de show."]]
+ "gtitle":"Preguntar y leer el cartel de la puerta",
+ "tip":[["say","Komunak non daude?","¿Dónde están los servicios?","Komunak, servicios, es plural, así que la pregunta lleva daude."],["note","Una puerta indica un estado, con la misma -ta que en nekatuta."],["pair",["irekita dago","está abierto"],["itxita dago","está cerrado"]],["note","La x de taxia suena como la sh de show."]]
 },
 "l19_town":{
  "h":"1a7e143b",
@@ -9527,7 +9527,7 @@ var LESSON_ES={
  "blurb":"La escuela, la gente y la comunidad.",
  "intro":"Los lugares y la gente de un pueblo. La escuela, la universidad, el barrio, el alcalde, la policía, la gente, los amigos, la comunidad y el mundo.",
  "gtitle":"Palabras de comunidad",
- "tip":[["build",[["lagun","amigo"],["arte","el espacio intermedio"]],"lagunartea","el espacio entre amigos"],["note","Laguna comparte raíz con lagundu, ayudar."],["note","Auzoa es el barrio y auzolan es el trabajo que un barrio hace en común."],["build",[["auzo","barrio"],["apez","sacerdote"]],"auzapeza","alcalde"],["pair",["auzapeza","la palabra del norte"],["alkatea","la palabra del sur"]],["say","Jendea pozik dago.","La gente está contenta.","Jendea lleva el verbo en singular, igual que el español la gente."]]
+ "tip":[["build",[["lagun","amigo"],["arte","el espacio intermedio"]],"lagunartea","el espacio entre amigos"],["note","Laguna, amigo, comparte raíz con lagundu, ayudar."],["note","Auzoa es el barrio y auzolan es el trabajo que un barrio hace en común."],["build",[["auzo","barrio"],["apez","sacerdote"]],"auzapeza","alcalde"],["pair",["auzapeza","la palabra del norte"],["alkatea","la palabra del sur"]],["say","Jendea pozik dago.","La gente está contenta.","Jendea lleva el verbo en singular, igual que el español la gente."]]
 },
 "l75_errands":{
  "h":"0ff7036d",
@@ -9535,7 +9535,7 @@ var LESSON_ES={
  "blurb":"Cinco sitios del pueblo y el semáforo.",
  "intro":"Estos son los recados de un pueblo, el mercado, la panadería, la carnicería, la gasolinera y el bar. La sexta palabra es el semáforo.",
  "gtitle":"La terminación -tegi marca el lugar de algo",
- "tip":[["note","Okindegia, harategia y gasolindegia llevan -tegi, el lugar de algo, como en liburutegia. Detrás de n se escribe -degi."],["build",[["okin","panadero"],["-tegi",""]],"okindegia","panadería"],["build",[["haragi","carne"],["-tegi",""]],"harategia","carnicería"],["note","El gi de haragi cae delante de -tegi."],["note","Una taberna es un bar, y en Euskal Herria es también donde se comen pintxos."]]
+ "tip":[["note","Okindegia, harategia y gasolindegia llevan -tegi, el lugar de algo, como en liburutegia. Detrás de n se escribe -degi."],["build",[["okin","panadero"],["-tegi",""]],"okindegia","panadería"],["build",[["haragi","carne"],["-tegi",""]],"harategia","carnicería"],["note","El gi de haragi cae delante de -tegi."],["note","En euskera una taberna es un bar, y en Euskal Herria es también donde se comen pintxos."]]
 },
 "l20_home":{
  "h":"7d54eb67",
@@ -9543,7 +9543,7 @@ var LESSON_ES={
  "blurb":"Las habitaciones de la casa y lo que hay en ellas.",
  "intro":"Las habitaciones de una casa y lo que hay en ellas, la mesa, la silla, el sofá, la cama, la ventana y la puerta. Tres de las habitaciones se forman con gela, habitación, que ya conoces.",
  "gtitle":"Las habitaciones se forman con gela",
- "tip":[["note","El euskera pone delante de gela para qué sirve."],["build",[["lo","sueño"],["gela","habitación"]],"logela","el dormitorio"],["build",[["egon","estar"],["gela","habitación"]],"egongela","la sala de estar"],["build",[["bainu","baño"],["gela","habitación"]],"bainugela","cuarto de baño"],["warn","Sukaldea rompe el patrón. Es su, fuego, más alde, lado, el lado del fuego de la casa."],["note","Sukaldaria, el cocinero, se forma a partir de ella."]]
+ "tip":[["note","El euskera pone delante de gela para qué sirve."],["build",[["lo","sueño"],["gela","habitación"]],"logela","el dormitorio"],["build",[["egon","estar"],["gela","habitación"]],"egongela","la sala de estar"],["build",[["bainu","baño"],["gela","habitación"]],"bainugela","cuarto de baño"],["warn","Sukaldea rompe el patrón. Se forma con la palabra su, fuego, más alde, lado, el lado del fuego de la casa."],["note","Sukaldaria, el cocinero, se forma sobre ella."]]
 },
 "l21_animals":{
  "h":"3044c3c7",
@@ -9551,7 +9551,7 @@ var LESSON_ES={
  "blurb":"Perros, caballos y los animales que hay dentro de otras palabras vascas.",
  "intro":"La palabra para animal y seis animales, el perro, el caballo, la gallina, el ratón, la mosca y la abeja. Varios de ellos están dentro de otras palabras.",
  "gtitle":"Animales dentro de otras palabras",
- "tip":[["pair",["oiloa","gallina"],["oilaskoa","el pollo del plato"]],["note","Saguzar, murciélago, es literalmente ratón viejo, de sagu."],["build",[["txakur","perro"],["kume","cría de un animal"]],"txakurkumea","un cachorro"],["note","Zaldiko-maldikoa, un tiovivo, se forma con zaldi, caballo."]]
+ "tip":[["pair",["oiloa","gallina"],["oilaskoa","el pollo del plato"]],["note","Saguzar, murciélago, es literalmente ratón viejo, de sagu."],["build",[["txakur","perro"],["kume","cría de un animal"]],"txakurkumea","un cachorro"],["note","Zaldiko-maldikoa, un tiovivo, se forma sobre zaldi, caballo."]]
 },
 "l26_market":{
  "h":"1f2fa777",
@@ -9567,15 +9567,15 @@ var LESSON_ES={
  "blurb":"Lo que va en la sartén y con qué te lo comes.",
  "intro":"Lo que va en la sartén y en la mesa. Sal, aceite, pimiento, azúcar y arroz. Té, verduras y chocolate. Después, el plato, la cuchara, el tenedor y el cuchillo.",
  "gtitle":"Una pequeña horca",
- "tip":[["build",[["sarde","una horca"],["-xka","hace algo pequeño"]],"sardexka","tenedor"],["note","Literalmente una pequeña horca. Mucha gente dice tenedorea, el préstamo del español."],["note","El mismo -xka aparece más adelante, donde suaviza los colores."],["pair",["gatza","sal"],["gazia","salado"]],["note","Gazta, queso, se suele relacionar con gatza, aunque no es seguro."],["note","Piperra es el pimiento que se cocina, rojo o verde. La especia, la pimienta, es piperbeltza."],["pair",["labana","cuchillo"],["aiztoa","otra palabra para cuchillo"]]]
+ "tip":[["build",[["sarde","una horca de labranza"],["-xka","hace algo pequeño"]],"sardexka","tenedor"],["note","Literalmente una pequeña horca. Mucha gente dice tenedorea, el préstamo del español."],["note","El mismo -xka aparece más adelante, donde suaviza los colores."],["pair",["gatza","sal"],["gazia","salado"]],["note","Gazta, queso, se suele relacionar con gatza, aunque no es seguro."],["note","Piperra es el pimiento que se cocina, rojo o verde. La especia, la pimienta, es piperbeltza."],["pair",["labana","cuchillo"],["aiztoa","otra palabra para cuchillo"]]]
 },
 "l28_family2":{
  "h":"d55dc1c1",
  "title":"Más familia",
  "blurb":"Tíos, padres y las cuatro palabras para los hermanos.",
- "intro":"Ya tienes anaia y ahizpa. Aquí están las otras dos palabras para los hermanos, con tío, tía, padres, hombre, mujer, chico, chica, la palabra corriente para un crío y persona.",
+ "intro":"Ya tienes anaia y ahizpa. Aquí están las otras dos palabras para los hermanos, con tío, tía, padres, hombre, mujer, chico, chica, persona y la palabra de todos los días para un crío.",
  "gtitle":"De quién es hermana",
- "tip":[["note","El euskera elige la palabra para un hermano según de quién sea hermano."],["forms",[["De un hombre","anaia","hermano"],["De un hombre","arreba","hermana"],["De una mujer","ahizpa","hermana"],["De una mujer","neba","hermano"]]],["say","Xabierren arreba","la hermana de Xabier","Hable quien hable."],["note","Neba es sobre todo vizcaíno, y muchos hablantes dicen anaia en su lugar."],["pair",["umea","la palabra corriente para un crío"],["haurra","la más neutra"]],["note","Gizon, hombre, es la raíz de gizaki, ser humano."]]
+ "tip":[["note","El euskera elige la palabra para un hermano según de quién sea hermano."],["forms",[["De un hombre","anaia","hermano"],["De un hombre","arreba","hermana"],["De una mujer","ahizpa","hermana"],["De una mujer","neba","hermano"]]],["say","Xabierren arreba","la hermana de Xabier","Hable quien hable."],["note","Neba es sobre todo vizcaíno, y muchos hablantes dicen anaia en su lugar."],["pair",["umea","la palabra de todos los días para un crío"],["haurra","la más neutra"]],["note","Gizon, hombre, es la raíz de gizaki, ser humano."]]
 },
 "l29_body2":{
  "h":"d073361b",
@@ -9613,9 +9613,9 @@ var LESSON_ES={
  "h":"3e9622a7",
  "title":"Palabras pequeñas",
  "blurb":"Dar la razón, dudar, dar las gracias y dos palabras para días.",
- "intro":"Palabras pequeñas que hacen que una conversación suene como tal. Están sin, eso es, un error, no estoy seguro, siempre, alguna vez y nunca. Con ellas llegan egin, hacer, y tres maneras de situar algo en el tiempo. Son a la una, etzi, pasado mañana, y herenegun, anteayer.",
+ "intro":"Palabras pequeñas que hacen que una conversación suene como tal. Están las expresiones eso es y no estoy seguro. Las demás palabras significan sin, error, siempre, alguna vez y nunca. Con ellas llegan egin, hacer, y tres maneras de situar algo en el tiempo. Son a la una, etzi, pasado mañana, y herenegun, anteayer.",
  "gtitle":"Egin, el verbo que ayuda a los demás",
- "tip":[["note","Egin significa hacer y forma verbos a partir de sustantivos."],["forms",[["lan egin","trabajar"],["hitz egin","hablar"],["barre egin","reír"],["negar egin","llorar"]]],["say","zu gabe","sin ti","Gabe, sin, va detrás de su palabra."],["say","Beti pozik dago.","Siempre está contento.","Beti es siempre."],["pair",["inoiz","alguna vez, y con ez es nunca"],["sekula","un nunca más fuerte"]]]
+ "tip":[["note","Egin significa hacer y forma verbos a partir de sustantivos."],["forms",[["lan egin","trabajar"],["hitz egin","hablar"],["barre egin","reír"],["negar egin","llorar"]]],["say","zu gabe","sin ti","Gabe, sin, va detrás de su palabra."],["say","Beti pozik dago.","Siempre está contento.","Beti es siempre."],["pair",["inoiz","alguna vez, y con ez es nunca"],["sekula","una forma más fuerte de decir nunca"]]]
 },
 "l90_future":{
  "h":"ff9be1be",
@@ -9645,9 +9645,9 @@ var LESSON_ES={
  "h":"39e46773",
  "title":"Completar las veintenas",
  "blurb":"Cincuenta, setenta, noventa y las cuatro operaciones.",
- "intro":"La lección Contar más allá de veinte te dio la regla y los números redondos. Estos son los números intermedios que da la regla, mitad y dos veces, y las palabras de la aritmética.",
+ "intro":"La lección Contar más allá de veinte te dio la regla y los números redondos. Aquí están los números intermedios que da la regla, las palabras para mitad y dos veces y las de la aritmética.",
  "gtitle":"Las veintenas, completas",
- "tip":[["forms",[["50","berrogeita hamar","cuarenta y diez"],["70","hirurogeita hamar","sesenta y diez"],["90","laurogeita hamar","ochenta y diez"]]],["note","Las operaciones añaden -keta a una palabra corta."],["forms",[["menos","ken","da kenketa"],["por","bider","da biderketa"],["dividido entre","zati","da zatiketa"]]],["note","La suma se nombra de otra manera. Batu, unir, da batuketa, y la palabra que se usa al sumar es gehi, más, como en bi gehi hiru."],["note","Las palabras cortas hacen las cuentas."],["say","Bost ken hiru, bi.","Cinco menos tres son dos."],["say","Bi bider hiru sei da.","Dos por tres son seis."]]
+ "tip":[["forms",[["50","berrogeita hamar","cuarenta y diez"],["70","hirurogeita hamar","sesenta y diez"],["90","laurogeita hamar","ochenta y diez"]]],["note","Las operaciones añaden -keta a una palabra corta."],["forms",[["menos","ken","forma kenketa"],["por","bider","forma biderketa"],["dividido entre","zati","forma zatiketa"]]],["note","La suma se nombra de otra manera. Batu, unir, forma batuketa, y la palabra que se usa al sumar es gehi, más, como en bi gehi hiru."],["note","Las palabras cortas hacen las cuentas."],["say","Bost ken hiru, bi.","Cinco menos tres son dos."],["say","Bi bider hiru sei da.","Dos por tres son seis."]]
 },
 "l24_seasons":{
  "h":"9539e6d6",
@@ -9655,14 +9655,14 @@ var LESSON_ES={
  "blurb":"Primavera, verano, otoño, invierno, el tiempo que hace entre ellas y el momento del día.",
  "intro":"Las cuatro estaciones, con nube, niebla, frío y calor, y dos momentos del día, la mañana y la tarde. El euskera nombra el año a partir del verano. La primavera es el verano nuevo y el otoño es el final del verano.",
  "gtitle":"El verano en el centro, y el tiempo",
- "tip":[["note","Uda es verano."],["build",[["uda","verano"],["berri","nuevo"]],"udaberria","primavera"],["build",[["uda","verano"],["azken","último o final"]],"udazkena","otoño"],["note","Solo negua, invierno, va por su cuenta."],["say","Hotz egiten du.","Hace frío.","El frío usa el patrón que conoces de la lluvia, igual que el español hace frío."],["say","Bero egiten du.","Hace calor."],["build",[["hodei","nube"],["-tsu",""]],"hodeitsua","nublado"],["note","El mismo -tsu que en eguzkitsua."],["pair",["hodeia","la nube del cielo"],["lainoa","la baja, la que se queda en los valles"]],["note","Un momento del día o del año lleva -an."],["forms",[["udan","en verano"],["goizean","por la mañana"],["arratsaldean","por la tarde"]]]]
+ "tip":[["note","Uda es verano."],["build",[["uda","verano"],["berri","nuevo"]],"udaberria","primavera"],["build",[["uda","verano"],["azken","último o final"]],"udazkena","otoño"],["note","Solo negua, invierno, va por su cuenta."],["say","Hotz egiten du.","Hace frío.","El frío usa el patrón que conoces de la lluvia, igual que en español se dice hace frío."],["say","Bero egiten du.","Hace calor."],["build",[["hodei","nube"],["-tsu",""]],"hodeitsua","nublado"],["note","El mismo -tsu que en eguzkitsua."],["pair",["hodeia","la nube del cielo"],["lainoa","la baja, la que se queda en los valles"]],["note","Un momento del día o del año lleva -an."],["forms",[["udan","en verano"],["goizean","por la mañana"],["arratsaldean","por la tarde"]]]]
 },
 "l25_society":{
  "h":"63979c0e",
  "title":"Pueblo y nación",
  "blurb":"Lengua, cultura, libertad y la palabra que las une.",
- "intro":"Herri es una sola palabra para la gente, la localidad y la nación, como el español pueblo. A su alrededor llegan lengua, cultura, historia, libertad, solidaridad y paz, con las palabras para un país, sus habitantes y una asociación.",
- "gtitle":"Herri y las palabras que se forman con él",
+ "intro":"Herri es una sola palabra para la gente, la localidad y la nación, como el español pueblo. A su alrededor están lengua, cultura, historia, libertad, solidaridad y paz, con las palabras para un país, sus habitantes y una asociación.",
+ "gtitle":"Herri y las palabras que se forman sobre él",
  "tip":[["pair",["herritar","un ciudadano"],["herrialdea","un país"]],["note","Herrialde es también la palabra para cada uno de los siete territorios históricos de Euskal Herria."],["note","Elkar significa el uno al otro."],["pair",["elkartea","una asociación o un club"],["elkartasuna","solidaridad"]],["note","Askatasuna, libertad, se forma sobre aske, libre, con la misma terminación."]]
 },
 "l26_opposites":{
@@ -9671,23 +9671,23 @@ var LESSON_ES={
  "blurb":"Claro y oscuro, barato y caro, fácil y difícil.",
  "intro":"Cinco parejas. Argia e iluna son claro y oscuro. Azkarra y motela son rápido y lento. Garestia y merkea son caro y barato. Erraza y zaila son fácil y difícil. Ozena e isila son sonoro y silencioso.",
  "gtitle":"Segundos sentidos y la forma sin -a",
- "tip":[["note","Tres de ellas también describen a personas."],["forms",[["argia","luminoso, y también listo"],["azkarra","rápido, y también espabilado"],["motela","lento, y también torpe"]]],["note","Quita la -a y varias dicen cómo se hace algo."],["forms",[["erraz","fácilmente"],["ozen","en voz alta"],["motel","despacio"]]]]
+ "tip":[["note","Tres de estas palabras también describen a personas."],["forms",[["argia","luminoso, y también listo"],["azkarra","rápido, y también espabilado"],["motela","lento, y también apagado"]]],["note","Quita la -a y varias dicen cómo se hace algo."],["forms",[["erraz","fácilmente"],["ozen","en voz alta"],["motel","despacio"]]]]
 },
 "l39_menu":{
  "h":"0cb837cd",
- "title":"Leer una carta",
+ "title":"Leer un menú",
  "blurb":"Bacalao, chuleta, merluza, anchoa y lo que los acompaña.",
- "intro":"Once palabras de una carta. Están bacalao, merluza, bonito del norte, anchoa, chuleta, filete, tortilla, aceituna, salsa, el vino txakoli y el verbo preparar.",
+ "intro":"Once palabras de un menú. Están bacalao, merluza, bonito del norte, anchoa, chuleta, filete, tortilla, aceituna, salsa, el vino txakoli y el verbo preparar.",
  "gtitle":"Cómo se nombra un plato",
- "tip":[["note","Un plato es lo principal y después aquello en lo que viene, que termina en -an, en."],["say","legatza saltsa berdean","merluza en salsa verde"],["say","antxoa olioan","anchoa en aceite"],["pair",["txuleta","el chuletón grueso hecho a la brasa"],["xerra","un filete o una loncha de carne"]],["build",[["hegal","aleta"],["luze","largo"]],"hegaluzea","bonito del norte"],["note","El atún de aleta larga."],["note","Seis de estas palabras terminan en una -a propia, txuleta, tortilla, oliba, saltsa, antxoa y xerra. Esa -a no es el artículo, así que se queda, como en tortilla bat y saltsa berdea."]]
+ "tip":[["note","Un plato es lo principal y después aquello en lo que viene, con la terminación -an, que significa en."],["say","legatza saltsa berdean","merluza en salsa verde"],["say","antxoa olioan","anchoa en aceite"],["pair",["txuleta","el chuletón grueso hecho a la brasa"],["xerra","un filete o una loncha de carne"]],["build",[["hegal","aleta"],["luze","largo"]],"hegaluzea","bonito del norte"],["note","El atún de aleta larga."],["note","Seis de estas palabras terminan en una -a propia, txuleta, tortilla, oliba, saltsa, antxoa y xerra. Esa -a no es el artículo, así que se queda, como en tortilla bat y saltsa berdea."]]
 },
 "l40_sweet":{
  "h":"1b7eab23",
  "title":"Dulces y meriendas",
  "blurb":"Pastel, helado, castañas y la merienda.",
- "intro":"La tarde vasca tiene su propia comida, el askaria, la merienda, entre la comida y la cena. Completa la serie gosaria, bazkaria, askaria y afaria. El resto es la parte dulce de una carta, con pastel, un bollo, helado, nata, castaña, nuez, zumo y una bebida.",
+ "intro":"La tarde tiene su propia comida, askaria, la merienda, entre la comida y la cena. Completa la serie gosaria, bazkaria, askaria y afaria. El resto es la parte dulce de un menú, con pastel, un bollo, helado, nata, castaña, nuez, zumo y una bebida.",
  "gtitle":"Dulce, y tres palabras para desmontar",
- "tip":[["pair",["goxoa","la forma cálida y de todos los días"],["gozoa","la palabra estándar"]],["note","Las dos significan dulce y rico, así que sirven para alabar tanto un pastel como un guiso. La x de goxoa suena como la sh de show."],["build",[["izotz","hielo"],["-ki","forma un alimento"]],"izozkia","helado"],["build",[["esne","leche"],["gaina","parte de arriba"]],"esnegaina","nata"],["note","Literalmente lo de encima de la leche."],["build",[["edan","beber"],["-ari",""]],"edaria","bebida"],["note","Janaria se forma igual a partir de jan."]]
+ "tip":[["pair",["goxoa","la forma cariñosa y de todos los días"],["gozoa","la palabra estándar"]],["note","Las dos significan dulce y rico, así que sirven para alabar tanto un pastel como un guiso. La x de goxoa suena como la sh de show."],["build",[["izotz","hielo"],["-ki","forma un alimento"]],"izozkia","helado"],["build",[["esne","leche"],["gaina","parte de arriba"]],"esnegaina","nata"],["note","Literalmente lo de encima de la leche."],["build",[["edan","beber"],["-ari",""]],"edaria","bebida"],["note","Janaria se forma sobre jan de la misma manera."]]
 },
 "l41_pantry":{
  "h":"7f32dee5",
@@ -9701,9 +9701,9 @@ var LESSON_ES={
  "h":"43289935",
  "title":"En la carretera",
  "blurb":"Carreteras, estaciones, coches y transporte público.",
- "intro":"Camino, mapa y estación. Coche, camión y autopista. Transporte público, un viaje, el viajero y la palabra para una entrada, sea la puerta o el billete.",
+ "intro":"Camino, mapa y estación. Coche, camión y autopista. Transporte público, un viaje, el viajero y la palabra para una entrada, sea la puerta o la de un concierto.",
  "gtitle":"Bide, el camino que hay dentro de las palabras",
- "tip":[["note","Bidea es el camino y recorre toda esta lección."],["build",[["auto","coche"],["bide","camino"]],"autobidea","autopista"],["note","Mucha gente dice autopista."],["note","Por escrito, la Academia recomienda autoa para coche, el auto de autobidea. Kotxea es la palabra de todos los días."],["pair",["bidaia","un viaje"],["bidaiaria","un viajero"]],["note","Bidaiaria añade el -ari de sukaldaria."],["note","Geltokia, estación, viene de gelditu, parar. Es el lugar donde se para."],["pair",["sarrera","una entrada, la puerta y también el billete"],["irteera","salida"]]]
+ "tip":[["note","Bidea es el camino y recorre toda esta lección."],["build",[["auto","coche"],["bide","camino"]],"autobidea","autopista"],["note","Mucha gente dice autopista también en euskera."],["note","Por escrito, la Academia recomienda autoa para coche, el auto de autobidea. Kotxea es la palabra de todos los días."],["pair",["bidaia","un viaje"],["bidaiaria","un viajero"]],["note","Bidaiaria añade el -ari de sukaldaria."],["note","Geltokia, estación, viene de gelditu, parar. Es el lugar donde se para."],["pair",["sarrera","una entrada, la puerta y también la de un concierto"],["irteera","salida"]]]
 },
 "l43_papers":{
  "h":"12f972a2",
@@ -9735,7 +9735,7 @@ var LESSON_ES={
  "blurb":"Haya, roble, prado, lago y la arena de la orilla.",
  "intro":"Dos árboles destacan aquí, el haya de los bosques de montaña y el roble, el árbol de Gernika. Con ellos llegan la hoja, el prado, el lago, la cordillera y la playa con su arena y su piedra.",
  "gtitle":"Las palabras largas se desmontan",
- "tip":[["build",[["mendi","montaña"],["lerro","línea"]],"mendilerroa","cordillera"],["note","Literalmente una línea de montañas."],["build",[["hondar","arena"],["-tza","una terminación de abundancia"]],"hondartza","playa"],["note","Literalmente un lugar con mucha arena. Harea es la otra palabra para arena, del latín arena."],["note","Larrea, prado, es el larre de akelarre."],["note","Harritu, asombrarse, significa literalmente convertirse en piedra, como el español quedarse de piedra."]]
+ "tip":[["build",[["mendi","montaña"],["lerro","línea"]],"mendilerroa","cordillera"],["note","Literalmente una línea de montañas."],["build",[["hondar","arena"],["-tza","una terminación de abundancia"]],"hondartza","playa"],["note","Literalmente un lugar con mucha arena. Harea es la otra palabra para arena y viene del latín arena, igual que la palabra española."],["note","Larrea, prado, es el larre de akelarre."],["note","Harritu, asombrarse, significa literalmente convertirse en piedra, como el español quedarse de piedra."]]
 },
 "l47_weather":{
  "h":"2632abdb",
@@ -9743,7 +9743,7 @@ var LESSON_ES={
  "blurb":"Tormentas, rayos, la luna y lo que vive en el bosque.",
  "intro":"Tormenta, rayo y temperatura, un sonido, la luna y una estrella. Después, cinco animales del monte y del bosque, el oso, el murciélago, la rana, la serpiente y el jabalí.",
  "gtitle":"Piezas que ya conoces",
- "tip":[["note","Varias palabras de esta lección se forman con otras que ya tienes."],["build",[["sagu","ratón"],["zahar","viejo"]],"saguzarra","murciélago"],["build",[["basa","salvaje"],["urde","cerdo"]],"basurdea","jabalí"],["note","La a de basa y la h de zahar caen cuando las piezas se unen."],["note","Sugegorria, víbora, es literalmente serpiente roja."],["note","Ilargia, luna, puede ser hil, mes, más argi, luz, aunque está en discusión."],["warn","No confundas hotsa, sonido, con hotza, frío. Hotsa lleva ts y hotza lleva tz."]]
+ "tip":[["note","Varias palabras de esta lección se forman con otras que ya conoces."],["build",[["sagu","ratón"],["zahar","viejo"]],"saguzarra","murciélago"],["build",[["basa","salvaje"],["urde","cerdo"]],"basurdea","jabalí"],["note","La a de basa y la h de zahar caen cuando las piezas se unen."],["note","Sugegorria, víbora, es literalmente serpiente roja."],["note","Ilargia, luna, puede ser hil, mes, más argi, luz, aunque está en discusión."],["warn","No confundas hotsa, sonido, con hotza, frío. Hotsa lleva ts y hotza lleva tz."]]
 },
 "l48_house":{
  "h":"bba940bf",
@@ -9765,7 +9765,7 @@ var LESSON_ES={
  "h":"63e4e91d",
  "title":"Mantener una conversación",
  "blurb":"Preguntas, respuestas, acuerdo y cómo preguntar por una palabra.",
- "intro":"Doce palabras y frases para mantener una conversación. Sirven para preguntar por qué y cuál, dar la razón, decir quizás, decir que no hay problema y preguntar cómo se dice algo.",
+ "intro":"Doce palabras y frases para mantener una conversación. Sirven para preguntar por qué y cuál, decir que estás de acuerdo, decir quizás, decir que no hay problema y preguntar cómo se dice algo.",
  "gtitle":"Preguntar por la palabra",
  "tip":[["say","Nola esaten da hori euskaraz?","¿Cómo se dice eso en euskera?"],["say","Zein da zure izena?","¿Cuál es tu nombre?","Otra manera de preguntar el nombre, junto a Nola duzu izena?"],["say","Ados nago.","Estoy de acuerdo."],["say","Mila esker.","Mil gracias.","Igual que el español mil gracias."],["build",[["zori","suerte"],["on","bueno"]],"zorionak","felicidades"],["say","Ondo ibili.","Que te vaya bien.","Literalmente anda bien."],["say","Arazorik ez.","No hay problema.","Arazoa es un problema."]]
 },
@@ -9839,7 +9839,7 @@ var LESSON_ES={
  "blurb":"Cantantes, bailarines, pelotaris y la terminación que comparten.",
  "intro":"Música, baile, pelota y verso improvisado, con las personas que los practican. A todas se las nombra con una misma terminación, -ari.",
  "gtitle":"Ari, quien lo hace",
- "tip":[["note","La terminación -ari nombra a quien hace algo, como en sukaldaria."],["forms",[["dantza","dantzaria","un bailarín"],["pilota","pilotaria","un pelotari"]]],["note","A veces lleva una l delante."],["forms",[["abestu","abeslaria","de cantar sale el cantante"],["bertsoa","bertsolaria","quien improvisa versos cantados"]]],["note","Bailar es dantza egin, con el egin de lan egin."],["say","Musika tresna bat jotzen duzu?","¿Tocas algún instrumento musical?","Un instrumento lleva jo."]]
+ "tip":[["note","La terminación -ari nombra a quien hace algo, como en sukaldaria."],["forms",[["dantza","dantzaria","un bailarín"],["pilota","pilotaria","un pelotari"]]],["note","A veces lleva una l delante."],["forms",[["abestu","abeslaria","de cantar sale el cantante"],["bertsoa","bertsolaria","quien improvisa versos cantados"]]],["note","Bailar es dantza egin, con el egin de lan egin."],["say","Musika tresna bat jotzen duzu?","¿Tocas algún instrumento musical?","Para tocar un instrumento se usa jo."]]
 },
 "l59_festival":{
  "h":"cfe59264",
@@ -9863,7 +9863,7 @@ var LESSON_ES={
  "blurb":"El ayuntamiento, el alcalde, el estadio y la piscina.",
  "intro":"Las instituciones de un pueblo y la gente que las dirige. Gobierno, política, el ayuntamiento, el alcalde, el teatro, el estadio y la piscina.",
  "gtitle":"Leku y tegi, dos palabras para lugar",
- "tip":[["build",[["igeri","natación"],["leku","lugar"]],"igerilekua","piscina"],["note","Leku hace el mismo trabajo que -tegi."],["warn","No confundas esta pareja. Antzerkia es el teatro como arte y antzokia es el edificio."],["note","Udala es el ayuntamiento como institución y su edificio es el udaletxea, la casa del ayuntamiento."],["pair",["alkatea","alcalde, la palabra del sur"],["auzapeza","lo que dice el norte"]],["build",[["adin","edad"],["-eko",""]],"adinekoa","una persona mayor"],["note","Literalmente el de edad, y es la palabra respetuosa."]]
+ "tip":[["build",[["igeri","natación"],["leku","lugar"]],"igerilekua","piscina"],["note","Leku hace el mismo trabajo que -tegi."],["warn","No confundas esta pareja. Antzerkia es el teatro como arte y antzokia es el edificio."],["note","Udala es el ayuntamiento como institución y su edificio es el udaletxea, la casa del ayuntamiento."],["pair",["alkatea","alcalde, la palabra del sur"],["auzapeza","lo que se dice en el norte"]],["build",[["adin","edad"],["-eko",""]],"adinekoa","una persona mayor"],["note","Literalmente el de edad, y es la palabra respetuosa."]]
 },
 "l81_past":{
  "h":"44d13f14",
@@ -9887,7 +9887,7 @@ var LESSON_ES={
  "blurb":"Cómo se cocina, tres platos vascos y el grito de la sidrería.",
  "intro":"Cómo se cocina la comida, asada, cocida, frita o al horno. Después, especia y tocino, tres platos vascos y Txotx, el grito que se oye en una sidrería.",
  "gtitle":"Una palabra de cocina es también un adjetivo",
- "tip":[["note","Una palabra de cocina es también un adjetivo. Erre es asar y también asado."],["forms",[["erre","txuleta errea","chuleta asada"],["egosi","arrautza egosia","un huevo cocido"],["frijitu","arrautza frijitua","un huevo frito"]]],["say","labean egina","al horno","Literalmente hecho en el horno, con el egin que ya conoces."],["note","Erre también significa quemar."],["note","Txotx es el grito cuando se abre una barrica, y el nombre del palillo de madera que la tapa."]]
+ "tip":[["note","Una palabra de cocina es también un adjetivo. Erre es asar y también asado."],["forms",[["erre","txuleta errea","chuleta asada"],["egosi","arrautza egosia","un huevo cocido"],["frijitu","arrautza frijitua","un huevo frito"]]],["say","labean egina","al horno","Literalmente hecho en el horno, con el egin que ya conoces."],["note","Erre también significa quemar."],["note","Txotx es el grito que se da al abrir una barrica, y el nombre del palillo de madera que la tapa."]]
 },
 "l83_pot":{
  "h":"f9a62ccd",
@@ -9919,7 +9919,7 @@ var LESSON_ES={
  "blurb":"Los verbos de movimiento y las palabras de los sitios a los que te llevan.",
  "intro":"Ya conoces joan, ir, y etorri, venir. Aquí se les suman otros tres verbos de movimiento, ibili, andar, eraman, llevar, y jarraitu, continuar. Con ellos llegan la ruta, el cruce, la meta, un refugio, la zona fronteriza, el seguro y el horario de apertura.",
  "gtitle":"Qué verbo acompaña a un verbo de movimiento",
- "tip":[["note","Ir, venir y andar no tienen nada que reciba la acción, así que llevan naiz."],["pair",["joango naiz","iré"],["etorri naiz","he venido"]],["say","Eramango dut.","Lo llevaré.","Eraman, llevar, tiene una cosa llevada, así que lleva dut."],["note","Bide, el camino de autobidea, forma aquí dos palabras."],["pair",["ibilbidea","una ruta"],["bidegurutzea","un cruce"]],["build",[["heldu","llegar"],["muga","límite"]],"helmuga","la meta"],["note","Joan-etorri, ir-venir, es un viaje de ida y vuelta."]]
+ "tip":[["note","Ir, venir y andar no tienen nada que reciba la acción, así que llevan naiz."],["pair",["joango naiz","iré"],["etorri naiz","he venido"]],["say","Eramango dut.","Lo llevaré.","Eraman, llevar, tiene algo que se lleva, así que va con dut."],["note","Bide, el camino de autobidea, forma aquí dos palabras."],["pair",["ibilbidea","una ruta"],["bidegurutzea","un cruce"]],["build",[["heldu","llegar"],["muga","límite"]],"helmuga","la meta"],["note","Joan-etorri, ir-venir, es un viaje de ida y vuelta."]]
 },
 "l46_pastfuture":{
  "h":"7abcc21a",
@@ -9951,7 +9951,7 @@ var LESSON_ES={
  "blurb":"Curioso, vago, agotador, bondadoso y la terminación que hay detrás.",
  "intro":"Palabras para decir cómo son las personas y las cosas. Asombroso, raro, curioso, agotador, vago, vivo, desnudo y bondadoso. Una terminación, -garri, forma dos de ellas.",
  "gtitle":"Garri, la terminación que causa",
- "tip":[["note","El -garri de interesgarria significa que causa."],["note","Nekagarria, agotador, es lo que causa cansancio."],["build",[["harri","piedra"],["-garri",""]],"harrigarria","asombroso"],["note","Tan sorprendente que te deja de piedra."],["build",[["bihotz","corazón"],["bera","blando"]],"bihozbera","bondadoso"],["note","La tz de bihotz pasa a ser z."],["pair",["arraroa","poco habitual, y la más negativa"],["bitxia","curioso en el buen sentido"]],["note","Bitxi es también una joya."],["note","Nagia es vago, y nagikeria es pereza, con el -keria de harrokeria."]]
+ "tip":[["note","El -garri de interesgarria significa que causa."],["note","Nekagarria, agotador, es lo que causa cansancio."],["build",[["harri","piedra"],["-garri",""]],"harrigarria","asombroso"],["note","Tan sorprendente que te deja de piedra."],["build",[["bihotz","corazón"],["bera","blando"]],"bihozbera","bondadoso"],["note","La tz de bihotz pasa a ser z."],["pair",["arraroa","raro, y la más negativa"],["bitxia","curioso en el buen sentido"]],["note","Bitxi es también una joya."],["note","Nagia es vago, y nagikeria es pereza, con el -keria de harrokeria."]]
 },
 "l50_shades":{
  "h":"ef594e71",
@@ -9975,7 +9975,7 @@ var LESSON_ES={
  "blurb":"Órganos, músculos y las palabras para cuando algo va mal.",
  "intro":"Las primeras lecciones del cuerpo trataban de lo que puedes señalar. Esta va bajo la piel y añade las palabras que necesitarías en el médico.",
  "gtitle":"Fiebre, medicamento y el patrón del dolor",
- "tip":[["note","Sendagaia, medicamento, viene de sendatu, curar, igual que sendagilea, el médico."],["note","Giltzurrunak, riñones, y tripak, tripas, se dicen normalmente en plural."],["note","El patrón del dolor sigue funcionando."],["pair",["tripako mina dut","me duele la tripa"],["giltzadurako mina dut","me duelen las articulaciones"]],["note","Gibela es el hígado, y en los dialectos orientales gibel significa también la parte de atrás de algo."]]
+ "tip":[["note","Sendagaia, medicamento, viene de sendatu, curar, igual que sendagilea, el médico."],["note","Giltzurrunak, riñones, y tripak, tripas, se dicen normalmente en plural."],["note","El patrón del dolor sigue funcionando."],["pair",["tripako mina dut","me duele la tripa"],["giltzadurako mina dut","me duele una articulación"]],["note","Gibela es el hígado, y en los dialectos orientales gibel significa también la parte de atrás de algo."]]
 },
 "l53_familychanges":{
  "h":"0068666d",
@@ -9983,7 +9983,7 @@ var LESSON_ES={
  "blurb":"Matrimonio, viudedad, divorcio, adopción y hacerse mayor.",
  "intro":"Las lecciones de familia anteriores decían qué es cada persona para las demás. Esta trata de lo que le pasa a una familia a lo largo de una vida, boda, divorcio, viudedad, adopción, familias monoparentales, la familia extensa y la infancia.",
  "gtitle":"Gabe, la palabra para sin",
- "tip":[["build",[["ezkondu","casarse"],["gabe","sin"]],"ezkongabea","soltero"],["note","Literalmente sin casarse. Es el gabe que conociste entre las palabras pequeñas. Antes, ezkondu pierde su -du."],["note","Seme-alaba, un hijo o una hija, une sin más semea y alaba."],["pair",["familia zabala","familia extensa, literalmente familia ancha"],["guraso bakarra","un progenitor solo"]],["note","Alarguna es una sola palabra para viudo y viuda."],["build",[["haur","niño"],["-tzaro","la época de algo"]],"haurtzaroa","infancia"]]
+ "tip":[["build",[["ezkondu","casarse"],["gabe","sin"]],"ezkongabea","soltero"],["note","Literalmente sin casarse. Es el gabe que conociste entre las palabras pequeñas. Primero, ezkondu pierde su -du."],["note","Seme-alaba, un hijo o una hija, une sin más semea y alaba."],["pair",["familia zabala","familia extensa, literalmente familia ancha"],["guraso bakarra","un progenitor solo"]],["note","Alarguna es una sola palabra para viudo y viuda."],["build",[["haur","niño"],["-tzaro","la época de algo"]],"haurtzaroa","infancia"]]
 },
 "l54_tradition":{
  "h":"ff26950a",
@@ -10022,8 +10022,8 @@ var LESSON_ES={
  "title":"Calles y tráfico",
  "blurb":"Cruzar la ciudad a pie, en bici o en coche.",
  "intro":"Kalea es cualquier calle. Estas son sus partes y lo que hay en ella, la acera, la carretera, la avenida, el carril bici, el peatón, el tráfico y la basura.",
- "gtitle":"Bide, el camino que hay dentro de tres de ellas",
- "tip":[["pair",["bidea","un camino o una vía"],["errepidea","una carretera construida para vehículos"]],["build",[["etorri","venir"],["bide","camino"]],"etorbidea","avenida"],["note","Etorri conserva solo etor-, como en etorkizuna."],["build",[["bide","camino"],["gorri","rojo"]],"bidegorria","carril bici"],["note","Se llama así por el pavimento rojo que tienen."],["note","Oinezkoa, peatón, viene de oin, pie."],["note","Trafikoa también significa comercio, y tráfico ilegal, como en jendeen trafikoa."]]
+ "gtitle":"Bide, el camino que hay dentro de tres de estas palabras",
+ "tip":[["pair",["bidea","un camino o una vía"],["errepidea","una carretera construida para vehículos"]],["build",[["etorri","venir"],["bide","camino"]],"etorbidea","avenida"],["note","Etorri conserva solo etor-, como en etorkizuna."],["build",[["bide","camino"],["gorri","rojo"]],"bidegorria","carril bici"],["note","Se llama así por el pavimento rojo de estos carriles."],["note","Oinezkoa, peatón, viene de oin, pie."],["note","Igual que el español tráfico, trafikoa también significa comercio y tráfico ilegal, como en jendeen trafikoa."]]
 },
 "l77_oldtown":{
  "h":"f4eab26b",
@@ -10039,7 +10039,7 @@ var LESSON_ES={
  "blurb":"Urbanismo, construcción, comercio y los servicios de la ciudad.",
  "intro":"Cómo funciona una ciudad, con urbanismo, infraestructura, construcción y comercio, y después el bombero y la policía municipal. La séptima palabra es la estación de servicio.",
  "gtitle":"Las palabras largas suelen ser palabras cortas apiladas",
- "tip":[["note","La mayoría se forma sobre palabras que ya tienes."],["say","hirigintza","urbanismo","De hiri, la ciudad."],["say","eraikuntza","construcción","Comparte raíz con eraikina, un edificio."],["say","merkataritza","comercio","Comparte raíz con merkatua, el mercado."],["say","udaltzaingoa","la policía municipal","De udal, el ayuntamiento, como en udaletxea."],["note","Azpiegitura es literalmente la estructura de debajo, igual que el español infraestructura."],["note","En suhiltzailea, su es fuego, y el resto de la palabra es el que lo mata."]]
+ "tip":[["note","La mayoría se forma sobre palabras que ya conoces."],["say","hirigintza","urbanismo","De hiri, la ciudad."],["say","eraikuntza","construcción","Comparte raíz con eraikina, un edificio."],["say","merkataritza","comercio","Comparte raíz con merkatua, el mercado."],["say","udaltzaingoa","la policía municipal","De udal, el ayuntamiento, como en udaletxea."],["note","Azpiegitura es literalmente la estructura de debajo, igual que el español infraestructura."],["note","En suhiltzailea, su es fuego, y el resto de la palabra es el que lo mata."]]
 },
 "l79_house":{
  "h":"e5a90fc3",
@@ -10063,7 +10063,7 @@ var LESSON_ES={
  "blurb":"El zorro, la liebre, el búho y el pastor con el rebaño.",
  "intro":"Estos son los animales de fuera del corral, el zorro, la liebre, el búho, el cuervo, la gaviota y el lagarto. Con ellos llegan el nido, el pastor y el rebaño.",
  "gtitle":"Ardia está dentro de artaldea",
- "tip":[["build",[["ardi","oveja"],["talde","grupo"]],"artaldea","un rebaño de ovejas"],["note","Ardi se acorta a ar-. Artaldea es ar- más talde, grupo, y artzaina es ar- más zain, guarda, el que guarda las ovejas."],["note","Los pastores vascos subían cada verano sus ovejas latxas a los pastos de altura, y muchos emigraron para trabajar de pastores en el oeste de Estados Unidos."],["pair",["untxia","el conejo"],["erbia","la liebre, más grande y más salvaje"]],["note","Azeria usado como adjetivo significa astuto."],["note","En euskera literario muskerra también puede significar verde."]]
+ "tip":[["build",[["ardi","oveja"],["talde","grupo"]],"artaldea","un rebaño de ovejas"],["note","Ardi se acorta a ar-. Artaldea es ar- más talde, grupo, y artzaina es ar- más zain, guarda, el que guarda las ovejas."],["note","Los pastores vascos subían cada verano sus ovejas de raza latxa a los pastos de altura, y muchos emigraron para trabajar de pastores en el oeste de Estados Unidos."],["pair",["untxia","el conejo"],["erbia","la liebre, más grande y más salvaje"]],["note","Azeria usado como adjetivo significa astuto."],["note","En euskera literario muskerra también puede significar verde."]]
 },
 "l82_classes":{
  "h":"2d05efd8",
@@ -10071,7 +10071,7 @@ var LESSON_ES={
  "blurb":"Mamífero, reptil, anfibio, insecto y quién come qué.",
  "intro":"Estas palabras ordenan en grupos los animales que ya conoces, mamífero, reptil, anfibio e insecto. Con ellas llegan especie, carnívoro, herbívoro, salvaje y abeltzaintza, ganadería.",
  "gtitle":"La terminación que marca al que come",
- "tip":[["note","-jale, el que come, es jan más el -le de irakurlea. Haragijalea come carne y belarjalea come hierba."],["pair",["haragijalea","el que come carne, de haragi, carne"],["belarjalea","el que come hierba, de belar, hierba"]],["note","Ahora ordena los animales que ya tienes."],["forms",[["ugaztunak","balea e izurdea"],["narrastiak","sugea y muskerra"],["anfibioa","igela"],["intsektuak","eulia y erlea"]]],["note","Basatia, salvaje, lleva basoa, el bosque, en su raíz. Su contrario es etxekoa, doméstico."]]
+ "tip":[["note","-jale, el que come, es jan más el -le de irakurlea. Haragijalea come carne y belarjalea come hierba."],["pair",["haragijalea","el que come carne, de haragi, carne"],["belarjalea","el que come hierba, de belar, hierba"]],["note","Ahora ordena los animales que ya conoces."],["forms",[["ugaztunak","balea e izurdea"],["narrastiak","sugea y muskerra"],["anfibioa","igela"],["intsektuak","eulia y erlea"]]],["note","Basatia, salvaje, lleva basoa, el bosque, en su raíz. Su contrario es etxekoa, doméstico."]]
 },
 "l30_lineage":{
  "h":"60bc46d3",
@@ -10093,7 +10093,7 @@ var LESSON_ES={
  "h":"18a771ca",
  "title":"La propia lengua",
  "blurb":"El euskera estándar, los dialectos y lo que los sostiene.",
- "intro":"El euskera es una sola lengua con muchas formas locales. En 1968, en Arantzazu, Euskaltzaindia, la Real Academia de la Lengua Vasca, puso las bases de un único estándar escrito. Junto a esas dos ideas llegan patrimonio, identidad, tradición, modernidad, el lauburu, la literatura vasca, el cine vasco y la Semana Grande de Bilbo.",
+ "intro":"El euskera es una sola lengua con muchas formas locales. En 1968, en Arantzazu, Euskaltzaindia, la Real Academia de la Lengua Vasca, puso las bases de un único estándar escrito. Junto a esas dos ideas llegan patrimonio, identidad, tradición, modernidad, el lauburu, la literatura vasca, el cine vasco y la Semana Grande de Bilbao.",
  "gtitle":"Batua y euskalkia",
  "tip":[["note","Euskara Batua es el euskera unificado. Batua viene de batu, unir, el verbo que hay detrás de batuketa, y hoy se enseña en todas las escuelas."],["note","Euskalkia es un dialecto, y la clasificación de Koldo Zuazo de 1998 nombra seis."],["build",[["lau","cuatro"],["buru","cabezas"]],"lauburua","la cruz vasca"],["note","No se conoce su significado original."],["note","El primer libro impreso en euskera fue de Bernat Etxepare, en 1545."]]
 },
@@ -10102,8 +10102,8 @@ var LESSON_ES={
  "title":"La sociedad y el bien común",
  "blurb":"Las palabras de la convivencia, como derechos, debate y consecuencias.",
  "intro":"Las palabras cívicas, para cómo convive la gente. Están sociedad, poder, justicia, ciudadanía, una minoría, derechos humanos, debate, una solución, una consecuencia y una influencia.",
- "gtitle":"Palabras largas hechas con piezas que ya tienes",
- "tip":[["build",[["giza","humano"],["arte","el espacio intermedio"]],"gizartea","sociedad"],["note","Ya has visto las dos piezas."],["note","Giza eskubideak, derechos humanos, une giza al eskubideak que ya conoces."],["build",[["herritar","ciudadano"],["-tasuna",""]],"herritartasuna","ciudadanía"],["build",[["konpondu","arreglar"],["bide","camino"]],"konponbidea","solución"],["note","Literalmente el camino del arreglo. Antes, konpondu pierde su -du, como ezkondu en ezkongabea."],["note","Gutxiengoa, minoría, se forma sobre gutxien, los menos."]]
+ "gtitle":"Palabras largas hechas con piezas que ya conoces",
+ "tip":[["build",[["giza","humano"],["arte","el espacio intermedio"]],"gizartea","sociedad"],["note","Ya has visto las dos piezas."],["note","Giza eskubideak, derechos humanos, une giza al eskubideak que ya conoces."],["build",[["herritar","ciudadano"],["-tasuna",""]],"herritartasuna","ciudadanía"],["build",[["konpondu","arreglar"],["bide","camino"]],"konponbidea","solución"],["note","Literalmente el camino del arreglo. Primero, konpondu pierde su -du, como ezkondu en ezkongabea."],["note","Gutxiengoa, minoría, se forma sobre gutxien, los menos."]]
 },
 "l37_feelings2":{
  "h":"4024975d",
@@ -10118,7 +10118,7 @@ var LESSON_ES={
  "title":"El mundo vivo",
  "blurb":"Clima, hábitat, fauna salvaje y las palabras para cuando algo va mal.",
  "intro":"Cambio climático, biodiversidad y hábitat. Fauna salvaje y espacios naturales. Terremoto, inundaciones y sequía. Un clima templado y el nivel del mar.",
- "gtitle":"Dos palabras lado a lado y tres unidas en una",
+ "gtitle":"Dos palabras una junto a otra y tres que van unidas",
  "tip":[["note","Muchas de estas son dos palabras puestas una junto a otra."],["say","klima aldaketa","cambio climático","Lleva el aldaketa de aldatu."],["say","itsas maila","nivel del mar","Lleva el itsas- que ya conoces."],["say","klima epela","un clima templado","Usa epela, templado."],["note","Otras se unen en una sola."],["build",[["lurra","tierra"],["ikara","temblor"]],"lurrikara","terremoto"],["build",[["basa","salvaje"],["bizitza","vida"]],"basabizitza","vida silvestre"],["note","Lehortea, sequía, se forma sobre lehor, seco. El -te marca un período de tiempo, como en gosete, hambruna, un tiempo de hambre."]]
 },
 "l64_enterprise":{
@@ -10159,13 +10159,13 @@ var LESSON_ES={
  "blurb":"Txokos, menús degustación, pil-pil y de dónde vienen los ingredientes.",
  "intro":"La comida fue una de las primeras lecciones. Este es el vocabulario de la gastronomía vasca. Están el txoko, la receta, el ingrediente, el pil-pil, una degustación, una técnica culinaria, los productos locales, reservar mesa y la bodega.",
  "gtitle":"Donde se guarda el vino",
- "tip":[["build",[["ardo","vino"],["-tegi","lugar"]],"ardandegia","bodega"],["note","Aquí ardo pasa a ser ardan-, y detrás de n, -tegi se escribe -degi, como en kiroldegia."],["note","Txokoa es una sociedad gastronómica privada donde los socios cocinan y comen juntos."],["note","El pil-pil se llama así por el sonido de su suave borboteo. El bacalao salado se mueve despacio en aceite de oliva y ajo hasta que la salsa emulsiona."],["build",[["dasta-","de dastatu, degustar"],["-keta",""]],"dastaketa","una degustación"],["note","El -tu de dastatu cae delante de -keta."],["say","mahaia erreserbatu","reservar mesa"]]
+ "tip":[["build",[["ardo","vino"],["-tegi","lugar"]],"ardandegia","bodega"],["note","Aquí ardo pasa a ser ardan-, y detrás de n, -tegi se escribe -degi, igual que detrás de la l en kiroldegia."],["note","Txokoa es una sociedad gastronómica privada donde los socios cocinan y comen juntos."],["note","El pil-pil se llama así por el sonido de su suave borboteo. El bacalao salado se mueve despacio en aceite de oliva y ajo hasta que la salsa emulsiona."],["build",[["dasta-","de dastatu, degustar"],["-keta",""]],"dastaketa","una degustación"],["note","El -tu de dastatu cae delante de -keta."],["say","mahaia erreserbatu","reservar mesa"]]
 },
 "l69_eras":{
  "h":"5349abde",
  "title":"Épocas y plazos",
  "blurb":"Siglos, décadas, duraciones y el límite de un plazo.",
- "intro":"Estas son las palabras para los períodos largos de tiempo y sus límites. Están una época, un siglo, una década, un plazo, una fecha límite, la duración, el vencimiento, un horario y una cronología.",
+ "intro":"Estas son las palabras para los períodos largos de tiempo y sus límites. Son una época, un siglo, una década, un plazo, una fecha límite, la duración, el vencimiento, un horario y una cronología.",
  "gtitle":"Epe y muga, un plazo y su límite",
  "tip":[["build",[["epe","un plazo"],["muga","un límite"]],"epemuga","una fecha límite"],["note","Es el mismo muga que en helmuga y zerumuga."],["build",[["iraun","durar"],["-pena",""]],"iraupena","duración"],["note","La n de iraun cae delante de -pen."],["warn","Iraungitzea, vencimiento, viene de otro verbo, iraungi, vencer o caducar."],["build",[["hamar","diez"],["-kada",""]],"hamarkada","década"],["build",[["ordu","hora"],["-tegi",""]],"ordutegia","horario"],["note","El mismo -tegi que en egutegia."],["pair",["garaian","en su momento"],["garaiz","a tiempo"]]]
 },
@@ -10173,7 +10173,7 @@ var LESSON_ES={
  "h":"0fcff49c",
  "title":"Matices y tonos",
  "blurb":"Índigo, turquesa, granate y la palabra para el propio matiz.",
- "intro":"Este es el último vocabulario de colores. Están índigo, turquesa, granate, verde oliva y beis, y después vivo, incoloro, brillante y desteñido. Con ellos llega ñabardura, la palabra para un matiz.",
+ "intro":"Esta es la última parte del vocabulario de colores. Están índigo, turquesa, granate, verde oliva y beis, y después vivo, incoloro, brillante y desteñido. Con ellos llega ñabardura, la palabra para un matiz.",
  "gtitle":"Otra vez gabe, y ñabar",
  "tip":[["build",[["ñabar","abigarrado o de muchos colores"],["-dura",""]],"ñabardura","un matiz o un tono de color"],["note","Ñabar es una forma de nabar, abigarrado, que es la grafía estándar del adjetivo. El sustantivo es siempre ñabardura, y se usa también para una diferencia sutil de significado."],["build",[["kolore","color"],["gabea","sin"]],"koloregabea","incoloro"],["note","El mismo gabe que en ezkongabea."],["build",[["distira","brillo"],["-tsu","lleno de"]],"distiratsua","brillante"],["note","Como en indartsua."],["say","kolorea galdu","desteñirse","Literalmente perder el color."],["note","El bizia de kolore biziak significa también vivo, que tiene vida, igual que en español."]]
 },
@@ -10181,17 +10181,17 @@ var LESSON_ES={
  "h":"07b75fb8",
  "title":"Cortesía y buenos deseos",
  "blurb":"Bienvenidas, brindis, disculpas y la palabra que los cierra.",
- "intro":"Tienes kaixo, agur y barkatu desde la primera lección. Estas son las palabras para momentos más formales, una buena acogida, un saludo que se envía a alguien, una disculpa formal, un deseo de buena suerte y un brindis.",
+ "intro":"Conoces kaixo, agur y barkatu desde la primera lección. Estas son las palabras para momentos más formales, una buena acogida, un saludo que se envía a alguien, una disculpa formal, un deseo de buena suerte y un brindis.",
  "gtitle":"On, bueno, la palabra que cierra un deseo",
- "tip":[["note","On significa bueno y cierra un deseo."],["pair",["egun on","buenos días"],["zorte on","buena suerte"]],["build",[["gau","noche"],["on","bueno"]],"gabon","buenas noches"],["build",[["ongi","bien"],["etorri","venir"]],"ongi etorri","bienvenido"],["note","Osasuna significa salud, y dicho con la copa en alto es el brindis. Topa! es el otro más habitual."],["pair",["agur","la palabra que dices"],["agurra","el sustantivo, un saludo o una despedida"]],["note","Barkamen eske es más formal y más serio que barkatu."],["build",[["barkamen","perdón"],["eske","pidiendo"]],"barkamen eske","pidiendo perdón"],["say","Laguntza eske nator.","Vengo a pedir ayuda."]]
+ "tip":[["note","On significa bueno y cierra un deseo."],["pair",["egun on","buenos días"],["zorte on","buena suerte"]],["build",[["gau","noche"],["on","bueno"]],"gabon","buenas noches"],["build",[["ongi","bien"],["etorri","venir"]],"ongi etorri","bienvenido"],["note","Osasuna significa salud, y dicho con la copa en alto es el brindis. Topa! es el otro brindis habitual."],["pair",["agur","la palabra que dices"],["agurra","el sustantivo, un saludo o una despedida"]],["note","Barkamen eske es más formal y más serio que barkatu."],["build",[["barkamen","perdón"],["eske","pidiendo"]],"barkamen eske","pidiendo perdón"],["say","Laguntza eske nator.","Vengo a pedir ayuda."]]
 },
 "l72_pairs":{
  "h":"811ddd50",
  "title":"Rico, pobre y preciso",
- "blurb":"Adjetivos que vienen como contrarios y se aprenden mejor por parejas.",
+ "blurb":"Adjetivos que vienen con su contrario y se aprenden mejor por parejas.",
  "intro":"La mayoría viene con su contrario, que es la manera más fácil de aprenderlos. Son rico y pobre, débil y robusto, y correcto y equivocado. El séptimo es zehatza, preciso.",
  "gtitle":"Palabras que vienen por parejas",
- "tip":[["note","Apréndelas de dos en dos."],["forms",[["aberatsa","pobrea"],["ahula","sendoa"],["zuzena","okerra"]]],["note","Conociste zuzen como todo recto. Como adjetivo significa también correcto o justo, y zuzendu es corregir o dirigir."],["note","Okerra es tanto equivocado como torcido."],["note","Pobrea viene del latín, como el español pobre. Txiroa significa lo mismo."],["note","Sendoa también significa sano o sólido."],["say","zehatz-mehatz","con precisión"]]
+ "tip":[["note","Apréndelas de dos en dos."],["forms",[["aberatsa","pobrea"],["ahula","sendoa"],["zuzena","okerra"]]],["note","Conociste zuzen como todo recto. Como adjetivo significa también correcto o justo, y zuzendu es corregir o dirigir."],["note","Okerra es tanto equivocado como torcido."],["note","Pobrea viene del latín, como el español pobre. Txiroa significa lo mismo."],["note","Sendoa también significa sano."],["say","zehatz-mehatz","con precisión"]]
 },
 "l73_cannot":{
  "h":"bf847f05",
@@ -10199,7 +10199,7 @@ var LESSON_ES={
  "blurb":"Insoportable, imprescindible, contradictorio y la palabra para no poder.",
  "intro":"Estos son adjetivos abstractos, insoportable, imprescindible, antiguo, complejo, polémico, sostenible y contradictorio. Dos de ellos se forman sobre ezin, no poder.",
  "gtitle":"Ezin, la palabra para no poder",
- "tip":[["note","Ezin significa no poder."],["build",[["jasan","soportar"],["ezin","no poder"]],"jasanezina","insoportable"],["note","Literalmente que no se puede soportar. Su contrario es jasangarria, soportable."],["build",[["ezin","no poder"],["beste","otro"]],"ezinbestekoa","imprescindible"],["note","Literalmente no puede ser de otra manera."],["build",[["eztabaida","debate"],["-garri",""]],"eztabaidagarria","polémico"],["note","Conociste -garri como que causa, en nekagarria. Aquí significa que se puede, así que eztabaidagarria es discutible."],["note","Kontraesankorra es kontraesan, contradicción, más -korra, e iraunkorra, duradero, tiene la misma terminación. -kor marca una tendencia, como en lehiakor."],["note","Antzinateko, de antzinate, antigüedad, es la palabra más específica para de la Antigüedad."]]
+ "tip":[["note","Ezin significa no poder."],["build",[["jasan","soportar"],["ezin","no poder"]],"jasanezina","insoportable"],["note","Literalmente que no se puede soportar. Su contrario es jasangarria, soportable."],["build",[["ezin","no poder"],["beste","otro"]],"ezinbestekoa","imprescindible"],["note","Literalmente no puede ser de otra manera."],["build",[["eztabaida","debate"],["-garri",""]],"eztabaidagarria","polémico"],["note","Conociste -garri como que causa, en nekagarria. Aquí significa que se puede, así que eztabaidagarria es discutible."],["note","Kontraesankorra es kontraesan, contradicción, más -korra, e iraunkorra, duradero, tiene la misma terminación. -kor marca una tendencia, como en lehiakor."],["note","Antzinateko, de antzinate, la Antigüedad, es la palabra más específica y significa de la Antigüedad."]]
 },
 "l74_nation":{
  "h":"c3be97ad",
@@ -10241,12 +10241,12 @@ var CHAPTER_ES={
 "The world around you":"El mundo que te rodea",
 "Getting your bearings":"Orientarse",
 "Describing the world":"Describir el mundo",
-"Work and the body":"El trabajo y el cuerpo",
+"Work and the body":"Trabajo y cuerpo",
 "People and traditions":"Gente y tradiciones",
 "Rights and language":"Derechos y lengua",
 "The city around you":"La ciudad que te rodea",
 "Inside the house":"Dentro de casa",
-"Animals and the land":"Los animales y la tierra",
+"Animals and the land":"Animales y tierra",
 "Where you come from":"De dónde vienes",
 "Words that carry weight":"Palabras de peso",
 "Business and figures":"Negocios y cifras",
