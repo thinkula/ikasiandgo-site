@@ -3001,8 +3001,8 @@ function ResultsScreen(props){
       )}
       {tab==="missed"&&(
         <div>
-          {score.missedWords.length>0&&(<div><p style={{margin:"0 0 8px",fontSize:11,fontWeight:800,color:"#C85070",textTransform:"uppercase",letterSpacing:0.8}}>X Missed ({score.missedWords.length})</p>{score.missedWords.map(function(w,i){return <MCard key={"m"+i} word={w} result={mmap[w.id]}/>;})}</div>)}
-          {score.closeWords.length>0&&(<div><p style={{margin:"10px 0 8px",fontSize:11,fontWeight:800,color:"#D97706",textTransform:"uppercase",letterSpacing:0.8}}>~ Almost ({score.closeWords.length})</p>{score.closeWords.map(function(w,i){return <MCard key={"c"+i} word={w} result={mmap[w.id]}/>;})}</div>)}
+          {score.missedWords.length>0&&(<div><p style={{margin:"0 0 8px",fontSize:11,fontWeight:800,color:"#C85070",textTransform:"uppercase",letterSpacing:0.8}}>{TX("X Missed","X Falladas")} ({score.missedWords.length})</p>{score.missedWords.map(function(w,i){return <MCard key={"m"+i} word={w} result={mmap[w.id]}/>;})}</div>)}
+          {score.closeWords.length>0&&(<div><p style={{margin:"10px 0 8px",fontSize:11,fontWeight:800,color:"#D97706",textTransform:"uppercase",letterSpacing:0.8}}>{TX("~ Almost","~ Casi")} ({score.closeWords.length})</p>{score.closeWords.map(function(w,i){return <MCard key={"c"+i} word={w} result={mmap[w.id]}/>;})}</div>)}
         </div>
       )}
       {tab==="all"&&(
@@ -3377,7 +3377,7 @@ function PaywallScreen(props){
         </button>
         {/* The trial belongs to the subscription and turns into the yearly
             charge. The price and the way out sit right under the button. */}
-        {trialAvailable&&annual&&<p style={{textAlign:"center",fontSize:12,color:"#6B6B70",margin:"0 0 12px",lineHeight:1.45,fontWeight:600}}>Then {price} a year. Cancel at least 24 hours before the trial ends and you are not charged.</p>}
+        {trialAvailable&&annual&&<p style={{textAlign:"center",fontSize:12,color:"#6B6B70",margin:"0 0 12px",lineHeight:1.45,fontWeight:600}}>{TX("Then "+price+" a year. Cancel at least 24 hours before the trial ends and you are not charged.","Después, "+price+" al año. Cancela al menos 24 horas antes de que termine la prueba y no se te cobrará.")}</p>}
         <button style={{width:"100%",backgroundColor:"transparent",border:"none",color:"#8E8E93",fontSize:13,cursor:"pointer",fontFamily:"inherit",padding:"10px",fontWeight:500}} onClick={onContinueFree}>
           {TX("Continue with free A1 words","Seguir con las palabras gratuitas de A1")}
         </button>
@@ -3812,7 +3812,7 @@ function PairsScreen(props){
             <div style={{padding:"20px 24px 0",textAlign:"center"}}>
               <div style={{width:72,height:72,borderRadius:"50%",background:"linear-gradient(135deg,#991B1B,#EF4444)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:34,boxShadow:"0 8px 24px rgba(239,68,68,0.3)"}}>⏰</div>
               <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{TX("Time's up!","¡Se acabó el tiempo!")}</p>
-              <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93"}}>{matched.length} of {pairCount} pairs matched · {sizeCfg.label}</p>
+              <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93"}}>{TX(matched.length+" of "+pairCount+" pairs matched","Has emparejado "+matched.length+" de "+pairCount+" parejas")} · {sizeCfg.label}</p>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:16}}>
                 {[{v:matched.length+"/"+pairCount,l:TX("Matched","Emparejadas"),c:"#1A1A1A"},{v:moves,l:TX("Moves","Jugadas"),c:"#F97316"}].map(function(s){return(
                   <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 6px"}}>
@@ -3851,7 +3851,7 @@ function PairsScreen(props){
                 );})}
               </div>
               {isTimed&&secs>0&&<div style={{backgroundColor:"#EDFAF3",borderRadius:12,padding:"9px 12px",marginBottom:12}}>
-                <p style={{margin:0,fontSize:13,fontWeight:800,color:"#19A85A"}}>⏱️ {secs}s to spare!</p>
+                <p style={{margin:0,fontSize:13,fontWeight:800,color:"#19A85A"}}>{TX("⏱️ "+secs+"s to spare!","⏱️ ¡Te han sobrado "+secs+" s!")}</p>
               </div>}
               {/* Left out when it would only repeat the numbers above it. */}
               {(bestMoves>0||bestTime>0)&&newBest!=="first"&&newBest!=="both"&&<p style={{margin:"0 0 16px",fontSize:12,color:"#8E8E93",fontWeight:600}}>{TX("Best here: fewest "+bestMoves+" moves · fastest "+fmtT(bestTime),"Tu mejor marca aquí: "+bestMoves+" jugadas · "+fmtT(bestTime))}</p>}
