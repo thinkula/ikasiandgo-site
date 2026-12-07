@@ -13,6 +13,7 @@
     "check-vocab": "node tools/check-vocab.js",
     "check-lessons": "node tools/check-lessons.js",
     "check-numbers": "node tools/check-numbers.js",
+    "check-games": "node tools/check-games.js",
     "preflight": "node tools/preflight.js"
   },
   "keywords": [],

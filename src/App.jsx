@@ -3974,12 +3974,12 @@ function GamesScreen(props){
   },[]);
 
   var games=[
-    {id:"koloreak",emoji:"🎨",title:"Koloreak",desc:TX("Match Basque color words to real color swatches, and guess the color from the word","Relaciona los colores en euskera con muestras de color reales y adivina el color a partir de la palabra"),tag:TX("Colors","Colores"),soon:true,color:"#7C3AED",dark:"#4C1D95",fn:onKoloreak,best:kolBest,stats:[TX("32 colors","32 colores"),"A1-B2",TX("Two modes","Dos modos")],pro:false},
-    {id:"txoko",emoji:"👨‍🍳",title:TX("Basque Kitchen","Cocina vasca"),desc:TX("Cook 31 Basque dishes and meals by choosing the right Basque ingredients","Cocina 31 platos y comidas vascas eligiendo los ingredientes correctos en euskera"),tag:TX("Cooking","Cocina"),soon:true,color:"#C2510E",dark:"#92400E",fn:onTxoko,best:txokoBest,stats:[TX("31 dishes","31 platos"),TX("5 steps each","5 pasos cada uno"),"A1-B2"],pro:false},
-    {id:"arbola",emoji:"🌳",title:"Arbola Familiarra",desc:TX("Build ten Basque family portraits by adding the right family members one by one","Completa diez retratos de familia vascos añadiendo uno a uno a los familiares correctos"),tag:TX("Family","Familia"),soon:true,color:"#0D9488",dark:"#134E4A",fn:onArbola,best:arbolaBest,stats:[TX("10 families","10 familias"),TX("5 or 6 members","5 o 6 miembros"),"A1-B2"],pro:false},
+    {id:"koloreak",emoji:"🎨",title:"Koloreak",desc:TX("Match Basque color words to real color swatches, and guess the color from the word","Relaciona los colores en euskera con muestras de color reales y adivina el color a partir de la palabra"),tag:TX("Colors","Colores"),color:"#7C3AED",dark:"#4C1D95",fn:onKoloreak,best:kolBest,stats:[TX("32 colors","32 colores"),"A1-B2",TX("Two modes","Dos modos")],pro:false},
+    {id:"txoko",emoji:"👨‍🍳",title:TX("Basque Kitchen","Cocina vasca"),desc:TX("Cook 31 Basque dishes and meals by choosing the right Basque ingredients","Cocina 31 platos y comidas vascas eligiendo los ingredientes correctos en euskera"),tag:TX("Cooking","Cocina"),color:"#C2510E",dark:"#92400E",fn:onTxoko,best:txokoBest,stats:[TX("31 dishes","31 platos"),TX("5 steps each","5 pasos cada uno"),"A1-B2"],pro:false},
+    {id:"arbola",emoji:"🌳",title:"Arbola Familiarra",desc:TX("Build ten Basque family portraits by adding the right family members one by one","Completa diez retratos de familia vascos añadiendo uno a uno a los familiares correctos"),tag:TX("Family","Familia"),color:"#0D9488",dark:"#134E4A",fn:onArbola,best:arbolaBest,stats:[TX("10 families","10 familias"),TX("5 or 6 members","5 o 6 miembros"),"A1-B2"],pro:false},
     {id:"tap",emoji:"⚡",title:TX("Tap the Word","Toca la palabra"),desc:TX("Tap the right translation before the timer runs out. Speed increases every 3 rounds","Toca la traducción correcta antes de que se acabe el tiempo. La velocidad aumenta cada 3 rondas"),tag:TX("Speed","Velocidad"),color:"#F97316",dark:"#C2510E",fn:onTap,best:tapBest,stats:[TX("10 rounds","10 rondas"),TX("Gets faster","Cada vez más rápido"),TX("Combo points","Puntos por combo")],pro:false},
-    {id:"ordutegi",emoji:"🕐",title:"Ordutegi",desc:TX("Plan your day in Basque, using numbers and times in real-life scenarios","Organiza tu día en euskera usando números y horas en situaciones reales"),tag:TX("Numbers","Números"),soon:true,color:"#0369A1",dark:"#0C4A6E",fn:onOrdutegi,best:ordBest,stats:[TX("23 scenarios","23 situaciones"),TX("Numbers & time","Números y horas"),"A1-B2"],pro:false},
-    {id:"kalkulua",emoji:"🧮",title:"Kalkulagailua",desc:TX("Work out the sum, then pick the answer written as a Basque number, from zero to a thousand","Haz la operación y elige la respuesta escrita como número en euskera, del cero al mil"),tag:TX("Math","Cálculo"),soon:true,color:"#4F46E5",dark:"#312E81",fn:onKalkulua,best:kalkBest,bestLabel:TX("Highest level","Nivel más alto"),stats:[TX("4 levels","4 niveles"),"+ − × ÷",TX("0 to 1,000","Del 0 al 1000")],pro:true},
+    {id:"ordutegi",emoji:"🕐",title:"Ordutegi",desc:TX("Plan your day in Basque, using numbers and times in real-life scenarios","Organiza tu día en euskera usando números y horas en situaciones reales"),tag:TX("Numbers","Números"),color:"#0369A1",dark:"#0C4A6E",fn:onOrdutegi,best:ordBest,stats:[TX("23 scenarios","23 situaciones"),TX("Numbers & time","Números y horas"),"A1-B2"],pro:false},
+    {id:"kalkulua",emoji:"🧮",title:"Kalkulagailua",desc:TX("Work out the sum, then pick the answer written as a Basque number, from zero to a thousand","Haz la operación y elige la respuesta escrita como número en euskera, del cero al mil"),tag:TX("Math","Cálculo"),color:"#4F46E5",dark:"#312E81",fn:onKalkulua,best:kalkBest,bestLabel:TX("Highest level","Nivel más alto"),stats:[TX("4 levels","4 niveles"),"+ − × ÷",TX("0 to 1,000","Del 0 al 1000")],pro:true},
     {id:"pairs",emoji:"🃏",title:TX("Memory Pairs","Parejas"),desc:TX("Flip cards to match Basque words with their English translations","Da la vuelta a las cartas para emparejar las palabras en euskera con su traducción al español"),tag:TX("Memory","Memoria"),color:"#19A85A",dark:"#0E7A40",fn:onPairs,best:pairsBest,bestLabel:TX("Cleared","Completados"),stats:[TX("4-8 pairs","4-8 parejas"),TX("Timed","Con tiempo"),TX("All topics","Todos los temas")],pro:false},
   ];
 
@@ -4454,6 +4454,101 @@ function TapScreen(props){
     </div>
   );
 }
+// The scenario games in Spanish. GAME_ES[game][key] carries the description
+// and, in s, an [instruction, hint] pair for every step, in the order the
+// English steps come. The keywords, the names, and everything the screens
+// store stay as they are, so progress saved in one language is still there
+// in the other. h is a fingerprint of the English the Spanish was written
+// from, and tools/check-games.js fails when the two drift apart.
+var GAME_ES={
+"txoko":{
+"pintxoak":{"h":"f1ad36d6","desc":"Los bocados clásicos de los bares vascos","s":[["Corta el pan en rebanadas","La base de muchos pintxos, aunque no de todos. Una gilda no lleva"],["Pon encima una loncha de queso","El queso que más te guste"],["Añade una tira de pimiento rojo","Rojo y cortado a lo largo"],["Termina con un chorrito de aceite","De oliva, normalmente"],["Atraviésalo con un palillo y di el nombre de lo que has hecho","Un bocado pequeño sujeto con un palillo. Cada bar hace los suyos"]]},
+"marmitakoa":{"h":"162b4ea6","desc":"Guiso de bonito con patatas","s":[["Primero pocha una cebolla","La cebolla y el pimiento son la base del guiso"],["Añade un pimiento rojo en tiras","Aporta color y calidez"],["Pela y trocea la patata","Espesa el guiso mientras se cuece"],["Cúbrelo todo con agua","Y deja cocer a fuego lento hasta que la patata esté tierna"],["Añade el bonito al final, en tacos","Hegaluzea es bonito del norte. Se hace en minutos"]]},
+"pastel_vasco":{"h":"db2b02ec","desc":"El pastel vasco, relleno de crema o de cerezas","s":[["Tamiza la harina","Irina es harina, el cuerpo de la masa"],["Incorpora la mantequilla blanda","Gurina es mantequilla. El pastel se hace con ella, no con aceite"],["Pesa el azúcar","Es lo que lo endulza. No escatimes"],["Incorpora la almendra molida","Arbendola es almendra"],["Rellénalo a la antigua, con fruta roja","Gerezia es cereza. Los primeros se rellenaban con cerezas de Itsasu"]]},
+"bacalao_pil_pil":{"h":"730bb596","desc":"Bacalao en salazón en su propia salsa de ajo","s":[["Pon el bacalao en remojo toda la noche","El remojo le quita la sal"],["Echa aceite de oliva en abundancia","El aceite y la gelatina del propio bacalao son toda la salsa"],["Fríe en él el ajo laminado a fuego suave","Se retira antes de que se dore"],["Añade una guindilla seca pequeña","Pipermina es guindilla, el cuarto ingrediente"],["Mueve la cazuela en círculos a fuego lento hasta que ligue la salsa, y di su nombre","Se llama así por el sonido del borboteo suave"]]},
+"tortilla_espanola":{"h":"cc2fb43f","desc":"Tortilla de patatas, gruesa y hecha a fuego lento","s":[["Corta las patatas en láminas finas","El corazón de la tortilla"],["Fríelas despacio en abundante aceite","El suficiente para cubrir las patatas"],["Bate los huevos","De cuatro a seis para una sartén entera"],["Sazona con sal","Echa sal a las patatas y a los huevos"],["Ponla en la mesa y llama a todos","Jan es comer. Jan eta edan, comer y beber, van juntos"]]},
+"piperrada":{"h":"f73f3fd3","desc":"Guiso vasco de pimientos y tomate","s":[["Calienta el aceite en una sartén ancha","El suficiente para cubrir el fondo de la sartén"],["Pocha la cebolla cortada en tiras","Con el calor se vuelve dulce"],["Añade los pimientos troceados","Verdes y rojos. El plato lleva su nombre"],["Añade tomates maduros","Se cuecen hasta que quedan blandos"],["Sazona con sal","Ve probando"]]},
+"ensalada_vasca":{"h":"bb2c81f5","desc":"Lechuga, tomate y un buen aceite","s":[["Trocea la lechuga","Con las manos, no con cuchillo"],["Corta el tomate en rodajas","Maduro y rojo"],["Ralla la zanahoria","Aporta color y dulzor"],["Aliña con un chorrito de aceite","Aceite de oliva"],["Termina con sal","Solo una pizca"]]},
+"txakolina_pintxo":{"h":"0d9e32b2","desc":"Qué beber y con qué acompañarlo","s":[["Sirve el txakoli","Vino blanco vasco. Se sirve desde lo alto"],["Coloca el pan","En rebanadas, para poner cosas encima"],["Pon una anchoa encima","Uno de los ingredientes favoritos para un pintxo"],["Acompaña con queso","Idiazabal, el queso vasco de leche de oveja"],["La palabra más general para lo que hay en la copa","Ardoa es vino. Txakolina es un tipo y ardoa son todos"]]},
+"oilaskoa_piperradarekin":{"h":"e38a7ecf","desc":"Pollo guisado con pimientos, tomate y cebolla","s":[["Dora los trozos de pollo","Primero se corta en trozos"],["Pocha la cebolla","El comienzo de la salsa"],["Añade pimientos rojos y verdes","La salsa es una piperrada, y debe su nombre al pimiento"],["Añade los tomates","Se cuecen junto con los pimientos"],["Guisa el pollo en la salsa. Es el verbo para cocinar un plato","Prestatu es preparar, y también cocinar un plato. Afaria prestatu es hacer la cena"]]},
+"alubias_de_tolosa":{"h":"6ed790cd","desc":"Las famosas alubias negras de Tolosa","s":[["Cuece las alubias negras a fuego lento","Las alubias de Tolosa son oscuras, casi negras"],["Cuece la berza aparte","Aza es col o berza. Los acompañamientos se cuecen aparte de las alubias"],["Cuece el embutido rojo","Txorizoa es chorizo"],["Cuece el embutido oscuro, el que se hace con sangre","Odolkia es morcilla"],["Añade un trozo de tocino curado","Cada uno añade los acompañamientos que le gustan"]]},
+"merluza_en_salsa_verde":{"h":"f4537872","desc":"Merluza en salsa verde de perejil","s":[["Prepara los lomos de merluza","Uno de los pescados favoritos de la cocina vasca"],["Lamina el ajo sobre el aceite","A fuego suave, para que no se dore"],["Pica un buen puñado de perejil","Es lo que pone verde la salsa"],["Añade las almejas, todavía cerradas","Txirla es almeja. Se abren en el caldo caliente"],["Mueve la cazuela hasta que todo ligue en una salsa","Se liga moviendo la cazuela, como el pil-pil, sin batir"]]},
+"revuelto_de_hongos":{"h":"50ea343d","desc":"Hongos silvestres revueltos con huevo","s":[["Limpia y lamina los hongos","Hongos silvestres de los montes vascos"],["Calienta el aceite","Un buen chorro en la sartén"],["Añade el ajo","Solo un diente, en láminas finas"],["Echa los huevos batidos","Dos o tres por persona, removidos hasta que cuajen lo justo"],["Sazona con sal","Prueba antes"]]},
+"bakailao_ajoarriero":{"h":"8919f4c5","desc":"Bacalao en salazón con ajo, cebolla, pimientos y tomate","s":[["Desmiga el bacalao desalado","Antes se pone en remojo para quitarle la sal"],["Fríe el ajo a fuego suave","Da nombre al plato. Ajoarriero empieza por ajo"],["Pocha la cebolla","Despacio, hasta que esté dulce"],["Añade los pimientos","Pimientos rojos, cortados en tiras"],["Incorpora el tomate","Es lo que liga la salsa"]]},
+"txuleta_a_la_parrilla":{"h":"36d33f29","desc":"Chuletón madurado a la brasa","s":[["Elige un buen chuletón","Una chuleta gruesa, con hueso"],["Di qué carne es, la de la vaca","Behikia es carne de vacuno. Une behi, vaca, y -ki"],["Ásala sobre brasas vivas","Fuego fuerte y poco tiempo"],["Córtala en trozos gruesos para servir","Un filete, una loncha, un trozo separado del hueso"],["La palabra más general para lo que hay en la tabla","Haragia es carne. Behikia es un tipo"]]},
+"sagardotegi_plater":{"h":"1975cf22","desc":"Lo que se sirve en la sidrería","s":[["Se abre la barrica. Da el grito","La señal para llenar el vaso en la barrica"],["Recoge la sidra en el vaso","Se sirve desde lo alto para airearla"],["Sirve la tortilla","La tortilla de bacalao es el entrante habitual"],["Saca el chuletón","Lo bastante grande para toda la mesa"],["Saca el postre, que es queso, nueces y un dulce hecho con esta fruta","Irasagarra es membrillo"]]},
+"arroz_con_leche":{"h":"2db382ee","desc":"Arroz cocido despacio en leche","s":[["Calienta la leche","Leche entera, calentada despacio"],["Ralla dentro un poco de cáscara de limón","Limoia es limón. Solo se echa la cáscara"],["Echa una rama de canela","Kanela es canela"],["Cuando la leche hierva, echa el arroz","Después baja el fuego hasta que esté tierno"],["Incorpora el azúcar","Al final, cuando el arroz ya esté tierno"]]},
+"patatas_fritas_caseras":{"h":"13f091c0","desc":"Cortadas gruesas y fritas dos veces","s":[["Pela las patatas","Cortadas gruesas"],["Calienta abundante aceite","De girasol o de oliva, el suficiente para cubrirlas"],["Fríelas hasta que estén doradas","Se fríen dos veces para que queden más crujientes"],["Sazona con sal","Échala enseguida, cuando aún están calientes"],["Pon algo verde al lado","Barazkia es verdura"]]},
+"menu_del_dia":{"h":"030b7eb6","desc":"El menú de mediodía entre semana","s":[["Lee el menú","Normalmente un primero, un segundo y postre"],["Pide la ensalada","Una ensalada verde sencilla es un primero habitual"],["Elige el pescado","El pescado es un segundo habitual"],["Termina con fruta","Fruta de temporada o un postre pequeño"],["Pide un café","A menudo un cortado, para terminar"]]},
+"gosaria_euskalduna":{"h":"f2bbc838","desc":"El desayuno, al estilo vasco","s":[["Empieza la mañana","Gosaria es desayuno. Gosaldu es desayunar"],["Prepara el café","Solo y fuerte o con leche"],["Tuesta el pan","Ogia es pan. Ogitegi es panadería, el lugar del pan"],["Sirve un vaso de leche","Para los niños o para el café"],["Siéntate a comer","Es desayunar. Tómate tu tiempo"]]},
+"intxaursaltsa":{"h":"f2a8a20d","desc":"Crema de nueces, postre de Navidad","s":[["Reúne las nueces","Recién peladas son las mejores"],["Calienta la leche","Leche entera"],["Añade el azúcar","Endulza con generosidad"],["Machaca las nueces en la leche y di el nombre del postre","Une intxaur, nuez, y saltsa, salsa. Se come caliente en la cena de Nochebuena"],["Hierve para que espese","Remueve sin parar para que no se queme"]]},
+"hegaluzea_tomatearekin":{"h":"73232ac1","desc":"Bonito del norte con tomate","s":[["Calienta un buen aceite de oliva","El suficiente para cubrir el fondo de la sartén"],["Pocha la cebolla despacio","La base de la salsa"],["Añade los tomates","Maduros y bien cocidos"],["Coloca los tacos de bonito en la salsa","Hegaluzea es bonito del norte"],["Sazona con sal","Prueba antes"]]},
+"mamia":{"h":"d7b8173b","desc":"Cuajada, postre tradicional vasco","s":[["Calienta la leche de oveja","La leche de oveja da el resultado más cremoso"],["La leche cuaja, y esto es lo que resulta","Mamia es la cuajada, hecha con leche de oveja y servida con miel"],["Échale un hilo de miel","Eztia es miel. Mamia se come a menudo con ella"],["Sirve con nueces","Machacadas, por encima"],["Prueba si está dulce","Debe quedar ligeramente dulce"]]},
+"pintxo_bar_crawl":{"h":"9bc94203","desc":"Una tarde de bar en bar","s":[["Pide un pintxo","Uno o dos en cada bar, y al siguiente"],["Sirve una cerveza fría","Garagardoa une garagar, cebada, y ardoa, vino. Literalmente, vino de cebada"],["Mira a lo largo de la barra. Es la palabra para todo eso","Janaria es comida. Cada bar tiene su especialidad"],["Llámalo cena","Una ronda de pintxos puede ser perfectamente la cena"],["Levanta el vaso antes de seguir","Edan es beber. Edaria es una bebida y edateko ura es agua potable"]]},
+"piperrada_euskalduna":{"h":"b00bcb29","desc":"Seguir una receta, la de la piperrada","s":[["Busca las instrucciones escritas que vas a seguir","Errezeta es receta, y viene del español. Errezetari jarraitu es seguir una"],["Haz la lista de ingredientes","Pimiento, tomate, cebolla, aceite y huevo"],["Usa productos de la zona","Pimientos y tomates de huertas cercanas"],["Cocínalo a fuego lento, como dicen las instrucciones","Sukaldaritza teknika es técnica culinaria"],["Di el nombre del plato de la receta","Piperrada es el guiso de pimiento, tomate y cebolla"]]},
+"ardandegi_bisita":{"h":"566c4eff","desc":"Una visita a una bodega vasca","s":[["Visita la bodega","Ardandegia une ardo, vino, y -tegi, lugar. Es la misma terminación de sagardotegi"],["Prueba los vinos","Una cata guiada. Sorber, remover y escupir"],["Aprende sobre gastronomía","Gastronomia es la cultura de la comida de un lugar"],["Sirve el vino","Rioja tinto o txakoli blanco"],["Reserva una mesa","El restaurante está junto a la bodega"]]},
+"bazkaria_etxean":{"h":"d6ecb356","desc":"La comida del domingo en casa","s":[["Prepara la comida del domingo","La gran comida familiar de la semana"],["Siéntate a comer","Bazkaldu es comer a mediodía"],["Termina con fruta del frutero, una manzana","Sagarra es manzana, la primera mitad de sagardoa, sidra"],["Pon una jarra de agua en la mesa","Ura es agua, la que hay en todas las mesas"],["Disfruta de la comida","Come bien y come despacio"]]},
+"mahaia_prestatu":{"h":"6e80ec86","desc":"Poner la mesa para una persona","s":[["Pon el plato en el centro","Redondo, llano y lo primero que se pone"],["Pon el cuchillo a la derecha","El de cortar"],["Pon el tenedor a la izquierda","Una horca pequeña, si separas la palabra en sus piezas"],["Añade la cuchara a la derecha del cuchillo","Para la sopa"],["Termina con el vaso encima del cuchillo","Literalmente, un recipiente para beber"]]},
+"askaria":{"h":"8eaacd87","desc":"La comida ligera entre la comida y la cena","s":[["Corta dos rebanadas de pan","Casi todas las meriendas empiezan como un bocadillo"],["Pon entre las dos un trozo de chocolate","Dulce, oscuro y se derrite un poco"],["Sirve un vaso de zumo de naranja","Fruta exprimida, en un vaso"],["Calienta un poco de leche en una taza ancha","La taza ancha en la que mojas las galletas"],["Di el nombre de lo que acabas de preparar","Va entre la comida y la cena"]]},
+"gilda":{"h":"4b059828","desc":"Aceituna, anchoa y guindilla en vinagre en un palillo","s":[["Pincha una aceituna verde","Pequeña, verde y salada"],["Envuélvela con una anchoa","Un pescado pequeño y salado"],["Añade una guindilla verde, de las de Ibarra","Pipermina es guindilla"],["Di en qué se encurtió la guindilla","Ozpina es vinagre. Es lo que le da a la gilda su punto ácido"],["Pide algo de beber para acompañarla","Cualquier cosa que pedirías en el bar"]]},
+"txistorra":{"h":"61941975","desc":"El embutido rojo y fino de Navarra","s":[["Empieza con carne fresca de cerdo picada","La carne, no el animal"],["Machaca un poco de ajo y añádelo","Fuerte, blanco y viene en dientes"],["Sazónala con sal","Una pizca, no un puñado"],["Dale el color rojo","Piperrautsa es pimentón, hecho de pimientos rojos secos y molidos"],["Di de qué animal viene la carne","Txerrikia se forma sobre esta palabra"]]},
+"pastela_eta_izozkia":{"h":"61221b7f","desc":"Pastel y helado","s":[["Corta un trozo de pastel","Ni un bollo ni una tarta de varias capas"],["Añade una cucharada de nata montada","Esnegaina es nata. Une esne, leche, y gaina, la parte de arriba"],["Añade una bola de helado","Su nombre se forma sobre la palabra para hielo"],["Ralla un poco de chocolate por encima","Dulce y oscuro"],["Reparte una cuchara","Para el helado"]]}
+},
+"ordutegi":{
+"goizeko_iratzargailua":{"h":"4c850d3a","desc":"Poner la alarma de la mañana","s":[["Tienes la alarma puesta a las 7 de la mañana. Di el número siete","Zazpi es siete. Zazpiak Bat, las siete son una, es el lema de las siete provincias"],["Tienes que estar listo en 15 minutos. Di quince","Hamabost es quince. Une hamar, 10, y bost, 5"],["El autobús pasa cada 10 minutos. Di diez","Hamar es diez. El euskera cuenta de veinte en veinte. Hogei es 20 y hogeita hamar, veinte y diez, es 30"],["Solo tienes 1 euro para el autobús. Di uno","Bat es uno, y también la palabra para un o una. Etxe bat es una casa"],["Pones 2 alarmas por si acaso. Di dos","Bi es dos, y también los dos. Bietan significa en los dos"]]},
+"merkatuan":{"h":"15aba9b8","desc":"De compras en el mercado","s":[["Quieres 3 manzanas. Di tres","Hiru es tres. Hirugarrena es tercero e hiruko es un trío"],["Cuestan 5 euros cada una. Di cinco","Bost es cinco. Bosgarrena es quinto"],["Coges 6 tomates. Di seis","Sei es seis, y suena como la palabra española seis sin la s final"],["El vendedor te pregunta cuánto quieres. Di cuánto","Zenbat es cuánto o cuántos. Zenbat da? es \"¿Cuánto es?\""],["Pagas 20 euros. Di veinte","Hogei es veinte, la base con la que cuenta el euskera. Las decenas pares son sus múltiplos, berrogei 40, hirurogei 60 y laurogei 80"]]},
+"autobus_geltokian":{"h":"0d1bce62","desc":"En la estación de autobuses","s":[["El autobús sale a las 7. Di siete","Zazpi es siete. Zazpiak Bat, las siete son una, es el lema de las siete provincias"],["Necesitas el andén 4. Di cuatro","Lau es cuatro. Suena como la primera sílaba de la palabra española laurel"],["El viaje dura 8 horas. Di ocho","Zortzi es ocho. Aparece entero dentro de hamazortzi, diez ocho, que es dieciocho"],["El billete cuesta 9 euros. Di nueve","Bederatzi es nueve, el más largo de los números de una cifra"],["Son y cuarto. ¿Cómo se dice?","Eta laurdena es y cuarto. Eta es y, laurdena es el cuarto"]]},
+"jatetxean":{"h":"55a7b602","desc":"En el restaurante","s":[["Reserva una mesa para 2. Di dos","Bi es dos, y también los dos. Bietan significa en los dos"],["El menú del día cuesta 12 euros. Di doce","Hamabi es doce. Une hamar, 10, y bi, 2. Los números del 12 al 19 se forman así"],["Quieres dejar propina. Pregunta por el porcentaje","Ehunekoa es porcentaje. Une ehun, 100, y -eko, de. Literalmente, de cien"],["Dividís la cuenta por la mitad. Di mitad","Erdia es mitad o medio. Ordu erdia es media hora y erdiak es y media"],["El camarero dice que son menos cuarto. ¿Cómo se dice?","Laurden gutxi es menos cuarto. Une laurdena, el cuarto, y gutxi, menos"]]},
+"eskolan":{"h":"bbfad191","desc":"En la escuela","s":[["La clase empieza a las 9. Di nueve","Bederatzi es nueve, el más largo de los números de una cifra"],["Estás en el aula 11. Di once","Hamaika es once. También significa un sinfín. Hamaika aldiz es infinidad de veces"],["Hay 20 alumnos. Di veinte","Hogei es veinte, la base con la que cuenta el euskera. Las decenas pares son sus múltiplos, berrogei 40, hirurogei 60 y laurogei 80"],["El examen tiene 15 preguntas. Di quince","Hamabost es quince. Une hamar, 10, y bost, 5"],["¡Sacas un 100! Di cien","Ehun es cien. Berrehun es 200 e hirurehun es 300. Las centenas se forman de manera regular"]]},
+"futbol_partida":{"h":"e48629f5","desc":"Viendo un partido de fútbol","s":[["El partido empieza a las 6 de la tarde. Di seis","Sei es seis, y suena como la palabra española seis sin la s final"],["El Athletic marca primero. Di primero","Lehena es primero. Después los ordinales llevan -garren, como bigarrena e hirugarrena"],["Descanso, van 2-0. Di dos","Bi es dos, y también los dos. Bietan significa en los dos"],["Pitido final, se han marcado 3 goles. Di tres","Hiru es tres. Hirugarrena es tercero e hiruko es un trío"],["1000 aficionados lo celebran. Di mil","Mila es mil. Mila esker, mil gracias, es la forma de decir muchas gracias"]]},
+"bankuan":{"h":"6f0f5795","desc":"En el banco","s":[["Ingresas 100 euros. Di cien","Ehun es cien. Berrehun es 200 e hirurehun es 300. Las centenas se forman de manera regular"],["El cajero te pide la mitad del formulario. Di mitad","Erdia es mitad o medio. Ordu erdia es media hora y erdiak es y media"],["Sacas 40 euros. Di cuarenta","Berrogei es cuarenta, dos veintes. El francés también cuenta así en quatre-vingts"],["La comisión es de 50 céntimos. Di cincuenta","Berrogeita hamar es cincuenta, dos veintes y un diez"],["Tu nuevo saldo es de 1000 euros. Di mil","Mila es mil. Mila esker, mil gracias, es la forma de decir muchas gracias"]]},
+"eguraldia":{"h":"c045ad48","desc":"Consultando la previsión del tiempo","s":[["La temperatura es de 12 grados. Di doce","Hamabi es doce. Une hamar, 10, y bi, 2. Los números del 12 al 19 se forman así"],["Probabilidad de lluvia del 50%. Di cincuenta por ciento","Ehuneko berrogeita hamar es cincuenta por ciento. Con ehuneko delante de cualquier número tienes los demás"],["Viento de 30 km/h. Di treinta","Hogeita hamar es treinta. Hogei es 20, ta es y, hamar es 10. Literalmente, veinte y diez"],["Índice UV de 11. Di once","Hamaika es once. También significa un sinfín. Hamaika aldiz es infinidad de veces"],["Lluvia la mitad del día. Di mitad","Erdia es mitad o medio. Ordu erdia es media hora y erdiak es y media"]]},
+"telefonoz":{"h":"8048bcf7","desc":"Al teléfono","s":[["Tu número de teléfono empieza por 6. Di seis","Sei es seis, y suena como la palabra española seis sin la s final"],["El número de teléfono tiene 9 cifras. Di nueve","Bederatzi es nueve, el más largo de los números de una cifra"],["Esperas en línea 8 minutos. Di ocho","Zortzi es ocho. Aparece entero dentro de hamazortzi, diez ocho, que es dieciocho"],["Pulsa la opción 1 para euskera. Di uno","Bat es uno, y también la palabra para un o una. Etxe bat es una casa"],["Te devuelven la llamada en 20 minutos. Di veinte","Hogei es veinte, la base con la que cuenta el euskera. Las decenas pares son sus múltiplos, berrogei 40, hirurogei 60 y laurogei 80"]]},
+"kiroldegian":{"h":"adf5a137","desc":"En el polideportivo","s":[["La piscina abre a las 7 de la mañana. Di siete","Zazpi es siete. Zazpiak Bat, las siete son una, es el lema de las siete provincias"],["Nadas 10 largos. Di diez","Hamar es diez. El euskera cuenta de veinte en veinte. Hogei es 20 y hogeita hamar, veinte y diez, es 30"],["El abono cuesta 30 euros. Di treinta","Hogeita hamar es treinta. Hogei es 20, ta es y, hamar es 10. Literalmente, veinte y diez"],["El gimnasio tiene 5 cintas de correr. Di cinco","Bost es cinco. Bosgarrena es quinto"],["Tienes el pulso a 100 pulsaciones por minuto. Di cien","Ehun es cien. Berrehun es 200 e hirurehun es 300. Las centenas se forman de manera regular"]]},
+"jaiegunean":{"h":"da2293dc","desc":"Organizando una celebración","s":[["La fiesta empieza a las 9 de la noche. Di nueve","Bederatzi es nueve, el más largo de los números de una cifra"],["Invitas a 12 amigos. Di doce","Hamabi es doce. Une hamar, 10, y bi, 2. Los números del 12 al 19 se forman así"],["Compra 2 botellas de vino. Di dos","Bi es dos, y también los dos. Bietan significa en los dos"],["La tarta de cumpleaños tiene 40 velas. Di cuarenta","Berrogei es cuarenta, dos veintes. El francés también cuenta así en quatre-vingts"],["La música sigue hasta y media. Di media","Erdia es mitad o medio. Ordu erdia es media hora y erdiak es y media"]]},
+"ospitalean":{"h":"20852c66","desc":"En el hospital","s":[["Tienes cita a las 11 de la mañana. Di once","Hamaika es once. También significa un sinfín. Hamaika aldiz es infinidad de veces"],["Sala número 4. Di cuatro","Lau es cuatro. Suena como la primera sílaba de la palabra española laurel"],["El médico te pregunta la edad. Tienes 30 años. Di treinta","Hogeita hamar es treinta. Hogei es 20, ta es y, hamar es 10. Literalmente, veinte y diez"],["Toma el medicamento 3 veces al día. Di tres","Hiru es tres. Hirugarrena es tercero e hiruko es un trío"],["Vuelve dentro de 15 días. Di quince","Hamabost es quince. Une hamar, 10, y bost, 5"]]},
+"asteko_egunak":{"h":"d99f1b57","desc":"Los cinco días de la semana laboral","s":[["Se acaba el fin de semana y empieza otra vez la semana de trabajo","Astelehena es lunes. Une aste, semana, y lehena, primero. Literalmente, el primero de la semana"],["El segundo día, llamado así por el medio de la semana","Asteartea es martes. Une aste, semana, y artea, medio o entre. Literalmente, en medio de la semana"],["Se llama así, según la explicación habitual, por el último día de una antigua semana de tres días","Asteazkena es miércoles. Une aste, semana, y azkena, último. Suele explicarse como el último día de una antigua semana de tres días"],["El que queda entre el miércoles y el viernes","Osteguna es jueves. Ostegunean es el jueves, para decir cuándo, y ostegunero es todos los jueves"],["El último día de trabajo, el que la gente anuncia con alivio","Ostirala es viernes. Ostirala da! es \"¡Es viernes!\""]]},
+"asteburua":{"h":"3970dcbe","desc":"El fin de semana y la forma de la semana","s":[["Los dos días del final de la semana, en una sola palabra","Asteburua es fin de semana. Une aste, semana, y burua, cabeza o final. Se forma igual que el español fin de semana"],["El primero de esos dos días","Larunbata es sábado. Larunbatean es el sábado, para decir cuándo, y larunbatero es todos los sábados"],["El segundo, el último día antes de la semana de trabajo","Igandea es domingo. Se suele relacionar con igan, subir, aunque el origen es incierto. Igandero es todos los domingos"],["Siete de ellos juntos","Astea es semana. Astero es todas las semanas y astebete es una semana entera"],["Uno de esos siete, de amanecer a amanecer","Eguna es el día. Egunero es todos los días y egunsentia es el amanecer"]]},
+"gaur_eta_bihar":{"h":"af1a8740","desc":"Situar un día respecto a hoy","s":[["El día en el que estás ahora mismo","Gaur es hoy. Gaur goizean es esta mañana"],["El que viene después","Bihar es mañana. Solo una vocal lo separa de behar, que significa necesitar"],["El que acabas de dejar atrás","Atzo es ayer. Atzo arratsaldean es ayer por la tarde"],["Dentro de dos días, y el euskera tiene una palabra corta para eso","Etzi es pasado mañana. Etzi joango naiz es \"Iré pasado mañana\""],["Hace dos días, y también hay una palabra para eso","Herenegun es anteayer. Atzo es ayer y herenegun es dos días atrás"]]},
+"eguna":{"h":"a8becf4b","desc":"Mañana, tarde, noche y ahora","s":[["El tramo antes del mediodía, cuando te levantas","Goizean es por la mañana. Goizero es todas las mañanas y goiz jaiki es levantarse temprano"],["El tramo después de la comida y antes de que oscurezca","Arratsaldean es por la tarde. Arratsaldero es todas las tardes"],["El tramo oscuro entre un día y el siguiente","Gaua es la noche. Gauean es por la noche y gauerdia es medianoche, literalmente mitad de la noche"],["Este preciso momento, ni antes ni después","Orain es ahora. Oraintxe es ahora mismo y oraindik es todavía"],["La palabra que usas para preguntar en qué momento pasa algo","Noiz? es ¿cuándo? Noiz etorriko zara? es \"¿Cuándo vendrás?\""]]},
+"urtearen_hasiera":{"h":"426740cb","desc":"El año y los meses que lo abren","s":[["La vuelta completa de doce meses","Urtea es el año. Urteberri es Año Nuevo y urtebete es un año entero"],["Una doceava parte, llamada así por un ciclo completo de la luna","Hilabetea es mes. Une hil, luna o mes, y bete, lleno. Literalmente, un ciclo completo de la luna"],["El que abre el año","Urtarrila es enero. Suele leerse como urte, año, más hil, mes, el mes que empieza el año"],["El mes del lobo","Otsaila es febrero. Suele explicarse como otso, lobo, más hil, mes, el mes del lobo"],["El tercer mes del año","Martxoa es marzo. Viene del latín Martius"]]},
+"udako_hilabeteak":{"h":"3a528839","desc":"De la primavera a pleno verano","s":[["El mes en el que suele caer el Aberri Eguna","Apirila es abril. Viene del latín Aprilis. El Aberri Eguna, el Día de la Patria Vasca, se celebra el Domingo de Resurrección, que suele caer en abril"],["El quinto mes del año","Maiatza es mayo. Viene del latín Maius"],["El soleado, con eki en la raíz","Ekaina es junio. Eki, sol, está en la raíz"],["El mes de la cosecha","Uztaila es julio. Uzta, cosecha, está en la raíz"],["El mes de la Aste Nagusia en Bilbo y en Donostia","Abuztua es agosto. Viene del latín Augustus. Bilbo y Donostia celebran cada una su Aste Nagusia, la Semana Grande, en agosto"]]},
+"urtearen_amaiera":{"h":"f9baaa79","desc":"Del otoño al final del año","s":[["El mes del helecho, cuando empieza la cosecha de manzana para la sidra","Iraila es septiembre. Suele explicarse como ira, helecho, más hil, mes. Empieza la cosecha de manzana para la sidra"],["El que tiene un nombre que significa escaso","Urria es octubre. Urri significa escaso, el mes en que se acaba la abundancia del verano"],["El mes de la siembra","Azaroa es noviembre. Suele explicarse como hazi, semilla, más aro, época, el mes de la siembra"],["El mes de Gabonak","Abendua es diciembre. Viene del latín adventus, Adviento. Gabonak, la Navidad, es una celebración importante"],["Lo que está en la pared y reúne los doce","Egutegia es calendario. Une egun, día, y -tegi, lugar. Literalmente, el lugar de los días"]]},
+"urtaroak":{"h":"a3f8a33c","desc":"Las cuatro estaciones del año","s":[["Las cuatro juntas","Urtaroak es las estaciones, en plural. Urtaroa es una estación"],["La que tiene un nombre que significa verano nuevo","Udaberria es primavera. Une uda, verano, y berria, nuevo. Literalmente, verano nuevo"],["La estación suave, rara vez muy calurosa por el Atlántico","Uda es verano. Udan es en verano. Los veranos vascos son suaves y rara vez muy calurosos"],["El final del verano y la temporada de setas","Udazkena es otoño. Une uda, verano, y azkena, último o final. Literalmente, el final del verano"],["Nieve en el monte y lluvia en la costa","Negua es invierno. Neguan es en invierno y neguko jaiak son las fiestas de invierno"]]},
+"ordua":{"h":"433050f7","desc":"Leer el reloj","s":[["Sesenta de estos hacen una hora","Minutua es minuto. Bost minutu es cinco minutos y ordubete es una hora"],["Sesenta de estos hacen uno de aquellos","Segundoa es segundo, la unidad de tiempo. Viene del español. Segundo bat es un segundo"],["La hora en la que el reloj da una sola campanada","Ordu batean es a la una. Ordu bietan es a las dos"],["Treinta minutos después de la hora en punto, que el euskera pone en plural","Eta erdiak es y media. Ordu bat eta erdiak es la una y media, con el plural solo en erdi"],["Un rato de treinta minutos, que no es la misma expresión","Ordu erdia es media hora. Y media es eta erdiak, una expresión distinta"]]},
+"beti_eta_sekula":{"h":"f1fe372c","desc":"Con qué frecuencia pasa algo","s":[["Todas las veces, sin excepción","Beti es siempre. Beti bezala es como siempre y betiko es eterno"],["Ni una sola vez, dicho con fuerza","Sekula es nunca, con énfasis. Viene del latín saecula, siglos. Es más fuerte que inoiz ez"],["En cualquier momento, la palabra que pide una pregunta","Inoiz es alguna vez en una pregunta, y nunca cuando va con ez. Inoiz joan zara? es \"¿Has ido alguna vez?\""],["De cuando en cuando, pero no a menudo","Noizbehinka es de vez en cuando. Une noiz, cuándo, behin, una vez, y -ka"],["Ahora no, sino en algún momento posterior","Gero es luego o después. Gero arte! es \"¡Hasta luego!\""]]},
+"iragana_eta_etorkizuna":{"h":"e601979c","desc":"Los periodos de tiempo más largos","s":[["Todo lo que ya queda atrás","Iragana es el pasado. Iragana ezin da aldatu es \"El pasado no se puede cambiar\""],["Todo lo que está por venir","Etorkizuna es el futuro. Viene de etorri, venir, más -kizun, que indica lo que está por ocurrir"],["Cien años","Mendea es siglo. Hogeita batgarren mendea es el siglo XXI"],["Diez años","Hamarkada es década. Une hamar, diez, y -kada. Azken hamarkadan es en la última década"],["La palabra que da nombre a todo este juego","Ordutegia es horario. Une ordu, hora, y -tegia. Ordutegi estua es un horario apretado"]]}
+},
+"arbola":{
+"etxeberria":{"h":"5c11ac95","desc":"Una familia tradicional de caserío vasco","s":[["Lleva cocinando desde el amanecer, la madre de la casa","Ama es madre. Aparece en Amalur, la Madre Tierra"],["El padre llega a casa justo antes de la cena","Aita es padre. Aita Gurea es el padrenuestro en euskera"],["El bebé de la casa duerme arriba","Haurra es niño o bebé. Haur es la raíz"],["La abuela ya está sentada a la mesa","Amona es abuela, de ama, madre, más ona, buena"],["El abuelo ha estado todo el día en el campo","Aitona es abuelo, de aita, padre, más ona, bueno"]]},
+"mendizabal":{"h":"0ada8ce3","desc":"Una casa de un pueblo de montaña y los parientes que pasan a verla","s":[["El chico mayor está fuera jugando, su hijo","Semea es hijo. Seme es la raíz y la -a es el artículo"],["La niña más pequeña es su hija","Alaba es hija. No la confundas con Araba, la provincia"],["El hermano de la madre está de visita el fin de semana","Osaba es tío. Osaba-izebak significa tíos y tías"],["La hermana del padre también está aquí","Izeba es tía, de cualquiera de los dos lados de la familia"],["No es pariente, pero es como de la familia","Laguna es amigo. Lagunartea es un círculo de amigos"]]},
+"aizpurua":{"h":"28954ffb","desc":"Una familia de la costa y los primos que vienen de visita","s":[["Un chico habla del hermano con el que creció","Anaia es hermano, como lo dice un hombre. Una mujer dice neba"],["Un chico habla de su hermana pequeña","Arreba es hermana, como lo dice un hombre. Una mujer dice ahizpa"],["Los dos que los criaron, juntos","Gurasoak es los padres. Guraso es uno de ellos, el padre o la madre"],["Llega un primo de Bilbo, un chico","Lehengusua es primo. Lehen significa primero"],["Llega una prima de Donostia, una chica","Lehengusina es prima, una de las pocas palabras del euskera con forma femenina propia"],["También ha venido el niño pequeño de su hermana","Iloba es sobrino o sobrina, la misma palabra para los dos"]]},
+"urrutia":{"h":"68722ff6","desc":"Una pareja vasca de hoy y las palabras para quienes la forman","s":[["Dos personas que construyen una vida juntas, vistas como un par","Bikotea es pareja. Bikote es un par"],["La mujer con la que él se casó","Emaztea es esposa. Senar-emazteak significa marido y mujer"],["El hombre con el que ella se casó","Senarra es marido. Senar es la raíz"],["El día en que se casaron, y vinieron todos","Ezkontza es boda. Ezkondu es casarse"],["Ella dice que es su pareja, no su marido","Bikotekidea es pareja o compañero. Une bikote, pareja, y kidea, miembro. Vale para hombre y para mujer"]]},
+"goikoetxea":{"h":"6650c033","desc":"Una familia y las palabras para lo que ha sido de sus vidas","s":[["Ahora cría a los niños ella sola","Guraso bakarra es progenitor único. Une guraso, padre o madre, y bakarra, solo"],["Su chico ya es todo un adulto","Semea es hijo. Seme es la raíz y la -a es el artículo"],["Una mujer habla de la hermana que la ayuda","Ahizpa es hermana, como lo dice una mujer. Un hombre dice arreba"],["El lado de él, todos esos parientes de su exmarido","Senitartea es los parientes, la familia extensa. Senide es un pariente"],["El matrimonio se acabó hace años, y así es como se describe ella","Dibortziatua es divorciado. Dibortzioa es el divorcio"],["Su hermano no se casó nunca","Ezkongabea es soltero, de ezkondu, casarse, más gabea, sin"]]},
+"zubiaurre":{"h":"aa758737","desc":"Cuatro generaciones y las palabras que las unen","s":[["Todos los que vinieron antes, generaciones atrás","Arbasoak es antepasados. Arbaso es uno de ellos"],["Todos los que nacieron más o menos en la misma época, una capa de la familia","Belaunaldia es generación, de belaun, que es a la vez rodilla y generación"],["Los años antes de hacerte mayor","Haurtzaroa es infancia, de haur, niño"],["Lo que se transmite cuando alguien muere","Herentzia es herencia. La palabra jurídica propia del euskera es jaraunspena"],["Todo eso dibujado en una página, con forma de árbol","Arbola es árbol, un préstamo romance junto a zuhaitza, la palabra propia del euskera. Un árbol genealógico suele ser zuhaitz genealogikoa"]]},
+"arrieta":{"h":"8e953f30","desc":"Una foto de familia y quién sale en ella","s":[["Todos juntos en la foto, la familia entera","Familia es familia. La palabra viene del latín. Sendia es otra palabra del euskera para lo mismo"],["Una mujer señala a su hermano en la foto","Neba es hermano, como lo dice una mujer. Un hombre dice anaia"],["El chico de delante, con una gran sonrisa","Mutila es chico. Mutil zaharra, literalmente chico viejo, significa solterón"],["La chica que está a su lado","Neska es chica. Neska-mutilak significa chicos y chicas"],["No el bebé. La palabra de todos los días para un crío","Umea es crío, la palabra de todos los días. Haurra es la más neutra"],["La foto la hizo alguien a quien nadie de la familia conoce, una persona sin más","Pertsona es persona, un préstamo del latín persona"]]},
+"uriarte":{"h":"0d3ff6fb","desc":"La calle en la que viven y la gente que hay en ella","s":[["La mujer de al lado, que conoce a la familia desde hace años","Bizilaguna es vecino, de bizi, vivir, más laguna, amigo"],["La persona de más edad de la calle, con ochenta y muchos años y sin parentesco con nadie de aquí","Adinekoa es persona mayor, la palabra respetuosa, más suave que zaharra, viejo"],["Un hombre saluda desde la puerta de la panadería","Gizona es hombre. Gizarte, sociedad, se forma sobre la misma raíz"],["Una mujer le devuelve el saludo desde el balcón","Emakumea es mujer. Andrea, señora, es una alternativa respetuosa"],["Todos los hijos de su hermana a la vez, sobrinos y sobrinas","Lobak es sobrinos y sobrinas. Una sola palabra para los dos"],["En el impreso oficial, la palabra única para marido o mujer","Ezkontidea es cónyuge, la palabra formal tanto para el marido como para la mujer"]]},
+"larranaga":{"h":"9f5f31f4","desc":"Cómo se forma una familia, y cómo se vuelve a formar","s":[["La trajeron a casa cuando era un bebé, y ahora es su hija","Seme-alaba adoptatua es hijo adoptado. Une seme-alaba, hijo o hija, y adoptatua"],["El trámite que lo hizo oficial","Adopzioa es adopción. Adoptatu es adoptar"],["Su abuela perdió a su marido hace años","Alarguna es viudo o viuda, la misma palabra para los dos"],["Lo que puso fin al matrimonio de sus padres","Dibortzioa es divorcio. Dibortziatua es divorciado"],["No solo padres e hijos. También tíos y primos","Familia zabala es familia extensa. Une familia y zabala, ancho"]]},
+"garmendia":{"h":"8e3754cc","desc":"Familia política, herederos y la casa que los sobrevive","s":[["El hombre que se casó con su hija","Suhia es yerno. Suhi-errainak significa yernos y nueras"],["La mujer que se casó con su hijo","Erraina es nuera. Errain es la raíz"],["La casa misma, que se hereda con su propio nombre","Etxe-ondarea es la casa familiar. Une etxe, casa, y ondarea, patrimonio"],["Quien seguirá con todo cuando ellos falten","Ondorengoa es descendiente o heredero, de ondoren, después"],["Los lazos que los unen a todos, en una palabra","Ahaidetasuna es parentesco. Ahaide es un pariente"],["El hospital pregunta a quién llamar. A la familia más cercana","Senide hurbilak es familiares cercanos. Une senide, pariente, y hurbilak, cercanos"]]}
+}
+};
+// Called by each screen on the list it has just built. It writes the Spanish
+// over the English in place, so the screens read the same fields either way.
+function gameEs(game,list,stepsField){
+  if(LANG!=="es")return list;
+  var m=GAME_ES[game]||{};
+  list.forEach(function(it){
+    var e=m[it.key];if(!e)return;
+    it.desc=e.desc;
+    (it[stepsField]||[]).forEach(function(st,i){
+      var p=e.s[i];if(!p)return;
+      st.instruction=p[0];st.hint=p[1];
+    });
+  });
+  return list;
+}
+// End of the Spanish games.
+
 function BasqueKitchenScreen(props){
   var VOCABULARY=_VOCAB;
   var onBack=props.onBack,isPro=props.isPro,onUpgrade=props.onUpgrade;
@@ -4700,6 +4795,7 @@ function BasqueKitchenScreen(props){
       {instruction:"Hand out a spoon",keyword:"koilara",hint:"For the ice cream"},
     ]},
   ];
+  gameEs("txoko",DISHES,"stages");
 
   var LIVES=3;
   var _dish=useState(null);var dish=_dish[0];var setDish=_dish[1];
@@ -4762,7 +4858,7 @@ function BasqueKitchenScreen(props){
   // uses for its scenarios, so the badge is read off the content and cannot
   // drift from it when a stage or a word's tag changes.
   var DISH_LEVELS=["A1","A2","B1","B2"];
-  var LEVEL_NAMES={A1:"BEGINNER",A2:"ELEMENTARY",B1:"INTERMEDIATE",B2:"UPPER INTERMEDIATE"};
+  var LEVEL_NAMES={A1:TX("BEGINNER","PRINCIPIANTE"),A2:TX("ELEMENTARY","BÁSICO"),B1:TX("INTERMEDIATE","INTERMEDIO"),B2:TX("UPPER INTERMEDIATE","INTERMEDIO ALTO")};
   function dishLevel(d){
     var top=0;
     for(var i=0;i<d.stages.length;i++){
@@ -5119,15 +5215,15 @@ function BasqueKitchenScreen(props){
       {/* Warm kitchen header */}
       <div data-hdr="1" style={{background:"linear-gradient(160deg,#92400E,#C2510E)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:4}}>
-          <button className="hit44" aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
+          <button className="hit44" aria-label={TX("Back","Atrás")} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
           <div style={{flex:1}}>
-            <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Basque Kitchen</p>
-            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.7)",fontWeight:600}}>Cook classic Basque dishes</p>
+            <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>{TX("Basque Kitchen","Cocina vasca")}</p>
+            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.7)",fontWeight:600}}>{TX("Cook classic Basque dishes","Cocina platos vascos clásicos")}</p>
           </div>
           {best>0&&(
             <div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"5px 11px",border:"1px solid rgba(255,255,255,0.3)",textAlign:"center"}}>
               <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{best}</p>
-              <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.7)",fontWeight:700}}>BEST</p>
+              <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.7)",fontWeight:700}}>{TX("BEST","RÉCORD")}</p>
             </div>
           )}
         </div>
@@ -5138,20 +5234,20 @@ function BasqueKitchenScreen(props){
         {completedDishes.length>0&&(
           <div style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:12,padding:"8px 12px",marginTop:8,display:"flex",alignItems:"center",gap:8}}>
             <span style={{fontSize:16}}>{"\u{1F37D}\uFE0F"}</span>
-            <p style={{margin:0,fontSize:12,fontWeight:700,color:"#fff",whiteSpace:"nowrap"}}>Served {completedDishes.length} of {DISHES.length} dishes</p>
+            <p style={{margin:0,fontSize:12,fontWeight:700,color:"#fff",whiteSpace:"nowrap"}}>{TX("Served "+completedDishes.length+" of "+DISHES.length+" dishes","Has servido "+completedDishes.length+" de "+DISHES.length+" platos")}</p>
             <div style={{flex:1,minWidth:60,height:6,backgroundColor:"rgba(255,255,255,0.25)",borderRadius:3,overflow:"hidden",marginLeft:"auto"}}>
               <div style={{height:"100%",width:(DISHES.length?Math.round(completedDishes.length/DISHES.length*100):0)+"%",backgroundColor:"#fff",borderRadius:3,transition:"width 0.4s ease"}}/>
             </div>
           </div>
         )}
-        <p style={{margin:"8px 0 0",fontSize:12,color:"rgba(255,255,255,0.6)",fontWeight:500}}>5 steps per dish · {LIVES} lives · tap to start cooking</p>
+        <p style={{margin:"8px 0 0",fontSize:12,color:"rgba(255,255,255,0.6)",fontWeight:500}}>{TX("5 steps per dish · "+LIVES+" lives · tap to start cooking","5 pasos por plato · "+LIVES+" vidas · toca para empezar a cocinar")}</p>
       </div>
 
       <div style={{padding:"14px"}}>
         {/* Level selector. The dishes run from A1 to B2, and a cook who is
             past the beginner ones should not have to scroll through them to
             find something that stretches them. The choice is remembered. */}
-        <div role="tablist" aria-label="Level" style={{display:"flex",gap:6,marginBottom:14}}>
+        <div role="tablist" aria-label={TX("Level","Nivel")} style={{display:"flex",gap:6,marginBottom:14}}>
           {["all"].concat(DISH_LEVELS).map(function(L){
             var inL=L==="all"?DISHES:DISHES.filter(function(d){return dishLevel(d)===L;});
             if(!inL.length)return null;
@@ -5162,7 +5258,7 @@ function BasqueKitchenScreen(props){
                 setLvlFilter(L);
                 try{STORE.set('kitchen_level',L).catch(function(){});}catch(e){}
               }} style={{flex:1,padding:"7px 0 6px",borderRadius:12,border:on?"none":"1px solid #E5E5EA",backgroundColor:on?"#C2510E":"#fff",color:on?"#fff":"#1C1C1E",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
-                <p style={{margin:0,fontSize:13,fontWeight:900,lineHeight:1.1}}>{L==="all"?"All":L}</p>
+                <p style={{margin:0,fontSize:13,fontWeight:900,lineHeight:1.1}}>{L==="all"?TX("All","Todos"):L}</p>
                 <p style={{margin:"2px 0 0",fontSize:11,fontWeight:700,color:on?"rgba(255,255,255,0.8)":"#8E8E93"}}>{cooked}/{inL.length}</p>
               </button>
             );
@@ -5187,7 +5283,7 @@ function BasqueKitchenScreen(props){
                   {isDone&&(
                     <div style={{position:"absolute",top:10,right:10,backgroundColor:"rgba(255,255,255,0.9)",borderRadius:20,padding:"3px 10px",display:"flex",alignItems:"center",gap:4}}>
                       <span style={{fontSize:11}}>✓</span>
-                      <span style={{fontSize:11,fontWeight:800,color:d.color}}>Cooked!</span>
+                      <span style={{fontSize:11,fontWeight:800,color:d.color}}>{TX("Cooked!","¡Cocinado!")}</span>
                     </div>
                   )}
                   <div style={{display:"flex",alignItems:"center",gap:12,position:"relative"}}>
@@ -5205,7 +5301,7 @@ function BasqueKitchenScreen(props){
                   </div>
                 </div>
                 <div style={{backgroundColor:isDone?d.bg:"#fff",padding:"9px 16px",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
-                  <p style={{margin:0,fontSize:11,color:isDone?d.color:"#8E8E93",fontWeight:isDone?700:500}}>{isDone?"✓ Cooked. Cook again?":d.stages.length+" steps to complete"}</p>
+                  <p style={{margin:0,fontSize:11,color:isDone?d.color:"#8E8E93",fontWeight:isDone?700:500}}>{isDone?TX("✓ Cooked. Cook again?","✓ Cocinado. ¿Otra vez?"):d.stages.length+TX(" steps to complete"," pasos para completarlo")}</p>
                   <span style={{fontSize:15,color:d.color,fontWeight:700}}>{"›"}</span>
                 </div>
               </button>
@@ -5247,7 +5343,7 @@ function BasqueKitchenScreen(props){
         <div style={{position:"absolute",inset:0,opacity:0.06,backgroundImage:"radial-gradient(circle,#fff 1px,transparent 1px)",backgroundSize:"18px 18px",pointerEvents:"none"}}/>
         {/* Nav row */}
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:16,position:"relative"}}>
-          <button className="hit44" aria-label="Close" onClick={function(){setDish(null);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>✕</button>
+          <button className="hit44" aria-label={TX("Close","Cerrar")} onClick={function(){setDish(null);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>✕</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:16,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>{dish.emoji} {dish.name}</p>
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)",fontWeight:600,fontStyle:"italic"}}>{dish.desc}</p>
@@ -5256,7 +5352,7 @@ function BasqueKitchenScreen(props){
             {score>0&&(
               <div style={{backgroundColor:"rgba(255,255,255,0.22)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid rgba(255,255,255,0.3)"}}>
                 <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{score}</p>
-                <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)",fontWeight:700}}>PTS</p>
+                <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)",fontWeight:700}}>{TX("PTS","PTOS")}</p>
               </div>
             )}
             {/* Lives */}
@@ -5275,7 +5371,7 @@ function BasqueKitchenScreen(props){
             </div>
           );})}
         </div>
-        <p style={{margin:"8px 0 0",fontSize:11,color:"rgba(255,255,255,0.55)",fontWeight:700,position:"relative"}}>STEP {stage+1} OF {dish.stages.length}</p>
+        <p style={{margin:"8px 0 0",fontSize:11,color:"rgba(255,255,255,0.55)",fontWeight:700,position:"relative"}}>{TX("STEP ","PASO ")}{stage+1}{TX(" OF "," DE ")}{dish.stages.length}</p>
       </div>
 
       <div style={{padding:"12px 14px",display:"flex",flexDirection:"column",gap:10}}>
@@ -5287,10 +5383,10 @@ function BasqueKitchenScreen(props){
               <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"12px auto 0"}}/>
               <div style={{padding:"20px 24px 0",textAlign:"center"}}>
                 <div style={{width:76,height:76,borderRadius:"50%",background:"linear-gradient(135deg,"+DARK+","+COLOR+")",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:38,boxShadow:"0 8px 24px rgba(0,0,0,0.2)"}}>{lives>0?dish.emoji:"💔"}</div>
-                <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{lives>0?"Dish served!":"Dish ruined!"}</p>
-                <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>{lives>0?dish.name+", perfection!":"Out of lives. Give it another go"}</p>
+                <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{lives>0?TX("Dish served!","¡Plato servido!"):TX("Dish ruined!","¡Plato arruinado!")}</p>
+                <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>{lives>0?dish.name+TX(", perfection!",", ¡perfecto!"):TX("Out of lives. Give it another go","Sin vidas. Inténtalo otra vez")}</p>
                 <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:16}}>
-                  {[{v:scoreRef.current,l:"Points",c:COLOR},{v:(lives>0?dish.stages.length:stage)+"/"+dish.stages.length,l:"Steps",c:"#1A1A1A"},{v:completedDishes.length+"/"+DISHES.length,l:"Dishes",c:"#19A85A"}].map(function(s){return(
+                  {[{v:scoreRef.current,l:TX("Points","Puntos"),c:COLOR},{v:(lives>0?dish.stages.length:stage)+"/"+dish.stages.length,l:TX("Steps","Pasos"),c:"#1A1A1A"},{v:completedDishes.length+"/"+DISHES.length,l:TX("Dishes","Platos"),c:"#19A85A"}].map(function(s){return(
                     <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 6px"}}>
                       <p style={{margin:0,fontSize:20,fontWeight:900,color:s.c,lineHeight:1}}>{s.v}</p>
                       <p style={{margin:"3px 0 0",fontSize:11,color:"#8E8E93",fontWeight:700}}>{s.l}</p>
@@ -5298,12 +5394,12 @@ function BasqueKitchenScreen(props){
                   );})}
                 </div>
                 <div style={{display:"flex",gap:8,marginBottom:lives>0?10:0}}>
-                  <button onClick={function(){startDish(dishIdx);}} style={{flex:1,padding:"14px",borderRadius:16,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>Cook again</button>
-                  <button onClick={function(){setDish(null);setDone(false);}} style={{flex:1,padding:"14px",borderRadius:16,border:"none",backgroundColor:COLOR,color:"#fff",fontSize:14,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+DARK}}>Menu</button>
+                  <button onClick={function(){startDish(dishIdx);}} style={{flex:1,padding:"14px",borderRadius:16,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{TX("Cook again","Cocinar otra vez")}</button>
+                  <button onClick={function(){setDish(null);setDone(false);}} style={{flex:1,padding:"14px",borderRadius:16,border:"none",backgroundColor:COLOR,color:"#fff",fontSize:14,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+DARK}}>{TX("Menu","Menú")}</button>
                 </div>
                 {lives>0&&(
                   <button onClick={function(){startDish(nextDishIdx);}} style={{width:"100%",padding:"13px",borderRadius:16,border:"1.5px solid "+nextDish.color,backgroundColor:nextDish.bg,color:nextDish.color,fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>
-                    Next: {nextDish.emoji} {nextDish.name} →
+                    {TX("Next: ","Siguiente ")}{nextDish.emoji} {nextDish.name} →
                   </button>
                 )}
               </div>
@@ -5321,14 +5417,14 @@ function BasqueKitchenScreen(props){
               <p style={{margin:0,fontSize:12,color:DARK,fontWeight:700}}>💡 {currentStage&&currentStage.hint}</p>
             </div>
           ):(
-            <button className="hit44" onClick={function(){setShowHint(true);}} style={{background:"none",border:"1.5px solid #E8E8E8",borderRadius:20,padding:"4px 14px",fontSize:11,fontWeight:700,color:"#AEAEB2",cursor:"pointer",fontFamily:"inherit"}}>💡 Hint</button>
+            <button className="hit44" onClick={function(){setShowHint(true);}} style={{background:"none",border:"1.5px solid #E8E8E8",borderRadius:20,padding:"4px 14px",fontSize:11,fontWeight:700,color:"#AEAEB2",cursor:"pointer",fontFamily:"inherit"}}>{TX("💡 Hint","💡 Pista")}</button>
           )}
         </div>
 
         {/* ── Streak badge ── */}
         {streak>=3&&flash==="correct"&&(
           <div style={{textAlign:"center",animation:"popIn 0.25s cubic-bezier(0.34,1.56,0.64,1)"}}>
-            <span style={{fontSize:13,fontWeight:900,color:DARK,backgroundColor:"#fff",padding:"5px 18px",borderRadius:20,border:"1.5px solid "+COLOR,boxShadow:"0 2px 8px rgba(0,0,0,0.08)"}}>🔥 {streak} in a row! +2 pts</span>
+            <span style={{fontSize:13,fontWeight:900,color:DARK,backgroundColor:"#fff",padding:"5px 18px",borderRadius:20,border:"1.5px solid "+COLOR,boxShadow:"0 2px 8px rgba(0,0,0,0.08)"}}>{TX("🔥 "+streak+" in a row! +2 pts","🔥 ¡"+streak+" seguidas! +2 ptos")}</span>
           </div>
         )}
 
@@ -5547,6 +5643,7 @@ function OrduegiScreen(props){
       {instruction:"The word this whole game is named after",keyword:"ordutegia",hint:"Ordutegia: timetable or schedule. Ordu (hour) + -tegia. Ordutegi estua is a tight schedule"},
     ]},
   ];
+  gameEs("ordutegi",SCENARIOS,"stages");
 
   var _scenario=useState(null);var scenario=_scenario[0];var setScenario=_scenario[1];
   var _scenIdx=useState(0);var scenIdx=_scenIdx[0];var setScenIdx=_scenIdx[1];
@@ -5586,10 +5683,10 @@ function OrduegiScreen(props){
   // Map keyword → display numeral for big visual
   var NUMERAL={bat:"1",bi:"2",hiru:"3",lau:"4",bost:"5",sei:"6",zazpi:"7",zortzi:"8",
     bederatzi:"9",hamar:"10",hamaika:"11",hamabi:"12",hamabost:"15",hogei:"20",
-    hogeitahamar:"30",berrogei:"40",berrogeita_hamar:"50",ehun:"100",mila:"1,000",
+    hogeitahamar:"30",berrogei:"40",berrogeita_hamar:"50",ehun:"100",mila:numFmt(1000),
     erdia:"½",ehunekoa:"%",ehuneko_berrogeita_hamar:"50%",ordu_bat:"1:00",
-    ordu_biak:"2:00",laurden_gutxi:"¼ to",eta_laurdena:"¼ past",zenbat:"?",
-    lehena:"1st",bigarrena:"2nd",hirugarrena:"3rd"};
+    ordu_biak:"2:00",laurden_gutxi:TX("¼ to","menos ¼"),eta_laurdena:TX("¼ past","y ¼"),zenbat:"?",
+    lehena:TX("1st","1.º"),bigarrena:TX("2nd","2.º"),hirugarrena:TX("3rd","3.º")};
 
   // Smart distractors: nearby numbers for each keyword
   var NEARBY={
@@ -5865,14 +5962,14 @@ function OrduegiScreen(props){
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
       <div data-hdr="1" style={{background:"linear-gradient(160deg,#0C4A6E,#0369A1)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:4}}>
-          <button className="hit44" aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
+          <button className="hit44" aria-label={TX("Back","Atrás")} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Ordutegi</p>
-            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:600}}>Numbers & time in real life</p>
+            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:600}}>{TX("Numbers & time in real life","Números y horas en la vida real")}</p>
           </div>
           {best>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"5px 11px",border:"1px solid rgba(255,255,255,0.3)",textAlign:"center"}}>
             <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{best}</p>
-            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:700}}>BEST</p>
+            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:700}}>{TX("BEST","RÉCORD")}</p>
           </div>}
         </div>
         {/* The rules line stays up whatever the progress. It used to be
@@ -5882,13 +5979,13 @@ function OrduegiScreen(props){
         {completed.length>0&&(
           <div style={{backgroundColor:"rgba(255,255,255,0.12)",borderRadius:12,padding:"8px 12px",marginTop:8,display:"flex",alignItems:"center",gap:8}}>
             <span style={{fontSize:14}}>✅</span>
-            <p style={{margin:0,fontSize:12,fontWeight:700,color:"#fff"}}>Completed {completed.length} of {SCENARIOS.length} scenarios</p>
+            <p style={{margin:0,fontSize:12,fontWeight:700,color:"#fff"}}>{TX("Completed "+completed.length+" of "+SCENARIOS.length+" scenarios","Has completado "+completed.length+" de "+SCENARIOS.length+" situaciones")}</p>
             <div style={{display:"flex",gap:3,marginLeft:"auto"}}>
               {SCENARIOS.map(function(s,i){return <div key={i} style={{width:8,height:8,borderRadius:"50%",backgroundColor:completed.indexOf(s.key)!==-1?"#fff":"rgba(255,255,255,0.25)"}}/>;  })}
             </div>
           </div>
         )}
-        <p style={{margin:"8px 0 0",fontSize:12,color:"rgba(255,255,255,0.7)",fontWeight:500}}>5 steps per scenario · {LIVES} lives · {MAX_SECS} seconds a step. A point for each step done without a hint, a miss or a timeout.</p>
+        <p style={{margin:"8px 0 0",fontSize:12,color:"rgba(255,255,255,0.7)",fontWeight:500}}>{TX("5 steps per scenario · "+LIVES+" lives · "+MAX_SECS+" seconds a step. A point for each step done without a hint, a miss, or a timeout.","5 pasos por situación · "+LIVES+" vidas · "+MAX_SECS+" segundos por paso. Un punto por cada paso hecho sin pista, sin fallo y sin que se acabe el tiempo.")}</p>
       </div>
 
       <div style={{padding:"14px"}}>
@@ -5900,7 +5997,7 @@ function OrduegiScreen(props){
           {opensTime&&(
             <div style={{margin:"14px 2px 10px",display:"flex",alignItems:"center",gap:10}}>
               <div style={{flex:1,height:1,backgroundColor:"#D8D8DE"}}/>
-              <p style={{margin:0,fontSize:11,fontWeight:900,color:"#8E8E93",letterSpacing:1.2}}>DAYS, MONTHS AND TIME</p>
+              <p style={{margin:0,fontSize:11,fontWeight:900,color:"#8E8E93",letterSpacing:1.2}}>{TX("DAYS, MONTHS, AND TIME","DÍAS, MESES Y HORAS")}</p>
               <div style={{flex:1,height:1,backgroundColor:"#D8D8DE"}}/>
             </div>
           )}
@@ -5908,7 +6005,7 @@ function OrduegiScreen(props){
               style={{width:"100%",marginBottom:10,borderRadius:20,border:"none",cursor:"pointer",fontFamily:"inherit",textAlign:"left",padding:0,overflow:"hidden",boxShadow:"0 2px 12px rgba(0,0,0,0.08)",display:"block"}}>
               <div style={{background:"linear-gradient(135deg,"+s.dark+","+s.color+")",padding:"15px 16px 12px",position:"relative",overflow:"hidden"}}>
                 <div style={{position:"absolute",inset:0,opacity:0.04,backgroundImage:"radial-gradient(circle,#fff 1px,transparent 1px)",backgroundSize:"16px 16px"}}/>
-                {isDone&&<div style={{position:"absolute",top:10,right:10,backgroundColor:"rgba(255,255,255,0.9)",borderRadius:20,padding:"3px 10px"}}><span style={{fontSize:11,fontWeight:800,color:s.color}}>✓ Done</span></div>}
+                {isDone&&<div style={{position:"absolute",top:10,right:10,backgroundColor:"rgba(255,255,255,0.9)",borderRadius:20,padding:"3px 10px"}}><span style={{fontSize:11,fontWeight:800,color:s.color}}>{TX("✓ Done","✓ Hecha")}</span></div>}
                 <div style={{display:"flex",alignItems:"center",gap:12,position:"relative"}}>
                   <div style={{width:50,height:50,borderRadius:14,backgroundColor:"rgba(255,255,255,0.2)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:26,flexShrink:0}}>{s.emoji}</div>
                   <div style={{flex:1}}>
@@ -5922,7 +6019,7 @@ function OrduegiScreen(props){
               </div>
               <div style={{backgroundColor:isDone?s.bg:"#fff",padding:"8px 16px",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
                 <div style={{display:"flex",alignItems:"center",gap:7}}>
-                  <p style={{margin:0,fontSize:11,color:isDone?s.color:"#8E8E93",fontWeight:isDone?700:500}}>{isDone?"✓ Complete. Try again?":s.stages.length+" steps"}</p>
+                  <p style={{margin:0,fontSize:11,color:isDone?s.color:"#8E8E93",fontWeight:isDone?700:500}}>{isDone?TX("✓ Complete. Try again?","✓ Completada. ¿Otra vez?"):s.stages.length+TX(" steps"," pasos")}</p>
                   <span style={{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:(CL[scenarioLevel(s)]||CL.A1).color,borderRadius:20,padding:"2px 7px",letterSpacing:0.3,flexShrink:0}}>{scenarioLevel(s)}</span>
                 </div>
                 <span style={{fontSize:15,color:s.color,fontWeight:700}}>{"›"}</span>
@@ -5943,7 +6040,7 @@ function OrduegiScreen(props){
       <div data-hdr="1" style={{background:"linear-gradient(160deg,"+DARK+" 0%,"+COLOR+" 100%)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 14px)",paddingRight:"calc(var(--bleed-ofs) + 14px)",paddingBottom:14,position:"relative",overflow:"hidden"}}>
         <div style={{position:"absolute",inset:0,opacity:0.05,backgroundImage:"radial-gradient(circle,#fff 1px,transparent 1px)",backgroundSize:"18px 18px",pointerEvents:"none"}}/>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:14,position:"relative"}}>
-          <button className="hit44" aria-label="Close" onClick={leaveScenario} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>✕</button>
+          <button className="hit44" aria-label={TX("Close","Cerrar")} onClick={leaveScenario} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>✕</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:15,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>{scenario.emoji} {scenario.name}</p>
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)",fontStyle:"italic"}}>{scenario.desc}</p>
@@ -5951,7 +6048,7 @@ function OrduegiScreen(props){
           <div style={{display:"flex",gap:4,alignItems:"center"}}>
             {score>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid rgba(255,255,255,0.3)"}}>
               <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{score}</p>
-              <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)",fontWeight:700}}>PTS</p>
+              <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)",fontWeight:700}}>{TX("PTS","PTOS")}</p>
             </div>}
             <div style={{display:"flex",gap:1}}>
               {Array.from({length:LIVES}).map(function(_,i){return(
@@ -5965,7 +6062,7 @@ function OrduegiScreen(props){
             <div key={i} style={{flex:1,height:4,borderRadius:2,backgroundColor:i<stage?"rgba(255,255,255,0.9)":i===stage?"#fff":"rgba(255,255,255,0.22)",transition:"background-color 0.4s ease"}}/>
           );})}
         </div>
-        <p style={{margin:"6px 0 0",fontSize:11,color:"rgba(255,255,255,0.5)",fontWeight:700,position:"relative"}}>STEP {stage+1} OF {scenario.stages.length}</p>
+        <p style={{margin:"6px 0 0",fontSize:11,color:"rgba(255,255,255,0.5)",fontWeight:700,position:"relative"}}>{TX("STEP ","PASO ")}{stage+1}{TX(" OF "," DE ")}{scenario.stages.length}</p>
       </div>
 
       {/* Timer bar */}
@@ -5990,10 +6087,10 @@ function OrduegiScreen(props){
               <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"12px auto 0"}}/>
               <div style={{padding:"20px 24px 0",textAlign:"center"}}>
                 <div style={{width:76,height:76,borderRadius:"50%",background:"linear-gradient(135deg,"+DARK+","+COLOR+")",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:38,boxShadow:"0 8px 24px rgba(0,0,0,0.2)"}}>{lives>0?scenario.emoji:"💔"}</div>
-                <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{lives>0?"Scenario complete!":"Out of lives!"}</p>
-                <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>{lives>0?scenario.name+", well done!":"Give it another go"}</p>
+                <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{lives>0?TX("Scenario complete!","¡Situación completada!"):TX("Out of lives!","¡Sin vidas!")}</p>
+                <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>{lives>0?scenario.name+TX(", well done!",", ¡bien hecho!"):TX("Give it another go","Inténtalo otra vez")}</p>
                 <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:16}}>
-                  {[{v:scoreRef.current,l:"Points",c:COLOR},{v:(lives>0?scenario.stages.length:stage)+"/"+scenario.stages.length,l:"Steps",c:"#1A1A1A"},{v:completed.length+"/"+SCENARIOS.length,l:"Done",c:"#19A85A"}].map(function(s){return(
+                  {[{v:scoreRef.current,l:TX("Points","Puntos"),c:COLOR},{v:(lives>0?scenario.stages.length:stage)+"/"+scenario.stages.length,l:TX("Steps","Pasos"),c:"#1A1A1A"},{v:completed.length+"/"+SCENARIOS.length,l:TX("Done","Hechas"),c:"#19A85A"}].map(function(s){return(
                     <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 6px"}}>
                       <p style={{margin:0,fontSize:20,fontWeight:900,color:s.c,lineHeight:1}}>{s.v}</p>
                       <p style={{margin:"3px 0 0",fontSize:11,color:"#8E8E93",fontWeight:700}}>{s.l}</p>
@@ -6001,11 +6098,11 @@ function OrduegiScreen(props){
                   );})}
                 </div>
                 <div style={{display:"flex",gap:8,marginBottom:lives>0?10:0}}>
-                  <button onClick={function(){startScenario(scenIdx);}} style={{flex:1,padding:"14px",borderRadius:16,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>Play again</button>
-                  <button onClick={leaveScenario} style={{flex:1,padding:"14px",borderRadius:16,border:"none",backgroundColor:COLOR,color:"#fff",fontSize:14,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+DARK}}>Menu</button>
+                  <button onClick={function(){startScenario(scenIdx);}} style={{flex:1,padding:"14px",borderRadius:16,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{TX("Play again","Jugar otra vez")}</button>
+                  <button onClick={leaveScenario} style={{flex:1,padding:"14px",borderRadius:16,border:"none",backgroundColor:COLOR,color:"#fff",fontSize:14,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+DARK}}>{TX("Menu","Menú")}</button>
                 </div>
                 {lives>0&&<button onClick={function(){startScenario(nextIdx);}} style={{width:"100%",padding:"13px",borderRadius:16,border:"1.5px solid "+nextScen.color,backgroundColor:nextScen.bg,color:nextScen.color,fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>
-                  Next: {nextScen.emoji} {nextScen.name} →
+                  {TX("Next: ","Siguiente ")}{nextScen.emoji} {nextScen.name} →
                 </button>}
               </div>
             </div>
@@ -6021,14 +6118,14 @@ function OrduegiScreen(props){
               <p style={{margin:0,fontSize:12,color:DARK,fontWeight:700}}>💡 {currentStage&&currentStage.hint}</p>
             </div>
           ):(
-            <button className="hit44" onClick={function(){helpedRef.current=true;setShowHint(true);}} style={{background:"none",border:"1.5px solid #E8E8E8",borderRadius:20,padding:"4px 14px",fontSize:11,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>💡 Hint · no point for this one</button>
+            <button className="hit44" onClick={function(){helpedRef.current=true;setShowHint(true);}} style={{background:"none",border:"1.5px solid #E8E8E8",borderRadius:20,padding:"4px 14px",fontSize:11,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>{TX("💡 Hint · no point for this one","💡 Pista · sin punto para esta")}</button>
           )}
         </div>
 
         {/* Streak */}
         {streak>=3&&flash==="correct"&&(
           <div style={{textAlign:"center",animation:"popIn 0.25s cubic-bezier(0.34,1.56,0.64,1)"}}>
-            <span style={{fontSize:13,fontWeight:900,color:DARK,backgroundColor:"#fff",padding:"5px 18px",borderRadius:20,border:"1.5px solid "+COLOR,boxShadow:"0 2px 8px rgba(0,0,0,0.08)"}}>🔥 {streak} in a row! +2 pts</span>
+            <span style={{fontSize:13,fontWeight:900,color:DARK,backgroundColor:"#fff",padding:"5px 18px",borderRadius:20,border:"1.5px solid "+COLOR,boxShadow:"0 2px 8px rgba(0,0,0,0.08)"}}>{TX("🔥 "+streak+" in a row! +2 pts","🔥 ¡"+streak+" seguidas! +2 ptos")}</span>
           </div>
         )}
 
@@ -6104,10 +6201,10 @@ var KALK_OP_WORD={"+":"gehi","−":"ken","×":"bider","÷":"zati"};
 // numbers as digits, but never above 1,000, so the sentence shown after an
 // answer can always be written out.
 var KALK_LEVELS=[
-  {key:"L1",label:"0-10",sub:"Plus and minus",ops:["+","−"],min:0,max:10,step:1},
-  {key:"L2",label:"11-20",sub:"Plus, minus, and times",ops:["+","−","×"],min:11,max:20,step:1},
-  {key:"L3",label:"21-99",sub:"All four, with divided by",ops:["+","−","×","÷"],min:21,max:99,step:1},
-  {key:"L4",label:"100-1,000",sub:"Round tens",ops:["+","−","×","÷"],min:100,max:1000,step:10},
+  {key:"L1",label:"0-10",sub:"Plus and minus",subEs:"Suma y resta",ops:["+","−"],min:0,max:10,step:1},
+  {key:"L2",label:"11-20",sub:"Plus, minus, and times",subEs:"Suma, resta y multiplicación",ops:["+","−","×"],min:11,max:20,step:1},
+  {key:"L3",label:"21-99",sub:"All four, with divided by",subEs:"Las cuatro, con la división",ops:["+","−","×","÷"],min:21,max:99,step:1},
+  {key:"L4",label:"100-1,000",labelEs:"100-1000",sub:"Round tens",subEs:"Decenas exactas",ops:["+","−","×","÷"],min:100,max:1000,step:10},
 ];
 var KALK_ROUNDS=10,KALK_LIVES=3;
 var KALK_DONE_KEY="kalkulua_done";
@@ -6222,11 +6319,15 @@ function kalkParts(n){
 // A short page before the first play of levels 2 to 4, on how that level's
 // numbers are put together. rows are numbers, written out by euNumber.
 var KALK_INTRO={
-  L2:{title:"The teens",lines:["Most numbers from 11 to 17 start with hama-, from hamar, ten.","18 and 19 start with heme- instead, so look closely at those two."],rows:[11,12,13,14,15,16,17,18,19,20]},
-  L3:{title:"Counting in twenties",lines:["From 20 to 99, Basque counts in twenties. Berrogei, 40, is two twenties. Hirurogei, 60, is three, with hiru inside it. Laurogei, 80, is four, with lau inside it.","To add the rest, the twenty takes -ta and the rest follows. 50 is berrogeita hamar, 40 and 10, and 99 is laurogeita hemeretzi, 80 and 19."],rows:[20,21,30,40,50,60,72,80,99]},
-  L4:{title:"Hundreds",lines:["Ehun is 100. The other hundreds are one word each, up to bederatziehun, 900. Mila is 1,000.","The rest follows with eta, so 365 is hirurehun eta hirurogeita bost."],rows:[100,200,300,400,500,600,700,800,900,1000]},
+  L2:{title:"The teens",titleEs:"Del 11 al 19",linesEs:["Casi todos los números del 11 al 17 empiezan por hama-, de hamar, diez.","El 18 y el 19 empiezan en cambio por heme-, así que fíjate bien en esos dos."],lines:["Most numbers from 11 to 17 start with hama-, from hamar, ten.","18 and 19 start with heme- instead, so look closely at those two."],rows:[11,12,13,14,15,16,17,18,19,20]},
+  L3:{title:"Counting in twenties",titleEs:"Contar de veinte en veinte",linesEs:["Del 20 al 99, el euskera cuenta de veinte en veinte. Berrogei, 40, es dos veintes. Hirurogei, 60, es tres, y lleva hiru dentro. Laurogei, 80, es cuatro, y lleva lau dentro.","Para añadir el resto, el veinte toma -ta y el resto va detrás. 50 es berrogeita hamar, 40 y 10, y 99 es laurogeita hemeretzi, 80 y 19."],lines:["From 20 to 99, Basque counts in twenties. Berrogei, 40, is two twenties. Hirurogei, 60, is three, with hiru inside it. Laurogei, 80, is four, with lau inside it.","To add the rest, the twenty takes -ta and the rest follows. 50 is berrogeita hamar, 40 and 10, and 99 is laurogeita hemeretzi, 80 and 19."],rows:[20,21,30,40,50,60,72,80,99]},
+  L4:{title:"Hundreds",titleEs:"Las centenas",linesEs:["Ehun es 100. Las demás centenas son una sola palabra cada una, hasta bederatziehun, 900. Mila es 1000.","El resto va detrás con eta, así que 365 es hirurehun eta hirurogeita bost."],lines:["Ehun is 100. The other hundreds are one word each, up to bederatziehun, 900. Mila is 1,000.","The rest follows with eta, so 365 is hirurehun eta hirurogeita bost."],rows:[100,200,300,400,500,600,700,800,900,1000]},
 };
 var KALK_INTRO_KEY="kalkulua_intro_seen";
+
+// The Spanish for a level or an intro sits beside the English, as the same
+// field with Es on the end. This picks whichever the app is running in.
+function kalkEs(o,f){return LANG==="es"&&o[f+"Es"]!=null?o[f+"Es"]:o[f];}
 
 function KalkulagailuaScreen(props){
   var onBack=props.onBack,isPro=props.isPro,onUpgrade=props.onUpgrade;
@@ -6385,7 +6486,7 @@ function KalkulagailuaScreen(props){
   var header=function(title,sub,onClose,closeLabel,right){return(
     <div data-hdr="1" style={{background:"linear-gradient(160deg,"+D+","+C+")",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:16}}>
       <div style={{display:"flex",alignItems:"center",gap:10}}>
-        <button className="hit44" aria-label={closeLabel} onClick={onClose} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{closeLabel==="Back"?"←":"✕"}</button>
+        <button className="hit44" aria-label={closeLabel==="Back"?TX("Back","Atrás"):TX("Close","Cerrar")} onClick={onClose} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{closeLabel==="Back"?"←":"✕"}</button>
         <div style={{flex:1,minWidth:0}}>
           <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>{title}</p>
           <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:600}}>{sub}</p>
@@ -6399,11 +6500,11 @@ function KalkulagailuaScreen(props){
   // instead of here, so this only shows if something else links in.
   if(!isPro){return(
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
-      {header("Kalkulagailua","Sums with Basque numbers",onBack,"Back",null)}
+      {header("Kalkulagailua",TX("Sums with Basque numbers","Operaciones con números en euskera"),onBack,"Back",null)}
       <div style={{padding:"24px 18px",textAlign:"center"}}>
-        <p style={{margin:"0 0 6px",fontSize:17,fontWeight:900,color:"#1A1A1A"}}>Kalkulagailua is part of Pro</p>
-        <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93",lineHeight:1.5}}>Unlock it to practice Basque numbers from zero to a thousand.</p>
-        <button onClick={onUpgrade} style={{width:"100%",padding:"16px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+D}}>Get Pro</button>
+        <p style={{margin:"0 0 6px",fontSize:17,fontWeight:900,color:"#1A1A1A"}}>{TX("Kalkulagailua is part of Pro","Kalkulagailua forma parte de Pro")}</p>
+        <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93",lineHeight:1.5}}>{TX("Unlock it to practice Basque numbers from zero to a thousand.","Desbloquéalo para practicar los números en euskera del cero al mil.")}</p>
+        <button onClick={onUpgrade} style={{width:"100%",padding:"16px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+D}}>{TX("Get Pro","Hazte Pro")}</button>
       </div>
     </div>
   );}
@@ -6413,17 +6514,17 @@ function KalkulagailuaScreen(props){
 
     {phase==="menu"&&(
       <div>
-        {header("Kalkulagailua","Sums with Basque numbers",onBack,"Back",null)}
+        {header("Kalkulagailua",TX("Sums with Basque numbers","Operaciones con números en euskera"),onBack,"Back",null)}
         <div style={{padding:"14px",display:"flex",flexDirection:"column",gap:10}}>
           <div style={{backgroundColor:"#fff",borderRadius:18,padding:"14px",boxShadow:"0 1px 4px rgba(0,0,0,0.07)"}}>
-            <p style={{margin:"0 0 6px",fontSize:12,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>How it works</p>
-            <p style={{margin:0,fontSize:13,color:"#555",lineHeight:1.5}}>{mode==="read"?"Read the sum in Basque, then pick the answer in digits.":"Work out the sum, then pick the answer written as a Basque number."} {KALK_ROUNDS} sums and {KALK_LIVES} lives. Finish a level to open the next. Numbers you miss come back in later rounds.</p>
-            <p style={{margin:"8px 0 0",fontSize:12,color:"#8E8E93",lineHeight:1.5}}>+ is gehi, − is ken, × is bider, ÷ is zati, and = is berdin.</p>
+            <p style={{margin:"0 0 6px",fontSize:12,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>{TX("How it works","Cómo funciona")}</p>
+            <p style={{margin:0,fontSize:13,color:"#555",lineHeight:1.5}}>{mode==="read"?TX("Read the sum in Basque, then pick the answer in digits.","Lee la operación en euskera y elige la respuesta en cifras."):TX("Work out the sum, then pick the answer written as a Basque number.","Haz la operación y elige la respuesta escrita como número en euskera.")} {TX(KALK_ROUNDS+" sums and "+KALK_LIVES+" lives. Finish a level to open the next. Numbers you miss come back in later rounds.",KALK_ROUNDS+" operaciones y "+KALK_LIVES+" vidas. Termina un nivel para abrir el siguiente. Los números que falles vuelven en rondas posteriores.")}</p>
+            <p style={{margin:"8px 0 0",fontSize:12,color:"#8E8E93",lineHeight:1.5}}>{TX("+ is gehi, − is ken, × is bider, ÷ is zati, and = is berdin.","+ es gehi, − es ken, × es bider, ÷ es zati y = es berdin.")}</p>
           </div>
           <div style={{backgroundColor:"#fff",borderRadius:18,overflow:"hidden",boxShadow:"0 1px 4px rgba(0,0,0,0.07)"}}>
-            <p style={{margin:0,padding:"12px 14px 8px",fontSize:12,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>Mode</p>
+            <p style={{margin:0,padding:"12px 14px 8px",fontSize:12,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>{TX("Mode","Modo")}</p>
             <div style={{display:"flex",borderTop:"1px solid #F2F2F7"}}>
-              {[{k:"write",l:"Write it",sub:"7 + 5 → hamabi",ex:"7 + 5"},{k:"read",l:"Read it",sub:"zazpi gehi bost → 12",ex:"zazpi gehi bost"}].map(function(m,mi){var act=mode===m.k;return(
+              {[{k:"write",l:TX("Write it","Escribir"),sub:"7 + 5 → hamabi",ex:"7 + 5"},{k:"read",l:TX("Read it","Leer"),sub:"zazpi gehi bost → 12",ex:"zazpi gehi bost"}].map(function(m,mi){var act=mode===m.k;return(
                 <button key={m.k} onClick={function(){setMode(m.k);}} aria-pressed={act} style={{flex:1,padding:"12px 8px",border:"none",borderRight:mi===0?"1px solid #F2F2F7":"none",backgroundColor:act?BG:"#fff",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
                   <p style={{margin:0,fontSize:13,fontWeight:900,color:act?C:"#555"}}>{m.l}</p>
                   <p style={{margin:"3px 0 0",fontSize:11,color:act?C:"#8E8E93",fontWeight:600}}>{m.sub}</p>
@@ -6432,26 +6533,26 @@ function KalkulagailuaScreen(props){
             </div>
           </div>
           <div style={{backgroundColor:"#fff",borderRadius:18,overflow:"hidden",boxShadow:"0 1px 4px rgba(0,0,0,0.07)"}}>
-            <p style={{margin:0,padding:"12px 14px 8px",fontSize:12,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>Level</p>
+            <p style={{margin:0,padding:"12px 14px 8px",fontSize:12,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>{TX("Level","Nivel")}</p>
             {KALK_LEVELS.map(function(L,i){
               var open=isOpen(i),act=lvlIdx===i,isDone=done.indexOf(L.key)!==-1,b=bests[kalkBestKey(L.key,mode)];
               return(
-                <button key={L.key} disabled={!open} onClick={function(){if(open)setLvlIdx(i);}} aria-label={"Level "+(i+1)+", answers "+L.label+(open?"":", locked")}
+                <button key={L.key} disabled={!open} onClick={function(){if(open)setLvlIdx(i);}} aria-label={TX("Level ","Nivel ")+(i+1)+TX(", answers ",", respuestas ")+kalkEs(L,"label")+(open?"":TX(", locked",", bloqueado"))}
                   style={{width:"100%",display:"flex",alignItems:"center",gap:12,padding:"12px 14px",border:"none",borderTop:"1px solid #F2F2F7",backgroundColor:act?BG:"#fff",cursor:open?"pointer":"default",fontFamily:"inherit",textAlign:"left",opacity:open?1:0.55}}>
                   <span style={{width:30,height:30,borderRadius:10,backgroundColor:act?C:"#F2F2F7",color:act?"#fff":"#8E8E93",fontWeight:900,fontSize:14,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{open?(i+1):"🔒"}</span>
                   <div style={{flex:1,minWidth:0}}>
-                    <p style={{margin:0,fontSize:14,fontWeight:900,color:act?C:"#1A1A1A"}}>Answers {L.label}</p>
-                    <p style={{margin:"1px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600}}>{open?L.sub:"Finish "+KALK_LEVELS[i-1].label+" first"}</p>
+                    <p style={{margin:0,fontSize:14,fontWeight:900,color:act?C:"#1A1A1A"}}>{TX("Answers ","Respuestas ")}{kalkEs(L,"label")}</p>
+                    <p style={{margin:"1px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600}}>{open?kalkEs(L,"sub"):TX("Finish "+KALK_LEVELS[i-1].label+" first","Primero termina "+kalkEs(KALK_LEVELS[i-1],"label"))}</p>
                   </div>
                   {isDone&&<span style={{fontSize:11,fontWeight:800,color:"#19A85A"}}>✓</span>}
-                  {b>0&&<span style={{fontSize:11,fontWeight:800,color:"#8E8E93"}}>{b} pts</span>}
+                  {b>0&&<span style={{fontSize:11,fontWeight:800,color:"#8E8E93"}}>{b} {TX("pts","ptos")}</span>}
                 </button>
               );
             })}
           </div>
-          <button onClick={begin} style={{width:"100%",padding:"17px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:17,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 5px 0 "+D,letterSpacing:-0.3}}>Start level {lvlIdx+1}</button>
+          <button onClick={begin} style={{width:"100%",padding:"17px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:17,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 5px 0 "+D,letterSpacing:-0.3}}>{TX("Start level ","Empezar el nivel ")}{lvlIdx+1}</button>
           {KALK_INTRO[lv.key]&&introSeen.indexOf(lv.key)!==-1&&(
-            <button onClick={function(){setPhase("intro");}} style={{background:"none",border:"none",color:C,fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit",padding:"6px"}}>How these numbers work</button>
+            <button onClick={function(){setPhase("intro");}} style={{background:"none",border:"none",color:C,fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit",padding:"6px"}}>{TX("How these numbers work","Cómo funcionan estos números")}</button>
           )}
         </div>
       </div>
@@ -6459,50 +6560,50 @@ function KalkulagailuaScreen(props){
 
     {phase==="intro"&&KALK_INTRO[lv.key]&&(
       <div>
-        {header(KALK_INTRO[lv.key].title,"Before level "+(lvlIdx+1)+", answers "+lv.label,function(){setPhase("menu");},"Back",null)}
+        {header(kalkEs(KALK_INTRO[lv.key],"title"),TX("Before level ","Antes del nivel ")+(lvlIdx+1)+TX(", answers ",", respuestas ")+kalkEs(lv,"label"),function(){setPhase("menu");},"Back",null)}
         <div style={{padding:"14px",display:"flex",flexDirection:"column",gap:10}}>
           <div style={{backgroundColor:"#fff",borderRadius:18,padding:"14px 16px",boxShadow:"0 1px 4px rgba(0,0,0,0.07)"}}>
-            {KALK_INTRO[lv.key].lines.map(function(t,i){return <p key={i} style={{margin:i?"10px 0 0":0,fontSize:14,color:"#555",lineHeight:1.55}}>{t}</p>;})}
+            {kalkEs(KALK_INTRO[lv.key],"lines").map(function(t,i){return <p key={i} style={{margin:i?"10px 0 0":0,fontSize:14,color:"#555",lineHeight:1.55}}>{t}</p>;})}
           </div>
           <div style={{backgroundColor:"#fff",borderRadius:18,overflow:"hidden",boxShadow:"0 1px 4px rgba(0,0,0,0.07)"}}>
             {KALK_INTRO[lv.key].rows.map(function(n,i){return(
               <div key={n} style={{display:"flex",alignItems:"baseline",gap:14,padding:"10px 16px",borderTop:i?"1px solid #F2F2F7":"none"}}>
-                <span style={{width:44,flexShrink:0,textAlign:"right",fontSize:15,fontWeight:900,color:C,fontVariantNumeric:"tabular-nums"}}>{n.toLocaleString("en-US")}</span>
+                <span style={{width:44,flexShrink:0,textAlign:"right",fontSize:15,fontWeight:900,color:C,fontVariantNumeric:"tabular-nums"}}>{numFmt(n)}</span>
                 <span style={{fontSize:15,fontWeight:800,color:"#1A1A1A"}}>{euNumber(n)}</span>
               </div>
             );})}
           </div>
-          <button onClick={introDone} style={{width:"100%",padding:"17px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:17,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 5px 0 "+D,letterSpacing:-0.3}}>Start level {lvlIdx+1}</button>
+          <button onClick={introDone} style={{width:"100%",padding:"17px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:17,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 5px 0 "+D,letterSpacing:-0.3}}>{TX("Start level ","Empezar el nivel ")}{lvlIdx+1}</button>
         </div>
       </div>
     )}
 
     {phase==="play"&&q&&(
       <div>
-        {header("🧮 Kalkulagailua","Answers "+lv.label+(mode==="read"?" · Read it":" · Write it"),function(){setPhase("menu");},"Close",
+        {header("🧮 Kalkulagailua",TX("Answers ","Respuestas ")+kalkEs(lv,"label")+(mode==="read"?TX(" · Read it"," · Leer"):TX(" · Write it"," · Escribir")),function(){setPhase("menu");},"Close",
           <div style={{display:"flex",gap:5,alignItems:"center"}}>
-            <div style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:12,padding:"4px 10px",textAlign:"center"}} aria-label={lives+" lives left"}>
+            <div style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:12,padding:"4px 10px",textAlign:"center"}} aria-label={TX(lives+" lives left","Vidas restantes "+lives)}>
               <p style={{margin:0,fontSize:13,lineHeight:1}}>{"❤️".repeat(Math.max(lives,0))+"🤍".repeat(Math.max(KALK_LIVES-lives,0))}</p>
             </div>
             <div style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:12,padding:"4px 10px",textAlign:"center"}}>
               <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{Math.min(total+(sel===null?1:0),KALK_ROUNDS)}/{KALK_ROUNDS}</p>
-              <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)",fontWeight:700}}>SUM</p>
+              <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)",fontWeight:700}}>{TX("SUM","OPERACIÓN")}</p>
             </div>
           </div>
         )}
         <div style={{padding:"14px",display:"flex",flexDirection:"column",gap:12}}>
           <div style={{backgroundColor:"#fff",borderRadius:24,padding:"26px 18px",textAlign:"center",boxShadow:"0 4px 20px rgba(0,0,0,0.08)"}}>
-            {streak>=3&&sel!==null&&sel===q.c&&<p style={{margin:"0 0 8px",fontSize:12,fontWeight:900,color:C}}>🔥 {streak} in a row, +2 pts</p>}
+            {streak>=3&&sel!==null&&sel===q.c&&<p style={{margin:"0 0 8px",fontSize:12,fontWeight:900,color:C}}>{TX("🔥 "+streak+" in a row, +2 pts","🔥 "+streak+" seguidas, +2 ptos")}</p>}
             {mode==="read"?(
               <div>
                 <p style={{margin:0,fontSize:22,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.3,lineHeight:1.35}}>{euNumber(q.a)} {KALK_OP_WORD[q.op]} {euNumber(q.b)} {"berdin\u00a0?"}</p>
                 {sel!==null&&(
-                  <p style={{margin:"12px 0 0",fontSize:24,fontWeight:900,color:sel===q.c?"#19A85A":"#1A1A1A",fontVariantNumeric:"tabular-nums"}}>{q.a.toLocaleString("en-US")} {q.op} {q.b.toLocaleString("en-US")} = {q.c.toLocaleString("en-US")}</p>
+                  <p style={{margin:"12px 0 0",fontSize:24,fontWeight:900,color:sel===q.c?"#19A85A":"#1A1A1A",fontVariantNumeric:"tabular-nums"}}>{numFmt(q.a)} {q.op} {numFmt(q.b)} = {numFmt(q.c)}</p>
                 )}
               </div>
             ):(
               <div>
-                <p style={{margin:0,fontSize:38,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5,fontVariantNumeric:"tabular-nums"}}>{q.a.toLocaleString("en-US")} {q.op} {q.b.toLocaleString("en-US")} = ?</p>
+                <p style={{margin:0,fontSize:38,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5,fontVariantNumeric:"tabular-nums"}}>{numFmt(q.a)} {q.op} {numFmt(q.b)} = ?</p>
                 <p style={{margin:"6px 0 0",fontSize:13,color:"#8E8E93",fontWeight:700}}>{KALK_OP_WORD[q.op]}</p>
                 {sel!==null&&(
                   <p style={{margin:"14px 0 0",fontSize:15,fontWeight:800,color:sel===q.c?"#19A85A":"#1A1A1A",lineHeight:1.4}}>
@@ -6529,14 +6630,14 @@ function KalkulagailuaScreen(props){
               return(
                 <button key={n} onClick={function(){pick(n);}} disabled={shown}
                   style={{padding:"15px 14px",borderRadius:16,border:"2px solid "+bd,backgroundColor:bg,cursor:shown?"default":"pointer",fontFamily:"inherit",textAlign:"center",fontSize:mode==="read"?22:16,fontWeight:900,color:tc,fontVariantNumeric:"tabular-nums",boxShadow:shown?"none":"0 2px 8px rgba(0,0,0,0.06)",animation:"cardIn 0.2s ease "+(i*0.05)+"s both"}}>
-                  {mode==="read"?n.toLocaleString("en-US"):euNumber(n)}
+                  {mode==="read"?numFmt(n):euNumber(n)}
                 </button>
               );
             })}
           </div>
           {sel!==null&&(
             <button onClick={next} style={{width:"100%",padding:"16px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+D}}>
-              {lives<=0||total>=KALK_ROUNDS?"See results":"Next"}
+              {lives<=0||total>=KALK_ROUNDS?TX("See results","Ver resultados"):TX("Next","Siguiente")}
             </button>
           )}
         </div>
@@ -6549,10 +6650,10 @@ function KalkulagailuaScreen(props){
           <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"10px auto 0"}}/>
           <div style={{padding:"20px 24px 0",textAlign:"center"}}>
             <div style={{width:76,height:76,borderRadius:"50%",background:"linear-gradient(135deg,"+D+","+C+")",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:38}}>🧮</div>
-            <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{score>prevBest&&score>0?"New best!":finished?"Level finished!":"Out of lives"}</p>
-            <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>Answers {lv.label} · {mode==="read"?"Read it":"Write it"}{finished&&lvlIdx<KALK_LEVELS.length-1?" · Level "+(lvlIdx+2)+" is open":""}</p>
+            <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{score>prevBest&&score>0?TX("New best!","¡Nuevo récord!"):finished?TX("Level finished!","¡Nivel terminado!"):TX("Out of lives","Sin vidas")}</p>
+            <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>{TX("Answers ","Respuestas ")}{kalkEs(lv,"label")} · {mode==="read"?TX("Read it","Leer"):TX("Write it","Escribir")}{finished&&lvlIdx<KALK_LEVELS.length-1?TX(" · Level "+(lvlIdx+2)+" is open"," · Nivel "+(lvlIdx+2)+" abierto"):""}</p>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:20}}>
-              {[{v:score,l:"Points",c:C},{v:total,l:"Sums",c:"#1A1A1A"},{v:Math.max(score,prevBest),l:"Best",c:"#8E8E93"}].map(function(s){return(
+              {[{v:score,l:TX("Points","Puntos"),c:C},{v:total,l:TX("Sums","Operaciones"),c:"#1A1A1A"},{v:Math.max(score,prevBest),l:TX("Best","Récord"),c:"#8E8E93"}].map(function(s){return(
                 <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 6px"}}>
                   <p style={{margin:0,fontSize:20,fontWeight:900,color:s.c,lineHeight:1}}>{s.v}</p>
                   <p style={{margin:"3px 0 0",fontSize:11,color:"#8E8E93",fontWeight:700}}>{s.l}</p>
@@ -6561,21 +6662,21 @@ function KalkulagailuaScreen(props){
             </div>
             {misses.length>0&&(
               <div style={{textAlign:"left",backgroundColor:"#F9F9FB",borderRadius:16,padding:"10px 14px",marginBottom:16}}>
-                <p style={{margin:"0 0 6px",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>To look at again</p>
+                <p style={{margin:"0 0 6px",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>{TX("To look at again","Para repasar")}</p>
                 {misses.map(function(m,i){return(
                   <div key={i} style={{padding:"7px 0",borderTop:i?"1px solid #EFEFF4":"none"}}>
-                    <p style={{margin:0,fontSize:14,fontWeight:900,color:"#1A1A1A",fontVariantNumeric:"tabular-nums"}}>{m.a.toLocaleString("en-US")} {m.op} {m.b.toLocaleString("en-US")} = {m.c.toLocaleString("en-US")}</p>
+                    <p style={{margin:0,fontSize:14,fontWeight:900,color:"#1A1A1A",fontVariantNumeric:"tabular-nums"}}>{numFmt(m.a)} {m.op} {numFmt(m.b)} = {numFmt(m.c)}</p>
                     <p style={{margin:"2px 0 0",fontSize:13,fontWeight:800,color:"#19A85A",lineHeight:1.4}}>{euNumber(m.a)} {KALK_OP_WORD[m.op]} {euNumber(m.b)} berdin {euNumber(m.c)}</p>
-                    <p style={{margin:"2px 0 0",fontSize:12,color:"#8E8E93",fontWeight:600}}>{mode==="read"?"You picked "+m.p.toLocaleString("en-US")+", which is "+euNumber(m.p):"You picked "+euNumber(m.p)+", which is "+m.p.toLocaleString("en-US")}</p>
+                    <p style={{margin:"2px 0 0",fontSize:12,color:"#8E8E93",fontWeight:600}}>{TX("You picked ","Has elegido ")+(mode==="read"?numFmt(m.p):euNumber(m.p))+TX(", which is ",", que es ")+(mode==="read"?euNumber(m.p):numFmt(m.p))}</p>
                   </div>
                 );})}
               </div>
             )}
             <div style={{display:"flex",gap:10}}>
-              <button onClick={start} style={{flex:1,padding:"15px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+D}}>Play again</button>
+              <button onClick={start} style={{flex:1,padding:"15px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+D}}>{TX("Play again","Jugar otra vez")}</button>
               {finished&&lvlIdx<KALK_LEVELS.length-1
-                ?<button onClick={function(){setLvlIdx(lvlIdx+1);setPhase("menu");}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid "+C,backgroundColor:"#fff",color:C,fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit"}}>Next level</button>
-                :<button onClick={function(){setPhase("menu");}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>Menu</button>}
+                ?<button onClick={function(){setLvlIdx(lvlIdx+1);setPhase("menu");}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid "+C,backgroundColor:"#fff",color:C,fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit"}}>{TX("Next level","Siguiente nivel")}</button>
+                :<button onClick={function(){setPhase("menu");}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{TX("Menu","Menú")}</button>}
             </div>
           </div>
         </div>
@@ -6794,14 +6895,14 @@ function KoloreakScreen(props){
       <div>
       <div data-hdr="1" style={{background:"linear-gradient(160deg,#4C1D95,#7C3AED)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:0}}>
         <div style={{display:"flex",alignItems:"center",gap:10,paddingBottom:16}}>
-          <button className="hit44" aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>←</button>
+          <button className="hit44" aria-label={TX("Back","Atrás")} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>←</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Koloreak</p>
-            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)",fontWeight:600}}>Colors in Basque</p>
+            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)",fontWeight:600}}>{TX("Colors in Basque","Los colores en euskera")}</p>
           </div>
           {best>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"5px 11px",border:"1px solid rgba(255,255,255,0.3)",textAlign:"center"}}>
             <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{best}</p>
-            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:700}}>BEST</p>
+            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:700}}>{TX("BEST","RÉCORD")}</p>
           </div>}
         </div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(9,1fr)",gap:0,height:48,borderRadius:"12px 12px 0 0",overflow:"hidden",marginLeft:-16,marginRight:-16}}>
@@ -6810,26 +6911,26 @@ function KoloreakScreen(props){
       </div>
       <div style={{padding:"14px",display:"flex",flexDirection:"column",gap:10}}>
         <div style={{backgroundColor:"#fff",borderRadius:18,overflow:"hidden",boxShadow:"0 1px 4px rgba(0,0,0,0.07)"}}>
-          <p style={{margin:0,padding:"12px 14px 8px",fontSize:12,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>Mode</p>
+          <p style={{margin:0,padding:"12px 14px 8px",fontSize:12,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>{TX("Mode","Modo")}</p>
           <div style={{display:"flex",borderTop:"1px solid #F2F2F7"}}>
             <button onClick={function(){setMode("swatch_to_word");}} style={{flex:1,padding:"14px 8px",border:"none",borderRight:"1px solid #F2F2F7",backgroundColor:mode==="swatch_to_word"?"#F5F3FF":"#fff",cursor:"pointer",fontFamily:"inherit",textAlign:"center",transition:"background-color 0.15s"}}>
               <div style={{width:36,height:36,borderRadius:10,backgroundColor:"#3B82F6",margin:"0 auto 8px",boxShadow:"0 2px 8px rgba(59,130,246,0.4)"}}/>
-              <p style={{margin:0,fontSize:12,fontWeight:800,color:mode==="swatch_to_word"?"#7C3AED":"#555"}}>See color</p>
-              <p style={{margin:"2px 0 0",fontSize:11,color:"#8E8E93"}}>Tap the word</p>
+              <p style={{margin:0,fontSize:12,fontWeight:800,color:mode==="swatch_to_word"?"#7C3AED":"#555"}}>{TX("See color","Ves el color")}</p>
+              <p style={{margin:"2px 0 0",fontSize:11,color:"#8E8E93"}}>{TX("Tap the word","Tocas la palabra")}</p>
             </button>
             <button onClick={function(){setMode("word_to_swatch");}} style={{flex:1,padding:"14px 8px",border:"none",backgroundColor:mode==="word_to_swatch"?"#F5F3FF":"#fff",cursor:"pointer",fontFamily:"inherit",textAlign:"center",transition:"background-color 0.15s"}}>
               <div style={{display:"flex",gap:3,justifyContent:"center",marginBottom:8}}>
                 {["#EF4444","#3B82F6","#22C55E","#EAB308"].map(function(c){return <div key={c} style={{width:9,height:9,borderRadius:"50%",backgroundColor:c}}/>;})}
               </div>
-              <p style={{margin:0,fontSize:12,fontWeight:800,color:mode==="word_to_swatch"?"#7C3AED":"#555"}}>See word</p>
-              <p style={{margin:"2px 0 0",fontSize:11,color:"#8E8E93"}}>Tap the color</p>
+              <p style={{margin:0,fontSize:12,fontWeight:800,color:mode==="word_to_swatch"?"#7C3AED":"#555"}}>{TX("See word","Ves la palabra")}</p>
+              <p style={{margin:"2px 0 0",fontSize:11,color:"#8E8E93"}}>{TX("Tap the color","Tocas el color")}</p>
             </button>
           </div>
         </div>
         <div style={{backgroundColor:"#fff",borderRadius:18,overflow:"hidden",boxShadow:"0 1px 4px rgba(0,0,0,0.07)"}}>
-          <p style={{margin:0,padding:"12px 14px 8px",fontSize:12,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>Level</p>
+          <p style={{margin:0,padding:"12px 14px 8px",fontSize:12,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>{TX("Level","Nivel")}</p>
           <div style={{display:"flex",borderTop:"1px solid #F2F2F7"}}>
-            {[{k:"A1",l:"Basic",sub:"9 colors",colors:["#EF4444","#3B82F6","#22C55E","#EAB308","#A855F7"]},{k:"A2",l:"Extended",sub:"17 colors",colors:["#92400E","#9CA3AF","#C0C0C0","#1E3A8A","#86EFAC"]},{k:"B1+",l:"All",sub:"32 colors",colors:["#14532D","#06B6D4","#4338CA","#65A30D","#9F1239"]}].map(function(lv,li){
+            {[{k:"A1",l:TX("Basic","Básico"),sub:TX("9 colors","9 colores"),colors:["#EF4444","#3B82F6","#22C55E","#EAB308","#A855F7"]},{k:"A2",l:TX("Extended","Ampliado"),sub:TX("17 colors","17 colores"),colors:["#92400E","#9CA3AF","#C0C0C0","#1E3A8A","#86EFAC"]},{k:"B1+",l:TX("All","Todos"),sub:TX("32 colors","32 colores"),colors:["#14532D","#06B6D4","#4338CA","#65A30D","#9F1239"]}].map(function(lv,li){
               var act=level===lv.k;
               return(
                 <button key={lv.k} onClick={function(){setLevel(lv.k);}} style={{flex:1,padding:"12px 6px",border:"none",borderRight:li<2?"1px solid #F2F2F7":"none",backgroundColor:act?"#F5F3FF":"#fff",cursor:"pointer",fontFamily:"inherit",textAlign:"center",transition:"background-color 0.15s"}}>
@@ -6843,19 +6944,19 @@ function KoloreakScreen(props){
             })}
           </div>
         </div>
-        {best>0&&<p style={{textAlign:"center",fontSize:12,color:"#8E8E93",fontWeight:700}}>Personal best: {best} pts</p>}
+        {best>0&&<p style={{textAlign:"center",fontSize:12,color:"#8E8E93",fontWeight:700}}>{TX("Personal best: "+best+" pts","Tu mejor marca es de "+best+" ptos")}</p>}
         <div style={{backgroundColor:"#fff",borderRadius:16,padding:"12px 14px",boxShadow:"0 1px 4px rgba(0,0,0,0.07)"}}>
-          <p style={{margin:"0 0 8px",fontSize:12,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>Questions</p>
+          <p style={{margin:"0 0 8px",fontSize:12,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>{TX("Questions","Preguntas")}</p>
           <div style={{display:"flex",gap:8}}>
             {[10,20,30].map(function(n){var act=rounds===n;return(
               <button key={n} onClick={function(){setRounds(n);}} style={{flex:1,padding:"9px",borderRadius:12,border:"2px solid "+(act?"#7C3AED":"#E8E8E8"),backgroundColor:act?"#F5F3FF":"#F2F2F7",cursor:"pointer",fontFamily:"inherit",textAlign:"center",transition:"all 0.12s"}}>
                 <p style={{margin:0,fontSize:14,fontWeight:900,color:act?"#7C3AED":"#555"}}>{n}</p>
-                <p style={{margin:0,fontSize:11,color:act?"#7C3AED":"#8E8E93",fontWeight:600}}>rounds</p>
+                <p style={{margin:0,fontSize:11,color:act?"#7C3AED":"#8E8E93",fontWeight:600}}>{TX("rounds","rondas")}</p>
               </button>
             );})}
           </div>
         </div>
-        <button onClick={start} style={{width:"100%",padding:"17px",borderRadius:18,border:"none",backgroundColor:"#7C3AED",color:"#fff",fontSize:17,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 5px 0 #4C1D95",letterSpacing:-0.3}}>Start · {rounds} rounds</button>
+        <button onClick={start} style={{width:"100%",padding:"17px",borderRadius:18,border:"none",backgroundColor:"#7C3AED",color:"#fff",fontSize:17,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 5px 0 #4C1D95",letterSpacing:-0.3}}>{TX("Start · "+rounds+" rounds","Empezar · "+rounds+" rondas")}</button>
       </div>
       </div>
     )}
@@ -6870,10 +6971,10 @@ function KoloreakScreen(props){
           <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"10px auto 0"}}/>
           <div style={{padding:"20px 24px 0",textAlign:"center"}}>
             <div style={{width:76,height:76,borderRadius:"50%",background:"linear-gradient(135deg,#4C1D95,#7C3AED)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:38,boxShadow:"0 8px 24px rgba(124,58,237,0.3)"}}>🎨</div>
-            <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{score>prevBest&&score>0?"New best!":"Finished!"}</p>
-            <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93"}}>{level} · {isSwatchMode?"See color":"See word"}</p>
+            <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{score>prevBest&&score>0?TX("New best!","¡Nuevo récord!"):TX("Finished!","¡Terminado!")}</p>
+            <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93"}}>{level} · {isSwatchMode?TX("See color","Ves el color"):TX("See word","Ves la palabra")}</p>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:20}}>
-              {[{v:score,l:"Points",c:"#7C3AED"},{v:total,l:"Rounds",c:"#1A1A1A"},{v:best,l:"Best",c:"#8E8E93"}].map(function(s){return(
+              {[{v:score,l:TX("Points","Puntos"),c:"#7C3AED"},{v:total,l:TX("Rounds","Rondas"),c:"#1A1A1A"},{v:best,l:TX("Best","Récord"),c:"#8E8E93"}].map(function(s){return(
                 <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 6px"}}>
                   <p style={{margin:0,fontSize:20,fontWeight:900,color:s.c,lineHeight:1}}>{s.v}</p>
                   <p style={{margin:"3px 0 0",fontSize:11,color:"#8E8E93",fontWeight:700}}>{s.l}</p>
@@ -6881,8 +6982,8 @@ function KoloreakScreen(props){
               );})}
             </div>
             <div style={{display:"flex",gap:10}}>
-              <button onClick={start} style={{flex:1,padding:"15px",borderRadius:18,border:"none",backgroundColor:"#7C3AED",color:"#fff",fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #4C1D95"}}>Play again</button>
-              <button onClick={function(){setWon(false);setActive(false);}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>Menu</button>
+              <button onClick={start} style={{flex:1,padding:"15px",borderRadius:18,border:"none",backgroundColor:"#7C3AED",color:"#fff",fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #4C1D95"}}>{TX("Play again","Jugar otra vez")}</button>
+              <button onClick={function(){setWon(false);setActive(false);}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{TX("Menu","Menú")}</button>
             </div>
           </div>
         </div>
@@ -6894,19 +6995,19 @@ function KoloreakScreen(props){
       <div>
       <div data-hdr="1" style={{background:"linear-gradient(135deg,#4C1D95,#7C3AED)",paddingTop:56,paddingLeft:14,paddingRight:14,paddingBottom:14}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:12}}>
-          <button className="hit44" aria-label="Close" onClick={function(){setActive(false);setWon(false);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>✕</button>
+          <button className="hit44" aria-label={TX("Close","Cerrar")} onClick={function(){setActive(false);setWon(false);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>✕</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff"}}>🎨 Koloreak</p>
-            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)"}}>{isSwatchMode?"See color, tap the word":"See word, tap the color"} · {level}</p>
+            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)"}}>{isSwatchMode?TX("See color, tap the word","Ves el color, tocas la palabra"):TX("See word, tap the color","Ves la palabra, tocas el color")} · {level}</p>
           </div>
           <div style={{display:"flex",gap:5,alignItems:"center"}}>
             {score>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid rgba(255,255,255,0.3)"}}>
               <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{score}</p>
-              <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)",fontWeight:700}}>PTS</p>
+              <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)",fontWeight:700}}>{TX("PTS","PTOS")}</p>
             </div>}
             <div style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:12,padding:"4px 10px",textAlign:"center"}}>
               <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{total+1}/{rounds}</p>
-              <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)",fontWeight:700}}>ROUND</p>
+              <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)",fontWeight:700}}>{TX("ROUND","RONDA")}</p>
             </div>
           </div>
         </div>
@@ -6920,7 +7021,7 @@ function KoloreakScreen(props){
             <div style={{position:"absolute",inset:0,boxShadow:"inset 0 0 60px rgba(0,0,0,0.12)"}}/>
             {streak>=3&&(
               <div style={{position:"absolute",top:12,right:12,animation:"popIn 0.25s cubic-bezier(0.34,1.56,0.64,1)"}}>
-                <span style={{fontSize:12,fontWeight:900,color:"#fff",backgroundColor:"rgba(0,0,0,0.35)",padding:"4px 12px",borderRadius:20}}>🔥 {streak} in a row! +2 pts</span>
+                <span style={{fontSize:12,fontWeight:900,color:"#fff",backgroundColor:"rgba(0,0,0,0.35)",padding:"4px 12px",borderRadius:20}}>{TX("🔥 "+streak+" in a row! +2 pts","🔥 ¡"+streak+" seguidas! +2 ptos")}</span>
               </div>
             )}
             {showResult&&(
@@ -6935,7 +7036,7 @@ function KoloreakScreen(props){
             {qColor&&colorShown&&<div style={{position:"absolute",left:0,top:0,bottom:0,width:5,backgroundColor:qColor}}/>}
             {streak>=3&&(
               <div style={{marginBottom:10,animation:"popIn 0.25s cubic-bezier(0.34,1.56,0.64,1)"}}>
-                <span style={{fontSize:12,fontWeight:900,color:"#7C3AED",backgroundColor:"#F5F3FF",padding:"4px 12px",borderRadius:20,border:"1px solid #DDD6FE"}}>🔥 {streak} in a row! +2 pts</span>
+                <span style={{fontSize:12,fontWeight:900,color:"#7C3AED",backgroundColor:"#F5F3FF",padding:"4px 12px",borderRadius:20,border:"1px solid #DDD6FE"}}>{TX("🔥 "+streak+" in a row! +2 pts","🔥 ¡"+streak+" seguidas! +2 ptos")}</span>
               </div>
             )}
             <p style={{margin:0,fontSize:30,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{question.basque}</p>
@@ -7129,6 +7230,7 @@ function ArbolaScreen(props){
       {instruction:"The hospital asks who to call: the closest family",keyword:"senide_hurbilak",hint:"Senide hurbilak: next of kin, senide (relative) + hurbilak (close ones)"},
     ]},
   ];
+  gameEs("arbola",FAMILIES,"members");
 
   // Three wrong answers per question, chosen so the question is worth asking:
   // same corner of the family, and the same CEFR level where the vocabulary
@@ -7229,7 +7331,7 @@ function ArbolaScreen(props){
   // A family is as hard as the hardest word it asks for, the rule Kitchen and
   // Ordutegi use, so the badge is read off the words and cannot drift.
   var FAM_LEVELS=["A1","A2","B1","B2"];
-  var FAM_LEVEL_NAMES={A1:"BEGINNER",A2:"ELEMENTARY",B1:"INTERMEDIATE",B2:"UPPER INTERMEDIATE"};
+  var FAM_LEVEL_NAMES={A1:TX("BEGINNER","PRINCIPIANTE"),A2:TX("ELEMENTARY","BÁSICO"),B1:TX("INTERMEDIATE","INTERMEDIO"),B2:TX("UPPER INTERMEDIATE","INTERMEDIO ALTO")};
   function famLevel(f){
     var top=0;
     for(var i=0;i<f.members.length;i++){
@@ -7409,14 +7511,14 @@ function ArbolaScreen(props){
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
       <div data-hdr="1" style={{background:"linear-gradient(160deg,#134E4A,#0D9488)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:4}}>
-          <button className="hit44" aria-label="Back" onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
+          <button className="hit44" aria-label={TX("Back","Atrás")} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Arbola Familiarra</p>
-            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:600}}>Build your Basque family tree</p>
+            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:600}}>{TX("Build your Basque family tree","Construye tu árbol familiar vasco")}</p>
           </div>
           {best>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"5px 11px",border:"1px solid rgba(255,255,255,0.3)",textAlign:"center"}}>
             <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{best}</p>
-            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:700}}>BEST</p>
+            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:700}}>{TX("BEST","RÉCORD")}</p>
           </div>}
         </div>
         {/* The rules line stays up whatever the progress. It used to be
@@ -7426,18 +7528,18 @@ function ArbolaScreen(props){
         {completed.length>0&&(
           <div style={{backgroundColor:"rgba(255,255,255,0.12)",borderRadius:12,padding:"8px 12px",marginTop:8,display:"flex",alignItems:"center",gap:8}}>
             <span style={{fontSize:14}}>🌳</span>
-            <p style={{margin:0,fontSize:12,fontWeight:700,color:"#fff"}}>Built {completed.length} of {FAMILIES.length} family portraits</p>
+            <p style={{margin:0,fontSize:12,fontWeight:700,color:"#fff"}}>{TX("Built "+completed.length+" of "+FAMILIES.length+" family portraits","Has completado "+completed.length+" de "+FAMILIES.length+" retratos de familia")}</p>
             <div style={{display:"flex",gap:3,marginLeft:"auto"}}>
               {FAMILIES.map(function(f,i){return <div key={i} style={{width:8,height:8,borderRadius:"50%",backgroundColor:completed.indexOf(f.key)!==-1?"#fff":"rgba(255,255,255,0.25)"}}/>;  })}
             </div>
           </div>
         )}
-        <p style={{margin:"8px 0 0",fontSize:12,color:"rgba(255,255,255,0.7)",fontWeight:500}}>5 or 6 members per family · {LIVES} lives · a point for each one placed without a hint or a miss</p>
+        <p style={{margin:"8px 0 0",fontSize:12,color:"rgba(255,255,255,0.7)",fontWeight:500}}>{TX("5 or 6 members per family · "+LIVES+" lives · a point for each one placed without a hint or a miss","5 o 6 miembros por familia · "+LIVES+" vidas · un punto por cada uno colocado sin pista y sin fallo")}</p>
       </div>
 
       <div style={{padding:"14px"}}>
         {/* Level selector, as in the Kitchen. The choice is remembered. */}
-        <div role="tablist" aria-label="Level" style={{display:"flex",gap:6,marginBottom:14}}>
+        <div role="tablist" aria-label={TX("Level","Nivel")} style={{display:"flex",gap:6,marginBottom:14}}>
           {["all"].concat(FAM_LEVELS).map(function(LV){
             var inL=LV==="all"?FAMILIES:FAMILIES.filter(function(f){return famLevel(f)===LV;});
             if(!inL.length)return null;
@@ -7448,7 +7550,7 @@ function ArbolaScreen(props){
                 setLvlFilter(LV);
                 try{STORE.set('arbola_level',LV).catch(function(){});}catch(e){}
               }} style={{flex:1,padding:"7px 0 6px",borderRadius:12,border:on?"none":"1px solid #E5E5EA",backgroundColor:on?"#0D9488":"#fff",color:on?"#fff":"#1C1C1E",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
-                <p style={{margin:0,fontSize:13,fontWeight:900,lineHeight:1.1}}>{LV==="all"?"All":LV}</p>
+                <p style={{margin:0,fontSize:13,fontWeight:900,lineHeight:1.1}}>{LV==="all"?TX("All","Todos"):LV}</p>
                 <p style={{margin:"2px 0 0",fontSize:11,fontWeight:700,color:on?"rgba(255,255,255,0.8)":"#8E8E93"}}>{built}/{inL.length}</p>
               </button>
             );
@@ -7470,7 +7572,7 @@ function ArbolaScreen(props){
                 style={{width:"100%",marginBottom:10,borderRadius:20,border:"none",cursor:"pointer",fontFamily:"inherit",textAlign:"left",padding:0,overflow:"hidden",boxShadow:"0 2px 12px rgba(0,0,0,0.08)",display:"block"}}>
                 <div style={{background:"linear-gradient(135deg,"+f.dark+","+f.color+")",padding:"15px 16px 12px",position:"relative",overflow:"hidden"}}>
                   <div style={{position:"absolute",inset:0,opacity:0.04,backgroundImage:"radial-gradient(circle,#fff 1px,transparent 1px)",backgroundSize:"16px 16px"}}/>
-                  {isDone&&<div style={{position:"absolute",top:10,right:10,backgroundColor:"rgba(255,255,255,0.9)",borderRadius:20,padding:"3px 10px"}}><span style={{fontSize:11,fontWeight:800,color:f.color}}>✓ Complete</span></div>}
+                  {isDone&&<div style={{position:"absolute",top:10,right:10,backgroundColor:"rgba(255,255,255,0.9)",borderRadius:20,padding:"3px 10px"}}><span style={{fontSize:11,fontWeight:800,color:f.color}}>{TX("✓ Complete","✓ Completa")}</span></div>}
                   <div style={{display:"flex",alignItems:"center",gap:12,position:"relative"}}>
                     <div style={{width:52,height:52,borderRadius:14,backgroundColor:"rgba(255,255,255,0.2)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:26,flexShrink:0}}>{f.emoji}</div>
                     <div style={{flex:1}}>
@@ -7489,7 +7591,7 @@ function ArbolaScreen(props){
                   </div>
                 </div>
                 <div style={{backgroundColor:isDone?f.bg:"#fff",padding:"8px 16px",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
-                  <p style={{margin:0,fontSize:11,color:isDone?f.color:"#8E8E93",fontWeight:isDone?700:500}}>{isDone?"✓ Complete. Try again?":"Tap to meet the family"}</p>
+                  <p style={{margin:0,fontSize:11,color:isDone?f.color:"#8E8E93",fontWeight:isDone?700:500}}>{isDone?TX("✓ Complete. Try again?","✓ Completa. ¿Otra vez?"):TX("Tap to meet the family","Toca para conocer a la familia")}</p>
                   <span style={{fontSize:15,color:f.color,fontWeight:700}}>›</span>
                 </div>
               </button>
@@ -7510,7 +7612,7 @@ function ArbolaScreen(props){
       <div data-hdr="1" style={{background:"linear-gradient(160deg,"+DARK+","+COLOR+")",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 14px)",paddingRight:"calc(var(--bleed-ofs) + 14px)",paddingBottom:14,position:"relative",overflow:"hidden"}}>
         <div style={{position:"absolute",inset:0,opacity:0.04,backgroundImage:"radial-gradient(circle,#fff 1px,transparent 1px)",backgroundSize:"18px 18px",pointerEvents:"none"}}/>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:14,position:"relative"}}>
-          <button className="hit44" aria-label="Close" onClick={function(){saveBest();runRef.current=runRef.current+1;setFamily(null);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>✕</button>
+          <button className="hit44" aria-label={TX("Close","Cerrar")} onClick={function(){saveBest();runRef.current=runRef.current+1;setFamily(null);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>✕</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:15,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>{family.emoji} Familia {family.name}</p>
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)",fontStyle:"italic"}}>{family.desc}</p>
@@ -7518,7 +7620,7 @@ function ArbolaScreen(props){
           <div style={{display:"flex",gap:4,alignItems:"center"}}>
             {score>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid rgba(255,255,255,0.3)"}}>
               <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{score}</p>
-              <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)",fontWeight:700}}>PTS</p>
+              <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)",fontWeight:700}}>{TX("PTS","PTOS")}</p>
             </div>}
             <div style={{display:"flex",gap:1}}>
               {Array.from({length:LIVES}).map(function(_,i){return(
@@ -7551,7 +7653,7 @@ function ArbolaScreen(props){
             <div key={i} style={{flex:1,height:4,borderRadius:2,backgroundColor:i<step?"rgba(255,255,255,0.9)":i===step?"#fff":"rgba(255,255,255,0.22)",transition:"background-color 0.4s ease"}}/>
           );})}
         </div>
-        <p style={{margin:"6px 0 0",fontSize:11,color:"rgba(255,255,255,0.5)",fontWeight:700,position:"relative"}}>MEMBER {step+1} OF {family.members.length}</p>
+        <p style={{margin:"6px 0 0",fontSize:11,color:"rgba(255,255,255,0.5)",fontWeight:700,position:"relative"}}>{TX("MEMBER ","MIEMBRO ")}{step+1}{TX(" OF "," DE ")}{family.members.length}</p>
       </div>
 
       <div style={{padding:"12px 14px",display:"flex",flexDirection:"column",gap:10}}>
@@ -7568,10 +7670,10 @@ function ArbolaScreen(props){
                     <div key={i} style={{width:44,height:44,borderRadius:"50%",background:"linear-gradient(135deg,"+DARK+","+COLOR+")",display:"flex",alignItems:"center",justifyContent:"center",fontSize:22,boxShadow:"0 2px 8px rgba(0,0,0,0.15)",animation:"popIn 0.3s cubic-bezier(0.34,1.56,0.64,1) "+(i*0.08)+"s both"}}>{roleEmoji(m.keyword)}</div>
                   );}):(<span style={{fontSize:40}}>💔</span>)}
                 </div>
-                <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{lives>0?"Portrait complete!":"Out of lives!"}</p>
-                <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>{lives>0?"Familia "+family.name+", all together!":"Give it another go"}</p>
+                <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{lives>0?TX("Portrait complete!","¡Retrato completo!"):TX("Out of lives!","¡Sin vidas!")}</p>
+                <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>{lives>0?"Familia "+family.name+TX(", all together!",", ¡todos juntos!"):TX("Give it another go","Inténtalo otra vez")}</p>
                 <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:16}}>
-                  {[{v:scoreRef.current,l:"Points",c:COLOR},{v:(lives>0?family.members.length:step)+"/"+family.members.length,l:"Members",c:"#1A1A1A"},{v:completed.length+"/"+FAMILIES.length,l:"Families",c:"#0D9488"}].map(function(s){return(
+                  {[{v:scoreRef.current,l:TX("Points","Puntos"),c:COLOR},{v:(lives>0?family.members.length:step)+"/"+family.members.length,l:TX("Members","Miembros"),c:"#1A1A1A"},{v:completed.length+"/"+FAMILIES.length,l:TX("Families","Familias"),c:"#0D9488"}].map(function(s){return(
                     <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 6px"}}>
                       <p style={{margin:0,fontSize:20,fontWeight:900,color:s.c,lineHeight:1}}>{s.v}</p>
                       <p style={{margin:"3px 0 0",fontSize:11,color:"#8E8E93",fontWeight:700}}>{s.l}</p>
@@ -7579,11 +7681,11 @@ function ArbolaScreen(props){
                   );})}
                 </div>
                 <div style={{display:"flex",gap:8,marginBottom:lives>0?10:0}}>
-                  <button onClick={function(){startFamily(famIdx);}} style={{flex:1,padding:"14px",borderRadius:16,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>Play again</button>
-                  <button onClick={function(){runRef.current=runRef.current+1;setFamily(null);setDone(false);}} style={{flex:1,padding:"14px",borderRadius:16,border:"none",backgroundColor:COLOR,color:"#fff",fontSize:14,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+DARK}}>Menu</button>
+                  <button onClick={function(){startFamily(famIdx);}} style={{flex:1,padding:"14px",borderRadius:16,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{TX("Play again","Jugar otra vez")}</button>
+                  <button onClick={function(){runRef.current=runRef.current+1;setFamily(null);setDone(false);}} style={{flex:1,padding:"14px",borderRadius:16,border:"none",backgroundColor:COLOR,color:"#fff",fontSize:14,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+DARK}}>{TX("Menu","Menú")}</button>
                 </div>
                 {lives>0&&<button onClick={function(){startFamily(nextIdx);}} style={{width:"100%",padding:"13px",borderRadius:16,border:"1.5px solid "+nextFam.color,backgroundColor:nextFam.bg,color:nextFam.color,fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>
-                  Next: {nextFam.emoji} {nextFam.name} →
+                  {TX("Next: ","Siguiente ")}{nextFam.emoji} {nextFam.name} →
                 </button>}
               </div>
             </div>
@@ -7599,14 +7701,14 @@ function ArbolaScreen(props){
               <p style={{margin:0,fontSize:12,color:DARK,fontWeight:700}}>💡 {currentMember&&currentMember.hint}</p>
             </div>
           ):(
-            <button className="hit44" onClick={function(){helpedRef.current=true;setShowHint(true);}} style={{display:"block",margin:"0 auto",background:"none",border:"1.5px solid #E8E8E8",borderRadius:20,padding:"4px 14px",fontSize:11,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>💡 Hint · no point for this one</button>
+            <button className="hit44" onClick={function(){helpedRef.current=true;setShowHint(true);}} style={{display:"block",margin:"0 auto",background:"none",border:"1.5px solid #E8E8E8",borderRadius:20,padding:"4px 14px",fontSize:11,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>{TX("💡 Hint · no point for this one","💡 Pista · sin punto para esta")}</button>
           )}
         </div>
 
         {/* Streak */}
         {streak>=3&&flash==="correct"&&(
           <div style={{textAlign:"center",animation:"popIn 0.25s cubic-bezier(0.34,1.56,0.64,1)"}}>
-            <span style={{fontSize:13,fontWeight:900,color:DARK,backgroundColor:"#fff",padding:"5px 18px",borderRadius:20,border:"1.5px solid "+COLOR,boxShadow:"0 2px 8px rgba(0,0,0,0.08)"}}>🔥 {streak} in a row! +2 pts</span>
+            <span style={{fontSize:13,fontWeight:900,color:DARK,backgroundColor:"#fff",padding:"5px 18px",borderRadius:20,border:"1.5px solid "+COLOR,boxShadow:"0 2px 8px rgba(0,0,0,0.08)"}}>{TX("🔥 "+streak+" in a row! +2 pts","🔥 ¡"+streak+" seguidas! +2 ptos")}</span>
           </div>
         )}
 

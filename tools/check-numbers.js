@@ -88,6 +88,27 @@ const introText = Object.keys(api.KALK_INTRO).map(function (k) { return api.KALK
   if (introText.indexOf(x[1]) < 0) bad("intro no longer mentions " + x[1] + "; update this check");
 });
 
+// 2d. The Spanish beside each level and intro keeps up with the English. It is
+// the same field with Es on the end, and it has to quote the same Basque.
+api.KALK_LEVELS.forEach(function (lv) {
+  if (!lv.subEs) bad("level " + lv.key + " has no subEs");
+});
+Object.keys(api.KALK_INTRO).forEach(function (k) {
+  const it = api.KALK_INTRO[k];
+  if (!it.titleEs) bad("intro " + k + " has no titleEs");
+  if (!Array.isArray(it.linesEs) || it.linesEs.length !== it.lines.length) { bad("intro " + k + " needs one Spanish line for each English line"); return; }
+  it.lines.forEach(function (en, i) {
+    // Every Basque number word the English line quotes, found by asking the
+    // generator, has to be in the Spanish line too.
+    for (let n = 0; n <= 1000; n++) {
+      const w = api.euNumber(n);
+      if (w.length < 4) continue;
+      const re = new RegExp("(^|[^a-z])" + w + "([^a-z]|$)", "i");
+      if (re.test(en) && !re.test(it.linesEs[i])) bad("intro " + k + " line " + (i + 1) + ": the Spanish does not mention " + w);
+    }
+  });
+});
+
 // 3. Xuxen.
 const words = new Set();
 Object.keys(seen).forEach(function (w) { w.split(" ").forEach(function (t) { words.add(t); }); });
