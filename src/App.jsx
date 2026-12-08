@@ -3388,8 +3388,8 @@ function PaywallScreen(props){
           {annual?TX(freeCount+" A1 words always free. Ikasi Pro unlocks the rest. "+(trialAvailable?"Payment is charged to your Apple account when the free trial ends":"Payment is charged to your Apple account")+", and the subscription renews unless canceled at least 24 hours before the current period ends.",freeCount+" palabras de A1 siempre gratis. Ikasi Pro desbloquea el resto. "+(trialAvailable?"El pago se carga en tu cuenta de Apple cuando termina la prueba gratuita":"El pago se carga en tu cuenta de Apple")+" y la suscripción se renueva salvo que la canceles al menos 24 horas antes de que termine el periodo en curso."):TX(freeCount+" A1 words always free. One purchase unlocks the rest, forever.",freeCount+" palabras de A1 siempre gratis. Una sola compra desbloquea el resto, para siempre.")}
         </p>
         <div style={{display:"flex",justifyContent:"center",gap:16,marginTop:16}}>
-          <a className="hit44" href="https://ikasiandgo.com/privacy" target="_blank" style={{fontSize:11,color:"#A1A1AA",textDecoration:"none",fontFamily:"inherit"}}>{TX("Privacy Policy","Política de privacidad")}</a>
-          <a className="hit44" href="https://ikasiandgo.com/terms" target="_blank" style={{fontSize:11,color:"#A1A1AA",textDecoration:"none",fontFamily:"inherit"}}>{TX("Terms of Use","Condiciones de uso")}</a>
+          <a className="hit44" href={TX("https://ikasiandgo.com/privacy","https://ikasiandgo.com/es/privacidad")} target="_blank" style={{fontSize:11,color:"#A1A1AA",textDecoration:"none",fontFamily:"inherit"}}>{TX("Privacy Policy","Política de privacidad")}</a>
+          <a className="hit44" href={TX("https://ikasiandgo.com/terms","https://ikasiandgo.com/es/condiciones")} target="_blank" style={{fontSize:11,color:"#A1A1AA",textDecoration:"none",fontFamily:"inherit"}}>{TX("Terms of Use","Condiciones de uso")}</a>
           <span style={{fontSize:11,color:"#C7C7CC"}}>v{VERSION}</span>
         </div>
       </div>
@@ -10835,8 +10835,8 @@ function MenuScreen(props){
       <Row emoji={"\uD83C\uDF10"} title="ikasiandgo.com" sub={TX("The website","La web")} onClick={function(){openUrl("https://ikasiandgo.com");}}/>
 
       <div style={{display:"flex",justifyContent:"center",gap:16,marginTop:10}}>
-        <button className="hit44" onClick={function(){openUrl("https://ikasiandgo.com/privacy");}} style={{background:"none",border:"none",fontSize:11,color:"#A1A1AA",cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>{TX("Privacy Policy","Política de privacidad")}</button>
-        <button className="hit44" onClick={function(){openUrl("https://ikasiandgo.com/terms");}} style={{background:"none",border:"none",fontSize:11,color:"#A1A1AA",cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>{TX("Terms of Use","Condiciones de uso")}</button>
+        <button className="hit44" onClick={function(){openUrl(TX("https://ikasiandgo.com/privacy","https://ikasiandgo.com/es/privacidad"));}} style={{background:"none",border:"none",fontSize:11,color:"#A1A1AA",cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>{TX("Privacy Policy","Política de privacidad")}</button>
+        <button className="hit44" onClick={function(){openUrl(TX("https://ikasiandgo.com/terms","https://ikasiandgo.com/es/condiciones"));}} style={{background:"none",border:"none",fontSize:11,color:"#A1A1AA",cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>{TX("Terms of Use","Condiciones de uso")}</button>
       </div>
       <p style={{margin:"2px 0 0",fontSize:11,color:"#C7C7CC",textAlign:"center"}}>Ikasi &amp; Go™ v{VERSION}</p>
     </div>
