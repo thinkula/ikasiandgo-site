@@ -1628,7 +1628,7 @@
       "topic": "society",
       "pronunciation": "es-KOH-lah",
       "notes": "Eskola comes from Greek via Latin schola. Ikastola is the Basque-language school, a key institution in language revival.",
-      "notesEs": "Eskola viene del griego a través del latín schola. Ikastola es la escuela en euskera, una institución clave en la recuperación de la lengua.",
+      "notesEs": "Eskola viene del griego a través del latín schola. Ikastola es la escuela que enseña en euskera, una institución clave en la recuperación de la lengua.",
       "example": {
         "basque": "Haurra eskolan dago.",
         "english": "The child is at school.",
@@ -2381,7 +2381,7 @@
       "topic": "work",
       "pronunciation": "ee-kas-LEH-ah",
       "notes": "Ikaslea is a student. Ikasgela, the learning room, is a classroom, and ikastola is a Basque-language school. All come from ikasi, to learn.",
-      "notesEs": "Ikaslea es un estudiante. Ikasgela, la sala de aprender, es un aula e ikastola es una escuela en euskera. Todas vienen de ikasi, aprender.",
+      "notesEs": "Ikaslea es un estudiante. Ikasgela, la sala de aprender, es un aula e ikastola es una escuela que enseña en euskera. Todas vienen de ikasi, aprender.",
       "example": {
         "basque": "Ikaslea oso langilea da.",
         "english": "The student is very hardworking.",
@@ -2798,7 +2798,7 @@
       "topic": "adjectives",
       "pronunciation": "moh-TEH-lah",
       "notes": "Motela is slow, and moteldu is to slow down. It can also mean dull, as in oso motela, very boring. In the academy's dictionary it also means stammering, and motel! is a friendly way to address a man, roughly mate, as in kaixo, motel!",
-      "notesEs": "Motela es lento y moteldu es ralentizar o ir más despacio. También puede significar soso, como en oso motela, muy aburrido. En el diccionario de la Academia también significa tartamudo, y motel! es una forma amistosa de dirigirse a un hombre, algo así como tío, como en kaixo, motel!",
+      "notesEs": "Motela es lento y moteldu es ralentizar o ir más despacio. También puede significar soso, como en oso motela, muy aburrido. En el diccionario de Euskaltzaindia, la Academia de la Lengua Vasca, también significa tartamudo, y motel! es una forma amistosa de dirigirse a un hombre, algo así como tío, como en kaixo, motel!",
       "example": {
         "basque": "Trena motela da.",
         "english": "The train is slow.",
@@ -3038,7 +3038,7 @@
       "topic": "nature",
       "pronunciation": "in-goo-ROO-meh-nah",
       "notes": "Ingurumena is the environment, from inguru, surroundings. Ingurumen politika is environmental policy. The academy recommends ingurumena over ingurugiroa.",
-      "notesEs": "Ingurumena es el medio ambiente, de inguru, entorno. Ingurumen politika es política ambiental. La Academia recomienda ingurumena antes que ingurugiroa.",
+      "notesEs": "Ingurumena es el medio ambiente, de inguru, entorno. Ingurumen politika es política ambiental. Euskaltzaindia, la Academia de la Lengua Vasca, recomienda ingurumena antes que ingurugiroa.",
       "mcOnly": true,
       "example": {
         "basque": "Ingurumena babestu behar dugu.",
@@ -3231,7 +3231,7 @@
       "topic": "emotions",
       "pronunciation": "es-peh-RAN-tsah",
       "notes": "Esperantza is hope, from Spanish esperanza. The academy prefers itxaropena, from itxaron, to wait.",
-      "notesEs": "Esperantza es esperanza, del español esperanza. La Academia prefiere itxaropena, de itxaron, esperar.",
+      "notesEs": "Esperantza es esperanza, del español esperanza. Euskaltzaindia, la Academia de la Lengua Vasca, prefiere itxaropena, de itxaron, esperar.",
       "example": {
         "basque": "Esperantza dut.",
         "english": "I have hope.",
@@ -4061,7 +4061,7 @@
       "topic": "travel",
       "pronunciation": "NOH-ah",
       "notes": "Noa is the form of joan, to go, for ni, I. The place takes -ra, to, so etxera noa is I am going home.",
-      "notesEs": "Noa es la forma de joan, ir, que va con el pronombre ni, yo. El lugar lleva -ra, a, así que etxera noa es \"Voy a casa\".",
+      "notesEs": "Noa es la forma de joan, ir, que va con el pronombre ni, yo. El lugar lleva -ra, que equivale a la preposición a, así que etxera noa es \"Voy a casa\".",
       "example": {
         "basque": "Jatetxera noa.",
         "english": "I am going to the restaurant.",
@@ -4856,7 +4856,7 @@
       "id": "faktura",
       "basque": "Faktura",
       "english": "Bill / Invoice",
-      "spanish": "Factura / Cuenta",
+      "spanish": "Factura",
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "fak-TOO-rah",
@@ -5311,7 +5311,7 @@
       "topic": "food",
       "pronunciation": "TEH-ah",
       "notes": "Tea is tea, and te is the root. Te beltza is black tea.",
-      "notesEs": "Tea es té y te es la raíz. Te beltza es té negro.",
+      "notesEs": "Tea es té, y la raíz es te, sin tilde. Te beltza es té negro.",
       "example": {
         "basque": "Tea beroa da.",
         "english": "The tea is hot.",
@@ -5473,7 +5473,7 @@
       "cefr": "A2",
       "topic": "colors",
       "pronunciation": "oor-DEEN ee-LOO-nah",
-      "notes": "Urdin iluna is dark blue. It is urdin, blue, plus iluna, dark. Itsas urdina is sea blue.",
+      "notes": "Urdin iluna is dark blue. It is urdin, blue, plus iluna, dark. Itsas urdina is navy blue.",
       "notesEs": "Urdin iluna es azul oscuro. Es urdin, azul, más iluna, oscuro. Itsas urdina es azul marino.",
       "example": {
         "basque": "Alkandora urdin iluna daramat.",
@@ -5730,7 +5730,7 @@
       "topic": "family",
       "pronunciation": "ee-LOH-bah",
       "notes": "Iloba is a nephew or a niece, the same word for both, and ilobak is nephews and nieces. Loba is another form of the word.",
-      "notesEs": "Iloba es sobrino o sobrina, la misma palabra para los dos, e ilobak es sobrinos y sobrinas. Loba es otra forma de la palabra.",
+      "notesEs": "Iloba es sobrino o sobrina, la misma palabra para los dos, e ilobak es sobrinos y sobrinas. También existe la forma loba, sin la i inicial.",
       "example": {
         "basque": "Nire iloba oso polita da.",
         "english": "My niece is very pretty.",
@@ -5971,7 +5971,7 @@
       "topic": "emotions",
       "pronunciation": "ar-roh-tah-SOO-nah (h is silent)",
       "notes": "Harrotasuna is pride, the noun. Harro is proud, the adjective. Harrotasunez is with pride. Do not confuse it with harrokeria, arrogance or vanity, which is negative.",
-      "notesEs": "Harrotasuna es orgullo, el sustantivo. Harro es orgulloso, el adjetivo. Harrotasunez es con orgullo. No lo confundas con harrokeria, arrogancia o vanidad, que es negativo.",
+      "notesEs": "Harrotasuna es orgullo, el sustantivo. Harro es orgulloso, el adjetivo. Harrotasunez es con orgullo. No lo confundas con harrokeria, arrogancia o vanidad, que tiene un sentido negativo.",
       "example": {
         "basque": "Harrotasunez bizi gara.",
         "english": "We live with pride.",
@@ -7139,7 +7139,7 @@
       "topic": "greetings",
       "pronunciation": "BER-rees",
       "notes": "Berriz means again, as in berriz esan, say it again, and berriz etorri, come again. Berriz ere is once again. Berriro also means again, and it is the more usual word for it. Berriz has a second sense, on the other hand, as in nik nahi dut, zuk, berriz, ez, I want to, but you, on the other hand, do not.",
-      "notesEs": "Berriz significa otra vez, como en berriz esan, decirlo otra vez, y berriz etorri, venir otra vez. Berriz ere es una vez más. Berriro también significa otra vez y es la palabra más habitual para eso. Berriz tiene un segundo sentido, en cambio, como en nik nahi dut, zuk, berriz, ez, \"Yo quiero, tú, en cambio, no\".",
+      "notesEs": "Berriz significa otra vez, como en berriz esan, decirlo otra vez, y berriz etorri, venir otra vez. Berriz ere es una vez más. Berriro también significa otra vez y es la palabra más habitual para eso. Berriz tiene un segundo sentido, el de en cambio, como en nik nahi dut, zuk, berriz, ez, \"Yo quiero, tú, en cambio, no\".",
       "example": {
         "basque": "Berriz, mesedez.",
         "english": "Again, please.",
@@ -9043,7 +9043,7 @@
       "topic": "society",
       "pronunciation": "lah-goon-AR-teh-ah",
       "notes": "Lagunartea is a circle of friends, from lagun, friend, plus arte, the space between. It can mean a close group of friends or a wider community, and lagunartean is among friends.",
-      "notesEs": "Lagunartea es un círculo de amigos, de lagun, amigo, más arte, el espacio intermedio. Puede ser un grupo cercano de amigos o una comunidad más amplia, y lagunartean es entre amigos.",
+      "notesEs": "Lagunartea es un círculo de amigos, de lagun, amigo, más la palabra arte, el espacio intermedio. Puede ser un grupo cercano de amigos o una comunidad más amplia, y lagunartean es entre amigos.",
       "example": {
         "basque": "Lagunartea handia da.",
         "english": "The circle of friends is big.",
@@ -9748,7 +9748,7 @@
       "topic": "time",
       "pronunciation": "ee-RAI-lah",
       "notes": "Iraila is September. It is usually explained as ira, fern, plus hil, month. The apple harvest for cider begins.",
-      "notesEs": "Iraila es septiembre. Suele explicarse como ira, helecho, más hil, mes. Empieza la cosecha de manzana para la sidra.",
+      "notesEs": "Iraila es septiembre. Suele explicarse como la palabra ira, helecho, más hil, mes. Empieza la cosecha de manzana para la sidra.",
       "example": {
         "basque": "Irailean eskola hasten da.",
         "english": "School starts in September.",
@@ -10052,7 +10052,7 @@
       "topic": "adjectives",
       "pronunciation": "ee-rown-KOR-rah",
       "notes": "Iraunkorra is lasting or sustainable, and garapen iraunkorra is sustainable development. The academy also gives jasangarria for sustainable.",
-      "notesEs": "Iraunkorra es duradero o sostenible y garapen iraunkorra es desarrollo sostenible. La Academia también da jasangarria para sostenible.",
+      "notesEs": "Iraunkorra es duradero o sostenible y garapen iraunkorra es desarrollo sostenible. Euskaltzaindia, la Academia de la Lengua Vasca, también da jasangarria para sostenible.",
       "example": {
         "basque": "Ekonomia iraunkorra behar dugu.",
         "english": "We need a sustainable economy.",
@@ -11812,7 +11812,7 @@
       "topic": "family",
       "pronunciation": "eh-REN-tsee-ah (h is silent)",
       "notes": "Herentzia is an inheritance, the everyday southern word. The academy prefers oinordekotza, and jaraunspena is also used. Herentzia jaso is to receive an inheritance. In traditional Basque law the baserri passed to one heir, to keep the farm whole.",
-      "notesEs": "Herentzia es una herencia, la palabra habitual en el sur. La Academia prefiere oinordekotza, y también se usa jaraunspena. Herentzia jaso es recibir una herencia. En el derecho tradicional vasco el baserri pasaba a un solo heredero, para no dividir el caserío.",
+      "notesEs": "Herentzia es una herencia, la palabra habitual en el sur. Euskaltzaindia, la Academia de la Lengua Vasca, prefiere oinordekotza, y también se usa jaraunspena. Herentzia jaso es recibir una herencia. En el derecho tradicional vasco el baserri pasaba a un solo heredero, para no dividir el caserío.",
       "example": {
         "basque": "Herentzia jaso zuen aitaren etxetik.",
         "english": "He received an inheritance from his father's house.",
@@ -12468,7 +12468,7 @@
       "topic": "numbers",
       "pronunciation": "EH-tah lowr-DEH-nah (lowr rhymes with hour)",
       "notes": "Eta laurden is quarter past. Eta is and, and laurden is a quarter, so ordu bata eta laurden da is it is quarter past one. The academy also accepts ordu bat eta laurdenak.",
-      "notesEs": "Eta laurden es y cuarto. Eta es y. Laurden es un cuarto, así que ordu bata eta laurden da es \"Es la una y cuarto\". La Academia también acepta ordu bat eta laurdenak.",
+      "notesEs": "Eta laurden es y cuarto. Eta es y. Laurden es un cuarto, así que ordu bata eta laurden da es \"Es la una y cuarto\". Euskaltzaindia, la Academia de la Lengua Vasca, también acepta ordu bat eta laurdenak.",
       "example": {
         "basque": "Ordu bata eta laurden da.",
         "english": "It is quarter past one.",
@@ -13476,7 +13476,7 @@
       "topic": "greetings",
       "pronunciation": "DOOT",
       "notes": "Dut is the have-verb, so liburu bat dut is I have a book. It is also the form that carries who acted, so behind a participle it gives nik ogia jan dut, I have eaten the bread. Five more forms fill out the set, one for each person.",
-      "notesEs": "Dut es el verbo de tener, así que liburu bat dut es \"Tengo un libro\". Es también la forma que indica quién actuó, así que detrás de un participio da nik ogia jan dut, \"He comido el pan\". Otras cinco formas completan la serie, una por persona.",
+      "notesEs": "Dut es el verbo de tener, así que liburu bat dut es \"Tengo un libro\". Es también la forma que indica quién actuó, así que, detrás de un participio, aparece en frases como nik ogia jan dut, \"He comido el pan\". Otras cinco formas completan la serie, una por persona.",
       "example": {
         "basque": "Etxe bat dut.",
         "english": "I have a house.",
@@ -14182,7 +14182,7 @@
       "topic": "greetings",
       "pronunciation": "BAI-nah (in many areas BAH-nyah)",
       "notes": "Baina means but. In many areas the n after the i is palatalized, so it sounds like ba-nya. Do not mix it up with baino, than, as in hau hori baino handiagoa da, \"This is bigger than that.\"",
-      "notesEs": "Baina significa pero. En muchas zonas la n después de la i se palataliza, así que suena como baña. No lo confundas con baino, el que de las comparaciones, como en hau hori baino handiagoa da, \"Esto es más grande que eso\".",
+      "notesEs": "Baina significa pero. En muchas zonas la n después de la i se palataliza, así que suena como baña. No lo confundas con baino, que se usa en las comparaciones, como en hau hori baino handiagoa da, \"Esto es más grande que eso\".",
       "example": {
         "basque": "Ni Ane naiz, baina hura Miren da.",
         "english": "I am Ane, but she is Miren.",
@@ -14198,7 +14198,7 @@
       "topic": "greetings",
       "pronunciation": "SAYN (rhymes with rain)",
       "notes": "Zein asks which. Zein da zure izena? is another way to ask a name, next to nola duzu izena? It also makes exclamations, as in zein polita!, \"How pretty!\", and with edo it gives edozein, any or whichever.",
-      "notesEs": "Zein pregunta cuál. Zein da zure izena? es otra forma de preguntar el nombre, junto a nola duzu izena? También forma exclamaciones, como en zein polita!, \"¡Qué bonito!\", y con edo da edozein, cualquiera.",
+      "notesEs": "Zein pregunta cuál. Zein da zure izena? es otra forma de preguntar el nombre, junto a nola duzu izena? También forma exclamaciones, como en zein polita!, \"¡Qué bonito!\", y con edo forma edozein, cualquiera.",
       "example": {
         "basque": "Zein da zure izena?",
         "english": "What is your name?",
@@ -14665,7 +14665,7 @@
       "topic": "home",
       "pronunciation": "gor-TEE-nah",
       "notes": "Gortina comes from Romance cortina, with the first sound voiced to g, a pattern seen in older loans such as gaztelu, castle, from castellum. It ends in -a already, so no article is added. The academy prefers errezela.",
-      "notesEs": "Gortina viene del romance cortina, con el primer sonido sonorizado en g, un patrón que se ve en préstamos antiguos como gaztelu, castillo, de castellum. Ya termina en -a, así que no se añade artículo. La Academia prefiere errezela.",
+      "notesEs": "Gortina viene del romance cortina, con el primer sonido sonorizado en g, un patrón que se ve en préstamos antiguos como gaztelu, castillo, de castellum. Ya termina en -a, así que no se añade artículo. Euskaltzaindia, la Academia de la Lengua Vasca, prefiere errezela.",
       "example": {
         "basque": "Gortinak itxi ditut.",
         "english": "I have closed the curtains.",
@@ -15033,7 +15033,7 @@
       "topic": "animals",
       "pronunciation": "kah-tah-gor-REE-ah",
       "notes": "Katagorria is a squirrel, literally red cat, katu, cat, plus gorri, red. The academy prefers katagorria, and urtxintxa is also heard.",
-      "notesEs": "Katagorria es una ardilla, literalmente gato rojo, de katu, gato, más gorri, rojo. La Academia prefiere katagorria, y también se oye urtxintxa.",
+      "notesEs": "Katagorria es una ardilla, literalmente gato rojo, de katu, gato, más gorri, rojo. Euskaltzaindia, la Academia de la Lengua Vasca, prefiere katagorria, y también se oye urtxintxa.",
       "example": {
         "basque": "Katagorriak intxaurrak jaten ditu.",
         "english": "The squirrel eats walnuts.",
@@ -15065,7 +15065,7 @@
       "topic": "animals",
       "pronunciation": "ar-rah-TOY-ah",
       "notes": "Arratoi is the root for rat, a Romance loan. Old Basque avoided words beginning with r, so borrowings grew an extra vowel in front, the same reason Rome is Erroma in Basque. The size split matches English, with sagua for the small one and arratoia for the big one.",
-      "notesEs": "Arratoi es la raíz para rata, un préstamo romance. El euskera antiguo evitaba las palabras que empiezan por r, así que a los préstamos les creció una vocal delante, la misma razón por la que Roma es Erroma en euskera. El reparto por tamaño es el mismo que en español, con sagua para el pequeño y arratoia para la grande.",
+      "notesEs": "Arratoi es la raíz para rata, un préstamo romance. El euskera antiguo evitaba las palabras que empiezan por r, así que a los préstamos les creció una vocal delante, la misma razón por la que Roma es Erroma en euskera. El reparto por tamaño es el mismo que en español, con sagua para el animal pequeño y arratoia para el grande.",
       "example": {
         "basque": "Arratoiak gazta jan du.",
         "english": "The rat ate the cheese.",
@@ -15513,7 +15513,7 @@
       "topic": "food",
       "pronunciation": "pas-TEH-lah",
       "notes": "Pastela is cake in general, a Romance loan. Euskal pastela is the gateau Basque, a buttery cake from Lapurdi filled with pastry cream or black cherry jam. It is not to be confused with opila, a bun or sweet roll, or tarta, a layered celebration cake.",
-      "notesEs": "Pastela es pastel en general, un préstamo romance. El euskal pastela es el pastel vasco, un pastel mantecoso de Lapurdi relleno de crema pastelera o de mermelada de cereza negra. No hay que confundirlo con opila, un bollo, ni con tarta, una tarta de celebración de varias capas.",
+      "notesEs": "Pastela es pastel en general, un préstamo romance. El euskal pastela es el pastel vasco, un pastel mantecoso de Lapurdi relleno de crema pastelera o de mermelada de cereza negra. No hay que confundirlo con opila, un bollo, ni con la palabra vasca tarta, que es una tarta de celebración de varias capas.",
       "example": {
         "basque": "Amonak pastela egin du.",
         "english": "Grandma has made a cake.",
@@ -15645,7 +15645,7 @@
       "topic": "culture",
       "pronunciation": "ee-rah-KOOR-leh-ah",
       "notes": "Irakurlea is irakurri, to read, plus -le, the ending that names the one who does something. Irakurle ona is a good reader. Irakurketa is reading, the activity. The same -le gives idazlea and entzulea.",
-      "notesEs": "Irakurlea es irakurri, leer, más -le, la terminación que nombra a quien hace algo. Irakurle ona es un buen lector. Irakurketa es la lectura, la actividad. El mismo -le da idazlea y entzulea.",
+      "notesEs": "Irakurlea es irakurri, leer, más -le, la terminación que nombra a quien hace algo. Irakurle ona es un buen lector. Irakurketa es la lectura, la actividad. El mismo -le forma idazlea y entzulea.",
       "example": {
         "basque": "Ane irakurlea da.",
         "english": "Ane is a reader.",
@@ -16126,7 +16126,7 @@
       "topic": "city",
       "pronunciation": "er-reh-PEE-deh-ah",
       "notes": "Errepidea is a road built for vehicles, where bidea is any way or path. The academy relates it to errege bide, the king's road.",
-      "notesEs": "Errepidea es una carretera hecha para vehículos, mientras que bidea es cualquier camino. La Academia la relaciona con errege bide, el camino real.",
+      "notesEs": "Errepidea es una carretera hecha para vehículos, mientras que bidea es cualquier camino. Euskaltzaindia, la Academia de la Lengua Vasca, la relaciona con errege bide, el camino real.",
       "example": {
         "basque": "Donostiarako errepidean.",
         "english": "On the road to Donostia.",
@@ -16398,7 +16398,7 @@
       "topic": "city",
       "pronunciation": "soo-eel-tsai-LEH-ah",
       "notes": "Suhiltzailea is firefighter. Su is fire, and the rest of the word is the one who kills it.",
-      "notesEs": "Suhiltzailea es bombero. Empieza por su, que en euskera es fuego, y el resto de la palabra significa el que lo mata.",
+      "notesEs": "Suhiltzailea es bombero. Empieza por la palabra su, fuego, y el resto significa el que lo mata.",
       "example": {
         "basque": "Suhiltzaileei deitu.",
         "english": "To call the firefighters.",
@@ -17528,7 +17528,7 @@
             "Hambriento",
             "soy."
           ],
-          "trEs": "Tengo hambre."
+          "trEs": "Tengo hambre. (lit. soy hambriento)"
         },
         {
           "w": [
@@ -17774,7 +17774,7 @@
             "No",
             "por eso."
           ],
-          "trEs": "De nada."
+          "trEs": "De nada. (lit. no por eso)"
         },
         {
           "w": [
@@ -19234,7 +19234,7 @@
           "wEs": [
             "El mar",
             "todo",
-            "da",
+            "da (de dar)",
             "(él)."
           ],
           "trEs": "El mar lo da todo."
