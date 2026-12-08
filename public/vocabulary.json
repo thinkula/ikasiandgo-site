@@ -604,7 +604,7 @@
       "topic": "family",
       "pronunciation": "AH-mah",
       "notes": "Ama appears in compounds and titles like Amalur (Mother Earth) and Ama Birjina (the Virgin Mary).",
-      "notesEs": "Ama aparece en compuestos y títulos como Amalur (Madre Tierra) y Ama Birjina (la Virgen María).",
+      "notesEs": "La palabra ama aparece en compuestos y títulos como Amalur (Madre Tierra) y Ama Birjina (la Virgen María).",
       "example": {
         "basque": "Eskerrik asko, ama!",
         "english": "Thank you, Mother!",
@@ -732,7 +732,7 @@
       "topic": "family",
       "pronunciation": "ah-MOH-nah",
       "notes": "Amona combines ama, mother, and ona, good. It is literally good mother.",
-      "notesEs": "Amona une ama, madre, y ona, buena. Es literalmente madre buena.",
+      "notesEs": "Amona une las palabras ama, madre, y ona, buena. Es literalmente madre buena.",
       "example": {
         "basque": "Egun on, amona!",
         "english": "Good morning, Grandmother!",
@@ -891,7 +891,7 @@
       "cefr": "A1",
       "topic": "colors",
       "pronunciation": "BEL-tsah",
-      "notes": "Ardo beltza, literally black wine, is red wine. The Basque flag (ikurrina) uses red, green and white, no black.",
+      "notes": "Ardo beltza, literally black wine, is red wine. The Basque flag (ikurrina) uses red, green, and white, no black.",
       "notesEs": "Ardo beltza, literalmente vino negro, es vino tinto. La bandera vasca (ikurrina) usa rojo, verde y blanco, sin negro.",
       "example": {
         "basque": "Familia honetako ardi beltza naiz!",
@@ -4061,7 +4061,7 @@
       "topic": "travel",
       "pronunciation": "NOH-ah",
       "notes": "Noa is the form of joan, to go, for ni, I. The place takes -ra, to, so etxera noa is I am going home.",
-      "notesEs": "Noa es la forma de joan, ir, para ni, yo. El lugar lleva -ra, a, así que etxera noa es \"Voy a casa\".",
+      "notesEs": "Noa es la forma de joan, ir, que va con el pronombre ni, yo. El lugar lleva -ra, a, así que etxera noa es \"Voy a casa\".",
       "example": {
         "basque": "Jatetxera noa.",
         "english": "I am going to the restaurant.",
@@ -4701,7 +4701,7 @@
       "topic": "travel",
       "pronunciation": "EH-men (h is silent)",
       "notes": "Hemen is here, near the speaker. Hor is there, near the listener, and han is there, away from you both. Spanish makes the same three-way split with aquí, ahí, and allí.",
-      "notesEs": "Hemen es aquí, cerca de quien habla. Hor es ahí, cerca de quien escucha, y han es allí, lejos de los dos. Es la misma división en tres del español, con aquí, ahí y allí.",
+      "notesEs": "Hemen es aquí, cerca de quien habla. Hor es ahí, cerca de quien escucha, y la tercera palabra, han, es allí, lejos de los dos. Es la misma división en tres del español, con aquí, ahí y allí.",
       "example": {
         "basque": "Ane hemen dago.",
         "english": "Ane is here.",
@@ -4717,7 +4717,7 @@
       "topic": "travel",
       "pronunciation": "AN (h is silent)",
       "notes": "Han is there, away from you both. The middle step is hor, there by you. Handik is from there, hango is of that place, and haraino is up to there.",
-      "notesEs": "Han es allí, lejos de los dos. El paso intermedio es hor, ahí, cerca de ti. Handik es desde allí, hango es de allí y haraino es hasta allí.",
+      "notesEs": "La palabra han es allí, lejos de los dos. El paso intermedio es hor, ahí, cerca de ti. Handik es desde allí, hango es de allí y haraino es hasta allí.",
       "example": {
         "basque": "Han dago.",
         "english": "It is there.",
@@ -4733,7 +4733,7 @@
       "topic": "travel",
       "pronunciation": "OR (h is silent)",
       "notes": "Hor is there, near you. Basque has three words for here and there, by distance. They are hemen near me, hor near you, and han away from us both. Japanese has a similar three-way split.",
-      "notesEs": "Hor es ahí, cerca de ti. El euskera tiene tres palabras para aquí y allí, según la distancia. Son hemen cerca de mí, hor cerca de ti y han lejos de los dos. El español hace lo mismo con aquí, ahí y allí, y el japonés tiene una división parecida.",
+      "notesEs": "Hor es ahí, cerca de ti. El euskera tiene tres palabras para aquí y allí, según la distancia. Hemen se usa cerca de mí, hor cerca de ti y la tercera, han, lejos de los dos. El español hace lo mismo con aquí, ahí y allí, y el japonés tiene una división parecida.",
       "example": {
         "basque": "Hor dago.",
         "english": "It is there (near you).",
@@ -5085,7 +5085,7 @@
       "topic": "numbers",
       "pronunciation": "OH-gay-tah ah-MAR (h is silent)",
       "notes": "Hogeita hamar is hogei, twenty, plus ta, and, plus hamar, ten. The tens are built on twenties.",
-      "notesEs": "Hogeita hamar es hogei, veinte, más ta, y, más hamar, diez. Las decenas se forman sobre veintenas.",
+      "notesEs": "Hogeita hamar es hogei (veinte) más ta (y) más hamar (diez). Las decenas se forman sobre veintenas.",
       "example": {
         "basque": "Hogeita hamar urte.",
         "english": "Thirty years.",
@@ -5650,7 +5650,7 @@
       "topic": "numbers",
       "pronunciation": "ber-ROH-gay-tah ah-MAR",
       "notes": "Berrogeita hamar is two twenties and ten. It joins berrogei, 40 or two twenties, ta, and, and hamar, 10. In the vigesimal system, 20, 40, 60, and 80 are the key round numbers in Basque.",
-      "notesEs": "Berrogeita hamar es dos veintes y diez. Une berrogei, 40 o dos veintes, ta, y, y hamar, 10. En el sistema vigesimal, 20, 40, 60 y 80 son los números redondos clave del euskera.",
+      "notesEs": "Berrogeita hamar es dos veintes y diez. Une berrogei (40, o dos veintes), ta (y) y hamar (10). En el sistema vigesimal, 20, 40, 60 y 80 son los números redondos clave del euskera.",
       "example": {
         "basque": "Berrogeita hamar euro balio du.",
         "english": "It costs fifty euros.",
@@ -6435,7 +6435,7 @@
       "topic": "numbers",
       "pronunciation": "ee-roo-ROH-gay-tah ah-MAR (h is silent)",
       "notes": "Hirurogeita hamar is three twenties and ten. It joins hirurogei, 60, ta, and, and hamar, 10. The round numbers of the Basque base-twenty system are 20, 40, 60, 80, and 100.",
-      "notesEs": "Hirurogeita hamar es tres veintes y diez. Une hirurogei, 60, ta, y, y hamar, 10. Los números redondos del sistema vasco de base veinte son 20, 40, 60, 80 y 100.",
+      "notesEs": "Hirurogeita hamar es tres veintes y diez. Une hirurogei (60), ta (y) y hamar (10). Los números redondos del sistema vasco de base veinte son 20, 40, 60, 80 y 100.",
       "example": {
         "basque": "Hirurogeita hamar euro.",
         "english": "Seventy euros.",
@@ -9268,7 +9268,7 @@
       "topic": "body",
       "pronunciation": "soo-KAR-rah (rolled rr)",
       "notes": "Sukarra is a fever, usually explained as su, fire, plus gar, flame. Sukarra dut is I have a fever, and sukar handia is a high fever.",
-      "notesEs": "Sukarra es fiebre, que suele explicarse como su, fuego, más gar, llama. Sukarra dut es \"Tengo fiebre\" y sukar handia es fiebre alta.",
+      "notesEs": "Sukarra es fiebre, que suele explicarse como la palabra su, fuego, más gar, llama. Sukarra dut es \"Tengo fiebre\" y sukar handia es fiebre alta.",
       "example": {
         "basque": "Sukarra dut.",
         "english": "I have a fever.",
@@ -12420,7 +12420,7 @@
       "topic": "numbers",
       "pronunciation": "OR-doo BAH-tah dah",
       "notes": "Ordu bata da is \"It is one o'clock.\" Ordu is hour, and da is it is. Ordu bata is one o'clock, ordu biak is two o'clock, and hirurak is three o'clock. Only one o'clock takes the singular da. The later hours are plural, so ordu biak dira is \"It is two o'clock.\"",
-      "notesEs": "Ordu bata da es \"Es la una\". Ordu es hora y da significa es. Ordu bata es la una, ordu biak es las dos e hirurak es las tres. Solo la una lleva el singular da, igual que en español. Las horas siguientes van en plural, así que ordu biak dira es \"Son las dos\".",
+      "notesEs": "Ordu bata da es \"Es la una\". Ordu es hora y la forma da significa es. Ordu bata es la una, ordu biak es las dos e hirurak es las tres. Solo la una lleva el singular da, igual que en español. Las horas siguientes van en plural, así que ordu biak dira es \"Son las dos\".",
       "example": {
         "basque": "Ordu bata da orain.",
         "english": "It is one o'clock now.",
@@ -12836,7 +12836,7 @@
       "topic": "travel",
       "pronunciation": "GEH-lah",
       "notes": "Gela is a room. Logela is a bedroom, from lo, sleep, plus gela. Sukaldea is the kitchen, egongela is the living room, and bainugela is the bathroom. Gela bikoitza is a double room.",
-      "notesEs": "Gela es una habitación. Logela es un dormitorio, de lo, sueño, más gela. Sukaldea es la cocina, egongela es el salón y bainugela es el baño. Gela bikoitza es una habitación doble.",
+      "notesEs": "Gela es una habitación. Logela es un dormitorio, de la palabra lo, sueño, más gela. Sukaldea es la cocina, egongela es el salón y bainugela es el baño. Gela bikoitza es una habitación doble.",
       "example": {
         "basque": "Gela bat nahi dut.",
         "english": "I want a room.",
@@ -13220,7 +13220,7 @@
       "topic": "greetings",
       "pronunciation": "NEE",
       "notes": "Basque usually drops pronouns because the verb already shows the person, so naiz alone means I am. Ni appears for emphasis or contrast. With transitive verbs it takes the ergative -k, as in Nik egin dut, \"I did it.\"",
-      "notesEs": "El euskera suele omitir los pronombres porque el verbo ya muestra la persona, así que naiz por sí solo significa soy. Ni aparece para dar énfasis o contraste. Con verbos transitivos lleva el ergativo -k, como en Nik egin dut, \"Lo he hecho yo\".",
+      "notesEs": "El euskera suele omitir los pronombres porque el verbo ya muestra la persona, así que naiz por sí solo significa soy. El pronombre ni aparece para dar énfasis o contraste. Con verbos transitivos lleva el ergativo -k, como en Nik egin dut, \"Lo he hecho yo\".",
       "example": {
         "basque": "Ni Ane naiz.",
         "english": "I am Ane.",
@@ -13412,7 +13412,7 @@
       "topic": "greetings",
       "pronunciation": "NEEK",
       "notes": "Nik is ni plus the -k that marks the one doing something. Ni naiz is I am, with nothing on the receiving end, so ni stays bare. Nik ogia jan dut has an eater and a thing eaten, so the -k turns up. It never appears on the subject of izan or egon.",
-      "notesEs": "Nik es ni más la -k que marca a quien hace algo. Ni naiz es yo soy, sin nada que reciba la acción, así que ni se queda sin marca. Nik ogia jan dut tiene alguien que come y algo comido, así que aparece la -k. Nunca aparece en el sujeto de izan ni de egon.",
+      "notesEs": "Nik es el pronombre ni más la -k que marca a quien hace algo. En ni naiz, yo soy, nada recibe la acción, así que el pronombre se queda sin marca. Nik ogia jan dut tiene alguien que come y algo comido, así que aparece la -k. La -k nunca aparece en el sujeto de izan o de egon.",
       "example": {
         "basque": "Nik ogia jan dut.",
         "english": "I have eaten the bread.",
@@ -13588,7 +13588,7 @@
       "topic": "greetings",
       "pronunciation": "ES DAH",
       "notes": "Ez da is the negative of da.",
-      "notesEs": "Ez da es la negación de da.",
+      "notesEs": "Ez da es la negación de la forma da.",
       "example": {
         "basque": "Ez da nire ama.",
         "english": "She is not my mother.",
@@ -13734,7 +13734,7 @@
       "topic": "travel",
       "pronunciation": "eh-MEN-deek (h is silent)",
       "notes": "Hemendik is hemen plus -tik, and it is regular. Handik is the same thing built on han, from there. In the example, gertu, near, takes the from ending, so near here is hemendik gertu.",
-      "notesEs": "Hemendik es hemen más -tik, y es regular. Handik es lo mismo formado sobre han, desde allí. En el ejemplo, gertu, cerca, lleva la terminación de procedencia, así que cerca de aquí es hemendik gertu.",
+      "notesEs": "Hemendik es hemen más -tik, y es regular. Handik se forma igual sobre la palabra han, allí, y significa desde allí. En el ejemplo, gertu, cerca, lleva la terminación de procedencia, así que cerca de aquí es hemendik gertu.",
       "example": {
         "basque": "Hemendik gertu dago.",
         "english": "It is near here.",
@@ -13782,7 +13782,7 @@
       "topic": "greetings",
       "pronunciation": "SEN",
       "notes": "Zen is the past of da, and it is the past form you will meet most, for the same reason da is. Keep it apart from zuen, which is the have-verb. The u is the difference.",
-      "notesEs": "Zen es el pasado de da, y es la forma de pasado que más vas a encontrar, por la misma razón que da. No lo confundas con zuen, que es del verbo de tener. La u es la diferencia.",
+      "notesEs": "Zen es el pasado de la forma da, y es la forma de pasado que más vas a encontrar, por el mismo motivo que la forma da. No lo confundas con zuen, que es del verbo de tener. La u es la diferencia.",
       "example": {
         "basque": "Nire aitona medikua zen.",
         "english": "My grandfather was a doctor.",
@@ -13878,7 +13878,7 @@
       "topic": "greetings",
       "pronunciation": "NIGHS",
       "notes": "Naiz is the form of izan for ni, I. The verb already carries the person, so naiz by itself is a complete I am and ni is added only for emphasis. Use it for what you are and where you are from, as in Bilbokoa naiz, \"I am from Bilbao.\" For how you feel right now, Basque switches to egon and nago.",
-      "notesEs": "Naiz es la forma de izan para ni, yo. El verbo ya lleva la persona, así que naiz por sí solo es un soy completo y ni se añade solo para dar énfasis. Úsalo para lo que eres y de dónde eres, como en Bilbokoa naiz, \"Soy de Bilbao\". Para cómo te sientes ahora mismo, el euskera cambia a egon y nago.",
+      "notesEs": "Naiz es la forma de izan que va con el pronombre ni, yo. El verbo ya lleva la persona, así que naiz por sí solo es un soy completo, y el pronombre ni se añade solo para dar énfasis. Úsalo para lo que eres y de dónde eres, como en Bilbokoa naiz, \"Soy de Bilbao\". Para cómo te sientes ahora mismo, el euskera cambia a egon y nago.",
       "example": {
         "basque": "Ane naiz.",
         "english": "I am Ane.",
@@ -13910,7 +13910,7 @@
       "topic": "greetings",
       "pronunciation": "DAH",
       "notes": "Da is the form of izan for hura, he, she, or it. It is one of the most common verb forms in Basque. It ends a great many sentences, because the verb goes last, as in Hau ura da, \"This is water.\" Its egon counterpart is dago.",
-      "notesEs": "Da es la forma de izan para hura, él o ella. Es una de las formas verbales más frecuentes del euskera. Termina muchísimas frases, porque el verbo va al final, como en Hau ura da, \"Esto es agua\". Su equivalente con egon es dago.",
+      "notesEs": "La forma da pertenece a izan y va con hura, él o ella. Es una de las formas verbales más frecuentes del euskera. Termina muchísimas frases, porque el verbo va al final, como en Hau ura da, \"Esto es agua\". Su equivalente con egon es dago.",
       "example": {
         "basque": "Hura Jon da.",
         "english": "He is Jon.",
@@ -13958,7 +13958,7 @@
       "topic": "greetings",
       "pronunciation": "DEE-rah",
       "notes": "Dira is the form of izan for haiek, they. It is the plural of da. Basque marks the plural on the verb as well as on the noun. Its egon counterpart is daude.",
-      "notesEs": "Dira es la forma de izan para haiek, ellos. Es el plural de da. El euskera marca el plural en el verbo además de en el sustantivo. Su equivalente con egon es daude.",
+      "notesEs": "Dira es la forma de izan para haiek, ellos. Es el plural de la forma da. El euskera marca el plural en el verbo además de en el sustantivo. Su equivalente con egon es daude.",
       "example": {
         "basque": "Haiek anaiak dira.",
         "english": "They are brothers.",
@@ -13974,7 +13974,7 @@
       "topic": "greetings",
       "pronunciation": "NAH-goh",
       "notes": "Nago is the form of egon for ni, I. Egon is the to be that covers where you are and how you are. Nekatuta nago is I am tired and hemen nago is I am here. For who you are, Basque uses izan and naiz instead.",
-      "notesEs": "Nago es la forma de egon para ni, yo. Egon es estar, el verbo que cubre dónde estás y cómo estás. Nekatuta nago es \"Estoy cansado\" y hemen nago es \"Estoy aquí\". Para quién eres, el euskera usa izan y naiz.",
+      "notesEs": "Nago es la forma de egon que va con el pronombre ni, yo. Egon es estar, el verbo que cubre dónde estás y cómo estás. Nekatuta nago es \"Estoy cansado\" y hemen nago es \"Estoy aquí\". Para quién eres, el euskera usa izan y naiz.",
       "example": {
         "basque": "Nekatuta nago.",
         "english": "I am tired.",
@@ -14006,7 +14006,7 @@
       "topic": "greetings",
       "pronunciation": "DAH-goh",
       "notes": "Dago is the form of egon for hura, he, she, or it. It is the form most learners meet first, inside non dago, where is it. It answers with a place, as in Han dago, \"It is over there.\" Its izan counterpart is da.",
-      "notesEs": "Dago es la forma de egon para hura, él o ella. Es la forma que casi todo el que aprende encuentra primero, dentro de non dago, \"¿Dónde está?\". Responde con un lugar, como en Han dago, \"Está allí\". Su equivalente con izan es da.",
+      "notesEs": "Dago es la forma de egon para hura, él o ella. Es la forma que casi todo el que aprende encuentra primero, dentro de non dago, \"¿Dónde está?\". Responde con un lugar, como en Han dago, \"Está allí\". Su equivalente con izan es la forma da.",
       "example": {
         "basque": "Mikel han dago.",
         "english": "Mikel is over there.",
@@ -14409,7 +14409,7 @@
       "topic": "home",
       "pronunciation": "loh-GEH-lah",
       "notes": "Logela is lo, sleep, plus gela, room, so it is the sleep room. Egongela and bainugela are built the same way. Logela nagusia is the main bedroom.",
-      "notesEs": "Logela es lo, sueño, más gela, habitación, así que es la habitación de dormir. Egongela y bainugela se forman igual. Logela nagusia es el dormitorio principal.",
+      "notesEs": "Logela une la palabra lo, sueño, y gela, habitación, así que es la habitación de dormir. Egongela y bainugela se forman igual. Logela nagusia es el dormitorio principal.",
       "example": {
         "basque": "Logela txikia da.",
         "english": "The bedroom is small.",
@@ -14425,7 +14425,7 @@
       "topic": "home",
       "pronunciation": "soo-KAL-deh-ah",
       "notes": "Sukaldea comes from su, fire, plus alde, side, so it is the fire side of the house. In the traditional baserri farmhouse the kitchen hearth was the center of family life. Sukaldaria is a cook, and sukaldatu is to cook.",
-      "notesEs": "Sukaldea viene de su, fuego, más alde, lado, así que es el lado del fuego de la casa. En el baserri tradicional, el caserío, el fogón de la cocina era el centro de la vida familiar. Sukaldaria es un cocinero y sukaldatu es cocinar.",
+      "notesEs": "Sukaldea viene de la palabra su, fuego, más alde, lado, así que es el lado del fuego de la casa. En el baserri tradicional, el caserío, el fogón de la cocina era el centro de la vida familiar. Sukaldaria es un cocinero y sukaldatu es cocinar.",
       "example": {
         "basque": "Ama sukaldean dago.",
         "english": "Mom is in the kitchen.",
@@ -16398,7 +16398,7 @@
       "topic": "city",
       "pronunciation": "soo-eel-tsai-LEH-ah",
       "notes": "Suhiltzailea is firefighter. Su is fire, and the rest of the word is the one who kills it.",
-      "notesEs": "Suhiltzailea es bombero. Su es fuego, y el resto de la palabra es el que lo mata.",
+      "notesEs": "Suhiltzailea es bombero. Empieza por su, que en euskera es fuego, y el resto de la palabra significa el que lo mata.",
       "example": {
         "basque": "Suhiltzaileei deitu.",
         "english": "To call the firefighters.",
@@ -18264,7 +18264,7 @@
             ],
             [
               "beltza",
-              "black"
+              "red (literally black)"
             ],
             [
               "eta",
@@ -18278,7 +18278,7 @@
           "tr": "Red wine and water.",
           "wEs": [
             "Vino",
-            "negro",
+            "tinto (literalmente negro)",
             "y",
             "agua."
           ],
