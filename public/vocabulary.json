@@ -5020,8 +5020,8 @@
       "cefr": "A1",
       "topic": "body",
       "pronunciation": "OR-tsak (h is silent)",
-      "notes": "Hortzak is teeth, and the singular is hortza. Hortzeko mina dut is \"I have a toothache,\" and colloquially people often say hagineko mina.",
-      "notesEs": "Hortzak es dientes y el singular es hortza. Hortzeko mina dut es \"Tengo dolor de dientes\", y en el habla coloquial se dice a menudo hagineko mina.",
+      "notes": "Hortzak is teeth, and the singular is hortza. Hortzetako mina dut is \"I have a toothache,\" and colloquially people often say hagineko mina.",
+      "notesEs": "Hortzak es dientes y el singular es hortza. Hortzetako mina dut es \"Tengo dolor de dientes\", y en el habla coloquial se dice a menudo hagineko mina.",
       "example": {
         "basque": "Hortzak zuriak dira.",
         "english": "The teeth are white.",
@@ -9421,18 +9421,18 @@
     },
     {
       "id": "zerbitzu_ordua",
-      "basque": "Zerbitzu ordua",
-      "english": "Service time / Opening hours",
-      "spanish": "Horario de servicio / Horario de apertura",
+      "basque": "Arreta ordutegia",
+      "english": "Opening hours / Service hours",
+      "spanish": "Horario de atención / Horario de apertura",
       "cefr": "B1",
       "topic": "travel",
-      "pronunciation": "ser-BEE-tsoo OR-doo-ah",
-      "notes": "Zerbitzu ordua is service time or opening hours. It is zerbitzu, service, plus ordua, time or hour. Harrera is the hotel reception desk. Sarrera ordua is check-in time, and irteera ordua is check-out time.",
-      "notesEs": "Zerbitzu ordua es horario de servicio u horario de apertura. Es zerbitzu, servicio, más ordua, hora. Harrera es la recepción del hotel. Sarrera ordua es la hora de entrada e irteera ordua es la hora de salida.",
+      "pronunciation": "ar-REH-tah or-doo-TEH-ghee-ah",
+      "notes": "Arreta ordutegia is the hours when an office, a clinic, or a desk serves the public. It is arreta, attention or care, plus ordutegia, schedule. Harrera is the hotel reception desk. Sarrera ordua is check-in time, and irteera ordua is check-out time.",
+      "notesEs": "Arreta ordutegia es el horario en que una oficina, un centro de salud o un mostrador atiende al público. Es arreta, atención o cuidado, más ordutegia, horario. Harrera es la recepción del hotel. Sarrera ordua es la hora de entrada e irteera ordua es la hora de salida.",
       "example": {
-        "basque": "Zerbitzu ordua goizeko bederatzietatik arratsaldeko seietara da.",
-        "english": "The service hours are from nine in the morning to six in the afternoon.",
-        "spanish": "El horario de servicio es de nueve de la mañana a seis de la tarde."
+        "basque": "Arreta ordutegia goizeko bederatzietatik arratsaldeko seietara da.",
+        "english": "The opening hours are from nine in the morning to six in the afternoon.",
+        "spanish": "El horario de atención es de nueve de la mañana a seis de la tarde."
       }
     },
     {
@@ -11757,16 +11757,16 @@
     },
     {
       "id": "etxea_ondarea",
-      "basque": "Etxe-ondarea",
+      "basque": "Oinetxea",
       "english": "Family homestead / Ancestral home",
       "spanish": "Casa solariega / Casa familiar ancestral",
       "cefr": "B2",
       "topic": "family",
-      "pronunciation": "EH-cheh on-DAH-reh-ah",
-      "notes": "Etxe-ondarea is family homestead or ancestral property. It is etxe, house, plus ondarea, heritage or legacy. In Basque culture the family home has its own name and is passed down through generations. Surnames like Etxeberria and Etxebarria come from homestead names.",
-      "notesEs": "Etxe-ondarea es casa solariega o propiedad familiar ancestral. Es etxe, casa, más ondarea, patrimonio o legado. En la cultura vasca la casa familiar tiene nombre propio y pasa de generación en generación. Apellidos como Etxeberria y Etxebarria vienen de nombres de casas.",
+      "pronunciation": "oy-NEH-cheh-ah",
+      "notes": "Oinetxea is the house a family or lineage comes from, its ancestral home. It is built from oin, foot, and etxe, house. In Basque culture the family home has its own name and is passed down through generations. Surnames like Etxeberria and Etxebarria come from homestead names.",
+      "notesEs": "Oinetxea es la casa de la que procede una familia o un linaje, su casa solariega. Se forma con oin, pie, y etxe, casa. En la cultura vasca la casa familiar tiene nombre propio y pasa de generación en generación. Apellidos como Etxeberria y Etxebarria vienen de nombres de casas.",
       "example": {
-        "basque": "Gure etxe-ondareak mendeetan iraun du.",
+        "basque": "Gure oinetxeak mendeetan iraun du.",
         "english": "Our family homestead has lasted for centuries.",
         "spanish": "Nuestra casa solariega ha perdurado durante siglos."
       }
@@ -12723,8 +12723,8 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "MEE-nah",
-      "notes": "Mina is pain, the physical kind. Min egin is to hurt. Non duzu mina? is \"Where does it hurt?\" Buruko mina is a headache, sabeleko mina is a stomachache, and hortzeko mina is a toothache. The root min appears in many compounds.",
-      "notesEs": "Mina es dolor, el físico. Min egin es doler o hacer daño. Non duzu mina? es \"¿Dónde te duele?\". Buruko mina es dolor de cabeza, sabeleko mina es dolor de barriga y hortzeko mina es dolor de dientes. La raíz min aparece en muchos compuestos.",
+      "notes": "Mina is pain, the physical kind. Min egin is to hurt. Non duzu mina? is \"Where does it hurt?\" Buruko mina is a headache, sabeleko mina is a stomachache, and hortzetako mina is a toothache. The root min appears in many compounds.",
+      "notesEs": "Mina es dolor, el físico. Min egin es doler o hacer daño. Non duzu mina? es \"¿Dónde te duele?\". Buruko mina es dolor de cabeza, sabeleko mina es dolor de barriga y hortzetako mina es dolor de dientes. La raíz min aparece en muchos compuestos.",
       "example": {
         "basque": "Hanketan mina dut.",
         "english": "I have pain in my legs.",
@@ -13177,22 +13177,6 @@
         "basque": "Senide hurbilei jakinarazi behar diegu.",
         "english": "We need to inform the close relatives.",
         "spanish": "Tenemos que avisar a los familiares cercanos."
-      }
-    },
-    {
-      "id": "iraganeko_geroa",
-      "basque": "Iraganeko geroa",
-      "english": "Historical future / What was to come",
-      "spanish": "Futuro del pasado / Lo que estaba por venir",
-      "cefr": "B2",
-      "topic": "time",
-      "pronunciation": "ee-rah-GAH-neh-koh GEH-roh-ah",
-      "notes": "A compositional phrase of iragana, past, plus geroa, future. It is the future as seen from the past, what was to come. It is built from its parts rather than a fixed term.",
-      "notesEs": "Una expresión compuesta de iragana, pasado, más geroa, futuro. Es el futuro visto desde el pasado, lo que estaba por venir. Se forma con sus partes y no es un término fijo.",
-      "example": {
-        "basque": "Iraganeko geroa ezin zuten aurreikusi.",
-        "english": "They could not foresee what was to come.",
-        "spanish": "No podían prever lo que estaba por venir."
       }
     },
     {
