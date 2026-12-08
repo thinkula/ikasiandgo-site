@@ -429,6 +429,33 @@ if (!spanish) {
       if (typeof e[k] !== "string" || !e[k].trim()) probs.push(l.id + ": Spanish " + k + " is empty");
       else texts.push([l.id + " " + k, e[k], en]);
     }
+    // A box with no English twin (see LESSON_ES in the app). There is nothing
+    // to compare it with, so it has to be well formed and follow the house
+    // style, and that is all.
+    if (e.sound !== undefined) {
+      const s = e.sound, at = l.id + " sound";
+      if (!s || typeof s.title !== "string" || !s.title.trim() || !Array.isArray(s.parts) || !s.parts.length) {
+        probs.push(at + ": needs a title and at least one row");
+      } else {
+        texts.push([at + " title", s.title, ""]);
+        s.parts.forEach((p, i) => {
+          const w = at + " row " + (i + 1);
+          if (!Array.isArray(p) || ["note", "warn", "forms"].indexOf(p[0]) === -1) { probs.push(w + ": must be a note, a warn, or a forms row"); return; }
+          if (p[0] !== "forms") {
+            if (typeof p[1] !== "string" || !p[1].trim()) probs.push(w + ": empty");
+            else texts.push([w, p[1], ""]);
+            return;
+          }
+          if (!Array.isArray(p[1]) || !p[1].length) { probs.push(w + ": empty table"); return; }
+          p[1].forEach((r, j) => {
+            const ok = Array.isArray(r) && (r.length === 2 || r.length === 3) && r.length === p[1][0].length &&
+                       r.every(c => typeof c === "string" && c.trim());
+            if (!ok) probs.push(w + ": line " + (j + 1) + " is malformed");
+            else r.forEach((c, k) => texts.push([w + " line " + (j + 1) + " cell " + (k + 1), c, ""]));
+          });
+        });
+      }
+    }
     const en = l.tip || [], es = Array.isArray(e.tip) ? e.tip : [];
     if (es.length !== en.length) {
       probs.push(l.id + ": the Spanish tip has " + es.length + " rows and the English has " + en.length);

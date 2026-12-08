@@ -9349,7 +9349,11 @@ var LESSONS=[
 ];
 // Spanish for the lessons, keyed by lesson id: the title, blurb, intro, grammar
 // title, and tip of each lesson, with the tip in the same shape as the English
-// one and every Basque cell copied from it. h is a fingerprint of the English
+// one and every Basque cell copied from it. A lesson may also carry "sound", a
+// box of its own with a title and tip parts that has no English twin. The
+// English cards each come with a respelling (KAI-shoh), which means nothing to
+// a Spanish reader and is hidden in Spanish, so the first lesson says once how
+// the letters that differ from Spanish are read. h is a fingerprint of the English
 // the Spanish was written from. check-lessons compares the two, so a lesson
 // whose English is edited fails the gate until its Spanish is looked at again
 // and h is set to the value the gate prints. Both tables are plain JSON so
@@ -9361,6 +9365,7 @@ var LESSON_ES={
  "blurb":"Hola, adiós, sí, no y las palabras de cortesía.",
  "intro":"Con estas nueve palabras puedes tener una primera conversación. Son hola, adiós, sí, no, gracias, por favor y perdón. Kaixo sirve con cualquiera, sea un amigo o un tendero. Egun on es un poco menos informal y se usa hasta más o menos el mediodía.",
  "gtitle":"La pequeña palabra on",
+ "sound":{"title":"Cómo se lee el euskera","parts":[["note","El euskera se lee casi como el español. Las vocales suenan igual. Estas son las letras que más cambian."],["forms",[["x","suena como la sh de show, como en kaixo"],["tx","suena como la ch de coche, como en etxea, casa"],["tz, ts","suenan ts, como en zortzi, ocho"],["z","suena parecida a una s, no como la z del español, como en ez y mesedez"],["j","suena como la y de yo en unas zonas y como la jota española en otras, como en jan, comer"],["g","suena siempre como en gato, así que gi se lee gui, como en gizona, hombre"],["h","es muda, como en hiru, tres"]]]]},
  "tip":[["note","On significa bueno y va en segundo lugar."],["build",[["egun","día"],["on","bueno"]],"egun on","buenos días"],["build",[["gau","noche"],["on","bueno"]],"gau on","buenas noches"],["note","Cuando ya es de noche, el saludo habitual es gabon."]]
 },
 "l02_pronouns":{
@@ -10371,7 +10376,7 @@ if(LANG==="es"){
     var e=LESSON_ES[l.id];if(!e)return;
     l.title=e.title;l.blurb=e.blurb;l.intro=e.intro;
     l.grammar={title:e.gtitle,body:l.grammar?l.grammar.body:""};
-    l.tip=e.tip;l._es=1;
+    l.tip=e.tip;l._es=1;if(e.sound)l.sound=e.sound;
   });
   CHAPTERS.forEach(function(c){if(CHAPTER_ES[c.name])c.name=CHAPTER_ES[c.name];});
 }
@@ -10672,6 +10677,14 @@ function LearnScreen(props){
         React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:18,padding:"18px",marginBottom:14,boxShadow:"0 1px 3px rgba(0,0,0,0.06)"}},
           React.createElement("p",{style:{margin:0,fontSize:15,color:"#1A1A1A",lineHeight:1.6,fontWeight:500}},lesson.intro)
         ),
+        // How to read Basque, in Spanish only (see LESSON_ES)
+        lesson.sound?React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:18,padding:"16px 18px",marginBottom:14,border:"1.5px solid #D4EDE0"}},
+          React.createElement("div",{style:{display:"flex",alignItems:"center",gap:8,marginBottom:7}},
+            React.createElement("span",{style:{fontSize:16}},"\uD83D\uDDE3\uFE0F"),
+            React.createElement("p",{style:{margin:0,fontSize:14,fontWeight:900,color:"#0E7A40"}},lesson.sound.title)
+          ),
+          React.createElement(TipParts,{parts:lesson.sound.parts})
+        ):null,
         // Grammar note
         LANG==="es"&&!lesson._es?React.createElement("p",{style:{margin:"0 0 10px",fontSize:12,fontWeight:700,color:"#B45309"}},"Por ahora, esta lección está en inglés."):null,
       lesson.grammar&&React.createElement("div",{style:{backgroundColor:"#EDFAF3",borderRadius:18,padding:"16px 18px",marginBottom:18,border:"1.5px solid #D4EDE0"}},
