@@ -207,15 +207,20 @@ try {
   const vocab = JSON.parse(fs.readFileSync(path.join(ROOT, "vocabulary.json"), "utf8"));
   const words = vocab.vocabulary.length;
   const free = vocab.vocabulary.filter(w => w.cefr === "A1").length;
-  const dir = path.join(os.homedir(), "Downloads/Ikasi");
-  const files = fs.existsSync(dir)
-    ? fs.readdirSync(dir).filter(f => /description|review-notes/.test(f) && f.endsWith(".txt"))
-    : [];
+  // Drafts for a release are written into submitted-<version> and stay there,
+  // so that folder is read as well as the top level. Only the top level was
+  // read before, and the 1.12 drafts would have gone unchecked.
+  const top = path.join(os.homedir(), "Downloads/Ikasi");
+  const dirs = [top, path.join(top, "submitted-" + VERSION)].filter(d => fs.existsSync(d));
+  const files = dirs.flatMap(d => fs.readdirSync(d)
+    .filter(f => /description|review-notes|listing|promo/.test(f) && f.endsWith(".txt"))
+    .map(f => path.join(d, f)));
   if (!files.length) {
-    warn("no staged description or review notes found in ~/Downloads/Ikasi");
+    warn("no staged listing copy found in ~/Downloads/Ikasi or submitted-" + VERSION);
   }
-  for (const f of files) {
-    const text = fs.readFileSync(path.join(dir, f), "utf8");
+  for (const file of files) {
+    const f = path.relative(top, file);
+    const text = fs.readFileSync(file, "utf8");
     // A count in the copy is either a floor ("more than 900 words", "900+ words")
     // or exact ("943 words"). A floor only has to stay true as the vocabulary
     // grows, so the description quotes one; an exact figure is wrong the moment a
@@ -224,10 +229,11 @@ try {
     // The number may carry a thousands separator. Without allowing for one,
     // "more than 1,000 words" matched the bare "000" and failed as a stale
     // count of 0, which is the same spurious failure this rewrite removed.
-    const claims = [...text.matchAll(/(?<![\d,])(\d{1,3}(?:,\d{3})+|\d{3,5})(\+?)\s+(?:words|entries)/g)].map(m => ({
+    // The Spanish listing writes "1080 palabras" and "más de 1000 palabras".
+    const claims = [...text.matchAll(/(?<![\d,])(\d{1,3}(?:,\d{3})+|\d{3,5})(\+?)\s+(?:words|entries|palabras|entradas)/g)].map(m => ({
       n: parseInt(m[1].replace(/,/g, ""), 10),
       floor: m[2] === "+" ||
-        /(?:more than|over|at least)\s+$/i.test(text.slice(Math.max(0, m.index - 12), m.index)),
+        /(?:more than|over|at least|más de)\s+$/i.test(text.slice(Math.max(0, m.index - 12), m.index)),
     }));
     const overPromised = claims.filter(c => c.floor && words < c.n);
     const stale = claims.filter(c => !c.floor && c.n !== words && c.n !== free);
@@ -286,7 +292,11 @@ try {
     return r.ok && r.out.trim() ? r.out.trim() : null;
   };
 
+  // The Spanish pages live in es/ and use their own shots.
   const html = fs.readdirSync(ROOT).filter(f => f.endsWith(".html"));
+  if (fs.existsSync(path.join(ROOT, "es"))) {
+    html.push(...fs.readdirSync(path.join(ROOT, "es")).filter(f => f.endsWith(".html")).map(f => path.join("es", f)));
+  }
   const referenced = new Set();
   for (const f of html) {
     const text = fs.readFileSync(path.join(ROOT, f), "utf8");
