@@ -6202,16 +6202,16 @@ function euNumber(n){
   return r?EU_HUNDREDS[h]+" eta "+euUnder100(r):EU_HUNDREDS[h];
 }
 var KALK_OP_WORD={"+":"gehi","−":"ken","×":"bider","÷":"zati"};
-// Each level is a range of answers. The sums that lead to them may show bigger
-// numbers, but never above the level's top. Up to level 3 that is 99, so no
-// hundred appears, as digits or as Basque words in reading mode, before level
-// 4's intro has taught them. Level 4 goes to 1,000, so the sentence shown
+// Each level is a range of answers. No number in a sum is above the level's
+// highest answer, so a teen never appears before level 2's intro, a number
+// from 21 up before level 3's, or a hundred before level 4's, as digits or as
+// Basque words in reading mode. Level 4 stops at 1,000, so the sentence shown
 // after an answer can always be written out.
 var KALK_LEVELS=[
-  {key:"L1",label:"0-10",sub:"Plus and minus",subEs:"Suma y resta",ops:["+","−"],min:0,max:10,step:1,top:99},
-  {key:"L2",label:"11-20",sub:"Plus, minus, and times",subEs:"Suma, resta y multiplicación",ops:["+","−","×"],min:11,max:20,step:1,top:99},
-  {key:"L3",label:"21-99",sub:"All four, with divided by",subEs:"Las cuatro, con la división",ops:["+","−","×","÷"],min:21,max:99,step:1,top:99},
-  {key:"L4",label:"100-1,000",labelEs:"100-1000",sub:"Round tens",subEs:"Decenas exactas",ops:["+","−","×","÷"],min:100,max:1000,step:10,top:1000},
+  {key:"L1",label:"0-10",sub:"Plus and minus",subEs:"Suma y resta",ops:["+","−"],min:0,max:10,step:1},
+  {key:"L2",label:"11-20",sub:"Plus, minus, and times",subEs:"Suma, resta y multiplicación",ops:["+","−","×"],min:11,max:20,step:1},
+  {key:"L3",label:"21-99",sub:"All four, with divided by",subEs:"Las cuatro, con la división",ops:["+","−","×","÷"],min:21,max:99,step:1},
+  {key:"L4",label:"100-1,000",labelEs:"100-1000",sub:"Round tens",subEs:"Decenas exactas",ops:["+","−","×","÷"],min:100,max:1000,step:10},
 ];
 var KALK_ROUNDS=10,KALK_LIVES=3;
 var KALK_DONE_KEY="kalkulua_done";
@@ -6231,8 +6231,14 @@ function kalkRand(lo,hi,step){step=step||1;var n=Math.floor((hi-lo)/step)+1;retu
 // The arithmetic is kept to what most people can do in their head, so the
 // Basque is the hard part. Before 1.12, level 3 dealt sums like 693 ÷ 7 and
 // 162 − 79, and level 4 sums like 6 × 160.
+// Times and divided by reach the low end of a range more easily, and level 3
+// divides only up to 99, so every division answer is 49 or less. Built
+// operation first, 46% of level 3's answers fell in 21-39. Half the sums
+// pick their answer first, evenly across the range, which keeps the 60s to
+// 90s, where hirurogei and laurogei come in, near their share.
 function kalkMakeSum(lv,fixedC){
-  var s=lv.step,big=lv.key==="L4",fixed=typeof fixedC==="number",top=lv.top||1000;
+  if(typeof fixedC!=="number"&&Math.random()<0.5)fixedC=kalkRand(lv.min,lv.max,lv.step);
+  var s=lv.step,big=lv.key==="L4",fixed=typeof fixedC==="number",top=lv.max;
   function pickC(lo,hi){
     if(!fixed)return kalkRand(lo,hi,s);
     return (fixedC>=lo&&fixedC<=hi&&(fixedC-lo)%s===0)?fixedC:null;
@@ -6242,11 +6248,13 @@ function kalkMakeSum(lv,fixedC){
     var a,b,c,lo,hi,fs;
     if(op==="+"){
       c=pickC(lv.min,lv.max);if(c===null)continue;
-      if(big){if(c<2*s)continue;a=kalkRand(s,c-s,s);}else{a=kalkRand(0,c);}
+      // Never zero plus a number. Zero comes up as an answer, as in 5 − 5.
+      if(c<2*s)continue;
+      a=kalkRand(s,c-s,s);
       b=c-a;
     }else if(op==="−"){
       c=pickC(lv.min,lv.max);if(c===null)continue;
-      hi=Math.min(top-c,lv.max);
+      hi=top-c;
       if(hi<s)continue;
       b=kalkRand(s,hi,s);a=c+b;
     }else if(op==="×"){
@@ -6279,8 +6287,11 @@ function kalkMakeSum(lv,fixedC){
     if(a>top||b>top||a<0||b<0||c<lv.min||c>lv.max)continue;
     return {a:a,op:op,b:b,c:c};
   }
-  // Addition always fits, so it is the fallback.
-  var c2=fixed?fixedC:kalkRand(lv.min,lv.max,s);var a2=Math.floor(c2/2/s)*s;
+  // Addition fits every answer from two steps up and subtraction the rest,
+  // so they are the fallback.
+  var c2=fixed?fixedC:kalkRand(lv.min,lv.max,s);
+  if(c2<2*s)return {a:c2+s,op:"−",b:s,c:c2};
+  var a2=Math.max(s,Math.floor(c2/2/s)*s);
   return {a:a2,op:"+",b:c2-a2,c:c2};
 }
 // The slips learners make with Basque numbers, as wrong answers to offer on
@@ -6364,7 +6375,9 @@ function KalkulagailuaScreen(props){
   // render's old values.
   var scoreRef=React.useRef(0),livesRef=React.useRef(KALK_LIVES),totalRef=React.useRef(0),streakRef=React.useRef(0);
   var doneRef=React.useRef([]),bestsRef=React.useRef({});
-  var lastSum=React.useRef("");
+  // The sums dealt this run, so none comes up twice in one run. Level 1 has
+  // about 100 sums, and checking only the last one let 41% of runs repeat.
+  var dealtRef=React.useRef([]);
   // The sums missed this run, for the list on the results sheet.
   var missesRef=React.useRef([]);
   var _misses=useState([]);var misses=_misses[0];var setMisses=_misses[1];
@@ -6375,6 +6388,10 @@ function KalkulagailuaScreen(props){
   function setMode(m){setModeState(m);try{STORE.set("kalkulua_mode",m).catch(function(){});}catch(e){}}
   // Missed answers per level, {number: right answers since the miss}.
   var retryRef=React.useRef({});
+  // The answers of the last two sums, or null where the player got it right.
+  // A number just missed waits two sums before it comes back, so the next
+  // sum does not have the answer the screen has just shown.
+  var recentRef=React.useRef([]);
 
   React.useEffect(function(){
     try{STORE.get("kalkulua_mode").then(function(r){if(r&&(r.value==="read"||r.value==="write"))setModeState(r.value);}).catch(function(){});}catch(e){}
@@ -6413,9 +6430,11 @@ function KalkulagailuaScreen(props){
     var lv=KALK_LEVELS[lvlIdx];
     var sum=null;
     // Some of the time, a number missed before comes back as the answer.
-    var pending=Object.keys(retryRef.current[lv.key]||{}).map(Number);
+    var hold=recentRef.current.filter(function(x){return x!==null;});
+    var pending=Object.keys(retryRef.current[lv.key]||{}).map(Number).filter(function(x){return hold.indexOf(x)===-1;});
     var fixedC=(pending.length&&Math.random()<KALK_RETRY_CHANCE)?pending[Math.floor(Math.random()*pending.length)]:undefined;
-    for(var t=0;t<20;t++){sum=kalkMakeSum(lv,fixedC);var id=sum.a+sum.op+sum.b;if(id!==lastSum.current){lastSum.current=id;break;}}
+    for(var t=0;t<30;t++){sum=kalkMakeSum(lv,fixedC);if(dealtRef.current.indexOf(sum.a+sum.op+sum.b)===-1&&hold.indexOf(sum.c)===-1)break;}
+    dealtRef.current.push(sum.a+sum.op+sum.b);
     var choices=shuffled([sum.c].concat(kalkDistractors(sum.c,lv)));
     setQ(sum);setOpts(choices);setSel(null);
   }
@@ -6436,7 +6455,7 @@ function KalkulagailuaScreen(props){
   }
 
   function start(){
-    scoreRef.current=0;livesRef.current=KALK_LIVES;totalRef.current=0;streakRef.current=0;lastSum.current="";
+    scoreRef.current=0;livesRef.current=KALK_LIVES;totalRef.current=0;streakRef.current=0;dealtRef.current=[];recentRef.current=[];
     missesRef.current=[];setMisses([]);
     setScore(0);setLives(KALK_LIVES);setTotal(0);setStreak(0);setFinished(false);
     setPrevBest(bestsRef.current[kalkBestKey(KALK_LEVELS[lvlIdx].key,mode)]||0);
@@ -6479,6 +6498,7 @@ function KalkulagailuaScreen(props){
     // A miss goes on the level's list, or back to zero if it was there. A
     // right answer on a listed number counts toward taking it off.
     var lk=KALK_LEVELS[lvlIdx].key,rl=Object.assign({},retryRef.current[lk]||{}),changed=false;
+    recentRef.current=[n!==q.c?q.c:null].concat(recentRef.current).slice(0,2);
     if(n!==q.c){rl[q.c]=0;changed=true;}
     else if(rl[q.c]!==undefined){rl[q.c]+=1;if(rl[q.c]>=KALK_RETRY_NEEDED)delete rl[q.c];changed=true;}
     if(changed){retryRef.current[lk]=rl;try{STORE.set(kalkRetryKey(lk),JSON.stringify(rl)).catch(function(){});}catch(e){}}
@@ -6662,8 +6682,8 @@ function KalkulagailuaScreen(props){
           <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"10px auto 0"}}/>
           <div style={{padding:"20px 24px 0",textAlign:"center"}}>
             <div style={{width:76,height:76,borderRadius:"50%",background:"linear-gradient(135deg,"+D+","+C+")",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:38}}>🧮</div>
-            <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{score>prevBest&&score>0?TX("New best!","¡Nuevo récord!"):finished?TX("Level finished!","¡Nivel terminado!"):TX("Out of lives","Sin vidas")}</p>
-            <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>{TX("Answers ","Respuestas ")}{kalkEs(lv,"label")} · {mode==="read"?TX("Read it","Leer"):TX("Write it","Escribir")}{finished&&lvlIdx<KALK_LEVELS.length-1?TX(" · Level "+(lvlIdx+2)+" is open"," · Nivel "+(lvlIdx+2)+" abierto"):""}</p>
+            <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{!finished?TX("Out of lives","Sin vidas"):score>prevBest&&score>0?TX("New best!","¡Nuevo récord!"):TX("Level finished!","¡Nivel terminado!")}</p>
+            <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>{TX("Answers ","Respuestas ")}{kalkEs(lv,"label")} · {mode==="read"?TX("Read it","Leer"):TX("Write it","Escribir")}{finished&&lvlIdx<KALK_LEVELS.length-1?TX(" · Level "+(lvlIdx+2)+" is open"," · Nivel "+(lvlIdx+2)+" abierto"):""}{!finished&&score>prevBest&&score>0?TX(" · New best"," · Nuevo récord"):""}</p>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:20}}>
               {[{v:score,l:TX("Points","Puntos"),c:C},{v:total,l:TX("Sums","Operaciones"),c:"#1A1A1A"},{v:Math.max(score,prevBest),l:TX("Best","Récord"),c:"#8E8E93"}].map(function(s){return(
                 <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 6px"}}>

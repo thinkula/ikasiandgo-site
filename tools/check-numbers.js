@@ -126,7 +126,7 @@ if (!fs.existsSync(DICT + ".dic")) {
 // 4. Dealt sums.
 const calc = { "+": (a, b) => a + b, "−": (a, b) => a - b, "×": (a, b) => a * b, "÷": (a, b) => a / b };
 api.KALK_LEVELS.forEach(function (lv) {
-  const ops = {};
+  const ops = {}, quarters = [0, 0, 0, 0];
   for (let i = 0; i < 10000; i++) {
     const s = api.kalkMakeSum(lv);
     ops[s.op] = (ops[s.op] || 0) + 1;
@@ -134,9 +134,13 @@ api.KALK_LEVELS.forEach(function (lv) {
     if (calc[s.op](s.a, s.b) !== s.c) { bad(tag + " is wrong"); continue; }
     if (s.c < lv.min || s.c > lv.max) bad(tag + " answer is outside " + lv.label);
     if ((s.c - lv.min) % lv.step !== 0) bad(tag + " answer is not a step of " + lv.step);
-    // No sum shows a number above the level's top: 99 up to level 3, so a
-    // hundred never appears before level 4 teaches them.
-    [s.a, s.b, s.c].forEach(function (n) { if (!Number.isInteger(n) || n < 0 || n > (lv.top || 1000)) bad(tag + " shows " + n); });
+    // No sum shows a number above the level's highest answer, so no teen,
+    // twenties number, or hundred appears before the intro that teaches it.
+    [s.a, s.b, s.c].forEach(function (n) { if (!Number.isInteger(n) || n < 0 || n > lv.max) bad(tag + " shows " + n); });
+    // Zero comes up only as an answer (5 − 5), never added (0 + 8).
+    if (s.op === "+" && (s.a === 0 || s.b === 0)) bad(tag + " adds zero");
+    const span = lv.max - lv.min + lv.step;
+    quarters[Math.min(3, Math.floor((s.c - lv.min) * 4 / span))]++;
     const d = api.kalkDistractors(s.c, lv);
     const all = [s.c].concat(d);
     if (d.length !== 3) bad(tag + " got " + d.length + " wrong answers");
@@ -144,6 +148,10 @@ api.KALK_LEVELS.forEach(function (lv) {
     all.forEach(function (n) { if (!Number.isInteger(n) || n < 0 || n > 1000) bad(tag + " card " + n); });
   }
   lv.ops.forEach(function (op) { if (!ops[op]) bad(lv.key + " never dealt " + op); });
+  // Answers spread across the level. Built operation first, level 3 put 46%
+  // of its answers in its lowest quarter, and its 60s to 90s came up less.
+  // No quarter may take more than 1.6 times its share.
+  quarters.forEach(function (n, i) { if (n / 10000 > 0.4) bad(lv.key + " quarter " + (i + 1) + " of the answers has " + Math.round(n / 100) + "% of the sums"); });
   // A missed number comes back as the answer: every answer in the range must
   // be reachable as a fixed answer, with a correct sum.
   for (let c = lv.min; c <= lv.max; c += lv.step) {
@@ -152,7 +160,8 @@ api.KALK_LEVELS.forEach(function (lv) {
       const tag = lv.key + " fixed " + c + ": " + s.a + " " + s.op + " " + s.b;
       if (s.c !== c) { bad(tag + " gave answer " + s.c); break; }
       if (calc[s.op](s.a, s.b) !== c) { bad(tag + " is wrong"); break; }
-      if ([s.a, s.b].some(function (n) { return !Number.isInteger(n) || n < 0 || n > (lv.top || 1000); })) { bad(tag + " shows a number out of range"); break; }
+      if ([s.a, s.b].some(function (n) { return !Number.isInteger(n) || n < 0 || n > lv.max; })) { bad(tag + " shows a number out of range"); break; }
+      if (s.op === "+" && (s.a === 0 || s.b === 0)) { bad(tag + " adds zero"); break; }
     }
   }
   // The planned slips appear among the wrong answers.
@@ -166,7 +175,8 @@ api.KALK_LEVELS.forEach(function (lv) {
   }
   if (slips && withSlip !== slips) bad(lv.key + ": planned slips missing for " + (slips - withSlip) + " answers");
   console.log("check-numbers: " + lv.key + " (" + lv.label + ") dealt " +
-    lv.ops.map(function (op) { return op + " " + (ops[op] || 0); }).join(", "));
+    lv.ops.map(function (op) { return op + " " + (ops[op] || 0); }).join(", ") +
+    "; answers by quarter " + quarters.map(function (n) { return Math.round(n / 100) + "%"; }).join(" "));
 });
 
 if (failures) { console.error("check-numbers: " + failures + " problem(s)."); process.exit(1); }
