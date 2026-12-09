@@ -6203,13 +6203,15 @@ function euNumber(n){
 }
 var KALK_OP_WORD={"+":"gehi","−":"ken","×":"bider","÷":"zati"};
 // Each level is a range of answers. The sums that lead to them may show bigger
-// numbers as digits, but never above 1,000, so the sentence shown after an
-// answer can always be written out.
+// numbers, but never above the level's top. Up to level 3 that is 99, so no
+// hundred appears, as digits or as Basque words in reading mode, before level
+// 4's intro has taught them. Level 4 goes to 1,000, so the sentence shown
+// after an answer can always be written out.
 var KALK_LEVELS=[
-  {key:"L1",label:"0-10",sub:"Plus and minus",subEs:"Suma y resta",ops:["+","−"],min:0,max:10,step:1},
-  {key:"L2",label:"11-20",sub:"Plus, minus, and times",subEs:"Suma, resta y multiplicación",ops:["+","−","×"],min:11,max:20,step:1},
-  {key:"L3",label:"21-99",sub:"All four, with divided by",subEs:"Las cuatro, con la división",ops:["+","−","×","÷"],min:21,max:99,step:1},
-  {key:"L4",label:"100-1,000",labelEs:"100-1000",sub:"Round tens",subEs:"Decenas exactas",ops:["+","−","×","÷"],min:100,max:1000,step:10},
+  {key:"L1",label:"0-10",sub:"Plus and minus",subEs:"Suma y resta",ops:["+","−"],min:0,max:10,step:1,top:99},
+  {key:"L2",label:"11-20",sub:"Plus, minus, and times",subEs:"Suma, resta y multiplicación",ops:["+","−","×"],min:11,max:20,step:1,top:99},
+  {key:"L3",label:"21-99",sub:"All four, with divided by",subEs:"Las cuatro, con la división",ops:["+","−","×","÷"],min:21,max:99,step:1,top:99},
+  {key:"L4",label:"100-1,000",labelEs:"100-1000",sub:"Round tens",subEs:"Decenas exactas",ops:["+","−","×","÷"],min:100,max:1000,step:10,top:1000},
 ];
 var KALK_ROUNDS=10,KALK_LIVES=3;
 var KALK_DONE_KEY="kalkulua_done";
@@ -6226,8 +6228,11 @@ function kalkRand(lo,hi,step){step=step||1;var n=Math.floor((hi-lo)/step)+1;retu
 // factors threw most multiplications away.
 // With fixedC, the answer is given (a number the player missed before) and
 // only the operations that can reach it are used.
+// The arithmetic is kept to what most people can do in their head, so the
+// Basque is the hard part. Before 1.12, level 3 dealt sums like 693 ÷ 7 and
+// 162 − 79, and level 4 sums like 6 × 160.
 function kalkMakeSum(lv,fixedC){
-  var s=lv.step,big=lv.key==="L4",fixed=typeof fixedC==="number";
+  var s=lv.step,big=lv.key==="L4",fixed=typeof fixedC==="number",top=lv.top||1000;
   function pickC(lo,hi){
     if(!fixed)return kalkRand(lo,hi,s);
     return (fixedC>=lo&&fixedC<=hi&&(fixedC-lo)%s===0)?fixedC:null;
@@ -6241,35 +6246,37 @@ function kalkMakeSum(lv,fixedC){
       b=c-a;
     }else if(op==="−"){
       c=pickC(lv.min,lv.max);if(c===null)continue;
-      hi=Math.min(1000-c,lv.max);
+      hi=Math.min(top-c,lv.max);
       if(hi<s)continue;
       b=kalkRand(s,hi,s);a=c+b;
     }else if(op==="×"){
       // A small number times another, a sum a learner can do in their head.
-      // Level 4 multiplies a round ten by 2 to 9.
+      // Level 4 multiplies a round ten up to 100 by 2 to 9, as in 8 × 90.
       if(fixed){
         fs=[];
         for(var f=2;f<=(big?9:10);f++){
           if(fixedC%f)continue;var q2=fixedC/f;
-          if(big?q2%10===0:(q2>=2&&q2<=12))fs.push(f);
+          if(big?(q2%10===0&&q2<=100):(q2>=2&&q2<=12))fs.push(f);
         }
         if(!fs.length)continue;
         a=fs[Math.floor(Math.random()*fs.length)];b=fixedC/a;c=fixedC;
       }else{
         a=kalkRand(2,big?9:10);
-        if(big){lo=Math.ceil(lv.min/a/10)*10;hi=Math.floor(lv.max/a/10)*10;if(lo>hi)continue;b=kalkRand(lo,hi,10);}
+        if(big){lo=Math.ceil(lv.min/a/10)*10;hi=Math.min(100,Math.floor(lv.max/a/10)*10);if(lo>hi)continue;b=kalkRand(lo,hi,10);}
         else{lo=Math.max(2,Math.ceil(lv.min/a));hi=Math.min(12,Math.floor(lv.max/a));if(lo>hi)continue;b=kalkRand(lo,hi);}
         c=a*b;
       }
     }else{
-      b=kalkRand(2,big?5:9);
-      hi=Math.min(lv.max,Math.floor(1000/b));
+      // Level 3 divides by 2, 3, or 4, so the number divided stays under 100
+      // (88 ÷ 4). Level 4 divides a round ten by 2 to 5.
+      b=kalkRand(2,big?5:4);
+      hi=Math.min(lv.max,Math.floor(top/b));
       if(big){lo=lv.min;hi=Math.floor(hi/10)*10;}else lo=lv.min;
       if(lo>hi)continue;
       c=pickC(lo,hi);if(c===null)continue;
       a=c*b;
     }
-    if(a>1000||b>1000||a<0||b<0||c<lv.min||c>lv.max)continue;
+    if(a>top||b>top||a<0||b<0||c<lv.min||c>lv.max)continue;
     return {a:a,op:op,b:b,c:c};
   }
   // Addition always fits, so it is the fallback.
@@ -6622,7 +6629,7 @@ function KalkulagailuaScreen(props){
                 sum, since misreading one of them is how the answer went wrong. */}
             {sel!==null&&sel!==q.c&&(mode==="read"?[q.a,q.b]:[q.c]).filter(function(n,i,arr){return kalkParts(n).length>0&&arr.indexOf(n)===i;}).map(function(n){return(
               <p key={n} style={{margin:"10px 0 0",padding:"10px 12px",borderRadius:14,backgroundColor:BG,fontSize:13,fontWeight:700,color:"#555",lineHeight:1.5}}>
-                <span style={{fontWeight:900,color:D}}>{euNumber(n)}</span> is {kalkParts(n).map(function(pt){return pt.w+" ("+pt.v+")";}).join(" + ")}
+                <span style={{fontWeight:900,color:D}}>{euNumber(n)}</span>{TX(" is "," es ")}{kalkParts(n).map(function(pt){return pt.w+" ("+pt.v+")";}).join(" + ")}
               </p>
             );})}
           </div>

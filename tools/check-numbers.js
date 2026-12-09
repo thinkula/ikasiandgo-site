@@ -134,7 +134,9 @@ api.KALK_LEVELS.forEach(function (lv) {
     if (calc[s.op](s.a, s.b) !== s.c) { bad(tag + " is wrong"); continue; }
     if (s.c < lv.min || s.c > lv.max) bad(tag + " answer is outside " + lv.label);
     if ((s.c - lv.min) % lv.step !== 0) bad(tag + " answer is not a step of " + lv.step);
-    [s.a, s.b, s.c].forEach(function (n) { if (!Number.isInteger(n) || n < 0 || n > 1000) bad(tag + " shows " + n); });
+    // No sum shows a number above the level's top: 99 up to level 3, so a
+    // hundred never appears before level 4 teaches them.
+    [s.a, s.b, s.c].forEach(function (n) { if (!Number.isInteger(n) || n < 0 || n > (lv.top || 1000)) bad(tag + " shows " + n); });
     const d = api.kalkDistractors(s.c, lv);
     const all = [s.c].concat(d);
     if (d.length !== 3) bad(tag + " got " + d.length + " wrong answers");
@@ -150,7 +152,7 @@ api.KALK_LEVELS.forEach(function (lv) {
       const tag = lv.key + " fixed " + c + ": " + s.a + " " + s.op + " " + s.b;
       if (s.c !== c) { bad(tag + " gave answer " + s.c); break; }
       if (calc[s.op](s.a, s.b) !== c) { bad(tag + " is wrong"); break; }
-      if ([s.a, s.b].some(function (n) { return !Number.isInteger(n) || n < 0 || n > 1000; })) { bad(tag + " shows a number out of range"); break; }
+      if ([s.a, s.b].some(function (n) { return !Number.isInteger(n) || n < 0 || n > (lv.top || 1000); })) { bad(tag + " shows a number out of range"); break; }
     }
   }
   // The planned slips appear among the wrong answers.
