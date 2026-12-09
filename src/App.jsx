@@ -191,6 +191,8 @@ var LANG=(function(){
   return "en";
 })();
 function TX(en,es){return LANG==="es"&&es!=null?es:en;}
+// A score with its unit, so a best of 1 reads "1 pt" and not "1 pts".
+function ptsLabel(n){return n+" "+(Number(n)===1?TX("pt","pto"):TX("pts","ptos"));}
 function setLang(l){
   try{window.localStorage.setItem("ikasi_lang",l);}catch(e){}
   try{window.location.reload();}catch(e){}
@@ -352,7 +354,7 @@ function HeardSheet(props){
     <div role="dialog" aria-label={TX("Where did you first hear about Ikasi & Go?","¿Dónde oíste hablar de Ikasi & Go por primera vez?")} style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.65)",zIndex:480,display:"flex",alignItems:"flex-end",justifyContent:"center"}} onClick={function(e){if(e.target===e.currentTarget)onSkip();}}>
       <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",padding:"28px 24px calc(28px + env(safe-area-inset-bottom, 0px))",boxShadow:"0 -8px 40px rgba(0,0,0,0.25)",maxHeight:"90vh",overflowY:"auto"}}>
         <h2 style={{margin:"0 0 6px",fontSize:20,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.4,lineHeight:1.25,textAlign:"center"}}>{TX("Where did you first hear about Ikasi & Go?","¿Dónde oíste hablar de Ikasi & Go por primera vez?")}</h2>
-        <p style={{margin:"0 0 18px",fontSize:13,color:"#6B6B70",lineHeight:1.5,fontWeight:500,textAlign:"center"}}>{TX("One question, asked once. Your answer is anonymous.","Una sola pregunta, una sola vez. Tu respuesta es anónima.")}</p>
+        <p style={{margin:"0 0 18px",fontSize:13,color:"#6B6B70",lineHeight:1.5,fontWeight:500,textAlign:"center"}}>{TX("One question, asked once. Your answer is not linked to your name or email.","Una sola pregunta, una sola vez. Tu respuesta no se vincula a tu nombre ni a tu correo.")}</p>
         {HEARD_OPTIONS.map(function(o){return(
           <button key={o.key} onClick={function(){onPick(o.key);}} style={{display:"block",width:"100%",textAlign:"left",backgroundColor:"#F7F7FA",border:"1.5px solid #E8E8ED",borderRadius:16,padding:"15px 18px",marginBottom:10,fontSize:15,fontWeight:700,color:"#1A1A1A",cursor:"pointer",fontFamily:"inherit"}}>{o.label}</button>
         );})}
@@ -3197,7 +3199,7 @@ function BrowseScreen(props){
         </div>
         <div style={{position:"relative"}}>
           <input style={{width:"100%",border:"none",borderRadius:12,padding:"11px 40px 11px 14px",fontSize:15,fontWeight:500,color:"#1A1A1A",outline:"none",boxSizing:"border-box",backgroundColor:"rgba(255,255,255,0.95)"}} placeholder={TX("Search Basque or English...","Busca en euskera o en español...")} value={query} onChange={function(e){setQuery(e.target.value);setExpanded(null);setShowAll(false);}} autoComplete="off" spellCheck={false}/>
-          {query.length>0&&<button aria-label={TX("Clear search","Borrar la búsqueda")} onClick={function(){setQuery("");}} style={{position:"absolute",right:0,top:"50%",transform:"translateY(-50%)",background:"none",border:"none",color:"#AEAEB2",fontSize:15,cursor:"pointer",width:44,height:44,padding:0,fontFamily:"inherit"}}>✕</button>}
+          {query.length>0&&<button aria-label={TX("Clear search","Borrar la búsqueda")} onClick={function(){setQuery("");}} style={{position:"absolute",right:0,top:"50%",marginTop:-22,background:"none",border:"none",color:"#AEAEB2",fontSize:15,cursor:"pointer",width:44,height:44,padding:0,fontFamily:"inherit"}}>✕</button>}
         </div>
       </div>
       <div style={{backgroundColor:"#fff",borderBottom:"1px solid #E8E8E8",padding:"10px 16px",flexShrink:0}}>
@@ -3957,13 +3959,13 @@ function GamesScreen(props){
       return Promise.all(keys.map(function(k){return STORE.get(k).catch(function(){return null;});})).then(function(rows){
         var top=0;
         rows.forEach(function(x){if(x&&x.value){var n=parseInt(x.value)||0;if(n>top)top=n;}});
-        if(top>0)setTapBest(top+" "+TX("pts","ptos"));
+        if(top>0)setTapBest(ptsLabel(top));
       });
     }).catch(function(){});}catch(e){}
-    try{STORE.get('kitchen_best').then(function(r){if(r&&r.value)setTxokoBest(r.value+" "+TX("pts","ptos"));}).catch(function(){});}catch(e){}
-    try{STORE.get('ordutegi_best').then(function(r){if(r&&r.value)setOrdBest(r.value+" "+TX("pts","ptos"));}).catch(function(){});}catch(e){}
-    try{STORE.get('koloreak_best').then(function(r){if(r&&r.value)setKolBest(r.value+" "+TX("pts","ptos"));}).catch(function(){});}catch(e){}
-    try{STORE.get('arbola_best').then(function(r){if(r&&r.value)setArbolaBest(r.value+" "+TX("pts","ptos"));}).catch(function(){});}catch(e){}
+    try{STORE.get('kitchen_best').then(function(r){if(r&&r.value)setTxokoBest(ptsLabel(r.value));}).catch(function(){});}catch(e){}
+    try{STORE.get('ordutegi_best').then(function(r){if(r&&r.value)setOrdBest(ptsLabel(r.value));}).catch(function(){});}catch(e){}
+    try{STORE.get('koloreak_best').then(function(r){if(r&&r.value)setKolBest(ptsLabel(r.value));}).catch(function(){});}catch(e){}
+    try{STORE.get('arbola_best').then(function(r){if(r&&r.value)setArbolaBest(ptsLabel(r.value));}).catch(function(){});}catch(e){}
     // Kalkulagailua keeps one record per level. The card names the highest
     // level finished, which says more than a score from an unnamed level.
     try{STORE.get(KALK_DONE_KEY).then(function(r){
@@ -4306,7 +4308,7 @@ function TapScreen(props){
               </button>);
             })}
           </div>
-          {!isPro&&<p style={{margin:0,padding:"0 14px 7px",fontSize:11,color:"#8E8E93",fontWeight:600}}>{TX("All three speeds use beginner words. Medium and Hard add harder words in the full version.","Las tres velocidades usan palabras de principiante. Medio y Difícil añaden palabras más difíciles en la versión completa.")}</p>}
+          {!isPro&&<p style={{margin:0,padding:"0 14px 7px",fontSize:11,color:"#8E8E93",fontWeight:600}}>{TX("All three speeds use beginner words. Medium and Hard add harder words with Pro.","Las tres velocidades usan palabras de principiante. Medio y Difícil añaden palabras más difíciles con Pro.")}</p>}
         </div>
       )}
 
@@ -4328,7 +4330,7 @@ function TapScreen(props){
                 </div>
               );})}
             </div>
-            {best>0&&<p style={{fontSize:12,color:"#8E8E93",fontWeight:700,marginBottom:20}}>{TX("Personal best: "+best+" pts · ","Tu mejor marca: "+best+" ptos · ")}{diffCfg.label}</p>}
+            {best>0&&<p style={{fontSize:12,color:"#8E8E93",fontWeight:700,marginBottom:20}}>{TX("Personal best: ","Tu mejor marca: ")+ptsLabel(best)+" · "}{diffCfg.label}</p>}
             <button onClick={start} style={{padding:"17px 56px",borderRadius:20,border:"none",backgroundColor:"#F97316",color:"#fff",fontSize:18,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 5px 0 #C2510E",letterSpacing:-0.3}}>{TX("Start","Empezar")}</button>
           </div>
         )}
@@ -6548,7 +6550,7 @@ function KalkulagailuaScreen(props){
                     <p style={{margin:"1px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600}}>{open?kalkEs(L,"sub"):TX("Finish "+KALK_LEVELS[i-1].label+" first","Primero termina "+kalkEs(KALK_LEVELS[i-1],"label"))}</p>
                   </div>
                   {isDone&&<span style={{fontSize:11,fontWeight:800,color:"#19A85A"}}>✓</span>}
-                  {b>0&&<span style={{fontSize:11,fontWeight:800,color:"#8E8E93"}}>{b} {TX("pts","ptos")}</span>}
+                  {b>0&&<span style={{fontSize:11,fontWeight:800,color:"#8E8E93"}}>{ptsLabel(b)}</span>}
                 </button>
               );
             })}
@@ -6947,7 +6949,7 @@ function KoloreakScreen(props){
             })}
           </div>
         </div>
-        {best>0&&<p style={{textAlign:"center",fontSize:12,color:"#8E8E93",fontWeight:700}}>{TX("Personal best: "+best+" pts","Tu récord es de "+best+" ptos")}</p>}
+        {best>0&&<p style={{textAlign:"center",fontSize:12,color:"#8E8E93",fontWeight:700}}>{TX("Personal best: ","Tu récord es de ")+ptsLabel(best)}</p>}
         <div style={{backgroundColor:"#fff",borderRadius:16,padding:"12px 14px",boxShadow:"0 1px 4px rgba(0,0,0,0.07)"}}>
           <p style={{margin:"0 0 8px",fontSize:12,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>{TX("Questions","Preguntas")}</p>
           <div style={{display:"flex",gap:8}}>
@@ -7836,7 +7838,7 @@ var LESSONS=[
     titleEu:"Lehen hitzak",
     emoji:"\uD83D\uDC4B",
     blurb:"Hello, goodbye, yes, no, and the polite words.",
-    intro:"These nine words carry a first exchange. They are hello, goodbye, yes, no, thank you, please, and sorry. Kaixo works with anyone, a friend or a shopkeeper. Egun on is a little less casual, and people use it until around noon.",
+    intro:"These nine words carry a first exchange. They are hello, goodbye, yes, no, thank you, please, sorry, good morning, and good evening. Kaixo works with anyone, a friend or a shopkeeper. Egun on is a little less casual, and people use it until around noon.",
     grammar:{title:"The little word \"on\"",body:"\"On\" means good, and it comes second. Egun is day, so egun on is good day, which is how you say good morning. Gau is night, so gau on is good evening. After dark the usual greeting is gabon."},
     wordIds:["kaixo","agur","bai","ez","eskerrik_asko","mesedez","barkatu","egun_on","gau_on"],
     tip:[["note","\"On\" means good, and it comes second."],["build",[["egun","day"],["on","good"]],"egun on","good morning"],["build",[["gau","night"],["on","good"]],"gau on","good evening"],["note","After dark the usual greeting is gabon."]],
@@ -9359,10 +9361,10 @@ var LESSONS=[
 // the gate can read them.
 var LESSON_ES={
 "l1_greetings":{
- "h":"c46f262e",
+ "h":"4ece8d75",
  "title":"Primeras palabras",
  "blurb":"Hola, adiós, sí, no y las palabras de cortesía.",
- "intro":"Con estas nueve palabras puedes tener una primera conversación. Son hola, adiós, sí, no, gracias, por favor y perdón. Kaixo sirve con cualquiera, sea un amigo o un tendero. Egun on es un poco menos informal y se usa hasta más o menos el mediodía.",
+ "intro":"Con estas nueve palabras puedes tener una primera conversación. Son hola, adiós, sí, no, gracias, por favor, perdón, buenos días y buenas noches. Kaixo sirve con cualquiera, sea un amigo o un tendero. Egun on es un poco menos informal y se usa hasta más o menos el mediodía.",
  "gtitle":"La pequeña palabra on",
  "sound":{"title":"Cómo se lee el euskera","parts":[["note","El euskera se lee casi como el español. Las vocales suenan igual. Estas son las letras que se leen de otra manera."],["forms",[["x","suena como la sh de show, como en kaixo"],["tx","suena como la ch de coche, como en etxea, casa"],["tz, ts","suenan como una t y una s juntas, como en zortzi, ocho"],["z","suena parecida a una s, no como la z del español, como en ez y mesedez"],["j","suena como la y de yo en unas zonas y como la jota española en otras, como en jan, comer"],["g","suena siempre como en gato, así que ge y gi se leen gue y gui, como en gizona, hombre"],["in, il","en muchas zonas la n y la l que van detrás de una i suenan como ñ y ll, así que baina, pero, suena baña"],["h","es muda en casi todas partes, como en hiru, tres"]]],["note","El euskera no lleva tildes, y el acento es suave y cambia de una zona a otra."]]},
  "tip":[["note","On significa bueno y va en segundo lugar."],["build",[["egun","día"],["on","bueno"]],"egun on","buenos días"],["build",[["gau","noche"],["on","bueno"]],"gau on","buenas noches"],["note","Cuando ya es de noche, el saludo habitual es gabon."]]
@@ -10861,7 +10863,7 @@ function FeedbackScreen(props){
     {emoji:"\uD83D\uDCA1",title:TX("Suggest a word or topic","Sugerir una palabra o un tema"),
      sub:TX("Something missing you would use","Algo que echas en falta y usarías"),
      subject:TX("Ikasi & Go: a word or topic to add","Ikasi & Go: una palabra o un tema que añadir"),
-     body:TX("A word, phrase or topic I would like to see:","Una palabra, una frase o un tema que me gustaría ver:")},
+     body:TX("A word, phrase, or topic I would like to see:","Una palabra, una frase o un tema que me gustaría ver:")},
     {emoji:"\u270F\uFE0F",title:TX("Report a mistake","Avisar de un error"),
      sub:TX("A wrong gloss, a typo, an example that reads oddly","Una traducción incorrecta, una errata, un ejemplo que suena raro"),
      subject:TX("Ikasi & Go: a correction","Ikasi & Go: una corrección"),
