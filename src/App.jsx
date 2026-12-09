@@ -4835,6 +4835,11 @@ function BasqueKitchenScreen(props){
   // Bumped on every start and close. A timer set by an answer checks it and
   // stands down if the dish it belonged to has been closed or replaced.
   var runRef=React.useRef(0);
+  // Set by a wrong answer and cleared when the step changes. A step answered
+  // after a miss scores nothing and restarts the streak, as in Ordutegi and
+  // Arbola. A mistake used to cost only the streak, so a miss on the first
+  // step still ended on 8 points, the same as a perfect dish.
+  var missedRef=React.useRef(false);
   var _dishIdx=useState(0);var dishIdx=_dishIdx[0];var setDishIdx=_dishIdx[1];
   var _showHint=useState(false);var showHint=_showHint[0];var setShowHint=_showHint[1];
   var _completedDishes=useState([]);var completedDishes=_completedDishes[0];var setCompletedDishes=_completedDishes[1];
@@ -4954,7 +4959,7 @@ function BasqueKitchenScreen(props){
 
   function startDish(idx){
     var d=DISHES[idx];
-    runRef.current=runRef.current+1;dishKeyRef.current=d.key;prevBestRef.current=bestsRef.current[d.key]||0;
+    runRef.current=runRef.current+1;missedRef.current=false;dishKeyRef.current=d.key;prevBestRef.current=bestsRef.current[d.key]||0;
     scoreRef.current=0;
     setDish(d);setDishIdx(idx);setStage(0);setSel(null);setDone(false);
     setShowHint(false);setScore(0);setLives(LIVES);setStreak(0);setFlash(null);
@@ -4980,8 +4985,9 @@ function BasqueKitchenScreen(props){
     setSel(word.id);
     if(isCorrect){
       haptic("light");sfx("correct");
-      var ns=streak+1;
-      var pts=ns>=3?2:1;
+      var missed=missedRef.current;
+      var ns=missed?0:streak+1;
+      var pts=missed?0:(ns>=3?2:1);
       scoreRef.current=scoreRef.current+pts;
       setStreak(ns);
       setScore(scoreRef.current);
@@ -5003,12 +5009,14 @@ function BasqueKitchenScreen(props){
           setDone(true);
         }else if(live){
           setFlash(null);
+          missedRef.current=false;
           setStage(nextStage);setSel(null);setShowHint(false);
           setOpts(buildOptions(dish,nextStage));
         }
       },750);
     }else{
       haptic("error");sfx("wrong");
+      missedRef.current=true;
       setStreak(0);
       setFlash('wrong');
       setTimeout(function(){if(runRef.current===run)setFlash(null);},500);
@@ -5273,7 +5281,7 @@ function BasqueKitchenScreen(props){
             </div>
           </div>
         )}
-        <p style={{margin:"8px 0 0",fontSize:12,color:"rgba(255,255,255,0.6)",fontWeight:500}}>{TX("5 steps per dish · "+LIVES+" lives · tap to start cooking","5 pasos por plato · "+LIVES+" vidas · toca para empezar a cocinar")}</p>
+        <p style={{margin:"8px 0 0",fontSize:12,color:"rgba(255,255,255,0.6)",fontWeight:500}}>{TX("5 steps per dish · "+LIVES+" lives · a point for each step done without a miss","5 pasos por plato · "+LIVES+" vidas · un punto por cada paso hecho sin fallo")}</p>
       </div>
 
       <div style={{padding:"14px"}}>
