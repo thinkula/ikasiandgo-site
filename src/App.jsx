@@ -3677,7 +3677,7 @@ function PairsScreen(props){
         <button className="hit44" aria-label={(started&&!won&&!failed)?TX("Close","Cerrar"):TX("Back","Atrás")} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{(started&&!won&&!failed)?"✕":"←"}</button>
         <div style={{flex:1}}>
           <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>{TX("Memory Pairs","Parejas")}</p>
-          <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.75)",fontWeight:600,textTransform:"capitalize"}}>
+          <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.75)",fontWeight:600}}>
             {started&&moves>0?matched.length+"/"+pairCount+TX(" matched"," emparejadas"):topicShort(topic)+" · "+sizeCfg.label}
           </p>
         </div>
@@ -3846,7 +3846,7 @@ function PairsScreen(props){
             <div style={{padding:"20px 24px 0",textAlign:"center"}}>
               <div style={{width:72,height:72,borderRadius:"50%",background:starred?"linear-gradient(135deg,#F97316,#FBBF24)":"linear-gradient(135deg,#0E7A40,#19A85A)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:34,boxShadow:starred?"0 8px 24px rgba(249,115,22,0.35)":"0 8px 24px rgba(25,168,90,0.3)"}}>{starred?"⭐":"🎉"}</div>
               <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{newBest==="both"?TX("Best on both counts!","¡Récord en las dos cosas!"):newBest==="moves"?TX("Fewest moves yet!","¡Tu menor número de jugadas!"):newBest==="time"?TX("Fastest yet!","¡Tu mejor tiempo!"):TX("All matched!","¡Todas emparejadas!")}</p>
-              <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93",fontWeight:600,textTransform:"capitalize"}}>{topicShort(topic)} · {sizeCfg.label}{isTimed?TX(" · ⏱️ Timed"," · ⏱️ Con tiempo"):""}</p>
+              <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93",fontWeight:600}}>{topicShort(topic)} · {sizeCfg.label}{isTimed?TX(" · ⏱️ Timed"," · ⏱️ Con tiempo"):""}</p>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:10,marginBottom:16}}>
                 {[{v:moves,l:TX("Moves","Jugadas"),c:"#1A1A1A"},{v:finalTimeStr,l:isTimed?TX("Used","Usado"):TX("Time","Tiempo"),c:"#19A85A"},{v:pairCount,l:TX("Pairs","Parejas"),c:"#F97316"}].map(function(s){return(
                   <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 8px"}}>
@@ -3905,7 +3905,7 @@ function PairsScreen(props){
               </div>
               {(bestMoves>0||bestTime>0)&&(
                 <div style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 14px",display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}>
-                  <span style={{fontSize:12,color:"#8E8E93",fontWeight:600,textTransform:"capitalize"}}>{topicShort(topic)} · {sizeCfg.label}</span>
+                  <span style={{fontSize:12,color:"#8E8E93",fontWeight:600}}>{topicShort(topic)} · {sizeCfg.label}</span>
                   <span style={{fontSize:12,color:"#19A85A",fontWeight:800,textAlign:"right"}}>{TX("Fewest "+bestMoves+" moves · fastest "+fmtT(bestTime),"Mínimo "+bestMoves+" jugadas · mejor tiempo "+fmtT(bestTime))}</span>
                 </div>
               )}
@@ -3916,6 +3916,9 @@ function PairsScreen(props){
     </div>
   );
 }
+// How many dishes, scenarios, and families the scenario games have, for the
+// progress on their Games cards. check-games holds these to the real counts.
+var GAME_TOTALS={txoko:31,ordutegi:23,arbola:10};
 function GamesScreen(props){
   var onBack=props.onBack,onPairs=props.onPairs,onTap=props.onTap,onTxoko=props.onTxoko,onOrdutegi=props.onOrdutegi,onKoloreak=props.onKoloreak,onArbola=props.onArbola,onKalkulua=props.onKalkulua,isPro=props.isPro,onUpgrade=props.onUpgrade;
   // pro:true locks a game behind the purchase. All six games that shipped
@@ -3962,10 +3965,16 @@ function GamesScreen(props){
         if(top>0)setTapBest(ptsLabel(top));
       });
     }).catch(function(){});}catch(e){}
-    try{STORE.get('kitchen_best').then(function(r){if(r&&r.value)setTxokoBest(ptsLabel(r.value));}).catch(function(){});}catch(e){}
-    try{STORE.get('ordutegi_best').then(function(r){if(r&&r.value)setOrdBest(ptsLabel(r.value));}).catch(function(){});}catch(e){}
+    // Kitchen, Ordutegi, and Arbola score at most 8 or 10 per dish, scenario,
+    // or family, so one record stopped moving after a single perfect game.
+    // Their cards show how many are finished instead, as Pairs does.
+    [["kitchen_done",setTxokoBest,GAME_TOTALS.txoko],["ordutegi_done",setOrdBest,GAME_TOTALS.ordutegi],["arbola_done",setArbolaBest,GAME_TOTALS.arbola]].forEach(function(x){
+      try{STORE.get(x[0]).then(function(r){
+        if(!r||!r.value)return;var a;try{a=JSON.parse(r.value);}catch(e){return;}
+        if(Array.isArray(a)&&a.length)x[1](Math.min(a.length,x[2])+"/"+x[2]);
+      }).catch(function(){});}catch(e){}
+    });
     try{STORE.get('koloreak_best').then(function(r){if(r&&r.value)setKolBest(ptsLabel(r.value));}).catch(function(){});}catch(e){}
-    try{STORE.get('arbola_best').then(function(r){if(r&&r.value)setArbolaBest(ptsLabel(r.value));}).catch(function(){});}catch(e){}
     // Kalkulagailua keeps one record per level. The card names the highest
     // level finished, which says more than a score from an unnamed level.
     try{STORE.get(KALK_DONE_KEY).then(function(r){
@@ -3980,10 +3989,10 @@ function GamesScreen(props){
 
   var games=[
     {id:"koloreak",emoji:"🎨",title:"Koloreak",desc:TX("Match Basque color words to real color swatches, and guess the color from the word","Relaciona los colores en euskera con muestras de color reales y adivina el color a partir de la palabra"),tag:TX("Colors","Colores"),color:"#7C3AED",dark:"#4C1D95",fn:onKoloreak,best:kolBest,stats:[TX("32 colors","32 colores"),"A1-B2",TX("Two modes","Dos modos")],pro:false},
-    {id:"txoko",emoji:"👨‍🍳",title:TX("Basque Kitchen","Cocina vasca"),desc:TX("Cook 31 Basque dishes and meals by choosing the right Basque ingredients","Cocina 31 platos y comidas vascas eligiendo los ingredientes correctos en euskera"),tag:TX("Cooking","Cocina"),color:"#C2510E",dark:"#92400E",fn:onTxoko,best:txokoBest,stats:[TX("31 dishes","31 platos"),TX("5 steps each","5 pasos cada uno"),"A1-B2"],pro:false},
-    {id:"arbola",emoji:"🌳",title:"Arbola Familiarra",desc:TX("Build ten Basque family portraits by adding the right family members one by one","Completa diez retratos de familia vascos añadiendo uno a uno a los familiares correctos"),tag:TX("Family","Familia"),color:"#0D9488",dark:"#134E4A",fn:onArbola,best:arbolaBest,stats:[TX("10 families","10 familias"),TX("5 or 6 members","5 o 6 miembros"),"A1-B2"],pro:false},
+    {id:"txoko",emoji:"👨‍🍳",title:TX("Basque Kitchen","Cocina vasca"),desc:TX("Cook 31 Basque dishes and meals by choosing the right Basque ingredients","Cocina 31 platos y comidas vascas eligiendo los ingredientes correctos en euskera"),tag:TX("Cooking","Cocina"),color:"#C2510E",dark:"#92400E",fn:onTxoko,best:txokoBest,bestLabel:TX("Served","Servidos"),stats:[TX("31 dishes","31 platos"),TX("5 steps each","5 pasos cada uno"),"A1-B2"],pro:false},
+    {id:"arbola",emoji:"🌳",title:"Arbola Familiarra",desc:TX("Build ten Basque family portraits by adding the right family members one by one","Completa diez retratos de familia vascos añadiendo uno a uno a los familiares correctos"),tag:TX("Family","Familia"),color:"#0D9488",dark:"#134E4A",fn:onArbola,best:arbolaBest,bestLabel:TX("Completed","Completadas"),stats:[TX("10 families","10 familias"),TX("5 or 6 members","5 o 6 miembros"),"A1-B2"],pro:false},
     {id:"tap",emoji:"⚡",title:TX("Tap the Word","Toca la palabra"),desc:TX("Tap the right translation before the timer runs out. Speed increases every 3 rounds","Toca la traducción correcta antes de que se acabe el tiempo. La velocidad aumenta cada 3 rondas"),tag:TX("Speed","Velocidad"),color:"#F97316",dark:"#C2510E",fn:onTap,best:tapBest,stats:[TX("10 rounds","10 rondas"),TX("Gets faster","Cada vez más rápido"),TX("Combo points","Puntos por racha")],pro:false},
-    {id:"ordutegi",emoji:"🕐",title:"Ordutegi",desc:TX("Plan your day in Basque, using numbers and times in real-life scenarios","Organiza tu día en euskera usando números y horas en situaciones reales"),tag:TX("Numbers","Números"),color:"#0369A1",dark:"#0C4A6E",fn:onOrdutegi,best:ordBest,stats:[TX("23 scenarios","23 situaciones"),TX("Numbers & time","Números y horas"),"A1-B2"],pro:false},
+    {id:"ordutegi",emoji:"🕐",title:"Ordutegi",desc:TX("Plan your day in Basque, using numbers and times in real-life scenarios","Organiza tu día en euskera usando números y horas en situaciones reales"),tag:TX("Numbers","Números"),color:"#0369A1",dark:"#0C4A6E",fn:onOrdutegi,best:ordBest,bestLabel:TX("Completed","Completadas"),stats:[TX("23 scenarios","23 situaciones"),TX("Numbers & time","Números y horas"),"A1-B2"],pro:false},
     {id:"kalkulua",emoji:"🧮",title:"Kalkulagailua",desc:TX("Work out the sum, then pick the answer written as a Basque number, from zero to a thousand","Haz la operación y elige la respuesta escrita como número en euskera, del cero al mil"),tag:TX("Math","Cálculo"),color:"#4F46E5",dark:"#312E81",fn:onKalkulua,best:kalkBest,bestLabel:TX("Highest level","Nivel más alto"),stats:[TX("4 levels","4 niveles"),"+ − × ÷",TX("0 to 1,000","Del 0 al 1000")],pro:true},
     {id:"pairs",emoji:"🃏",title:TX("Memory Pairs","Parejas"),desc:TX("Flip cards to match Basque words with their English translations","Da la vuelta a las cartas para emparejar las palabras en euskera con su traducción al español"),tag:TX("Memory","Memoria"),color:"#19A85A",dark:"#0E7A40",fn:onPairs,best:pairsBest,bestLabel:TX("Cleared","Completados"),stats:[TX("4-8 pairs","4-8 parejas"),TX("Timed","Con tiempo"),TX("All topics","Todos los temas")],pro:false},
   ];
@@ -4120,6 +4129,10 @@ function TapScreen(props){
   // People who ask for less motion get a bar that steps once a second.
   var reduceMotion=useMemo(function(){try{return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){return false;}},[]);
   var aliveRef=React.useRef(true);
+  // Set when a word is answered or its time runs out, cleared when the next
+  // countdown starts. pick() checked only `sel`, which the timeout sets
+  // through state, so a tap in the moment before the next render counted too.
+  var answeredRef=React.useRef(false);
 
   // Load best score from storage
   React.useEffect(function(){
@@ -4193,12 +4206,15 @@ function TapScreen(props){
     // updater used to fire setSel, setStreak, setTotal and a setTimeout from
     // inside itself; React is free to re-run an updater, and a second run
     // would queue a second nextQuestion and skip a round.
+    answeredRef.current=false;
     timerRef.current=setInterval(function(){
       var s=secsRef.current-1;
       secsRef.current=s;
       setSecs(s<0?0:s);
       if(s<=0){
         clearInterval(timerRef.current);
+        if(answeredRef.current)return;
+        answeredRef.current=true;
         setSel("__timeout__");
         haptic("error");sfx("wrong");noteMiss(word);
         setStreak(0);setShake(true);setTimeout(function(){setShake(false);},500);
@@ -4217,7 +4233,8 @@ function TapScreen(props){
   }
 
   function pick(word){
-    if(sel||!question)return;
+    if(sel||!question||answeredRef.current)return;
+    answeredRef.current=true;
     clearInterval(timerRef.current);
     var isCorrect=word.id===question.id;
     setSel(word.id);
@@ -4269,7 +4286,7 @@ function TapScreen(props){
               other games, and the title and topic stay readable through a
               round, which is when a player might check what they picked. */}
           <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>{TX("Tap the Word","Toca la palabra")}</p>
-          <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.8)",fontWeight:600,textTransform:"capitalize"}}>{topicShort(topic)} · {diffCfg.label}</p>
+          <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.8)",fontWeight:600}}>{topicShort(topic)} · {diffCfg.label}</p>
         </div>
         <div style={{display:"flex",gap:5,alignItems:"center"}}>
           {active&&(
@@ -4423,7 +4440,7 @@ function TapScreen(props){
                 {correct===ROUNDS?"🏆":isRecord?"⭐":"⚡"}
               </div>
               <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{correct===ROUNDS?TX("Perfect!","¡Perfecto!"):isRecord?TX("New best!","¡Nuevo récord!"):TX("Round done","Ronda terminada")}</p>
-              <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93",fontWeight:600,textTransform:"capitalize"}}>{topicShort(topic)} · {diffCfg.label}</p>
+              <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93",fontWeight:600}}>{topicShort(topic)} · {diffCfg.label}{correct===ROUNDS&&isRecord?TX(" · New best"," · Nuevo récord"):""}</p>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 1fr",gap:8,marginBottom:16}}>
                 {[{v:score,l:TX("Points","Puntos"),c:"#F97316"},{v:correct+"/"+ROUNDS,l:TX("Correct","Aciertos"),c:"#1A1A1A"},{v:Math.round(correct/ROUNDS*100)+"%",l:TX("Accuracy","Precisión"),c:"#19A85A"},{v:best,l:TX("Best","Récord"),c:"#8E8E93"}].map(function(s){return(
                   <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"10px 6px"}}>
@@ -4475,39 +4492,39 @@ var GAME_ES={
 "piperrada":{"h":"f73f3fd3","desc":"Guiso vasco de pimientos y tomate","s":[["Calienta el aceite en una sartén ancha","El suficiente para cubrir el fondo de la sartén"],["Pocha la cebolla cortada en tiras","Con el calor se vuelve dulce"],["Añade los pimientos troceados","Verdes y rojos. El plato lleva su nombre"],["Añade tomates maduros","Se cuecen hasta que quedan blandos"],["Sazona con sal","Ve probando"]]},
 "ensalada_vasca":{"h":"bb2c81f5","desc":"Lechuga, tomate y un buen aceite","s":[["Trocea la lechuga","Con las manos, no con cuchillo"],["Corta el tomate en rodajas","Maduro y rojo"],["Ralla la zanahoria","Aporta color y dulzor"],["Aliña con un chorrito de aceite","Aceite de oliva"],["Termina con sal","Solo una pizca"]]},
 "txakolina_pintxo":{"h":"0d9e32b2","desc":"Qué beber y con qué acompañarlo","s":[["Sirve el txakoli","Vino blanco vasco. Se sirve desde lo alto"],["Coloca el pan","En rebanadas, para poner cosas encima"],["Pon una anchoa encima","Uno de los ingredientes favoritos para un pintxo"],["Acompaña con queso","Idiazabal, el queso vasco de leche de oveja"],["La palabra más general para lo que hay en la copa","Ardoa es vino. Txakolina es un tipo y ardoa son todos"]]},
-"oilaskoa_piperradarekin":{"h":"e38a7ecf","desc":"Pollo guisado con pimientos, tomate y cebolla","s":[["Dora los trozos de pollo","Primero se corta en trozos"],["Pocha la cebolla","El comienzo de la salsa"],["Añade pimientos rojos y verdes","La salsa es una piperrada, y debe su nombre al pimiento"],["Añade los tomates","Se cuecen junto con los pimientos"],["Guisa el pollo en la salsa y di el verbo que significa cocinar un plato","Prestatu es preparar, y también cocinar un plato. Afaria prestatu es hacer la cena"]]},
+"oilaskoa_piperradarekin":{"h":"d45ae456","desc":"Pollo guisado con pimientos, tomate y cebolla","s":[["Dora los trozos de pollo","Primero se corta en trozos"],["Pocha la cebolla","El comienzo de la salsa"],["Añade pimientos rojos y verdes","La salsa es una piperrada, y debe su nombre al pimiento"],["Añade los tomates","Se cuecen junto con los pimientos"],["Guisa el pollo en la salsa y di el verbo que significa cocinar un plato","Prestatu es preparar, y también cocinar un plato. Afaria prestatu es hacer la cena"]]},
 "alubias_de_tolosa":{"h":"0547de93","desc":"Las famosas alubias negras de Tolosa","s":[["Cuece las alubias negras a fuego lento","Las alubias de Tolosa son oscuras, casi negras"],["Cuece la berza aparte","Aza es col o berza. Los acompañamientos se cuecen aparte de las alubias"],["Echa a la olla el embutido rojo","Txorizoa es chorizo"],["Echa a la olla el embutido oscuro, el que se hace con sangre","Odolkia es morcilla"],["Añade un trozo de tocino curado","Cada uno añade los acompañamientos que le gustan"]]},
 "merluza_en_salsa_verde":{"h":"1b038235","desc":"Merluza en salsa verde de perejil","s":[["Ten listos los lomos de merluza","Uno de los pescados favoritos de la cocina vasca"],["Lamina el ajo sobre el aceite","A fuego suave, para que no se dore"],["Pica un buen puñado de perejil","Es lo que da a la salsa su color verde"],["Añade las almejas, todavía cerradas","Txirla es almeja. Se abren en el caldo caliente"],["Mueve la cazuela hasta que todo ligue en una salsa","Se liga moviendo la cazuela, como el pil-pil, sin batir"]]},
 "revuelto_de_hongos":{"h":"50ea343d","desc":"Hongos silvestres revueltos con huevo","s":[["Limpia y lamina los hongos","Hongos silvestres de los montes vascos"],["Calienta el aceite","Un buen chorro en la sartén"],["Añade el ajo","Solo un diente, en láminas finas"],["Echa los huevos batidos","Dos o tres por persona, removidos hasta que cuajen lo justo"],["Sazona con sal","Prueba antes"]]},
 "bakailao_ajoarriero":{"h":"8919f4c5","desc":"Bacalao en salazón con ajo, cebolla, pimientos y tomate","s":[["Desmiga el bacalao desalado","Antes se pone en remojo para quitarle la sal"],["Fríe el ajo a fuego suave","Da nombre al plato. Ajoarriero empieza por ajo"],["Pocha la cebolla","Despacio, hasta que esté dulce"],["Añade los pimientos","Pimientos rojos, cortados en tiras"],["Incorpora el tomate","Es lo que liga la salsa"]]},
-"txuleta_a_la_parrilla":{"h":"92ab979b","desc":"Chuletón madurado a la brasa","s":[["Elige un buen chuletón","Una chuleta gruesa, con hueso"],["Di qué carne es, la de la vaca","Behikia es carne de vacuno. Une behi, vaca, y -ki"],["Ásala sobre brasas vivas","Fuego fuerte y poco tiempo"],["Córtala en filetes gruesos para servir","Un filete, una loncha, un trozo separado del hueso"],["La palabra más general para la carne que hay en la tabla","Haragia es carne. Behikia es un tipo de carne"]]},
-"sagardotegi_plater":{"h":"1975cf22","desc":"Lo que se sirve en la sidrería","s":[["Se abre la barrica. Da el grito","La señal para llenar el vaso en la barrica"],["Recoge la sidra en el vaso","Se sirve desde lo alto para airearla"],["Sirve la tortilla","La tortilla de bacalao es el entrante habitual"],["Saca el chuletón","Lo bastante grande para toda la mesa"],["Saca el postre, que es queso, nueces y un dulce hecho con esta fruta","Irasagarra es membrillo"]]},
+"txuleta_a_la_parrilla":{"h":"91e2667e","desc":"Chuletón madurado a la brasa","s":[["Elige un buen chuletón","Una chuleta gruesa, con hueso"],["Di qué carne es, la de la vaca","Behikia es carne de vacuno. Une behi, vaca, y -ki"],["Ásala sobre brasas vivas","Fuego fuerte y poco tiempo"],["Córtala en filetes gruesos para servir","Un filete, una loncha, un trozo separado del hueso"],["La palabra más general para la carne que hay en la tabla","Haragia es carne. Behikia es un tipo de carne"]]},
+"sagardotegi_plater":{"h":"87e9d13c","desc":"Lo que se sirve en la sidrería","s":[["Se abre la barrica. Da el grito","La señal para llenar el vaso en la barrica"],["Recoge la sidra en el vaso","Se sirve desde lo alto para airearla"],["Sirve la tortilla","La tortilla de bacalao es el entrante habitual"],["Saca el chuletón","Lo bastante grande para toda la mesa"],["Saca el postre, que es queso, nueces y un dulce hecho con esta fruta","Irasagarra es membrillo"]]},
 "arroz_con_leche":{"h":"2db382ee","desc":"Arroz cocido despacio en leche","s":[["Calienta la leche","Leche entera, calentada despacio"],["Ralla un poco de cáscara de limón sobre la leche","Limoia es limón. Solo se echa la cáscara"],["Echa una rama de canela","Kanela es canela"],["Cuando la leche hierva, echa el arroz","Después baja el fuego hasta que esté tierno"],["Incorpora el azúcar","Al final, cuando el arroz ya esté tierno"]]},
 "patatas_fritas_caseras":{"h":"022101fb","desc":"Cortadas gruesas y fritas dos veces","s":[["Pela las patatas","Cortadas gruesas"],["Calienta abundante aceite","De girasol o de oliva, el suficiente para cubrirlas"],["Fríelas hasta que estén doradas","Se fríen dos veces para que queden más crujientes"],["Sazona con sal","Échala enseguida, cuando aún están calientes"],["Pon algo de verdura al lado","Barazkia es verdura"]]},
-"menu_del_dia":{"h":"030b7eb6","desc":"El menú del día entre semana","s":[["Lee el menú","Normalmente un primero, un segundo y postre"],["Pide la ensalada","Una ensalada verde sencilla es un primero habitual"],["Elige el pescado","El pescado es un segundo habitual"],["Termina con fruta","Fruta de temporada o un postre pequeño"],["Pide un café","A menudo un cortado, para terminar"]]},
+"menu_del_dia":{"h":"83f05577","desc":"El menú del día entre semana","s":[["Lee el menú","Normalmente un primero, un segundo y postre"],["Pide la ensalada","Una ensalada verde sencilla es un primero habitual"],["Elige el pescado","El pescado es un segundo habitual"],["Termina con fruta","Fruta de temporada o un postre pequeño"],["Pide un café","A menudo un cortado, para terminar"]]},
 "gosaria_euskalduna":{"h":"6d97b4bf","desc":"El desayuno, al estilo vasco","s":[["Empieza la mañana con un buen desayuno","Gosaria es desayuno. Gosaldu es desayunar"],["Prepara el café","Solo y fuerte o con leche"],["Tuesta el pan","Ogia es pan. Okindegia es panadería. Une okin, panadero, y -tegi, lugar"],["Sirve un vaso de leche","Para los niños o para el café"],["Siéntate a desayunar","Es desayunar. Tómate tu tiempo"]]},
 "intxaursaltsa":{"h":"f2a8a20d","desc":"Crema de nueces, postre de Navidad","s":[["Reúne las nueces","Recién peladas son las mejores"],["Calienta la leche","Leche entera"],["Añade el azúcar","Endulza con generosidad"],["Machaca las nueces en la leche y di el nombre del postre","Une intxaur, nuez, y saltsa, salsa. Se come caliente en la cena de Nochebuena"],["Hierve para que espese","Remueve sin parar para que no se queme"]]},
 "hegaluzea_tomatearekin":{"h":"73232ac1","desc":"Bonito del norte con tomate","s":[["Calienta un buen aceite de oliva","El suficiente para cubrir el fondo de la sartén"],["Pocha la cebolla despacio","La base de la salsa"],["Añade los tomates","Maduros y bien cocidos"],["Coloca los tacos de bonito en la salsa","Hegaluzea es bonito del norte"],["Sazona con sal","Prueba antes"]]},
 "mamia":{"h":"d7b8173b","desc":"Cuajada, postre tradicional vasco","s":[["Calienta la leche de oveja","La leche de oveja da el resultado más cremoso"],["La leche cuaja, y esto es lo que resulta","Mamia es la cuajada, hecha con leche de oveja y servida con miel"],["Échale un hilo de miel","Eztia es miel. Mamia se come a menudo con ella"],["Sirve con nueces","Machacadas, por encima"],["Prueba si está dulce","Debe quedar ligeramente dulce"]]},
 "pintxo_bar_crawl":{"h":"44e1062e","desc":"Una tarde de bar en bar","s":[["Pide un pintxo","Uno o dos en cada bar, y al siguiente"],["Sirve una cerveza fría","Garagardoa une garagar, cebada, y ardoa, vino. Literalmente, vino de cebada"],["Mira a lo largo de la barra y di la palabra para toda esa comida","Janaria es comida. Cada bar tiene su especialidad"],["Llámalo cena","Una ronda de pintxos puede ser perfectamente la cena"],["Levanta el vaso y bebe antes de seguir","Edan es beber. Edaria es una bebida y edateko ura es agua potable"]]},
-"piperrada_euskalduna":{"h":"dc709ecf","desc":"Seguir una receta, la de la piperrada","s":[["Busca las instrucciones escritas que vas a seguir","Errezeta es receta, y viene del español. Errezetari jarraitu es seguir una receta"],["Haz la lista de ingredientes","Pimiento, tomate, cebolla, aceite y huevo"],["Usa productos de la zona","Pimientos y tomates de huertas cercanas"],["Cocínalo a fuego lento, la técnica que pide este plato","Sukaldaritza teknika es técnica culinaria"],["Di el nombre del plato de la receta","Piperrada es el guiso de pimiento, tomate y cebolla"]]},
+"piperrada_euskalduna":{"h":"3a24d733","desc":"Seguir una receta, la de la piperrada","s":[["Busca las instrucciones escritas que vas a seguir","Errezeta es receta, y viene del español. Errezetari jarraitu es seguir una receta"],["Haz la lista de ingredientes","Pimiento, tomate, cebolla, aceite y huevo"],["Usa productos de la zona","Pimientos y tomates de huertas cercanas"],["Cocínalo a fuego lento, la técnica que pide este plato","Sukaldaritza teknika es técnica culinaria"],["Di el nombre del plato de la receta","Piperrada es el guiso de pimiento, tomate y cebolla"]]},
 "ardandegi_bisita":{"h":"566c4eff","desc":"Una visita a una bodega vasca","s":[["Visita la bodega","Ardandegia une ardo, vino, y -tegi, lugar. Es la misma terminación que en sagardotegi"],["Cata los vinos","Una cata guiada. Sorber, remover y escupir"],["Aprende sobre gastronomía","Gastronomia es la cultura de la comida de un lugar"],["Sirve el vino","Rioja tinto o txakoli blanco"],["Reserva una mesa","El restaurante está junto a la bodega"]]},
 "bazkaria_etxean":{"h":"33384e02","desc":"La comida del domingo en casa","s":[["Prepara la comida del domingo","La gran comida familiar de la semana"],["Siéntate a comer, que es mediodía","Bazkaldu es comer a mediodía"],["Termina con una manzana del frutero","Sagarra es manzana, la primera mitad de sagardoa, sidra"],["Pon una jarra de agua en la mesa","Ura es agua, la que hay en todas las mesas"],["Come y disfruta","Come bien y come despacio"]]},
 "mahaia_prestatu":{"h":"6e80ec86","desc":"Poner la mesa para una persona","s":[["Pon el plato en el centro","Redondo, llano y lo primero que se pone"],["Pon el cuchillo a la derecha","El de cortar"],["Pon el tenedor a la izquierda","Una pequeña horca de labranza, si separas la palabra en sus piezas"],["Añade la cuchara a la derecha del cuchillo","Para la sopa"],["Termina con el vaso por encima del cuchillo","Literalmente, un recipiente para beber"]]},
 "askaria":{"h":"3b98432c","desc":"Algo ligero entre la comida y la cena","s":[["Corta dos rebanadas de pan","Casi todas las meriendas empiezan como un bocadillo"],["Pon entre las dos un trozo de chocolate","Dulce, oscuro y se derrite un poco"],["Sirve zumo de naranja","Fruta exprimida, en un vaso"],["Calienta un poco de leche en una taza ancha","La taza ancha en la que mojas las galletas"],["Di el nombre de esta comida ligera de media tarde","Va entre la comida y la cena"]]},
-"gilda":{"h":"4b059828","desc":"Aceituna, anchoa y guindilla encurtida ensartadas en un palillo","s":[["Pincha una aceituna verde","Pequeña, verde y salada"],["Envuélvela con una anchoa","Un pescado pequeño y salado"],["Añade una guindilla verde, de las de Ibarra","Pipermina es guindilla"],["Di en qué se encurtió la guindilla","Ozpina es vinagre. Es lo que le da a la gilda su punto ácido"],["Pide una bebida para acompañarla","Cualquier cosa que pedirías en el bar"]]},
+"gilda":{"h":"05fd4840","desc":"Aceituna, anchoa y guindilla encurtida ensartadas en un palillo","s":[["Pincha una aceituna verde","Pequeña, verde y salada"],["Envuélvela con una anchoa","Un pescado pequeño y salado"],["Añade una guindilla verde, de las de Ibarra","Pipermina es guindilla"],["Di en qué se encurtió la guindilla","Ozpina es vinagre. Es lo que le da a la gilda su punto ácido"],["Pide una bebida para acompañarla","Cualquier cosa que pedirías en el bar"]]},
 "txistorra":{"h":"61941975","desc":"El embutido rojo y fino de Navarra","s":[["Empieza con carne fresca de cerdo picada","La carne, no el animal"],["Machaca un poco de ajo y añádelo","Fuerte, blanco y viene en dientes"],["Sazónala con sal","Una pizca, no un puñado"],["Dale el color rojo","Piperrautsa es pimentón, hecho de pimientos rojos secos y molidos"],["Di de qué animal viene la carne","Txerrikia se forma sobre esta palabra"]]},
 "pastela_eta_izozkia":{"h":"61221b7f","desc":"Pastel y helado","s":[["Corta un trozo de pastel","Ni un bollo ni una tarta de varias capas"],["Añade una cucharada de nata montada","Esnegaina es nata. Une esne, leche, y gaina, la parte de arriba"],["Añade una bola de helado","Su nombre se forma sobre la palabra para hielo"],["Ralla un poco de chocolate por encima","Dulce y oscuro"],["Da una cuchara a cada uno","Para el helado"]]}
 },
 "ordutegi":{
 "goizeko_iratzargailua":{"h":"4c850d3a","desc":"Poner la alarma de la mañana","s":[["Tienes la alarma puesta a las 7 de la mañana. Di el número siete","Zazpi es siete. Zazpiak Bat, las siete son una, es el lema de las siete provincias"],["Tienes que estar listo en 15 minutos. Di quince","Hamabost es quince. Une hamar, 10, y bost, 5"],["El autobús pasa cada 10 minutos. Di diez","Hamar es diez. El euskera cuenta de veinte en veinte. Hogei es 20 y hogeita hamar, veinte y diez, es 30"],["Solo tienes 1 euro para el autobús. Di uno","Bat es uno, y también la palabra para un o una. Etxe bat es una casa"],["Pones 2 alarmas por si acaso. Di dos","Bi es dos, y también ambos. Bietan significa en ambos"]]},
-"merkatuan":{"h":"15aba9b8","desc":"De compras en el mercado","s":[["Quieres 3 manzanas. Di tres","Hiru es tres. Hirugarrena es tercero e hiruko es un trío"],["Cuestan 5 euros cada una. Di cinco","Bost es cinco. Bosgarrena es quinto"],["Coges 6 tomates. Di seis","Sei es seis, y suena como la palabra española seis sin la s final"],["El vendedor te pregunta cuánto quieres. Di cuánto","Zenbat es cuánto o cuántos. Zenbat da? es \"¿Cuánto es?\""],["Pagas 20 euros. Di veinte","Hogei es veinte, la base con la que cuenta el euskera. Las decenas pares son sus múltiplos, berrogei 40, hirurogei 60 y laurogei 80"]]},
+"merkatuan":{"h":"3400ef93","desc":"De compras en el mercado","s":[["Quieres 3 manzanas. Di tres","Hiru es tres. Hirugarrena es tercero e hiruko es un trío"],["Cuestan 5 euros cada una. Di cinco","Bost es cinco. Bosgarrena es quinto"],["Coges 6 tomates. Di seis","Sei es seis, y suena como la palabra española seis sin la s final"],["El vendedor te pregunta cuánto quieres. Di cuánto","Zenbat es cuánto o cuántos. Zenbat da? es \"¿Cuánto es?\""],["Pagas 20 euros. Di veinte","Hogei es veinte, la base con la que cuenta el euskera. Las decenas pares son sus múltiplos, berrogei 40, hirurogei 60 y laurogei 80"]]},
 "autobus_geltokian":{"h":"124afa0e","desc":"En la estación de autobuses","s":[["El autobús sale a las 7. Di siete","Zazpi es siete. Zazpiak Bat, las siete son una, es el lema de las siete provincias"],["Tienes que ir al andén 4. Di cuatro","Lau es cuatro. Suena como la primera sílaba de la palabra española laurel"],["El viaje dura 8 horas. Di ocho","Zortzi es ocho. Aparece entero dentro de hemezortzi, dieciocho"],["El billete cuesta 9 euros. Di nueve","Bederatzi es nueve, el más largo de los números de una cifra"],["Son y cuarto. ¿Cómo se dice?","Eta laurden es y cuarto. Eta es y, laurden es un cuarto"]]},
 "jatetxean":{"h":"55a7b602","desc":"En el restaurante","s":[["Reserva una mesa para 2. Di dos","Bi es dos, y también ambos. Bietan significa en ambos"],["El menú del día cuesta 12 euros. Di doce","Hamabi es doce. Une hamar, 10, y bi, 2. Los números del 12 al 19 se forman así"],["Quieres dejar propina. Pregunta por el porcentaje","Ehunekoa es porcentaje. Une ehun, 100, y -eko, de. Literalmente, de cien"],["Divides la cuenta por la mitad. Di mitad","Erdia es mitad o medio. Ordu erdia es media hora y erdiak es y media"],["El camarero dice que son menos cuarto. ¿Cómo se dice?","Laurden gutxi es menos cuarto. Une laurdena, el cuarto, y gutxi, menos"]]},
 "eskolan":{"h":"bbfad191","desc":"En la escuela","s":[["La clase empieza a las 9. Di nueve","Bederatzi es nueve, el más largo de los números de una cifra"],["Estás en el aula 11. Di once","Hamaika es once. También significa un sinfín. Hamaika aldiz es infinidad de veces"],["Hay 20 alumnos. Di veinte","Hogei es veinte, la base con la que cuenta el euskera. Las decenas pares son sus múltiplos, berrogei 40, hirurogei 60 y laurogei 80"],["El examen tiene 15 preguntas. Di quince","Hamabost es quince. Une hamar, 10, y bost, 5"],["¡Sacas 100 puntos sobre 100! Di cien","Ehun es cien. Berrehun es 200 e hirurehun es 300. Las centenas se forman de manera regular"]]},
-"futbol_partida":{"h":"e48629f5","desc":"Viendo un partido de fútbol","s":[["El partido empieza a las 6 de la tarde. Di seis","Sei es seis, y suena como la palabra española seis sin la s final"],["El Athletic marca primero. Di primero","Lehena es primero. Los demás ordinales llevan -garren, como bigarrena e hirugarrena"],["Descanso, van 2-0. Di dos","Bi es dos, y también ambos. Bietan significa en ambos"],["Pitido final, se han marcado 3 goles. Di tres","Hiru es tres. Hirugarrena es tercero e hiruko es un trío"],["1000 aficionados lo celebran. Di mil","Mila es mil. Mila esker, mil gracias, es la forma de decir muchas gracias"]]},
-"bankuan":{"h":"063c7a9a","desc":"En el banco","s":[["Ingresas 100 euros. Di cien","Ehun es cien. Berrehun es 200 e hirurehun es 300. Las centenas se forman de manera regular"],["Pasas la mitad a la cuenta de ahorro. Di mitad","Erdia es mitad o medio. Ordu erdia es media hora y erdiak es y media"],["Sacas 40 euros. Di cuarenta","Berrogei es cuarenta, dos veintes. El francés también cuenta así en quatre-vingts, cuatro veintes, que es 80"],["La comisión es de 50 céntimos. Di cincuenta","Berrogeita hamar es cincuenta, dos veintes y un diez"],["Tu nuevo saldo es de 1000 euros. Di mil","Mila es mil. Mila esker, mil gracias, es la forma de decir muchas gracias"]]},
-"eguraldia":{"h":"c045ad48","desc":"Consultando la previsión del tiempo","s":[["La temperatura es de 12 grados. Di doce","Hamabi es doce. Une hamar, 10, y bi, 2. Los números del 12 al 19 se forman así"],["Probabilidad de lluvia del 50%. Di cincuenta por ciento","Ehuneko berrogeita hamar es cincuenta por ciento. Con ehuneko delante de cualquier número formas los demás porcentajes"],["Viento de 30 km/h. Di treinta","Hogeita hamar es treinta. Hogei es 20, ta es y, hamar es 10. Literalmente, veinte y diez"],["Índice UV de 11. Di once","Hamaika es once. También significa un sinfín. Hamaika aldiz es infinidad de veces"],["Lluvia la mitad del día. Di mitad","Erdia es mitad o medio. Ordu erdia es media hora y erdiak es y media"]]},
+"futbol_partida":{"h":"2b3186b4","desc":"Viendo un partido de fútbol","s":[["El partido empieza a las 6 de la tarde. Di seis","Sei es seis, y suena como la palabra española seis sin la s final"],["El Athletic marca primero. Di primero","Lehena es primero. Los demás ordinales llevan -garren, como bigarrena e hirugarrena"],["Descanso, van 2-0. Di dos","Bi es dos, y también ambos. Bietan significa en ambos"],["Pitido final, se han marcado 3 goles. Di tres","Hiru es tres. Hirugarrena es tercero e hiruko es un trío"],["1000 aficionados lo celebran. Di mil","Mila es mil. Mila esker, mil gracias, es la forma de decir muchas gracias"]]},
+"bankuan":{"h":"17e33725","desc":"En el banco","s":[["Ingresas 100 euros. Di cien","Ehun es cien. Berrehun es 200 e hirurehun es 300. Las centenas se forman de manera regular"],["Pasas la mitad a la cuenta de ahorro. Di mitad","Erdia es mitad o medio. Ordu erdia es media hora y erdiak es y media"],["Sacas 40 euros. Di cuarenta","Berrogei es cuarenta, dos veintes. El francés también cuenta así en quatre-vingts, cuatro veintes, que es 80"],["La comisión es de 50 céntimos. Di cincuenta","Berrogeita hamar es cincuenta, dos veintes y un diez"],["Tu nuevo saldo es de 1000 euros. Di mil","Mila es mil. Mila esker, mil gracias, es la forma de decir muchas gracias"]]},
+"eguraldia":{"h":"5d10bf02","desc":"Consultando la previsión del tiempo","s":[["La temperatura es de 12 grados. Di doce","Hamabi es doce. Une hamar, 10, y bi, 2. Los números del 12 al 19 se forman así"],["Probabilidad de lluvia del 50%. Di cincuenta por ciento","Ehuneko berrogeita hamar es cincuenta por ciento. Con ehuneko delante de cualquier número formas los demás porcentajes"],["Viento de 30 km/h. Di treinta","Hogeita hamar es treinta. Hogei es 20, ta es y, hamar es 10. Literalmente, veinte y diez"],["Índice UV de 11. Di once","Hamaika es once. También significa un sinfín. Hamaika aldiz es infinidad de veces"],["Lluvia la mitad del día. Di mitad","Erdia es mitad o medio. Ordu erdia es media hora y erdiak es y media"]]},
 "telefonoz":{"h":"a7d27c0f","desc":"Al teléfono","s":[["Tu número de teléfono empieza por 6. Di seis","Sei es seis, y suena como la palabra española seis sin la s final"],["El número de teléfono tiene 9 cifras. Di nueve","Bederatzi es nueve, el más largo de los números de una cifra"],["Esperas en línea 8 minutos. Di ocho","Zortzi es ocho. Aparece entero dentro de hemezortzi, dieciocho"],["Pulsa la opción 1 para euskera. Di uno","Bat es uno, y también la palabra para un o una. Etxe bat es una casa"],["Te devuelven la llamada en 20 minutos. Di veinte","Hogei es veinte, la base con la que cuenta el euskera. Las decenas pares son sus múltiplos, berrogei 40, hirurogei 60 y laurogei 80"]]},
 "kiroldegian":{"h":"adf5a137","desc":"En el polideportivo","s":[["La piscina abre a las 7 de la mañana. Di siete","Zazpi es siete. Zazpiak Bat, las siete son una, es el lema de las siete provincias"],["Nadas 10 largos. Di diez","Hamar es diez. El euskera cuenta de veinte en veinte. Hogei es 20 y hogeita hamar, veinte y diez, es 30"],["El abono cuesta 30 euros. Di treinta","Hogeita hamar es treinta. Hogei es 20, ta es y, hamar es 10. Literalmente, veinte y diez"],["El gimnasio tiene 5 cintas de correr. Di cinco","Bost es cinco. Bosgarrena es quinto"],["Tienes 100 pulsaciones por minuto. Di cien","Ehun es cien. Berrehun es 200 e hirurehun es 300. Las centenas se forman de manera regular"]]},
 "jaiegunean":{"h":"da2293dc","desc":"Organizando una celebración","s":[["La fiesta empieza a las 9 de la noche. Di nueve","Bederatzi es nueve, el más largo de los números de una cifra"],["Invitas a 12 amigos. Di doce","Hamabi es doce. Une hamar, 10, y bi, 2. Los números del 12 al 19 se forman así"],["Compra 2 botellas de vino. Di dos","Bi es dos, y también ambos. Bietan significa en ambos"],["La tarta de cumpleaños tiene 40 velas. Di cuarenta","Berrogei es cuarenta, dos veintes. El francés también cuenta así en quatre-vingts, cuatro veintes, que es 80"],["La música sigue hasta y media. Di media","Erdia es mitad o medio. Ordu erdia es media hora y erdiak es y media"]]},
@@ -4518,7 +4535,7 @@ var GAME_ES={
 "eguna":{"h":"a8becf4b","desc":"Mañana, tarde, noche y ahora","s":[["El tramo antes del mediodía, cuando te levantas","Goizean es por la mañana. Goizero es todas las mañanas y goiz jaiki es levantarse temprano"],["El tramo después de la comida y antes de que oscurezca","Arratsaldean es por la tarde. Arratsaldero es todas las tardes"],["El tramo oscuro entre un día y el siguiente","Gaua es la noche. Gauean es por la noche y gauerdia es medianoche, literalmente mitad de la noche"],["Este preciso momento, ni antes ni después","Orain es ahora. Oraintxe es ahora mismo y oraindik es todavía"],["La palabra que usas para preguntar en qué momento pasa algo","Noiz? es ¿cuándo? Noiz etorriko zara? es \"¿Cuándo vendrás?\""]]},
 "urtearen_hasiera":{"h":"426740cb","desc":"El año y los meses que lo abren","s":[["La vuelta completa de doce meses","Urtea es el año. Urteberri es Año Nuevo y urtebete es un año entero"],["Una doceava parte del año, que debe su nombre a un ciclo completo de la luna","Hilabetea es mes. Une hil, luna o mes, y bete, lleno. Literalmente, un ciclo completo de la luna"],["El que abre el año","Urtarrila es enero. Suele leerse como urte, año, más hil, mes. Es decir, el mes que empieza el año"],["El mes del lobo","Otsaila es febrero. Suele explicarse como otso, lobo, más hil, mes. Es decir, el mes del lobo"],["El tercer mes del año","Martxoa es marzo. Viene del latín Martius"]]},
 "udako_hilabeteak":{"h":"bfca7712","desc":"De la primavera a pleno verano","s":[["El mes en el que suele caer el Aberri Eguna","Apirila es abril. Viene del latín Aprilis. El Aberri Eguna, el Día de la Patria Vasca, se celebra el Domingo de Resurrección, que suele caer en abril"],["El quinto mes del año","Maiatza es mayo. Viene del latín Maius"],["El soleado, con eki en la raíz","Ekaina es junio. Eki, sol, está en la raíz"],["El mes de la cosecha, con uzta en la raíz","Uztaila es julio. Uzta, cosecha, está en la raíz"],["El mes de la Aste Nagusia en Bilbo y en Donostia","Abuztua es agosto. Viene del latín Augustus. Bilbo y Donostia celebran cada una su Aste Nagusia, la Semana Grande, en agosto"]]},
-"urtearen_amaiera":{"h":"60b97a82","desc":"Del otoño al final del año","s":[["El mes del helecho, cuando empieza la cosecha de manzana para la sidra","Iraila es septiembre. Suele explicarse como el mes del helecho. Ira es helecho e hil es mes. En septiembre empieza la cosecha de manzana para la sidra"],["El mes cuyo nombre significa escaso","Urria es octubre. Urri significa escaso, el mes en que se acaba la abundancia del verano"],["El mes cuyo nombre también significa siembra","Azaroa es noviembre. Suele explicarse como hazi, semilla, más aro, época. Es decir, el mes de la siembra"],["El mes de Gabonak","Abendua es diciembre. Viene del latín adventus, Adviento. Gabonak, la Navidad, es una celebración importante"],["Lo que está en la pared y reúne los doce","Egutegia es calendario. Une egun, día, y -tegi, lugar. Literalmente, el lugar de los días"]]},
+"urtearen_amaiera":{"h":"60b97a82","desc":"Del otoño al final del año","s":[["El mes del helecho, cuando empieza la cosecha de manzana para la sidra","Iraila es septiembre. Suele explicarse como el mes del helecho. La palabra ira significa helecho e hil significa mes. En septiembre empieza la cosecha de manzana para la sidra"],["El mes cuyo nombre significa escaso","Urria es octubre. Urri significa escaso, el mes en que se acaba la abundancia del verano"],["El mes cuyo nombre también significa siembra","Azaroa es noviembre. Suele explicarse como hazi, semilla, más aro, época. Es decir, el mes de la siembra"],["El mes de Gabonak","Abendua es diciembre. Viene del latín adventus, Adviento. Gabonak, la Navidad, es una celebración importante"],["Lo que está en la pared y reúne los doce","Egutegia es calendario. Une egun, día, y -tegi, lugar. Literalmente, el lugar de los días"]]},
 "urtaroak":{"h":"33c5a1e6","desc":"Las cuatro estaciones del año","s":[["Las cuatro juntas","Urtaroak es las estaciones, en plural. Urtaroa es una estación"],["La estación cuyo nombre significa verano nuevo","Udaberria es primavera. Une uda, verano, y berria, nuevo. Literalmente, verano nuevo"],["La estación más calurosa, aunque el Atlántico la suaviza","Uda es verano. Udan es en verano. Los veranos vascos son suaves y rara vez muy calurosos"],["El final del verano y la temporada de setas","Udazkena es otoño. Une uda, verano, y azkena, último o final. Literalmente, el final del verano"],["Nieve en el monte y lluvia en la costa","Negua es invierno. Neguan es en invierno y neguko jaiak son las fiestas de invierno"]]},
 "ordua":{"h":"433050f7","desc":"Leer el reloj","s":[["Sesenta de estos hacen una hora","Minutua es minuto. Bost minutu es cinco minutos y ordubete es una hora"],["Sesenta de estos hacen uno de aquellos","Segundoa es segundo, la unidad de tiempo. Viene del español. Segundo bat es un segundo"],["La hora en la que el reloj da una sola campanada","Ordu batean es a la una. Ordu bietan es a las dos"],["Treinta minutos después de la hora en punto, una expresión que el euskera pone en plural","Eta erdiak es y media. Ordu bat eta erdiak es la una y media, con el plural solo en erdi"],["Un rato de treinta minutos, que no es la misma expresión","Ordu erdia es media hora. Para decir y media se usa eta erdiak, una expresión distinta"]]},
 "beti_eta_sekula":{"h":"f1fe372c","desc":"Con qué frecuencia pasa algo","s":[["Todas las veces, sin excepción","Beti es siempre. Beti bezala es como siempre y betiko es eterno"],["Ni una sola vez, dicho con fuerza","Sekula es nunca, con énfasis. Viene del latín saecula, siglos. Es más fuerte que inoiz ez"],["Alguna vez, la que sea. La palabra que se usa al preguntar","Inoiz es alguna vez en una pregunta y significa nunca cuando va con ez. Inoiz joan zara? es \"¿Has ido alguna vez?\""],["De cuando en cuando, pero no a menudo","Noizbehinka es de vez en cuando. Une noiz, cuándo, behin, una vez, y -ka"],["Ahora no, sino más adelante","Gero es luego o después. Gero arte! es \"¡Hasta luego!\""]]},
@@ -4531,10 +4548,10 @@ var GAME_ES={
 "urrutia":{"h":"68722ff6","desc":"Una pareja vasca de hoy y las palabras para quienes la forman","s":[["Dos personas que construyen una vida juntas, la pareja que forman","Bikotea es pareja. Bikote es un par"],["La mujer con la que él se casó","Emaztea es esposa. Senar-emazteak significa marido y mujer"],["El hombre con el que ella se casó","Senarra es marido. Senar es la raíz"],["El día en que se casaron, y vinieron todos","Ezkontza es boda. Ezkondu es casarse"],["Ella dice que es su compañero, no su marido","Bikotekidea es pareja o compañero. Une bikote, pareja, y kidea, miembro. Vale para hombre y para mujer"]]},
 "goikoetxea":{"h":"6650c033","desc":"Una familia y las palabras para lo que ha sido de sus vidas","s":[["Ahora cría a los niños ella sola","Guraso bakarra es progenitor único. Une guraso, padre o madre, y bakarra, solo"],["Su hijo ya es todo un adulto","Semea es hijo. Seme es la raíz y la -a es el artículo"],["Una mujer habla de la hermana que la ayuda","Ahizpa es hermana cuando habla una mujer. Un hombre dice arreba"],["Los de la parte de él, todos esos parientes de su exmarido","Senitartea es los parientes, la familia extensa. Senide es un pariente"],["El matrimonio se acabó hace años, y así es como se describe ella","Dibortziatua es divorciado. Dibortzioa es el divorcio"],["Su hermano no se casó nunca","Ezkongabea es soltero, de ezkondu, casarse, más gabea, sin"]]},
 "zubiaurre":{"h":"aa758737","desc":"Cuatro generaciones y las palabras que las unen","s":[["Todos los que vinieron antes, generaciones atrás","Arbasoak es antepasados. Arbaso es uno de ellos"],["Todos los que nacieron más o menos en la misma época, una capa de la familia","Belaunaldia es generación, de belaun, que es a la vez rodilla y generación"],["Los años antes de hacerte mayor","Haurtzaroa es infancia, de haur, niño"],["Lo que se transmite cuando alguien muere","Herentzia es herencia. La palabra jurídica propia del euskera es jaraunspena"],["Todo eso dibujado en una página, con forma de árbol","Arbola es árbol, un préstamo romance junto a zuhaitza, la palabra propia del euskera. Un árbol genealógico suele ser zuhaitz genealogikoa"]]},
-"arrieta":{"h":"8e953f30","desc":"Una foto de familia y quién sale en ella","s":[["Todos juntos en la foto, la familia entera","Familia es familia. La palabra viene del latín. Sendia es otra palabra del euskera para lo mismo"],["Una mujer señala a su hermano en la foto","Neba es hermano cuando habla una mujer. Un hombre dice anaia"],["El chico de delante, con una gran sonrisa","Mutila es chico. Mutil zaharra, literalmente chico viejo, significa solterón"],["La chica que está a su lado","Neska es chica. Neska-mutilak significa chicos y chicas"],["No el bebé. La palabra de todos los días para un crío","Umea es crío, la palabra de todos los días. Haurra es la más neutra"],["La foto la hizo alguien a quien nadie de la familia conoce, una persona sin más","Pertsona es persona, un préstamo del latín persona"]]},
+"arrieta":{"h":"0b51e8db","desc":"Una foto de familia y quién sale en ella","s":[["Todos juntos en la foto, la familia entera","Familia es familia. La palabra viene del latín. Sendia es otra palabra del euskera para lo mismo"],["Una mujer señala a su hermano en la foto","Neba es hermano cuando habla una mujer. Un hombre dice anaia"],["El chico de delante, con una gran sonrisa","Mutila es chico. Mutil zaharra, literalmente chico viejo, significa solterón"],["La chica que está a su lado","Neska es chica. Neska-mutilak significa chicos y chicas"],["No el bebé. La palabra de todos los días para un crío","Umea es crío, la palabra de todos los días. Haurra es la más neutra"],["La foto la hizo alguien a quien nadie de la familia conoce, una persona sin más","Pertsona es persona, un préstamo del latín persona"]]},
 "uriarte":{"h":"0d3ff6fb","desc":"La calle en la que viven y la gente que hay en ella","s":[["La mujer de al lado, que conoce a la familia desde hace años","Bizilaguna es vecino, de bizi, vivir, más laguna, amigo"],["La persona de más edad de la calle, con ochenta y muchos años y sin parentesco con nadie de aquí","Adinekoa es persona mayor, la palabra respetuosa, más suave que zaharra, viejo"],["Un hombre saluda desde la puerta de la panadería","Gizona es hombre. Gizarte, sociedad, se forma sobre la misma raíz"],["Una mujer le devuelve el saludo desde el balcón","Emakumea es mujer. Andrea, señora, es una alternativa respetuosa"],["Todos los hijos de su hermana a la vez, sobrinos y sobrinas","Lobak es sobrinos y sobrinas. Una sola palabra para los dos"],["En el impreso oficial, una sola palabra para marido o mujer","Ezkontidea es cónyuge, la palabra formal tanto para el marido como para la mujer"]]},
-"larranaga":{"h":"9f5f31f4","desc":"Cómo se forma una familia, y cómo se vuelve a formar","s":[["La trajeron a casa cuando era un bebé, y ahora es su hija","Seme-alaba adoptatua es hijo adoptado. Une seme-alaba, hijo o hija, y adoptatua"],["El trámite que lo hizo oficial","Adopzioa es adopción. Adoptatu es adoptar"],["Su abuela perdió a su marido hace años","Alarguna es viudo o viuda, la misma palabra para los dos"],["Lo que puso fin al matrimonio de sus padres","Dibortzioa es divorcio. Dibortziatua es divorciado"],["No solo padres e hijos. También tíos y primos","Familia zabala es familia extensa. Une familia y zabala, ancho"]]},
-"garmendia":{"h":"f6710a5b","desc":"Familia política, herederos y la casa que les sobrevive","s":[["El hombre que se casó con su hija","Suhia es yerno. Suhi-errainak significa yernos y nueras"],["La mujer que se casó con su hijo","Erraina es nuera. Errain es la raíz"],["La casa misma, que se hereda con su propio nombre","Oinetxea es la casa solariega. Une oin, pie, y etxe, casa"],["Quien seguirá con todo cuando ellos falten","Ondorengoa es descendiente o heredero, de ondoren, después"],["Los lazos que los unen a todos, en una palabra","Ahaidetasuna es parentesco. Ahaide es un pariente"],["El hospital pregunta a quién llamar. A la familia más cercana","Senide hurbilak es familiares cercanos. Une senide, pariente, y hurbilak, cercanos"]]}
+"larranaga":{"h":"5c16a1d1","desc":"Cómo se forma una familia, y cómo se vuelve a formar","s":[["La trajeron a casa cuando era un bebé, y ahora es su hija","Seme-alaba adoptatua es hijo adoptado. Une seme-alaba, hijo o hija, y adoptatua"],["El trámite que lo hizo oficial","Adopzioa es adopción. Adoptatu es adoptar"],["Su abuela perdió a su marido hace años","Alarguna es viudo o viuda, la misma palabra para los dos"],["Lo que puso fin al matrimonio de sus padres","Dibortzioa es divorcio. Dibortziatua es divorciado"],["No solo padres e hijos. También tíos y primos","Familia zabala es familia extensa. Une familia y zabala, ancho"]]},
+"garmendia":{"h":"6fac4435","desc":"Familia política, herederos y la casa que les sobrevive","s":[["El hombre que se casó con su hija","Suhia es yerno. Suhi-errainak significa yernos y nueras"],["La mujer que se casó con su hijo","Erraina es nuera. Errain es la raíz"],["La casa misma, que se hereda con su propio nombre","Oinetxea es la casa solariega. Une oin, pie, y etxe, casa"],["Quien seguirá con todo cuando ellos falten","Ondorengoa es descendiente o heredero, de ondoren, después"],["Los lazos que los unen a todos, en una palabra","Ahaidetasuna es parentesco. Ahaide es un pariente"],["El hospital pregunta a quién llamar. A la familia más cercana","Senide hurbilak es familiares cercanos. Une senide, pariente, y hurbilak, cercanos"]]}
 }
 };
 // Called by each screen on the list it has just built. It writes the Spanish
@@ -4638,7 +4655,7 @@ function BasqueKitchenScreen(props){
       {instruction:"Soften the onion",keyword:"tipula",hint:"The start of the sauce"},
       {instruction:"Add red and green peppers",keyword:"piperra",hint:"The sauce is a piperrada, and the pepper is what it is named for"},
       {instruction:"Add the tomatoes",keyword:"tomatea",hint:"Cooked down with the peppers"},
-      {instruction:"Simmer the chicken in it: the verb for cooking a dish",keyword:"prestatu",hint:"Prestatu: to prepare, and also to cook a dish. Afaria prestatu is to make dinner"},
+      {instruction:"Simmer the chicken in it, and say the verb for cooking a dish",keyword:"prestatu",hint:"Prestatu: to prepare, and also to cook a dish. Afaria prestatu is to make dinner"},
     ]},
     {key:"alubias_de_tolosa",name:"Tolosako babarrunak",emoji:"🫘",desc:"The famous black beans of Tolosa",color:"#7F1D1D",dark:"#450A0A",bg:"#FFF1F2",stages:[
       {instruction:"Simmer the black beans slowly",keyword:"babarrunak",hint:"Tolosa beans are dark, almost black"},
@@ -4670,17 +4687,17 @@ function BasqueKitchenScreen(props){
     ]},
     {key:"txuleta_a_la_parrilla",name:"Txuleta errea",emoji:"🥩",desc:"Aged rib chop over coals",color:"#991B1B",dark:"#450A0A",bg:"#FFF1F2",stages:[
       {instruction:"Choose a thick steak",keyword:"txuleta",hint:"A thick, bone-in chop"},
-      {instruction:"Name the meat it is: from the cow",keyword:"behikia",hint:"Behikia: beef, behi (cow) + -ki"},
+      {instruction:"Name the meat it is, the one from the cow",keyword:"behikia",hint:"Behikia: beef, behi (cow) + -ki"},
       {instruction:"Grill over hot coals",keyword:"erre",hint:"High heat, short time"},
       {instruction:"Carve it into thick slices to serve",keyword:"xerra",hint:"A steak, a fillet, a slice off the bone"},
       {instruction:"The general word for the meat on the board",keyword:"haragia",hint:"Haragia: meat. Behikia is one kind of it"},
     ]},
     {key:"sagardotegi_plater",name:"Sagardotegiko platera",emoji:"🍶",desc:"What the cider house serves",color:"#166534",dark:"#14532D",bg:"#F0FDF4",stages:[
-      {instruction:"The barrel is opened: shout the call",keyword:"txotx",hint:"The signal to fill your glass at the barrel"},
+      {instruction:"The barrel is opened, so shout the call",keyword:"txotx",hint:"The signal to fill your glass at the barrel"},
       {instruction:"Catch the cider in your glass",keyword:"sagardoa",hint:"Poured from height to aerate it"},
       {instruction:"Serve the omelette",keyword:"tortilla",hint:"Salt cod omelette is the usual starter"},
       {instruction:"Bring out the steak",keyword:"txuleta",hint:"Big enough for the whole table"},
-      {instruction:"Bring out the dessert: cheese, walnuts and a sweet paste of this fruit",keyword:"irasagarra",hint:"Irasagarra: quince"},
+      {instruction:"For dessert, bring out cheese, walnuts, and a sweet paste of this fruit",keyword:"irasagarra",hint:"Irasagarra: quince"},
     ]},
     {key:"arroz_con_leche",name:"Arroz-esnea",emoji:"🍚",desc:"Rice slowly cooked in milk",color:"#0369A1",dark:"#0C4A6E",bg:"#EFF6FF",stages:[
       {instruction:"Warm the milk",keyword:"esnea",hint:"Whole milk, slowly heated"},
@@ -4697,7 +4714,7 @@ function BasqueKitchenScreen(props){
       {instruction:"Put some vegetables on the side",keyword:"barazkia",hint:"Barazkia: vegetable"},
     ]},
     {key:"menu_del_dia",name:"Eguneko menua",emoji:"📋",desc:"The set lunch on a weekday",color:"#7C3AED",dark:"#4C1D95",bg:"#F5F3FF",stages:[
-      {instruction:"Read the menu",keyword:"menua",hint:"Usually a first course, a second and a dessert"},
+      {instruction:"Read the menu",keyword:"menua",hint:"Usually a first course, a second, and a dessert"},
       {instruction:"Order the salad",keyword:"letxuga",hint:"A simple green salad is a common first course"},
       {instruction:"Choose the fish",keyword:"arraina",hint:"Fish is a regular second course"},
       {instruction:"Finish with fruit",keyword:"fruta",hint:"Seasonal fruit or a small dessert"},
@@ -4743,7 +4760,7 @@ function BasqueKitchenScreen(props){
       {instruction:"List the ingredients",keyword:"osagai",hint:"Pepper, tomato, onion, oil, egg"},
       {instruction:"Use local produce",keyword:"bertako_produktua",hint:"Peppers and tomatoes from nearby farms"},
       {instruction:"Cook it low and slow, the technique this dish calls for",keyword:"sukalde_teknika",hint:"Sukaldaritza teknika: cooking technique"},
-      {instruction:"Name the dish the recipe is for",keyword:"piperrada",hint:"Piperrada: the pepper, tomato and onion stew"},
+      {instruction:"Name the dish the recipe is for",keyword:"piperrada",hint:"Piperrada: the pepper, tomato, and onion stew"},
     ]},
     {key:"ardandegi_bisita",name:"Ardandegiko bisita",emoji:"🍷",desc:"A visit to a Basque winery",color:"#6B21A8",dark:"#3B0764",bg:"#FAF5FF",stages:[
       {instruction:"Visit the wine cellar",keyword:"ardandegi",hint:"Ardandegia: ardo (wine) + -tegi (place for), the same ending as sagardotegi"},
@@ -4779,7 +4796,7 @@ function BasqueKitchenScreen(props){
       {instruction:"Name the snack you have just put together",keyword:"askaria",hint:"It comes between lunch and dinner"},
     ]},
     {key:"gilda",name:"Gilda",emoji:"\u{1F362}",desc:"Olive, anchovy, and pickled chili on a toothpick",color:"#4D7C0F",dark:"#365314",bg:"#F7FEE7",stages:[
-      {instruction:"Spear a green olive",keyword:"oliba",hint:"Small, green and salty"},
+      {instruction:"Spear a green olive",keyword:"oliba",hint:"Small, green, and salty"},
       {instruction:"Fold an anchovy around it",keyword:"antxoa",hint:"A small, salty fish"},
       {instruction:"Add a green chili, the kind from Ibarra",keyword:"pipermina",hint:"Pipermina: chili pepper"},
       {instruction:"Name what the chili was pickled in",keyword:"ozpina",hint:"Ozpina: vinegar. It is what makes a gilda sharp"},
@@ -4811,7 +4828,13 @@ function BasqueKitchenScreen(props){
   var _lives=useState(3);var lives=_lives[0];var setLives=_lives[1];
   var _done=useState(false);var done=_done[0];var setDone=_done[1];
   var _streak=useState(0);var streak=_streak[0];var setStreak=_streak[1];
-  var _best=useState(0);var best=_best[0];var setBest=_best[1];
+  // A best per dish. Each one tops out at a few points, so one record across
+  // all of them stopped moving after the first perfect game. Stored by key.
+  var _bests=useState({});var bests=_bests[0];var setBests=_bests[1];
+  var bestsRef=React.useRef({}),prevBestRef=React.useRef(0),dishKeyRef=React.useRef(null);
+  // Bumped on every start and close. A timer set by an answer checks it and
+  // stands down if the dish it belonged to has been closed or replaced.
+  var runRef=React.useRef(0);
   var _dishIdx=useState(0);var dishIdx=_dishIdx[0];var setDishIdx=_dishIdx[1];
   var _showHint=useState(false);var showHint=_showHint[0];var setShowHint=_showHint[1];
   var _completedDishes=useState([]);var completedDishes=_completedDishes[0];var setCompletedDishes=_completedDishes[1];
@@ -4824,7 +4847,13 @@ function BasqueKitchenScreen(props){
     try{STORE.get('kitchen_level').then(function(r){
       if(r&&r.value&&(r.value==="all"||DISH_LEVELS.indexOf(r.value)!==-1))setLvlFilter(r.value);
     }).catch(function(){});}catch(e){}
-    try{STORE.get('kitchen_best').then(function(r){if(r&&r.value)setBest(parseInt(r.value)||0);}).catch(function(){});}catch(e){}
+    try{STORE.get('kitchen_bests').then(function(r){
+      if(!r||!r.value)return;var d;try{d=JSON.parse(r.value);}catch(e){return;}
+      if(!d||typeof d!=="object")return;
+      var nb=Object.assign({},bestsRef.current);
+      DISHES.forEach(function(x){var v=parseInt(d[x.key])||0;if(v>(nb[x.key]||0))nb[x.key]=v;});
+      bestsRef.current=nb;setBests(nb);
+    }).catch(function(){});}catch(e){}
     // Which units are finished is part of the progress this screen shows,
     // so it has to outlive the screen. Only the high score used to be saved,
     // and every dot reset the moment you left.
@@ -4925,27 +4954,26 @@ function BasqueKitchenScreen(props){
 
   function startDish(idx){
     var d=DISHES[idx];
+    runRef.current=runRef.current+1;dishKeyRef.current=d.key;prevBestRef.current=bestsRef.current[d.key]||0;
     scoreRef.current=0;
     setDish(d);setDishIdx(idx);setStage(0);setSel(null);setDone(false);
     setShowHint(false);setScore(0);setLives(LIVES);setStreak(0);setFlash(null);
     setOpts(buildOptions(d,0));
   }
 
-  // The high score has to be written on the way out of a run however the run
-  // ended. It used to be saved only on a served dish, so a cook who banked
-  // eight points and then lost the last life lost the score with it. Reading
-  // the stored value back means the write can only ever raise it.
+  // The record is written on the way out of a dish however it ended, served,
+  // ruined, or closed. It used to be saved only on a served dish, so a cook
+  // who banked points and then lost the last life lost the score with it.
   function saveBest(){
-    var v=scoreRef.current;
-    setBest(function(b){return Math.max(b,v);});
-    try{STORE.get('kitchen_best').then(function(r){
-      var prev=r&&r.value?parseInt(r.value)||0:0;
-      if(v>prev)STORE.set('kitchen_best',String(v)).catch(function(){});
-    }).catch(function(){});}catch(e){}
+    var k=dishKeyRef.current,v=scoreRef.current;
+    if(!k||v<=(bestsRef.current[k]||0))return;
+    var nb=Object.assign({},bestsRef.current);nb[k]=v;bestsRef.current=nb;setBests(nb);
+    try{STORE.set('kitchen_bests',JSON.stringify(nb)).catch(function(){});}catch(e){}
   }
 
   function pick(word){
     if(sel)return;
+    var run=runRef.current;
     var correct=dish.stages[stage];
     var correctWord2=findWord(correct.keyword);
     var isCorrect=correctWord2&&word.id===correctWord2.id;
@@ -4959,16 +4987,22 @@ function BasqueKitchenScreen(props){
       setScore(scoreRef.current);
       setFlash('correct');
       setTimeout(function(){
-        setFlash(null);
+        // Closed in the last three quarters of a second? A dish whose last
+        // step was answered is cooked either way, and the close saved its
+        // score, but nothing here may touch the dish now on screen.
+        var live=runRef.current===run;
         var nextStage=stage+1;
         if(nextStage>=dish.stages.length){
-          haptic("success");sfx("complete");
           var doneNow=completedDishes.indexOf(dish.key)===-1?completedDishes.concat([dish.key]):completedDishes;
           setCompletedDishes(doneNow);
           try{STORE.set('kitchen_done',JSON.stringify(doneNow)).catch(function(){});}catch(e){}
+          if(!live)return;
+          setFlash(null);
+          haptic("success");sfx("complete");
           saveBest();
           setDone(true);
-        }else{
+        }else if(live){
+          setFlash(null);
           setStage(nextStage);setSel(null);setShowHint(false);
           setOpts(buildOptions(dish,nextStage));
         }
@@ -4977,18 +5011,18 @@ function BasqueKitchenScreen(props){
       haptic("error");sfx("wrong");
       setStreak(0);
       setFlash('wrong');
-      setTimeout(function(){setFlash(null);},500);
+      setTimeout(function(){if(runRef.current===run)setFlash(null);},500);
       var livesLeft=lives-1;
       setLives(livesLeft);
       if(livesLeft<=0){
         sfx("fail");saveBest();
-        setTimeout(function(){setDone(true);},700);
+        setTimeout(function(){if(runRef.current===run)setDone(true);},700);
       }else{
         // Clear the marking and open the hint so the step can be retried, but
         // only while there is a life left to retry it with. On the last life
         // this used to fire behind the results sheet and re-arm a step the
         // cook could no longer answer.
-        setTimeout(function(){setSel(null);setShowHint(true);},950);
+        setTimeout(function(){if(runRef.current!==run)return;setSel(null);setShowHint(true);},950);
       }
     }
   }
@@ -5225,12 +5259,6 @@ function BasqueKitchenScreen(props){
             <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>{TX("Basque Kitchen","Cocina vasca")}</p>
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.7)",fontWeight:600}}>{TX("Cook classic Basque dishes","Cocina platos vascos clásicos")}</p>
           </div>
-          {best>0&&(
-            <div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"5px 11px",border:"1px solid rgba(255,255,255,0.3)",textAlign:"center"}}>
-              <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{best}</p>
-              <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.7)",fontWeight:700}}>{TX("BEST","RÉCORD")}</p>
-            </div>
-          )}
         </div>
         {/* The rules line stays up whatever the progress. It used to be
             swapped out for the progress strip the moment the first dish was
@@ -5306,7 +5334,7 @@ function BasqueKitchenScreen(props){
                   </div>
                 </div>
                 <div style={{backgroundColor:isDone?d.bg:"#fff",padding:"9px 16px",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
-                  <p style={{margin:0,fontSize:11,color:isDone?d.color:"#8E8E93",fontWeight:isDone?700:500}}>{isDone?TX("✓ Cooked. Cook again?","✓ Cocinado. ¿Otra vez?"):d.stages.length+TX(" steps to complete"," pasos para completarlo")}</p>
+                  <p style={{margin:0,fontSize:11,color:isDone?d.color:"#8E8E93",fontWeight:isDone?700:500}}>{isDone?TX("✓ Cooked","✓ Cocinado")+(bests[d.key]?TX(" · best "," · récord de ")+ptsLabel(bests[d.key]):TX(". Cook again?",". ¿Otra vez?")):d.stages.length+TX(" steps to complete"," pasos para completarlo")+(bests[d.key]?TX(" · best "," · récord de ")+ptsLabel(bests[d.key]):"")}</p>
                   <span style={{fontSize:15,color:d.color,fontWeight:700}}>{"›"}</span>
                 </div>
               </button>
@@ -5348,7 +5376,7 @@ function BasqueKitchenScreen(props){
         <div style={{position:"absolute",inset:0,opacity:0.06,backgroundImage:"radial-gradient(circle,#fff 1px,transparent 1px)",backgroundSize:"18px 18px",pointerEvents:"none"}}/>
         {/* Nav row */}
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:16,position:"relative"}}>
-          <button className="hit44" aria-label={TX("Close","Cerrar")} onClick={function(){setDish(null);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>✕</button>
+          <button className="hit44" aria-label={TX("Close","Cerrar")} onClick={function(){if(!done)saveBest();runRef.current=runRef.current+1;setDish(null);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>✕</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:16,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>{dish.emoji} {dish.name}</p>
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)",fontWeight:600,fontStyle:"italic"}}>{dish.desc}</p>
@@ -5389,7 +5417,7 @@ function BasqueKitchenScreen(props){
               <div style={{padding:"20px 24px 0",textAlign:"center"}}>
                 <div style={{width:76,height:76,borderRadius:"50%",background:"linear-gradient(135deg,"+DARK+","+COLOR+")",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:38,boxShadow:"0 8px 24px rgba(0,0,0,0.2)"}}>{lives>0?dish.emoji:"💔"}</div>
                 <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{lives>0?TX("Dish served!","¡Plato servido!"):TX("Dish ruined!","¡Plato arruinado!")}</p>
-                <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>{lives>0?dish.name+TX(", perfection!",", ¡perfecto!"):TX("Out of lives. Give it another go","Sin vidas. Inténtalo otra vez")}</p>
+                <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>{lives<=0?TX("Out of lives. Give it another go","Sin vidas. Inténtalo otra vez"):lives===LIVES?dish.name+TX(", perfection!",", ¡perfecto!"):dish.name+TX(" is on the table"," ya está en la mesa")}{scoreRef.current>prevBestRef.current&&scoreRef.current>0&&<span style={{display:"block",marginTop:4,fontWeight:800,color:COLOR}}>{TX("⭐ New best for this dish","⭐ Nuevo récord en este plato")}</span>}</p>
                 <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:16}}>
                   {[{v:scoreRef.current,l:TX("Points","Puntos"),c:COLOR},{v:(lives>0?dish.stages.length:stage)+"/"+dish.stages.length,l:TX("Steps","Pasos"),c:"#1A1A1A"},{v:completedDishes.length+"/"+DISHES.length,l:TX("Dishes","Platos"),c:"#19A85A"}].map(function(s){return(
                     <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 6px"}}>
@@ -5404,7 +5432,7 @@ function BasqueKitchenScreen(props){
                 </div>
                 {lives>0&&(
                   <button onClick={function(){startDish(nextDishIdx);}} style={{width:"100%",padding:"13px",borderRadius:16,border:"1.5px solid "+nextDish.color,backgroundColor:nextDish.bg,color:nextDish.color,fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>
-                    {TX("Next: ","Siguiente · ")}{nextDish.emoji} {nextDish.name} →
+                    {TX("Next · ","Siguiente · ")}{nextDish.emoji} {nextDish.name} →
                   </button>
                 )}
               </div>
@@ -5462,7 +5490,7 @@ function BasqueKitchenScreen(props){
                     still takes up its space, so nothing moves on the reveal. */}
                 <span style={{fontSize:28,lineHeight:1}}>{getEmoji(word)}</span>
                 <p style={{margin:"6px 0 0",fontSize:(word.basque&&word.basque.length>10)?12:15,fontWeight:900,color:txtC,lineHeight:1.2,letterSpacing:-0.2,padding:"0 4px"}}>{word.basque}</p>
-                <p style={{margin:"2px 0 0",fontSize:11,color:subC,fontWeight:600,opacity:showResult?1:0,transition:"opacity 0.25s ease"}}>{word.english}</p>
+                <p aria-hidden={!showResult} style={{margin:"2px 0 0",fontSize:11,color:subC,fontWeight:600,opacity:showResult?1:0,transition:"opacity 0.25s ease"}}>{word.english}</p>
                 {pron&&<p style={{margin:"3px 0 0",fontSize:11,fontWeight:700,color:"#19A85A",fontStyle:"italic",opacity:0.8}}>{correctWord.pronunciation}</p>}
                 {isPicked&&!isCorrectOpt&&showResult&&<span style={{fontSize:16,marginTop:2}}>✗</span>}
               </button>
@@ -5490,7 +5518,7 @@ function OrduegiScreen(props){
       {instruction:"You want 3 apples. Say three",keyword:"hiru",hint:"Hiru: three. Hirugarrena is third, hiruko is a trio"},
       {instruction:"They cost 5 euros each. Say five",keyword:"bost",hint:"Bost: five. Bosgarrena is fifth"},
       {instruction:"You pick up 6 tomatoes. Say six",keyword:"sei",hint:"Sei: six, and it sounds like the English say"},
-      {instruction:"The vendor asks: how much do you want? Say 'how much'",keyword:"zenbat",hint:"Zenbat: how many or how much. Zenbat da? is how much does it cost?"},
+      {instruction:"The vendor asks how much you want. Say 'how much'",keyword:"zenbat",hint:"Zenbat: how many or how much. Zenbat da? is how much does it cost?"},
       {instruction:"You pay 20 euros. Say twenty",keyword:"hogei",hint:"Hogei: twenty, the base Basque counts on. The even tens are multiples of it: berrogei 40, hirurogei 60, laurogei 80"},
     ]},
     {key:"autobus_geltokian",name:"Autobus Geltokian",emoji:"🚌",desc:"At the bus station",color:"#7C3AED",dark:"#4C1D95",bg:"#F5F3FF",stages:[
@@ -5517,8 +5545,8 @@ function OrduegiScreen(props){
     {key:"futbol_partida",name:"Futbol Partida",emoji:"⚽",desc:"Watching a football match",color:"#991B1B",dark:"#7F1D1D",bg:"#FFF1F2",stages:[
       {instruction:"Kick-off is at 6pm. Say six",keyword:"sei",hint:"Sei: six, and it sounds like the English say"},
       {instruction:"Athletic Bilbao scores first. Say 'first'",keyword:"lehena",hint:"Lehena: first. After that the ordinals take -garren: bigarrena, hirugarrena"},
-      {instruction:"Half-time: it's 2-0. Say two",keyword:"bi",hint:"Bi: two, and also both. Bietan means in both"},
-      {instruction:"Final whistle: 3 goals scored. Say three",keyword:"hiru",hint:"Hiru: three. Hirugarrena is third, hiruko is a trio"},
+      {instruction:"It's 2-0 at half-time. Say two",keyword:"bi",hint:"Bi: two, and also both. Bietan means in both"},
+      {instruction:"The final whistle goes with 3 goals scored. Say three",keyword:"hiru",hint:"Hiru: three. Hirugarrena is third, hiruko is a trio"},
       {instruction:"1,000 fans are celebrating. Say one thousand",keyword:"mila",hint:"Mila: one thousand. Mila esker, a thousand thanks, is how you say thanks very much"},
     ]},
     {key:"bankuan",name:"Bankuan",emoji:"🏦",desc:"At the bank",color:"#1E40AF",dark:"#1E3A8A",bg:"#EFF6FF",stages:[
@@ -5526,13 +5554,13 @@ function OrduegiScreen(props){
       {instruction:"You move half of it into savings. Say half",keyword:"erdia",hint:"Erdia: half. Ordu erdia is half an hour, and erdiak is half past"},
       {instruction:"You withdraw 40 euros. Say forty",keyword:"berrogei",hint:"Berrogei: forty, two twenties. French counts this way too: quatre-vingts"},
       {instruction:"The fee is 50 cents. Say fifty",keyword:"berrogeita_hamar",hint:"Berrogeita hamar: fifty, two twenties and a ten"},
-      {instruction:"Your new balance: 1,000 euros. Say one thousand",keyword:"mila",hint:"Mila: one thousand. Mila esker, a thousand thanks, is how you say thanks very much"},
+      {instruction:"Your new balance is 1,000 euros. Say one thousand",keyword:"mila",hint:"Mila: one thousand. Mila esker, a thousand thanks, is how you say thanks very much"},
     ]},
     {key:"eguraldia",name:"Eguraldia",emoji:"🌡️",desc:"Checking the weather forecast",color:"#0369A1",dark:"#0C4A6E",bg:"#EFF6FF",stages:[
-      {instruction:"Temperature: 12 degrees. Say twelve",keyword:"hamabi",hint:"Hamabi: twelve, hamar (10) + bi (2). Every teen is built that way"},
-      {instruction:"Rain chance: 50%. Say fifty percent",keyword:"ehuneko_berrogeita_hamar",hint:"Ehuneko berrogeita hamar: fifty percent. Ehuneko before any number gives you the rest"},
-      {instruction:"Wind: 30 km/h. Say thirty",keyword:"hogeitahamar",hint:"Hogeita hamar: thirty, hogei (20) + ta (and) + hamar (10)"},
-      {instruction:"UV index: 11. Say eleven",keyword:"hamaika",hint:"Hamaika: eleven. It also means countless: hamaika aldiz, countless times"},
+      {instruction:"The temperature is 12 degrees. Say twelve",keyword:"hamabi",hint:"Hamabi: twelve, hamar (10) + bi (2). Every teen is built that way"},
+      {instruction:"There is a 50% chance of rain. Say fifty percent",keyword:"ehuneko_berrogeita_hamar",hint:"Ehuneko berrogeita hamar: fifty percent. Ehuneko before any number gives you the rest"},
+      {instruction:"The wind is at 30 km/h. Say thirty",keyword:"hogeitahamar",hint:"Hogeita hamar: thirty, hogei (20) + ta (and) + hamar (10)"},
+      {instruction:"The UV index is 11. Say eleven",keyword:"hamaika",hint:"Hamaika: eleven. It also means countless: hamaika aldiz, countless times"},
       {instruction:"Rain for half the day. Say half",keyword:"erdia",hint:"Erdia: half. Ordu erdia is half an hour, and erdiak is half past"},
     ]},
     {key:"telefonoz",name:"Telefonoz",emoji:"📱",desc:"On the phone",color:"#0891B2",dark:"#155E75",bg:"#ECFEFF",stages:[
@@ -5660,7 +5688,14 @@ function OrduegiScreen(props){
   var _done=useState(false);var done=_done[0];var setDone=_done[1];
   var _timerSecs=useState(8);var timerSecs=_timerSecs[0];var setTimerSecs=_timerSecs[1];
   var _streak=useState(0);var streak=_streak[0];var setStreak=_streak[1];
-  var _best=useState(0);var best=_best[0];var setBest=_best[1];
+  // A best per scenario. Each one tops out at a few points, so one record across
+  // all of them stopped moving after the first perfect game. Stored by key.
+  var _bests=useState({});var bests=_bests[0];var setBests=_bests[1];
+  var bestsRef=React.useRef({}),prevBestRef=React.useRef(0),scenKeyRef=React.useRef(null);
+  // Set when a step is answered or its time runs out, cleared when the next
+  // countdown starts. pick() used to check only the timer's state, which a
+  // tap could beat in the moment between the timeout and the next render.
+  var lockRef=React.useRef(false);
   var _completed=useState([]);var completed=_completed[0];var setCompleted=_completed[1];
   var _showHint=useState(false);var showHint=_showHint[0];var setShowHint=_showHint[1];
   var _flash=useState(null);var flash=_flash[0];var setFlash=_flash[1];
@@ -5762,7 +5797,13 @@ function OrduegiScreen(props){
   }
 
   React.useEffect(function(){
-    try{STORE.get('ordutegi_best').then(function(r){if(r&&r.value)setBest(parseInt(r.value)||0);}).catch(function(){});}catch(e){}
+    try{STORE.get('ordutegi_bests').then(function(r){
+      if(!r||!r.value)return;var d;try{d=JSON.parse(r.value);}catch(e){return;}
+      if(!d||typeof d!=="object")return;
+      var nb=Object.assign({},bestsRef.current);
+      SCENARIOS.forEach(function(x){var v=parseInt(d[x.key])||0;if(v>(nb[x.key]||0))nb[x.key]=v;});
+      bestsRef.current=nb;setBests(nb);
+    }).catch(function(){});}catch(e){}
     // Which units are finished is part of the progress this screen shows,
     // so it has to outlive the screen. Only the high score used to be saved,
     // and every dot reset the moment you left.
@@ -5817,6 +5858,7 @@ function OrduegiScreen(props){
   function startTimer(){
     clearInterval(timerRef.current);
     secsRef.current=MAX_SECS;
+    lockRef.current=false;
     setTimerSecs(MAX_SECS);setTimerKey(function(k){return k+1;});
     // The countdown runs off a ref. It used to call handleTimeout from inside
     // the setTimerSecs updater, which is not somewhere a state updater may
@@ -5839,6 +5881,7 @@ function OrduegiScreen(props){
   // could sit on one life and time out forever. Verified in the browser
   // before the fix: three consecutive timeouts, still one life, still step 1.
   function handleTimeout(){
+    lockRef.current=true;
     haptic("error");sfx("wrong");
     helpedRef.current=true;
     setStreak(0);setFlash('wrong');
@@ -5856,16 +5899,12 @@ function OrduegiScreen(props){
   }
 
   // The record is written on the way out of a run however the run ended. It
-  // used to be saved only on a completed scenario, and against the stale
-  // `best` of the enclosing render. Reading the stored value back means the
-  // write can only ever raise it.
+  // used to be saved only on a completed scenario. It is kept per scenario.
   function saveBest(){
-    var v=scoreRef.current;
-    setBest(function(b){return Math.max(b,v);});
-    try{STORE.get('ordutegi_best').then(function(r){
-      var prev=r&&r.value?parseInt(r.value)||0:0;
-      if(v>prev)STORE.set('ordutegi_best',String(v)).catch(function(){});
-    }).catch(function(){});}catch(e){}
+    var k=scenKeyRef.current,v=scoreRef.current;
+    if(!k||v<=(bestsRef.current[k]||0))return;
+    var nb=Object.assign({},bestsRef.current);nb[k]=v;bestsRef.current=nb;setBests(nb);
+    try{STORE.set('ordutegi_bests',JSON.stringify(nb)).catch(function(){});}catch(e){}
   }
 
   // Back to the menu. The close button used to clear the scenario and nothing
@@ -5882,6 +5921,7 @@ function OrduegiScreen(props){
 
   function startScenario(idx){
     var s=SCENARIOS[idx];
+    scenKeyRef.current=s.key;prevBestRef.current=bestsRef.current[s.key]||0;
     scoreRef.current=0;helpedRef.current=false;
     clearInterval(timerRef.current);
     runRef.current=runRef.current+1;
@@ -5893,7 +5933,8 @@ function OrduegiScreen(props){
   }
 
   function pick(word){
-    if(sel||timerSecs===0)return;
+    if(sel||timerSecs===0||lockRef.current)return;
+    lockRef.current=true;
     clearInterval(timerRef.current);
     var run=runRef.current;
     var correctWord=findWord(scenario.stages[stage].keyword);
@@ -5972,10 +6013,6 @@ function OrduegiScreen(props){
             <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Ordutegi</p>
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:600}}>{TX("Numbers & time in real life","Números y horas en la vida real")}</p>
           </div>
-          {best>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"5px 11px",border:"1px solid rgba(255,255,255,0.3)",textAlign:"center"}}>
-            <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{best}</p>
-            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:700}}>{TX("BEST","RÉCORD")}</p>
-          </div>}
         </div>
         {/* The rules line stays up whatever the progress. It used to be
             replaced by the progress strip the moment the first scenario was
@@ -6024,7 +6061,7 @@ function OrduegiScreen(props){
               </div>
               <div style={{backgroundColor:isDone?s.bg:"#fff",padding:"8px 16px",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
                 <div style={{display:"flex",alignItems:"center",gap:7}}>
-                  <p style={{margin:0,fontSize:11,color:isDone?s.color:"#8E8E93",fontWeight:isDone?700:500}}>{isDone?TX("✓ Complete. Try again?","✓ Completada. ¿Otra vez?"):s.stages.length+TX(" steps"," pasos")}</p>
+                  <p style={{margin:0,fontSize:11,color:isDone?s.color:"#8E8E93",fontWeight:isDone?700:500}}>{isDone?TX("✓ Complete","✓ Completada")+(bests[s.key]?TX(" · best "," · récord de ")+ptsLabel(bests[s.key]):TX(". Try again?",". ¿Otra vez?")):s.stages.length+TX(" steps"," pasos")+(bests[s.key]?TX(" · best "," · récord de ")+ptsLabel(bests[s.key]):"")}</p>
                   <span style={{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:(CL[scenarioLevel(s)]||CL.A1).color,borderRadius:20,padding:"2px 7px",letterSpacing:0.3,flexShrink:0}}>{scenarioLevel(s)}</span>
                 </div>
                 <span style={{fontSize:15,color:s.color,fontWeight:700}}>{"›"}</span>
@@ -6093,7 +6130,7 @@ function OrduegiScreen(props){
               <div style={{padding:"20px 24px 0",textAlign:"center"}}>
                 <div style={{width:76,height:76,borderRadius:"50%",background:"linear-gradient(135deg,"+DARK+","+COLOR+")",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:38,boxShadow:"0 8px 24px rgba(0,0,0,0.2)"}}>{lives>0?scenario.emoji:"💔"}</div>
                 <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{lives>0?TX("Scenario complete!","¡Situación completada!"):TX("Out of lives!","¡Sin vidas!")}</p>
-                <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>{lives>0?scenario.name+TX(", well done!",", ¡bien hecho!"):TX("Give it another go","Inténtalo otra vez")}</p>
+                <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>{lives>0?scenario.name+TX(", well done!",", ¡bien hecho!"):TX("Give it another go","Inténtalo otra vez")}{scoreRef.current>prevBestRef.current&&scoreRef.current>0&&<span style={{display:"block",marginTop:4,fontWeight:800,color:COLOR}}>{TX("⭐ New best for this scenario","⭐ Nuevo récord en esta situación")}</span>}</p>
                 <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:16}}>
                   {[{v:scoreRef.current,l:TX("Points","Puntos"),c:COLOR},{v:(lives>0?scenario.stages.length:stage)+"/"+scenario.stages.length,l:TX("Steps","Pasos"),c:"#1A1A1A"},{v:completed.length+"/"+SCENARIOS.length,l:TX("Done","Hechas"),c:"#19A85A"}].map(function(s){return(
                     <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 6px"}}>
@@ -6107,7 +6144,7 @@ function OrduegiScreen(props){
                   <button onClick={leaveScenario} style={{flex:1,padding:"14px",borderRadius:16,border:"none",backgroundColor:COLOR,color:"#fff",fontSize:14,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+DARK}}>{TX("Menu","Menú")}</button>
                 </div>
                 {lives>0&&<button onClick={function(){startScenario(nextIdx);}} style={{width:"100%",padding:"13px",borderRadius:16,border:"1.5px solid "+nextScen.color,backgroundColor:nextScen.bg,color:nextScen.color,fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>
-                  {TX("Next: ","Siguiente · ")}{nextScen.emoji} {nextScen.name} →
+                  {TX("Next · ","Siguiente · ")}{nextScen.emoji} {nextScen.name} →
                 </button>}
               </div>
             </div>
@@ -6163,7 +6200,7 @@ function OrduegiScreen(props){
                 {/* Basque word */}
                 <p style={{margin:"6px 0 0",fontSize:anyLong?13:16,fontWeight:900,color:txtC,lineHeight:1.2,letterSpacing:-0.2}}>{word.basque}</p>
                 {/* Held until the answer is in, as in the kitchen and Arbola. */}
-                <p style={{margin:"2px 0 0",fontSize:11,color:subC,fontWeight:600,opacity:showResult?1:0,transition:"opacity 0.25s ease"}}>{word.english}</p>
+                <p aria-hidden={!showResult} style={{margin:"2px 0 0",fontSize:11,color:subC,fontWeight:600,opacity:showResult?1:0,transition:"opacity 0.25s ease"}}>{word.english}</p>
                 {isCorrectOpt&&showResult&&sel&&<p style={{margin:"2px 0 0",fontSize:11,fontWeight:700,color:"#19A85A"}}>✓</p>}
                 {isPicked&&!isCorrectOpt&&showResult&&<p style={{margin:"2px 0 0",fontSize:11,fontWeight:700,color:"#EF4444"}}>✗</p>}
               </button>
@@ -6801,12 +6838,17 @@ function KoloreakScreen(props){
   var _score=useState(0);var score=_score[0];var setScore=_score[1];
   var _total=useState(0);var total=_total[0];var setTotal=_total[1];
   var _streak=useState(0);var streak=_streak[0];var setStreak=_streak[1];
-  var _best=useState(0);var best=_best[0];var setBest=_best[1];
+  // One record for each mode, level, and length. A single record let a
+  // 30-round score stand against every 10-round run, which tops out at 18.
+  var _bests=useState({});var bests=_bests[0];var setBests=_bests[1];
+  var bestsRef=React.useRef({});
+  // Bumped on every start and close, so an answer's timer stands down if its
+  // run is gone.
+  var runRef=React.useRef(0);
   // The record as it stood when the run began. The finish screen has to ask
   // this, not `best`, because `best` has already been raised to this run's
   // score by the time it renders.
   var _pbest=useState(0);var prevBest=_pbest[0];var setPrevBest=_pbest[1];
-  var bestRef=React.useRef(0);
   var _active=useState(false);var active=_active[0];var setActive=_active[1];
   var _won=useState(false);var won=_won[0];var setWon=_won[1];
   var _level=useState("A1");var level=_level[0];var setLevel=_level[1];
@@ -6814,10 +6856,17 @@ function KoloreakScreen(props){
   var _showResult=useState(false);var showResult=_showResult[0];var setShowResult=_showResult[1];
   var scoreRef=React.useRef(0);
   var lastQuestionId=React.useRef(null);
+  function kolKey(){return "koloreak_best_"+mode+"_"+level+"_"+rounds;}
+  var best=bests[kolKey()]||0;
 
   React.useEffect(function(){
-    try{STORE.get('koloreak_best').then(function(r){
-      if(r&&r.value){var n=parseInt(r.value)||0;bestRef.current=n;setBest(n);setPrevBest(n);}
+    try{STORE.list('koloreak_best_').then(function(r){
+      var keys=(r&&r.keys)||[];
+      return Promise.all(keys.map(function(k){return STORE.get(k).catch(function(){return null;});})).then(function(rows){
+        var nb=Object.assign({},bestsRef.current);
+        rows.forEach(function(x,i){var n=x&&x.value?parseInt(x.value)||0:0;if(n>(nb[keys[i]]||0))nb[keys[i]]=n;});
+        bestsRef.current=nb;setBests(nb);
+      });
     }).catch(function(){});}catch(e){}
   },[]);
 
@@ -6849,11 +6898,16 @@ function KoloreakScreen(props){
   function nextQuestion(pool,currentTotal){
     if(currentTotal>=rounds){
       var final=scoreRef.current;
-      var pb=bestRef.current;
+      var k=kolKey(),pb=bestsRef.current[k]||0;
       setPrevBest(pb);
       if(final>pb){
-        bestRef.current=final;setBest(final);
-        try{STORE.set('koloreak_best',String(final)).catch(function(){});}catch(e){}
+        var nb=Object.assign({},bestsRef.current);nb[k]=final;bestsRef.current=nb;setBests(nb);
+        try{STORE.set(k,String(final)).catch(function(){});}catch(e){}
+        // The Games screen shows the highest score in any setting.
+        try{STORE.get('koloreak_best').then(function(r){
+          var o=r&&r.value?parseInt(r.value)||0:0;
+          if(final>o)STORE.set('koloreak_best',String(final)).catch(function(){});
+        }).catch(function(){});}catch(e){}
       }
       setWon(true);setActive(false);return;
     }
@@ -6873,6 +6927,7 @@ function KoloreakScreen(props){
   }
 
   function start(){
+    runRef.current=runRef.current+1;
     scoreRef.current=0;
     lastQuestionId.current=null;
     setScore(0);setTotal(0);setStreak(0);setWon(false);setActive(true);setSel(null);setShowResult(false);
@@ -6882,6 +6937,7 @@ function KoloreakScreen(props){
 
   function pick(word){
     if(sel||showResult||!question)return;
+    var run=runRef.current;
     var isCorrect=word.id===question.id;
     setSel(word.id);setShowResult(true);
     if(isCorrect){
@@ -6894,6 +6950,7 @@ function KoloreakScreen(props){
       setStreak(0);
     }
     setTimeout(function(){
+      if(runRef.current!==run)return;
       var nt=total+1;
       setTotal(nt);
       nextQuestion(getPool(),nt);
@@ -7027,7 +7084,7 @@ function KoloreakScreen(props){
       <div>
       <div data-hdr="1" style={{background:"linear-gradient(135deg,#4C1D95,#7C3AED)",paddingTop:56,paddingLeft:14,paddingRight:14,paddingBottom:14}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:12}}>
-          <button className="hit44" aria-label={TX("Close","Cerrar")} onClick={function(){setActive(false);setWon(false);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>✕</button>
+          <button className="hit44" aria-label={TX("Close","Cerrar")} onClick={function(){runRef.current=runRef.current+1;setActive(false);setWon(false);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>✕</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff"}}>🎨 Koloreak</p>
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)"}}>{isSwatchMode?TX("See color, tap the word","Ves el color, tocas la palabra"):TX("See word, tap the color","Ves la palabra, tocas el color")} · {level}</p>
@@ -7099,7 +7156,7 @@ function KoloreakScreen(props){
                     <div style={{position:"absolute",right:"100%",marginRight:6,top:"50%",transform:"translateY(-50%)",width:12,height:12,borderRadius:"50%",backgroundColor:COLOR_HEX[word.id]||"#8E8E93",border:"1px solid rgba(0,0,0,0.1)",opacity:showResult?1:0,transition:"opacity 0.25s ease"}}/>
                     <p style={{margin:0,fontSize:word.basque.length>12?11:14,fontWeight:900,color:txtC,letterSpacing:-0.2}}>{word.basque}</p>
                   </div>
-                  <p style={{margin:0,fontSize:11,color:showResult?(isCorrectOpt?"#19A85A":isPicked?"#EF4444":"#D1D1D6"):"#8E8E93",fontWeight:600,opacity:showResult?1:0,transition:"opacity 0.25s ease"}}>{word.english}</p>
+                  <p style={{margin:0,fontSize:11,color:showResult?(isCorrectOpt?"#19A85A":isPicked?"#EF4444":"#D1D1D6"):"#8E8E93",fontWeight:600,opacity:showResult?1:0,transition:"opacity 0.25s ease"}} aria-hidden={!showResult}>{word.english}</p>
                 </button>
               );
             })}
@@ -7113,7 +7170,7 @@ function KoloreakScreen(props){
               var border=showResult?(isCorrectOpt?"#19A85A":isPicked?"#EF4444":"transparent"):"transparent";
               var sc=isPicked&&isCorrectOpt?"scale(1.05)":isPicked?"scale(0.95)":isCorrectOpt&&showResult?"scale(1.02)":"scale(1)";
               return(
-                <button key={word.id} onClick={function(){pick(word);}}
+                <button key={word.id} onClick={function(){pick(word);}} aria-label={showResult?word.basque:TX("Color ","Color ")+(wi+1)}
                   style={{borderRadius:20,border:"4px solid "+border,cursor:showResult?"default":"pointer",transition:"all 0.2s cubic-bezier(0.34,1.56,0.64,1)",transform:sc,boxShadow:showResult?"none":"0 4px 16px rgba(0,0,0,0.12)",height:100,backgroundColor:hex,position:"relative",overflow:"hidden",animation:"cardIn 0.2s ease "+(wi*0.05)+"s both"}}>
                   <div style={{position:"absolute",inset:0,boxShadow:"inset 0 0 20px rgba(0,0,0,0.1)"}}/>
                   {showResult&&isCorrectOpt&&(
@@ -7138,6 +7195,35 @@ function KoloreakScreen(props){
 
     </div>
   );
+}
+// A long Basque word in a narrow column breaks at a syllable, with a hyphen,
+// rather than wherever the column runs out ("Ondoreng" over "oa"). A soft
+// hyphen goes before the consonant that opens each syllable, the last one of
+// a cluster, or the last two when they are tx, ts, tz, rr, ll, or a
+// consonant and r or l. Nothing shows unless the word has to break. A part
+// of eight letters or fewer is left whole, so Etxe-ondarea breaks at its own
+// hyphen and not at Etxe-on-darea.
+function syllableBreaks(text){
+  return String(text).split(/([\s-])/).map(function(p){return p.length>8?syllableBreaksIn(p):p;}).join("");
+}
+function syllableBreaksIn(w){
+  var isV=function(c){return /[aeiouáéíóú]/i.test(c);};
+  var out="",i=0;
+  while(i<w.length){
+    out+=w[i];
+    if(isV(w[i])){
+      var j=i+1;
+      while(j<w.length&&/[a-zñç]/i.test(w[j])&&!isV(w[j]))j++;
+      if(j<w.length&&j>i+1&&isV(w[j])){
+        var cl=w.slice(i+1,j);
+        var on=cl.length>=2&&/(tx|ts|tz|rr|ll|[bcdfgkpt][rl])$/i.test(cl)?2:1;
+        out+=cl.slice(0,cl.length-on)+"\u00AD"+cl.slice(cl.length-on);
+        i=j;continue;
+      }
+    }
+    i++;
+  }
+  return out;
 }
 function ArbolaScreen(props){
   var VOCABULARY=_VOCAB;
@@ -7235,7 +7321,7 @@ function ArbolaScreen(props){
       {instruction:"A woman pointing at her brother in the photo",keyword:"neba",hint:"Neba: brother, as a woman says it. A man says anaia"},
       {instruction:"The boy at the front, grinning",keyword:"mutila",hint:"Mutila: boy. Mutil zaharra, literally old boy, means a bachelor"},
       {instruction:"The girl standing next to him",keyword:"neska",hint:"Neska: girl. Neska-mutilak means boys and girls"},
-      {instruction:"Not the baby: the everyday word for a kid",keyword:"umea",hint:"Umea: kid, the everyday word. Haurra is the more neutral one"},
+      {instruction:"Not the baby, the everyday word for a kid",keyword:"umea",hint:"Umea: kid, the everyday word. Haurra is the more neutral one"},
       {instruction:"Someone nobody in the family knows took the picture, just a person",keyword:"pertsona",hint:"Pertsona: person, a loanword from Latin persona"},
     ]},
     {key:"uriarte",name:"Uriarte",emoji:"🏘️",desc:"The street they live on, and the people on it",color:"#CA8A04",dark:"#854D0E",bg:"#FEFCE8",members:[
@@ -7251,7 +7337,7 @@ function ArbolaScreen(props){
       {instruction:"The paperwork that made it official",keyword:"adopzioa",hint:"Adopzioa: adoption. Adoptatu is to adopt"},
       {instruction:"Her grandmother lost her husband years ago",keyword:"alargun",hint:"Alarguna: widow or widower, the same word for both"},
       {instruction:"What ended her parents' marriage",keyword:"dibortzioa",hint:"Dibortzioa: divorce. Dibortziatua is divorced"},
-      {instruction:"Not just parents and children: aunts, uncles and cousins too",keyword:"familia_zabala",hint:"Familia zabala: extended family, familia + zabala (wide)"},
+      {instruction:"Not just parents and children, but aunts, uncles, and cousins too",keyword:"familia_zabala",hint:"Familia zabala: extended family, familia + zabala (wide)"},
     ]},
     {key:"garmendia",name:"Garmendia",emoji:"🏡",desc:"In-laws, heirs, and the house that outlasts them",color:"#4F46E5",dark:"#3730A3",bg:"#EEF2FF",members:[
       {instruction:"The man who married their daughter",keyword:"suhia",hint:"Suhia: son-in-law. Suhi-errainak means sons- and daughters-in-law"},
@@ -7259,7 +7345,7 @@ function ArbolaScreen(props){
       {instruction:"The house itself, handed down with its own name",keyword:"etxea_ondarea",hint:"Oinetxea: family homestead, oin (foot) + etxe (house)"},
       {instruction:"The one who will carry it all on after them",keyword:"ondorengoa",hint:"Ondorengoa: descendant or heir, from ondoren (after)"},
       {instruction:"The ties that bind them all, in one word",keyword:"ahaidetasuna",hint:"Ahaidetasuna: kinship. Ahaide is a relative"},
-      {instruction:"The hospital asks who to call: the closest family",keyword:"senide_hurbilak",hint:"Senide hurbilak: next of kin, senide (relative) + hurbilak (close ones)"},
+      {instruction:"The hospital asks who to call, the closest family",keyword:"senide_hurbilak",hint:"Senide hurbilak: next of kin, senide (relative) + hurbilak (close ones)"},
     ]},
   ];
   gameEs("arbola",FAMILIES,"members");
@@ -7288,7 +7374,7 @@ function ArbolaScreen(props){
     "lehengusina":["iloba","arreba","izeba"],
     "iloba":["haurra","alaba","semea"],
     "gurasoak":["familia","bikotea","senitartea"],
-    "bikotea":["bikotekidea","ezkontidea","gurasoak"],
+    "bikotea":["emaztea","ezkontidea","gurasoak"],
     "bikotekidea":["ezkontidea","senarra","emaztea"],
     "emaztea":["senarra","izeba","ama"],
     "senarra":["emaztea","osaba","aita"],
@@ -7307,7 +7393,8 @@ function ArbolaScreen(props){
     // zabala, senarra and emaztea beside suhia and erraina, bizilaguna and
     // gizona beside adinekoa (the oldest man on the street is a neighbor and
     // a man), and bikotea beside bikotekidea, since its own card reads
-    // "Couple / Partner". The four answers of two words each sit beside at
+    // "Couple / Partner". Nor is bikotekidea beside bikotea, since in Spanish
+    // both cards read Pareja. The four answers of two words each sit beside at
     // least one other of two words, so the shape of the card is not the clue.
     "familia":["gurasoak","laguna","pertsona"],
     "neba":["anaia","ahizpa","semea"],
@@ -7343,7 +7430,10 @@ function ArbolaScreen(props){
   var _lives=useState(3);var lives=_lives[0];var setLives=_lives[1];
   var _done=useState(false);var done=_done[0];var setDone=_done[1];
   var _streak=useState(0);var streak=_streak[0];var setStreak=_streak[1];
-  var _best=useState(0);var best=_best[0];var setBest=_best[1];
+  // A best per family. Each one tops out at a few points, so one record across
+  // all of them stopped moving after the first perfect game. Stored by key.
+  var _bests=useState({});var bests=_bests[0];var setBests=_bests[1];
+  var bestsRef=React.useRef({}),prevBestRef=React.useRef(0),famKeyRef=React.useRef(null);
   var _completed=useState([]);var completed=_completed[0];var setCompleted=_completed[1];
   var _showHint=useState(false);var showHint=_showHint[0];var setShowHint=_showHint[1];
   var _flash=useState(null);var flash=_flash[0];var setFlash=_flash[1];
@@ -7376,7 +7466,13 @@ function ArbolaScreen(props){
   }
 
   React.useEffect(function(){
-    try{STORE.get('arbola_best').then(function(r){if(r&&r.value)setBest(parseInt(r.value)||0);}).catch(function(){});}catch(e){}
+    try{STORE.get('arbola_bests').then(function(r){
+      if(!r||!r.value)return;var d;try{d=JSON.parse(r.value);}catch(e){return;}
+      if(!d||typeof d!=="object")return;
+      var nb=Object.assign({},bestsRef.current);
+      FAMILIES.forEach(function(x){var v=parseInt(d[x.key])||0;if(v>(nb[x.key]||0))nb[x.key]=v;});
+      bestsRef.current=nb;setBests(nb);
+    }).catch(function(){});}catch(e){}
     // Which units are finished is part of the progress this screen shows,
     // so it has to outlive the screen. Only the high score used to be saved,
     // and every dot reset the moment you left.
@@ -7431,6 +7527,7 @@ function ArbolaScreen(props){
 
   function startFamily(idx){
     var f=FAMILIES[idx];
+    famKeyRef.current=f.key;prevBestRef.current=bestsRef.current[f.key]||0;
     scoreRef.current=0;helpedRef.current=false;runRef.current=runRef.current+1;
     setFamily(f);setFamIdx(idx);setStep(0);setSel(null);setDone(false);
     setShowHint(false);setScore(0);setLives(LIVES);setStreak(0);setFlash(null);
@@ -7442,13 +7539,12 @@ function ArbolaScreen(props){
   // written on the way out of a run however it ended. It used to be saved only
   // on a finished portrait, which quietly threw away the better score of a
   // player who banked eight points and then lost the last life.
+  // It is kept per family.
   function saveBest(){
-    var v=scoreRef.current;
-    setBest(function(b){return Math.max(b,v);});
-    try{STORE.get('arbola_best').then(function(r){
-      var prev=r&&r.value?parseInt(r.value)||0:0;
-      if(v>prev)STORE.set('arbola_best',String(v)).catch(function(){});
-    }).catch(function(){});}catch(e){}
+    var k=famKeyRef.current,v=scoreRef.current;
+    if(!k||v<=(bestsRef.current[k]||0))return;
+    var nb=Object.assign({},bestsRef.current);nb[k]=v;bestsRef.current=nb;setBests(nb);
+    try{STORE.set('arbola_bests',JSON.stringify(nb)).catch(function(){});}catch(e){}
   }
 
   function pick(word){
@@ -7548,10 +7644,6 @@ function ArbolaScreen(props){
             <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Arbola Familiarra</p>
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:600}}>{TX("Build your Basque family tree","Construye tu árbol familiar vasco")}</p>
           </div>
-          {best>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"5px 11px",border:"1px solid rgba(255,255,255,0.3)",textAlign:"center"}}>
-            <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff",lineHeight:1}}>{best}</p>
-            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:700}}>{TX("BEST","RÉCORD")}</p>
-          </div>}
         </div>
         {/* The rules line stays up whatever the progress. It used to be
             replaced by the progress strip the moment the first portrait was
@@ -7623,7 +7715,7 @@ function ArbolaScreen(props){
                   </div>
                 </div>
                 <div style={{backgroundColor:isDone?f.bg:"#fff",padding:"8px 16px",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
-                  <p style={{margin:0,fontSize:11,color:isDone?f.color:"#8E8E93",fontWeight:isDone?700:500}}>{isDone?TX("✓ Complete. Try again?","✓ Completa. ¿Otra vez?"):TX("Tap to meet the family","Toca para conocer a la familia")}</p>
+                  <p style={{margin:0,fontSize:11,color:isDone?f.color:"#8E8E93",fontWeight:isDone?700:500}}>{isDone?TX("✓ Complete","✓ Completa")+(bests[f.key]?TX(" · best "," · récord de ")+ptsLabel(bests[f.key]):TX(". Try again?",". ¿Otra vez?")):TX("Tap to meet the family","Toca para conocer a la familia")+(bests[f.key]?TX(" · best "," · récord de ")+ptsLabel(bests[f.key]):"")}</p>
                   <span style={{fontSize:15,color:f.color,fontWeight:700}}>›</span>
                 </div>
               </button>
@@ -7669,11 +7761,11 @@ function ArbolaScreen(props){
             var isCurrent=i===step&&!done;
             var correctW=placed?findWord(m.keyword):null;
             return(
-              <div key={i} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:3}}>
-                <div style={{width:46,height:46,borderRadius:"50%",backgroundColor:placed?"rgba(255,255,255,0.95)":isCurrent?"rgba(255,255,255,0.35)":"rgba(255,255,255,0.12)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:placed?24:isCurrent?20:16,transition:"all 0.4s cubic-bezier(0.34,1.56,0.64,1)",border:isCurrent?"2.5px solid rgba(255,255,255,0.85)":placed?"2px solid rgba(255,255,255,0.6)":"2px solid rgba(255,255,255,0.15)",boxShadow:placed?"0 3px 12px rgba(0,0,0,0.2)":isCurrent?"0 0 0 4px rgba(255,255,255,0.15)":"none",transform:placed?"scale(1.08)":"scale(1)"}}>
+              <div key={i} style={{flex:"1 1 0",minWidth:0,maxWidth:64,display:"flex",flexDirection:"column",alignItems:"center",gap:3}}>
+                <div style={{width:46,height:46,flexShrink:0,borderRadius:"50%",backgroundColor:placed?"rgba(255,255,255,0.95)":isCurrent?"rgba(255,255,255,0.35)":"rgba(255,255,255,0.12)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:placed?24:isCurrent?20:16,transition:"all 0.4s cubic-bezier(0.34,1.56,0.64,1)",border:isCurrent?"2.5px solid rgba(255,255,255,0.85)":placed?"2px solid rgba(255,255,255,0.6)":"2px solid rgba(255,255,255,0.15)",boxShadow:placed?"0 3px 12px rgba(0,0,0,0.2)":isCurrent?"0 0 0 4px rgba(255,255,255,0.15)":"none",transform:placed?"scale(1.08)":"scale(1)"}}>
                   {placed?roleEmoji(m.keyword):isCurrent?"❓":""}
                 </div>
-                {placed&&correctW&&<p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.8)",fontWeight:700,maxWidth:48,textAlign:"center",lineHeight:1.1}}>{correctW.basque}</p>}
+                {placed&&correctW&&<p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.8)",fontWeight:700,maxWidth:"100%",overflowWrap:"anywhere",textAlign:"center",lineHeight:1.1}}>{syllableBreaks(correctW.basque)}</p>}
               </div>
             );
           })}
@@ -7703,7 +7795,7 @@ function ArbolaScreen(props){
                   );}):(<span style={{fontSize:40}}>💔</span>)}
                 </div>
                 <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{lives>0?TX("Portrait complete!","¡Retrato completo!"):TX("Out of lives!","¡Sin vidas!")}</p>
-                <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>{lives>0?"Familia "+family.name+TX(", all together!",", ¡todos juntos!"):TX("Give it another go","Inténtalo otra vez")}</p>
+                <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>{lives>0?"Familia "+family.name+TX(", all together!",", ¡todos juntos!"):TX("Give it another go","Inténtalo otra vez")}{scoreRef.current>prevBestRef.current&&scoreRef.current>0&&<span style={{display:"block",marginTop:4,fontWeight:800,color:COLOR}}>{TX("⭐ New best for this family","⭐ Nuevo récord en esta familia")}</span>}</p>
                 <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:16}}>
                   {[{v:scoreRef.current,l:TX("Points","Puntos"),c:COLOR},{v:(lives>0?family.members.length:step)+"/"+family.members.length,l:TX("Members","Miembros"),c:"#1A1A1A"},{v:completed.length+"/"+FAMILIES.length,l:TX("Families","Familias"),c:"#0D9488"}].map(function(s){return(
                     <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 6px"}}>
@@ -7717,7 +7809,7 @@ function ArbolaScreen(props){
                   <button onClick={function(){runRef.current=runRef.current+1;setFamily(null);setDone(false);}} style={{flex:1,padding:"14px",borderRadius:16,border:"none",backgroundColor:COLOR,color:"#fff",fontSize:14,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+DARK}}>{TX("Menu","Menú")}</button>
                 </div>
                 {lives>0&&<button onClick={function(){startFamily(nextIdx);}} style={{width:"100%",padding:"13px",borderRadius:16,border:"1.5px solid "+nextFam.color,backgroundColor:nextFam.bg,color:nextFam.color,fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>
-                  {TX("Next: ","Siguiente · ")}{nextFam.emoji} {nextFam.name} →
+                  {TX("Next · ","Siguiente · ")}{nextFam.emoji} {nextFam.name} →
                 </button>}
               </div>
             </div>
@@ -7775,7 +7867,7 @@ function ArbolaScreen(props){
                     teach nothing on their own, and the hint is what carries them. */}
                 <span style={{fontSize:30,lineHeight:1}}>{wordEmoji}</span>
                 <p style={{margin:"6px 0 0",fontSize:anyLong?13:15,fontWeight:900,color:txtC,lineHeight:1.2,letterSpacing:-0.2}}>{word.basque}</p>
-                <p style={{margin:"2px 0 0",fontSize:11,color:subC,fontWeight:600,opacity:showResult?1:0,transition:"opacity 0.25s ease"}}>{word.english}</p>
+                <p aria-hidden={!showResult} style={{margin:"2px 0 0",fontSize:11,color:subC,fontWeight:600,opacity:showResult?1:0,transition:"opacity 0.25s ease"}}>{word.english}</p>
                 {isCorrectOpt&&showResult&&word.pronunciation&&<p style={{margin:"2px 0 0",fontSize:11,fontWeight:700,color:"#19A85A",fontStyle:"italic"}}>{word.pronunciation}</p>}
                 {isPicked&&!isCorrectOpt&&showResult&&<span style={{fontSize:14,marginTop:2}}>✗</span>}
               </button>

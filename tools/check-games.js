@@ -18,6 +18,9 @@
  *   - a hint that opens by naming its Basque word opens the same way in Spanish
  *   - the Spanish follows the house rules for copy (no dashes, colons,
  *     semicolons, or " = ")
+ *   - the English descriptions and instructions have no colons either. The
+ *     hints keep theirs, since a hint opens "Word: meaning".
+ *   - GAME_TOTALS, the counts on the Games cards, match the games
  *
  *   node tools/check-games.js        (or: npm run check-games)
  *
@@ -32,6 +35,29 @@ const es = readGamesEs(APP);
 
 const probs = [];
 let items = 0, steps = 0;
+
+// The Games screen shows progress as "Served 12/31". The totals are written
+// out in GAME_TOTALS, so a dish added without them would leave a card that
+// can never reach its own total, or passes it.
+{
+  const fs = require("fs");
+  const m = /var GAME_TOTALS=(\{[^}]*\});/.exec(fs.readFileSync(APP, "utf8"));
+  if (!m) probs.push("GAME_TOTALS: not found in the app");
+  else {
+    const totals = Function("return " + m[1])();
+    for (const g of Object.keys(games)) {
+      if (totals[g] !== games[g].length) probs.push("GAME_TOTALS." + g + " is " + totals[g] + ", but the game has " + games[g].length);
+    }
+  }
+}
+for (const g of Object.keys(games)) {
+  for (const it of games[g]) {
+    if (/:(?!\d)/.test(it.desc || "")) probs.push(g + " " + it.key + " desc (English): has a colon");
+    it.steps.forEach((st, i) => {
+      if (/:(?!\d)/.test(st.instruction)) probs.push(g + " " + it.key + " step " + (i + 1) + " instruction (English): has a colon");
+    });
+  }
+}
 
 if (!es) {
   console.log("check-games: the app has no Spanish games");
