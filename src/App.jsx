@@ -2104,9 +2104,11 @@ async function recordSession(){var today=dayAgo(0),yest=dayAgo(1),ns=streak;try{
   // second session today must not throw it away.
   if(spent){setFreezeUntil(null);STORE.set("streak_freeze","").catch(function(){});}
   var nl=Math.max(ns,d.longest||0);var newTotal=(d.totalSessions||0)+1;await STORE.set("streak_data",JSON.stringify({streak:ns,longest:nl,lastDay:today,totalSessions:newTotal})).catch(function(){});setStreak(ns);setLongest(nl);setTotalSess(newTotal);}catch(e){setStreak(streak+1);}return ns;}
-  function buildMCSession(words){
+  // max: how many questions at most. 20 unless a caller needs every word asked,
+  // as a test to skip ahead does.
+  function buildMCSession(words,max){
     var sid=Math.random().toString(36).slice(2,8);
-    var pool=shuffled(words).slice(0,20);
+    var pool=shuffled(words).slice(0,max||20);
     return pool.map(function(word,i){
       var dist=pickDistractors(VOCABULARY,word);
       var opts=shuffled([word.english].concat(dist.map(function(w2){return w2.english;})));
@@ -2118,9 +2120,9 @@ async function recordSession(){var today=dayAgo(0),yest=dayAgo(1),ns=streak;try{
   // review: words in this quiz that come from earlier lessons. Their question
   // carries a small label, so a learner is not puzzled by a word the lesson
   // did not show.
-  function startCustomQuiz(words,origin,isRetry,review){
+  function startCustomQuiz(words,origin,isRetry,review,max){
     if(!words||!words.length)return;
-    var sess=buildMCSession(words);
+    var sess=buildMCSession(words,max);
     if(!sess.length)return;
     if(review&&review.length){
       var rid={};review.forEach(function(w){rid[w.id]=true;});
@@ -2148,7 +2150,7 @@ async function recordSession(){var today=dayAgo(0),yest=dayAgo(1),ns=streak;try{
     // A skip test passes on enough right answers with every question answered.
     // Stopping early or falling short leaves the path as it was.
     var skipSave=Promise.resolve();
-    if(quizOrigin==="skip"&&skipPending.current){var sp=skipPending.current;skipPending.current=null;var early=res.length<questions.length;var passed=!early&&sc.correct>=sp.need;if(passed)skipSave=markSkipped(sp.ids);setSkipResult({passed:passed,early:early,need:sp.need,chapter:sp.chapter,count:sp.ids.length});}
+    if(quizOrigin==="skip"&&skipPending.current){var sp=skipPending.current;skipPending.current=null;var early=res.length<questions.length;var need=skipNeed(questions.length);var passed=!early&&sc.correct>=need;if(passed)skipSave=markSkipped(sp.ids);setSkipResult({passed:passed,early:early,need:need,chapter:sp.chapter,count:sp.ids.length});}
     // "See score so far" ends a quiz part way. The answers are kept, but one
     // right answer out of one is not a perfect session: it used to get the
     // confetti and a 100% bar in the history, after which no quiz could be a
@@ -2237,8 +2239,8 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
       startCustomQuiz(all,"learn",false,review);
     }} onSkipTest={function(words,lessonIds,chapterN){
       if(!words.length||!lessonIds.length)return;
-      skipPending.current={ids:lessonIds,chapter:chapterN,need:skipNeed(words.length)};
-      startCustomQuiz(words,"skip",false);
+      skipPending.current={ids:lessonIds,chapter:chapterN};
+      startCustomQuiz(words,"skip",false,null,words.length);
     }}/>}
     <StatusBarGuard watch={screen}/>
     {showHeard&&!showOnb&&<HeardSheet onPick={function(key){setShowHeard(false);haptic("success");STORE.set(HEARD_PENDING,key).then(function(){return heardSend(key);}).catch(function(){});setToast("thanks");setTimeout(function(){setToast(null);},2500);}} onSkip={function(){setShowHeard(false);}}/>}
@@ -10628,7 +10630,11 @@ function firstUnfinishedLesson(doneLessons,isPro){
 // Skipping ahead. A locked chapter offers a test on the words of the lessons
 // still left before it, and passing it marks those lessons done, so someone who
 // already knows some Basque is not made to start at lesson one.
-var SKIP_QUESTIONS=15;
+// One question for each lesson skipped, between 15 and 40, so a test that
+// skips a hundred lessons asks more than one that skips four. Passing takes
+// 80% of whatever it asks.
+var SKIP_MIN=15,SKIP_MAX=40;
+function skipQuestionCount(lessons){return Math.min(SKIP_MAX,Math.max(SKIP_MIN,lessons));}
 function skipNeed(n){return Math.ceil(n*0.8);}
 // The lessons a test to reach this one would cover: every lesson before it that
 // this reader can open and has not finished. Pro lessons are left out for a
@@ -10644,7 +10650,7 @@ function skipTestWords(lessons){
   var pools=lessons.map(function(l){return shuffled(l.wordIds.map(wordById).filter(function(w){if(!w||seen[w.id])return false;seen[w.id]=1;return true;}));});
   var live=[];pools.forEach(function(p,i){if(p.length)live.push(i);});
   var total=0;pools.forEach(function(p){total+=p.length;});
-  var n=Math.min(SKIP_QUESTIONS,total),out=[];
+  var n=Math.min(skipQuestionCount(lessons.length),total),out=[];
   for(var k=0;k<n;k++){
     var cand=live.length>=n?live.slice(Math.floor(k*live.length/n),Math.floor((k+1)*live.length/n)):[live[k%live.length]];
     cand=cand.filter(function(i){return pools[i].length>0;});
