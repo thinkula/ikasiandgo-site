@@ -4835,11 +4835,15 @@ function BasqueKitchenScreen(props){
   // Bumped on every start and close. A timer set by an answer checks it and
   // stands down if the dish it belonged to has been closed or replaced.
   var runRef=React.useRef(0);
-  // Set by a wrong answer and cleared when the step changes. A step answered
-  // after a miss scores nothing and restarts the streak, as in Ordutegi and
-  // Arbola. A mistake used to cost only the streak, so a miss on the first
-  // step still ended on 8 points, the same as a perfect dish.
-  var missedRef=React.useRef(false);
+  // Set by a wrong answer or the hint, and cleared when the step changes. A
+  // step answered after either scores nothing and restarts the streak, as in
+  // Ordutegi and Arbola. A mistake used to cost only the streak and a hint
+  // nothing, so a miss on the first step, or a hint on every one, still
+  // ended on 8 points, the same as a perfect dish.
+  var helpedRef=React.useRef(false);
+  // Whether the whole dish has gone without a hint or a miss. Only then does
+  // the finish sheet say "perfection".
+  var cleanRef=React.useRef(true);
   var _dishIdx=useState(0);var dishIdx=_dishIdx[0];var setDishIdx=_dishIdx[1];
   var _showHint=useState(false);var showHint=_showHint[0];var setShowHint=_showHint[1];
   var _completedDishes=useState([]);var completedDishes=_completedDishes[0];var setCompletedDishes=_completedDishes[1];
@@ -4959,7 +4963,7 @@ function BasqueKitchenScreen(props){
 
   function startDish(idx){
     var d=DISHES[idx];
-    runRef.current=runRef.current+1;missedRef.current=false;dishKeyRef.current=d.key;prevBestRef.current=bestsRef.current[d.key]||0;
+    runRef.current=runRef.current+1;helpedRef.current=false;cleanRef.current=true;dishKeyRef.current=d.key;prevBestRef.current=bestsRef.current[d.key]||0;
     scoreRef.current=0;
     setDish(d);setDishIdx(idx);setStage(0);setSel(null);setDone(false);
     setShowHint(false);setScore(0);setLives(LIVES);setStreak(0);setFlash(null);
@@ -4985,9 +4989,9 @@ function BasqueKitchenScreen(props){
     setSel(word.id);
     if(isCorrect){
       haptic("light");sfx("correct");
-      var missed=missedRef.current;
-      var ns=missed?0:streak+1;
-      var pts=missed?0:(ns>=3?2:1);
+      var helped=helpedRef.current;
+      var ns=helped?0:streak+1;
+      var pts=helped?0:(ns>=3?2:1);
       scoreRef.current=scoreRef.current+pts;
       setStreak(ns);
       setScore(scoreRef.current);
@@ -5009,14 +5013,14 @@ function BasqueKitchenScreen(props){
           setDone(true);
         }else if(live){
           setFlash(null);
-          missedRef.current=false;
+          helpedRef.current=false;
           setStage(nextStage);setSel(null);setShowHint(false);
           setOpts(buildOptions(dish,nextStage));
         }
       },750);
     }else{
       haptic("error");sfx("wrong");
-      missedRef.current=true;
+      helpedRef.current=true;cleanRef.current=false;
       setStreak(0);
       setFlash('wrong');
       setTimeout(function(){if(runRef.current===run)setFlash(null);},500);
@@ -5281,7 +5285,7 @@ function BasqueKitchenScreen(props){
             </div>
           </div>
         )}
-        <p style={{margin:"8px 0 0",fontSize:12,color:"rgba(255,255,255,0.6)",fontWeight:500}}>{TX("5 steps per dish · "+LIVES+" lives · a point for each step done without a miss","5 pasos por plato · "+LIVES+" vidas · un punto por cada paso hecho sin fallo")}</p>
+        <p style={{margin:"8px 0 0",fontSize:12,color:"rgba(255,255,255,0.6)",fontWeight:500}}>{TX("5 steps per dish · "+LIVES+" lives · a point for each step done without a hint or a miss","5 pasos por plato · "+LIVES+" vidas · un punto por cada paso hecho sin pista y sin fallo")}</p>
       </div>
 
       <div style={{padding:"14px"}}>
@@ -5425,7 +5429,7 @@ function BasqueKitchenScreen(props){
               <div style={{padding:"20px 24px 0",textAlign:"center"}}>
                 <div style={{width:76,height:76,borderRadius:"50%",background:"linear-gradient(135deg,"+DARK+","+COLOR+")",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:38,boxShadow:"0 8px 24px rgba(0,0,0,0.2)"}}>{lives>0?dish.emoji:"💔"}</div>
                 <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{lives>0?TX("Dish served!","¡Plato servido!"):TX("Dish ruined!","¡Plato arruinado!")}</p>
-                <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>{lives<=0?TX("Out of lives. Give it another go","Sin vidas. Inténtalo otra vez"):lives===LIVES?dish.name+TX(", perfection!",", ¡perfecto!"):dish.name+TX(" is on the table"," ya está en la mesa")}{scoreRef.current>prevBestRef.current&&scoreRef.current>0&&<span style={{display:"block",marginTop:4,fontWeight:800,color:COLOR}}>{TX("⭐ New best for this dish","⭐ Nuevo récord en este plato")}</span>}</p>
+                <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>{lives<=0?TX("Out of lives. Give it another go","Sin vidas. Inténtalo otra vez"):cleanRef.current?dish.name+TX(", perfection!",", ¡perfecto!"):dish.name+TX(" is on the table"," ya está en la mesa")}{scoreRef.current>prevBestRef.current&&scoreRef.current>0&&<span style={{display:"block",marginTop:4,fontWeight:800,color:COLOR}}>{TX("⭐ New best for this dish","⭐ Nuevo récord en este plato")}</span>}</p>
                 <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:16}}>
                   {[{v:scoreRef.current,l:TX("Points","Puntos"),c:COLOR},{v:(lives>0?dish.stages.length:stage)+"/"+dish.stages.length,l:TX("Steps","Pasos"),c:"#1A1A1A"},{v:completedDishes.length+"/"+DISHES.length,l:TX("Dishes","Platos"),c:"#19A85A"}].map(function(s){return(
                     <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 6px"}}>
@@ -5458,7 +5462,7 @@ function BasqueKitchenScreen(props){
               <p style={{margin:0,fontSize:12,color:DARK,fontWeight:700}}>💡 {currentStage&&currentStage.hint}</p>
             </div>
           ):(
-            <button className="hit44" onClick={function(){setShowHint(true);}} style={{background:"none",border:"1.5px solid #E8E8E8",borderRadius:20,padding:"4px 14px",fontSize:11,fontWeight:700,color:"#AEAEB2",cursor:"pointer",fontFamily:"inherit"}}>{TX("💡 Hint","💡 Pista")}</button>
+            <button className="hit44" onClick={function(){helpedRef.current=true;cleanRef.current=false;setShowHint(true);}} style={{background:"none",border:"1.5px solid #E8E8E8",borderRadius:20,padding:"4px 14px",fontSize:11,fontWeight:700,color:"#AEAEB2",cursor:"pointer",fontFamily:"inherit"}}>{TX("💡 Hint · no point for this one","💡 Pista · sin punto esta vez")}</button>
           )}
         </div>
 
