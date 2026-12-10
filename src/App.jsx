@@ -1845,6 +1845,12 @@ function streakAlive(lastDay,frozen){return lastDay===dayAgo(0)||lastDay===dayAg
 function App(){
   useEffect(function(){document.title="Ikasi & Go™";},[]);
   var _s0=useState("home");var screen=_s0[0];var setScreen=_s0[1];
+  // The Pro screen goes back to the screen that opened it, so closing it from
+  // Games lands on Games, not Home. Only a quiz that asked for Pro starts
+  // right after a purchase; cfg alone can be left over from an older quiz.
+  var paywallFrom=useRef("home"),paywallQuiz=useRef(false);
+  function openPaywall(forQuiz){if(screen!=="paywall")paywallFrom.current=screen;paywallQuiz.current=forQuiz===true;setScreen("paywall");}
+  function leavePaywall(){setScreen(paywallFrom.current||"home");}
   // Every screen opens at its top. The page kept its scroll position across
   // screens, so opening the progress screen from low on the home screen showed
   // it part-way down.
@@ -1966,14 +1972,17 @@ function App(){
         try{var tc=await STORE.get("today_count_"+localDay());if(tc&&tc.value)setTodayCount(parseInt(tc.value)||0);}catch(e){}
         loadTodayIds(localDay());
         try{var tr=await STORE.get("trial_until");if(tr&&tr.value){setTrialUsed(true);var td=new Date(tr.value);if(td>new Date())setTrialUntil(td);}}catch(e){}try{var ob=await STORE.get("onboarding_done");if(!ob||!ob.value)setShowOnb(true);}catch(e){setShowOnb(true);}}catch(e){}setStreakLoaded(true);setSrsLoaded(true);
-        // Fetch vocabulary
+        // Fetch vocabulary. "Vocabulary updated!" only shows when a list was
+        // already saved from an earlier launch. On a first launch the live list
+        // differs from the bundled one only by chance, and the toast landed on
+        // top of the onboarding.
         (async function(){
           try{
             var cached=await STORE.get("vocab_cache");
             if(cached&&cached.value){try{var cv=JSON.parse(cached.value);if(cv&&cv.vocabulary){_VOCAB=mergeVocab(cv.vocabulary);_WC=getWC();if(storiesOk(cv.stories))_STORIES=locStories(cv.stories);setVocabVersion(function(v){return v+1;});}}catch(e){}}
             var res=await fetch(VOCAB_URL);
             var fresh=false;
-            if(res.ok){var vj=await res.json();if(vj&&vj.vocabulary&&vj.vocabulary.length>=750){fresh=true;var prevLen=_VOCAB.length;_VOCAB=mergeVocab(vj.vocabulary);_WC=getWC();if(storiesOk(vj.stories))_STORIES=locStories(vj.stories);setVocabVersion(function(v){return v+1;});if(vj.vocabulary.length!==prevLen){setToast("vocabulary_loaded");setTimeout(function(){setToast(null);},2500);}STORE.set("vocab_cache",JSON.stringify(vj)).catch(function(){});}}
+            if(res.ok){var vj=await res.json();if(vj&&vj.vocabulary&&vj.vocabulary.length>=750){fresh=true;var prevLen=_VOCAB.length;_VOCAB=mergeVocab(vj.vocabulary);_WC=getWC();if(storiesOk(vj.stories))_STORIES=locStories(vj.stories);setVocabVersion(function(v){return v+1;});if(cached&&cached.value&&vj.vocabulary.length!==prevLen){setToast("vocabulary_loaded");setTimeout(function(){setToast(null);},2500);}STORE.set("vocab_cache",JSON.stringify(vj)).catch(function(){});}}
             setVocabNet(fresh?"ok":"offline");
           }catch(e){setVocabNet("offline");setToast("offline");setTimeout(function(){setToast(null);},3000);}
         })();
@@ -2054,7 +2063,7 @@ function App(){
     if(!rcReady()){alert(TX("Restore is not available in this build.","La restauración no está disponible en esta versión."));return;}
     try{
       var res=await Purchases.restorePurchases();
-      if(res&&rcHasPro(res.customerInfo)){haptic("success");grantPro(rcProKind(res.customerInfo)||"lifetime");setScreen("home");setToast("restored");setTimeout(function(){setToast(null);},3000);}
+      if(res&&rcHasPro(res.customerInfo)){haptic("success");grantPro(rcProKind(res.customerInfo)||"lifetime");if(screen==="paywall")leavePaywall();else setScreen("home");setToast("restored");setTimeout(function(){setToast(null);},3000);}
       else alert(TX("No previous purchase was found for this Apple ID.","No se ha encontrado ninguna compra anterior con este Apple ID."));
     }catch(e){alert(TX("Restore failed.","No se ha podido restaurar la compra.")+(e&&e.message?" ("+e.message+")":""));}
   }
@@ -2133,7 +2142,7 @@ async function recordSession(){var today=dayAgo(0),yest=dayAgo(1),ns=streak;try{
     setMistakesRound(!!isRetry);
     setCustomQuizWords(words);setQuizOrigin(origin||null);setCfg(null);setQs(sess);setResults([]);setScreen("quiz");
   }
-  function startQuiz(config,missedIds,missedOnly){if(!srsLoaded){setToast("loading");setTimeout(function(){setToast(null);},1500);return;}if(!missedIds)missedIds=[];if(!isProOrTrial&&FREE.indexOf(config.cefr)===-1){setCfg(config);setScreen("paywall");return;}var qs;if(missedOnly&&missedIds.length){var mWords=VOCABULARY.filter(function(w){return missedIds.indexOf(w.id)!==-1;});qs=buildMCSession(mWords);}else{qs=buildSession(VOCABULARY,config.cefr,config.topic,config.cumulative,config.count||20,missedIds,srsData,isProOrTrial);}if(!qs.length)return;beginQuiz();setMistakesRound(!!(missedOnly&&missedIds.length));setQuizOrigin(null);setCustomQuizWords(missedOnly&&missedIds.length?VOCABULARY.filter(function(w){return missedIds.indexOf(w.id)!==-1;}):null);setCfg(config);setQs(qs);setResults([]);setScreen("quiz");}
+  function startQuiz(config,missedIds,missedOnly){if(!srsLoaded){setToast("loading");setTimeout(function(){setToast(null);},1500);return;}if(!missedIds)missedIds=[];if(!isProOrTrial&&FREE.indexOf(config.cefr)===-1){setCfg(config);openPaywall(true);return;}var qs;if(missedOnly&&missedIds.length){var mWords=VOCABULARY.filter(function(w){return missedIds.indexOf(w.id)!==-1;});qs=buildMCSession(mWords);}else{qs=buildSession(VOCABULARY,config.cefr,config.topic,config.cumulative,config.count||20,missedIds,srsData,isProOrTrial);}if(!qs.length)return;beginQuiz();setMistakesRound(!!(missedOnly&&missedIds.length));setQuizOrigin(null);setCustomQuizWords(missedOnly&&missedIds.length?VOCABULARY.filter(function(w){return missedIds.indexOf(w.id)!==-1;}):null);setCfg(config);setQs(qs);setResults([]);setScreen("quiz");}
   // The daily goal is in words, so a word answered right twice in one session
   // is one word. It used to count answers.
   var lessonPending=useRef(null);
@@ -2201,33 +2210,33 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
         </div>
       </div>
     )}
-  {!isBooting&&screen==="home"&&<HomeScreen proPrice={rcPrice} onStart={startQuiz} isPro={isProOrTrial} isTrialActive={isTrialActive} trialUntil={trialUntil} trialEnded={trialUsed&&!isTrialActive&&!isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} streak={streak} longest={longest} streakLoaded={streakLoaded} dailyGoal={dailyGoal} todayCount={todayCount} streakFrozen={streakFrozen} lastOpened={lastOpened} onSetDailyGoal={function(g){setDailyGoal(g);STORE.set("daily_goal",String(g)).catch(function(){});}} onUseStreakFreeze={armStreakFreeze} srsStats={srsStats} srsLoaded={srsLoaded} dueWords={dueWords} onReview={function(){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");}} onBrowse={function(wordId){_BROWSE_KEEP=null;setBrowseWord(typeof wordId==="string"?wordId:null);setScreen("browse");}} onGames={function(){setScreen("games");}} onStories={function(){setScreen("story");}} onProgress={function(){setScreen("progress");}} onLearn={function(){setScreen("learn");}} onUpgrade={function(){setScreen("paywall");}} onReplayIntro={function(){setShowOnb(true);}} onFeedback={function(){setScreen("feedback");}} onMenu={function(){setScreen("menu");}} totalSessions={totalSess} srsData={srsData} vocabVersion={vocabVersion} offline={vocabNet==="offline"}/>}
+  {!isBooting&&screen==="home"&&<HomeScreen proPrice={rcPrice} onStart={startQuiz} isPro={isProOrTrial} isTrialActive={isTrialActive} trialUntil={trialUntil} trialEnded={trialUsed&&!isTrialActive&&!isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} streak={streak} longest={longest} streakLoaded={streakLoaded} dailyGoal={dailyGoal} todayCount={todayCount} streakFrozen={streakFrozen} lastOpened={lastOpened} onSetDailyGoal={function(g){setDailyGoal(g);STORE.set("daily_goal",String(g)).catch(function(){});}} onUseStreakFreeze={armStreakFreeze} srsStats={srsStats} srsLoaded={srsLoaded} dueWords={dueWords} onReview={function(){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");}} onBrowse={function(wordId){_BROWSE_KEEP=null;setBrowseWord(typeof wordId==="string"?wordId:null);setScreen("browse");}} onGames={function(){setScreen("games");}} onStories={function(){setScreen("story");}} onProgress={function(){setScreen("progress");}} onLearn={function(){setScreen("learn");}} onUpgrade={function(){openPaywall();}} onReplayIntro={function(){setShowOnb(true);}} onFeedback={function(){setScreen("feedback");}} onMenu={function(){setScreen("menu");}} totalSessions={totalSess} srsData={srsData} vocabVersion={vocabVersion} offline={vocabNet==="offline"}/>}
     {screen==="quiz"&&<QuizScreen questions={questions} onFinish={finishQuiz} onExit={leaveQuiz} srsData={srsData} quizTopic={cfg?cfg.topic:"all"} quizLevel={cfg?cfg.cefr:null} quizLabel={mistakesRound?TX("Practice mistakes","Practicar errores"):quizOrigin==="skip"&&skipPending.current?TX("Skip to Chapter "+skipPending.current.chapter,"Saltar al capítulo "+skipPending.current.chapter):quizOrigin==="learn"?TX("Lesson practice","Práctica de la lección"):quizOrigin==="review"?TX("Review","Repaso"):cfg?null:TX("Practice","Práctica")} onAutoSave={function(res){updateSRS(res).catch(function(){});}}/>}
-    {screen==="results"&&<ResultsScreen results={results} streak={streak} longest={longest} totalSessions={totalSess} srsStats={srsStats} isPro={isProOrTrial} sessionHistory={sessionHistory} isLesson={quizOrigin==="learn"||quizOrigin==="skip"} lessonDone={lessonJustDone} skip={skipResult} masteredBefore={masteredBefore.current} milestoneSeen={milestoneSeen.current} onMilestone={function(m){milestoneSeen.current=m;STORE.set("milestone_seen",String(m)).catch(function(){});}} memoryChanged={srsChanges.current>0} planned={partialRun} nextLabel={quizOrigin==="browse"?TX("Practice again \u2192","Practicar otra vez \u2192"):quizOrigin==="review"?(dueWords.length?TX("Review "+Math.min(dueWords.length,20)+" more \u2192","Repasar "+Math.min(dueWords.length,20)+" más \u2192"):TX("Done \u2192","Listo \u2192")):null} onRetry={function(ids){if(ids&&ids.length){if(cfg){startQuiz(cfg,ids,true);}else if(customQuizWords&&customQuizWords.length){var filt=customQuizWords.filter(function(w){return ids.indexOf(w.id)!==-1;});if(filt.length)startCustomQuiz(filt,quizOrigin,true);else startCustomQuiz(customQuizWords,quizOrigin);}else if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}else{if(quizOrigin==="review"){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");else{setQuizOrigin(null);setScreen("home");}}else if(cfg)startQuiz(cfg,[]);else if(customBase.current&&customBase.current.length)startCustomQuiz(customBase.current,quizOrigin);else if(customQuizWords&&customQuizWords.length)startCustomQuiz(customQuizWords,quizOrigin);else if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}}} onHome={function(){var toBrowse=quizOrigin==="browse";setQuizOrigin(null);setScreen(toBrowse?"browse":"home");}} homeLabel={quizOrigin==="browse"?TX("Back to words","Volver a las palabras"):null} onBackToLessons={function(){setQuizOrigin(null);setScreen("learn");}} onUpgrade={function(){setScreen("paywall");}} streakFrozen={streakFrozen} onUseStreakFreeze={armStreakFreeze}/>}
+    {screen==="results"&&<ResultsScreen results={results} streak={streak} longest={longest} totalSessions={totalSess} srsStats={srsStats} isPro={isProOrTrial} sessionHistory={sessionHistory} isLesson={quizOrigin==="learn"||quizOrigin==="skip"} lessonDone={lessonJustDone} skip={skipResult} masteredBefore={masteredBefore.current} milestoneSeen={milestoneSeen.current} onMilestone={function(m){milestoneSeen.current=m;STORE.set("milestone_seen",String(m)).catch(function(){});}} memoryChanged={srsChanges.current>0} planned={partialRun} nextLabel={quizOrigin==="browse"?TX("Practice again \u2192","Practicar otra vez \u2192"):quizOrigin==="review"?(dueWords.length?TX("Review "+Math.min(dueWords.length,20)+" more \u2192","Repasar "+Math.min(dueWords.length,20)+" más \u2192"):TX("Done \u2192","Listo \u2192")):null} onRetry={function(ids){if(ids&&ids.length){if(cfg){startQuiz(cfg,ids,true);}else if(customQuizWords&&customQuizWords.length){var filt=customQuizWords.filter(function(w){return ids.indexOf(w.id)!==-1;});if(filt.length)startCustomQuiz(filt,quizOrigin,true);else startCustomQuiz(customQuizWords,quizOrigin);}else if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}else{if(quizOrigin==="review"){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");else{setQuizOrigin(null);setScreen("home");}}else if(cfg)startQuiz(cfg,[]);else if(customBase.current&&customBase.current.length)startCustomQuiz(customBase.current,quizOrigin);else if(customQuizWords&&customQuizWords.length)startCustomQuiz(customQuizWords,quizOrigin);else if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}}} onHome={function(){var toBrowse=quizOrigin==="browse";setQuizOrigin(null);setScreen(toBrowse?"browse":"home");}} homeLabel={quizOrigin==="browse"?TX("Back to words","Volver a las palabras"):null} onBackToLessons={function(){setQuizOrigin(null);setScreen("learn");}} onUpgrade={function(){openPaywall();}} streakFrozen={streakFrozen} onUseStreakFreeze={armStreakFreeze}/>}
     {screen==="paywall"&&<PaywallScreen
     trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays}
     vocabCount={VOCABULARY.length}
     onSubscribe={doRestore}
-    onContinueFree={function(){setScreen("home");}}
+    onContinueFree={leavePaywall}
     price={rcPrice}
     plan={rcPlan}
     freeCount={VOCABULARY.filter(isFreeWord).length}
-    onStart={function(){doPurchase(function(){if(cfg){var qs=buildSession(VOCABULARY,cfg.cefr,cfg.topic,cfg.cumulative,20,[],srsData,true);if(qs.length){beginQuiz();setMistakesRound(false);setQuizOrigin(null);setCustomQuizWords(null);setQs(qs);setResults([]);setScreen("quiz");return;}}setScreen("home");});}}
+    onStart={function(){doPurchase(function(){if(paywallQuiz.current&&cfg){var qs=buildSession(VOCABULARY,cfg.cefr,cfg.topic,cfg.cumulative,20,[],srsData,true);if(qs.length){beginQuiz();setMistakesRound(false);setQuizOrigin(null);setCustomQuizWords(null);setQs(qs);setResults([]);setScreen("quiz");return;}}leavePaywall();});}}
   />}
-    {screen==="games"&&<GamesScreen onBack={function(){setScreen("home");}} onUpgrade={function(){setScreen("paywall");}} onPairs={function(){setScreen("pairs");}} onTap={function(){setScreen("tap");}} onTxoko={function(){setScreen("txoko");}} onOrdutegi={function(){setScreen("ordutegi");}} onKoloreak={function(){setScreen("koloreak");}} onArbola={function(){setScreen("arbola");}} onKalkulua={function(){setScreen("kalkulua");}} isPro={isProOrTrial}/>}
-    {screen==="kalkulua"&&<KalkulagailuaScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){setScreen("paywall");}}/>}
-    {screen==="pairs"&&<PairsScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){setScreen("paywall");}}/>}
-    {screen==="tap"&&<TapScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){setScreen("paywall");}}/>}
-    {screen==="txoko"&&<BasqueKitchenScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){setScreen("paywall");}}/>}
-    {screen==="ordutegi"&&<OrduegiScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){setScreen("paywall");}}/>}
-    {screen==="koloreak"&&<KoloreakScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){setScreen("paywall");}}/>}
-    {screen==="arbola"&&<ArbolaScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){setScreen("paywall");}}/>}
-    {screen==="browse"&&<BrowseScreen isPro={isProOrTrial} srsData={srsData} initialWord={browseWord} onBack={function(){_BROWSE_KEEP=null;setBrowseWord(null);setScreen("home");}} onUpgrade={function(){setScreen("paywall");}} onQuiz={function(words){setBrowseWord(null);startCustomQuiz(words,"browse");}}/>}
-    {screen==="story"&&<StoryScreen isPro={isProOrTrial} onBack={function(){setScreen("home");}} onUpgrade={function(){setScreen("paywall");}}/>}
+    {screen==="games"&&<GamesScreen onBack={function(){setScreen("home");}} onUpgrade={function(){openPaywall();}} onPairs={function(){setScreen("pairs");}} onTap={function(){setScreen("tap");}} onTxoko={function(){setScreen("txoko");}} onOrdutegi={function(){setScreen("ordutegi");}} onKoloreak={function(){setScreen("koloreak");}} onArbola={function(){setScreen("arbola");}} onKalkulua={function(){setScreen("kalkulua");}} isPro={isProOrTrial}/>}
+    {screen==="kalkulua"&&<KalkulagailuaScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="pairs"&&<PairsScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="tap"&&<TapScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="txoko"&&<BasqueKitchenScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="ordutegi"&&<OrduegiScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="koloreak"&&<KoloreakScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="arbola"&&<ArbolaScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="browse"&&<BrowseScreen isPro={isProOrTrial} srsData={srsData} initialWord={browseWord} onBack={function(){_BROWSE_KEEP=null;setBrowseWord(null);setScreen("home");}} onUpgrade={function(){openPaywall();}} onQuiz={function(words){setBrowseWord(null);startCustomQuiz(words,"browse");}}/>}
+    {screen==="story"&&<StoryScreen isPro={isProOrTrial} onBack={function(){setScreen("home");}} onUpgrade={function(){openPaywall();}}/>}
     {screen==="menu"&&<MenuScreen proKind={isPro?proKind:""} onBack={function(){setScreen("home");}} onFeedback={function(){setScreen("feedback");}} onReplayIntro={function(){setScreen("home");setShowOnb(true);}}/>}
     {screen==="feedback"&&<FeedbackScreen onBack={function(){setScreen("menu");}}/>}
     {screen==="progress"&&<ProgressScreen onBack={function(){setScreen("home");}} srsData={srsData} srsStats={srsStats} streak={streak} longest={longest} totalSessions={totalSess} isPro={isProOrTrial} vocabVersion={vocabVersion}/>}
-    {screen==="learn"&&<LearnScreen isPro={isProOrTrial} onUpgrade={function(){setScreen("paywall");}} onBack={function(){setScreen("home");}} onPractice={function(wordIds,lessonId){
+    {screen==="learn"&&<LearnScreen isPro={isProOrTrial} onUpgrade={function(){openPaywall();}} onBack={function(){setScreen("home");}} onPractice={function(wordIds,lessonId){
       var words=wordIds.map(wordById).filter(Boolean);
       // No words to practice means nothing to finish, and a lesson that can
       // never be finished would wall off every lesson after it.
@@ -2244,7 +2253,7 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
     }}/>}
     <StatusBarGuard watch={screen}/>
     {showHeard&&!showOnb&&<HeardSheet onPick={function(key){setShowHeard(false);haptic("success");STORE.set(HEARD_PENDING,key).then(function(){return heardSend(key);}).catch(function(){});setToast("thanks");setTimeout(function(){setToast(null);},2500);}} onSkip={function(){setShowHeard(false);}}/>}
-    {showOnb&&<OnboardingScreen isPro={isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} onDone={function(){STORE.set("onboarding_done","1").catch(function(){});setShowOnb(false);}} onUpgrade={function(){STORE.set("onboarding_done","1").catch(function(){});setShowOnb(false);setScreen("paywall");}}/>}
+    {showOnb&&<OnboardingScreen isPro={isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} onDone={function(){STORE.set("onboarding_done","1").catch(function(){});setShowOnb(false);}} onUpgrade={function(){STORE.set("onboarding_done","1").catch(function(){});setShowOnb(false);openPaywall();}}/>}
   </div>);}
 function HomeScreen(props){
   var VOCABULARY=_VOCAB;
@@ -2255,7 +2264,11 @@ function HomeScreen(props){
   var _s1=useState("all");var topic=_s1[0];var setTopicRaw=_s1[1];
   var _s2=useState(false);var cumul=_s2[0];var setCumulRaw=_s2[1];
   var _s3=useState(null);var modal=_s3[0];var setModal=_s3[1];
-  var _s4=useState(20);var sessionLen=_s4[0];var setSessionLen=_s4[1];
+  var _s4=useState(20);var sessionLen=_s4[0];var setSessionLenRaw=_s4[1];
+  // The quiz length is kept like level and topic, so a 10 or 30 picked in
+  // options is still picked the next time Home opens.
+  function setSessionLen(n){setSessionLenRaw(n);STORE.set("session_len",String(n)).catch(function(){});}
+  useEffect(function(){STORE.get("session_len").then(function(r){var n=r&&r.value?parseInt(r.value,10):0;if(n===10||n===20||n===30)setSessionLenRaw(n);}).catch(function(){});},[]);
   // Both of these are set once and then never touched, so their buttons are
   // folded behind the line that already states the current value. The line
   // is the control; its green word ("options", "adjust") says what it opens.
@@ -4426,7 +4439,7 @@ function TapScreen(props){
                   <button key={word.id} onClick={function(){pick(word);}}
                     style={{padding:"18px 12px",borderRadius:18,border:"1.5px solid "+border,backgroundColor:bg,cursor:showResult?"default":"pointer",fontFamily:"inherit",textAlign:"center",transition:"all 0.18s cubic-bezier(0.34,1.56,0.64,1)",transform:sc,minHeight:72,boxShadow:!showResult?"0 2px 8px rgba(0,0,0,0.06)":isCorrectOpt?"0 0 20px rgba(34,197,94,0.4)":isPicked?"0 0 20px rgba(239,68,68,0.3)":"none"}}>
                     <p style={{margin:0,fontSize:displayText.length>14?11:displayText.length>9?13:16,fontWeight:900,color:textColor,lineHeight:1.3,wordBreak:"break-word"}}>{displayText}</p>
-                    {isCorrectOpt&&showResult&&!isPicked&&<p style={{margin:"4px 0 0",fontSize:11,color:"rgba(255,255,255,0.7)",fontWeight:800}}>{TX("✓ CORRECT","✓ CORRECTA")}</p>}
+                    {isCorrectOpt&&showResult&&!isPicked&&!isTimeout&&<p style={{margin:"4px 0 0",fontSize:11,color:"rgba(255,255,255,0.7)",fontWeight:800}}>{TX("✓ CORRECT","✓ CORRECTA")}</p>}
                     {isTimeout&&isCorrectOpt&&<p style={{margin:"4px 0 0",fontSize:11,color:"rgba(255,255,255,0.7)",fontWeight:800}}>{TX("✓ WAS THIS","✓ ERA ESTA")}</p>}
                   </button>
                 );
@@ -5289,6 +5302,8 @@ function BasqueKitchenScreen(props){
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.7)",fontWeight:600}}>{TX("Cook classic Basque dishes","Cocina platos vascos clásicos")}</p>
           </div>
         </div>
+        {/* Under the title, not under the back button, so the header lines up. */}
+        <p style={{margin:"6px 0 0 44px",fontSize:12,color:"rgba(255,255,255,0.6)",fontWeight:500}}>{TX("5 steps per dish · "+LIVES+" lives · a point for each step done without a hint or a miss","5 pasos por plato · "+LIVES+" vidas · un punto por cada paso hecho sin pista y sin fallo")}</p>
         {/* The rules line stays up whatever the progress. It used to be
             swapped out for the progress strip the moment the first dish was
             served, so the one thing a returning cook might have forgotten was
@@ -5302,7 +5317,6 @@ function BasqueKitchenScreen(props){
             </div>
           </div>
         )}
-        <p style={{margin:"8px 0 0",fontSize:12,color:"rgba(255,255,255,0.6)",fontWeight:500}}>{TX("5 steps per dish · "+LIVES+" lives · a point for each step done without a hint or a miss","5 pasos por plato · "+LIVES+" vidas · un punto por cada paso hecho sin pista y sin fallo")}</p>
       </div>
 
       <div style={{padding:"14px"}}>
@@ -5745,6 +5759,11 @@ function OrduegiScreen(props){
   var helpedRef=React.useRef(false);
   // Counts countdowns started, so the bar's animation restarts with each.
   var _tk=useState(0);var timerKey=_tk[0];var setTimerKey=_tk[1];
+  // True while a step waits for an answer with no clock, after a miss or a
+  // timeout. The retry used to get a fresh eight seconds each time, so a
+  // player who looked away lost all three lives on one step in 24 seconds.
+  // A missed step earns no point anyway, so the clock there only cost lives.
+  var _ut=useState(false);var untimed=_ut[0];var setUntimed=_ut[1];
   var reduceMotion=useMemo(function(){try{return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){return false;}},[]);
   var MAX_SECS=8;
   var LIVES=3;
@@ -5887,7 +5906,7 @@ function OrduegiScreen(props){
   function startTimer(){
     clearInterval(timerRef.current);
     secsRef.current=MAX_SECS;
-    lockRef.current=false;
+    lockRef.current=false;setUntimed(false);
     setTimerSecs(MAX_SECS);setTimerKey(function(k){return k+1;});
     // The countdown runs off a ref. It used to call handleTimeout from inside
     // the setTimerSecs updater, which is not somewhere a state updater may
@@ -5900,7 +5919,15 @@ function OrduegiScreen(props){
     },1000);
   }
 
-  // Time is up: lose a life, show the hint, let them retry the same step.
+  // The retry after a miss or a timeout: same step, hint showing, no clock.
+  function waitForPick(){
+    clearInterval(timerRef.current);
+    secsRef.current=MAX_SECS;lockRef.current=false;
+    setTimerSecs(MAX_SECS);setUntimed(true);
+  }
+
+  // Time is up: lose a life, show the hint, let them retry the same step
+  // without a clock.
   //
   // This used to read `lives` straight from state. Every retry schedules the
   // next startTimer from a setTimeout created in an earlier render, so the
@@ -5923,7 +5950,7 @@ function OrduegiScreen(props){
       sfx("fail");saveBest();
       setTimeout(function(){if(runRef.current===run)setDone(true);},700);
     }else{
-      setTimeout(function(){if(runRef.current!==run)return;setShowHint(true);startTimer();},400);
+      setTimeout(function(){if(runRef.current!==run)return;setShowHint(true);waitForPick();},400);
     }
   }
 
@@ -6010,7 +6037,7 @@ function OrduegiScreen(props){
         sfx("fail");saveBest();
         setTimeout(function(){if(runRef.current===run)setDone(true);},700);
       }else{
-        setTimeout(function(){if(runRef.current!==run)return;setSel(null);setShowHint(true);startTimer();},950);
+        setTimeout(function(){if(runRef.current!==run)return;setSel(null);setShowHint(true);waitForPick();},950);
       }
     }
   }
@@ -6043,6 +6070,8 @@ function OrduegiScreen(props){
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:600}}>{TX("Numbers & time in real life","Números y horas en la vida real")}</p>
           </div>
         </div>
+        {/* Under the title, not under the back button, so the header lines up. */}
+        <p style={{margin:"6px 0 0 44px",fontSize:12,color:"rgba(255,255,255,0.7)",fontWeight:500}}>{TX("5 steps per scenario · "+LIVES+" lives · "+MAX_SECS+" seconds a step. If you miss or run out of time, the step waits for you. A point for each step done without a hint, a miss, or a timeout.","5 pasos por situación · "+LIVES+" vidas · "+MAX_SECS+" segundos por paso. Si fallas o se acaba el tiempo, el paso te espera. Un punto por cada paso hecho sin pista, sin fallo y sin que se acabe el tiempo.")}</p>
         {/* The rules line stays up whatever the progress. It used to be
             replaced by the progress strip the moment the first scenario was
             finished, so the one thing a returning player might have forgotten
@@ -6056,7 +6085,6 @@ function OrduegiScreen(props){
             </div>
           </div>
         )}
-        <p style={{margin:"8px 0 0",fontSize:12,color:"rgba(255,255,255,0.7)",fontWeight:500}}>{TX("5 steps per scenario · "+LIVES+" lives · "+MAX_SECS+" seconds a step. A point for each step done without a hint, a miss, or a timeout.","5 pasos por situación · "+LIVES+" vidas · "+MAX_SECS+" segundos por paso. Un punto por cada paso hecho sin pista, sin fallo y sin que se acabe el tiempo.")}</p>
       </div>
 
       <div style={{padding:"14px"}}>
@@ -6144,7 +6172,9 @@ function OrduegiScreen(props){
           when the time ran out. */}
       <style>{"@keyframes ordDrain{from{width:100%}to{width:0%}}"}</style>
       <div style={{height:5,backgroundColor:"rgba(0,0,0,0.08)"}}>
-        {reduceMotion
+        {untimed
+          ?<div style={{height:"100%",backgroundColor:"#D1D1D6",width:"100%"}}/>
+          :reduceMotion
           ?<div style={{height:"100%",backgroundColor:timerColor,width:timerPct+"%",borderRadius:"0 3px 3px 0"}}/>
           :<div key={"bar-"+timerKey} style={{height:"100%",backgroundColor:timerColor,width:"100%",animation:"ordDrain "+MAX_SECS+"s linear forwards",animationPlayState:(sel||done)?"paused":"running",transition:"background-color 0.3s",borderRadius:"0 3px 3px 0",boxShadow:timerSecs<=3?"0 0 8px "+timerColor+"88":"none"}}/>}
       </div>
@@ -7037,7 +7067,8 @@ function KoloreakScreen(props){
               <p style={{margin:"2px 0 0",fontSize:11,color:"#8E8E93"}}>{TX("Tap the word","Tocas la palabra")}</p>
             </button>
             <button onClick={function(){setMode("word_to_swatch");}} style={{flex:1,padding:"14px 8px",border:"none",backgroundColor:mode==="word_to_swatch"?"#F5F3FF":"#fff",cursor:"pointer",fontFamily:"inherit",textAlign:"center",transition:"background-color 0.15s"}}>
-              <div style={{display:"flex",gap:3,justifyContent:"center",marginBottom:8}}>
+              {/* As tall as the swatch beside it, so both cards' labels sit on one line. */}
+              <div style={{display:"flex",gap:3,justifyContent:"center",alignItems:"center",height:36,marginBottom:8}}>
                 {["#EF4444","#3B82F6","#22C55E","#EAB308"].map(function(c){return <div key={c} style={{width:9,height:9,borderRadius:"50%",backgroundColor:c}}/>;})}
               </div>
               <p style={{margin:0,fontSize:12,fontWeight:800,color:mode==="word_to_swatch"?"#7C3AED":"#555"}}>{TX("See word","Ves la palabra")}</p>
@@ -7674,6 +7705,8 @@ function ArbolaScreen(props){
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:600}}>{TX("Build your Basque family tree","Construye tu árbol familiar vasco")}</p>
           </div>
         </div>
+        {/* Under the title, not under the back button, so the header lines up. */}
+        <p style={{margin:"6px 0 0 44px",fontSize:12,color:"rgba(255,255,255,0.7)",fontWeight:500}}>{TX("5 or 6 members per family · "+LIVES+" lives · a point for each one placed without a hint or a miss","5 o 6 miembros por familia · "+LIVES+" vidas · un punto por cada uno colocado sin pista y sin fallo")}</p>
         {/* The rules line stays up whatever the progress. It used to be
             replaced by the progress strip the moment the first portrait was
             finished, so the one thing a returning player might have forgotten
@@ -7687,7 +7720,6 @@ function ArbolaScreen(props){
             </div>
           </div>
         )}
-        <p style={{margin:"8px 0 0",fontSize:12,color:"rgba(255,255,255,0.7)",fontWeight:500}}>{TX("5 or 6 members per family · "+LIVES+" lives · a point for each one placed without a hint or a miss","5 o 6 miembros por familia · "+LIVES+" vidas · un punto por cada uno colocado sin pista y sin fallo")}</p>
       </div>
 
       <div style={{padding:"14px"}}>
