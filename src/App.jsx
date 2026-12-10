@@ -1862,10 +1862,13 @@ function App(){
   var srsChanges=useRef(0);
   // What every quiz start resets. The quiz started straight from a purchase
   // skipped all of it and could open labeled as the last quiz was.
-  function beginQuiz(){masteredBefore.current=srsStats.learned;srsChanges.current=0;setLessonJustDone(false);}
+  function beginQuiz(){masteredBefore.current=srsStats.learned;srsChanges.current=0;setLessonJustDone(false);setSkipResult(null);}
   var _sMR=useState(false);var mistakesRound=_sMR[0];var setMistakesRound=_sMR[1];
   var _sPR=useState(null);var partialRun=_sPR[0];var setPartialRun=_sPR[1];
   var _sLJ=useState(false);var lessonJustDone=_sLJ[0];var setLessonJustDone=_sLJ[1];
+  // A test to skip ahead: what it would mark done, and how it went.
+  var _sSK=useState(null);var skipResult=_sSK[0];var setSkipResult=_sSK[1];
+  var skipPending=useRef(null);
   var _s4=useState(false);var isPro=_s4[0];var setIsPro=_s4[1];
   var _s5=useState(false);var showOnb=_s5[0];var setShowOnb=_s5[1];
   var _s5h=useState(false);var showHeard=_s5h[0];var setShowHeard=_s5h[1];
@@ -2132,18 +2135,26 @@ async function recordSession(){var today=dayAgo(0),yest=dayAgo(1),ns=streak;try{
   // The daily goal is in words, so a word answered right twice in one session
   // is one word. It used to count answers.
   var lessonPending=useRef(null);
-  function completeLesson(id){if(!id)return Promise.resolve();return STORE.get("lessons_done").then(function(r){var arr=[];try{if(r&&r.value){var a=JSON.parse(r.value);if(Array.isArray(a))arr=a;}}catch(e){}if(arr.indexOf(id)!==-1)return;arr.push(id);return STORE.set("lessons_done",JSON.stringify(arr));}).catch(function(){});}
+  function readList(r){try{if(r&&r.value){var a=JSON.parse(r.value);if(Array.isArray(a))return a;}}catch(e){}return [];}
+  // Practicing a lesson that was skipped by a test makes it an ordinary done
+  // lesson, so its "Skipped" tag goes.
+  function completeLesson(id){if(!id)return Promise.resolve();return Promise.all([STORE.get("lessons_done"),STORE.get("lessons_skipped")]).then(function(rs){var arr=readList(rs[0]),sk=readList(rs[1]);var w=[];if(arr.indexOf(id)===-1){arr.push(id);w.push(STORE.set("lessons_done",JSON.stringify(arr)));}if(sk.indexOf(id)!==-1){w.push(STORE.set("lessons_skipped",JSON.stringify(sk.filter(function(x){return x!==id;}))));}return Promise.all(w);}).catch(function(){});}
+  function markSkipped(ids){return Promise.all([STORE.get("lessons_done"),STORE.get("lessons_skipped")]).then(function(rs){var arr=readList(rs[0]),sk=readList(rs[1]);ids.forEach(function(id){if(arr.indexOf(id)===-1){arr.push(id);if(sk.indexOf(id)===-1)sk.push(id);}});return Promise.all([STORE.set("lessons_done",JSON.stringify(arr)),STORE.set("lessons_skipped",JSON.stringify(sk))]);}).catch(function(){});}
   function countToday(res){var today3=localDay();var countedSoFar=countDay.current===today3?todayCount:0;countDay.current=today3;if(todayIds.current.day!==today3)todayIds.current={day:today3,ids:{}};var seen=todayIds.current.ids,n=0;for(var i=0;i<res.length;i++){var r=res[i],id=r&&r.question&&r.question.word?r.question.word.id:null;if(r&&r.correct&&id&&!seen[id]){seen[id]=1;n++;}}if(!n)return;var newTodayCount=countedSoFar+n;setTodayCount(newTodayCount);STORE.set("today_count_"+today3,String(newTodayCount)).catch(function(){});STORE.set("today_words_"+today3,JSON.stringify(Object.keys(seen))).catch(function(){});}
   // Leaving a quiz early used to keep the answers up to the last multiple of
   // five in word memory, drop the rest, and count none of them toward the day.
-  function leaveQuiz(res){if(res&&res.length){countToday(res);updateSRS(res).catch(function(){});}if(quizOrigin==="learn"){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}
-  async function finishQuiz(res){if(!res||res.length===0){if(quizOrigin==="learn"){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");return;}countToday(res);if(quizOrigin==="learn"&&lessonPending.current&&res.length>=lessonPending.current.n){completeLesson(lessonPending.current.id);lessonPending.current=null;setLessonJustDone(true);}var sc=scoreSession(res);var worthStreak=res.length>=5||res.length>=questions.length;
+  function leaveQuiz(res){skipPending.current=null;if(res&&res.length){countToday(res);updateSRS(res).catch(function(){});}if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}
+  async function finishQuiz(res){if(!res||res.length===0){if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");return;}countToday(res);if(quizOrigin==="learn"&&lessonPending.current&&res.length>=lessonPending.current.n){completeLesson(lessonPending.current.id);lessonPending.current=null;setLessonJustDone(true);}var sc=scoreSession(res);var worthStreak=res.length>=5||res.length>=questions.length;
+    // A skip test passes on enough right answers with every question answered.
+    // Stopping early or falling short leaves the path as it was.
+    var skipSave=Promise.resolve();
+    if(quizOrigin==="skip"&&skipPending.current){var sp=skipPending.current;skipPending.current=null;var early=res.length<questions.length;var passed=!early&&sc.correct>=sp.need;if(passed)skipSave=markSkipped(sp.ids);setSkipResult({passed:passed,early:early,need:sp.need,chapter:sp.chapter,count:sp.ids.length});}
     // "See score so far" ends a quiz part way. The answers are kept, but one
     // right answer out of one is not a perfect session: it used to get the
     // confetti and a 100% bar in the history, after which no quiz could be a
     // personal best.
     var stoppedEarly=res.length<questions.length;setPartialRun(stoppedEarly?questions.length:null);
-    await Promise.all([worthStreak?recordSession():Promise.resolve(),updateSRS(res),stoppedEarly?Promise.resolve():saveSessionHistory(sc.accuracy,cfg?cfg.cefr:"A1",cfg?cfg.topic:"all")]);setResults(res);setScreen("results");if(!stoppedEarly)maybeAskForRating(sc);}
+    await Promise.all([skipSave,worthStreak?recordSession():Promise.resolve(),updateSRS(res),stoppedEarly?Promise.resolve():saveSessionHistory(sc.accuracy,cfg?cfg.cefr:"A1",cfg?cfg.topic:"all")]);setResults(res);setScreen("results");if(!stoppedEarly)maybeAskForRating(sc);}
   var isBooting=!streakLoaded&&screen==="home";
   var isLoadingVocab=!isBooting&&vocabNet==="loading"&&vocabVersion===0&&screen==="home";
 return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backgroundColor:"#F2F2F7",minHeight:"100vh"}}>
@@ -2189,8 +2200,8 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
       </div>
     )}
   {!isBooting&&screen==="home"&&<HomeScreen proPrice={rcPrice} onStart={startQuiz} isPro={isProOrTrial} isTrialActive={isTrialActive} trialUntil={trialUntil} trialEnded={trialUsed&&!isTrialActive&&!isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} streak={streak} longest={longest} streakLoaded={streakLoaded} dailyGoal={dailyGoal} todayCount={todayCount} streakFrozen={streakFrozen} lastOpened={lastOpened} onSetDailyGoal={function(g){setDailyGoal(g);STORE.set("daily_goal",String(g)).catch(function(){});}} onUseStreakFreeze={armStreakFreeze} srsStats={srsStats} srsLoaded={srsLoaded} dueWords={dueWords} onReview={function(){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");}} onBrowse={function(wordId){_BROWSE_KEEP=null;setBrowseWord(typeof wordId==="string"?wordId:null);setScreen("browse");}} onGames={function(){setScreen("games");}} onStories={function(){setScreen("story");}} onProgress={function(){setScreen("progress");}} onLearn={function(){setScreen("learn");}} onUpgrade={function(){setScreen("paywall");}} onReplayIntro={function(){setShowOnb(true);}} onFeedback={function(){setScreen("feedback");}} onMenu={function(){setScreen("menu");}} totalSessions={totalSess} srsData={srsData} vocabVersion={vocabVersion} offline={vocabNet==="offline"}/>}
-    {screen==="quiz"&&<QuizScreen questions={questions} onFinish={finishQuiz} onExit={leaveQuiz} srsData={srsData} quizTopic={cfg?cfg.topic:"all"} quizLevel={cfg?cfg.cefr:null} quizLabel={mistakesRound?TX("Practice mistakes","Practicar errores"):quizOrigin==="learn"?TX("Lesson practice","Práctica de la lección"):quizOrigin==="review"?TX("Review","Repaso"):cfg?null:TX("Practice","Práctica")} onAutoSave={function(res){updateSRS(res).catch(function(){});}}/>}
-    {screen==="results"&&<ResultsScreen results={results} streak={streak} longest={longest} totalSessions={totalSess} srsStats={srsStats} isPro={isProOrTrial} sessionHistory={sessionHistory} isLesson={quizOrigin==="learn"} lessonDone={lessonJustDone} masteredBefore={masteredBefore.current} milestoneSeen={milestoneSeen.current} onMilestone={function(m){milestoneSeen.current=m;STORE.set("milestone_seen",String(m)).catch(function(){});}} memoryChanged={srsChanges.current>0} planned={partialRun} nextLabel={quizOrigin==="browse"?TX("Practice again \u2192","Practicar otra vez \u2192"):quizOrigin==="review"?(dueWords.length?TX("Review "+Math.min(dueWords.length,20)+" more \u2192","Repasar "+Math.min(dueWords.length,20)+" más \u2192"):TX("Done \u2192","Listo \u2192")):null} onRetry={function(ids){if(ids&&ids.length){if(cfg){startQuiz(cfg,ids,true);}else if(customQuizWords&&customQuizWords.length){var filt=customQuizWords.filter(function(w){return ids.indexOf(w.id)!==-1;});if(filt.length)startCustomQuiz(filt,quizOrigin,true);else startCustomQuiz(customQuizWords,quizOrigin);}else if(quizOrigin==="learn"){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}else{if(quizOrigin==="review"){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");else{setQuizOrigin(null);setScreen("home");}}else if(cfg)startQuiz(cfg,[]);else if(customBase.current&&customBase.current.length)startCustomQuiz(customBase.current,quizOrigin);else if(customQuizWords&&customQuizWords.length)startCustomQuiz(customQuizWords,quizOrigin);else if(quizOrigin==="learn"){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}}} onHome={function(){var toBrowse=quizOrigin==="browse";setQuizOrigin(null);setScreen(toBrowse?"browse":"home");}} homeLabel={quizOrigin==="browse"?TX("Back to words","Volver a las palabras"):null} onBackToLessons={function(){setQuizOrigin(null);setScreen("learn");}} onUpgrade={function(){setScreen("paywall");}} streakFrozen={streakFrozen} onUseStreakFreeze={armStreakFreeze}/>}
+    {screen==="quiz"&&<QuizScreen questions={questions} onFinish={finishQuiz} onExit={leaveQuiz} srsData={srsData} quizTopic={cfg?cfg.topic:"all"} quizLevel={cfg?cfg.cefr:null} quizLabel={mistakesRound?TX("Practice mistakes","Practicar errores"):quizOrigin==="skip"&&skipPending.current?TX("Skip to Chapter "+skipPending.current.chapter,"Saltar al capítulo "+skipPending.current.chapter):quizOrigin==="learn"?TX("Lesson practice","Práctica de la lección"):quizOrigin==="review"?TX("Review","Repaso"):cfg?null:TX("Practice","Práctica")} onAutoSave={function(res){updateSRS(res).catch(function(){});}}/>}
+    {screen==="results"&&<ResultsScreen results={results} streak={streak} longest={longest} totalSessions={totalSess} srsStats={srsStats} isPro={isProOrTrial} sessionHistory={sessionHistory} isLesson={quizOrigin==="learn"||quizOrigin==="skip"} lessonDone={lessonJustDone} skip={skipResult} masteredBefore={masteredBefore.current} milestoneSeen={milestoneSeen.current} onMilestone={function(m){milestoneSeen.current=m;STORE.set("milestone_seen",String(m)).catch(function(){});}} memoryChanged={srsChanges.current>0} planned={partialRun} nextLabel={quizOrigin==="browse"?TX("Practice again \u2192","Practicar otra vez \u2192"):quizOrigin==="review"?(dueWords.length?TX("Review "+Math.min(dueWords.length,20)+" more \u2192","Repasar "+Math.min(dueWords.length,20)+" más \u2192"):TX("Done \u2192","Listo \u2192")):null} onRetry={function(ids){if(ids&&ids.length){if(cfg){startQuiz(cfg,ids,true);}else if(customQuizWords&&customQuizWords.length){var filt=customQuizWords.filter(function(w){return ids.indexOf(w.id)!==-1;});if(filt.length)startCustomQuiz(filt,quizOrigin,true);else startCustomQuiz(customQuizWords,quizOrigin);}else if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}else{if(quizOrigin==="review"){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");else{setQuizOrigin(null);setScreen("home");}}else if(cfg)startQuiz(cfg,[]);else if(customBase.current&&customBase.current.length)startCustomQuiz(customBase.current,quizOrigin);else if(customQuizWords&&customQuizWords.length)startCustomQuiz(customQuizWords,quizOrigin);else if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}}} onHome={function(){var toBrowse=quizOrigin==="browse";setQuizOrigin(null);setScreen(toBrowse?"browse":"home");}} homeLabel={quizOrigin==="browse"?TX("Back to words","Volver a las palabras"):null} onBackToLessons={function(){setQuizOrigin(null);setScreen("learn");}} onUpgrade={function(){setScreen("paywall");}} streakFrozen={streakFrozen} onUseStreakFreeze={armStreakFreeze}/>}
     {screen==="paywall"&&<PaywallScreen
     trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays}
     vocabCount={VOCABULARY.length}
@@ -2224,6 +2235,10 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
       var all=words.concat(review);
       lessonPending.current={id:lessonId,n:Math.min(all.length,20)};
       startCustomQuiz(all,"learn",false,review);
+    }} onSkipTest={function(words,lessonIds,chapterN){
+      if(!words.length||!lessonIds.length)return;
+      skipPending.current={ids:lessonIds,chapter:chapterN,need:skipNeed(words.length)};
+      startCustomQuiz(words,"skip",false);
     }}/>}
     <StatusBarGuard watch={screen}/>
     {showHeard&&!showOnb&&<HeardSheet onPick={function(key){setShowHeard(false);haptic("success");STORE.set(HEARD_PENDING,key).then(function(){return heardSend(key);}).catch(function(){});setToast("thanks");setTimeout(function(){setToast(null);},2500);}} onSkip={function(){setShowHeard(false);}}/>}
@@ -2881,7 +2896,7 @@ function MCard(props){var word=props.word,result=props.result;var _s0=useState(f
 function ResultsScreen(props){
   var VOCABULARY=_VOCAB;
   var WC=_WC;
-  var results=props.results,streak=props.streak,longest=props.longest,totalSessions=props.totalSessions,srsStats=props.srsStats,isPro=props.isPro,sessionHistory=props.sessionHistory||[],onRetry=props.onRetry,onHome=props.onHome,onUpgrade=props.onUpgrade,isLesson=props.isLesson,onBackToLessons=props.onBackToLessons;
+  var results=props.results,streak=props.streak,longest=props.longest,totalSessions=props.totalSessions,srsStats=props.srsStats,isPro=props.isPro,sessionHistory=props.sessionHistory||[],onRetry=props.onRetry,onHome=props.onHome,onUpgrade=props.onUpgrade,isLesson=props.isLesson,onBackToLessons=props.onBackToLessons,skip=props.skip||null;
   var _s0=useState("summary");var tab=_s0[0];var setTab=_s0[1];
   var score=scoreSession(results);
   var acc=score.accuracy;
@@ -2922,10 +2937,10 @@ function ResultsScreen(props){
     <div data-hdr="1" style={{background:heroGrad,paddingTop:64,paddingLeft:20,paddingRight:20,paddingBottom:28,display:"flex",flexDirection:"column",alignItems:"center",borderBottomLeftRadius:32,borderBottomRightRadius:32}}>
       {/* Finishing a lesson is the moment worth marking. A plain practice
           session gets the ring alone, as before. */}
-      {isLesson&&props.lessonDone&&<Lauburu size={34} color="rgba(255,255,255,0.92)"/>}
+      {((isLesson&&props.lessonDone)||(skip&&skip.passed))&&<Lauburu size={34} color="rgba(255,255,255,0.92)"/>}
       <Ring acc={acc}/>
-      <h1 style={{margin:"4px 0 3px",fontSize:26,fontWeight:900,color:"#fff",letterSpacing:-0.5,animation:acc===100&&!props.planned?"popIn 0.5s 0.8s ease both":"none"}}>{props.planned?TX("Stopped early","Terminado antes de tiempo"):score.grade.label}</h1>
-      <p style={{margin:"0 0 20px",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}}>{TX(score.correct+" of "+score.total+" correct.",score.correct+" de "+score.total+" correctas.")}{props.planned?TX(" "+score.total+" of "+props.planned+" answered."," "+score.total+" de "+props.planned+" respondidas."):isPersonalBest?TX(" 🌟 Personal best!"," 🌟 ¡Tu mejor resultado!"):""}</p>
+      <h1 style={{margin:"4px 0 3px",fontSize:26,fontWeight:900,color:"#fff",letterSpacing:-0.5,animation:acc===100&&!props.planned?"popIn 0.5s 0.8s ease both":"none"}}>{skip?(skip.passed?TX("Chapter "+skip.chapter+" is open","El capítulo "+skip.chapter+" está abierto"):props.planned?TX("Stopped early","Terminado antes de tiempo"):TX("Not this time","Esta vez no")):props.planned?TX("Stopped early","Terminado antes de tiempo"):score.grade.label}</h1>
+      <p style={{margin:"0 0 20px",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600,textAlign:"center",lineHeight:1.45}}>{TX(score.correct+" of "+score.total+" correct.",score.correct+" de "+score.total+" correctas.")}{skip?(skip.passed?TX(skip.count===1?" 1 more lesson counts as done.":" "+skip.count+" more lessons count as done.",skip.count===1?" 1 lección más cuenta como hecha.":" "+skip.count+" lecciones más cuentan como hechas."):skip.early?TX(" Skipping needs every question answered, so your path stays as it was."," Para saltar hay que responder todas las preguntas, así que tu camino sigue como estaba."):TX(" Skipping needs "+skip.need+", so your path stays as it was."," Para saltar hacen falta "+skip.need+", así que tu camino sigue como estaba.")):props.planned?TX(" "+score.total+" of "+props.planned+" answered."," "+score.total+" de "+props.planned+" respondidas."):isPersonalBest?TX(" 🌟 Personal best!"," 🌟 ¡Tu mejor resultado!"):""}</p>
       <div style={{display:"flex",backgroundColor:"rgba(255,255,255,0.2)",borderRadius:18,overflow:"hidden",width:"100%"}}>
         {[{n:score.correct,l:TX("Correct","Correctas")},{n:score.closeButWrong,l:TX("Almost","Casi")},{n:score.genuinelyWrong,l:TX("Missed","Falladas")}].map(function(item,i){return(
           <div key={item.l} style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",padding:"12px 8px",borderLeft:i>0?"1px solid rgba(255,255,255,0.25)":"none"}}>
@@ -10610,6 +10625,36 @@ function firstUnfinishedLesson(doneLessons,isPro){
   return locked;
 }
 
+// Skipping ahead. A locked chapter offers a test on the words of the lessons
+// still left before it, and passing it marks those lessons done, so someone who
+// already knows some Basque is not made to start at lesson one.
+var SKIP_QUESTIONS=15;
+function skipNeed(n){return Math.ceil(n*0.8);}
+// The lessons a test to reach this one would cover: every lesson before it that
+// this reader can open and has not finished. Pro lessons are left out for a
+// free reader, the same way the path itself steps over them.
+function lessonsToSkip(idx,doneLessons,isPro){
+  return LESSONS.slice(0,idx).filter(function(l){return !(l.pro&&!isPro)&&doneLessons.indexOf(l.id)===-1;});
+}
+// One word from each stretch of the lessons being skipped, so a test that skips
+// thirty lessons reaches across all thirty instead of drawing most of its
+// questions from the longest ones. A word taught by two lessons counts once.
+function skipTestWords(lessons){
+  var seen={};
+  var pools=lessons.map(function(l){return shuffled(l.wordIds.map(wordById).filter(function(w){if(!w||seen[w.id])return false;seen[w.id]=1;return true;}));});
+  var live=[];pools.forEach(function(p,i){if(p.length)live.push(i);});
+  var total=0;pools.forEach(function(p){total+=p.length;});
+  var n=Math.min(SKIP_QUESTIONS,total),out=[];
+  for(var k=0;k<n;k++){
+    var cand=live.length>=n?live.slice(Math.floor(k*live.length/n),Math.floor((k+1)*live.length/n)):[live[k%live.length]];
+    cand=cand.filter(function(i){return pools[i].length>0;});
+    if(!cand.length)cand=live.filter(function(i){return pools[i].length>0;});
+    if(!cand.length)break;
+    out.push(pools[cand[Math.floor(Math.random()*cand.length)]].pop());
+  }
+  return out;
+}
+
 // The tip box, drawn from typed pieces instead of one paragraph. A lesson
 // that has a tip array uses this; one that does not still shows grammar.body.
 // The body stays in the data either way: it is what check-lessons reads and
@@ -10676,12 +10721,17 @@ function TipParts(props){
 }
 function LearnScreen(props){
   var isPro=props.isPro,onUpgrade=props.onUpgrade;
-  var onBack=props.onBack,onPractice=props.onPractice;
+  var onBack=props.onBack,onPractice=props.onPractice,onSkipTest=props.onSkipTest;
   var _sel=useState(null);var selLesson=_sel[0];var setSelLesson=_sel[1];
   var _done=useState([]);var doneLessons=_done[0];var setDoneLessons=_done[1];
+  // Lessons marked done by passing a test to skip ahead, not by practice.
+  var _skd=useState([]);var skippedLessons=_skd[0];var setSkippedLessons=_skd[1];
+  // The test on offer: the chapter, the lessons it would mark done, its words.
+  var _ska=useState(null);var skipAsk=_ska[0];var setSkipAsk=_ska[1];
 
   useEffect(function(){
     try{STORE.get("lessons_done").then(function(r){if(r&&r.value){try{var arr=JSON.parse(r.value);if(Array.isArray(arr))setDoneLessons(withSplitLessons(arr));}catch(e){}}}).catch(function(){});}catch(e){}
+    try{STORE.get("lessons_skipped").then(function(r){if(r&&r.value){try{var arr=JSON.parse(r.value);if(Array.isArray(arr))setSkippedLessons(arr);}catch(e){}}}).catch(function(){});}catch(e){}
   },[]);
 
 
@@ -10746,6 +10796,7 @@ function LearnScreen(props){
     var needsPro=!!lesson.pro&&!isPro;
         var unlocked=isUnlocked(idx);
         var isDone=doneLessons.indexOf(lesson.id)!==-1;
+        var isSkipped=isDone&&skippedLessons.indexOf(lesson.id)!==-1;
         var isNext=!!nextLesson&&nextLesson.id===lesson.id;
         return React.createElement("button",{key:lesson.id,onClick:function(){openLesson(lesson);},disabled:!unlocked&&!needsPro,style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:isNext?"2px solid #0E7A40":"none",borderRadius:18,padding:isNext?"14px":"16px",marginBottom:11,cursor:(unlocked||needsPro)?"pointer":"default",fontFamily:"inherit",boxShadow:isNext?"0 2px 12px rgba(14,122,64,0.18)":"0 1px 4px rgba(0,0,0,0.06)",opacity:(unlocked||needsPro)?1:0.55,position:"relative",overflow:"hidden"}},
           React.createElement("div",{style:{position:"absolute",top:0,left:0,bottom:0,width:4,backgroundColor:isDone?"#19A85A":needsPro?"#F59E0B":unlocked?"#0E7A40":"#C7C7CC"}}),
@@ -10755,6 +10806,7 @@ function LearnScreen(props){
               React.createElement("div",{style:{display:"flex",alignItems:"center",gap:7}},
                 React.createElement("span",{style:{fontSize:11,fontWeight:800,color:"#8E8E93"}},TX("LESSON ","LECCIÓN ")+lesson.num),
                 isDone&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#19A85A"}},"\u2713"),
+                isSkipped&&React.createElement("span",{style:{fontSize:11,fontWeight:800,color:"#8E8E93",letterSpacing:0.3}},TX("SKIPPED","SALTADA")),
                 isNext&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#0E7A40",borderRadius:7,padding:"2px 7px",letterSpacing:0.5}},TX("NEXT","SIGUIENTE"))
               ),
               React.createElement("p",{style:{margin:"1px 0 0",fontSize:17,fontWeight:900,color:(unlocked||needsPro)?"#1A1A1A":"#9A9AA2"}},lesson.title),
@@ -10777,6 +10829,36 @@ function LearnScreen(props){
       ),
       React.createElement("div",{style:{height:4,borderRadius:3,backgroundColor:"#E2E2E8",marginTop:8,overflow:"hidden"}},
         React.createElement("div",{style:{height:"100%",width:pct+"%",background:"linear-gradient(90deg,#0E7A40,#19A85A)",borderRadius:3,transition:"width 0.3s ease"}})
+      ),
+      skipLink(cs)
+    );
+  }
+  // A chapter whose first lesson this reader could open is still locked offers
+  // a test on what lies before it. A chapter of Pro lessons offers nothing to a
+  // free reader, since passing would still leave it shut.
+  function skipLink(cs){
+    if(!onSkipTest)return null;
+    var first=cs.lessons.filter(function(l){return !(l.pro&&!isPro);})[0];
+    if(!first)return null;
+    var idx=LESSONS.indexOf(first);
+    if(isUnlocked(idx))return null;
+    var lessons=lessonsToSkip(idx,doneLessons,isPro);
+    if(!lessons.length)return null;
+    return React.createElement("button",{className:"hit44",onClick:function(){haptic("light");setSkipAsk({chapter:cs.chapter,lessons:lessons,words:skipTestWords(lessons)});},style:{display:"block",background:"none",border:"none",padding:0,marginTop:9,fontSize:13,fontWeight:800,color:"#0E7A40",cursor:"pointer",fontFamily:"inherit",textAlign:"left"}},TX("Skip to this chapter with a test \u203a","Salta a este capítulo con un test \u203a"));
+  }
+  function skipSheet(){
+    if(!skipAsk)return null;
+    var k=skipAsk.lessons.length,q=skipAsk.words.length,need=skipNeed(q),n=skipAsk.chapter.n;
+    var close=function(){setSkipAsk(null);};
+    return React.createElement("div",{role:"dialog","aria-modal":true,"aria-label":TX("Skip to Chapter "+n,"Saltar al capítulo "+n),onClick:function(e){if(e.target===e.currentTarget)close();},style:{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.65)",zIndex:480,display:"flex",alignItems:"flex-end",justifyContent:"center"}},
+      React.createElement("div",{style:{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",padding:"28px 24px calc(28px + env(safe-area-inset-bottom, 0px))",boxShadow:"0 -8px 40px rgba(0,0,0,0.25)"}},
+        React.createElement("p",{style:{margin:"0 0 4px",fontSize:11,fontWeight:900,letterSpacing:1,color:"#0E7A40",textTransform:"uppercase",textAlign:"center"}},TX("Chapter ","Capítulo ")+n),
+        React.createElement("h2",{style:{margin:"0 0 10px",fontSize:22,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.4,lineHeight:1.25,textAlign:"center"}},TX("Skip to "+skipAsk.chapter.name+"?","¿Saltar a "+skipAsk.chapter.name+"?")),
+        React.createElement("p",{style:{margin:"0 0 20px",fontSize:14,color:"#6B6B70",lineHeight:1.55,fontWeight:500,textAlign:"center"}},TX(
+          q+" questions on words from "+(k===1?"the lesson":"the "+k+" lessons")+" you have left before this chapter. Get "+need+" right and "+(k===1?"it counts":"they count")+" as done. If not, your path stays as it was.",
+          q+" preguntas sobre palabras de "+(k===1?"la lección":"las "+k+" lecciones")+" que te quedan antes de este capítulo. Si aciertas "+need+", "+(k===1?"cuenta como hecha":"cuentan como hechas")+". Si no, tu camino sigue como estaba.")),
+        React.createElement("button",{onClick:function(){var a=skipAsk;setSkipAsk(null);sfx("start");haptic("medium");onSkipTest(a.words,a.lessons.map(function(l){return l.id;}),a.chapter.n);},style:{width:"100%",border:"none",borderRadius:18,padding:"16px",fontSize:16,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,#0E7A40,#19A85A)",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 #093D24"}},TX("Start the test \u2192","Empezar el test \u2192")),
+        React.createElement("button",{onClick:close,style:{display:"block",width:"100%",background:"none",border:"none",color:"#6B6B70",fontSize:14,fontWeight:600,cursor:"pointer",fontFamily:"inherit",padding:"12px",marginTop:6}},TX("Not now","Ahora no"))
       )
     );
   }
@@ -10788,13 +10870,14 @@ function LearnScreen(props){
     var newWords=words.filter(function(w){var f=firstLessonFor(w.id);return !f||f.id===lesson.id;});
     var reviewWords=words.filter(function(w){var f=firstLessonFor(w.id);return f&&f.id!==lesson.id;});
     var isDone=doneLessons.indexOf(lesson.id)!==-1;
+    var isSkipped=isDone&&skippedLessons.indexOf(lesson.id)!==-1;
     return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}},
       // Header
       React.createElement("div",{"data-hdr":1,id:"lesson-hdr",style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:22,paddingLeft:18,paddingRight:18}},
         React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:function(){setSelLesson(null);window.scrollTo(0,0);},style:{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:14}},"\u2190"),
         React.createElement("div",{style:{display:"flex",alignItems:"center",gap:8,marginBottom:4}},
           React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"3px 10px",borderRadius:12}},TX("Lesson ","Lección ")+lesson.num),
-          isDone&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"3px 10px",borderRadius:12}},TX("\u2713 Done","\u2713 Hecha"))
+          isDone&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"3px 10px",borderRadius:12}},isSkipped?TX("\u2713 Skipped by test","\u2713 Saltada con un test"):TX("\u2713 Done","\u2713 Hecha"))
         ),
         React.createElement("div",{style:{display:"flex",alignItems:"center",gap:11}},
           React.createElement("span",{style:{fontSize:34}},lesson.emoji),
@@ -10848,7 +10931,7 @@ function LearnScreen(props){
         }));}),
         // Practice button
         React.createElement("button",{onClick:function(){sfx("start");haptic("medium");onPractice(lesson.wordIds,lesson.id);},style:{width:"100%",marginTop:14,border:"none",borderRadius:18,padding:"17px",fontSize:16,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,#0E7A40,#19A85A)",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 #093D24",letterSpacing:-0.2}},TX("Practice these words \u2192","Practicar estas palabras \u2192")),
-        isDone&&React.createElement("p",{style:{margin:"12px 0 0",textAlign:"center",fontSize:12,color:"#8E8E93",fontWeight:600}},TX("You have completed this lesson. Practice again anytime.","Has completado esta lección. Puedes practicarla de nuevo cuando quieras."))
+        isDone&&React.createElement("p",{style:{margin:"12px 0 0",textAlign:"center",fontSize:12,color:"#8E8E93",fontWeight:600}},(isSkipped?TX("You skipped this lesson with a test. Practice it anytime.","Te has saltado esta lección con un test. Puedes practicarla cuando quieras."):TX("You have completed this lesson. Practice again anytime.","Has completado esta lección. Puedes practicarla de nuevo cuando quieras.")))
       )
     );
   }
@@ -10865,7 +10948,7 @@ function LearnScreen(props){
     React.createElement("div",{"data-hdr":1,id:"learn-hdr",style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:24,paddingLeft:18,paddingRight:18}},
       React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
       React.createElement("h1",{style:{margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},"Ikasbidea"),
-      React.createElement("p",{style:{margin:"4px 0 14px",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}},TX("Your step-by-step path into Basque. Start at lesson one.","Tu camino paso a paso hacia el euskera. Empieza por la lección uno.")),
+      React.createElement("p",{style:{margin:"4px 0 14px",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}},TX("Your step-by-step path into Basque. Start at lesson one, or take a test to skip what you already know.","Tu camino paso a paso hacia el euskera. Empieza por la lección uno o haz un test para saltarte lo que ya sabes.")),
       // Overall progress
       React.createElement("div",{style:{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:12,padding:"10px 14px"}},
         React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:6}},
@@ -10905,7 +10988,8 @@ function LearnScreen(props){
           cs.lessons.map(renderLesson)
         );
       })
-    )
+    ),
+    skipSheet()
   );
 }
 
