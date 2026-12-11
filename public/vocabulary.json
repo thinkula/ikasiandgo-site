@@ -13180,6 +13180,22 @@
       }
     },
     {
+      "id": "iraganeko_geroa",
+      "basque": "Iraganeko geroa",
+      "english": "Historical future / What was to come",
+      "spanish": "Futuro del pasado / Lo que estaba por venir",
+      "cefr": "B2",
+      "topic": "time",
+      "pronunciation": "ee-rah-GAH-neh-koh GEH-roh-ah",
+      "notes": "A compositional phrase of iragana, past, plus geroa, future. It is the future as seen from the past, what was to come. It is built from its parts rather than a fixed term.",
+      "notesEs": "Una expresión compuesta de iragana, pasado, más geroa, futuro. Es el futuro visto desde el pasado, lo que estaba por venir. Se forma con sus partes y no es un término fijo.",
+      "example": {
+        "basque": "Iraganeko geroa ezin zuten aurreikusi.",
+        "english": "They could not foresee what was to come.",
+        "spanish": "No podían prever lo que estaba por venir."
+      }
+    },
+    {
       "id": "txakurra",
       "basque": "Txakurra",
       "english": "Dog",
