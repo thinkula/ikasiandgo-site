@@ -3,10 +3,10 @@ import WebKit
 import Capacitor
 
 // The web view tells the page only the languages this app is localized for,
-// English and Spanish, so a phone set to Basque or Galician looks like an
-// English one from inside the page. This hands the page the phone's own list
-// of preferred languages as window.IKASI_DEVICE_LANGS before any of its
-// scripts run, and App.jsx picks Spanish for Basque and Galician from it.
+// English and Spanish, so a phone set to Basque, Galician, or Catalan looks
+// like an English one from inside the page. This hands the page the phone's
+// own list of preferred languages as window.IKASI_DEVICE_LANGS before any of
+// its scripts run, and App.jsx picks Spanish for those three from it.
 // Main.storyboard names this class as its view controller.
 // The script is added here, as the web view is created, and not in
 // webViewConfiguration(for:): Capacitor replaces the configuration's
