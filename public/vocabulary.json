@@ -18,6 +18,38 @@
       }
     },
     {
+      "id": "aupa",
+      "basque": "Aupa",
+      "english": "Hello / Come on",
+      "spanish": "Hola / Ánimo",
+      "cefr": "A1",
+      "topic": "greetings",
+      "pronunciation": "OW-pah",
+      "notes": "Aupa is a casual hello between friends, as in Aupa, zer moduz?, \"Hi, how are you?\" It is also a cheer, as in Aupa neskak!, \"Come on, girls!\" It can also mean hooray.",
+      "notesEs": "Aupa es un hola informal entre amigos, como en Aupa, zer moduz?, \"Hola, ¿qué tal?\". También sirve para animar, como en Aupa neskak!, \"¡Ánimo, chicas!\". También puede expresar alegría, como ¡viva!",
+      "example": {
+        "basque": "Aupa, Jon! Zer moduz?",
+        "english": "Hi, Jon! How are you?",
+        "spanish": "¡Hola, Jon! ¿Qué tal?"
+      }
+    },
+    {
+      "id": "iepa",
+      "basque": "Iepa",
+      "english": "Hey / Hello",
+      "spanish": "Buenas / Hola",
+      "cefr": "A1",
+      "topic": "greetings",
+      "pronunciation": "YEH-pah",
+      "notes": "Iepa is a casual hey or hi. It is common in dialogue but is not in the dictionaries, which list a similar greeting, hepa.",
+      "notesEs": "Iepa es un saludo informal, como ¡ey! o ¡buenas! Es frecuente en los diálogos, pero no está en los diccionarios, que recogen un saludo parecido, hepa.",
+      "example": {
+        "basque": "Iepa, Maite! Egun on.",
+        "english": "Hey, Maite! Good morning.",
+        "spanish": "¡Hola, Maite! Buenos días."
+      }
+    },
+    {
       "id": "agur",
       "basque": "Agur",
       "english": "Goodbye",
