@@ -1994,13 +1994,19 @@ function App(){
         // already saved from an earlier launch. On a first launch the live list
         // differs from the bundled one only by chance, and the toast landed on
         // top of the onboarding.
+        // It compares the downloaded list with the one downloaded last time,
+        // not with the merged list. The merged list also holds the built-in
+        // cards the live file lacks, so a build that adds words ahead of the
+        // live file (1.13 added aupa and iepa) saw a difference on every
+        // launch and showed the toast every time.
         (async function(){
           try{
             var cached=await STORE.get("vocab_cache");
-            if(cached&&cached.value){try{var cv=JSON.parse(cached.value);if(cv&&cv.vocabulary){_VOCAB=mergeVocab(cv.vocabulary);_WC=getWC();if(storiesOk(cv.stories))_STORIES=locStories(cv.stories);setVocabVersion(function(v){return v+1;});}}catch(e){}}
+            var lastLen=null;
+            if(cached&&cached.value){try{var cv=JSON.parse(cached.value);if(cv&&cv.vocabulary){lastLen=cv.vocabulary.length;_VOCAB=mergeVocab(cv.vocabulary);_WC=getWC();if(storiesOk(cv.stories))_STORIES=locStories(cv.stories);setVocabVersion(function(v){return v+1;});}}catch(e){}}
             var res=await fetch(VOCAB_URL);
             var fresh=false;
-            if(res.ok){var vj=await res.json();if(vj&&vj.vocabulary&&vj.vocabulary.length>=750){fresh=true;var prevLen=_VOCAB.length;_VOCAB=mergeVocab(vj.vocabulary);_WC=getWC();if(storiesOk(vj.stories))_STORIES=locStories(vj.stories);setVocabVersion(function(v){return v+1;});if(cached&&cached.value&&vj.vocabulary.length!==prevLen){setToast("vocabulary_loaded");setTimeout(function(){setToast(null);},2500);}STORE.set("vocab_cache",JSON.stringify(vj)).catch(function(){});}}
+            if(res.ok){var vj=await res.json();if(vj&&vj.vocabulary&&vj.vocabulary.length>=750){fresh=true;_VOCAB=mergeVocab(vj.vocabulary);_WC=getWC();if(storiesOk(vj.stories))_STORIES=locStories(vj.stories);setVocabVersion(function(v){return v+1;});if(lastLen!==null&&vj.vocabulary.length!==lastLen){setToast("vocabulary_loaded");setTimeout(function(){setToast(null);},2500);}STORE.set("vocab_cache",JSON.stringify(vj)).catch(function(){});}}
             setVocabNet(fresh?"ok":"offline");
           }catch(e){setVocabNet("offline");setToast("offline");setTimeout(function(){setToast(null);},3000);}
         })();
