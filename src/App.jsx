@@ -2571,9 +2571,6 @@ function HomeScreen(props){
            and at this length it is the product; the quiz is the side door. ── */}
     <div style={{padding:greet?"10px 14px 0":"14px 14px 0"}}>
       <button onClick={onLearn} style={{width:"100%",border:"2px solid #19A85A",borderRadius:16,padding:"16px 18px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",backgroundColor:"#fff",boxShadow:"0 4px 16px rgba(14,122,64,0.12)",position:"relative",overflow:"hidden",display:"flex",alignItems:"center",gap:14}}>
-        {/* A plain pale circle. A lauburu was tried here, but with the icon
-            and the one in the header it made too many on one screen. */}
-        <div style={{position:"absolute",top:-20,right:-20,width:90,height:90,borderRadius:"50%",backgroundColor:"#EDFAF3"}}/>
         <div style={{fontSize:38,flexShrink:0,position:"relative"}}>🎓</div>
         <div style={{flex:1,position:"relative"}}>
           <p style={{margin:0,fontSize:11,fontWeight:800,color:"#0E7A40",letterSpacing:0.2}}>{nextLesson?TX("Ikasbidea · next lesson","Ikasbidea · siguiente lección"):TX("Ikasbidea · your path","Ikasbidea · tu camino")}</p>
