@@ -3262,8 +3262,8 @@
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "es-peh-RAN-tsah",
-      "notes": "Esperantza is hope, from Spanish esperanza. The academy prefers itxaropena, from itxaron, to wait.",
-      "notesEs": "Esperantza es esperanza, del español esperanza. Euskaltzaindia, la Academia de la Lengua Vasca, prefiere itxaropena, de itxaron, esperar.",
+      "notes": "Esperantza is hope, from Spanish esperanza. Itxaropena, from itxaron, to wait, means the same.",
+      "notesEs": "Esperantza es esperanza, del español esperanza. Itxaropena, de itxaron, esperar, significa lo mismo.",
       "example": {
         "basque": "Esperantza dut.",
         "english": "I have hope.",
@@ -12205,18 +12205,18 @@
     },
     {
       "id": "seme_alaba_adoptatu",
-      "basque": "Seme-alaba adoptatua",
-      "english": "Adopted child",
-      "spanish": "Hijo adoptado",
+      "basque": "Seme-alaba adoptatuak",
+      "english": "Adopted children",
+      "spanish": "Hijos adoptados",
       "cefr": "B1",
       "topic": "family",
-      "pronunciation": "SEH-meh ah-LAH-bah ah-dop-TAH-too-ah",
-      "notes": "Seme-alaba adoptatua is an adopted child, seme-alaba, son or daughter, plus adoptatu, adopted. Adopzioa is adoption. Seme-alaba adoptatu bat dugu is \"We have an adopted child.\"",
-      "notesEs": "Seme-alaba adoptatua es un hijo adoptado, de seme-alaba, hijo o hija, más adoptatu, adoptado. Adopzioa es adopción. Seme-alaba adoptatu bat dugu es \"Tenemos un hijo adoptado\".",
+      "pronunciation": "SEH-meh ah-LAH-bah ah-dop-TAH-too-ak",
+      "notes": "Seme-alaba adoptatuak are adopted children. Seme-alabak, sons and daughters, joins seme and alaba, and it is a plural word. For one child, say seme adoptatua or alaba adoptatua. Adopzioa is adoption.",
+      "notesEs": "Seme-alaba adoptatuak son hijos adoptados. Seme-alabak, hijos e hijas, une seme y alaba, y es una palabra plural. Para uno solo se dice seme adoptatua o alaba adoptatua. Adopzioa es adopción.",
       "example": {
-        "basque": "Seme-alaba adoptatu bat dute.",
-        "english": "They have an adopted child.",
-        "spanish": "Tienen un hijo adoptado."
+        "basque": "Bi seme-alaba adoptatu dituzte.",
+        "english": "They have two adopted children.",
+        "spanish": "Tienen dos hijos adoptados."
       }
     },
     {
