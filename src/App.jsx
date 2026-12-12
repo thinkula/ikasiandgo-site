@@ -8113,11 +8113,11 @@ var LESSONS=[
     title:"See You Later",
     titleEu:"Gero arte",
     emoji:"🌇",
-    blurb:"Goodbyes that name the next time, and the rest of the day's greetings.",
-    intro:"You have egun on for the morning and gau on for the evening. Here are arratsalde on for the afternoon and gabon, the everyday way to say gau on. With them come ongi etorri, welcome, two goodbyes that say when you will meet again, and a greeting for someone you have not seen in a long time.",
-    grammar:{title:"Until later, until tomorrow",body:"Gero arte and bihar arte are a time word plus arte, until, so they mean until later and until tomorrow. Through the day the greetings run egun on, arratsalde on, and gau on. Gabon is gau on run together into one word. Ongi etorri, welcome, is ongi, well, plus etorri, to come. Aspaldiko is for someone you have not seen in ages, almost always as Kaixo, aspaldiko!"},
-    wordIds:["aspaldiko","gero_arte","bihar_arte","arratsalde_on","gabon","ongi_etorri"],
-    tip:[["build",[["gero","later"],["arte","until"]],"gero arte","see you later"],["build",[["bihar","tomorrow"],["arte","until"]],"bihar arte","see you tomorrow"],["note","Through the day the greetings run egun on, arratsalde on, and gau on."],["build",[["gau","night"],["on","good"]],"gabon","good evening, good night"],["note","Gabon is gau on run together into one word."],["build",[["ongi","well"],["etorri","to come"]],"ongi etorri","welcome"],["say","Kaixo, aspaldiko!","Hello, long time no see!","Aspaldiko is for someone you have not seen in ages."]],
+    blurb:"Goodbyes that name the next time, the rest of the day's greetings, and two casual hellos.",
+    intro:"You have egun on for the morning and gau on for the evening. Here are arratsalde on for the afternoon and gabon, the everyday way to say gau on. With them come ongi etorri, welcome, two goodbyes that say when you will meet again, a greeting for someone you have not seen in a long time, and two casual hellos, aupa and iepa.",
+    grammar:{title:"Until later, until tomorrow",body:"Gero arte and bihar arte are a time word plus arte, until, so they mean until later and until tomorrow. Through the day the greetings run egun on, arratsalde on, and gau on. Gabon is gau on run together into one word. Ongi etorri, welcome, is ongi, well, plus etorri, to come. Aspaldiko is for someone you have not seen in ages, almost always as Kaixo, aspaldiko! Aupa and iepa are casual hellos, and aupa is also a cheer."},
+    wordIds:["aspaldiko","aupa","iepa","gero_arte","bihar_arte","arratsalde_on","gabon","ongi_etorri"],
+    tip:[["build",[["gero","later"],["arte","until"]],"gero arte","see you later"],["build",[["bihar","tomorrow"],["arte","until"]],"bihar arte","see you tomorrow"],["note","Through the day the greetings run egun on, arratsalde on, and gau on."],["build",[["gau","night"],["on","good"]],"gabon","good evening, good night"],["note","Gabon is gau on run together into one word."],["build",[["ongi","well"],["etorri","to come"]],"ongi etorri","welcome"],["say","Kaixo, aspaldiko!","Hello, long time no see!","Aspaldiko is for someone you have not seen in ages."],["say","Aupa, zer moduz?","Hi, how are you?","Aupa is a casual hello between friends. It is also a cheer, as in Aupa neskak!, \"Come on, girls!\""],["say","Iepa, Maite!","Hey, Maite!","Iepa is another casual hi."]],
   },
   {
     id:"l2_numbers",
@@ -9614,12 +9614,12 @@ var LESSON_ES={
  "tip":[["forms",[["hau","este, cerca de mí"],["hori","ese, cerca de ti"],["hura","aquel, lejos de los dos"]]],["note","Son los mismos tres pasos que hemen, aquí, hor, ahí, y han, allí."],["say","etxe hau","esta casa","La palabra que señala va detrás de su sustantivo."],["say","lagun hauek","estos amigos","También lleva el plural, así que el sustantivo queda sin terminación."],["pair",["edo","el o de todos los días"],["ala","ofrece una elección real en una pregunta"]],["say","Kafea ala tea?","¿Café o té?","Ala espera que elijas uno."],["note","Eta significa y. Baina significa pero."]]
 },
 "l85_seeyou":{
- "h":"43c139cf",
+ "h":"81b3e89a",
  "title":"Hasta luego",
- "blurb":"Despedidas que dicen cuándo os veréis y el resto de los saludos del día.",
- "intro":"Ya tienes egun on para la mañana y gau on para la noche. Ahora llegan arratsalde on para la tarde y gabon, la manera corriente de decir gau on. Con ellos vienen ongi etorri, bienvenido, dos despedidas que dicen cuándo os volveréis a ver y un saludo para alguien a quien no ves desde hace mucho.",
+ "blurb":"Despedidas que dicen cuándo os veréis, el resto de los saludos del día y dos saludos informales.",
+ "intro":"Ya tienes egun on para la mañana y gau on para la noche. Ahora llegan arratsalde on para la tarde y gabon, la manera corriente de decir gau on. Con ellos vienen ongi etorri, bienvenido, dos despedidas que dicen cuándo os volveréis a ver, un saludo para alguien a quien no ves desde hace mucho y dos saludos informales, aupa y iepa.",
  "gtitle":"Hasta luego, hasta mañana",
- "tip":[["build",[["gero","luego"],["arte","hasta"]],"gero arte","hasta luego"],["build",[["bihar","mañana"],["arte","hasta"]],"bihar arte","hasta mañana"],["note","A lo largo del día los saludos son egun on, arratsalde on y gau on."],["build",[["gau","noche"],["on","bueno"]],"gabon","buenas noches"],["note","Gabon es gau on fundido en una sola palabra."],["build",[["ongi","bien"],["etorri","venir"]],"ongi etorri","bienvenido"],["say","Kaixo, aspaldiko!","¡Hola, cuánto tiempo!","Aspaldiko se dice a alguien a quien no ves desde hace siglos."]]
+ "tip":[["build",[["gero","luego"],["arte","hasta"]],"gero arte","hasta luego"],["build",[["bihar","mañana"],["arte","hasta"]],"bihar arte","hasta mañana"],["note","A lo largo del día los saludos son egun on, arratsalde on y gau on."],["build",[["gau","noche"],["on","bueno"]],"gabon","buenas noches"],["note","Gabon es gau on fundido en una sola palabra."],["build",[["ongi","bien"],["etorri","venir"]],"ongi etorri","bienvenido"],["say","Kaixo, aspaldiko!","¡Hola, cuánto tiempo!","Aspaldiko se dice a alguien a quien no ves desde hace siglos."],["say","Aupa, zer moduz?","Hola, ¿qué tal?","Aupa es un hola informal entre amigos. También sirve para animar, como en Aupa neskak!, \"¡Ánimo, chicas!\"."],["say","Iepa, Maite!","¡Hola, Maite!","Iepa es otro saludo informal."]]
 },
 "l2_numbers":{
  "h":"ba251a4a",
