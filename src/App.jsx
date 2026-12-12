@@ -1808,10 +1808,6 @@ function Lauburu(props){
     </svg>
   );
 }
-// Basque linen (linge basque, from the northern Basque Country) is white cloth
-// with bands of colored stripes. LINEN is one band of it in the app's greens,
-// 10px tall, used as a thin edge on the home header and the Pro card.
-var LINEN="linear-gradient(to bottom,#fff 0px,#fff 2px,#0E7A40 2px,#0E7A40 4px,#fff 4px,#fff 5px,#19A85A 5px,#19A85A 6px,#fff 6px,#fff 7px,#0E7A40 7px,#0E7A40 9px,#fff 9px,#fff 10px)";
 // The txapela, the Basque beret, with the short stalk on its crown. The
 // txapela card says a championship is named after the txapela the winner
 // receives, so the home screen puts one beside the count of mastered words.
@@ -2462,7 +2458,7 @@ function HomeScreen(props){
   return(<div style={{maxWidth:"var(--shell)",margin:"0 auto",display:"flex",flexDirection:"column",minHeight:"100vh",backgroundColor:"#F2F2F7"}}>
 
     {/* ── Header ── */}
-    <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:10,flexShrink:0,position:"relative",overflow:"hidden"}}>
+    <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:0,flexShrink:0,position:"relative",overflow:"hidden"}}>
       {/* A faint lauburu on the right of the header, cut off by its bottom
           edge. It sits on the right because the app icon on the left already
           carries one. */}
@@ -2520,8 +2516,6 @@ function HomeScreen(props){
           </button>
         </div>
       </div>
-      {/* A band of Basque linen along the bottom edge, edge to edge. */}
-      <div aria-hidden="true" style={{position:"absolute",left:0,right:0,bottom:0,height:10,background:LINEN}}/>
     </div>
 
     {/* ── Today, opened from the streak pill in the header: the day's count
@@ -2662,9 +2656,7 @@ function HomeScreen(props){
           was the way to Pro, so that is what stays. */}
       {/* Not while the trial-ended card above is showing: one ask per screen. */}
       {!isPro&&!(props.trialEnded&&!trialCardHidden)&&(
-        <div style={{backgroundColor:"#fff",borderRadius:16,padding:"14px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",overflow:"hidden"}}>
-          {/* The same band of Basque linen as the header, along the top. */}
-          <div aria-hidden="true" style={{height:10,margin:"-14px -14px 12px",background:LINEN}}/>
+        <div style={{backgroundColor:"#fff",borderRadius:16,padding:"14px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}}>
           <p style={{margin:"0 0 4px",fontSize:13,fontWeight:800,color:"#1A1A1A"}}>Ikasi Pro</p>
           <p style={{margin:"0 0 10px",fontSize:12,color:"#8E8E93",lineHeight:1.45}}>{TX(proWords+" more words at A2, B1, and B2, "+proLessons+" more lessons, and "+proStories+" more stories.",proWords+" palabras más en A2, B1 y B2, "+proLessons+" lecciones más y "+proStories+" historias más.")}</p>
           <button onClick={onUpgrade} style={{display:"block",width:"100%",backgroundColor:"#FFF8F0",border:"1.5px solid #FED7AA",borderRadius:12,padding:"10px",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
