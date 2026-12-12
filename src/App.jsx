@@ -8523,9 +8523,9 @@ var LESSONS=[
     emoji:"\uD83D\uDCBC",
     blurb:"Seven jobs, and the words for work, the workplace, and the boss.",
     intro:"Seven jobs, with the words for work, the workplace, and the boss. To say what you do, use izan, so medikua naiz is I am a doctor.",
-    grammar:{title:"Saying your job",body:"In medikua naiz the job keeps its -a, where English says a. To work is lan egin, so lantegian lan egiten dut is I work in the factory. The ending -ari names a person by what they do. Sukaldaria, cook, is sukalde, kitchen, plus -ari, and the e at the end of sukalde drops before -ari. Lantegia, a workplace, is lan plus tegi, place."},
+    grammar:{title:"Saying your job",body:"In medikua naiz the job keeps its -a, where English says a. To work is lan egin, so lantegian lan egiten dut is I work in the factory. The ending -ari names a person by what they do. Sukaldaria, cook, is sukalde, kitchen, plus -ari, and the e at the end of sukalde drops before -ari. Lantegia, a workplace such as a workshop or a factory, is lan plus tegi, place."},
     wordIds:["lana","lantegia","nagusia","medikua","erizaina","sukaldaria","abokatu","idazkaria","nekazaria","arkitektoa"],
-    tip:[["say","Medikua naiz.","I am a doctor.","The job keeps its -a, where English says a."],["say","Lantegian lan egiten dut.","I work in the factory.","To work is lan egin."],["note","The ending -ari names a person by what they do."],["build",[["sukalde","kitchen"],["-ari","one who does"]],"sukaldaria","cook"],["note","The e at the end of sukalde drops before -ari."],["build",[["lan","work"],["tegi","place"]],"lantegia","a workplace"]],
+    tip:[["say","Medikua naiz.","I am a doctor.","The job keeps its -a, where English says a."],["say","Lantegian lan egiten dut.","I work in the factory.","To work is lan egin."],["note","The ending -ari names a person by what they do."],["build",[["sukalde","kitchen"],["-ari","one who does"]],"sukaldaria","cook"],["note","The e at the end of sukalde drops before -ari."],["build",[["lan","work"],["tegi","place"]],"lantegia","a workplace, such as a workshop or a factory"]],
   },
   {
     id:"l14_culture",
@@ -8875,7 +8875,7 @@ var LESSONS=[
     intro:"Road, map, and station. Car, truck, and highway. Public transportation, a journey, the traveler, and the word for an entrance or a ticket.",
     grammar:{title:"Bide, the road inside the words",body:"Bidea is the road, and it runs through this lesson. Autobidea, highway, is auto plus bide, though many people say autopista. In writing, the academy recommends autoa for car, the auto in autobidea. Kotxea is the everyday word. Bidaia, a separate word, is a journey, and bidaiaria, a traveler, adds the -ari of sukaldaria. Geltokia, station, comes from gelditu, to stop. It is the stopping place. Sarrera is an entrance and also a ticket, and its opposite is irteera, exit."},
     wordIds:["bidea","mapa","geltokia","kotxea","kamioia","autopista","garraio_publikoa","bidaia","bidaiari","sarrera"],
-    tip:[["note","Bidea is the road, and it runs through this lesson."],["build",[["auto","car"],["bide","road"]],"autobidea","highway"],["note","Many people say autopista."],["note","In writing, the academy recommends autoa for car, the auto in autobidea. Kotxea is the everyday word."],["pair",["bidaia","a journey"],["bidaiaria","a traveler"]],["note","Bidaiaria adds the -ari of sukaldaria."],["note","Geltokia, station, comes from gelditu, to stop. It is the stopping place."],["pair",["sarrera","an entrance, and also a ticket"],["irteera","exit"]]],
+    tip:[["note","Bidea is the road, and it runs through this lesson."],["build",[["auto","car"],["bide","road"]],"autobidea","highway"],["note","Many people say autopista."],["note","In writing, the academy recommends autoa for car, the auto in autobidea. Kotxea is the everyday word."],["pair",["bidaia","a journey"],["bidaiaria","a traveler"]],["note","Bidaia is a separate word, not built on bide."],["note","Bidaiaria adds the -ari of sukaldaria."],["note","Geltokia, station, comes from gelditu, to stop. It is the stopping place."],["pair",["sarrera","an entrance, and also a ticket"],["irteera","exit"]]],
   },
   {
     id:"l43_papers",
@@ -9002,9 +9002,9 @@ var LESSONS=[
     emoji:"\uD83E\uDD47",
     blurb:"First, second, third, and the ending that makes them.",
     intro:"You can count. Putting things in order is a separate job, and Basque does it by adding one ending to numbers you already know. Only the first is a different word.",
-    grammar:{title:"Garren, the ordinal ending",body:"Take a number and add -garren, then the -a, so bi gives bigarrena, hiru gives hirugarrena, and lau gives laugarrena. Bost drops its t, giving bosgarrena. First is the exception. It is lehena, not batgarrena, and lehenengo is another common word for first, as in lehenengo aldiz, the first time. Unlike a describing word, the ordinal goes in front of its noun and hands it the -a, so bosgarren solairua is the fifth floor, and hirugarren aldiz is for the third time."},
+    grammar:{title:"Garren, the ordinal ending",body:"Take a number and add -garren, then the -a, so bi gives bigarrena, hiru gives hirugarrena, and lau gives laugarrena. Bost drops its t, giving bosgarrena. First is the exception. It is lehena, not batgarrena, and lehenengo is another common word for first, as in lehenengo aldiz, for the first time. Unlike a describing word, the ordinal goes in front of its noun and hands it the -a, so bosgarren solairua is the fifth floor, and hirugarren aldiz is for the third time."},
     wordIds:["lehena","bigarrena","hirugarrena","laurgarrena","bosgarrena","seigarrena","zazpigarrena","zortzigarrena","bederatzigarrena","hamargarrena"],
-    tip:[["note","Take a number and add -garren, then the -a."],["forms",[["bi","bigarrena"],["hiru","hirugarrena"],["lau","laugarrena"],["bost","bosgarrena"]]],["note","Bost drops its t."],["warn","First is the exception. It is lehena, not batgarrena."],["say","lehenengo aldiz","the first time","Lehenengo is another common word for first."],["note","Unlike a describing word, the ordinal goes in front of its noun and hands it the -a."],["pair",["bosgarren solairua","the fifth floor"],["hirugarren aldiz","for the third time"]]],
+    tip:[["note","Take a number and add -garren, then the -a."],["forms",[["bi","bigarrena"],["hiru","hirugarrena"],["lau","laugarrena"],["bost","bosgarrena"]]],["note","Bost drops its t."],["warn","First is the exception. It is lehena, not batgarrena."],["say","lehenengo aldiz","for the first time","Lehenengo is another common word for first."],["note","Unlike a describing word, the ordinal goes in front of its noun and hands it the -a."],["pair",["bosgarren solairua","the fifth floor"],["hirugarren aldiz","for the third time"]]],
   },
   {
     id:"l52_farm",
@@ -9062,7 +9062,7 @@ var LESSONS=[
     id:"l56_qualities",
     pro:true,
     num:72,
-    title:"Clean, Warm, and Wide",
+    title:"Clean, Mild, and Wide",
     titleEu:"Nolakoa den",
     emoji:"\uD83E\uDDFC",
     blurb:"Everyday qualities, and two words for measuring how much.",
@@ -9119,9 +9119,9 @@ var LESSONS=[
     emoji:"\uD83C\uDF08",
     blurb:"Silver, brown, gray, and light against dark.",
     intro:"Silver, brown, and gray, with the two words that make any color lighter or darker, argia and iluna.",
-    grammar:{title:"Argi and ilun, light and dark",body:"Put argia or iluna after a color and you have shaded it, so urdin argia is light blue, and urdin iluna is dark blue. The color drops its -a and the shade carries it, as with any describing word. Two colors can also join, so zuri-horia, white-yellow, is cream. Berdexka is greenish, with the -xka that made a fork a little pitchfork. Marroia and grisa both came from Spanish."},
+    grammar:{title:"Argi and ilun, light and dark",body:"Put argia or iluna after a color and you have shaded it, so urdin argia is light blue, and urdin iluna is dark blue. The color drops its -a and the shade carries it, as with any describing word. Two colors can also join, so zuri-horia, white-yellow, is cream. Berdexka is greenish, with the -xka that made a fork out of a pitchfork, a little pitchfork. Marroia and grisa both came from Spanish."},
     wordIds:["zilarra","urdina_iluna","urdin_argia","hori_iluna","berdexka","zuri_horia","marroia","gris","kolore_argia","kolore_iluna"],
-    tip:[["note","Put argia or iluna after a color and you have shaded it."],["pair",["urdin argia","light blue"],["urdin iluna","dark blue"]],["note","The color drops its -a and the shade carries it, as with any describing word."],["say","zuri-horia","cream","Two colors can also join. Zuri-horia is literally white-yellow."],["note","Berdexka is greenish, with the -xka that made a fork a little pitchfork."],["note","Marroia and grisa both came from Spanish."]],
+    tip:[["note","Put argia or iluna after a color and you have shaded it."],["pair",["urdin argia","light blue"],["urdin iluna","dark blue"]],["note","The color drops its -a and the shade carries it, as with any describing word."],["say","zuri-horia","cream","Two colors can also join. Zuri-horia is literally white-yellow."],["note","Berdexka is greenish, with the -xka that made a fork out of a pitchfork, a little pitchfork."],["note","Marroia and grisa both came from Spanish."]],
   },
   {
     id:"l61_town",
@@ -9316,7 +9316,7 @@ var LESSONS=[
     intro:"The first body lessons covered what you can point at. This one goes under the skin, and adds the words you would need at a doctor's.",
     grammar:{title:"Fever, medicine, and the hurts pattern",body:"Sukarra is fever. Sendagaia, medicine, is from sendatu, to heal, like sendagilea, the doctor. Giltzurrunak, kidneys, and tripak, guts, are usually said in the plural. The hurts pattern still works, so tripako mina dut is I have a stomach ache, and giltzadurako mina dut is I have joint pain. Gibela is the liver, and in eastern dialects gibel also means the back of something."},
     wordIds:["maskuria","gibela","birika","giltzurrunak","tripak","giltzadura","zauria","sukarra","sendagaia","muskulu","tendoia","azkura"],
-    tip:[["note","Sendagaia, medicine, is from sendatu, to heal, like sendagilea, the doctor."],["note","Giltzurrunak, kidneys, and tripak, guts, are usually said in the plural."],["note","The hurts pattern still works."],["pair",["tripako mina dut","I have a stomach ache"],["giltzadurako mina dut","I have joint pain"]],["note","Gibela is the liver, and in eastern dialects gibel also means the back of something."]],
+    tip:[["note","Sukarra is fever."],["note","Sendagaia, medicine, is from sendatu, to heal, like sendagilea, the doctor."],["note","Giltzurrunak, kidneys, and tripak, guts, are usually said in the plural."],["note","The hurts pattern still works."],["pair",["tripako mina dut","I have a stomach ache"],["giltzadurako mina dut","I have joint pain"]],["note","Gibela is the liver, and in eastern dialects gibel also means the back of something."]],
   },
   {
     id:"l53_familychanges",
@@ -9537,7 +9537,7 @@ var LESSONS=[
     intro:"Words for the difficult feelings. Nostalgia and melancholy, heartache, regret, despair, compassion, fury, hatred, jealousy, and a fit of anger.",
     grammar:{title:"Feelings you can take apart",body:"Bihozmina, heartache, is bihotz, heart, plus mina, pain, with the tz softening to z. Haserrealdia, a fit of anger, is haserre plus aldi, a period. Etsipena, despair, is the opposite of itxaropena, hope. Damu dut is I am sorry, and it means real remorse, deeper than barkatu. Nostalgia, melankolia, and jelosia are loans, and nostalgia is the same word as in English."},
     wordIds:["nostalgia","melankoliia","mina","damua","etsipena","errukia","sumindura","gorrotoa","jelosia","haserrealdi"],
-    tip:[["build",[["bihotz","heart"],["mina","pain"]],"bihozmina","heartache"],["build",[["haserre","angry"],["aldi","a period"]],"haserrealdia","a fit of anger"],["note","Etsipena, despair, is the opposite of itxaropena, hope."],["say","Damu dut.","I am sorry.","It means real remorse, deeper than barkatu."],["note","Nostalgia, melankolia, and jelosia are loans, and nostalgia is the same word as in English."]],
+    tip:[["build",[["bihotz","heart"],["mina","pain"]],"bihozmina","heartache"],["note","The tz of bihotz softens to z."],["build",[["haserre","angry"],["aldi","a period"]],"haserrealdia","a fit of anger"],["note","Etsipena, despair, is the opposite of itxaropena, hope."],["say","Damu dut.","I am sorry.","It means real remorse, deeper than barkatu."],["note","Nostalgia, melankolia, and jelosia are loans, and nostalgia is the same word as in English."]],
   },
   {
     id:"l38_world",
@@ -9721,9 +9721,9 @@ var LESSON_ES={
  "h":"7147c7d9",
  "title":"Yo, tú y nosotros",
  "blurb":"Los pronombres y por qué el euskera los omite tan a menudo.",
- "intro":"Estos son los pronombres. El pronombre ni es yo, zu es tú, gu es nosotros, zuek es vosotros, hura es él o ella y haiek es ellos. El euskera casi siempre los omite, igual que el español, porque el verbo ya indica quién actúa. Se usan para dar énfasis o marcar un contraste.",
+ "intro":"Estos son los pronombres. El pronombre ni es yo, zu es tú, gu es nosotros, zuek es vosotros, hura es él, ella o aquello y haiek es ellos. El euskera casi siempre los omite, igual que el español, porque el verbo ya indica quién actúa. Se usan para dar énfasis o marcar un contraste.",
  "gtitle":"Ni, zu, hi y hura",
- "tip":[["forms",[["ni","yo"],["zu","tú"],["hi","tú, de mucha confianza"],["gu","nosotros"],["zuek","vosotros"],["hura","él, ella"],["haiek","ellos"]]],["say","Ni naiz.","Soy yo, no otra persona.","Naiz ya significa soy por sí solo, así que, si añades el pronombre ni, recalcas el yo."],["note","Zu era en origen el plural, igual que el vos del español, que también empezó como plural. Pasó a ser el singular de todos los días, así que el euskera creó un plural nuevo, zuek."],["warn","Hi es el tú de mucha confianza, que se usa entre amigos íntimos y hermanos en algunas zonas y familias. Con cualquier otra persona puede sonar demasiado personal o incluso grosero, así que quédate con zu."],["note","Hura también es aquel de allí, porque el euskera no tiene un pronombre de tercera persona aparte. Haiek es su plural."]]
+ "tip":[["forms",[["ni","yo"],["zu","tú"],["hi","tú, de mucha confianza"],["gu","nosotros"],["zuek","vosotros"],["hura","él, ella, aquello"],["haiek","ellos"]]],["say","Ni naiz.","Soy yo, no otra persona.","Naiz ya significa soy por sí solo, así que, si añades el pronombre ni, recalcas el yo."],["note","Zu era en origen el plural, igual que el vos del español, que también empezó como plural. Pasó a ser el singular de todos los días, así que el euskera creó un plural nuevo, zuek."],["warn","Hi es el tú de mucha confianza, que se usa entre amigos íntimos y hermanos en algunas zonas y familias. Con cualquier otra persona puede sonar demasiado personal o incluso grosero, así que quédate con zu."],["note","Hura también es aquel de allí, porque el euskera no tiene un pronombre de tercera persona aparte. Haiek es su plural."]]
 },
 "l75_izan":{
  "h":"c32d9498",
@@ -9934,12 +9934,12 @@ var LESSON_ES={
  "tip":[["note","Hil significa mes y cierra cuatro de los nombres, urtarrila, otsaila, uztaila e iraila."],["build",[["urte","año"],["hil","mes"]],"urtarrila","enero"],["build",[["otso","lobo"],["hil","mes"]],"otsaila","febrero"],["build",[["uzta","cosecha"],["hil","mes"]],"uztaila","julio"],["build",[["ira","helecho"],["hil","mes"]],"iraila","septiembre"],["note","Estas son las explicaciones habituales."],["note","Para decir en qué mes pasa algo, el nombre termina en -an o -ean."],["pair",["martxoan","en marzo"],["urtarrilean","en enero"]]]
 },
 "l13_jobs":{
- "h":"a51842a4",
+ "h":"5d84a8ac",
  "title":"Profesiones y trabajo",
  "blurb":"Siete profesiones y las palabras para el trabajo, el lugar de trabajo y el jefe.",
  "intro":"Siete profesiones, con las palabras para el trabajo, el lugar de trabajo y el jefe. Para decir a qué te dedicas, usa izan, así que medikua naiz es \"Soy médico\".",
  "gtitle":"Decir tu profesión",
- "tip":[["say","Medikua naiz.","Soy médico.","La profesión mantiene su -a, aunque el español no pone artículo."],["say","Lantegian lan egiten dut.","Trabajo en la fábrica.","Trabajar es lan egin."],["note","La terminación -ari nombra a una persona por lo que hace."],["build",[["sukalde","cocina"],["-ari","quien lo hace"]],"sukaldaria","cocinero"],["note","La e final de sukalde cae delante de -ari."],["build",[["lan","trabajo"],["tegi","lugar"]],"lantegia","un taller o lugar de trabajo"]]
+ "tip":[["say","Medikua naiz.","Soy médico.","La profesión mantiene su -a, aunque el español no pone artículo."],["say","Lantegian lan egiten dut.","Trabajo en la fábrica.","Trabajar es lan egin."],["note","La terminación -ari nombra a una persona por lo que hace."],["build",[["sukalde","cocina"],["-ari","quien lo hace"]],"sukaldaria","cocinero"],["note","La e final de sukalde cae delante de -ari."],["build",[["lan","trabajo"],["tegi","lugar"]],"lantegia","un lugar de trabajo, como un taller o una fábrica"]]
 },
 "l14_culture":{
  "h":"bad87cca",
@@ -10158,12 +10158,12 @@ var LESSON_ES={
  "tip":[["note","Babarrunak, alubias, y onddoak, setas, se dicen normalmente en plural, con -ak."],["build",[["txerri","cerdo"],["-ki",""]],"txerrikia","carne de cerdo"],["note","El mismo -ki que encontraste en izozkia."],["build",[["edan","beber"],["ontzi","recipiente"]],"edalontzia","un vaso"],["note","La n de edan se convierte en l."],["note","Itsasontzia, un barco, es literalmente un recipiente de mar."],["pair",["edalontzia","para agua y bebidas frías"],["katilua","para café con leche o chocolate caliente"]],["note","Pasta y kanela terminan en una -a propia."],["note","Perrexila, perejil, es lo que da el color verde a la saltsa berdea, la salsa verde."]]
 },
 "l42_road":{
- "h":"43289935",
+ "h":"fc1b1021",
  "title":"En la carretera",
  "blurb":"Carreteras, estaciones, coches y transporte público.",
  "intro":"Camino, mapa y estación. Coche, camión y autopista. Transporte público, un viaje, el viajero y la palabra para una entrada, sea la puerta o la de un concierto.",
  "gtitle":"Bide, el camino que hay dentro de las palabras",
- "tip":[["note","Bidea es el camino y recorre toda esta lección."],["build",[["auto","coche"],["bide","camino"]],"autobidea","autopista"],["note","Mucha gente dice autopista también en euskera."],["note","Por escrito, la Academia recomienda autoa para coche, el auto de autobidea. Kotxea es la palabra de todos los días."],["pair",["bidaia","un viaje"],["bidaiaria","un viajero"]],["note","Bidaiaria añade el -ari de sukaldaria."],["note","Geltokia, estación, viene de gelditu, parar. Es el lugar donde se para."],["pair",["sarrera","una entrada, la puerta y también la de un concierto"],["irteera","salida"]]]
+ "tip":[["note","Bidea es el camino y recorre toda esta lección."],["build",[["auto","coche"],["bide","camino"]],"autobidea","autopista"],["note","Mucha gente dice autopista también en euskera."],["note","Por escrito, la Academia recomienda autoa para coche, el auto de autobidea. Kotxea es la palabra de todos los días."],["pair",["bidaia","un viaje"],["bidaiaria","un viajero"]],["note","Bidaia es una palabra aparte, no se forma sobre bide."],["note","Bidaiaria añade el -ari de sukaldaria."],["note","Geltokia, estación, viene de gelditu, parar. Es el lugar donde se para."],["pair",["sarrera","una entrada, la puerta y también la de un concierto"],["irteera","salida"]]]
 },
 "l43_papers":{
  "h":"12f972a2",
@@ -10238,7 +10238,7 @@ var LESSON_ES={
  "tip":[["build",[["aste","semana"],["lehen","primero"]],"astelehena","lunes"],["build",[["aste","semana"],["arte","entre"]],"asteartea","martes"],["build",[["aste","semana"],["azken","último"]],"asteazkena","miércoles"],["note","Asteazkena se suele explicar como el último día de una antigua semana de tres días. El origen de los otros cuatro es incierto."],["say","astelehenean","el lunes","Para decir cuándo, el día termina en -an."],["say","ostegunero","todos los jueves","Para decir todos se usa el -ero que ya conoces."]]
 },
 "l50_ordinals":{
- "h":"41efd5d2",
+ "h":"9cca01e4",
  "title":"Poner las cosas en orden",
  "blurb":"Primero, segundo, tercero y la terminación que los forma.",
  "intro":"Ya sabes contar. Poner las cosas en orden es otra tarea, y el euskera la resuelve añadiendo una terminación a números que ya conoces. Solo el primero es una palabra distinta.",
@@ -10275,10 +10275,10 @@ var LESSON_ES={
  "blurb":"Preocupación, vergüenza, alegría, y nombrar un sentimiento en vez de sentirlo.",
  "intro":"Los sentimientos de la lección anterior, ahora como cosas que tienes, ilusión, vergüenza, alegría, preocupación, sorpresa y pena. Muchos van con el verbo tener, igual que beldurra, como en kezka handia dut.",
  "gtitle":"De cómo te sientes a lo que es",
- "tip":[["say","Kezka handia dut.","Tengo una gran preocupación."],["pair",["kezka","el sustantivo de kezkatu, preocupar"],["harridura","sorpresa, el sustantivo de harritu"]],["build",[["alai","alegre"],["-tasuna",""]],"alaitasuna","alegría"],["note","-tasuna es la terminación de askatasuna."],["warn","Ilusioa es casi siempre ilusión en el sentido de entusiasmo o ganas, no un engaño de los sentidos, aunque también puede significar eso."],["say","Ilusioa dut.","Tengo ilusión."],["say","Zer pena!","¡Qué pena!","Ze pena es la forma hablada de todos los días."]]
+ "tip":[["say","Kezka handia dut.","Tengo una gran preocupación."],["pair",["kezka","el sustantivo de kezkatu, preocuparse"],["harridura","sorpresa, el sustantivo de harritu"]],["build",[["alai","alegre"],["-tasuna",""]],"alaitasuna","alegría"],["note","-tasuna es la terminación de askatasuna."],["warn","Ilusioa es casi siempre ilusión en el sentido de entusiasmo o ganas, no un engaño de los sentidos, aunque también puede significar eso."],["say","Ilusioa dut.","Tengo ilusión."],["say","Zer pena!","¡Qué pena!","Ze pena es la forma hablada de todos los días."]]
 },
 "l56_qualities":{
- "h":"80ecb32d",
+ "h":"73eb54b7",
  "title":"Limpio, templado y ancho",
  "blurb":"Cualidades de todos los días y dos palabras para medir cuánto.",
  "intro":"Palabras de todos los días para describir. Están interesante, limpio, normal, alegre, templado, sano, ancho, estrecho, liso y lleno. Con ellas llegan menos y suficiente.",
@@ -10310,7 +10310,7 @@ var LESSON_ES={
  "tip":[["build",[["sagardo","sidra"],["-tegi","lugar"]],"sagardotegia","sidrería"],["note","La misma terminación que en lantegia y liburutegia."],["note","Las sidrerías abren de enero a abril, y la sidra sale directamente de la barrica cuando alguien grita Txotx."],["build",[["kirol","deporte"],["-tegi",""]],"kiroldegia","polideportivo"],["note","Aquí la terminación se escribe -degi, detrás de la l."],["note","Pintxo-pote es ir de bar en bar tomando un pintxo y una bebida en cada uno, algo habitual los jueves y viernes por la tarde."]]
 },
 "l60_colors3":{
- "h":"13c60e85",
+ "h":"3e5b1cc0",
  "title":"Más colores",
  "blurb":"Plata, marrón, gris, y claro frente a oscuro.",
  "intro":"Plata, marrón y gris, con las dos palabras que aclaran u oscurecen cualquier color, argia e iluna.",
@@ -10430,12 +10430,12 @@ var LESSON_ES={
  "tip":[["build",[["lan","trabajo"],["bide","camino"]],"lanbidea","profesión"],["note","Literalmente el camino del trabajo. Bide es el camino de ibilbidea."],["say","Zein da zure lanbidea?","¿Cuál es tu profesión?","Para preguntar a qué se dedica alguien."],["build",[["lan","trabajo"],["eskaintza","oferta"]],"lan eskaintza","una oferta de trabajo"],["note","Erakundea, organización, se forma sobre eratu, formar u organizar."],["note","Soldata, negozioa y erretiroa son préstamos del romance o del español."]]
 },
 "l52_insidebody":{
- "h":"18c59719",
+ "h":"5767a829",
  "title":"Dentro del cuerpo",
  "blurb":"Órganos, músculos y las palabras para cuando algo va mal.",
  "intro":"Las primeras lecciones del cuerpo trataban de lo que puedes señalar. Esta va bajo la piel y añade las palabras que necesitarías en el médico.",
  "gtitle":"Fiebre, medicamento y el patrón del dolor",
- "tip":[["note","Sendagaia, medicamento, viene de sendatu, curar, igual que sendagilea, el médico."],["note","Giltzurrunak, riñones, y tripak, tripas, se dicen normalmente en plural."],["note","El patrón del dolor sigue funcionando."],["pair",["tripako mina dut","me duele la tripa"],["giltzadurako mina dut","me duele una articulación"]],["note","Gibela es el hígado, y en los dialectos orientales gibel significa también la parte de atrás de algo."]]
+ "tip":[["note","Sukarra es la fiebre."],["note","Sendagaia, medicamento, viene de sendatu, curar, igual que sendagilea, el médico."],["note","Giltzurrunak, riñones, y tripak, tripas, se dicen normalmente en plural."],["note","El patrón del dolor sigue funcionando."],["pair",["tripako mina dut","me duele la tripa"],["giltzadurako mina dut","me duele una articulación"]],["note","Gibela es el hígado, y en los dialectos orientales gibel significa también la parte de atrás de algo."]]
 },
 "l53_familychanges":{
  "h":"602d2fb0",
@@ -10566,12 +10566,12 @@ var LESSON_ES={
  "tip":[["build",[["giza","humano"],["arte","el espacio intermedio"]],"gizartea","sociedad"],["note","Ya has visto las dos piezas."],["note","Giza eskubideak, derechos humanos, une giza al eskubideak que ya conoces."],["build",[["herritar","ciudadano"],["-tasuna",""]],"herritartasuna","ciudadanía"],["build",[["konpondu","arreglar"],["bide","camino"]],"konponbidea","solución"],["note","Literalmente el camino del arreglo. Primero, konpondu pierde su -du, como ezkondu en ezkongabea."],["note","Gutxiengoa, minoría, se forma sobre gutxien, los menos."]]
 },
 "l37_feelings2":{
- "h":"4024975d",
+ "h":"5a74e166",
  "title":"Los sentimientos más duros",
  "blurb":"Arrepentimiento, añoranza, compasión y el peso de echar algo de menos.",
  "intro":"Palabras para los sentimientos difíciles. Nostalgia y melancolía, congoja, arrepentimiento, desesperación, compasión, furia, odio, celos y un arrebato de ira.",
  "gtitle":"Sentimientos que puedes desmontar",
- "tip":[["build",[["bihotz","corazón"],["mina","dolor"]],"bihozmina","congoja"],["build",[["haserre","enfadado"],["aldi","un período"]],"haserrealdia","un arrebato de ira"],["note","Etsipena, desesperación, es lo contrario de itxaropena, esperanza."],["say","Damu dut.","Me arrepiento.","Expresa un remordimiento real, más profundo que barkatu."],["note","Nostalgia, melankolia y jelosia son préstamos, y nostalgia es la misma palabra que en español."]]
+ "tip":[["build",[["bihotz","corazón"],["mina","dolor"]],"bihozmina","congoja"],["note","La tz de bihotz se suaviza en z."],["build",[["haserre","enfadado"],["aldi","un período"]],"haserrealdia","un arrebato de ira"],["note","Etsipena, desesperación, es lo contrario de itxaropena, esperanza."],["say","Damu dut.","Me arrepiento.","Expresa un remordimiento real, más profundo que barkatu."],["note","Nostalgia, melankolia y jelosia son préstamos, y nostalgia es la misma palabra que en español."]]
 },
 "l38_world":{
  "h":"16dbbbbe",
@@ -10579,7 +10579,7 @@ var LESSON_ES={
  "blurb":"Clima, hábitat, fauna salvaje y las palabras para cuando algo va mal.",
  "intro":"Cambio climático, biodiversidad y hábitat. Fauna salvaje y espacios naturales. Terremoto, inundaciones y sequía. Un clima templado y el nivel del mar.",
  "gtitle":"Dos palabras una junto a otra y tres que van unidas",
- "tip":[["note","Muchas de estas son dos palabras puestas una junto a otra."],["say","klima aldaketa","cambio climático","Lleva el aldaketa de aldatu."],["say","itsas maila","nivel del mar","Lleva el itsas- que ya conoces."],["say","klima epela","un clima templado","Usa epela, templado."],["note","Otras se unen en una sola."],["build",[["lurra","tierra"],["ikara","temblor"]],"lurrikara","terremoto"],["build",[["basa","salvaje"],["bizitza","vida"]],"basabizitza","vida silvestre"],["note","Lehortea, sequía, se forma sobre lehor, seco. El -te marca un período de tiempo, como en gosete, hambruna, un tiempo de hambre."]]
+ "tip":[["note","Muchas de estas son dos palabras puestas una junto a otra."],["say","klima aldaketa","cambio climático","Lleva el aldaketa de aldatu."],["say","itsas maila","nivel del mar","Lleva el itsas- que ya conoces."],["say","klima epela","un clima templado","Usa epela, templado."],["note","Otras se unen en una sola."],["build",[["lurra","tierra"],["ikara","temblor"]],"lurrikara","terremoto"],["build",[["basa","salvaje"],["bizitza","vida"]],"basabizitza","fauna salvaje"],["note","Lehortea, sequía, se forma sobre lehor, seco. El -te marca un período de tiempo, como en gosete, hambruna, un tiempo de hambre."]]
 },
 "l64_enterprise":{
  "h":"053396c3",
@@ -10611,7 +10611,7 @@ var LESSON_ES={
  "blurb":"Respiración, digestión, cirugía y las palabras de un diagnóstico.",
  "intro":"Vocabulario médico. Cirugía, tensión arterial, digestión, respiración, el sistema inmunitario, el sistema nervioso, cáncer, diabetes y actividad física. Algunos son términos internacionales y otros son compuestos vascos sencillos.",
  "gtitle":"Un dolor agudo y la casa de los enfermos",
- "tip":[["build",[["min","dolor"],["bizi","vivo o agudo"]],"minbizia","cáncer"],["note","Min bizi es un dolor agudo."],["build",[["eri","un enfermo"],["etxea","casa"]],"erietxea","hospital"],["note","Es una palabra de raíz vasca pero poco frecuente en el habla diaria, donde la gente dice ospitalea. El mismo eri está en hotzeria, un resfriado."],["note","Ebakuntza, operación, viene de ebaki, cortar."],["build",[["arnas-","aliento"],["-keta",""]],"arnasketa","respiración"],["note","La a de arnasa cae delante de -keta."]]
+ "tip":[["build",[["min","dolor"],["bizi","vivo o agudo"]],"minbizia","cáncer"],["note","Min bizi es un dolor agudo."],["build",[["eri","un enfermo"],["etxea","casa"]],"erietxea","hospital"],["note","Es una palabra de raíz vasca pero poco frecuente en el habla diaria, donde la gente dice ospitalea. El mismo eri está en hotzeria, un resfriado."],["note","Ebakuntza, cirugía, viene de ebaki, cortar."],["build",[["arnas-","aliento"],["-keta",""]],"arnasketa","respiración"],["note","La a de arnasa cae delante de -keta."]]
 },
 "l68_gastronomy":{
  "h":"b0baaf7b",
