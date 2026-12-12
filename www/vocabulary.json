@@ -1023,7 +1023,7 @@
       "notesEs": "Los balleneros y pescadores de bacalao vascos faenaban frente a Terranova y Labrador en el siglo XVI. Red Bay, en Labrador, antigua estación ballenera vasca, es hoy Patrimonio de la Humanidad de la UNESCO.",
       "example": {
         "basque": "Itsasoa handia da.",
-        "english": "The sea is vast.",
+        "english": "The sea is big.",
         "spanish": "El mar es grande."
       }
     },
@@ -3129,7 +3129,7 @@
     {
       "id": "erakundea",
       "basque": "Erakundea",
-      "english": "Organization",
+      "english": "Organization / Institution",
       "spanish": "Organización / Institución",
       "cefr": "B1",
       "topic": "work",
@@ -3263,7 +3263,7 @@
       "topic": "emotions",
       "pronunciation": "es-peh-RAN-tsah",
       "notes": "Esperantza is hope, from Spanish esperanza. Itxaropena, from itxaron, to wait, means the same.",
-      "notesEs": "Esperantza es esperanza, del español esperanza. Itxaropena, de itxaron, esperar, significa lo mismo.",
+      "notesEs": "Esperantza es esperanza, del español esperanza. Itxaropena, de itxaron, aguardar, significa lo mismo.",
       "example": {
         "basque": "Esperantza dut.",
         "english": "I have hope.",
@@ -4125,7 +4125,7 @@
       "topic": "travel",
       "pronunciation": "DOH-ah",
       "notes": "Doa is the form of joan, to go, for hura, he, she, or it. Nora doa? asks \"Where is he or she going?\"",
-      "notesEs": "Doa es la forma de joan, ir, para hura, él o ella. Nora doa? pregunta \"¿Adónde va?\".",
+      "notesEs": "Doa es la forma de joan, ir, para hura, él, ella o ello. Nora doa? pregunta \"¿Adónde va?\".",
       "example": {
         "basque": "Ane etxera doa.",
         "english": "Ane is going home.",
@@ -4332,7 +4332,7 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "eh-RAH-ghee-nah",
-      "notes": "Eragina is influence or effect, from eragin, to cause. Eraginkorra is effective, and eragingarria is something that brings a thing about, a cause. Zer eragin du? asks \"What effect has it had?\"",
+      "notes": "Eragina is influence or effect, from eragin, to cause. Eraginkorra is effective, and eragingarria is something that brings a thing about, a cause. Zer eragin du? asks \"What effect does it have?\"",
       "notesEs": "Eragina es influencia o efecto, de eragin, causar. Eraginkorra es eficaz y eragingarria es algo que provoca una cosa, una causa. Zer eragin du? pregunta qué efecto tiene.",
       "example": {
         "basque": "Eragina nabarmena da.",
@@ -4823,7 +4823,7 @@
     {
       "id": "komunak",
       "basque": "Komunak",
-      "english": "Toilet / Restroom",
+      "english": "Toilets / Restrooms",
       "spanish": "Baños / Servicios",
       "cefr": "A1",
       "topic": "travel",
@@ -5226,7 +5226,7 @@
       "id": "negozioa",
       "basque": "Negozioa",
       "english": "Business / Deal",
-      "spanish": "Negocio",
+      "spanish": "Negocio / Trato",
       "cefr": "B1",
       "topic": "work",
       "pronunciation": "neh-goh-SEE-oh-ah",
@@ -6199,7 +6199,7 @@
       "example": {
         "basque": "Udazkena ederrena da.",
         "english": "Autumn is the most beautiful.",
-        "spanish": "El otoño es la estación más bonita."
+        "spanish": "El otoño es el más bonito."
       }
     },
     {
@@ -6302,11 +6302,11 @@
       "id": "bitxia",
       "basque": "Bitxia",
       "english": "Curious / Interesting",
-      "spanish": "Curioso / Peculiar",
+      "spanish": "Curioso / Interesante",
       "cefr": "B1",
       "topic": "adjectives",
       "pronunciation": "BEE-chee-ah",
-      "notes": "Bitxia is curious or a little odd, in a good way. Bitxia is also a jewel, and bitxikeriak are curiosities. Zer bitxia! is \"How interesting!\"",
+      "notes": "Bitxia is curious or a little odd, in a good way. Bitxia is also a jewel, and bitxikeriak are curiosities. Zer bitxia! is \"How curious!\"",
       "notesEs": "Bitxia es curioso o un poco peculiar, en el buen sentido. Bitxia es también una joya y bitxikeriak son curiosidades. Zer bitxia! es \"¡Qué curioso!\".",
       "example": {
         "basque": "Zer bitxia den hori!",
@@ -6950,7 +6950,7 @@
       "notesEs": "Igela es una rana e igel es la raíz. Igelak es el plural.",
       "example": {
         "basque": "Igela ibaiaren ondoan dago.",
-        "english": "The frog is near the river.",
+        "english": "The frog is beside the river.",
         "spanish": "La rana está junto al río."
       }
     },
@@ -7197,7 +7197,7 @@
     {
       "id": "erre",
       "basque": "Erre",
-      "english": "To grill / To roast / To smoke",
+      "english": "To grill or roast / To burn / To smoke",
       "spanish": "Asar / Quemar / Fumar",
       "cefr": "B1",
       "topic": "food",
@@ -7565,16 +7565,16 @@
     {
       "id": "poztu",
       "basque": "Poztu",
-      "english": "To cheer up / To make happy",
+      "english": "To make happy / To be glad",
       "spanish": "Alegrar / Alegrarse",
       "cefr": "A2",
       "topic": "emotions",
       "pronunciation": "POS-too",
-      "notes": "Poztu is to cheer up or make happy, from poz, joy. Pozten naiz is \"I am glad,\" and pozten nau is \"It makes me glad.\"",
+      "notes": "Poztu is to make happy or to be glad, from poz, joy. Pozten naiz is \"I am glad,\" and pozten nau is \"It makes me glad.\"",
       "notesEs": "Poztu es alegrar o alegrarse, de poz, alegría. Pozten naiz es \"Me alegro\" y pozten nau es \"Me alegra\".",
       "example": {
         "basque": "Asko poztu naiz.",
-        "english": "I am very glad.",
+        "english": "I was very glad.",
         "spanish": "Me he alegrado mucho."
       }
     },
@@ -8413,16 +8413,16 @@
     {
       "id": "sasia",
       "basque": "Sasia",
-      "english": "Bushes / Scrubland",
+      "english": "Bramble / Scrubland",
       "spanish": "Zarza / Matorral",
       "cefr": "B1",
       "topic": "nature",
       "pronunciation": "SAH-see-ah",
-      "notes": "Sasia is bushes or scrubland, and sasi, bush or bramble, is the root. Masustak sasietan biltzen dira means \"Blackberries are picked from brambles.\" It is a common element in Basque surnames such as Sasiburu and Sasiain. Sasijakintsu is a know-it-all, since sasi- as a prefix means pseudo- or false.",
+      "notes": "Sasia is a bramble or scrubland, and sasi, bramble, is the root. Masustak sasietan biltzen dira means \"Blackberries are picked from brambles.\" It is a common element in Basque surnames such as Sasiburu and Sasiain. Sasijakintsu is a know-it-all, since sasi- as a prefix means pseudo- or false.",
       "notesEs": "Sasia es zarza o matorral y sasi, zarza, es la raíz. Masustak sasietan biltzen dira significa \"Las moras se recogen en las zarzas\". Es un elemento frecuente en apellidos vascos como Sasiburu y Sasiain. Sasijakintsu es sabelotodo, porque sasi- como prefijo significa pseudo- o falso.",
       "example": {
         "basque": "Sasia bide ondoan dago.",
-        "english": "The bushes are alongside the path.",
+        "english": "The bramble is beside the path.",
         "spanish": "La zarza está junto al camino."
       }
     },
@@ -8782,7 +8782,7 @@
       "id": "beraz",
       "basque": "Beraz",
       "english": "So / Therefore / Then",
-      "spanish": "Así que / Por tanto",
+      "spanish": "Así que / Por tanto / Entonces",
       "cefr": "B1",
       "topic": "greetings",
       "pronunciation": "BEH-ras",
@@ -9470,12 +9470,12 @@
     {
       "id": "galdu",
       "basque": "Galdu",
-      "english": "To lose / To miss",
+      "english": "To lose / To miss / To get lost",
       "spanish": "Perder / Perderse",
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "GAL-doo",
-      "notes": "Galdu is to lose or to miss. Galduta nago is \"I am lost.\" Pasaportea galdu dut is \"I lost my passport,\" and trena galdu dut is \"I missed the train.\" Ez galdu! or Ez ezazu galdu! is \"Don't lose it!\"",
+      "notes": "Galdu is to lose, to miss, or to get lost. Galduta nago is \"I am lost.\" Pasaportea galdu dut is \"I lost my passport,\" and trena galdu dut is \"I missed the train.\" Ez galdu! or Ez ezazu galdu! is \"Don't lose it!\"",
       "notesEs": "Galdu es perder o perderse. Galduta nago es \"Estoy perdido\". Pasaportea galdu dut es \"He perdido el pasaporte\" y trena galdu dut es \"He perdido el tren\". Ez galdu! o Ez ezazu galdu! es \"¡No lo pierdas!\".",
       "example": {
         "basque": "Galduta nago.",
@@ -9556,7 +9556,7 @@
       "topic": "greetings",
       "pronunciation": "ar-rah-SOY-ah DOO-soo",
       "notes": "Arrazoia duzu means \"You are right,\" literally \"You have the reason.\" Arrazoirik ez duzu means \"You are wrong.\" It is arrazoi, reason, plus duzu, you have. Arrazoi osoa is the whole reason, so arrazoi osoa duzu is \"You are completely right.\" Egia da means \"It is true.\"",
-      "notesEs": "Arrazoia duzu significa \"Tienes razón\". Arrazoirik ez duzu significa \"No tienes razón\". Es arrazoi, razón, más duzu, tienes. Arrazoi osoa es toda la razón. Egia da significa \"Es verdad\".",
+      "notesEs": "Arrazoia duzu significa \"Tienes razón\". Arrazoirik ez duzu significa \"No tienes razón\". Es arrazoi, razón, más duzu, tienes. Arrazoi osoa es toda la razón, así que arrazoi osoa duzu es \"Tienes toda la razón\". Egia da significa \"Es verdad\".",
       "example": {
         "basque": "Arrazoia duzu, barkatu.",
         "english": "You are right. I am sorry.",
@@ -10111,7 +10111,7 @@
       "id": "sendoa",
       "basque": "Sendoa",
       "english": "Strong / Robust",
-      "spanish": "Sólido / Robusto",
+      "spanish": "Fuerte / Robusto",
       "cefr": "B2",
       "topic": "adjectives",
       "pronunciation": "SEN-doh-ah",
@@ -10120,7 +10120,7 @@
       "example": {
         "basque": "Ekonomia sendoa dugu.",
         "english": "We have a strong economy.",
-        "spanish": "Tenemos una economía sólida."
+        "spanish": "Tenemos una economía fuerte."
       }
     },
     {
@@ -10270,12 +10270,12 @@
     {
       "id": "lantegia",
       "basque": "Lantegia",
-      "english": "Workplace / Factory",
+      "english": "Workshop / Factory",
       "spanish": "Taller / Fábrica",
       "cefr": "A1",
       "topic": "work",
       "pronunciation": "lan-TEH-ghee-ah",
-      "notes": "Lantegia is a workplace or factory, lan, work, plus tegi, place. The Basque Country has a strong industrial tradition in steel, shipbuilding, and machine tools.",
+      "notes": "Lantegia is a workshop or factory, a place of work. It is lan, work, plus tegi, place. The Basque Country has a strong industrial tradition in steel, shipbuilding, and machine tools.",
       "notesEs": "Lantegia es un taller o una fábrica, de lan, trabajo, más tegi, lugar. Euskal Herria tiene una fuerte tradición industrial en el acero, la construcción naval y la máquina herramienta.",
       "example": {
         "basque": "Aita lantegian dago.",
@@ -10287,7 +10287,7 @@
       "id": "nagusia",
       "basque": "Nagusia",
       "english": "Boss / Manager",
-      "spanish": "Jefe",
+      "spanish": "Jefe / Encargado",
       "cefr": "A1",
       "topic": "work",
       "pronunciation": "nah-GOO-see-ah",
@@ -10478,7 +10478,7 @@
     {
       "id": "aldi_berean",
       "basque": "Aldi berean",
-      "english": "At the same time / Meanwhile",
+      "english": "At the same time / At once",
       "spanish": "Al mismo tiempo / A la vez",
       "cefr": "B1",
       "topic": "time",
@@ -10535,7 +10535,7 @@
       "notesEs": "Agur es la palabra que dices y agurra es el sustantivo, un saludo o una despedida. Agurrak bidali es mandar saludos, desde agur denoi en persona hasta el cierre de una carta.",
       "example": {
         "basque": "Agur bero bat bidaltzen dizuet denei.",
-        "english": "I send warm greetings to everyone.",
+        "english": "I send a warm greeting to you all.",
         "spanish": "Os envío un saludo afectuoso a todos."
       }
     },
@@ -10671,7 +10671,7 @@
       "id": "iraupena",
       "basque": "Iraupena",
       "english": "Duration / Lifespan",
-      "spanish": "Duración",
+      "spanish": "Duración / Vida útil",
       "cefr": "B2",
       "topic": "time",
       "pronunciation": "ee-ROW-peh-nah",
@@ -10935,7 +10935,7 @@
       "notesEs": "Formula es una fórmula, en matemáticas y en ciencias. Formula matematikoa es una fórmula matemática.",
       "example": {
         "basque": "Formula hau ezagutu behar duzu azterketan.",
-        "english": "You need to know this formula for the exam.",
+        "english": "You need to know this formula in the exam.",
         "spanish": "Tienes que saber esta fórmula en el examen."
       }
     },
@@ -10999,7 +10999,7 @@
       "notesEs": "Turkesa es turquesa, la piedra y el color azul claro.",
       "example": {
         "basque": "Udan itsasoa turkesa izaten da.",
-        "english": "In summer the sea is turquoise.",
+        "english": "In summer the sea is usually turquoise.",
         "spanish": "En verano el mar suele ser turquesa."
       }
     },
@@ -12095,7 +12095,7 @@
       "id": "enplegua",
       "basque": "Enplegua",
       "english": "Employment / Job",
-      "spanish": "Empleo",
+      "spanish": "Empleo / Trabajo",
       "cefr": "A2",
       "topic": "work",
       "pronunciation": "en-PLEH-goo-ah",
@@ -12143,7 +12143,7 @@
       "id": "gatz_gutxiko",
       "basque": "Gatz gutxiko",
       "english": "Low-salt / Low-sodium",
-      "spanish": "Bajo en sal",
+      "spanish": "Bajo en sal / Bajo en sodio",
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "GATS GOO-chee-koh",
@@ -13199,12 +13199,12 @@
       "id": "senide_hurbilak",
       "basque": "Senide hurbilak",
       "english": "Close relatives / Next of kin",
-      "spanish": "Familiares cercanos",
+      "spanish": "Familiares cercanos / Parientes más próximos",
       "cefr": "B2",
       "topic": "family",
       "pronunciation": "seh-NEE-deh oor-BEE-lak",
       "notes": "Senide hurbilak is close relatives or next of kin. It is senide, relative or family member, plus hurbilak, close ones. Nire senide hurbilena is my closest relative.",
-      "notesEs": "Senide hurbilak es familiares cercanos. Es senide, pariente o familiar, más hurbilak, cercanos. Nire senide hurbilena es mi familiar más cercano.",
+      "notesEs": "Senide hurbilak es familiares cercanos o parientes más próximos. Es senide, pariente o familiar, más hurbilak, cercanos. Nire senide hurbilena es mi familiar más cercano.",
       "example": {
         "basque": "Senide hurbilei jakinarazi behar diegu.",
         "english": "We need to inform the close relatives.",
@@ -13251,7 +13251,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "NEE",
-      "notes": "Basque usually drops pronouns because the verb already shows the person, so naiz alone means I am. Ni appears for emphasis or contrast. With transitive verbs it takes the ergative -k, as in Nik egin dut, \"I did it.\"",
+      "notes": "Basque usually drops pronouns because the verb already shows the person, so naiz alone means I am. Ni appears for emphasis or contrast. With transitive verbs it takes the ergative -k, as in Nik egin dut, \"I have done it.\"",
       "notesEs": "El euskera suele omitir los pronombres porque el verbo ya muestra la persona, así que naiz por sí solo significa soy. El pronombre ni aparece para dar énfasis o contraste. Con verbos transitivos lleva el ergativo -k, como en Nik egin dut, \"Lo he hecho yo\".",
       "example": {
         "basque": "Ni Ane naiz.",
@@ -13299,7 +13299,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "GOO",
-      "notes": "Gu is behind gure (our) and guri (to us). It takes gara with izan and gaude with egon. With transitive verbs it takes the ergative form guk, as in guk egin dugu, \"We did it.\"",
+      "notes": "Gu is behind gure (our) and guri (to us). It takes gara with izan and gaude with egon. With transitive verbs it takes the ergative form guk, as in guk egin dugu, \"We have done it.\"",
       "notesEs": "De gu salen gure (nuestro) y guri (a nosotros). Lleva gara con izan y gaude con egon. Con verbos transitivos toma la forma ergativa guk, como en guk egin dugu, \"Lo hemos hecho nosotros\".",
       "example": {
         "basque": "Gu Ane eta Mikel gara.",
@@ -13332,7 +13332,7 @@
       "topic": "greetings",
       "pronunciation": "OO-rah (h is silent)",
       "notes": "Hura does double duty as he, she, or it and as the far demonstrative, because Basque has no separate third person pronoun. It is step three of a distance system keyed to the speakers, with hau near me, hori near you, and hura away from both, like Spanish este, ese, and aquel. The plural is haiek.",
-      "notesEs": "Hura hace doble función, como él o ella y como el demostrativo lejano, porque el euskera no tiene un pronombre de tercera persona aparte. Es el tercer grado de un sistema de distancia que toma como referencia a los hablantes, con hau cerca de mí, hori cerca de ti y hura lejos de los dos, como este, ese y aquel en español. El plural es haiek.",
+      "notesEs": "Hura hace doble función, como él, ella o ello y como el demostrativo lejano, porque el euskera no tiene un pronombre de tercera persona aparte. Es el tercer grado de un sistema de distancia que toma como referencia a los hablantes, con hau cerca de mí, hori cerca de ti y hura lejos de los dos, como este, ese y aquel en español. El plural es haiek.",
       "example": {
         "basque": "Hura Miren da.",
         "english": "She is Miren.",
@@ -13347,7 +13347,7 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "EYE-ek (h is silent)",
-      "notes": "Haiek is the plural of hura, so it means both they and those over there. The ergative plural happens to look the same, so haiek etorri dira is \"They came\" and haiek egin dute is \"They did it.\" Like all demonstratives it follows the noun, as in etxe haiek, those houses.",
+      "notes": "Haiek is the plural of hura, so it means both they and those over there. The ergative plural happens to look the same, so haiek etorri dira is \"They have come\" and haiek egin dute is \"They have done it.\" Like all demonstratives it follows the noun, as in etxe haiek, those houses.",
       "notesEs": "Haiek es el plural de hura, así que significa tanto ellos como aquellos. El plural ergativo resulta ser igual, así que haiek etorri dira es \"Ellos han venido\" y haiek egin dute es \"Ellos lo han hecho\". Como todos los demostrativos va detrás del sustantivo, como en etxe haiek, aquellas casas.",
       "example": {
         "basque": "Haiek Jon eta Miren dira.",
@@ -13412,7 +13412,7 @@
       "topic": "family",
       "pronunciation": "BEH-reh",
       "notes": "Bere is his, her, or its. Basque does not mark he or she, so one word serves for all three. In standard Basque bere means his or her own, pointing back to whoever the sentence is about, and haren is the word for someone else's. In Gipuzkoa and Bizkaia many people say bere for both, as in the example. Standard Basque says haren izena Mikel da.",
-      "notesEs": "Bere es su, de él o de ella. El euskera no distingue él de ella, así que una sola palabra sirve para los dos. En el euskera estándar bere significa su propio, y remite a la persona de la que habla la frase, y haren se usa cuando es de otra persona. En Gipuzkoa y Bizkaia mucha gente dice bere para las dos cosas, como en el ejemplo. El euskera estándar dice haren izena Mikel da.",
+      "notesEs": "Bere es su, de él, de ella o de una cosa. El euskera no distingue él de ella, así que una sola palabra sirve para los tres. En el euskera estándar bere significa su propio, y remite a la persona de la que habla la frase, y haren se usa cuando es de otra persona. En Gipuzkoa y Bizkaia mucha gente dice bere para las dos cosas, como en el ejemplo. El euskera estándar dice haren izena Mikel da.",
       "example": {
         "basque": "Bere izena Mikel da.",
         "english": "His name is Mikel.",
@@ -13476,7 +13476,7 @@
       "topic": "greetings",
       "pronunciation": "ARK (h is silent)",
       "notes": "Hark is the doing form of hura, and like hura it covers he, she, and it alike. Hura nire ama da keeps the bare form, and hark ura edan du takes the -k.",
-      "notesEs": "Hark es la forma de hura para quien hace algo, y como hura vale igual para él y para ella. Hura nire ama da mantiene la forma sin marca y hark ura edan du lleva la -k.",
+      "notesEs": "Hark es la forma de hura para quien hace algo, y como hura vale igual para él, ella o ello. Hura nire ama da mantiene la forma sin marca y hark ura edan du lleva la -k.",
       "example": {
         "basque": "Hark ura edan du.",
         "english": "She has drunk the water.",
@@ -13540,7 +13540,7 @@
       "topic": "greetings",
       "pronunciation": "DOO",
       "notes": "Du is the bare form, with no ending at all, and it covers he, she, and it alike.",
-      "notesEs": "Du es la forma básica, sin ninguna terminación, y vale igual para él y para ella.",
+      "notesEs": "Du es la forma básica, sin ninguna terminación, y vale igual para él, ella o ello.",
       "example": {
         "basque": "Anek etxe bat du.",
         "english": "Ane has a house.",
@@ -13630,7 +13630,7 @@
     {
       "id": "ez_dut",
       "basque": "Ez dut",
-      "english": "I do not / I have not",
+      "english": "I do not have it / I have not",
       "spanish": "No lo tengo / No he (+ verbo)",
       "cefr": "A2",
       "topic": "greetings",
@@ -13942,7 +13942,7 @@
       "topic": "greetings",
       "pronunciation": "DAH",
       "notes": "Da is the form of izan for hura, he, she, or it. It is one of the most common verb forms in Basque. It ends a great many sentences, because the verb goes last, as in Hau ura da, \"This is water.\" Its egon counterpart is dago.",
-      "notesEs": "La forma da pertenece a izan y va con hura, él o ella. Es una de las formas verbales más frecuentes del euskera. Termina muchísimas frases, porque el verbo va al final, como en Hau ura da, \"Esto es agua\". Su equivalente con egon es dago.",
+      "notesEs": "La forma da pertenece a izan y va con hura, él, ella o ello. Es una de las formas verbales más frecuentes del euskera. Termina muchísimas frases, porque el verbo va al final, como en Hau ura da, \"Esto es agua\". Su equivalente con egon es dago.",
       "example": {
         "basque": "Hura Jon da.",
         "english": "He is Jon.",
@@ -14038,7 +14038,7 @@
       "topic": "greetings",
       "pronunciation": "DAH-goh",
       "notes": "Dago is the form of egon for hura, he, she, or it. It is the form most learners meet first, inside non dago?, \"Where is it?\" It answers with a place, as in Han dago, \"It is over there.\" Its izan counterpart is da.",
-      "notesEs": "Dago es la forma de egon para hura, él o ella. Es la forma que casi todos los que aprenden conocen primero, en non dago, \"¿Dónde está?\". Responde con un lugar, como en Han dago, \"Está allí\". Su equivalente con izan es la forma da.",
+      "notesEs": "Dago es la forma de egon para hura, él, ella o ello. Es la forma que casi todos los que aprenden conocen primero, en non dago, \"¿Dónde está?\". Responde con un lugar, como en Han dago, \"Está allí\". Su equivalente con izan es la forma da.",
       "example": {
         "basque": "Mikel han dago.",
         "english": "Mikel is over there.",
@@ -16225,7 +16225,7 @@
       "notesEs": "Trafikoa es tráfico, el de vehículos. También significa comercio y tráfico ilegal, como en jendeen trafikoa.",
       "example": {
         "basque": "Ordu horretan ez da trafiko handirik izaten.",
-        "english": "There is not much traffic at that hour.",
+        "english": "There is usually not much traffic at that hour.",
         "spanish": "A esa hora no suele haber mucho tráfico."
       }
     },
@@ -16376,7 +16376,7 @@
     {
       "id": "ikastetxea",
       "basque": "Ikastetxea",
-      "english": "School (the building)",
+      "english": "School (building or institution)",
       "spanish": "Centro escolar / Colegio",
       "cefr": "B1",
       "topic": "city",
@@ -16417,7 +16417,7 @@
       "notesEs": "Zerbitzugunea es una estación de servicio, donde los coches repostan.",
       "example": {
         "basque": "Gasolina zerbitzugune gehienak itxi behar izan dituzte.",
-        "english": "They have had to close most of the gas stations.",
+        "english": "They have had to close most of the service stations.",
         "spanish": "Han tenido que cerrar la mayoría de las estaciones de servicio."
       }
     },
@@ -16664,12 +16664,12 @@
     {
       "id": "berogailua",
       "basque": "Berogailua",
-      "english": "Heater",
+      "english": "Heater / Radiator",
       "spanish": "Calefactor / Radiador",
       "cefr": "B2",
       "topic": "home",
       "pronunciation": "beh-roh-gai-LOO-ah",
-      "notes": "Berogailua is heater. It is bero, hot, plus gailu, device.",
+      "notes": "Berogailua is a heater or radiator. It is bero, hot, plus gailu, device.",
       "notesEs": "Berogailua es calefactor o radiador. Es bero, caliente, más gailu, aparato.",
       "example": {
         "basque": "Berogailua piztuta dago.",
