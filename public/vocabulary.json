@@ -17885,7 +17885,7 @@
             "Mi",
             "amigo",
             "y",
-            "los dos",
+            "nosotros dos",
             "vamos."
           ],
           "trEs": "Vamos mi amigo y yo."
@@ -18001,11 +18001,11 @@
             ],
             [
               "ikusten",
-              "seeing"
+              "see"
             ],
             [
               "dugu.",
-              "we are."
+              "(we)."
             ]
           ],
           "tr": "At the top we see the sea.",
@@ -18025,11 +18025,11 @@
             ],
             [
               "edaten",
-              "drinking"
+              "drink"
             ],
             [
               "dugu.",
-              "we are."
+              "(we)."
             ]
           ],
           "tr": "We drink water.",
@@ -18099,11 +18099,11 @@
             ],
             [
               "itzultzen",
-              "returning"
+              "return"
             ],
             [
               "gara.",
-              "we are."
+              "(we)."
             ]
           ],
           "tr": "We return home.",
@@ -19522,7 +19522,7 @@
             "La familia",
             "del caserío",
             "nombre",
-            "tiene."
+            "lleva."
           ],
           "trEs": "La familia lleva el nombre del caserío."
         },
@@ -19847,7 +19847,7 @@
               "(do)."
             ]
           ],
-          "tr": "The children still wait today.",
+          "tr": "Today too the children wait.",
           "wEs": [
             "Hoy",
             "también",
@@ -20331,7 +20331,7 @@
           "tr": "Grandfather is at the table.",
           "wEs": [
             "El abuelo",
-            "en la mesa",
+            "a la mesa",
             "está."
           ],
           "trEs": "El abuelo está a la mesa."
