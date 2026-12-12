@@ -8098,10 +8098,10 @@
       "cefr": "A1",
       "topic": "colors",
       "pronunciation": "koh-LOH-reh-ah",
-      "notes": "Kolorea is color, and kolore is the root. Zer kolore da? is \"What color is it?\" Koloretsu is colorful, koloregabea is colorless, and koloretan is in color, as opposed to black and white.",
-      "notesEs": "Kolorea es color y kolore es la raíz. Zer kolore da? es \"¿De qué color es?\". Koloretsu es colorido, koloregabea es incoloro y koloretan es en color, por oposición al blanco y negro.",
+      "notes": "Kolorea is color, and kolore is the root. Zer koloretakoa da? is \"What color is it?\" Koloretsu is colorful, koloregabea is colorless, and koloretan is in color, as opposed to black and white.",
+      "notesEs": "Kolorea es color y kolore es la raíz. Zer koloretakoa da? es \"¿De qué color es?\". Koloretsu es colorido, koloregabea es incoloro y koloretan es en color, por oposición al blanco y negro.",
       "example": {
-        "basque": "Zer kolore da?",
+        "basque": "Zer koloretakoa da?",
         "english": "What color is it?",
         "spanish": "¿De qué color es?"
       }
