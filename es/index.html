@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ikasi &amp; Go&trade;: aprende euskera desde el inglés</title>
-<meta name="description" content="Ikasi &amp; Go enseña euskera a partir del inglés, con pronunciación, frases de ejemplo y una nota breve para cada palabra. La app está en inglés.">
-<meta property="og:title" content="Ikasi &amp; Go&trade;: aprende euskera desde el inglés">
-<meta property="og:description" content="Euskera con su cultura, para quien lee inglés. La app está en inglés; la versión en castellano está prevista para 2027.">
+<title>Ikasi &amp; Go&trade;: aprende euskera en español</title>
+<meta name="description" content="Aprende euskera en español. Un camino de lecciones guiadas, juegos y una frase de ejemplo y una nota breve para cada palabra. Gratis en el App Store.">
+<meta property="og:title" content="Ikasi &amp; Go&trade;: aprende euskera en español">
+<meta property="og:description" content="Euskera con su cultura, explicado en español. Gratis en el App Store para iPhone y iPad.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://ikasiandgo.com/es/">
@@ -45,24 +45,12 @@ a.cta:hover{color:#fff;transform:translateY(2px);box-shadow:0 3px 0 var(--green-
 a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
 .cta svg{width:19px;height:19px;fill:currentColor;flex:0 0 auto;}
 .cta-note{font-size:13px;font-weight:700;color:var(--faint);}
+.price-line{margin-top:14px;font-size:14px;color:var(--muted);max-width:44ch;}
+.price-line b{color:var(--ink);font-weight:800;}
 .phone{position:relative;margin:0 auto;width:min(300px,80vw);border-radius:42px;padding:10px;background:linear-gradient(160deg,#2b3134,#0e1112);box-shadow:var(--shadow);}
 .phone img{border-radius:33px;width:100%;height:auto;}
-.warn{margin-top:18px;display:inline-block;font-size:15px;color:var(--ink);background:color-mix(in srgb,var(--red) 12%,transparent);border-radius:10px;padding:8px 14px;}
-.warn b{color:var(--red);font-weight:900;}
-.warn a{font-weight:800;}
-#antes,#castellano{scroll-margin-top:90px;}
-.soon-line{margin-top:10px;font-size:14px;font-weight:700;color:var(--muted);}
-.soon-line a{font-weight:900;}
 .phone-cap{margin-top:12px;font-size:13px;font-weight:700;color:var(--faint);text-align:center;}
 
-/* the notice is the point of this page, so it sits high and reads plainly */
-.notice{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:18px;padding:24px 26px;box-shadow:var(--shadow-sm);margin:8px 0 40px;}
-.notice h2{font-size:clamp(20px,2.6vw,26px);font-weight:900;letter-spacing:-0.02em;line-height:1.2;}
-.notice p{margin-top:10px;font-size:16px;color:var(--muted);max-width:68ch;}
-.notice p b{color:var(--ink);font-weight:800;}
-
-.soon{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:900;letter-spacing:0.1em;text-transform:uppercase;color:#fff;background:var(--green);border-radius:999px;padding:6px 14px;margin-bottom:14px;}
-.soon::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;opacity:.85;}
 .block{padding:44px 0;border-top:1px solid var(--line);}
 .block h2{font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:-0.025em;line-height:1.15;}
 .block p{margin-top:12px;font-size:16px;color:var(--muted);max-width:62ch;}
@@ -74,7 +62,7 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;gap:36px;padding:40px 0 28px;text-align:center;}
   .kaixo{justify-content:center;}
-  .sub{margin-left:auto;margin-right:auto;}
+  .sub,.price-line{margin-left:auto;margin-right:auto;}
   .cta-row{justify-content:center;}
 }
 </style>
@@ -96,37 +84,33 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
 <section class="hero">
   <div class="hero-copy">
     <div class="kaixo">Kaixo!</div>
-    <h1>Euskera,<br><span class="green">aprendido desde el inglés.</span></h1>
-    <p class="sub">Ikasi &amp; Go enseña euskera a quien habla inglés: <b><span data-count="words">1081</span> palabras y expresiones</b>, cada una con su guía de pronunciación, una frase de ejemplo y una nota breve. Las notas explican cómo se usan las palabras y de dónde vienen.</p>
-    <p class="warn"><b>Importante:</b> la app está en inglés. <a href="#antes">Lee esto antes de descargarla</a>.</p>
-    <p class="soon-line">Versión en castellano: <a href="#castellano">próximamente</a></p>
+    <h1>Euskera,<br><span class="green">explicado en español.</span></h1>
+    <p class="sub">Ikasi &amp; Go te enseña euskera desde cero, en español. Son <b><span data-count="words">1081</span> palabras y expresiones</b>, cada una con una frase de ejemplo y una nota breve. Las notas explican cómo se usan las palabras y de dónde vienen.</p>
+    <div class="cta-row">
+      <a class="cta" href="https://apps.apple.com/es/app/ikasi-go/id6779068134"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.42 2.2-1.13 3-.85.96-2.23 1.7-3.38 1.6-.14-1.1.42-2.25 1.1-3 .78-.86 2.16-1.5 3.24-1.55.03.15.04.3.04.45h.13zm3.98 15.8c-.6 1.4-.89 2.02-1.66 3.25-1.08 1.72-2.6 3.86-4.48 3.88-1.67.02-2.1-1.09-4.37-1.08-2.27.01-2.74 1.1-4.42 1.08-1.88-.02-3.32-1.95-4.4-3.67C-1.9 15.98-2.2 10.3.02 7.3 1.33 5.5 3.3 4.4 5.16 4.4c1.9 0 3.09 1.05 4.66 1.05 1.52 0 2.45-1.05 4.65-1.05 1.65 0 3.4.9 4.65 2.45-4.09 2.24-3.42 8.08.23 9.38z"/></svg>Descargar en el App&nbsp;Store</a>
+      <span class="cta-note">iPhone y iPad</span>
+    </div>
+    <p class="price-line">Gratis para empezar. <b>Ikasi Pro es un plan anual</b> que lo desbloquea todo, también las lecciones, los juegos y el vocabulario nuevos a medida que lleguen.</p>
   </div>
   <div>
-    <div class="phone"><img src="/assets/shots/01-home.png" width="414" height="900" alt="Pantalla de inicio de Ikasi &amp; Go, en inglés"></div>
-    <p class="phone-cap">Así se ve la app: todo en inglés.</p>
+    <div class="phone"><img src="/assets/shots/es-01-home.png" width="414" height="900" fetchpriority="high" alt="Pantalla de inicio de Ikasi &amp; Go en español, con la siguiente lección, los niveles y la palabra del día"></div>
+    <p class="phone-cap">Así se ve la app en español.</p>
   </div>
-</section>
-
-<section class="notice" id="antes">
-  <h2>Antes de descargarla</h2>
-  <p><b>La app está completamente en inglés.</b> Las traducciones, las explicaciones y los ejercicios están en inglés, no en castellano.</p>
-  <p>Si lees inglés con soltura, está hecha para ti. Si no, todavía no es la app adecuada para ti, y preferimos decírtelo antes de que la descargues.</p>
-</section>
-
-<section class="block soon-block" id="castellano">
-  <div class="soon">Próximamente · 2027</div>
-  <h2>¿Y en castellano?</h2>
-  <p>Esperamos lanzar una versión en castellano en 2027. Si quieres que te avisemos cuando esté lista, escríbenos a <a href="mailto:hello@ikasiandgo.com?subject=Versi%C3%B3n%20en%20castellano">hello@ikasiandgo.com</a> con el asunto «Versión en castellano».</p>
 </section>
 
 <section class="block">
-  <h2>Si lees inglés, esto es lo que incluye</h2>
+  <h2>En español o en inglés</h2>
+  <p>La interfaz, las lecciones, las lecturas, los juegos y las notas de cada palabra están en español. Si prefieres el inglés, puedes cambiar de idioma en el menú cuando quieras.</p>
+  <p>La primera lección incluye una guía para leer el euskera, que se lee casi como el español.</p>
+</section>
+
+<section class="block">
+  <h2>Qué incluye</h2>
   <ul class="list">
     <li><b><span data-count="words">1081</span></b> palabras y expresiones, de A1 a B2, en <b><span data-count="topics">17</span></b> temas</li>
-    <li><b><span data-count="lessons">120</span></b> lecciones guiadas en <b><span data-count="chapters">40</span></b> capítulos</li>
+    <li><b><span data-count="lessons">120</span></b> lecciones guiadas en <b><span data-count="chapters">40</span></b> capítulos, <b><span data-count="lessons-free">44</span></b> de ellas gratis</li>
     <li>Siete juegos y lecturas cortas en euskera</li>
     <li>Funciona sin conexión. Sin cuenta y sin anuncios</li>
-    <li>Gratis para empezar</li>
   </ul>
   <div class="cta-row">
     <a class="cta" href="https://apps.apple.com/es/app/ikasi-go/id6779068134"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.42 2.2-1.13 3-.85.96-2.23 1.7-3.38 1.6-.14-1.1.42-2.25 1.1-3 .78-.86 2.16-1.5 3.24-1.55.03.15.04.3.04.45h.13zm3.98 15.8c-.6 1.4-.89 2.02-1.66 3.25-1.08 1.72-2.6 3.86-4.48 3.88-1.67.02-2.1-1.09-4.37-1.08-2.27.01-2.74 1.1-4.42 1.08-1.88-.02-3.32-1.95-4.4-3.67C-1.9 15.98-2.2 10.3.02 7.3 1.33 5.5 3.3 4.4 5.16 4.4c1.9 0 3.09 1.05 4.66 1.05 1.52 0 2.45-1.05 4.65-1.05 1.65 0 3.4.9 4.65 2.45-4.09 2.24-3.42 8.08.23 9.38z"/></svg>Descargar en el App&nbsp;Store</a>
@@ -136,7 +120,7 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
 
 <footer>
   <span>© 2026 Ikasi &amp; Go&trade; · <a href="mailto:hello@ikasiandgo.com">hello@ikasiandgo.com</a></span>
-  <span><a href="https://apps.apple.com/es/app/ikasi-go/id6779068134">App Store</a> · <a href="https://www.facebook.com/ikasiandgo">Facebook</a> · <a href="/" hreflang="en" lang="en">English</a> · <a href="/privacy.html" hreflang="en">Privacidad (en inglés)</a> · <a href="/terms.html" hreflang="en">Términos (en inglés)</a></span>
+  <span><a href="https://apps.apple.com/es/app/ikasi-go/id6779068134">App Store</a> · <a href="https://www.facebook.com/ikasiandgo">Facebook</a> · <a href="/es/">Inicio</a> · <a href="/es/soporte.html">Soporte</a> · <a href="/es/privacidad.html">Privacidad</a> · <a href="/es/condiciones.html">Condiciones</a> · <a href="/" hreflang="en" lang="en">English</a></span>
 </footer>
 
 </div>
