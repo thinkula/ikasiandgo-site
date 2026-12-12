@@ -1808,6 +1808,46 @@ function Lauburu(props){
     </svg>
   );
 }
+// Basque linen (linge basque, from the northern Basque Country) is white cloth
+// with bands of colored stripes. LINEN is one band of it in the app's greens,
+// 10px tall, used as a thin edge on the home header and the Pro card.
+var LINEN="linear-gradient(to bottom,#fff 0px,#fff 2px,#0E7A40 2px,#0E7A40 4px,#fff 4px,#fff 5px,#19A85A 5px,#19A85A 6px,#fff 6px,#fff 7px,#0E7A40 7px,#0E7A40 9px,#fff 9px,#fff 10px)";
+// The txapela, the Basque beret, with the short stalk on its crown. The
+// txapela card says a championship is named after the txapela the winner
+// receives, so the home screen puts one beside the count of mastered words.
+// Side view, tilted a little: the wide flat crown overhangs a narrower
+// headband, and the stalk stands up from the middle.
+function Txapela(props){
+  var w=props.size||22,color=props.color||"#2C2C2E";
+  return(
+    <svg viewBox="0 0 34 18" width={w} height={w*18/34} aria-hidden="true" style={{display:"inline-block",verticalAlign:"middle",flexShrink:0}}>
+      <g transform="rotate(-7 17 9)">
+        <path d="M1.5,9.6 C1.5,5.4 8.5,3.2 17,3.2 C25.5,3.2 32.5,5.4 32.5,9.2 C32.5,11.2 29.5,12.2 25,12.4 L9,12.4 C4.5,12.2 1.5,11.4 1.5,9.6 Z" fill={color}/>
+        <path d="M8.5,12 L25.5,12 L25,15.2 C21,16.5 13,16.5 9,15.2 Z" fill={color}/>
+        <path d="M17,3.6 L17.6,0.8" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round"/>
+      </g>
+    </svg>
+  );
+}
+// The eguzkilore, the dried thistle flower (Carlina acaulis) hung on front
+// doors in the Basque Country to protect the house. A golden disc in a ring of
+// long pointed bracts. Drawn pale, as decoration on Today's word.
+function Eguzkilore(props){
+  var s=props.size||100;
+  var bract="M96.5,72 C97.5,48 99,24 100,8 C101,24 102.5,48 103.5,72 Z";
+  var inner="M97,74 C98,56 99.2,38 100,26 C100.8,38 102,56 103,74 Z";
+  var ring=[];for(var i=0;i<28;i++)ring.push(i*360/28);
+  var dots=[];[16,27].forEach(function(r,ri){var n=ri===0?9:15;for(var j=0;j<n;j++){var a=(j/n)*Math.PI*2+(ri?0.2:0);dots.push([100+r*Math.cos(a),100+r*Math.sin(a)]);}});
+  return(
+    <svg viewBox="0 0 200 200" width={s} height={s} aria-hidden="true" style={{display:"block"}}>
+      {ring.map(function(a){return <path key={"b"+a} d={bract} fill={props.bract||"#F1E8CC"} transform={"rotate("+a+" 100 100)"}/>;})}
+      {ring.map(function(a){return <path key={"i"+a} d={inner} fill={props.inner||"#EADFBD"} transform={"rotate("+(a+360/56)+" 100 100)"}/>;})}
+      <circle cx="100" cy="100" r="36" fill={props.disc||"#E6D6A6"}/>
+      {dots.map(function(d,k){return <circle key={"d"+k} cx={d[0]} cy={d[1]} r="2.6" fill={props.dot||"#D8C48C"}/>;})}
+      <circle cx="100" cy="100" r="5" fill={props.dot||"#D8C48C"}/>
+    </svg>
+  );
+}
 function Confetti(){
   var colors=["#19A85A","#FF6B35","#00B4D8","#F72585","#FFD700","#9B5DE5"];
   var pieces=[];
@@ -2389,7 +2429,7 @@ function HomeScreen(props){
       React.createElement("div",{style:{height:8,backgroundColor:"#F2F2F7",borderRadius:4,overflow:"hidden",marginBottom:8}},React.createElement("div",{style:{height:"100%",backgroundColor:"#19A85A",borderRadius:3,width:pct+"%"}})),
       React.createElement("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:8}},
         React.createElement("p",{style:{margin:0,fontSize:11,color:"#8E8E93",fontWeight:500}},numFmt(srsStats.learned)+TX(" of "," de ")+numFmt(isPro?VOCABULARY.length:VOCABULARY.filter(isFreeWord).length)+TX(" words learned"," palabras aprendidas")),
-        React.createElement("p",{style:{margin:0,fontSize:11,color:srsStats.mastered>0?"#19A85A":"#8E8E93",fontWeight:700,whiteSpace:"nowrap"}},numFmt(srsStats.mastered)+TX(" mastered"," dominadas"))),
+        React.createElement("p",{style:{margin:0,fontSize:11,color:srsStats.mastered>0?"#19A85A":"#8E8E93",fontWeight:700,whiteSpace:"nowrap",display:"flex",alignItems:"center",gap:5}},React.createElement(Txapela,{size:22,color:srsStats.mastered>0?"#2C2C2E":"#C7C7CC"}),numFmt(srsStats.mastered)+TX(" mastered"," dominadas"))),
       (!isPro&&srsStats.learned>0&&srsStats.learned===srsStats.total)?React.createElement("div",{style:{marginTop:10,backgroundColor:"#FFF8F0",border:"1.5px solid #F59E0B",borderRadius:12,padding:"10px 12px"}},React.createElement("p",{style:{margin:0,fontSize:12,fontWeight:800,color:"#D97706"}},TX("A1 complete! Unlock A2, B1, and B2 to keep going.","¡A1 completado! Desbloquea A2, B1 y B2 para seguir.")),React.createElement("button",{onClick:onUpgrade,style:{marginTop:8,backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"6px 12px",fontSize:11,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}},TX("Get Pro","Hazte Pro"))):null
     );
   }
@@ -2422,7 +2462,7 @@ function HomeScreen(props){
   return(<div style={{maxWidth:"var(--shell)",margin:"0 auto",display:"flex",flexDirection:"column",minHeight:"100vh",backgroundColor:"#F2F2F7"}}>
 
     {/* ── Header ── */}
-    <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:0,flexShrink:0,position:"relative",overflow:"hidden"}}>
+    <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:10,flexShrink:0,position:"relative",overflow:"hidden"}}>
       {/* A faint lauburu on the right of the header, cut off by its bottom
           edge. It sits on the right because the app icon on the left already
           carries one. */}
@@ -2480,6 +2520,8 @@ function HomeScreen(props){
           </button>
         </div>
       </div>
+      {/* A band of Basque linen along the bottom edge, edge to edge. */}
+      <div aria-hidden="true" style={{position:"absolute",left:0,right:0,bottom:0,height:10,background:LINEN}}/>
     </div>
 
     {/* ── Today, opened from the streak pill in the header: the day's count
@@ -2599,13 +2641,15 @@ function HomeScreen(props){
       {/* ── Word of the day, full width now that the Today card is the panel
              under the streak pill. ── */}
       {wotd&&(
-        <button onClick={function(){onBrowse(wotd.id);}} style={{backgroundColor:"#fff",border:"none",borderRadius:16,padding:"13px 14px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",cursor:"pointer",fontFamily:"inherit",textAlign:"left",width:"100%"}}>
-          <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:6}}>
+        <button onClick={function(){onBrowse(wotd.id);}} style={{backgroundColor:"#fff",border:"none",borderRadius:16,padding:"13px 14px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",cursor:"pointer",fontFamily:"inherit",textAlign:"left",width:"100%",position:"relative",overflow:"hidden"}}>
+          {/* A pale eguzkilore low in the right corner, cut off by the edge. */}
+          <div aria-hidden="true" style={{position:"absolute",right:-30,bottom:-46,lineHeight:0}}><Eguzkilore size={120}/></div>
+          <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:6,position:"relative"}}>
             <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{TX("Today's word","Palabra del día")}</p>
             <p style={{margin:0,fontSize:12,color:"#19A85A",fontWeight:800,whiteSpace:"nowrap"}}>{TX("See the word card →","Ver la ficha →")}</p>
           </div>
-          <p style={{margin:0,fontSize:18,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.3,lineHeight:1.2}}>{wotd.basque}<span style={{fontSize:13,fontWeight:600,color:"#555",letterSpacing:0,marginLeft:8}}>{gl(wotd)}</span></p>
-          {wotd.pronunciation&&<p style={{margin:"3px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600}}>{wotd.pronunciation}</p>}
+          <p style={{margin:0,fontSize:18,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.3,lineHeight:1.2,position:"relative"}}>{wotd.basque}<span style={{fontSize:13,fontWeight:600,color:"#555",letterSpacing:0,marginLeft:8}}>{gl(wotd)}</span></p>
+          {wotd.pronunciation&&<p style={{margin:"3px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600,position:"relative"}}>{wotd.pronunciation}</p>}
         </button>
       )}
 
@@ -2618,7 +2662,9 @@ function HomeScreen(props){
           was the way to Pro, so that is what stays. */}
       {/* Not while the trial-ended card above is showing: one ask per screen. */}
       {!isPro&&!(props.trialEnded&&!trialCardHidden)&&(
-        <div style={{backgroundColor:"#fff",borderRadius:16,padding:"14px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}}>
+        <div style={{backgroundColor:"#fff",borderRadius:16,padding:"14px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",overflow:"hidden"}}>
+          {/* The same band of Basque linen as the header, along the top. */}
+          <div aria-hidden="true" style={{height:10,margin:"-14px -14px 12px",background:LINEN}}/>
           <p style={{margin:"0 0 4px",fontSize:13,fontWeight:800,color:"#1A1A1A"}}>Ikasi Pro</p>
           <p style={{margin:"0 0 10px",fontSize:12,color:"#8E8E93",lineHeight:1.45}}>{TX(proWords+" more words at A2, B1, and B2, "+proLessons+" more lessons, and "+proStories+" more stories.",proWords+" palabras más en A2, B1 y B2, "+proLessons+" lecciones más y "+proStories+" historias más.")}</p>
           <button onClick={onUpgrade} style={{display:"block",width:"100%",backgroundColor:"#FFF8F0",border:"1.5px solid #FED7AA",borderRadius:12,padding:"10px",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
