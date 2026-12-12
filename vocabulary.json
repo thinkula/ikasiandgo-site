@@ -90,7 +90,7 @@
       "topic": "greetings",
       "pronunciation": "ES",
       "notes": "Ez also works as a prefix meaning not or un-. Ezagun is known, and ezezagun is unknown.",
-      "notesEs": "Ez también funciona como prefijo con el sentido de no o des-. Ezagun es conocido y ezezagun es desconocido.",
+      "notesEs": "Ez también funciona como prefijo de negación, como el des- del español. Ezagun es conocido y ezezagun es desconocido.",
       "example": {
         "basque": "Ez, eskerrik asko.",
         "english": "No, thank you.",
@@ -202,7 +202,7 @@
       "topic": "greetings",
       "pronunciation": "gah-BON",
       "notes": "Gabon is the usual after-dark greeting in the south, whether you are arriving or leaving. It completes the day cycle of egun on in the morning, arratsalde on in the afternoon, and gabon at night. Gabon gaua is Christmas Eve, Gabonak is the Christmas season, and Eguberri is Christmas Day.",
-      "notesEs": "Gabon es el saludo habitual en el sur cuando ya es de noche, tanto al llegar como al irse. Completa el ciclo del día, con egun on por la mañana, arratsalde on por la tarde y gabon por la noche. Gabon gaua es Nochebuena, Gabonak es la Navidad y Eguberri es el día de Navidad.",
+      "notesEs": "Gabon es el saludo habitual en el sur cuando ya es de noche, tanto al llegar como al irse. Completa el ciclo del día, con egun on por la mañana, arratsalde on por la tarde y gabon por la noche. Gabon gaua es Nochebuena, Gabonak son las Navidades y Eguberri es el día de Navidad.",
       "example": {
         "basque": "Gabon, Jon.",
         "english": "Good night, Jon.",
@@ -812,7 +812,7 @@
       "topic": "family",
       "pronunciation": "lah-GOON-ah",
       "notes": "Laguna is a friend or companion. Adiskidea is also used for friend. Lagunartea is a circle of friends. Lagundu, to help or accompany, has the same root. Nire laguna is my friend.",
-      "notesEs": "Laguna es amigo o compañero. Adiskidea también se usa para amigo. Lagunartea es un grupo de amigos. Lagundu, ayudar o acompañar, tiene la misma raíz. Nire laguna es mi amigo.",
+      "notesEs": "La palabra laguna significa amigo o compañero. Adiskidea también se usa para amigo. Lagunartea es un grupo de amigos. Lagundu, ayudar o acompañar, tiene la misma raíz. Nire laguna es mi amigo.",
       "example": {
         "basque": "Ane nire laguna da.",
         "english": "Ane is my friend.",
@@ -1212,7 +1212,7 @@
       "topic": "body",
       "pronunciation": "ES-koo-ah",
       "notes": "Eskua is the hand, and eskuak is hands. Eskubidea, a right, is literally hand way.",
-      "notesEs": "Eskua es la mano y eskuak es las manos. Eskubidea, derecho, es literalmente camino de la mano.",
+      "notesEs": "Eskua es la mano y eskuak es las manos. Eskubidea, un derecho, es literalmente camino de la mano.",
       "example": {
         "basque": "Bi esku eta bi oin.",
         "english": "Two hands and two feet.",
@@ -1580,7 +1580,7 @@
       "topic": "emotions",
       "pronunciation": "POH-sah",
       "notes": "Poza is joy, the noun. Pozik is happy, and poztu is to make or become happy. Zer poza! is \"What joy!\"",
-      "notesEs": "Poza es alegría, el sustantivo. Pozik es contento y poztu es alegrar o alegrarse. Zer poza! es \"¡Qué alegría!\".",
+      "notesEs": "La palabra poza es alegría, el sustantivo. Pozik es contento y poztu es alegrar o alegrarse. Zer poza! es \"¡Qué alegría!\".",
       "example": {
         "basque": "Zer poza!",
         "english": "What joy!",
@@ -1904,7 +1904,7 @@
       "example": {
         "basque": "Maite dut euskara.",
         "english": "I love Basque.",
-        "spanish": "Amo el euskera."
+        "spanish": "Me encanta el euskera."
       }
     },
     {
@@ -2669,7 +2669,7 @@
       "topic": "family",
       "pronunciation": "bee-see-lah-GOON-ah",
       "notes": "Bizilaguna is a neighbor, bizi, to live, plus laguna, companion.",
-      "notesEs": "Bizilaguna es un vecino, de bizi, vivir, más laguna, compañero.",
+      "notesEs": "Bizilaguna es un vecino, de bizi, vivir, más la palabra laguna, compañero.",
       "example": {
         "basque": "Bizilaguna adeitsua da.",
         "english": "The neighbor is polite.",
@@ -3022,7 +3022,7 @@
       "topic": "travel",
       "pronunciation": "moo-GAHL-deh-ah",
       "notes": "Mugaldea is a border area, muga, border, plus aldea, side. The French-Spanish border runs through the Basque Country. Mugakidea is a border neighbor.",
-      "notesEs": "Mugaldea es una zona fronteriza, de muga, frontera, más aldea, lado. La frontera entre Francia y España atraviesa Euskal Herria. Mugakidea es un vecino de frontera.",
+      "notesEs": "Mugaldea es una zona fronteriza, de muga, frontera, más la palabra aldea, lado. La frontera entre Francia y España atraviesa Euskal Herria. Mugakidea es un vecino de frontera.",
       "example": {
         "basque": "Mugaldean bizi direnak.",
         "english": "Those who live in the border area.",
@@ -3107,7 +3107,7 @@
       "example": {
         "basque": "Soldata txikia da.",
         "english": "The salary is small.",
-        "spanish": "El sueldo es pequeño."
+        "spanish": "El sueldo es bajo."
       }
     },
     {
@@ -3391,7 +3391,7 @@
       "topic": "adjectives",
       "pronunciation": "OH-soh-ah",
       "notes": "Osoa is whole or complete. Osotasuna is wholeness or completeness, and osotu is to complete. Oso, very, is the same word used as an adverb.",
-      "notesEs": "Osoa es entero o completo. Osotasuna es totalidad o integridad y osotu es completar. Oso, muy, es la misma palabra usada como adverbio.",
+      "notesEs": "Osoa es entero o completo. Osotasuna es totalidad o integridad y osotu es completar. La palabra oso, muy, es la misma usada como adverbio.",
       "example": {
         "basque": "Aste osoa.",
         "english": "The whole week.",
@@ -3690,7 +3690,7 @@
       "topic": "culture",
       "pronunciation": "moh-der-nee-TAH-teh-ah",
       "notes": "Modernitatea is modernity. Moderno is modern.",
-      "notesEs": "Modernitatea es modernidad. Moderno es moderno.",
+      "notesEs": "Modernitatea es modernidad. Moderno se dice igual que en español.",
       "mcOnly": true,
       "example": {
         "basque": "Nire ikuspuntutik modernitatea eta etorkizuna bide berriak jorratzen saiatzean dago.",
@@ -4017,7 +4017,7 @@
       "example": {
         "basque": "Gogorra zen, baina lortu duzu!",
         "english": "It was hard, but you did it!",
-        "spanish": "Era difícil, ¡pero lo has conseguido!"
+        "spanish": "Era duro, ¡pero lo has conseguido!"
       }
     },
     {
@@ -4349,7 +4349,7 @@
       "topic": "work",
       "pronunciation": "el-BOO-roo-ah (h is silent)",
       "notes": "Helburua is a goal, hel-, from heldu, to arrive, plus buru. Buru, head, also means the end of something, so a helburua is the end you are trying to reach. Helburua lortu is to reach the goal.",
-      "notesEs": "Helburua es un objetivo, de hel-, de heldu, llegar, más buru. Buru, cabeza, también significa el final de algo, así que un helburua es el final al que quieres llegar. Helburua lortu es alcanzar el objetivo.",
+      "notesEs": "Helburua es un objetivo, formado por hel-, de heldu, llegar, más buru. Buru, cabeza, también significa el final de algo, así que un helburua es el final al que quieres llegar. Helburua lortu es alcanzar el objetivo.",
       "example": {
         "basque": "Helburua lortu dugu.",
         "english": "We achieved our goal.",
@@ -4573,7 +4573,7 @@
       "topic": "travel",
       "pronunciation": "ee-BEE-lee",
       "notes": "Ibili is to walk or go around. Ibiltzen naiz means \"I walk,\" and Non ibiltzen zara? means \"Where do you usually walk?\" Ibilaldi is a walk or an outing. Ibilgailua is a vehicle, a thing for getting around.",
-      "notesEs": "Ibili es andar o caminar. Ibiltzen naiz significa \"Ando\" y Non ibiltzen zara? significa \"¿Por dónde sueles andar?\". Ibilaldi es paseo o excursión. Ibilgailua es vehículo, una cosa que anda.",
+      "notesEs": "Ibili es andar o caminar. Ibiltzen naiz significa \"Ando\" y Non ibiltzen zara? significa \"¿Por dónde sueles andar?\". Ibilaldi es paseo o excursión. Ibilgailua es vehículo, una cosa para desplazarse.",
       "example": {
         "basque": "Mendian ibiltzen naiz.",
         "english": "I walk in the mountains.",
@@ -5554,7 +5554,7 @@
       "topic": "colors",
       "pronunciation": "ber-DESH-kah",
       "notes": "Berdexka is greenish. The -xka suffix means somewhat or a bit, a diminutive used for approximate colors and sizes.",
-      "notesEs": "Berdexka es verdoso. El sufijo -xka significa algo o un poco, un diminutivo que se usa para colores y tamaños aproximados.",
+      "notesEs": "Berdexka es verdoso. El sufijo -xka significa un tanto o un poco, y es un diminutivo que se usa para colores y tamaños aproximados.",
       "example": {
         "basque": "Kolore berdexka du.",
         "english": "It has a greenish color.",
@@ -5858,7 +5858,7 @@
       "topic": "greetings",
       "pronunciation": "AH-dos",
       "notes": "Ados is OK or agreed. For a score it means tied. Ados nago is \"I agree,\" and ados gaude is \"We are agreed.\"",
-      "notesEs": "Ados es de acuerdo o vale. En un marcador significa empatados. Ados nago es \"Estoy de acuerdo\" y ados gaude es \"Estamos de acuerdo\".",
+      "notesEs": "Ados significa de acuerdo o vale. En un marcador significa empatados. Ados nago es \"Estoy de acuerdo\" y ados gaude es \"Estamos de acuerdo\".",
       "example": {
         "basque": "Ados, bihar ikusiko dugu.",
         "english": "OK, we will see tomorrow.",
@@ -6199,7 +6199,7 @@
       "example": {
         "basque": "Udazkena ederrena da.",
         "english": "Autumn is the most beautiful.",
-        "spanish": "El otoño es el más bonito."
+        "spanish": "El otoño es la estación más bonita."
       }
     },
     {
@@ -6259,7 +6259,7 @@
       "topic": "work",
       "pronunciation": "chos-TEH-nah",
       "notes": "Txostena is report or document. Txostena idatzi is to write a report, and urteko txostena is annual report. Official documents in the Basque public administration are issued in Basque alongside Spanish.",
-      "notesEs": "Txostena es informe o documento. Txostena idatzi es escribir un informe y urteko txostena es informe anual. Los documentos oficiales de la administración pública vasca se emiten en euskera junto con el español.",
+      "notesEs": "Txostena es informe o documento. Txostena idatzi es escribir un informe y urteko txostena es informe anual. Los documentos oficiales de la administración pública vasca se emiten en euskera y en español.",
       "example": {
         "basque": "Txostena prestatu behar dut.",
         "english": "I need to prepare the report.",
@@ -6323,7 +6323,7 @@
       "topic": "adjectives",
       "pronunciation": "neh-kah-GAR-ree-ah",
       "notes": "Nekagarria is tiring, neka-, from nekatu, plus -garri, causing. The same ending makes interesgarria, interesting, and harrigarria, amazing.",
-      "notesEs": "Nekagarria es agotador, de neka-, de nekatu, más -garri, que causa. La misma terminación forma interesgarria, interesante, y harrigarria, asombroso.",
+      "notesEs": "Nekagarria es agotador, formado por neka-, de nekatu, más -garri, que indica lo que causa algo. La misma terminación forma interesgarria, interesante, y harrigarria, asombroso.",
       "example": {
         "basque": "Lan hori oso nekagarria da.",
         "english": "That work is very tiring.",
@@ -6483,7 +6483,7 @@
       "topic": "numbers",
       "pronunciation": "low-ROH-gay (low rhymes with now)",
       "notes": "Laurogei is four twenties, from lau, four, and hogei, twenty. Compare French quatre-vingts for 80.",
-      "notesEs": "Laurogei es cuatro veintes, de lau, cuatro, y hogei, veinte. Compáralo con el francés quatre-vingts para 80.",
+      "notesEs": "Laurogei es cuatro veintes, de lau, cuatro, y hogei, veinte. Compáralo con el francés quatre-vingts, ochenta.",
       "example": {
         "basque": "Laurogei kilogramo.",
         "english": "Eighty kilograms.",
@@ -7107,7 +7107,7 @@
       "topic": "adjectives",
       "pronunciation": "BEE-see-ah",
       "notes": "Bizia is lively, vivid, or intense, an adjective. Do not confuse it with bizi, the verb to live. Bizi-bizia is very lively. Kolore bizia is a vivid color, and musika bizia is lively music. Bizitasuna is liveliness. The same root gives us bizitza, life, and bizirik, alive.",
-      "notesEs": "Bizia es vivo, animado o intenso, un adjetivo. No lo confundas con bizi, el verbo vivir. Bizi-bizia es muy vivo. Kolore bizia es color vivo y musika bizia es música animada. Bizitasuna es viveza. La misma raíz da bizitza, vida, y bizirik, vivo.",
+      "notesEs": "Bizia es vivo, animado o intenso, un adjetivo. No lo confundas con bizi, el verbo vivir. Bizi-bizia es muy vivo. Kolore bizia es color vivo y musika bizia es música animada. Bizitasuna es viveza. La misma raíz da bizitza, vida, y bizirik, con vida.",
       "example": {
         "basque": "Kolore bizia du.",
         "english": "It has a vivid color.",
@@ -7171,7 +7171,7 @@
       "topic": "greetings",
       "pronunciation": "BER-rees",
       "notes": "Berriz means again, as in berriz esan, say it again, and berriz etorri, come again. Berriz ere is once again. Berriro also means again, and it is the more usual word for it. Berriz has a second sense, on the other hand, as in nik nahi dut, zuk, berriz, ez, \"I want to, but you, on the other hand, do not.\"",
-      "notesEs": "Berriz significa otra vez, como en berriz esan, decirlo otra vez, y berriz etorri, venir otra vez. Berriz ere es una vez más. Berriro también significa otra vez y es la palabra más habitual para eso. Berriz tiene un segundo sentido, el de en cambio, como en nik nahi dut, zuk, berriz, ez, \"Yo quiero, tú, en cambio, no\".",
+      "notesEs": "Berriz significa otra vez, como en berriz esan, decirlo otra vez, y berriz etorri, venir otra vez. Berriz ere es una vez más. Berriro también significa otra vez y es la palabra más habitual para eso. Berriz tiene un segundo sentido, que equivale a en cambio, como en nik nahi dut, zuk, berriz, ez, \"Yo quiero; tú, en cambio, no\".",
       "example": {
         "basque": "Berriz, mesedez.",
         "english": "Again, please.",
@@ -7523,7 +7523,7 @@
       "topic": "emotions",
       "pronunciation": "ah-lai-tah-SOO-nah",
       "notes": "Alaitasuna is the noun, happiness or cheerfulness. Alai is the adjective, cheerful, and alaigarri is cheering. Zer alaitasun! means \"What happiness!\"",
-      "notesEs": "Alaitasuna es el sustantivo, alegría o jovialidad. Alai es el adjetivo, alegre, y alaigarri es que alegra. Zer alaitasun! significa \"¡Qué alegría!\".",
+      "notesEs": "Alaitasuna es el sustantivo, alegría o jovialidad. Alai es el adjetivo, alegre, y alaigarri es algo que alegra. Zer alaitasun! significa \"¡Qué alegría!\".",
       "example": {
         "basque": "Alaitasuna zabaltzen du.",
         "english": "He spreads happiness.",
@@ -7731,7 +7731,7 @@
       "topic": "greetings",
       "pronunciation": "AH-lah EH-reh (h is silent)",
       "notes": "Hala ere is nevertheless or even so, hala, so, plus ere, even. Zaila da, hala ere, saiatuko naiz is \"It is hard, but I will try anyway.\"",
-      "notesEs": "Hala ere es sin embargo o aun así, de hala, así, más ere, aun. Zaila da, hala ere, saiatuko naiz es \"Es difícil, pero lo intentaré de todos modos\".",
+      "notesEs": "Hala ere significa sin embargo o aun así. Se forma con hala, así, y ere, incluso. Zaila da, hala ere, saiatuko naiz es \"Es difícil, pero lo intentaré de todos modos\".",
       "example": {
         "basque": "Hala ere, joango naiz.",
         "english": "Even so, I will go.",
@@ -7891,7 +7891,7 @@
       "topic": "numbers",
       "pronunciation": "ER-dee-ah",
       "notes": "Erdia is half, and erdi is the root. Ordu erdia is half an hour, and erdiak is half past in telling time. Erdibitu is to halve, and erditik is from the middle.",
-      "notesEs": "Erdia es mitad o medio y erdi es la raíz. Ordu erdia es media hora y erdiak es y media al decir la hora. Erdibitu es partir por la mitad y erditik es desde el medio.",
+      "notesEs": "Erdia es mitad o medio y erdi es la raíz. Ordu erdia es media hora y erdiak se usa para decir y media al dar la hora. Erdibitu es partir por la mitad y erditik es desde el medio.",
       "example": {
         "basque": "Ordu erdia pasa da.",
         "english": "Half an hour has passed.",
@@ -7923,7 +7923,7 @@
       "topic": "adjectives",
       "pronunciation": "geh-YAH-goh",
       "notes": "Gehiago is more, built from gehi, plus, and the comparative -ago. Gehiegi is too much. Gehiago nahi dut is \"I want more,\" and pixka bat gehiago is a little more.",
-      "notesEs": "Gehiago es más, formado con gehi, más, y el comparativo -ago. Gehiegi es demasiado. Gehiago nahi dut es \"Quiero más\" y pixka bat gehiago es un poco más.",
+      "notesEs": "Gehiago significa más. Se forma con gehi, el más de las sumas, y el comparativo -ago. Gehiegi es demasiado. Gehiago nahi dut es \"Quiero más\" y pixka bat gehiago es un poco más.",
       "example": {
         "basque": "Gehiago nahi dut.",
         "english": "I want more.",
@@ -8739,7 +8739,7 @@
       "topic": "emotions",
       "pronunciation": "TRIS-teh-ah",
       "notes": "Triste is sad, from Latin tristis. Triste nago is \"I am sad.\" Tristura is the noun, sadness.",
-      "notesEs": "Triste es triste, del latín tristis. Triste nago es \"Estoy triste\". Tristura es el sustantivo, tristeza.",
+      "notesEs": "Triste se dice igual que en español y viene del latín tristis. Triste nago es \"Estoy triste\". Tristura es el sustantivo, tristeza.",
       "example": {
         "basque": "Triste nago gaur.",
         "english": "I am sad today.",
@@ -8819,7 +8819,7 @@
       "topic": "greetings",
       "pronunciation": "AL-dees",
       "notes": "Aldiz is on the other hand, however, or in contrast. It is aldi, time or turn, plus -z. Ni aldiz ez noa means \"I, on the other hand, am not going.\" Baina, but, is the simpler word.",
-      "notesEs": "Aldiz es en cambio, sin embargo o por el contrario. Es aldi, vez o turno, más -z. Ni aldiz ez noa significa \"Yo, en cambio, no voy\". Baina, pero, es la palabra más sencilla.",
+      "notesEs": "Aldiz es en cambio, sin embargo o por el contrario. Es aldi, vez o turno, más -z. Ni aldiz ez noa significa \"Yo, en cambio, no voy\". Baina, que significa pero, es la palabra más sencilla.",
       "example": {
         "basque": "Ni aldiz etxean geratuko naiz.",
         "english": "I, on the other hand, will stay at home.",
@@ -8931,7 +8931,7 @@
       "topic": "nature",
       "pronunciation": "LAI-noh-ah",
       "notes": "Lainoa is fog or mist, and lainotsu is foggy. Hodeia is the cloud up in the sky, and lainoa is the low, wet one that hugs the valleys.",
-      "notesEs": "Lainoa es niebla o bruma y lainotsu es neblinoso. Hodeia es la nube de arriba en el cielo y lainoa es la baja y húmeda que se pega a los valles.",
+      "notesEs": "Lainoa es niebla o bruma y lainotsu es neblinoso. Hodeia es la nube que está en lo alto del cielo y lainoa es la baja y húmeda que se pega a los valles.",
       "example": {
         "basque": "Lainoa dago mendian.",
         "english": "There is fog in the mountains.",
@@ -9268,7 +9268,7 @@
       "topic": "body",
       "pronunciation": "gheel-tsah-DOO-rah",
       "notes": "Giltzadura is a joint, in the body. Giltzadurak zaintzea is to care for joints. Giltza is a key. Giltzadurako mina is joint pain.",
-      "notesEs": "Giltzadura es articulación, en el cuerpo. Giltzadurak zaintzea es cuidar las articulaciones. Giltza es llave. Giltzadurako mina es dolor articular.",
+      "notesEs": "Giltzadura es articulación, la del cuerpo. Giltzadurak zaintzea es cuidar las articulaciones. Giltza es llave. Giltzadurako mina es dolor articular.",
       "example": {
         "basque": "Giltzadurako mina dut.",
         "english": "I have joint pain.",
@@ -9444,7 +9444,7 @@
       "topic": "travel",
       "pronunciation": "ah-seh-GOO-roo-ah",
       "notes": "Asegurua is insurance, a Romance loan, compare Spanish asegurar. Bidaia asegurua is travel insurance, and aseguru medikoa is medical insurance. Asegurua egin is to take out insurance. Aseguratua is insured.",
-      "notesEs": "Asegurua es seguro, un préstamo romance, compáralo con el español asegurar. Bidaia asegurua es seguro de viaje y aseguru medikoa es seguro médico. Asegurua egin es contratar un seguro. Aseguratua es asegurado.",
+      "notesEs": "Asegurua es seguro, un préstamo romance. Compáralo con el español asegurar. Bidaia asegurua es seguro de viaje y aseguru medikoa es seguro médico. Asegurua egin es contratar un seguro. Aseguratua es asegurado.",
       "example": {
         "basque": "Bidaia asegurua dut.",
         "english": "I have travel insurance.",
@@ -9620,7 +9620,7 @@
       "topic": "adjectives",
       "pronunciation": "LEH-oo-nah",
       "notes": "Leuna is smooth, gentle, or soft to the touch, and leun is the root. Leundu is to smooth or soften, and leuntasuna is smoothness. Azal leuna is smooth skin, doinu leuna is a gentle melody, and haize leuna is a gentle breeze. It is often used for textures and manner.",
-      "notesEs": "Leuna es liso o suave al tacto y leun es la raíz. Leundu es alisar o suavizar y leuntasuna es suavidad. Azal leuna es piel suave, doinu leuna es melodía suave y haize leuna es brisa suave. Se usa a menudo para texturas y maneras.",
+      "notesEs": "Leuna es liso o suave al tacto y leun es la raíz. Leundu es alisar o suavizar y leuntasuna es suavidad. Azal leuna es piel suave, doinu leuna es melodía suave y haize leuna es brisa suave. Se usa a menudo para texturas y para la forma de ser o de actuar.",
       "example": {
         "basque": "Zorua ez da erabat leuna.",
         "english": "The floor is not completely smooth.",
@@ -10084,7 +10084,7 @@
       "topic": "adjectives",
       "pronunciation": "ee-rown-KOR-rah",
       "notes": "Iraunkorra is lasting or sustainable, and garapen iraunkorra is sustainable development. Euskaltzaindia, the Basque Language Academy, also gives jasangarria for sustainable, a word that also means bearable.",
-      "notesEs": "Iraunkorra es duradero o sostenible y garapen iraunkorra es desarrollo sostenible. Euskaltzaindia, la Academia de la Lengua Vasca, también da jasangarria, que también significa soportable, para sostenible.",
+      "notesEs": "Iraunkorra es duradero o sostenible y garapen iraunkorra es desarrollo sostenible. Para sostenible, Euskaltzaindia, la Academia de la Lengua Vasca, da además jasangarria, una palabra que también significa soportable.",
       "example": {
         "basque": "Ekonomia iraunkorra behar dugu.",
         "english": "We need a sustainable economy.",
@@ -10212,7 +10212,7 @@
       "topic": "travel",
       "pronunciation": "ah-doo-AH-nah",
       "notes": "Aduana is customs, from Spanish aduana. Aduana kontrola is customs control.",
-      "notesEs": "Aduana es aduana, del español aduana. Aduana kontrola es control de aduanas.",
+      "notesEs": "Aduana se dice igual que en español, de donde viene. Aduana kontrola es control de aduanas.",
       "example": {
         "basque": "Aduanan gelditu ninduten.",
         "english": "They stopped me at customs.",
@@ -11236,7 +11236,7 @@
       "topic": "food",
       "pronunciation": "PEEL PEEL SAL-tsah",
       "notes": "Pil-pil is the sauce made by slowly swirling salt cod in olive oil and garlic until it emulsifies. The name comes from the sound of the gentle bubbling.",
-      "notesEs": "El pil-pil es la salsa que se hace moviendo despacio el bacalao en salazón en aceite de oliva y ajo hasta que emulsiona. El nombre viene del sonido del borboteo suave.",
+      "notesEs": "El pil-pil es la salsa que se hace moviendo despacio el bacalao salado en aceite de oliva con ajo hasta que emulsiona. El nombre viene del sonido del borboteo suave.",
       "example": {
         "basque": "Bakailaoa pil-pil saltsan prestatzen jakitea garrantzitsua da.",
         "english": "Knowing how to prepare cod in pil-pil sauce is important.",
@@ -11544,7 +11544,7 @@
       "example": {
         "basque": "Hogeita batgarren mendean bizi gara.",
         "english": "We live in the 21st century.",
-        "spanish": "Vivimos en el siglo veintiuno."
+        "spanish": "Vivimos en el siglo XXI."
       }
     },
     {
@@ -12340,7 +12340,7 @@
       "topic": "greetings",
       "pronunciation": "MEE-lah ES-ker DEH-nah-gah-teek",
       "notes": "Mila esker denagatik is \"Thank you for everything\", from mila esker, a thousand thanks, plus denagatik, for everything. It closes events and emails, or a long time spent with someone.",
-      "notesEs": "Mila esker denagatik es \"Mil gracias por todo\", de mila esker, mil gracias, más denagatik, por todo. Cierra actos y correos, o un largo tiempo pasado con alguien.",
+      "notesEs": "Mila esker denagatik es \"Mil gracias por todo\", de mila esker, mil gracias, más denagatik, por todo. Sirve para cerrar actos y correos, o para despedirse tras mucho tiempo con alguien.",
       "example": {
         "basque": "Mila esker denagatik, lagun.",
         "english": "Thank you for everything, friend.",
@@ -12500,7 +12500,7 @@
       "topic": "numbers",
       "pronunciation": "EH-tah lowr-DEH-nah (lowr rhymes with hour)",
       "notes": "Eta laurden is quarter past. Eta is and, and laurden is a quarter, so ordu bata eta laurden da is \"It is quarter past one.\" Euskaltzaindia, the Basque Language Academy, also accepts ordu bat eta laurdenak.",
-      "notesEs": "Eta laurden es y cuarto. Eta es y. Laurden es un cuarto, así que ordu bata eta laurden da es \"Es la una y cuarto\". Euskaltzaindia, la Academia de la Lengua Vasca, también acepta ordu bat eta laurdenak.",
+      "notesEs": "Eta laurden es y cuarto. Eta es la conjunción y, y laurden es un cuarto, así que ordu bata eta laurden da es \"Es la una y cuarto\". Euskaltzaindia, la Academia de la Lengua Vasca, también acepta ordu bat eta laurdenak.",
       "example": {
         "basque": "Ordu bata eta laurden da.",
         "english": "It is quarter past one.",
@@ -12612,7 +12612,7 @@
       "topic": "numbers",
       "pronunciation": "bee-der-KEH-tah",
       "notes": "Biderketa is multiplication. Bider is times or multiplied by. Biderketa taula is a multiplication table. Bi bider hiru sei da is \"Two times three is six.\"",
-      "notesEs": "Biderketa es multiplicación. Bider es por o multiplicado por. Biderketa taula es una tabla de multiplicar. Bi bider hiru sei da es \"Dos por tres son seis\".",
+      "notesEs": "Biderketa es multiplicación. Bider significa por, en el sentido de multiplicado por. Biderketa taula es una tabla de multiplicar. Bi bider hiru sei da es \"Dos por tres son seis\".",
       "example": {
         "basque": "Biderketa taula ikasi behar duzu.",
         "english": "You need to learn the multiplication table.",
@@ -12756,7 +12756,7 @@
       "topic": "body",
       "pronunciation": "MEE-nah",
       "notes": "Mina is pain, the physical kind. Min egin is to hurt. Non duzu mina? is \"Where does it hurt?\" Buruko mina is a headache, sabeleko mina is a stomachache, and hortzetako mina is a toothache. The root min appears in many compounds.",
-      "notesEs": "Mina es dolor, el físico. Min egin es doler o hacer daño. Non duzu mina? es \"¿Dónde te duele?\". Buruko mina es dolor de cabeza, sabeleko mina es dolor de barriga y hortzetako mina es dolor de dientes. La raíz min aparece en muchos compuestos.",
+      "notesEs": "Mina es dolor, el físico. Min egin es doler o hacer daño. Non duzu mina? es \"¿Dónde te duele?\". Buruko mina es dolor de cabeza, sabeleko mina es dolor de barriga y hortzetako mina es dolor de muelas. La raíz min aparece en muchos compuestos.",
       "example": {
         "basque": "Hanketan mina dut.",
         "english": "I have pain in my legs.",
@@ -12968,7 +12968,7 @@
       "example": {
         "basque": "Zer pena etorri ez izana.",
         "english": "What a shame you didn't come.",
-        "spanish": "Qué pena que no hayas venido."
+        "spanish": "¡Qué pena que no hayas venido!"
       }
     },
     {
@@ -13332,7 +13332,7 @@
       "topic": "greetings",
       "pronunciation": "OO-rah (h is silent)",
       "notes": "Hura does double duty as he, she, or it and as the far demonstrative, because Basque has no separate third person pronoun. It is step three of a distance system keyed to the speakers, with hau near me, hori near you, and hura away from both, like Spanish este, ese, and aquel. The plural is haiek.",
-      "notesEs": "Hura hace doble función, como él o ella y como el demostrativo lejano, porque el euskera no tiene un pronombre de tercera persona aparte. Es el tercer paso de un sistema de distancia que toma como referencia a los hablantes, con hau cerca de mí, hori cerca de ti y hura lejos de los dos, como este, ese y aquel en español. El plural es haiek.",
+      "notesEs": "Hura hace doble función, como él o ella y como el demostrativo lejano, porque el euskera no tiene un pronombre de tercera persona aparte. Es el tercer grado de un sistema de distancia que toma como referencia a los hablantes, con hau cerca de mí, hori cerca de ti y hura lejos de los dos, como este, ese y aquel en español. El plural es haiek.",
       "example": {
         "basque": "Hura Miren da.",
         "english": "She is Miren.",
@@ -13412,7 +13412,7 @@
       "topic": "family",
       "pronunciation": "BEH-reh",
       "notes": "Bere is his, her, or its. Basque does not mark he or she, so one word serves for all three. In standard Basque bere means his or her own, pointing back to whoever the sentence is about, and haren is the word for someone else's. In Gipuzkoa and Bizkaia many people say bere for both, as in the example. Standard Basque says haren izena Mikel da.",
-      "notesEs": "Bere es su, de él o de ella. El euskera no distingue él de ella, así que una sola palabra sirve para los dos. En el euskera estándar bere significa su propio, y remite a la persona de la que habla la frase, y haren es la palabra para lo de otra persona. En Gipuzkoa y Bizkaia mucha gente dice bere para las dos cosas, como en el ejemplo. El euskera estándar dice haren izena Mikel da.",
+      "notesEs": "Bere es su, de él o de ella. El euskera no distingue él de ella, así que una sola palabra sirve para los dos. En el euskera estándar bere significa su propio, y remite a la persona de la que habla la frase, y haren se usa cuando es de otra persona. En Gipuzkoa y Bizkaia mucha gente dice bere para las dos cosas, como en el ejemplo. El euskera estándar dice haren izena Mikel da.",
       "example": {
         "basque": "Bere izena Mikel da.",
         "english": "His name is Mikel.",
@@ -13718,7 +13718,7 @@
       "topic": "travel",
       "pronunciation": "NON-deek",
       "notes": "Nondik asks where something is coming from, and it ends in the same -tik that makes etxetik and hemendik. Keep it apart from nongoa, which asks what place you belong to rather than which way you came.",
-      "notesEs": "Nondik pregunta de dónde viene algo, y termina en el mismo -tik que forma etxetik y hemendik. No lo confundas con nongoa, que pregunta de qué lugar eres y no por dónde has venido.",
+      "notesEs": "Nondik pregunta de dónde viene algo, y termina en el mismo -tik que forma etxetik y hemendik. No lo confundas con nongoa, que pregunta de qué lugar eres y no de dónde vienes.",
       "example": {
         "basque": "Nondik dator trena?",
         "english": "Where does the train come from?",
@@ -13846,7 +13846,7 @@
       "topic": "greetings",
       "pronunciation": "NOO-en",
       "notes": "Nuen is the past of dut and does the same two jobs. It says that I had something, and that I did something to something. Ogia jan nuen means \"I ate the bread.\"",
-      "notesEs": "Nuen es el pasado de dut y hace los mismos dos trabajos. Dice que yo tenía algo y que yo le hice algo a algo. Ogia jan nuen significa \"Comí el pan\".",
+      "notesEs": "Nuen es el pasado de dut y cumple las mismas dos funciones. Dice que yo tenía algo y que yo le hice algo a algo. Ogia jan nuen significa \"Comí el pan\".",
       "example": {
         "basque": "Ogia jan nuen.",
         "english": "I ate the bread.",
@@ -14022,7 +14022,7 @@
       "topic": "greetings",
       "pronunciation": "SOW-deh",
       "notes": "Zaude is the form of egon for zu, you. Non zaude asks where you are at this moment, while nongoa zara asks where you are from. The two to be verbs divide along exactly that line.",
-      "notesEs": "Zaude es la forma de egon para zu, tú. Non zaude pregunta dónde estás en este momento, mientras que nongoa zara pregunta de dónde eres. Los dos verbos, egon e izan, se reparten justo por esa línea.",
+      "notesEs": "Zaude es la forma de egon para zu, tú. Non zaude pregunta dónde estás en este momento, mientras que nongoa zara pregunta de dónde eres. Los dos verbos, egon e izan, se distinguen justo en eso.",
       "example": {
         "basque": "Non zaude?",
         "english": "Where are you?",
@@ -14038,7 +14038,7 @@
       "topic": "greetings",
       "pronunciation": "DAH-goh",
       "notes": "Dago is the form of egon for hura, he, she, or it. It is the form most learners meet first, inside non dago?, \"Where is it?\" It answers with a place, as in Han dago, \"It is over there.\" Its izan counterpart is da.",
-      "notesEs": "Dago es la forma de egon para hura, él o ella. Es la forma que casi todo el que aprende encuentra primero, dentro de non dago, \"¿Dónde está?\". Responde con un lugar, como en Han dago, \"Está allí\". Su equivalente con izan es la forma da.",
+      "notesEs": "Dago es la forma de egon para hura, él o ella. Es la forma que casi todos los que aprenden conocen primero, en non dago, \"¿Dónde está?\". Responde con un lugar, como en Han dago, \"Está allí\". Su equivalente con izan es la forma da.",
       "example": {
         "basque": "Mikel han dago.",
         "english": "Mikel is over there.",
@@ -14102,7 +14102,7 @@
       "topic": "greetings",
       "pronunciation": "OW (rhymes with now; h is silent)",
       "notes": "Hau points to things near the speaker, the first step of hau, hori, hura. Demonstratives come after the noun in Basque, so this house is etxe hau, never hau etxe. The plural is hauek.",
-      "notesEs": "Hau señala cosas cercanas a quien habla, el primer paso de hau, hori, hura. En euskera los demostrativos van detrás del sustantivo, así que esta casa es etxe hau, nunca hau etxe. El plural es hauek.",
+      "notesEs": "Hau señala cosas cercanas a quien habla, el primer grado de hau, hori, hura. En euskera los demostrativos van detrás del sustantivo, así que esta casa es etxe hau, nunca hau etxe. El plural es hauek.",
       "example": {
         "basque": "Hau Ane da.",
         "english": "This is Ane.",
@@ -14118,7 +14118,7 @@
       "topic": "greetings",
       "pronunciation": "OH-ree (h is silent)",
       "notes": "Hori points to things near the listener, the middle step of hau, hori, hura. Watch the lookalike horia, yellow. Liburu hori is that book, and liburu horia is the yellow book. On its own, Hori da! means \"Exactly, that is it.\"",
-      "notesEs": "Hori señala cosas cercanas a quien escucha, el paso intermedio de hau, hori, hura. Ojo con horia, amarillo, que se le parece. Liburu hori es ese libro y liburu horia es el libro amarillo. Por sí solo, Hori da! significa \"¡Exacto, eso es!\".",
+      "notesEs": "Hori señala cosas cercanas a quien escucha, el grado intermedio de hau, hori, hura. Ojo con horia, amarillo, que se le parece. Liburu hori es ese libro y liburu horia es el libro amarillo. Por sí solo, Hori da! significa \"¡Exacto, eso es!\".",
       "example": {
         "basque": "Bai, hori da!",
         "english": "Yes, that is it!",
@@ -14182,7 +14182,7 @@
       "topic": "greetings",
       "pronunciation": "EH-doh",
       "notes": "Edo is the everyday or of statements. Doubled, it means either or, as in edo gaur edo bihar, either today or tomorrow. It also builds the indefinites edozein (any), edonor (anyone), and edonon (anywhere), literally or which, or who, and or where.",
-      "notesEs": "Edo es el o de todos los días en las afirmaciones. Repetido significa o una cosa o la otra, como en edo gaur edo bihar, o bien hoy o bien mañana. También forma los indefinidos edozein (cualquiera), edonor (cualquier persona) y edonon (en cualquier sitio), literalmente o cuál, o quién y o dónde.",
+      "notesEs": "Edo es el o de todos los días en las afirmaciones. Repetido significa o una cosa o la otra, como en edo gaur edo bihar, o bien hoy o bien mañana. También forma los indefinidos edozein (cualquiera), edonor (cualquier persona) y edonon (en cualquier sitio), formados literalmente con la conjunción o más cuál, quién y dónde.",
       "example": {
         "basque": "Hura Ane edo Miren da.",
         "english": "She is Ane or Miren.",
@@ -14553,7 +14553,7 @@
       "topic": "home",
       "pronunciation": "oh-EH-ah",
       "notes": "Ohea is a bed, and the h is silent. Ohera joan is to go to bed, and oheratu means to turn in. Ohe bikoitza is a double bed.",
-      "notesEs": "Ohea es una cama y la h es muda. Ohera joan es ir a la cama y oheratu significa acostarse. Ohe bikoitza es una cama doble.",
+      "notesEs": "Ohea es una cama y la h es muda. Ohera joan es ir a la cama y oheratu significa acostarse. Ohe bikoitza es una cama de matrimonio.",
       "example": {
         "basque": "Ohera noa. Gabon!",
         "english": "I am going to bed. Good night!",
@@ -14649,7 +14649,7 @@
       "topic": "home",
       "pronunciation": "ah-PAH-lah",
       "notes": "Apala the noun is a shelf. Apal the adjective means low or humble, so context tells you which one you have. Apalategia is a bookcase, literally shelf place.",
-      "notesEs": "Apala, el sustantivo, es un estante. Apal, el adjetivo, significa bajo o humilde, así que el contexto te dice cuál de los dos tienes. Apalategia es una estantería, literalmente lugar de estantes.",
+      "notesEs": "Apala, el sustantivo, es un estante. Apal, el adjetivo, significa bajo o humilde, así que el contexto te dice cuál de los dos es. Apalategia es una estantería, literalmente lugar de estantes.",
       "example": {
         "basque": "Liburuak apalean daude.",
         "english": "The books are on the shelf.",
@@ -14777,7 +14777,7 @@
       "topic": "city",
       "pronunciation": "SOO-bee-ah",
       "notes": "Zubi is a native Basque word. The Bizkaiko Zubia, the hanging transporter bridge near Bilbo, is a UNESCO World Heritage site. The word hides in surnames like Zubiri and Zubizarreta, the latter meaning place of the old bridges.",
-      "notesEs": "Zubi es una palabra vasca propia. El Bizkaiko Zubia, el puente transbordador colgante cerca de Bilbo, es Patrimonio de la Humanidad de la UNESCO. La palabra se esconde en apellidos como Zubiri y Zubizarreta, que significa lugar de los puentes viejos.",
+      "notesEs": "Zubi es una palabra vasca propia. El Bizkaiko Zubia, el puente transbordador colgante cerca de Bilbo, es Patrimonio de la Humanidad de la UNESCO. La palabra se esconde en apellidos como Zubiri y Zubizarreta, y este último significa lugar de los puentes viejos.",
       "example": {
         "basque": "Zubia zaharra da.",
         "english": "The bridge is old.",
@@ -15113,7 +15113,7 @@
       "topic": "animals",
       "pronunciation": "OO-soh-ah",
       "notes": "Uso is the root for pigeon or dove. Basque uses one word for both. Netting pigeons on their autumn migration through the Pyrenean passes is a centuries-old tradition, and in Etxalar hunters still do it from usategiak, pigeon towers. Uso zuria is a white dove, a peace symbol.",
-      "notesEs": "Uso es la raíz para paloma. Cazar con redes las palomas en su paso otoñal por los puertos del Pirineo es una tradición de siglos, y en Etxalar los cazadores todavía lo hacen desde las usategiak, las torres palomeras. Uso zuria es una paloma blanca, un símbolo de paz.",
+      "notesEs": "La palabra uso es la raíz para paloma. Cazar con redes las palomas en su paso otoñal por los puertos del Pirineo es una tradición de siglos, y en Etxalar los cazadores todavía lo hacen desde las usategiak, las torres palomeras. Uso zuria es una paloma blanca, un símbolo de paz.",
       "example": {
         "basque": "Usoak hegan egiten du.",
         "english": "The pigeon flies.",
@@ -15225,7 +15225,7 @@
       "topic": "animals",
       "pronunciation": "EH-oo-lee-ah",
       "notes": "Eulia is a fly, the insect, and euli is the root. Eltxoa is the mosquito. Mandeulia, the horsefly, is mando, mule, plus euli.",
-      "notesEs": "Eulia es una mosca, el insecto, y euli es la raíz. Eltxoa es el mosquito. Mandeulia, el tábano, es mando, mulo, más euli.",
+      "notesEs": "Eulia es una mosca, el insecto, y euli es la raíz. Eltxoa es el mosquito. Mandeulia, el tábano, es la palabra mando, mulo, más euli.",
       "example": {
         "basque": "Eulia sukaldean dago.",
         "english": "The fly is in the kitchen.",
@@ -15497,7 +15497,7 @@
       "topic": "food",
       "pronunciation": "koh-LYAH-rah",
       "notes": "Koilara shares a Latin root, cochlearium, with Spanish cuchara. Dialects also say goilara or kutxara. Koilarakada is a spoonful.",
-      "notesEs": "Koilara comparte una raíz latina, cochlearium, con el español cuchara. Los dialectos también dicen goilara o kutxara. Koilarakada es una cucharada.",
+      "notesEs": "Koilara comparte una raíz latina, cochlearium, con el español cuchara. En algunos dialectos también se dice goilara o kutxara. Koilarakada es una cucharada.",
       "example": {
         "basque": "Koilara bat nahi dut.",
         "english": "I want a spoon.",
@@ -15645,7 +15645,7 @@
       "topic": "nature",
       "pronunciation": "OH-tsah (h is silent)",
       "notes": "Hots is any sound or noise, from rain on the roof to waves on the shore. Do not confuse it with hotza (cold). Hotsa has ts, and hotza has tz. Hots egin means to call someone, and zarata is the stronger word for loud, unpleasant noise.",
-      "notesEs": "Hots es cualquier sonido o ruido, desde la lluvia en el tejado hasta las olas en la orilla. No lo confundas con hotza (frío). Hotsa tiene ts y hotza tiene tz. Hots egin significa llamar a alguien, y zarata es la palabra más fuerte para un ruido alto y desagradable.",
+      "notesEs": "Hots es cualquier sonido o ruido, desde la lluvia en el tejado hasta las olas en la orilla. No lo confundas con hotza (frío). Hotsa tiene ts y hotza tiene tz. Hots egin significa llamar a alguien, y zarata es la palabra más marcada para un ruido fuerte y desagradable.",
       "example": {
         "basque": "Itsasoaren hotsa entzuten dut.",
         "english": "I hear the sound of the sea.",
@@ -15741,7 +15741,7 @@
       "topic": "travel",
       "pronunciation": "kah-mee-OY-ah",
       "notes": "Kamioi came into Basque through Spanish camión, itself borrowed from French camion. The driver is a kamioilari, with the same -lari ending you see in bertsolari. A furgoneta is the smaller van.",
-      "notesEs": "Kamioi entró en el euskera a través del español camión, a su vez tomado del francés camion. El conductor es un kamioilari, con la misma terminación -lari que ves en bertsolari. Furgoneta es la furgoneta, más pequeña.",
+      "notesEs": "Kamioi entró en el euskera a través del español camión, a su vez tomado del francés camion. El conductor es un kamioilari, con la misma terminación -lari que ves en bertsolari. La furgoneta, más pequeña, se dice igual, furgoneta.",
       "example": {
         "basque": "Kamioi handi bat dago errepidean.",
         "english": "There is a big truck on the road.",
@@ -15773,7 +15773,7 @@
       "topic": "work",
       "pronunciation": "MAI-soo-ah",
       "notes": "Maisu, a Romance loan ultimately from Latin magister, is a male primary school teacher. It forms one of the rare gendered pairs in otherwise genderless Basque, alongside andereñoa for a woman. The neutral word irakaslea covers all teachers.",
-      "notesEs": "Maisu, préstamo romance que viene en último término del latín magister, es un maestro de primaria. Forma una de las raras parejas con género en un euskera que por lo demás no lo tiene, junto a andereñoa para una mujer. La palabra neutra irakaslea vale para todos los profesores.",
+      "notesEs": "Maisu, préstamo romance que viene en último término del latín magister, es un maestro de primaria. Forma una de las pocas parejas con género en un euskera que por lo demás no lo tiene, junto a andereñoa para una mujer. La palabra neutra irakaslea vale para todos los profesores.",
       "example": {
         "basque": "Maisuak matematika irakasten du.",
         "english": "The teacher teaches math.",
@@ -16322,7 +16322,7 @@
       "example": {
         "basque": "Burdinbidea ezartzeko azpiegitura lanak.",
         "english": "Infrastructure works for laying the railway.",
-        "spanish": "Obras de infraestructura para instalar el ferrocarril."
+        "spanish": "Obras de infraestructura para tender el ferrocarril."
       }
     },
     {
@@ -16446,7 +16446,7 @@
       "topic": "city",
       "pronunciation": "oo-dahl-TSAIN-goh-ah",
       "notes": "Udaltzaingoa is the municipal police, the town's own force. It comes from udal, the town council.",
-      "notesEs": "Udaltzaingoa es la policía municipal, el cuerpo propio del pueblo. Viene de udal, el ayuntamiento.",
+      "notesEs": "Udaltzaingoa es la policía municipal, el cuerpo de policía del propio municipio. Viene de udal, el ayuntamiento.",
       "example": {
         "basque": "Donostiako Udaltzaingora deitu zuten erasoaren berri emateko.",
         "english": "They called the Donostia municipal police to report the attack.",
@@ -16466,7 +16466,7 @@
       "example": {
         "basque": "Teilatu gainetik inguru guztiari begira egon nintzen.",
         "english": "I stood on the roof looking at everything around me.",
-        "spanish": "Estuve mirando todo el entorno desde encima del tejado."
+        "spanish": "Estuve en el tejado mirando todo lo que había alrededor."
       }
     },
     {
@@ -16766,7 +16766,7 @@
       "topic": "home",
       "pronunciation": "chee-mee-NEE-ah",
       "notes": "Tximinia is chimney. Over a baserri kitchen it carried the smoke of the open hearth.",
-      "notesEs": "Tximinia es chimenea. Sobre la cocina de un baserri se llevaba el humo del fogón abierto.",
+      "notesEs": "Tximinia es chimenea. En la cocina de un baserri sacaba el humo del fuego bajo.",
       "example": {
         "basque": "Fabriketako tximinia luzeak.",
         "english": "The tall chimneys of the factories.",
@@ -17022,7 +17022,7 @@
       "topic": "animals",
       "pronunciation": "beh-lar-yah-LEH-ah",
       "notes": "Belarjalea is a herbivore, belar, grass, plus jale, eater.",
-      "notesEs": "Belarjalea es un herbívoro, de belar, hierba, más jale, que come.",
+      "notesEs": "Belarjalea es un herbívoro, de belar, hierba, más jale, el que come.",
       "example": {
         "basque": "Ardia, zaldia eta behia belarjaleak dira.",
         "english": "The sheep, the horse, and the cow are herbivores.",
@@ -17038,7 +17038,7 @@
       "topic": "animals",
       "pronunciation": "ah-bel-TSAIN-tsah",
       "notes": "Abeltzaintza is livestock farming, the keeping of animals. It and nekazaritza, agriculture, are the two halves of the baserri economy.",
-      "notesEs": "Abeltzaintza es ganadería, la cría de animales. Junto con nekazaritza, agricultura, forma las dos mitades de la economía del baserri.",
+      "notesEs": "Abeltzaintza es ganadería, la cría de animales. Abeltzaintza y nekazaritza, agricultura, son las dos mitades de la economía del baserri.",
       "example": {
         "basque": "Galiziako klima hezeak lur langintza eta abeltzaintza bereziak sortu ditu.",
         "english": "Galicia's damp climate has produced its own kind of farming and livestock raising.",
@@ -17619,7 +17619,7 @@
       "cat": "dialogue",
       "emoji": "🧺",
       "intro": "Buying fruit at a Basque market. Practice numbers and food words.",
-      "introEs": "Comprando fruta en un mercado vasco. Practica los números y las palabras de comida.",
+      "introEs": "Comprando fruta en un mercado vasco. Practica los números y el vocabulario de la comida.",
       "lines": [
         {
           "w": [
