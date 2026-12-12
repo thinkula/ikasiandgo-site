@@ -2293,11 +2293,15 @@ function HomeScreen(props){
   // options is still picked the next time Home opens.
   function setSessionLen(n){setSessionLenRaw(n);STORE.set("session_len",String(n)).catch(function(){});}
   useEffect(function(){STORE.get("session_len").then(function(r){var n=r&&r.value?parseInt(r.value,10):0;if(n===10||n===20||n===30)setSessionLenRaw(n);}).catch(function(){});},[]);
-  // Both of these are set once and then never touched, so their buttons are
+  // The quiz length is set once and then rarely touched, so its buttons are
   // folded behind the line that already states the current value. The line
-  // is the control; its green word ("options", "adjust") says what it opens.
+  // is the control; its green word ("options") says what it opens.
   var _so=useState(false);var showOpts=_so[0];var setShowOpts=_so[1];
-  var _sg=useState(false);var showGoal=_sg[0];var setShowGoal=_sg[1];
+  // showToday opens the Today panel from the streak pill in the header (the
+  // day's count, the streak, and the daily goal buttons). showPractice opens
+  // the practice sheet from the Practice tile.
+  var _sg=useState(false);var showToday=_sg[0];var setShowToday=_sg[1];
+  var _sp=useState(false);var showPractice=_sp[0];var setShowPractice=_sp[1];
   // Lesson progress, read the same way the Learn screen reads it, so the hero
   // card below can name the lesson you are actually on rather than the path
   // in the abstract.
@@ -2330,7 +2334,7 @@ function HomeScreen(props){
     var rr=row.getBoundingClientRect(),cr=chip.getBoundingClientRect();
     var left=row.scrollLeft+(cr.left-rr.left)-(row.clientWidth-cr.width)/2;
     row.scrollTo({left:Math.max(0,left),behavior:"smooth"});
-  },[topic]);
+  },[topic,showPractice]);
   var topicCounts=useMemo(function(){var o={};var allPool=getPool(VOCABULARY,lvl,"all",cumul,isPro);o.all=allPool.length;for(var i=0;i<TOPICS.length;i++){var t=TOPICS[i];if(t.key==="all")continue;var p=getPool(VOCABULARY,lvl,t.key,cumul,isPro);o[t.key]=p.length;}return o;},[lvl,cumul,isPro,_VOCAB.length,vocabVersion]);
   var poolSize=topic==="all"?topicCounts.all:(topicCounts[topic]||0);
   var effectiveCount=Math.min(poolSize,sessionLen);// No totalSessions guard: a new user is on A1, so this is already false for
@@ -2372,17 +2376,26 @@ function HomeScreen(props){
     // The bar counts words learned: answered right at least once. Mastered
     // takes four right answers on their review dates, a month at the least,
     // and a bar that stays empty for a month reads as an app that is not
-    // keeping track. Mastered keeps its own tile below.
+    // keeping track. Mastered sits beside it.
+    // The four tiles that were here (due, mastered, learning, new) moved to
+    // Full progress. Next to "10 words learned" a tile saying "11 due" read
+    // like a mistake: due also counts a word that has only been missed. The
+    // due count now lives on the Review button under the lesson card.
     var pct=srsStats.total>0?Math.round(srsStats.learned/srsStats.total*100):0;
-    var dueN=dueWords.length;var tiles=[{n:dueN,l:TX("Due","Pendientes"),c:dueN>0?"#D97706":"#AEAEB2",bg:dueN>0?"#FFF8F0":"#F2F2F7"},{n:srsStats.mastered,l:TX("Mastered","Dominadas"),c:"#19A85A",bg:"#EDFAF3"},{n:srsStats.learning,l:TX("Learning","Aprendiendo"),c:"#8E8E93",bg:"#F2F2F7"},{n:srsStats.unseen,l:TX("New","Nuevas"),c:"#AEAEB2",bg:"#F2F2F7"}];
     srsCard=React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:16,padding:"14px 16px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}},
       React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}},React.createElement("p",{style:{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}},TX("Word Memory","Memoria de palabras")),React.createElement("button",{onClick:onProgress,style:{background:"none",border:"none",padding:"14px 8px",margin:"-14px -8px",cursor:"pointer",fontFamily:"inherit",fontSize:12,fontWeight:800,color:"#19A85A"}},TX("Full progress →","Todo el progreso →"))),
-      React.createElement("div",{style:{height:8,backgroundColor:"#F2F2F7",borderRadius:4,overflow:"hidden",marginBottom:10}},React.createElement("div",{style:{height:"100%",backgroundColor:"#19A85A",borderRadius:3,width:pct+"%"}})),
-      React.createElement("p",{style:{margin:"0 0 6px",fontSize:11,color:"#8E8E93",fontWeight:500}},numFmt(srsStats.learned)+TX(" of "," de ")+numFmt(isPro?VOCABULARY.length:VOCABULARY.filter(isFreeWord).length)+TX(" words learned"," palabras aprendidas")),
-          React.createElement("div",{style:{display:"flex",gap:8}},tiles.map(function(s,i){return React.createElement("div",{key:i,style:{flex:1,backgroundColor:s.bg,borderRadius:12,padding:"8px 4px",textAlign:"center"}},React.createElement("p",{style:{margin:0,fontSize:16,fontWeight:900,color:s.c}},numFmt(s.n)),React.createElement("p",{style:{margin:0,fontSize:11,fontWeight:700,color:s.c,textTransform:"uppercase"}},s.l));})),
-      (!isPro&&srsStats.learned>0&&srsStats.learned===srsStats.total)?React.createElement("div",{style:{marginTop:10,backgroundColor:"#FFF8F0",border:"1.5px solid #F59E0B",borderRadius:12,padding:"10px 12px"}},React.createElement("p",{style:{margin:0,fontSize:12,fontWeight:800,color:"#D97706"}},TX("A1 complete! Unlock A2, B1, and B2 to keep going.","¡A1 completado! Desbloquea A2, B1 y B2 para seguir.")),React.createElement("button",{onClick:onUpgrade,style:{marginTop:8,backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"6px 12px",fontSize:11,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}},TX("Get Pro","Hazte Pro"))):dueN>0?React.createElement("button",{onClick:function(){if(onReview)onReview();},style:{width:"100%",marginTop:10,backgroundColor:"#fff",border:"1.5px solid #19A85A",borderRadius:12,padding:"9px",fontSize:13,fontWeight:800,color:"#0E7A40",cursor:"pointer",fontFamily:"inherit"}},TX("Review "+Math.min(dueN,20)+" word"+(Math.min(dueN,20)===1?"":"s"),"Repasar "+Math.min(dueN,20)+" palabra"+(Math.min(dueN,20)===1?"":"s"))):null
+      React.createElement("div",{style:{height:8,backgroundColor:"#F2F2F7",borderRadius:4,overflow:"hidden",marginBottom:8}},React.createElement("div",{style:{height:"100%",backgroundColor:"#19A85A",borderRadius:3,width:pct+"%"}})),
+      React.createElement("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:8}},
+        React.createElement("p",{style:{margin:0,fontSize:11,color:"#8E8E93",fontWeight:500}},numFmt(srsStats.learned)+TX(" of "," de ")+numFmt(isPro?VOCABULARY.length:VOCABULARY.filter(isFreeWord).length)+TX(" words learned"," palabras aprendidas")),
+        React.createElement("p",{style:{margin:0,fontSize:11,color:srsStats.mastered>0?"#19A85A":"#8E8E93",fontWeight:700,whiteSpace:"nowrap"}},numFmt(srsStats.mastered)+TX(" mastered"," dominadas"))),
+      (!isPro&&srsStats.learned>0&&srsStats.learned===srsStats.total)?React.createElement("div",{style:{marginTop:10,backgroundColor:"#FFF8F0",border:"1.5px solid #F59E0B",borderRadius:12,padding:"10px 12px"}},React.createElement("p",{style:{margin:0,fontSize:12,fontWeight:800,color:"#D97706"}},TX("A1 complete! Unlock A2, B1, and B2 to keep going.","¡A1 completado! Desbloquea A2, B1 y B2 para seguir.")),React.createElement("button",{onClick:onUpgrade,style:{marginTop:8,backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"6px 12px",fontSize:11,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}},TX("Get Pro","Hazte Pro"))):null
     );
   }
+  // Words due for review, shown as a button right under the lesson card.
+  // Spaced repetition only works if due words get reviewed, and the button
+  // used to sit at the bottom of the Word Memory card, a screen down.
+  var dueN=dueWords.length;
+  var reviewN=Math.min(dueN,20);
   var today4=localDay();
   var daysSinceOpened=0;if(lastOpened&&lastOpened!==today4){var diff=Math.round((new Date(today4)-new Date(lastOpened))/86400000);daysSinceOpened=isNaN(diff)?0:diff;}
   var goalPct=Math.min(Math.round(todayCount/(dailyGoal||10)*100),100);
@@ -2399,11 +2412,26 @@ function HomeScreen(props){
 
     {/* ── Header ── */}
     <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:0,flexShrink:0}}>
-      <div style={{display:"flex",alignItems:"center",gap:10,paddingBottom:14}}>
-        <Logo size={30}/>
-        <div style={{flex:1}}>
-          <h1 style={{margin:0,fontSize:19,fontWeight:900,color:"#fff",letterSpacing:-0.5,lineHeight:1}}>Ikasi & Go™</h1>
-          <p style={{margin:"2px 0 0",fontSize:11,color:"rgba(255,255,255,0.55)",fontWeight:600}}>{TX("Learn Basque · Euskara","Aprende euskera · Euskara")}{props.offline&&<span style={{fontSize:11,backgroundColor:"rgba(0,0,0,0.2)",padding:"1px 5px",borderRadius:6,marginLeft:5}}>{TX("OFFLINE","SIN CONEXIÓN")}</span>}</p>
+      {/* The line under the name used to be a tagline ("Learn Basque ·
+          Euskara"). It now carries the streak and the day's count, which were
+          a grey line inside the Today card a screen down, and opens the Today
+          panel. A pill on the right was tried first: during a trial the
+          days-left badge is wide, and on a 375pt iPhone the pill ran over the
+          name, so the right side is left as it was. */}
+      <div style={{display:"flex",alignItems:"center",gap:8,paddingBottom:12}}>
+        <Logo size={28}/>
+        <div style={{flex:1,minWidth:0}}>
+          <h1 style={{margin:0,fontSize:18,fontWeight:900,color:"#fff",letterSpacing:-0.5,lineHeight:1,whiteSpace:"nowrap"}}>Ikasi & Go™</h1>
+          {streakLoaded&&(
+            <button className="hit44" onClick={function(){setShowToday(function(v){return !v;});}} aria-expanded={showToday} aria-label={(streak>0?TX(streak+" day streak","Racha de "+streak+(streak===1?" día":" días")):TX("No streak yet","Aún sin racha"))+", "+(goalDone?TX("daily goal met","objetivo diario cumplido"):TX(todayCount+" of "+dailyGoal+" words today",todayCount+" de "+dailyGoal+" palabras hoy"))} style={{background:"none",border:"none",padding:"8px 0",margin:"-5px 0 -8px",cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",gap:4,whiteSpace:"nowrap",maxWidth:"100%"}}>
+              <span aria-hidden="true" style={{fontSize:11,lineHeight:1}}>{streak>0?"🔥":"🌱"}</span>
+              <span aria-hidden="true" style={{fontSize:11,fontWeight:800,color:"rgba(255,255,255,0.92)",lineHeight:1.1}}>{streak>0?TX(streak+" day"+(streak===1?"":"s"),streak+(streak===1?" día":" días")):TX("No streak yet","Sin racha")}</span>
+              <span aria-hidden="true" style={{fontSize:11,color:"rgba(255,255,255,0.5)",lineHeight:1.1}}>·</span>
+              <span aria-hidden="true" style={{fontSize:11,fontWeight:800,color:goalDone?"#B7F5CF":"rgba(255,255,255,0.92)",lineHeight:1.1}}>{goalDone?"✓ ":""}{todayCount}/{dailyGoal}{TX(" today"," hoy")}</span>
+              <span aria-hidden="true" style={{fontSize:9,color:"rgba(255,255,255,0.6)",lineHeight:1}}>{showToday?"▲":"▼"}</span>
+            </button>
+          )}
+          {props.offline&&<p style={{margin:"5px 0 0",lineHeight:1}}><span style={{fontSize:11,fontWeight:700,color:"rgba(255,255,255,0.75)",backgroundColor:"rgba(0,0,0,0.2)",padding:"1px 5px",borderRadius:6}}>{TX("OFFLINE","SIN CONEXIÓN")}</span></p>}
         </div>
         <div style={{display:"flex",gap:5,alignItems:"center"}}>
           {!isPro&&!isTrialActive&&(
@@ -2439,6 +2467,38 @@ function HomeScreen(props){
       </div>
     </div>
 
+    {/* ── Today, opened from the streak pill in the header: the day's count
+           against the goal, the streak, and the goal buttons. It used to be a
+           card of its own below the fold, which is where the streak got lost. ── */}
+    {showToday&&streakLoaded&&(
+      <div style={{padding:"12px 14px 0"}}>
+        <div style={{backgroundColor:"#fff",borderRadius:16,padding:"13px 14px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}}>
+          <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:6}}>
+            <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{TX("Today","Hoy")}</p>
+            <p style={{margin:0,fontSize:11,color:goalDone?"#19A85A":"#8E8E93",fontWeight:700}}>{goalDone?TX("Goal met ✓","Objetivo cumplido ✓"):todayCount+TX(" of "," de ")+dailyGoal+TX(" words"," palabras")}</p>
+          </div>
+          <div style={{height:5,backgroundColor:"#F2F2F7",borderRadius:3,overflow:"hidden",marginBottom:9}}>
+            <div style={{height:"100%",backgroundColor:"#19A85A",borderRadius:3,width:goalPct+"%",transition:"width 0.5s ease"}}/>
+          </div>
+          <div style={{display:"flex",alignItems:"center",gap:6}}>
+            <span style={{fontSize:13}}>{streak>0?"🔥":"🌱"}</span>
+            <span style={{fontSize:12,fontWeight:700,color:streak>0?"#1A1A1A":"#8E8E93"}}>{streak>0?TX(streak+" day streak","Racha de "+streak+(streak===1?" día":" días")):TX("Start a streak today","Empieza una racha hoy")}</span>
+            {streak>1&&streak===longest&&<span style={{fontSize:11,fontWeight:800,color:"#F59E0B"}}>{TX("BEST","RÉCORD")}</span>}
+          </div>
+          <div style={{marginTop:10,paddingTop:9,borderTop:"1px solid #F2F2F7",display:"flex",alignItems:"center",gap:8}}>
+            <span style={{fontSize:11,color:"#8E8E93",fontWeight:700,flexShrink:0}}>{TX("Daily goal","Objetivo diario")}</span>
+            <div style={{display:"flex",gap:4,flex:1}}>
+              {[5,10,20].map(function(g){return(
+                <button key={g} className="hit44" aria-pressed={dailyGoal===g} onClick={function(){onSetDailyGoal(g);}} style={{flex:1,padding:"7px 0",borderRadius:12,border:"1px solid "+(dailyGoal===g?"#19A85A":"#E8E8E8"),backgroundColor:dailyGoal===g?"#EDFAF3":"#F2F2F7",color:dailyGoal===g?"#19A85A":"#8E8E93",fontSize:11,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>{g}</button>
+              );})}
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
+
+    {daysSinceOpened>=2&&<p style={{margin:"12px 18px -4px",fontSize:12,color:"#8E8E93",fontWeight:600}}>{TX("Back after "+daysSinceOpened+" days!","¡De vuelta después de "+daysSinceOpened+" días!")}</p>}
+
     {/* ── The path comes first. It is what the App Store listing leads with,
            and at this length it is the product; the quiz is the side door. ── */}
     <div style={{padding:"14px 14px 0"}}>
@@ -2463,81 +2523,19 @@ function HomeScreen(props){
       </button>
     </div>
 
-    {/* ── The quiz keeps everything it had, one section down. The heading is
-           what stops it reading as a competing version of the same thing. ── */}
-    <p style={{margin:"18px 16px 8px",fontSize:13,fontWeight:700,color:"#8E8E93"}}>{TX("Or practice words on their own.","O practica palabras sueltas.")}</p>
-
-    <div style={{backgroundColor:"#fff",margin:"0 14px",borderRadius:16,overflow:"hidden",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}}>
-      {/* Level selector */}
-      <div style={{display:"flex",borderBottom:"1px solid #F2F2F7"}}>
-        {["A1","A2","B1","B2"].map(function(key){
-          var active=lvl===key;var locked=!isPro&&key!=="A1";var L2=CL[key];
-          return(
-            <button key={key} aria-label={locked?key+", Pro":key} onClick={function(){if(locked){setModal(key);return;}setLvl(key);}}
-              style={{flex:1,padding:"12px 4px",border:"none",borderBottom:active?"3px solid "+L2.color:"3px solid transparent",backgroundColor:active?L2.bg+"80":"#fff",cursor:"pointer",fontFamily:"inherit",textAlign:"center",transition:"all 0.15s"}}>
-              <p style={{margin:0,fontSize:14,fontWeight:900,color:active?L2.color:locked?"#C7C7CC":"#8E8E93",lineHeight:1}}>{key}</p>
-              {/* Amber "Pro" says why the tab is grey; the 8px lock emoji was hard to see. */}
-              {locked&&<p style={{margin:"3px 0 0",fontSize:11,color:"#D97706",fontWeight:800,lineHeight:1}}>Pro</p>}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Topic chips */}
-      <div ref={chipsRef} className="hscroll" style={{display:"flex",gap:5,overflowX:"auto",padding:"10px 14px",WebkitOverflowScrolling:"touch",borderBottom:"1px solid #F2F2F7"}}>
-        {TOPICS.map(function(t){
-          var active=topic===t.key;var cnt=topicCounts[t.key]||0;var bad=t.key!=="all"&&cnt===0;var tk=t.key;
-          var locked=false;// depth-gate: all topics are free at A1; A2+ is gated by level, not topic
-          return(
-            <button key={t.key} data-topic={t.key} onClick={function(){if(!bad){if(locked){onUpgrade();}else{setTopic(tk);}}}}
-              style={{flexShrink:0,padding:"8px 13px",borderRadius:20,border:"1.5px solid "+(active?L.dark:"#E8E8E8"),backgroundColor:active?L.color:"#F2F2F7",cursor:bad?"default":"pointer",fontFamily:"inherit",opacity:bad?0.4:1,transition:"all 0.12s"}}>
-              <span style={{fontSize:12,fontWeight:active?800:500,color:active?"#fff":locked?"#C7C7CC":"#555",whiteSpace:"nowrap"}}>{locked?"🔒 ":""}{t.label}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Controls + Start */}
-      <div style={{padding:"12px 14px 14px"}}>
-        
-        {pw&&<div style={{backgroundColor:pw.bg,border:"1.5px solid "+pw.b,borderRadius:12,padding:"9px 12px",marginBottom:10}}><p style={{margin:"0 0 "+(pw.cta?"6px":"0"),fontSize:12,color:pw.c,fontWeight:600}}>{pw.msg}</p>{pw.cta&&<button onClick={onUpgrade} style={{width:"100%",backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"8px",fontSize:12,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}}>{TX("Get Pro","Hazte Pro")}</button>}</div>}
-        <button style={{width:"100%",border:"2px solid "+(poolSize===0?"#C7C7CC":L.color),borderRadius:14,padding:"12px",fontSize:15,fontWeight:900,color:poolSize===0?"#AEAEB2":L.dark,cursor:poolSize===0?"not-allowed":"pointer",backgroundColor:"#fff",fontFamily:"inherit",letterSpacing:-0.2,transition:"all 0.15s"}} onClick={function(){
-          // The count the button states, not the session length setting. With
-          // sessionLen passed straight through, "Start · 10 questions" on a
-          // ten-word topic ran twenty, asking every word twice. Below five
-          // words the notice above already says the questions will repeat.
-          if(poolSize>0)onStart({cefr:lvl,topic:topic,cumulative:cumul,count:effectiveCount<5?sessionLen:effectiveCount});}} disabled={poolSize===0}>
-          {poolSize>0?TX("Start · "+effectiveCount+" questions","Empezar · "+effectiveCount+" preguntas"):TX("No words available","No hay palabras disponibles")}
+    {/* ── Words due for review, right under the path. Only when some are due. ── */}
+    {srsLoaded&&dueN>0&&(
+      <div style={{padding:"10px 14px 0"}}>
+        <button onClick={function(){if(onReview)onReview();}} style={{width:"100%",border:"1.5px solid #F59E0B",borderRadius:16,padding:"12px 16px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",backgroundColor:"#FFF8F0",display:"flex",alignItems:"center",gap:12}}>
+          <span aria-hidden="true" style={{fontSize:24,flexShrink:0}}>🧠</span>
+          <span style={{flex:1,minWidth:0}}>
+            <span style={{display:"block",fontSize:15,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.2}}>{TX("Review "+reviewN+" word"+(reviewN===1?"":"s"),"Repasar "+reviewN+" palabra"+(reviewN===1?"":"s"))}</span>
+            <span style={{display:"block",marginTop:2,fontSize:12,fontWeight:600,color:"#B45309"}}>{dueN>20?TX(dueN+" are due, 20 at a time",dueN+" pendientes, de 20 en 20"):TX("Due now, before you forget them","Pendientes ahora, antes de que se te olviden")}</span>
+          </span>
+          <span aria-hidden="true" style={{fontSize:20,color:"#D97706",flexShrink:0}}>→</span>
         </button>
-        {poolSize>0&&(
-          <div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:12,margin:"7px 0 0"}}>
-            <button onClick={function(){setShowOpts(function(v){return !v;});}} style={{background:"none",border:"none",padding:"12px 6px",margin:"-10px -6px",cursor:"pointer",fontFamily:"inherit"}}>
-              <span style={{fontSize:11,color:"#8E8E93",fontWeight:600}}>{lvl} · {topicLabel}</span>
-              <span style={{fontSize:11,color:"#19A85A",fontWeight:800,marginLeft:6}}>{showOpts?TX("close","cerrar"):TX("options","opciones")}</span>
-            </button>
-            {/* The level cards that opened this sheet were taken off the
-                home screen in 1.10, since the tabs above already pick the
-                level. Locked tabs still open it; this opens it for the
-                current one. */}
-            <button onClick={function(){setModal(lvl);}} style={{background:"none",border:"none",padding:"12px 6px",margin:"-10px -6px",cursor:"pointer",fontFamily:"inherit",fontSize:11,color:"#19A85A",fontWeight:800}}>{TX("About ","Sobre ")}{lvl}</button>
-          </div>
-        )}
-        {showOpts&&<div style={{display:"flex",alignItems:"center",gap:6,marginTop:10}}>
-          <div style={{display:"flex",gap:4,flex:1}}>
-            {[10,20,30].map(function(n){var tooMany=n>poolSize;var validOpts=[10,20,30].filter(function(x){return x<=poolSize;});var effSel=sessionLen<=poolSize?sessionLen:(validOpts.length?validOpts[validOpts.length-1]:10);var active=effSel===n;var nn=n;return(
-              <button key={n} disabled={tooMany} onClick={function(){if(!tooMany)setSessionLen(nn);}} style={{flex:1,padding:"7px 4px",borderRadius:12,border:"1.5px solid "+(active?L.dark:"#E8E8E8"),backgroundColor:active?L.color:"#F2F2F7",color:active?"#fff":"#8E8E93",fontSize:12,fontWeight:active?800:500,cursor:tooMany?"not-allowed":"pointer",fontFamily:"inherit",transition:"all 0.12s",opacity:tooMany?0.35:1}}>
-                {n}<span style={{fontSize:11,opacity:0.6}}>{TX(" q"," preg.")}</span>
-              </button>
-            );})}
-          </div>
-          {lvl!=="A1"&&(
-            <button onClick={function(){setCumul(function(c){return !c;});}} style={{padding:"7px 10px",borderRadius:12,border:"1.5px solid "+(cumul?L.dark:"#E8E8E8"),backgroundColor:cumul?L.bg:"#F2F2F7",color:cumul?L.color:"#8E8E93",fontSize:11,fontWeight:700,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"}}>
-              {cumul?"✓":"+"}{TX(" all levels"," todos los niveles")}
-            </button>
-          )}
-        </div>}
       </div>
-    </div>
+    )}
 
     <div style={{padding:"10px 14px calc(24px + env(safe-area-inset-bottom, 0px))",display:"flex",flexDirection:"column",gap:10,flex:1}}>
 
@@ -2551,77 +2549,37 @@ function HomeScreen(props){
         </div>
       )}
 
-      {/* ── Quick actions ── */}
-      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8}}>
-        <button onClick={onBrowse} style={{backgroundColor:"#fff",border:"none",borderRadius:16,padding:"14px 10px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",position:"relative",overflow:"hidden"}}>
-          <span style={{fontSize:20,display:"block",marginBottom:6,marginTop:4}}>📖</span>
-          <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{TX("Browse","Explorar")}</p>
-          <p style={{margin:0,fontSize:11,color:"#8E8E93",fontWeight:500}}>{isPro?numFmt(browseCount)+TX(" words"," palabras"):numFmt(browseCount)+TX(" of "," de ")+numFmt(VOCABULARY.length)}</p>
-        </button>
-        <button onClick={onStories} style={{backgroundColor:"#fff",border:"none",borderRadius:16,padding:"14px 10px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",position:"relative",overflow:"hidden"}}>
-          <span style={{fontSize:20,display:"block",marginBottom:6,marginTop:4}}>📚</span>
-          <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{TX("Read","Leer")}</p>
-          <p style={{margin:0,fontSize:11,color:"#8E8E93",fontWeight:500}}>{storyCount}{TX(" stories"," historias")}</p>
-        </button>
-        <button onClick={onGames} style={{backgroundColor:"#fff",border:"none",borderRadius:16,padding:"14px 10px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",position:"relative",overflow:"hidden"}}>
-          <span style={{fontSize:20,display:"block",marginBottom:6,marginTop:4}}>🎮</span>
-          <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{TX("Games","Juegos")}</p>
-          <p style={{margin:0,fontSize:11,color:"#8E8E93",fontWeight:500}}>{TX("7 games","7 juegos")}</p>
-        </button>
+      {/* ── Four ways in, two by two. Practice opens the practice sheet, and
+             the level and topic it will use are named under it. ── */}
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
+        {[
+          {k:"practice",icon:"🎯",t:TX("Practice","Practicar"),s:lvl+" · "+topicLabel,go:function(){setShowPractice(true);}},
+          {k:"browse",icon:"📖",t:TX("Browse","Explorar"),s:isPro?numFmt(browseCount)+TX(" words"," palabras"):numFmt(browseCount)+TX(" of "," de ")+numFmt(VOCABULARY.length),go:onBrowse},
+          {k:"read",icon:"📚",t:TX("Read","Leer"),s:storyCount+TX(" stories"," historias"),go:onStories},
+          {k:"games",icon:"🎮",t:TX("Games","Juegos"),s:TX("7 games","7 juegos"),go:onGames}
+        ].map(function(q){return(
+          <button key={q.k} onClick={q.go} style={{backgroundColor:"#fff",border:"none",borderRadius:16,padding:"12px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",display:"flex",alignItems:"center",gap:10,minWidth:0}}>
+            <span aria-hidden="true" style={{fontSize:22,flexShrink:0}}>{q.icon}</span>
+            <span style={{minWidth:0}}>
+              <span style={{display:"block",fontSize:14,fontWeight:800,color:"#1A1A1A"}}>{q.t}</span>
+              <span style={{display:"block",fontSize:11,color:"#8E8E93",fontWeight:500,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{q.s}</span>
+            </span>
+          </button>
+        );})}
       </div>
 
-      {/* ── Daily goal + Word of the day ── */}
-      <div style={{display:"grid",gridTemplateColumns:wotd?"1fr 1fr":"1fr",gap:8}}>
-        <div style={{backgroundColor:"#fff",borderRadius:16,padding:"13px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}}>
-          <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:6}}>
-            <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{TX("Today","Hoy")}</p>
-            <p style={{margin:0,fontSize:11,color:goalDone?"#19A85A":"#8E8E93",fontWeight:700}}>{goalDone?TX("Goal met ✓","Objetivo cumplido ✓"):todayCount+TX(" of "," de ")+dailyGoal+TX(" words"," palabras")}</p>
+      {/* ── Word of the day, full width now that the Today card is the panel
+             under the streak pill. ── */}
+      {wotd&&(
+        <button onClick={function(){onBrowse(wotd.id);}} style={{backgroundColor:"#fff",border:"none",borderRadius:16,padding:"13px 14px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",cursor:"pointer",fontFamily:"inherit",textAlign:"left",width:"100%"}}>
+          <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:6}}>
+            <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{TX("Today's word","Palabra del día")}</p>
+            <p style={{margin:0,fontSize:12,color:"#19A85A",fontWeight:800,whiteSpace:"nowrap"}}>{TX("See the word card →","Ver la ficha →")}</p>
           </div>
-          <div style={{height:5,backgroundColor:"#F2F2F7",borderRadius:3,overflow:"hidden",marginBottom:7}}>
-            <div style={{height:"100%",backgroundColor:"#19A85A",borderRadius:3,width:goalPct+"%",transition:"width 0.5s ease"}}/>
-          </div>
-          {goalDone?(
-            <p style={{margin:0,fontSize:11,color:"#19A85A",fontWeight:700}}>{TX("✓ Goal complete!","✓ ¡Objetivo cumplido!")}</p>
-          ):(
-            <div>
-            {/* Three permanent buttons for a number people pick once. The
-                line already states the answer, so it carries the control. */}
-            <button onClick={function(){setShowGoal(function(v){return !v;});}} style={{background:"none",border:"none",padding:"14px 8px",margin:"-14px -8px",cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",gap:5}}>
-              <span style={{fontSize:11,color:"#8E8E93",fontWeight:700}}>{TX("Daily goal","Objetivo diario")}</span>
-              <span style={{fontSize:11,color:"#19A85A",fontWeight:800}}>{showGoal?TX("close","cerrar"):TX("adjust","ajustar")}</span>
-            </button>
-            {showGoal&&(
-              <div style={{display:"flex",gap:4,marginTop:5}}>
-                {[5,10,20].map(function(g){return(
-                  <button key={g} className="hit44" onClick={function(){onSetDailyGoal(g);setShowGoal(false);}} style={{flex:1,padding:"8px 0",borderRadius:12,border:"1px solid "+(dailyGoal===g?"#19A85A":"#E8E8E8"),backgroundColor:dailyGoal===g?"#EDFAF3":"#F2F2F7",color:dailyGoal===g?"#19A85A":"#8E8E93",fontSize:11,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>{g}</button>
-                );})}
-              </div>
-            )}
-            </div>
-          )}
-          {/* The streak lived in the header, where it hid itself at zero, so
-              someone new never learned streaks existed. Here it has context,
-              a zero state that asks for the first day, and it fills a card
-              that went half empty when the goal buttons folded away. */}
-          {streakLoaded&&(
-            <div style={{marginTop:9,paddingTop:8,borderTop:"1px solid #F2F2F7",display:"flex",alignItems:"center",gap:6}}>
-              <span style={{fontSize:13}}>{streak>0?"🔥":"🌱"}</span>
-              <span style={{fontSize:11,fontWeight:700,color:streak>0?"#1A1A1A":"#8E8E93"}}>{streak>0?TX(streak+" day streak","Racha de "+streak+(streak===1?" día":" días")):TX("Start a streak today","Empieza una racha hoy")}</span>
-              {streak>1&&streak===longest&&<span style={{fontSize:11,fontWeight:800,color:"#F59E0B"}}>{TX("BEST","RÉCORD")}</span>}
-            </div>
-          )}
-          {daysSinceOpened>=2&&<p style={{margin:"5px 0 0",fontSize:11,color:"#8E8E93"}}>{TX("Back after "+daysSinceOpened+" days!","¡De vuelta después de "+daysSinceOpened+" días!")}</p>}
-        </div>
-        {wotd&&(
-          <button onClick={function(){onBrowse(wotd.id);}} style={{backgroundColor:"#fff",border:"none",borderRadius:16,padding:"13px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",position:"relative",overflow:"hidden",cursor:"pointer",fontFamily:"inherit",textAlign:"left",width:"100%"}}>
-            <p style={{margin:"0 0 6px",fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{TX("Today's word","Palabra del día")}</p>
-            <p style={{margin:"0 0 2px",fontSize:18,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.3,lineHeight:1.1}}>{wotd.basque}</p>
-            <p style={{margin:"0 0 3px",fontSize:12,color:"#555",fontWeight:600}}>{gl(wotd)}</p>
-            <p style={{margin:"0 0 4px",fontSize:11,color:"#8E8E93",fontWeight:600}}>{wotd.pronunciation}</p>
-            <p style={{margin:0,fontSize:12,color:"#19A85A",fontWeight:800}}>{TX("See the word card →","Ver la ficha →")}</p>
-          </button>
-        )}
-      </div>
+          <p style={{margin:0,fontSize:18,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.3,lineHeight:1.2}}>{wotd.basque}<span style={{fontSize:13,fontWeight:600,color:"#555",letterSpacing:0,marginLeft:8}}>{gl(wotd)}</span></p>
+          {wotd.pronunciation&&<p style={{margin:"3px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600}}>{wotd.pronunciation}</p>}
+        </button>
+      )}
 
       {/* ── SRS / Word memory ── */}
       {srsCard}
@@ -2645,6 +2603,93 @@ function HomeScreen(props){
       )}
 
     </div>
+    {/* ── Practice words, opened from the Practice tile. The level tabs,
+           topic chips, and Start button used to fill a third of the first
+           screen for the second way in. The path comes first, and words
+           due for review come right after it. The level sheet (modalJSX)
+           sits above this one, so a locked tab or About still opens it. ── */}
+    {showPractice&&(
+      <div style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.45)",zIndex:150,display:"flex",alignItems:"flex-end"}} onClick={function(){setShowPractice(false);}}>
+        <div role="dialog" aria-label={TX("Practice words","Practicar palabras")} style={{backgroundColor:"#F2F2F7",borderTopLeftRadius:24,borderTopRightRadius:24,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",padding:"16px 0 calc(18px + env(safe-area-inset-bottom, 0px))",maxHeight:"88vh",overflowY:"auto"}} onClick={function(e){e.stopPropagation();}}>
+          <div style={{display:"flex",alignItems:"center",gap:10,padding:"0 16px 4px"}}>
+            <p style={{margin:0,flex:1,fontSize:18,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.3}}>{TX("Practice words","Practicar palabras")}</p>
+            <button className="hit44" aria-label={TX("Close","Cerrar")} onClick={function(){setShowPractice(false);}} style={{background:"#E5E5EA",border:"none",color:"#555",width:30,height:30,borderRadius:"50%",cursor:"pointer",fontSize:14,fontFamily:"inherit"}}>✕</button>
+          </div>
+          <p style={{margin:"0 16px 12px",fontSize:12,color:"#8E8E93",fontWeight:600}}>{TX("A quick quiz on the level and topic you pick.","Un test rápido del nivel y el tema que elijas.")}</p>
+          <div style={{backgroundColor:"#fff",margin:"0 14px",borderRadius:16,overflow:"hidden",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}}>
+            {/* Level selector */}
+            <div style={{display:"flex",borderBottom:"1px solid #F2F2F7"}}>
+              {["A1","A2","B1","B2"].map(function(key){
+                var active=lvl===key;var locked=!isPro&&key!=="A1";var L2=CL[key];
+                return(
+                  <button key={key} aria-label={locked?key+", Pro":key} onClick={function(){if(locked){setModal(key);return;}setLvl(key);}}
+                    style={{flex:1,padding:"12px 4px",border:"none",borderBottom:active?"3px solid "+L2.color:"3px solid transparent",backgroundColor:active?L2.bg+"80":"#fff",cursor:"pointer",fontFamily:"inherit",textAlign:"center",transition:"all 0.15s"}}>
+                    <p style={{margin:0,fontSize:14,fontWeight:900,color:active?L2.color:locked?"#C7C7CC":"#8E8E93",lineHeight:1}}>{key}</p>
+                    {/* Amber "Pro" says why the tab is grey; the 8px lock emoji was hard to see. */}
+                    {locked&&<p style={{margin:"3px 0 0",fontSize:11,color:"#D97706",fontWeight:800,lineHeight:1}}>Pro</p>}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Topic chips */}
+            <div ref={chipsRef} className="hscroll" style={{display:"flex",gap:5,overflowX:"auto",padding:"10px 14px",WebkitOverflowScrolling:"touch",borderBottom:"1px solid #F2F2F7"}}>
+              {TOPICS.map(function(t){
+                var active=topic===t.key;var cnt=topicCounts[t.key]||0;var bad=t.key!=="all"&&cnt===0;var tk=t.key;
+                var locked=false;// depth-gate: all topics are free at A1; A2+ is gated by level, not topic
+                return(
+                  <button key={t.key} data-topic={t.key} onClick={function(){if(!bad){if(locked){onUpgrade();}else{setTopic(tk);}}}}
+                    style={{flexShrink:0,padding:"8px 13px",borderRadius:20,border:"1.5px solid "+(active?L.dark:"#E8E8E8"),backgroundColor:active?L.color:"#F2F2F7",cursor:bad?"default":"pointer",fontFamily:"inherit",opacity:bad?0.4:1,transition:"all 0.12s"}}>
+                    <span style={{fontSize:12,fontWeight:active?800:500,color:active?"#fff":locked?"#C7C7CC":"#555",whiteSpace:"nowrap"}}>{locked?"🔒 ":""}{t.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Controls + Start */}
+            <div style={{padding:"12px 14px 14px"}}>
+              
+              {pw&&<div style={{backgroundColor:pw.bg,border:"1.5px solid "+pw.b,borderRadius:12,padding:"9px 12px",marginBottom:10}}><p style={{margin:"0 0 "+(pw.cta?"6px":"0"),fontSize:12,color:pw.c,fontWeight:600}}>{pw.msg}</p>{pw.cta&&<button onClick={onUpgrade} style={{width:"100%",backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"8px",fontSize:12,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}}>{TX("Get Pro","Hazte Pro")}</button>}</div>}
+              <button style={{width:"100%",border:"2px solid "+(poolSize===0?"#C7C7CC":L.color),borderRadius:14,padding:"12px",fontSize:15,fontWeight:900,color:poolSize===0?"#AEAEB2":"#fff",cursor:poolSize===0?"not-allowed":"pointer",backgroundColor:poolSize===0?"#fff":L.color,boxShadow:poolSize===0?"none":"0 2px 8px rgba(0,0,0,0.12)",fontFamily:"inherit",letterSpacing:-0.2,transition:"all 0.15s"}} onClick={function(){
+                // The count the button states, not the session length setting. With
+                // sessionLen passed straight through, "Start · 10 questions" on a
+                // ten-word topic ran twenty, asking every word twice. Below five
+                // words the notice above already says the questions will repeat.
+                if(poolSize>0){setShowPractice(false);onStart({cefr:lvl,topic:topic,cumulative:cumul,count:effectiveCount<5?sessionLen:effectiveCount});}}} disabled={poolSize===0}>
+                {poolSize>0?TX("Start · "+effectiveCount+" questions","Empezar · "+effectiveCount+" preguntas"):TX("No words available","No hay palabras disponibles")}
+              </button>
+              {poolSize>0&&(
+                <div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:12,margin:"7px 0 0"}}>
+                  <button onClick={function(){setShowOpts(function(v){return !v;});}} style={{background:"none",border:"none",padding:"12px 6px",margin:"-10px -6px",cursor:"pointer",fontFamily:"inherit"}}>
+                    <span style={{fontSize:11,color:"#8E8E93",fontWeight:600}}>{lvl} · {topicLabel}</span>
+                    <span style={{fontSize:11,color:"#19A85A",fontWeight:800,marginLeft:6}}>{showOpts?TX("close","cerrar"):TX("options","opciones")}</span>
+                  </button>
+                  {/* The level cards that opened this sheet were taken off the
+                      home screen in 1.10, since the tabs above already pick the
+                      level. Locked tabs still open it; this opens it for the
+                      current one. */}
+                  <button onClick={function(){setModal(lvl);}} style={{background:"none",border:"none",padding:"12px 6px",margin:"-10px -6px",cursor:"pointer",fontFamily:"inherit",fontSize:11,color:"#19A85A",fontWeight:800}}>{TX("About ","Sobre ")}{lvl}</button>
+                </div>
+              )}
+              {showOpts&&<div style={{display:"flex",alignItems:"center",gap:6,marginTop:10}}>
+                <div style={{display:"flex",gap:4,flex:1}}>
+                  {[10,20,30].map(function(n){var tooMany=n>poolSize;var validOpts=[10,20,30].filter(function(x){return x<=poolSize;});var effSel=sessionLen<=poolSize?sessionLen:(validOpts.length?validOpts[validOpts.length-1]:10);var active=effSel===n;var nn=n;return(
+                    <button key={n} disabled={tooMany} onClick={function(){if(!tooMany)setSessionLen(nn);}} style={{flex:1,padding:"7px 4px",borderRadius:12,border:"1.5px solid "+(active?L.dark:"#E8E8E8"),backgroundColor:active?L.color:"#F2F2F7",color:active?"#fff":"#8E8E93",fontSize:12,fontWeight:active?800:500,cursor:tooMany?"not-allowed":"pointer",fontFamily:"inherit",transition:"all 0.12s",opacity:tooMany?0.35:1}}>
+                      {n}<span style={{fontSize:11,opacity:0.6}}>{TX(" q"," preg.")}</span>
+                    </button>
+                  );})}
+                </div>
+                {lvl!=="A1"&&(
+                  <button onClick={function(){setCumul(function(c){return !c;});}} style={{padding:"7px 10px",borderRadius:12,border:"1.5px solid "+(cumul?L.dark:"#E8E8E8"),backgroundColor:cumul?L.bg:"#F2F2F7",color:cumul?L.color:"#8E8E93",fontSize:11,fontWeight:700,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"}}>
+                    {cumul?"✓":"+"}{TX(" all levels"," todos los niveles")}
+                  </button>
+                )}
+              </div>}
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
     {modalJSX}
   </div>);}
 var _SNOOZE_UNTIL=null;
