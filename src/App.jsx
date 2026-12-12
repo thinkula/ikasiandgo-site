@@ -1788,6 +1788,8 @@ function Logo(props){
 // 110,110 is the centre; the base rotation stays an SVG attribute on the
 // parent, and the CSS transform composes inside it.
 // prefers-reduced-motion is handled globally in STYLE: the arms land assembled.
+// still skips the assembly. The home screen draws it as decoration, and home
+// mounts again every time you come back to it.
 function Lauburu(props){
   var s=props.size||32,color=props.color||"#19A85A";
   var ARM="M110,110 A50,50 0 0,1 210,110 A25,25 0 0,1 160,110 Z";
@@ -1799,7 +1801,7 @@ function Lauburu(props){
         return(
           <g key={a} transform={"rotate("+a+" 110 110)"}>
             <path d={ARM} fill={color}
-              style={Object.assign({},pivot,{animation:"lauburuArm 620ms cubic-bezier(0.34,1.16,0.64,1) "+(240+i*150)+"ms both"})}/>
+              style={props.still?undefined:Object.assign({},pivot,{animation:"lauburuArm 620ms cubic-bezier(0.34,1.16,0.64,1) "+(240+i*150)+"ms both"})}/>
           </g>
         );
       })}
@@ -2403,6 +2405,15 @@ function HomeScreen(props){
   var dayNum=Math.floor(Date.now()/86400000);
   var freeWords=VOCABULARY.filter(isFreeWord);
   var wotd=freeWords.length>0?freeWords[dayNum%freeWords.length]:null;
+  // A Basque greeting above the path, taken from the cards the app teaches,
+  // so a tap opens the card. The hours follow the card notes. Egun on is used
+  // until around noon, arratsalde on from around midday until dark, and gabon
+  // after dark. The cut points are 13:00 and 20:00. lastOpened is null only on
+  // the very first launch (last_opened has been saved since before 1.0), and
+  // that launch gets ongi etorri, welcome.
+  var hr=new Date().getHours();
+  var greetId=lastOpened===null?"ongi_etorri":(hr>=5&&hr<13?"egun_on":(hr>=13&&hr<20?"arratsalde_on":"gabon"));
+  var greet=null;for(var gi=0;gi<VOCABULARY.length;gi++){if(VOCABULARY[gi].id===greetId){greet=VOCABULARY[gi];break;}}
   var _ml=modal&&CL[modal]?CL[modal]:null;
   // Days of trial left, rounded up so the last day reads "1 day left", not 0.
   var trialDaysLeft=trialUntil?Math.max(0,Math.ceil((new Date(trialUntil)-new Date())/86400000)):0;
@@ -2411,14 +2422,18 @@ function HomeScreen(props){
   return(<div style={{maxWidth:"var(--shell)",margin:"0 auto",display:"flex",flexDirection:"column",minHeight:"100vh",backgroundColor:"#F2F2F7"}}>
 
     {/* ── Header ── */}
-    <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:0,flexShrink:0}}>
+    <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:0,flexShrink:0,position:"relative",overflow:"hidden"}}>
+      {/* A faint lauburu on the right of the header, cut off by its bottom
+          edge. It sits on the right because the app icon on the left already
+          carries one. */}
+      <div aria-hidden="true" style={{position:"absolute",right:"calc(var(--bleed-ofs) - 16px)",top:4,lineHeight:0,opacity:0.08,pointerEvents:"none"}}><Lauburu size={124} color="#fff" still/></div>
       {/* The line under the name used to be a tagline ("Learn Basque ·
           Euskara"). It now carries the streak and the day's count, which were
           a grey line inside the Today card a screen down, and opens the Today
           panel. A pill on the right was tried first: during a trial the
           days-left badge is wide, and on a 375pt iPhone the pill ran over the
           name, so the right side is left as it was. */}
-      <div style={{display:"flex",alignItems:"center",gap:8,paddingBottom:12}}>
+      <div style={{display:"flex",alignItems:"center",gap:8,paddingBottom:12,position:"relative"}}>
         <Logo size={28}/>
         <div style={{flex:1,minWidth:0}}>
           <h1 style={{margin:0,fontSize:18,fontWeight:900,color:"#fff",letterSpacing:-0.5,lineHeight:1,whiteSpace:"nowrap"}}>Ikasi & Go™</h1>
@@ -2475,7 +2490,7 @@ function HomeScreen(props){
         <div style={{backgroundColor:"#fff",borderRadius:16,padding:"13px 14px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}}>
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:6}}>
             <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{TX("Today","Hoy")}</p>
-            <p style={{margin:0,fontSize:11,color:goalDone?"#19A85A":"#8E8E93",fontWeight:700}}>{goalDone?TX("Goal met ✓","Objetivo cumplido ✓"):todayCount+TX(" of "," de ")+dailyGoal+TX(" words"," palabras")}</p>
+            <p style={{margin:0,fontSize:11,color:goalDone?"#19A85A":"#8E8E93",fontWeight:700}}>{goalDone?<span><span style={{color:"#0E7A40",fontWeight:900}}>Zorionak!</span> {TX("Goal met ✓","Objetivo cumplido ✓")}</span>:todayCount+TX(" of "," de ")+dailyGoal+TX(" words"," palabras")}</p>
           </div>
           <div style={{height:5,backgroundColor:"#F2F2F7",borderRadius:3,overflow:"hidden",marginBottom:9}}>
             <div style={{height:"100%",backgroundColor:"#19A85A",borderRadius:3,width:goalPct+"%",transition:"width 0.5s ease"}}/>
@@ -2497,13 +2512,26 @@ function HomeScreen(props){
       </div>
     )}
 
-    {daysSinceOpened>=2&&<p style={{margin:"12px 18px -4px",fontSize:12,color:"#8E8E93",fontWeight:600}}>{TX("Back after "+daysSinceOpened+" days!","¡De vuelta después de "+daysSinceOpened+" días!")}</p>}
+    {/* ── The greeting, with its meaning beside it. "Back after N days" goes
+           on a line under it; on the same line the Spanish wrapped and left
+           "días" alone. Without the card (never expected), the old plain line
+           stands in. ── */}
+    {greet?(
+      <div style={{padding:"12px 18px 0"}}>
+        <button onClick={function(){onBrowse(greet.id);}} style={{background:"none",border:"none",padding:"6px 0",margin:"-6px 0",cursor:"pointer",fontFamily:"inherit",textAlign:"left",display:"block",maxWidth:"100%",lineHeight:1.35}}>
+          <span style={{fontSize:16,fontWeight:900,color:"#0E7A40",letterSpacing:-0.3}}>{greet.basque}!</span>
+          <span style={{fontSize:12,fontWeight:600,color:"#8E8E93",marginLeft:7}}>{gl(greet)}</span>
+          {daysSinceOpened>=2&&<span style={{display:"block",fontSize:12,fontWeight:600,color:"#8E8E93"}}>{TX("Back after "+daysSinceOpened+" days!","¡De vuelta después de "+daysSinceOpened+" días!")}</span>}
+        </button>
+      </div>
+    ):(daysSinceOpened>=2&&<p style={{margin:"12px 18px -4px",fontSize:12,color:"#8E8E93",fontWeight:600}}>{TX("Back after "+daysSinceOpened+" days!","¡De vuelta después de "+daysSinceOpened+" días!")}</p>)}
 
     {/* ── The path comes first. It is what the App Store listing leads with,
            and at this length it is the product; the quiz is the side door. ── */}
-    <div style={{padding:"14px 14px 0"}}>
+    <div style={{padding:greet?"10px 14px 0":"14px 14px 0"}}>
       <button onClick={onLearn} style={{width:"100%",border:"2px solid #19A85A",borderRadius:16,padding:"16px 18px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",backgroundColor:"#fff",boxShadow:"0 4px 16px rgba(14,122,64,0.12)",position:"relative",overflow:"hidden",display:"flex",alignItems:"center",gap:14}}>
-        <div style={{position:"absolute",top:-20,right:-20,width:90,height:90,borderRadius:"50%",backgroundColor:"#EDFAF3"}}/>
+        {/* A pale lauburu in the corner, where a plain pale circle used to be. */}
+        <div aria-hidden="true" style={{position:"absolute",top:-20,right:-20,lineHeight:0}}><Lauburu size={100} color="#E3F5EA" still/></div>
         <div style={{fontSize:38,flexShrink:0,position:"relative"}}>🎓</div>
         <div style={{flex:1,position:"relative"}}>
           <p style={{margin:0,fontSize:11,fontWeight:800,color:"#0E7A40",letterSpacing:0.2}}>{nextLesson?TX("Ikasbidea · next lesson","Ikasbidea · siguiente lección"):TX("Ikasbidea · your path","Ikasbidea · tu camino")}</p>
