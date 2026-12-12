@@ -26,6 +26,10 @@
 /* Same language switch as /es/index.html. */
 .nav-links a.nav-lang{display:inline-block;border:1.5px solid var(--line);color:var(--ink);font-weight:900;letter-spacing:0.04em;padding:6px 10px;border-radius:9px;line-height:1;}
 .nav-links a.nav-lang:hover{border-color:var(--green);color:var(--green);}
+/* Inicio drops out on phones, like Home on the English pages: the brand is already the home link. */
+@media (max-width:640px){.nav-links a[href="/es/"]{display:none;}}
+/* Below 360px wide Soporte (also in the footer) makes room for EN and Descargar. */
+@media (max-width:359px){.nav-links a[href="/es/soporte.html"]{display:none;}}
 </style>
 </head>
 <body>
@@ -34,6 +38,8 @@
   <div class="wrap nav">
     <a class="brand" href="/es/"><img src="/assets/icon.png" alt=""> Ikasi &amp; Go&trade;</a>
     <nav class="nav-links">
+      <a href="/es/">Inicio</a>
+      <a href="/es/soporte.html">Soporte</a>
       <a class="nav-lang" href="/privacy.html" hreflang="en" lang="en" aria-label="English" title="English">EN</a>
       <a class="nav-get" href="https://apps.apple.com/es/app/ikasi-go/id6779068134">Descargar</a>
     </nav>
