@@ -2555,6 +2555,9 @@ function HomeScreen(props){
     {greet?(
       <div style={{padding:"12px 18px 0"}}>
         <button onClick={function(){onBrowse(greet.id);}} style={{background:"none",border:"none",padding:"6px 0",margin:"-6px 0",cursor:"pointer",fontFamily:"inherit",textAlign:"left",display:"block",maxWidth:"100%",lineHeight:1.35}}>
+          {/* The one touch of red on the screen: a small lauburu in the red of
+              the app icon's lauburu (#DA291C, sampled from icon.png). */}
+          <span style={{display:"inline-block",marginRight:6,position:"relative",top:-2}}><Lauburu size={14} color="#DA291C" still/></span>
           <span style={{fontSize:16,fontWeight:900,color:"#0E7A40",letterSpacing:-0.3}}>{greet.basque}!</span>
           <span style={{fontSize:12,fontWeight:600,color:"#8E8E93",marginLeft:7}}>{gl(greet)}</span>
           {daysSinceOpened>=2&&<span style={{display:"block",fontSize:12,fontWeight:600,color:"#8E8E93"}}>{TX("Back after "+daysSinceOpened+" days!","¡De vuelta después de "+daysSinceOpened+" días!")}</span>}
