@@ -11710,13 +11710,13 @@
     {
       "id": "bidezidor",
       "basque": "Bidezidorra",
-      "english": "Path / Trail / Shortcut",
-      "spanish": "Sendero / Atajo",
+      "english": "Path / Trail",
+      "spanish": "Sendero",
       "cefr": "B2",
       "topic": "travel",
       "pronunciation": "bee-deh-SEE-dor-rah",
-      "notes": "Bidezidorra is a path, trail, or shortcut, bide, road, plus zidor, narrow path.",
-      "notesEs": "Bidezidorra es un sendero o un atajo, de bide, camino, más zidor, senda estrecha.",
+      "notes": "Bidezidorra is a path or trail, bide, road, plus zidor, narrow path.",
+      "notesEs": "Bidezidorra es un sendero, de bide, camino, más zidor, senda estrecha.",
       "example": {
         "basque": "Bidezidor zahar bat hartu genuen mendira igotzeko.",
         "english": "We took an old path to climb the mountain.",
