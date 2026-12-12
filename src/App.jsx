@@ -3484,7 +3484,7 @@ function PaywallScreen(props){
   var features=[
     {label:TX(proWords+" more words",proWords+" palabras más"),sub:TX("All of A2, B1, and B2, on top of the "+freeCount+" free A1 words","Todo A2, B1 y B2, además de las "+freeCount+" palabras gratuitas de A1")},
     {label:TX(proLessons+" more lessons",proLessons+" lecciones más"),sub:TX("The rest of the guided path, and every lesson added later","El resto del camino guiado y todas las lecciones que se añadan después")},
-    {label:TX(proStories+" more readings",proStories+" historias más"),sub:TX("Longer Basque stories at A2, B1, and B2","Historias más largas en euskera en A2, B1 y B2")},
+    {label:TX(proStories+" more stories",proStories+" historias más"),sub:TX("Longer Basque stories at A2, B1, and B2","Historias más largas en euskera en A2, B1 y B2")},
     {label:TX("Memory Pairs and Tap the Word, unlocked","Parejas y Toca la palabra, desbloqueados"),sub:TX("Free plays them with A1 words. Pro plays all "+numFmt(vocabCount)+".","Gratis se juega con las palabras de A1. Con Pro, con las "+numFmt(vocabCount)+".")},
     {label:"Kalkulagailua",sub:TX("A math game for Basque numbers, from zero to a thousand","Un juego de cálculo con los números en euskera, del cero al mil")},
     {label:TX("Retry missed words","Repetir las palabras falladas"),sub:TX("Drill your weakest words until they stick","Practica las palabras que más te cuestan hasta que se te queden")},
