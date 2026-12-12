@@ -1886,7 +1886,12 @@ class ErrorBoundary extends React.Component{
 // streak reset anyway, on the home screen as soon as the app was opened and
 // in storage with the next session. The freeze now runs to the end of the day
 // after the one it covers, which is the last day it can still be needed.
-function dayAgo(n){return new Date(Date.now()-n*86400000).toDateString();}
+// Counted on the calendar. Taking 24 hours off the clock lands on the wrong
+// day for an hour after midnight when the clocks have just gone forward, and
+// for the last hour of the day they go back, and a streak was lost there.
+function dayAgo(n){var d=new Date();d.setDate(d.getDate()-n);return d.toDateString();}
+// Whole calendar days between a moment and now, on the learner's own calendar.
+function calDaysSince(d){var a=new Date();return Math.round((Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())-Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/86400000);}
 // The learner's own calendar day, as YYYY-MM-DD. The daily goal, the session
 // log and the week chart used to key on new Date().toISOString().slice(0,10),
 // which is the day in UTC. In New York that day turns over at seven in the
@@ -2438,7 +2443,9 @@ function HomeScreen(props){
   var daysSinceOpened=0;if(lastOpened&&lastOpened!==today4){var diff=Math.round((new Date(today4)-new Date(lastOpened))/86400000);daysSinceOpened=isNaN(diff)?0:diff;}
   var goalPct=Math.min(Math.round(todayCount/(dailyGoal||10)*100),100);
   var goalDone=todayCount>=(dailyGoal||10);
-  var dayNum=Math.floor(Date.now()/86400000);
+  // The learner's calendar day. Counting from the clock in UTC changed the
+  // word at seven in the evening in New York.
+  var _dn=new Date();var dayNum=Math.floor(Date.UTC(_dn.getFullYear(),_dn.getMonth(),_dn.getDate())/86400000);
   var freeWords=VOCABULARY.filter(isFreeWord);
   var wotd=freeWords.length>0?freeWords[dayNum%freeWords.length]:null;
   // A Basque greeting above the path, taken from the cards the app teaches,
@@ -3017,11 +3024,11 @@ function QuizScreen(props){
       {!result?(
         isAnyMC?(
           <p style={{textAlign:"center",fontSize:12,color:"#C7C7CC",fontWeight:700,margin:0}}>
-            {doneCount>0?TX(correctCount+" of "+doneCount+" correct",correctCount+" de "+doneCount+" correctas"):TX("Tap an answer above","Toca una respuesta arriba")}
+            {doneCount>0?TX(correctCount+" of "+doneCount+" correct",correctCount+" de "+doneCount+(correctCount===1?" correcta":" correctas")):TX("Tap an answer above","Toca una respuesta arriba")}
           </p>
         ):(
           <p style={{textAlign:"center",fontSize:12,color:"#C7C7CC",fontWeight:700,margin:0}}>
-            {doneCount>0?TX(correctCount+" of "+doneCount+" correct",correctCount+" de "+doneCount+" correctas"):TX("Type your answer above","Escribe tu respuesta arriba")}
+            {doneCount>0?TX(correctCount+" of "+doneCount+" correct",correctCount+" de "+doneCount+(correctCount===1?" correcta":" correctas")):TX("Type your answer above","Escribe tu respuesta arriba")}
           </p>
         )
       ):(
@@ -3093,7 +3100,7 @@ function ResultsScreen(props){
       {((isLesson&&props.lessonDone)||(skip&&skip.passed))&&<Lauburu size={34} color="rgba(255,255,255,0.92)"/>}
       <Ring acc={acc}/>
       <h1 style={{margin:"4px 0 3px",fontSize:26,fontWeight:900,color:"#fff",letterSpacing:-0.5,animation:acc===100&&!props.planned?"popIn 0.5s 0.8s ease both":"none"}}>{skip?(skip.passed?TX("Chapter "+skip.chapter+" is open","El capítulo "+skip.chapter+" está abierto"):props.planned?TX("Stopped early","Terminado antes de tiempo"):TX("Not this time","Esta vez no")):props.planned?TX("Stopped early","Terminado antes de tiempo"):score.grade.label}</h1>
-      <p style={{margin:"0 0 20px",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600,textAlign:"center",lineHeight:1.45}}>{TX(score.correct+" of "+score.total+" correct.",score.correct+" de "+score.total+" correctas.")}{skip?(skip.passed?TX(skip.count===1?" 1 more lesson counts as done.":" "+skip.count+" more lessons count as done.",skip.count===1?" 1 lección más cuenta como hecha.":" "+skip.count+" lecciones más cuentan como hechas."):skip.early?TX(" Skipping needs every question answered, so your path stays as it was."," Para saltar hay que responder todas las preguntas, así que tu camino sigue como estaba."):TX(" Skipping needs "+skip.need+", so your path stays as it was."," Para saltar hacen falta "+skip.need+", así que tu camino sigue como estaba.")):props.planned?TX(" "+score.total+" of "+props.planned+" answered."," "+score.total+" de "+props.planned+" respondidas."):isPersonalBest?TX(" 🌟 Personal best!"," 🌟 ¡Nuevo récord!"):""}</p>
+      <p style={{margin:"0 0 20px",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600,textAlign:"center",lineHeight:1.45}}>{TX(score.correct+" of "+score.total+" correct.",score.correct+" de "+score.total+(score.correct===1?" correcta.":" correctas."))}{skip?(skip.passed?TX(skip.count===1?" 1 more lesson counts as done.":" "+skip.count+" more lessons count as done.",skip.count===1?" 1 lección más cuenta como hecha.":" "+skip.count+" lecciones más cuentan como hechas."):skip.early?TX(" Skipping needs every question answered, so your path stays as it was."," Para saltar hay que responder todas las preguntas, así que tu camino sigue como estaba."):TX(" Skipping needs "+skip.need+", so your path stays as it was."," Para saltar hacen falta "+skip.need+", así que tu camino sigue como estaba.")):props.planned?TX(" "+score.total+" of "+props.planned+" answered."," "+score.total+" de "+props.planned+" respondidas."):isPersonalBest?TX(" 🌟 Personal best!"," 🌟 ¡Nuevo récord!"):""}</p>
       <div style={{display:"flex",backgroundColor:"rgba(255,255,255,0.2)",borderRadius:18,overflow:"hidden",width:"100%"}}>
         {[{n:score.correct,l:TX("Correct","Correctas")},{n:score.closeButWrong,l:TX("Almost","Casi")},{n:score.genuinelyWrong,l:TX("Missed","Falladas")}].map(function(item,i){return(
           <div key={item.l} style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",padding:"12px 8px",borderLeft:i>0?"1px solid rgba(255,255,255,0.25)":"none"}}>
@@ -3113,7 +3120,7 @@ function ResultsScreen(props){
           <button onClick={function(){if(props.onUseStreakFreeze)props.onUseStreakFreeze();}} style={{marginTop:6,background:"none",border:"1px solid #E8E8E8",borderRadius:20,padding:"4px 12px",fontSize:11,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>{TX("❄️ Use streak freeze","❄️ Usar protector de racha")}</button>
         )}
         {props.streakFrozen&&<p style={{margin:"4px 0 0",fontSize:11,color:"#0891B2",fontWeight:700}}>{TX("❄️ Streak freeze active","❄️ Protector de racha activo")}</p>}
-        {totalSessions>0&&<p style={{margin:0,fontSize:11,color:"#AEAEB2",fontWeight:600}}>{TX("Session "+totalSessions+" · "+score.total+" words practiced","Sesión "+totalSessions+" · "+score.total+" palabras practicadas")}</p>}
+        {totalSessions>0&&<p style={{margin:0,fontSize:11,color:"#AEAEB2",fontWeight:600}}>{TX("Session "+totalSessions+" · "+score.total+(score.total===1?" word practiced":" words practiced"),"Sesión "+totalSessions+" · "+score.total+(score.total===1?" palabra practicada":" palabras practicadas"))}</p>}
       </div>
     </div>
     <div style={{padding:"14px 16px calc(100px + env(safe-area-inset-bottom, 0px))",minHeight:"50vh"}}>
@@ -3274,7 +3281,7 @@ function topicShort(t){
 function lastSeenText(iso){
   if(LANG==="es"){
     if(!iso)return "No vista nunca";
-    var d0=new Date(iso);var n0=Math.floor((new Date()-d0)/86400000);
+    var d0=new Date(iso);var n0=calDaysSince(d0);
     if(n0<=0)return "Vista hoy";
     if(n0===1)return "Vista ayer";
     if(n0<7)return "Vista hace "+n0+" días";
@@ -3286,9 +3293,9 @@ function lastSeenText(iso){
   return "Last seen "+(/^(Today|Yesterday)$/.test(r)?r.toLowerCase():/ago$/.test(r)?r:"on "+r);
 }
 function relDate(iso){
-  if(!iso)return"Never";var d=new Date(iso);var now=new Date();
-  var days=Math.floor((now-d)/86400000);
-  if(days===0)return"Today";
+  if(!iso)return"Never";var d=new Date(iso);
+  var days=calDaysSince(d);
+  if(days<=0)return"Today";
   if(days===1)return"Yesterday";
   if(days<7)return days+" days ago";
   if(days<14)return "1 week ago";
