@@ -2075,8 +2075,8 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "bah-kai-LAH-oh-ah",
-      "notes": "Bakailaoa is cod, most often eaten salted. Bakailaoa pil-pilean and bakailaoa bizkaitar erara are two well-known dishes. The Euskara Batua spelling is bakailaoa, from Spanish bacalao.",
-      "notesEs": "Bakailaoa es bacalao, que se come sobre todo en salazón. Bakailaoa pil-pilean y bakailaoa bizkaitar erara son dos platos muy conocidos. La grafía en euskera batua es bakailaoa, del español bacalao.",
+      "notes": "Bakailaoa is cod, most often eaten salted. Bakailaoa pil-pilean and bakailaoa bizkaitar erara are two well-known dishes. The Euskara Batua spelling is bakailaoa. Spanish bacalao is the same word, and its origin is uncertain.",
+      "notesEs": "Bakailaoa es bacalao, que se come sobre todo en salazón. Bakailaoa pil-pilean y bakailaoa bizkaitar erara son dos platos muy conocidos. La grafía en euskera batua es bakailaoa. El español bacalao es la misma palabra, y su origen es incierto.",
       "example": {
         "basque": "Bakailaoa ohikoa da.",
         "english": "Cod is common.",
@@ -14294,8 +14294,8 @@
       "cefr": "A1",
       "topic": "family",
       "pronunciation": "moo-TEE-lyah",
-      "notes": "Mutil likely comes from Latin putillus (little boy) and historically also meant farmhand or apprentice. Mutil zaharra, literally old boy, is the standard word for a confirmed bachelor.",
-      "notesEs": "Mutil viene probablemente del latín putillus (niño pequeño) y en el pasado también significó criado o aprendiz. Mutil zaharra, literalmente chico viejo, es la palabra estándar para solterón.",
+      "notes": "Mutil likely comes from Latin putillus (little boy) and historically also meant farmhand or apprentice. Mutilzaharra, literally old boy, is the standard word for a confirmed bachelor, and it can sound belittling.",
+      "notesEs": "Mutil viene probablemente del latín putillus (niño pequeño) y en el pasado también significó criado o aprendiz. Mutilzaharra, literalmente chico viejo, es la palabra estándar para solterón, y puede sonar despectiva.",
       "example": {
         "basque": "Mutila han dago.",
         "english": "The boy is over there.",
@@ -14327,8 +14327,8 @@
       "topic": "family",
       "pronunciation": "OO-meh-ah",
       "mcOnly": true,
-      "notes": "Ume is the everyday colloquial word for kid, and haurra is the more neutral word for a child or baby. The same root shows up in animal offspring words like katakume, kitten, and txakurkume, puppy.",
-      "notesEs": "Ume es la palabra coloquial de todos los días para crío, y haurra es la palabra más neutra para niño o bebé. La misma raíz aparece en las palabras para crías de animales, como katakume, gatito, y txakurkume, cachorro.",
+      "notes": "Ume is the everyday word for kid, and haurra is the more neutral word for a child or baby. The same root shows up in animal offspring words like katakume, kitten, and txakurkume, puppy.",
+      "notesEs": "Ume es la palabra de todos los días para crío, y haurra es la palabra más neutra para niño o bebé. La misma raíz aparece en las palabras para crías de animales, como katakume, gatito, y txakurkume, cachorro.",
       "example": {
         "basque": "Umea pozik dago.",
         "english": "The kid is happy.",
