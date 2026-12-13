@@ -5564,17 +5564,17 @@
     {
       "id": "zuri_horia",
       "basque": "Zuri-horia",
-      "english": "Cream / Off-white",
-      "spanish": "Crema / Blanco roto",
+      "english": "White and yellow / Yellowish white",
+      "spanish": "Blanco y amarillo / Blanco amarillento",
       "cefr": "A2",
       "topic": "colors",
       "pronunciation": "SOO-ree OH-ree-ah",
-      "notes": "Zuri-horia is cream or off-white. Compound colors in Basque are formed by combining two color words. Zuri, white, plus horia, yellow, gives cream.",
-      "notesEs": "Zuri-horia es crema o blanco roto. En euskera los colores compuestos se forman uniendo dos palabras de color. Zuri, blanco, más horia, amarillo, da crema.",
+      "notes": "Zuri-horia is white and yellow together, or a yellowish white. Two color words joined with a hyphen name both colors, as in zuri-gorria, red and white. Marra zuri-horiak are the white and yellow marks that guide walkers on a trail. Cream is krema kolorea.",
+      "notesEs": "Zuri-horia es blanco y amarillo a la vez, o un blanco amarillento. Dos palabras de color unidas con guion nombran los dos colores, como en zuri-gorria, rojo y blanco. Marra zuri-horiak son las marcas blancas y amarillas que guían a los caminantes en un sendero. El color crema es krema kolorea.",
       "example": {
-        "basque": "Pareta zuri-horia da.",
-        "english": "The wall is cream-colored.",
-        "spanish": "La pared es de color crema."
+        "basque": "Bidean marra zuri-horiak daude.",
+        "english": "There are white and yellow marks on the trail.",
+        "spanish": "En el camino hay marcas blancas y amarillas."
       }
     },
     {
@@ -5905,7 +5905,7 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "ON-doh ee-BEE-lee",
-      "notes": "Ondo ibili is take care, a farewell among friends. It is ondo, well, plus ibili, to go around, so literally go around well.",
+      "notes": "Ondo ibili is take care, a farewell among friends. It is ondo, well, plus ibili, to walk or go about, so literally walk well.",
       "notesEs": "Ondo ibili es que te vaya bien, una despedida entre amigos. Es ondo, bien, más ibili, andar, así que literalmente andar bien.",
       "example": {
         "basque": "Ondo ibili, lagun!",
