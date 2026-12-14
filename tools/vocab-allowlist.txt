@@ -8,5 +8,8 @@
 esnegaina        # cream (Xuxen: esne-gaina)
 intxaursaltsa    # walnut cream sauce (Xuxen: intxaur-saltsa)
 
+# Informal words that dictionaries leave out
+iepa             # casual greeting; not in Elhuyar or Euskaltzaindia (they have hepa), but 1,111 hits in the ETC corpus, mostly dialogue (checked 2026-12-11)
+
 # Not a word at all
 II               # Roman numeral in the lesson subtitle "Janaria eta edaria II"

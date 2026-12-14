@@ -110,7 +110,11 @@ for (const g of Object.keys(games)) {
       // of English hints have a colon after ordinary English.
       const head = /^([^:]{1,40}): /.exec(st.hint);
       if (head && head[1].toLowerCase().replace(/[^a-zñ]/g, "").slice(0, 4) === st.keyword.replace(/_/g, "").slice(0, 4)) {
-        if (p[1].indexOf(head[1] + " ") !== 0) probs.push(w + ": the hint should open with " + head[1]);
+        // A Basque word that is also a Spanish word (laguna, a lagoon) may be
+        // introduced as "La palabra laguna …" so the sentence cannot be read
+        // as Spanish.
+        const named = "La palabra " + head[1].toLowerCase() + " ";
+        if (p[1].indexOf(head[1] + " ") !== 0 && p[1].indexOf(named) !== 0) probs.push(w + ": the hint should open with " + head[1] + " or " + named.trim());
       }
     });
   }
