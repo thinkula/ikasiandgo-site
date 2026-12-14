@@ -2861,8 +2861,8 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "MER-keh-ah",
-      "notes": "Merkea is cheap or affordable. Merke is cheaply, and merkatu is to become cheaper. Merkatua is also a market, from Latin mercatus, the same root as English merchant. The opposite is garestia, expensive.",
-      "notesEs": "Merkea es barato o asequible. Merke es el adverbio, barato, y merkatu es abaratarse. Merkatua es también un mercado, del latín mercatus, la misma raíz que el español mercado. Lo contrario es garestia, caro.",
+      "notes": "Merkea is cheap or affordable. Merke is cheaply, and merkatu is to make or become cheaper. Merkatua is also a market, from Latin mercatus, the same root as English merchant. The opposite is garestia, expensive.",
+      "notesEs": "Merkea es barato o asequible. Merke es el adverbio, barato, y merkatu es abaratar o abaratarse. Merkatua es también un mercado, del latín mercatus, la misma raíz que el español mercado. Lo contrario es garestia, caro.",
       "example": {
         "basque": "Janaria merkea da.",
         "english": "The food is cheap.",
@@ -11507,8 +11507,8 @@
       "cefr": "B2",
       "topic": "emotions",
       "pronunciation": "meh-lan-koh-LEE-ah",
-      "notes": "Melankolia is melancholy, from Greek via Spanish. It is a reflective sadness distinct from active grief. The adjective is malenkoniatsu, built on malenkonia, a more literary word for the same feeling.",
-      "notesEs": "Melankolia es melancolía, del griego a través del español. Es una tristeza reflexiva, distinta del duelo activo. El adjetivo es malenkoniatsu, formado sobre malenkonia, una palabra más literaria para el mismo sentimiento.",
+      "notes": "Melankolia is melancholy, from Greek. It is a reflective sadness distinct from active grief. The adjective is malenkoniatsu, built on malenkonia, a more literary word for the same feeling.",
+      "notesEs": "Melankolia es melancolía, del griego. Es una tristeza reflexiva, distinta del duelo activo. El adjetivo es malenkoniatsu, formado sobre malenkonia, una palabra más literaria para el mismo sentimiento.",
       "example": {
         "basque": "Melankolia sentitzen dut neguan.",
         "english": "I feel melancholy in winter.",
@@ -15304,8 +15304,8 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "GAHN-bah",
-      "notes": "Ganba is a shrimp or prawn, a loan from Spanish gamba. The older Basque word izkira survives for small native shrimp.",
-      "notesEs": "Ganba es una gamba, un préstamo del español gamba. La palabra vasca más antigua, izkira, se mantiene para el camarón pequeño de la zona.",
+      "notes": "Ganba is a shrimp or prawn, like Spanish gamba. Euskaltzaindia's dictionary marks it as a word of the southern Basque Country. Izkira is another word for a small shrimp.",
+      "notesEs": "Ganba es una gamba, como en español. El diccionario de Euskaltzaindia la marca como palabra del sur de Euskal Herria. Izkira es otra palabra para una gamba pequeña.",
       "example": {
         "basque": "Ganbak jan ditut.",
         "english": "I ate the shrimp.",
@@ -15496,8 +15496,8 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "koh-LYAH-rah",
-      "notes": "Koilara shares a Latin root, cochlearium, with Spanish cuchara. Koilarakada is a spoonful.",
-      "notesEs": "Koilara comparte una raíz latina, cochlearium, con el español cuchara. Koilarakada es una cucharada.",
+      "notes": "Koilara and Spanish cuchara both go back to Latin cochlear, a spoon. Koilarakada is a spoonful.",
+      "notesEs": "Koilara y el español cuchara vienen los dos del latín cochlear, cuchara. Koilarakada es una cucharada.",
       "example": {
         "basque": "Koilara bat nahi dut.",
         "english": "I want a spoon.",
