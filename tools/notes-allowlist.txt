@@ -1,0 +1,348 @@
+# notes-allowlist.txt
+#
+# Exceptions for tools/check-notes.js. Two kinds of line:
+#
+#   word <token>   a word in a card note or lesson text that no dictionary
+#                  (English, Spanish, Xuxen) accepts, and that is right anyway
+#   join <key>     a "X is Y plus Z" claim whose pieces do not add up to the
+#                  word letter for letter. The key is what the check prints in
+#                  brackets.
+#
+# Give the reason on the line, or under a heading that covers a group.
+# A word accepted here is accepted everywhere, so add the exact form only.
+
+# Words from other languages that a note quotes as the origin of a Basque word (Latin, French, Greek, Arabic, older Spanish).
+word adventus
+word advocatus
+word anatem
+word anser
+word apotheke
+word Aprilis
+word armarium
+word armoire
+word azanoria
+word balneum
+word boletus
+word camion
+word castellum
+word catillus
+word cattus
+word cepulla
+word cochlearium
+word cuniculus
+word ecclesia
+word hospitale
+word justitia
+word magister
+word Martius
+word mascotte
+word medicus
+word mercatus
+word naranj
+word parc
+word parcere
+word putillus
+word quatre
+word ruzz
+word solum
+word speculum
+word stadion
+word sucus
+word suffa
+word sukkar
+word tendere
+word tristis
+word vingt
+word vingts
+word viridis
+
+# Names of people, places, companies, events, and works.
+word Adviento
+word Álex
+word Antzar
+word Aquiles
+word Bayona
+word Berasategui
+word Chillida
+word Euskotren
+word Fermín
+word Gehry
+word Guernica
+word Joxean
+word Kutxabank
+word Mamés
+word Medem
+word Mugaritz
+word Nervión
+word Obabakoak
+word Pagasarri
+word PNV
+word Roncesvalles
+word Sasiain
+word Sasiburu
+word Sugaar
+word Terranova
+word Zabalgana
+word Zabalondo
+
+# English words the en dictionary lacks.
+word axe
+word borderless
+word cheesemaking
+word confit
+word degustation
+word durations
+word ergative
+word fronton
+word Galician
+word genderless
+word gentilic
+word hayfork
+word hearted
+word indefinites
+word Lapurdian
+word magret
+word Navarrese
+word omelette
+word PDO
+word Pyrenean
+word scrubland
+word Souletin
+word tablemate
+word timeframe
+word townsperson
+
+# Spanish words and forms the es dictionary lacks (verb plus pronoun, diminutives, regional words).
+word apagarla
+word Apréndelas
+word bilbaíno
+word borboteo
+word cebollita
+word chirimiri
+word ergativa
+word ergativo
+word gatito
+word Hagámoslo
+word labortano
+word macroeconómicos
+word manzanal
+word negrísima
+word patito
+word pobrecito
+word rotulación
+word semisalvaje
+word sidrería
+word sidrerías
+word sobrinita
+word sobrinito
+word solterón
+word suletino
+word Vámonos
+word vascohablante
+word vascohablantes
+
+# Basque words given an English or Spanish plural, or their usual spelling in those languages.
+word bertsolaris
+word bertsos
+word ikastolas
+word pintxos
+word Sagardotegis
+word txakoli
+word Txokos
+
+# Spellings that show a sound, and letter names.
+word ey
+word gi
+word gue
+word gui
+word il
+word ly
+word nya
+word rr
+word SAHS
+word shee
+word TAH
+
+# Forms a note names in order to say they are wrong or not standard.
+word bihotzbera
+word dendaa
+word hanera
+word hemenera
+word neskaa
+
+# TO VERIFY. Basque words in notes that Xuxen rejects. They were in the notes when this check was added (1.13) and have not yet been checked against the dictionaries. Verify each, then move it up or fix the note.
+word Ahobete
+word brotxeta
+word esaidazu
+word goilara
+word goxua
+word harrijasotzaileak
+word maldikoa
+word Melankoliko
+word merketu
+word pilean
+word sukaldatu
+word trikitixa
+
+# BASELINE, 1.13. Compositions whose pieces change shape where they meet, in
+# a note or lesson that does not say how: a dropped letter (edan plus -ari is
+# edaria), a changed one (egun plus aldi is eguraldia), or pieces run together
+# (hamar plus bi is hamabi). They were all in the app when this check was
+# added. They are listed so the check starts clean and catches every new one.
+# The better fix for any of them is a few words in the note, after which its
+# line here can go.
+join card:arnasaketa:es=arnasa+-keta
+join card:arnasaketa=arnasa+-keta
+join card:artaldea:es=ardi+talde
+join card:artaldea=ardi+talde
+join card:auzapeza:es=auzo+apez
+join card:auzapeza=auzo+apez
+join card:berrogei:es=berr-+hogei
+join card:berrogei=berr-+hogei
+join card:edalontzia:es=edan+ontzi
+join card:edalontzia=edan+ontzi
+join card:edaria:es=edan+-ari
+join card:edaria=edan+-ari
+join card:eguraldi:es=egun+aldi
+join card:eguraldi=egun+aldi
+join card:entzulea:es=entzun+-le
+join card:entzulea=entzun+-le
+join card:ezinbestekoa:es=ezin+beste
+join card:ezinbestekoa=ezin+beste
+join card:ezkontidea:es=ezkon+kidea
+join card:ezkontidea=ezkon+kidea
+join card:garagardoa:es=garagar+ardoa
+join card:garagardoa=garagar+ardoa
+join card:hamabi:es=hamar+bi
+join card:hamabi=hamar+bi
+join card:hamabost:es=hamar+bost
+join card:hamabost=hamar+bost
+join card:hamalau:es=hamar+lau
+join card:hamalau=hamar+lau
+join card:hamasei:es=hamar+sei
+join card:hamasei=hamar+sei
+join card:hamazazpi:es=hamar+zazpi
+join card:hamazazpi=hamar+zazpi
+join card:hilerria:es=hil+herri
+join card:hilerria=hil+herri
+join card:hozkailua:es=hotz+gailu
+join card:hozkailua=hotz+gailu
+join card:ikastetxea:es=ikasi+etxe
+join card:ikastetxea=ikasi+etxe
+join card:ilargia:es=mes+argi
+join card:ilargia=month+argi
+join card:iraupena:es=iraun+-pena
+join card:iraupena=iraun+-pena
+join card:kamioia:es=furgoneta+pequeña
+join card:katagorria:es=katu+gorri
+join card:katagorria=katu+gorri
+join card:lurrikara:es=lurra+ikara
+join card:lurrikara=lurra+ikara
+join card:piperrautsa:es=pimiento+hauts
+join card:piperrautsa=piper+hauts
+join card:sagardoa:es=sagar+ardoa
+join card:sagardoa=sagar+ardoa
+join card:sagarra=sagar+ardoa
+join card:sukaldea:es=su+alde
+join card:sukaldea=su+alde
+join card:txapelketa:es=txapela+-keta
+join card:txapelketa=txapela+-keta
+join card:txerri_basatia:es=basa+urde
+join card:txerri_basatia=basa+urde
+join lesson:l05_reading:build:es=entzun+-le
+join lesson:l05_reading:build:es=idatzi+-le
+join lesson:l05_reading:build=entzun+-le
+join lesson:l05_reading:build=idatzi+-le
+join lesson:l12_months:build:es=ira+hil
+join lesson:l12_months:build:es=otso+hil
+join lesson:l12_months:build:es=urte+hil
+join lesson:l12_months:build:es=uzta+hil
+join lesson:l12_months:build=ira+hil
+join lesson:l12_months:build=otso+hil
+join lesson:l12_months:build=urte+hil
+join lesson:l12_months:build=uzta+hil
+join lesson:l12_months:gbody=ira+hil
+join lesson:l12_months:gbody=otso+hil
+join lesson:l12_months:gbody=urte+hil
+join lesson:l12_months:gbody=uzta+hil
+join lesson:l13_jobs:build:es=sukalde+-ari
+join lesson:l13_jobs:build=sukalde+-ari
+join lesson:l15_morefood:build:es=garagar+ardoa
+join lesson:l15_morefood:build:es=sagar+ardoa
+join lesson:l15_morefood:build=garagar+ardoa
+join lesson:l15_morefood:build=sagar+ardoa
+join lesson:l15_morefood:gbody=garagar+ardoa
+join lesson:l15_morefood:gbody=sagar+ardoa
+join lesson:l19_town:build:es=auzo+apez
+join lesson:l19_town:build=auzo+apez
+join lesson:l19_town:gbody=auzo+apez
+join lesson:l30_outdoors:build:es=egun+aldi
+join lesson:l30_outdoors:build:es=hil+bete
+join lesson:l30_outdoors:build=egun+aldi
+join lesson:l30_outdoors:build=hil+bete
+join lesson:l30_outdoors:gbody=egun+aldi
+join lesson:l30_outdoors:gbody=hil+bete
+join lesson:l37_feelings2:build:es=bihotz+mina
+join lesson:l37_feelings2:build=bihotz+mina
+join lesson:l38_world:build:es=lurra+ikara
+join lesson:l38_world:build=lurra+ikara
+join lesson:l38_world:gbody=lurra+ikara
+join lesson:l3_family:build:es=aita+ona
+join lesson:l3_family:build:es=ama+ona
+join lesson:l3_family:build=aita+ona
+join lesson:l3_family:build=ama+ona
+join lesson:l3_family:gbody=ama+ona+ona
+join lesson:l40_sweet:build:es=edan+-ari
+join lesson:l40_sweet:build:es=izotz+-ki
+join lesson:l40_sweet:build=edan+-ari
+join lesson:l40_sweet:build=izotz+-ki
+join lesson:l40_sweet:gbody=edan+-ari
+join lesson:l40_sweet:gbody=izotz+-ki
+join lesson:l41_pantry:build:es=edan+ontzi
+join lesson:l41_pantry:build=edan+ontzi
+join lesson:l41_pantry:gbody=edan+ontzi
+join lesson:l46_pastfuture:build:es=egun+-tegi
+join lesson:l46_pastfuture:build=egun+-tegi
+join lesson:l47_weather:build:es=basa+urde
+join lesson:l47_weather:build:es=sagu+zahar
+join lesson:l47_weather:build=basa+urde
+join lesson:l47_weather:build=sagu+zahar
+join lesson:l49_character:build:es=bihotz+bera
+join lesson:l49_character:build=bihotz+bera
+join lesson:l52_farm:build:es=aker+larre
+join lesson:l52_farm:build:es=katu+gorri
+join lesson:l52_farm:build=aker+larre
+join lesson:l52_farm:build=katu+gorri
+join lesson:l54_tradition:build:es=txapela+-keta
+join lesson:l54_tradition:build=txapela+-keta
+join lesson:l54_tradition:gbody=txapela+-keta
+join lesson:l59_festival:build:es=kirol+-tegi
+join lesson:l59_festival:build=kirol+-tegi
+join lesson:l65_labor:gbody=lehiakor+-tasuna+-kor
+join lesson:l68_gastronomy:build:es=ardo+-tegi
+join lesson:l68_gastronomy:build=ardo+-tegi
+join lesson:l69_eras:build:es=iraun+-pena
+join lesson:l69_eras:build=iraun+-pena
+join lesson:l71_courtesy:build:es=gau+on
+join lesson:l71_courtesy:build=gau+on
+join lesson:l73_cannot:build:es=ezin+beste
+join lesson:l73_cannot:build=ezin+beste
+join lesson:l73_cannot:gbody=ezin+beste
+join lesson:l74_nation:build:es=aberri+-zalea
+join lesson:l74_nation:build=aberri+-zalea
+join lesson:l75_errands:build:es=haragi+-tegi
+join lesson:l75_errands:build:es=okin+-tegi
+join lesson:l75_errands:build=haragi+-tegi
+join lesson:l75_errands:build=okin+-tegi
+join lesson:l77_oldtown:build:es=hil+herri
+join lesson:l77_oldtown:build:es=ikasi+etxe
+join lesson:l77_oldtown:build=hil+herri
+join lesson:l77_oldtown:build=ikasi+etxe
+join lesson:l78_ukan:tipText=du+-t+-zu
+join lesson:l80_fittings:build:es=hotz+gailu
+join lesson:l80_fittings:build=hotz+gailu
+join lesson:l81_wild:build:es=ardi+talde
+join lesson:l81_wild:build=ardi+talde
+join lesson:l82_classes:tipText=jan+-le
+join lesson:l85_seeyou:build:es=gau+on
+join lesson:l85_seeyou:build=gau+on

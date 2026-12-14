@@ -267,6 +267,34 @@ try {
   warn("could not check listing copy", e.message);
 }
 
+/* ------------------------------------------------------- the teaching text */
+
+/*
+ * The content gates were all run by hand, which means they were run when
+ * someone remembered. Build 37 was archived, and then a re-read found eleven
+ * card notes that named an ending without explaining its spelling. Nothing in
+ * this script would have noticed, because nothing here looked at the words.
+ *
+ * So the gates run here, every time. A build cannot be cleared with a word
+ * Xuxen rejects, a lesson that promises a word it does not teach, a note
+ * whose pieces do not add up, or a card or lesson changed since it was last
+ * reviewed.
+ */
+
+console.log("\npreflight: the teaching text");
+for (const [script, label] of [
+  ["check-vocab.js", "Basque spelling of headwords, examples, and stories"],
+  ["check-lessons.js", "lessons teach what they promise"],
+  ["check-games.js", "game content"],
+  ["check-notes.js", "notes and lesson text: pieces add up, words are spelled"],
+  ["check-reviewed.js", "every card and lesson reviewed as it now stands"],
+]) {
+  const r = sh(process.execPath, [path.join(__dirname, script)]);
+  const last = r.out.trim().split("\n").filter(l => /^check-/.test(l)).pop() || "";
+  if (r.ok) pass(label);
+  else fail(label, "run node tools/" + script + (last ? "  (" + last.replace(/^check-\w+: /, "") + ")" : ""));
+}
+
 /* ------------------------------------------------ website screenshots */
 
 /*

@@ -38,3 +38,68 @@ then build (the prebuild hook runs `sync-vocab.js`).
 - This is a QA gate, not a build step: it needs network + hunspell and its
   reject list can include legitimate names, so it is intentionally not wired
   into `prebuild`.
+
+## check-notes.js — the prose that explains Basque
+
+`check-vocab` spellchecks headwords, examples, stories, and lesson subtitles.
+It does not look inside a card note or a lesson paragraph, and those are full
+of Basque. `check-notes` covers them with two gates.
+
+```bash
+npm run check-notes
+node tools/check-notes.js --joins    # gate 1 only, needs no dictionaries
+```
+
+1. **The pieces must add up.** When a note says "X is Y plus Z", Y and Z are
+   joined and compared with X. Two things are allowed without comment: a
+   doubled letter written once (muga plus aldea is mugaldea), and a verb
+   joining as its root (dastatu plus -keta is dastaketa). Anything else has to
+   be said in the same note (written, becomes, shortens, drops, softens), or
+   listed. The "build" rows of a lesson tip get the same test.
+2. **Words in prose are spellchecked.** Every word in a note or lesson
+   paragraph must be accepted by the English or Spanish dictionary or by
+   Xuxen, or be a form the app already uses as a headword or in an example.
+
+Exceptions live in `notes-allowlist.txt`, grouped under a reason. Two groups
+there are debt, not exceptions, and are labeled as such:
+
+- **TO VERIFY**: Basque words in notes that Xuxen rejects and nobody has yet
+  checked against the dictionaries.
+- **BASELINE, 1.13**: compositions that were already in the app when the check
+  was added and do not say how their pieces change. The fix for any of them is
+  a few words in the note, after which its line can be deleted.
+
+The English and Spanish dictionaries are downloaded on first run to
+`tools/.eu-dict/`, next to the Basque one, and are never committed.
+
+## check-reviewed.js — no changed text ships unread
+
+Some mistakes no rule can catch. A lesson once said that at a cider house "you
+eat standing up". Every word was spelled right. It was wrong only against the
+card it was written from.
+
+So every card and every lesson has a fingerprint of its text in
+`reviewed.json`, with the date of its last review and who did it. Edit the text
+and this check fails until a review of the new text is recorded. A lesson's
+fingerprint covers the cards it teaches, so editing a card reopens its lessons.
+
+```bash
+npm run check-reviewed
+node tools/check-reviewed.js --packet lesson:l85_seeyou   # what the reviewer reads
+node tools/check-reviewed.js --record lesson:l85_seeyou card:aupa --by "second reader"
+```
+
+The review is a second reader who is given only the packet and lists every
+claim the cards do not support. For a card, the packet asks for each Basque
+form to be looked up, not judged by eye. Fix what the reader finds, then
+record. If the fix changes the text again, it needs recording again, which is
+the point.
+
+Entries marked `baseline 1.13` are the text as it shipped in 1.13. They were
+recorded when the gate was added and were not re-read for it.
+
+## preflight runs all of these
+
+`tools/preflight.js` runs check-vocab, check-lessons, check-games, check-notes,
+and check-reviewed under "the teaching text", and will not clear a build while
+any of them fails.

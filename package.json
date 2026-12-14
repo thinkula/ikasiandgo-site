@@ -14,6 +14,8 @@
     "check-lessons": "node tools/check-lessons.js",
     "check-numbers": "node tools/check-numbers.js",
     "check-games": "node tools/check-games.js",
+    "check-notes": "node tools/check-notes.js",
+    "check-reviewed": "node tools/check-reviewed.js",
     "preflight": "node tools/preflight.js"
   },
   "keywords": [],
