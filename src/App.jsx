@@ -8463,9 +8463,9 @@ var LESSONS=[
     emoji:"💪",
     blurb:"Ten parts of the body, from the head to the foot.",
     intro:"Ten parts of the body, from the head to the foot. Each is shown with its -a, so begia is the eye and eskua is the hand. Hanka is the leg, and loosely the foot as well. Oina is the foot itself.",
-    grammar:{title:"Saying where it hurts",body:"Buruko mina dut is my head hurts. It is buru, head, plus -ko, of, then mina, pain, and dut, I have. Change the body part and it still works, as in begiko mina dut and oineko mina dut. After a consonant it is -eko, as in oineko. Hanka is the one word here whose -a belongs to the word itself, so hanka is both leg and the leg."},
+    grammar:{title:"Saying where it hurts",body:"Buruko mina dut is my head hurts. It is buru, head, plus -ko, of, then mina, pain, and dut, I have. Hanka is the one word here whose -a belongs to the word itself, so hanka is both leg and the leg."},
     wordIds:["burua","begia","ahoa","sudurra","belarria","eskua","besoa","hanka","oina","bihotza"],
-    tip:[["say","Buruko mina dut.","My head hurts."],["note","It is buru, head, plus -ko, of, then mina, pain, and dut, I have."],["note","Change the body part and it still works."],["pair",["begiko mina dut","my eye hurts"],["oineko mina dut","my foot hurts"]],["note","After a consonant it is -eko, as in oineko."],["note","Hanka is the one word here whose -a belongs to the word itself, so hanka is both leg and the leg."]],
+    tip:[["say","Buruko mina dut.","My head hurts."],["note","It is buru, head, plus -ko, of, then mina, pain, and dut, I have."],["note","Hanka is the one word here whose -a belongs to the word itself, so hanka is both leg and the leg."]],
   },
   {
     id:"l9_nature",
@@ -9535,9 +9535,9 @@ var LESSONS=[
     emoji:"🕊️",
     blurb:"Regret, longing, compassion, and the weight of missing something.",
     intro:"Words for the difficult feelings. Nostalgia and melancholy, heartache, regret, despair, compassion, fury, hatred, jealousy, and a fit of anger.",
-    grammar:{title:"Feelings you can take apart",body:"Bihozmina, heartache, is bihotz, heart, plus mina, pain, with the tz softening to z. Haserrealdia, a fit of anger, is haserre plus aldi, a period. Etsipena, despair, is the opposite of itxaropena, hope. Damu dut is I am sorry, and it means real remorse, deeper than barkatu. Nostalgia, melankolia, and jelosia are loans, and nostalgia is the same word as in English."},
+    grammar:{title:"Feelings you can take apart",body:"Bihozmina, heartache, is bihotz, heart, plus mina, pain, with the tz softening to z. Haserrealdia, a fit of anger, is haserre plus aldi, a period. Etsipena, despair, is the opposite of itxaropena, hope. Damu dut is I regret it, and it means real remorse, deeper than barkatu. Nostalgia, melankolia, and jelosia are loans, and nostalgia is the same word as in English."},
     wordIds:["nostalgia","melankoliia","mina","damua","etsipena","errukia","sumindura","gorrotoa","jelosia","haserrealdi"],
-    tip:[["build",[["bihotz","heart"],["mina","pain"]],"bihozmina","heartache"],["note","The tz of bihotz softens to z."],["build",[["haserre","angry"],["aldi","a period"]],"haserrealdia","a fit of anger"],["note","Etsipena, despair, is the opposite of itxaropena, hope."],["say","Damu dut.","I am sorry.","It means real remorse, deeper than barkatu."],["note","Nostalgia, melankolia, and jelosia are loans, and nostalgia is the same word as in English."]],
+    tip:[["build",[["bihotz","heart"],["mina","pain"]],"bihozmina","heartache"],["note","The tz of bihotz softens to z."],["build",[["haserre","angry"],["aldi","a period"]],"haserrealdia","a fit of anger"],["note","Etsipena, despair, is the opposite of itxaropena, hope."],["say","Damu dut.","I regret it.","It means real remorse, deeper than barkatu."],["note","Nostalgia, melankolia, and jelosia are loans, and nostalgia is the same word as in English."]],
   },
   {
     id:"l38_world",
@@ -9894,12 +9894,12 @@ var LESSON_ES={
  "tip":[["note","Añade -le a un verbo y obtienes la persona que lo hace."],["build",[["irakurri","leer"],["-le",""]],"irakurlea","un lector"],["build",[["entzun","escuchar"],["-le",""]],"entzulea","un oyente"],["build",[["idatzi","escribir"],["-le",""]],"idazlea","un escritor"],["note","Primero, cada verbo pierde su terminación y queda irakur-, entzu- e idaz-."],["say","hitza eman","prometer","Literalmente dar la palabra, como en español."],["say","hitz egin","hablar","Literalmente hacer palabra."]]
 },
 "l8_body":{
- "h":"314e9969",
+ "h":"c4d6dfbe",
  "title":"El cuerpo",
  "blurb":"Diez partes del cuerpo, de la cabeza al pie.",
  "intro":"Diez partes del cuerpo, de la cabeza al pie. Cada una aparece con su -a, así que begia es el ojo y eskua es la mano. Hanka es la pierna y, en sentido amplio, también el pie. Oina es el pie propiamente dicho.",
  "gtitle":"Decir dónde duele",
- "tip":[["say","Buruko mina dut.","Me duele la cabeza."],["note","Es buru, cabeza, más -ko, que significa de, y después mina, dolor, y dut, tengo."],["note","Cambia la parte del cuerpo y sigue funcionando."],["pair",["begiko mina dut","me duele el ojo"],["oineko mina dut","me duele el pie"]],["note","Detrás de consonante es -eko, como en oineko."],["note","Hanka es la única palabra de esta lista cuya -a pertenece a la propia palabra, así que hanka es tanto pierna como la pierna."]]
+ "tip":[["say","Buruko mina dut.","Me duele la cabeza."],["note","Es buru, cabeza, más -ko, que significa de, y después mina, dolor, y dut, tengo."],["note","Hanka es la única palabra de esta lista cuya -a pertenece a la propia palabra, así que hanka es tanto pierna como la pierna."]]
 },
 "l9_nature":{
  "h":"40c2a4e3",
@@ -10566,7 +10566,7 @@ var LESSON_ES={
  "tip":[["build",[["giza","humano"],["arte","el espacio intermedio"]],"gizartea","sociedad"],["note","Ya has visto las dos piezas."],["note","Giza eskubideak, derechos humanos, une giza al eskubideak que ya conoces."],["build",[["herritar","ciudadano"],["-tasuna",""]],"herritartasuna","ciudadanía"],["build",[["konpondu","arreglar"],["bide","camino"]],"konponbidea","solución"],["note","Literalmente el camino del arreglo. Primero, konpondu pierde su -du, como ezkondu en ezkongabea."],["note","Gutxiengoa, minoría, se forma sobre gutxien, los menos."]]
 },
 "l37_feelings2":{
- "h":"5a74e166",
+ "h":"c885c943",
  "title":"Los sentimientos más duros",
  "blurb":"Arrepentimiento, añoranza, compasión y el peso de echar algo de menos.",
  "intro":"Palabras para los sentimientos difíciles. Nostalgia y melancolía, congoja, arrepentimiento, desesperación, compasión, furia, odio, celos y un arrebato de ira.",
