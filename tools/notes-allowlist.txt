@@ -170,19 +170,13 @@ word hanera
 word hemenera
 word neskaa
 
-# TO VERIFY. Basque words in notes that Xuxen rejects. They were in the notes when this check was added (1.13) and have not yet been checked against the dictionaries. Verify each, then move it up or fix the note.
-word Ahobete
-word brotxeta
-word esaidazu
-word goilara
-word goxua
-word harrijasotzaileak
-word maldikoa
-word Melankoliko
-word merketu
-word pilean
-word sukaldatu
-word trikitixa
+# Basque words that Xuxen rejects and that were checked on 2026-12-14
+# against Elhuyar, Euskaltzaindia, and the ETC corpus.
+word esaidazu      # verb form, 391 corpus uses (esadazu is commoner, both are used)
+word goxua         # the name of a dessert, 124 corpus uses
+word maldikoa      # zaldiko-maldiko has an entry in both dictionaries
+word pilean        # pil-pilean is listed in Elhuyar under pil-pil
+word trikitixa     # in Elhuyar, which points to trikiti; 1,530 corpus uses
 
 # BASELINE, 1.13. Compositions whose pieces change shape where they meet, in
 # a note or lesson that does not say how: a dropped letter (edan plus -ari is

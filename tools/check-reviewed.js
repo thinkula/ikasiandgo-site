@@ -156,10 +156,26 @@ function packet(key) {
       "  Title: " + (e.title || ""),
       "  Blurb: " + (e.blurb || ""),
       "  Intro: " + (e.intro || ""),
-      "  " + (e.gtitle || "") + ": " + (e.gbody || ""),
+      // The Spanish lessons carry no paragraph of their own. Their tip says
+      // what the English paragraph and tip say between them.
+      "  " + (e.gtitle || "") + " (no paragraph in Spanish; the tip below stands for it)",
       "  Tip: " + JSON.stringify(e.tip || null),
       "", "CARDS THIS LESSON TEACHES");
     for (const id of l.wordIds) out.push(cards.has(id) ? cardText(cards.get(id)) : "  MISSING CARD: " + id);
+    // A lesson also leans on words taught elsewhere ("you met urde in
+    // basurdea"). Those cards are sources too, so the reader gets them.
+    const text = [l.blurb, l.intro, l.gbody, JSON.stringify(l.tip || "")].join(" ").toLowerCase();
+    const has = (form) => form.length >= 3 && new RegExp("(^|[^a-zñ])" + form.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-zñ]|$)").test(text);
+    const others = [];
+    for (const [id, w] of cards) {
+      if (l.wordIds.includes(id)) continue;
+      const head = w.basque.toLowerCase().replace(/[?!¿¡]/g, "").trim();
+      if (has(head) || (/a$/.test(head) && has(head.slice(0, -1)))) others.push(w);
+    }
+    if (others.length) {
+      out.push("", "OTHER CARDS WHOSE WORD THE LESSON TEXT USES (taught elsewhere; also sources)");
+      for (const w of others) out.push(cardText(w));
+    }
   } else die("a key is card:<id> or lesson:<id>");
   console.log(out.join("\n"));
 }
