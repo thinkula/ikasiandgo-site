@@ -3707,6 +3707,8 @@ function PairsScreen(props){
   var _mv=useState(0);var moves=_mv[0];var setMoves=_mv[1];
   var _cards=useState([]);var cards=_cards[0];var setCards=_cards[1];
   var _locked=useState(false);var locked=_locked[0];var setLocked=_locked[1];
+  var _sw=useState(false);var showWords=_sw[0];var setShowWords=_sw[1];
+  var wordsRef=useRef(null);
   var _won=useState(false);var won=_won[0];var setWon=_won[1];
   var _failed=useState(false);var failed=_failed[0];var setFailed=_failed[1];
   var _secs=useState(0);var secs=_secs[0];var setSecs=_secs[1];
@@ -3809,7 +3811,7 @@ function PairsScreen(props){
     setCards(pairs);setFlipped([]);setMatched([]);setMoves(0);setLocked(false);
     setWon(false);setFailed(false);setSecs(initSecs);setFinalSecs(0);setStarted(false);
     movesRef.current=0;
-    setPairCount(pc);setMismatch(false);setNewBest(null);setPenalty(false);
+    setPairCount(pc);setMismatch(false);setNewBest(null);setPenalty(false);setShowWords(false);
     boardKey.current=boardKey.current+1;
   }
 
@@ -3953,6 +3955,42 @@ function PairsScreen(props){
   var finalTimeStr=fmins>0?(LANG==="es"?fmins+':'+fss:fmins+'m '+fss+'s'):finalSecs+TX('s',' s');
   var cols=isMatch?'repeat(2,1fr)':sizeCfg.pairs<=4?'repeat(2,1fr)':sizeCfg.pairs<=6?'repeat(3,1fr)':'repeat(4,1fr)';
   var waitingForSecond=flipped.length===1&&!locked;
+
+  // The words on the board, in the order they were dealt, for the list on
+  // the end-of-board sheet. On Time's up the pairs left unmatched are marked.
+  var boardWords=[];
+  cards.forEach(function(c){
+    if(!boardWords[c.pair])boardWords[c.pair]={pair:c.pair,basque:"",meaning:""};
+    if(c.type==='basque')boardWords[c.pair].basque=c.text;else boardWords[c.pair].meaning=c.text;
+  });
+  boardWords=boardWords.filter(Boolean);
+  function toggleWords(){
+    var open=!showWords;setShowWords(open);
+    if(open)setTimeout(function(){if(wordsRef.current)wordsRef.current.scrollIntoView({behavior:"smooth",block:"nearest"});},50);
+  }
+  function wordList(markMissed){
+    return(
+      <div style={{marginBottom:14}}>
+        <button onClick={toggleWords} aria-expanded={showWords} style={{width:"100%",padding:"10px 12px",borderRadius:14,border:"none",backgroundColor:"#F2F2F7",color:"#1A1A1A",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",gap:6}}>
+          {showWords?TX("Hide the words","Ocultar las palabras"):TX("See the "+boardWords.length+" words","Ver las "+boardWords.length+" palabras")}
+          <span aria-hidden="true" style={{fontSize:11,color:"#8E8E93",transform:showWords?"rotate(180deg)":"none",transition:"transform 0.2s"}}>▼</span>
+        </button>
+        {showWords&&(
+          <div ref={wordsRef} style={{marginTop:8,textAlign:"left",border:"1px solid #EEEEEE",borderRadius:14,overflow:"hidden"}}>
+            {boardWords.map(function(w,i){
+              var missed=markMissed&&matched.indexOf(w.pair)===-1;
+              return(
+                <div key={w.pair} style={{display:"flex",alignItems:"baseline",gap:10,padding:"9px 12px",borderTop:i?"1px solid #F2F2F7":"none",backgroundColor:missed?"#FEF2F2":"#fff"}}>
+                  <span lang="eu" style={{flex:"0 0 42%",fontSize:15,fontWeight:900,color:missed?"#B91C1C":"#0E7A40",overflowWrap:"anywhere"}}>{w.basque}</span>
+                  <span style={{flex:1,fontSize:14,color:"#3A3A3C",fontWeight:600,overflowWrap:"anywhere"}}>{w.meaning}{missed&&<span style={{display:"block",fontSize:11,color:"#B91C1C",fontWeight:800,marginTop:2}}>{TX("Not matched","Sin emparejar")}</span>}</span>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    );
+  }
   var timerDanger=isTimed&&secs<=10&&started;
   var timerColor=timerDanger?"#EF4444":"#19A85A";
   var timerPct=isTimed?(secs/sizeCfg.timedSecs*100):100;
@@ -3966,7 +4004,7 @@ function PairsScreen(props){
         {/* An arrow to go back to the games, a cross to quit a round partway. */}
         <button className="hit44" aria-label={(started&&!won&&!failed)?TX("Close","Cerrar"):TX("Back","Atrás")} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{(started&&!won&&!failed)?"✕":"←"}</button>
         <div style={{flex:1,minWidth:0}}>
-          <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{TX("Memory Pairs","Parejas")}</p>
+          <p style={{margin:0,fontSize:"clamp(15px, 4.4vw, 20px)",fontWeight:900,color:"#fff",letterSpacing:-0.5,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{TX("Memory Pairs","Parejas")}</p>
           <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.75)",fontWeight:600,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>
             {started&&moves>0?matched.length+"/"+pairCount+TX(" matched"," emparejadas"):topicShort(topic)+" · "+sizeCfg.label}
           </p>
@@ -4102,7 +4140,7 @@ function PairsScreen(props){
       {/* ── Failed overlay (timed mode) ── */}
       {failed&&(
         <div style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.6)",zIndex:200,display:"flex",alignItems:"flex-end"}}>
-          <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",paddingBottom:40}}>
+          <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",paddingBottom:40,maxHeight:"100%",overflowY:"auto"}}>
             <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"12px auto 0"}}/>
             <div style={{padding:"20px 24px 0",textAlign:"center"}}>
               <div style={{width:72,height:72,borderRadius:"50%",background:"linear-gradient(135deg,#991B1B,#EF4444)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:34,boxShadow:"0 8px 24px rgba(239,68,68,0.3)"}}>⏰</div>
@@ -4116,6 +4154,7 @@ function PairsScreen(props){
                   </div>
                 );})}
               </div>
+              {wordList(true)}
               <div style={{display:"flex",gap:10}}>
                 <button onClick={function(){buildGame();}} style={{flex:1,padding:"15px",borderRadius:18,border:"none",backgroundColor:"#EF4444",color:"#fff",fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #991B1B"}}>{TX("Try again","Intentar de nuevo")}</button>
                 <button onClick={function(){setMode('classic');buildGame();}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{TX("Classic mode","Modo clásico")}</button>
@@ -4130,7 +4169,7 @@ function PairsScreen(props){
       {/* ── Win overlay ── */}
       {won&&(
         <div style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.55)",zIndex:200,display:"flex",alignItems:"flex-end"}}>
-          <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",paddingBottom:40}}>
+          <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",paddingBottom:40,maxHeight:"100%",overflowY:"auto"}}>
             {/* Drag handle */}
             <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"12px auto 0"}}/>
             <div style={{padding:"20px 24px 0",textAlign:"center"}}>
@@ -4150,6 +4189,7 @@ function PairsScreen(props){
               </div>}
               {/* Left out when it would only repeat the numbers above it. */}
               {(bestMoves>0||bestTime>0)&&newBest!=="first"&&newBest!=="both"&&<p style={{margin:"0 0 16px",fontSize:12,color:"#8E8E93",fontWeight:600}}>{TX("Best here: fewest "+bestMoves+" moves · fastest "+fmtT(bestTime),"Tu récord aquí: "+bestMoves+" jugadas · "+fmtT(bestTime))}</p>}
+              {wordList(false)}
               <div style={{display:"flex",gap:10}}>
                 <button onClick={function(){buildGame();}} style={{flex:1,padding:"15px",borderRadius:18,border:"none",backgroundColor:"#19A85A",color:"#fff",fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #0E7A40"}}>{TX("Play again","Jugar otra vez")}</button>
                 <button onClick={function(){var next=TOPICS_LIST[(TOPICS_LIST.indexOf(topic)+1)%TOPICS_LIST.length];setTopic(next);}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{TX("Next topic","Siguiente tema")}</button>
