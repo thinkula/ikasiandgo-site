@@ -2706,10 +2706,8 @@ function HomeScreen(props){
              under the streak pill. ── */}
       {wotd&&(
         <button onClick={function(){onBrowse(wotd.id);}} style={{backgroundColor:"#fff",border:"none",borderRadius:16,padding:"13px 14px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",cursor:"pointer",fontFamily:"inherit",textAlign:"left",width:"100%",position:"relative",overflow:"hidden"}}>
-          {/* A golden eguzkilore low in the right corner, cut off by the edge.
-              The one spot of color on home besides the greeting; the other
-              eguzkilore drawings in the app stay pale. */}
-          <div aria-hidden="true" style={{position:"absolute",right:-30,bottom:-46,lineHeight:0}}><Eguzkilore size={120} bract="#F6CF5A" inner="#EDB43C" disc="#E59A2B" dot="#A9661A"/></div>
+          {/* A pale eguzkilore low in the right corner, cut off by the edge. */}
+          <div aria-hidden="true" style={{position:"absolute",right:-30,bottom:-46,lineHeight:0}}><Eguzkilore size={120}/></div>
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:6,position:"relative"}}>
             <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{TX("Today's word","Palabra del día")}</p>
             <p style={{margin:0,fontSize:12,color:"#19A85A",fontWeight:800,whiteSpace:"nowrap"}}>{TX("See the word card →","Ver la ficha →")}</p>
