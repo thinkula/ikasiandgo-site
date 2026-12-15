@@ -2693,10 +2693,7 @@ function HomeScreen(props){
           {k:"games",icon:"🎮",t:TX("Games","Juegos"),s:TX("7 games","7 juegos"),go:onGames}
         ].map(function(q){return(
           <button key={q.k} onClick={q.go} style={{backgroundColor:"#fff",border:"none",borderRadius:16,padding:"12px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",display:"flex",alignItems:"center",gap:10,minWidth:0}}>
-            {/* The one tinted icon on home. Its color is the level Practice will
-                use, the same color the level picker gives it, so it changes
-                when the level does. */}
-            {q.k==="practice"?<span aria-hidden="true" style={{width:36,height:36,borderRadius:10,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,backgroundColor:(CL[lvl]||CL.A1).color+"26"}}>{q.icon}</span>:<span aria-hidden="true" style={{fontSize:22,flexShrink:0}}>{q.icon}</span>}
+            <span aria-hidden="true" style={{fontSize:22,flexShrink:0}}>{q.icon}</span>
             <span style={{minWidth:0}}>
               <span style={{display:"block",fontSize:14,fontWeight:800,color:"#1A1A1A"}}>{q.t}</span>
               <span style={{display:"block",fontSize:11,color:"#8E8E93",fontWeight:500,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{q.s}</span>
