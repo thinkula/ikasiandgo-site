@@ -205,6 +205,9 @@ var LANG=(function(){
   }catch(e){}
   return "en";
 })();
+// The page was always tagged English, so VoiceOver read Spanish screens with
+// an English voice. Tag it with the language the app is showing.
+try{document.documentElement.lang=LANG;}catch(e){}
 function TX(en,es){return LANG==="es"&&es!=null?es:en;}
 // A score with its unit, so a best of 1 reads "1 pt" and not "1 pts".
 function ptsLabel(n){return n+" "+(Number(n)===1?TX("pt","pto"):TX("pts","ptos"));}
@@ -2595,7 +2598,9 @@ function HomeScreen(props){
         <div style={{fontSize:38,flexShrink:0,position:"relative"}}>🎓</div>
         <div style={{flex:1,position:"relative"}}>
           <p style={{margin:0,fontSize:11,fontWeight:800,color:"#0E7A40",letterSpacing:0.2}}>{nextLesson?TX("Ikasbidea · next lesson","Ikasbidea · siguiente lección"):TX("Ikasbidea · your path","Ikasbidea · tu camino")}</p>
-          <p style={{margin:"3px 0 0",fontSize:18,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.4}}>{heroTitle}</p>
+          {/* "Lección 1 · Primeras palabras" wrapped to two lines on the smallest
+              iPhone. The title scales down a little on narrow screens. */}
+          <p style={{margin:"3px 0 0",fontSize:"clamp(15px, 4.3vw, 18px)",fontWeight:900,color:"#1A1A1A",letterSpacing:-0.4}}>{heroTitle}</p>
           {doneLessons.length>0?(
             <div>
               <div style={{margin:"9px 0 0",height:5,backgroundColor:"#E8E8E8",borderRadius:3,overflow:"hidden"}}>
@@ -3345,6 +3350,10 @@ function BrowseScreen(props){
   // and dropped when the learner leaves for the home screen.
   var kept=_BROWSE_KEEP||{};
   var _s0=useState(kept.query||"");var query=_s0[0];var setQuery=_s0[1];
+  // The clear button empties the field and leaves the keyboard up, so the
+  // next search can be typed straight away. It used to take focus from the
+  // field, which closed the keyboard and needed another tap on the field.
+  var searchRef=React.useRef(null);
   var _s1=useState(kept.lvl||"all");var filterLvl=_s1[0];var setFilterLvl=_s1[1];
   var _s2=useState(kept.topic||"all");var filterTopic=_s2[0];var setFilterTopic=_s2[1];
   var _s3=useState(null);var expanded=_s3[0];var setExpanded=_s3[1];
@@ -3396,8 +3405,8 @@ function BrowseScreen(props){
           <span style={{fontSize:12,fontWeight:700,color:"rgba(255,255,255,0.85)"}}>{numFmt(filtered.length)}</span>
         </div>
         <div style={{position:"relative"}}>
-          <input style={{width:"100%",border:"none",borderRadius:12,padding:"11px 40px 11px 14px",fontSize:15,fontWeight:500,color:"#1A1A1A",outline:"none",boxSizing:"border-box",backgroundColor:"rgba(255,255,255,0.95)"}} placeholder={TX("Search Basque or English...","Busca en euskera o en español...")} value={query} onChange={function(e){setQuery(e.target.value);setExpanded(null);setShowAll(false);}} autoComplete="off" spellCheck={false}/>
-          {query.length>0&&<button aria-label={TX("Clear search","Borrar la búsqueda")} onClick={function(){setQuery("");}} style={{position:"absolute",right:0,top:"50%",marginTop:-22,background:"none",border:"none",color:"#AEAEB2",fontSize:15,cursor:"pointer",width:44,height:44,padding:0,fontFamily:"inherit"}}>✕</button>}
+          <input style={{width:"100%",border:"none",borderRadius:12,padding:"11px 40px 11px 14px",fontSize:15,fontWeight:500,color:"#1A1A1A",outline:"none",boxSizing:"border-box",backgroundColor:"rgba(255,255,255,0.95)"}} placeholder={TX("Search Basque or English...","Busca en euskera o en español...")} ref={searchRef} value={query} onChange={function(e){setQuery(e.target.value);setExpanded(null);setShowAll(false);}} autoComplete="off" spellCheck={false}/>
+          {query.length>0&&<button aria-label={TX("Clear search","Borrar la búsqueda")} onMouseDown={function(e){e.preventDefault();}} onClick={function(){setQuery("");if(searchRef.current)searchRef.current.focus();}} style={{position:"absolute",right:0,top:"50%",marginTop:-22,background:"none",border:"none",color:"#AEAEB2",fontSize:15,cursor:"pointer",width:44,height:44,padding:0,fontFamily:"inherit"}}>✕</button>}
         </div>
       </div>
       <div style={{backgroundColor:"#fff",borderBottom:"1px solid #E8E8E8",padding:"10px 16px",flexShrink:0}}>
@@ -4226,7 +4235,9 @@ function GamesScreen(props){
             return(
             <button key={s.label} onClick={open} aria-label={TX("Play ","Jugar a ")+g.title+(s.sub?", "+s.sub:"")} style={{backgroundColor:"rgba(255,255,255,0.08)",borderRadius:10,padding:"7px 1px",textAlign:"center",border:"1px solid rgba(255,255,255,0.1)",cursor:"pointer",fontFamily:"inherit",color:"#fff",minWidth:0,display:"block",width:"100%"}}>
               <p style={{margin:0,fontSize:14,lineHeight:1}}>{s.emoji}</p>
-              <p style={{margin:"4px 0 1px",fontSize:11,fontWeight:800,color:"#fff",letterSpacing:-0.2,whiteSpace:"nowrap"}}>{s.label}</p>
+              {/* On the smallest iPhone a chip is about 45px wide and "Koloreak" at 11px
+                  filled it edge to edge. The label shrinks a little on narrow screens. */}
+              <p style={{margin:"4px 0 1px",fontSize:"clamp(9.5px, 2.6vw, 11px)",fontWeight:800,color:"#fff",letterSpacing:-0.3,whiteSpace:"nowrap"}}>{s.label}</p>
               {/* A game with no record yet shows an empty line, not a dot. */}
               <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.8)",fontWeight:700,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{s.sub||"\u00A0"}</p>
             </button>
@@ -7384,7 +7395,11 @@ function KoloreakScreen(props){
                     <div style={{position:"absolute",right:"100%",marginRight:6,top:"50%",transform:"translateY(-50%)",width:12,height:12,borderRadius:"50%",backgroundColor:COLOR_HEX[word.id]||"#8E8E93",border:"1px solid rgba(0,0,0,0.1)",opacity:showResult?1:0,transition:"opacity 0.25s ease"}}/>
                     <p style={{margin:0,fontSize:word.basque.length>12?11:14,fontWeight:900,color:txtC,letterSpacing:-0.2}}>{word.basque}</p>
                   </div>
-                  <p style={{margin:0,fontSize:11,color:showResult?(isCorrectOpt?"#19A85A":isPicked?"#EF4444":"#D1D1D6"):"#8E8E93",fontWeight:600,opacity:showResult?1:0,transition:"opacity 0.25s ease"}} aria-hidden={!showResult}>{word.english}</p>
+                  {/* The meaning is hidden until the answer, and it used to hold its line
+                      even then, so the word sat high in the button. It is pinned to
+                      the bottom edge instead: the word stays centered, and nothing
+                      moves when the meaning appears. */}
+                  <p style={{position:"absolute",left:8,right:8,bottom:7,margin:0,fontSize:11,lineHeight:1.2,color:showResult?(isCorrectOpt?"#19A85A":isPicked?"#EF4444":"#D1D1D6"):"#8E8E93",fontWeight:600,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",opacity:showResult?1:0,transition:"opacity 0.25s ease"}} aria-hidden={!showResult}>{word.english}</p>
                 </button>
               );
             })}
@@ -10925,6 +10940,9 @@ function TipParts(props){
     return null;
   }));
 }
+// The headers on the lesson path, a lesson, Progress, and a story used 44px
+// plus the safe area, which counted the status bar twice and left a tall empty
+// band above the back arrow. They now use 56, as every other screen does.
 function LearnScreen(props){
   var isPro=props.isPro,onUpgrade=props.onUpgrade;
   var onBack=props.onBack,onPractice=props.onPractice,onSkipTest=props.onSkipTest;
@@ -11079,7 +11097,7 @@ function LearnScreen(props){
     var isSkipped=isDone&&skippedLessons.indexOf(lesson.id)!==-1;
     return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}},
       // Header
-      React.createElement("div",{"data-hdr":1,id:"lesson-hdr",style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:22,paddingLeft:18,paddingRight:18}},
+      React.createElement("div",{"data-hdr":1,id:"lesson-hdr",style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,paddingBottom:22,paddingLeft:18,paddingRight:18}},
         React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:function(){setSelLesson(null);window.scrollTo(0,0);},style:{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:14}},"\u2190"),
         React.createElement("div",{style:{display:"flex",alignItems:"center",gap:8,marginBottom:4}},
           React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"3px 10px",borderRadius:12}},TX("Lesson ","Lección ")+lesson.num),
@@ -11151,7 +11169,7 @@ function LearnScreen(props){
   });
   var currentChapter=(chapterStats.filter(function(cs){return cs.done<cs.total;})[0]||{}).chapter||null;
   return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}},
-    React.createElement("div",{"data-hdr":1,id:"learn-hdr",style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:24,paddingLeft:18,paddingRight:18}},
+    React.createElement("div",{"data-hdr":1,id:"learn-hdr",style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,paddingBottom:24,paddingLeft:18,paddingRight:18}},
       React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
       React.createElement("h1",{style:{margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},"Ikasbidea"),
       React.createElement("p",{style:{margin:"4px 0 14px",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}},TX("Your step-by-step path into Basque. Start at lesson one, or take a test to skip what you already know.","Tu camino paso a paso hacia el euskera. Empieza por la lección uno o haz un test para saltarte lo que ya sabes.")),
@@ -11529,7 +11547,7 @@ function ProgressScreen(props){
 
   return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}},
     shareOverlay,
-    React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:24,paddingLeft:18,paddingRight:18}},
+    React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,paddingBottom:24,paddingLeft:18,paddingRight:18}},
       React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
       React.createElement("h1",{style:{margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},TX("Progress","Progreso")),
       React.createElement("p",{style:{margin:"4px 0 0",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}},TX("Your words, levels, and week","Tus palabras, tus niveles y tu semana"))
@@ -11758,7 +11776,7 @@ function StoryScreen(props){
     _STORIES.forEach(function(s){if(byLevel[s.level])byLevel[s.level].push(s);});
     return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}},
       // Header
-      React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:24,paddingLeft:18,paddingRight:18,position:"relative"}},
+      React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,paddingBottom:24,paddingLeft:18,paddingRight:18,position:"relative"}},
         React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
         React.createElement("h1",{style:{margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},TX("Read","Leer")),
         React.createElement("p",{style:{margin:"4px 0 0",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}},TX("Read short stories in Basque. Tap any word for its meaning.","Lee historias cortas en euskera. Toca cualquier palabra para ver su significado."))
@@ -11808,7 +11826,7 @@ function StoryScreen(props){
   return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#FBFBFD",fontFamily:"Nunito,system-ui,sans-serif"}},
     wordPopup,
     // Reader header
-    React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:20,paddingLeft:18,paddingRight:18}},
+    React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,paddingBottom:20,paddingLeft:18,paddingRight:18}},
       React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:12}},
         React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:function(){setSelStory(null);setTappedWord(null);window.scrollTo(0,0);},style:{background:"none",border:"none",width:44,height:44,margin:-5,padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
         React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"4px 11px",borderRadius:12}},st.level+" \u00B7 "+cat.label)
