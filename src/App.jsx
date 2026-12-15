@@ -1631,6 +1631,12 @@ function pickDistractors(vocab,word,field){
     if(/o.clock|^quarter (past|to)\b|^half past\b/i.test(en))return "clock";
     if(/^to /i.test(e))return "verb";
     if(/^(i|you|he|she|it|we|they)\b/i.test(e)&&e.split(/\s+/).length>=2)return "person";
+    // Three months around Week, or three nouns around His / Her / Its, give
+    // the answer away the same way: it is the only one not like the others.
+    var gp=glossParts(en);
+    if(gp.length&&gp.every(function(x){return /^(january|february|march|april|may|june|july|august|september|october|november|december)$/.test(x);}))return "month";
+    if(gp.length&&gp.every(function(x){return /^(monday|tuesday|wednesday|thursday|friday|saturday|sunday)$/.test(x);}))return "weekday";
+    if(gp.length&&gp.every(function(x){return /^(my|your|his|her|its|our|their)$/.test(x);}))return "possessive";
     return "other";
   };
   var k0=kindOf(word);
@@ -1654,7 +1660,13 @@ function buildSession(vocab,cefr,topic,cumul,n,missedIds,srs,isPro){if(!n)n=20;i
   // new word, so the same twenty words filled four quizzes in a row, and a
   // word answered right four times in one sitting was called mastered and
   // never asked again. A mastered word now comes back when its date does.
-  var due=f(function(w){return missedIds.indexOf(w.id)===-1&&isDue(w);});var unseen=f(function(w){return missedIds.indexOf(w.id)===-1&&!srs[w.id];});var learning=f(function(w){return missedIds.indexOf(w.id)===-1&&srs[w.id]&&!isDue(w)&&(srs[w.id].score||0)<4;});var mastered=f(function(w){return missedIds.indexOf(w.id)===-1&&srs[w.id]&&!isDue(w)&&(srs[w.id].score||0)>=4;});var active=due.concat(missed).concat(unseen);var base=active.length>=n?active:active.concat(learning).concat(mastered);var words=spaced(base,n);var sid=Math.random().toString(36).slice(2,8);var canFB=function(w){if(!w.example||!w.example.basque)return false;if(new RegExp("\\b"+w.basque.replace(/[?!]$/,"").replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i").test(w.example.english||""))return false;var fbExclude={numbers:1,family:1,emotions:1,colors:1,adjectives:1,body:1};if(fbExclude[w.topic])return false;var ex=w.example.basque.toLowerCase(),root=w.basque.toLowerCase().replace(/[?!]$/,"").trim();var stems=[root];if(root.endsWith("tu")||root.endsWith("du")){var stem=root.slice(0,-2);stems.push(stem+"tzen",stem+"ten",stem+"dakit",stem+"t");}if(root.endsWith("i")&&root.length>=5){stems.push(root.slice(0,-1),root.slice(0,-1)+"tzen",root.slice(0,-1)+"ten");}if(root.length>=6&&root.endsWith("a"))stems.push(root.slice(0,-1));if(root.indexOf(" ")!==-1){var parts=root.split(" ");parts.forEach(function(p){if(p.length>=3)stems.push(p);});}return stems.some(function(s){return s.length>=3&&ex.indexOf(s)!==-1;});};var modes=shuffled(Array(Math.ceil(words.length/2)).fill("multipleChoice").concat(Array(Math.floor(words.length/2)).fill("typing"))).slice(0,words.length);return words.map(function(word,i){var mode=modes[i];if(word.mcOnly&&mode==="typing")mode="multipleChoice";if(!word.mcOnly&&mode==="typing"&&canFB(word)&&i%3===0)mode="fillBlank";var dist=pickDistractors(vocab,word);if(mode==="fillBlank"){var bare=function(t){return t.replace(/[?!]$/,"");};var distB=pickDistractors(vocab,word,"basque");var wb=word.basque.replace(/[?!]$/,"");var escaped=wb.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");var exb=word.example.basque;var fm=new RegExp("\\b"+escaped+"(\\w*)","i").exec(exb);var blanked=fm&&FB_TAIL.test(fm[1])?(exb.slice(0,fm.index)+"___"+fm[1]+exb.slice(fm.index+fm[0].length)).trim():"";var fill=fm?fm[0].slice(0,fm[0].length-fm[1].length):wb;if(blanked.indexOf("___")===-1){mode="multipleChoice";var opts2b=shuffled([word.english].concat(dist.map(function(w2){return w2.english;})));return{id:"q_"+sid+"_"+i,mode:mode,word:word,prompt:word.basque,promptLabel:"What does this mean?",options:opts2b,correct:word.english};}var opts=shuffled([bare(word.basque)].concat(distB.map(function(w2){return bare(w2.basque);})));return{id:"q_"+sid+"_"+i,mode:mode,word:word,prompt:blanked,promptLabel:"Fill in the blank",options:opts,correct:bare(word.basque),fill:fill};}if(mode==="multipleChoice"){var opts2=shuffled([word.english].concat(dist.map(function(w2){return w2.english;})));return{id:"q_"+sid+"_"+i,mode:mode,word:word,prompt:word.basque,promptLabel:"What does this mean?",options:opts2,correct:word.english};}return{id:"q_"+sid+"_"+i,mode:mode,word:word,prompt:word.english,promptLabel:"Translate to Basque",options:null,correct:word.basque};});}
+  var due=f(function(w){return missedIds.indexOf(w.id)===-1&&isDue(w);});var unseen=f(function(w){return missedIds.indexOf(w.id)===-1&&!srs[w.id];});var learning=f(function(w){return missedIds.indexOf(w.id)===-1&&srs[w.id]&&!isDue(w)&&(srs[w.id].score||0)<4;});var mastered=f(function(w){return missedIds.indexOf(w.id)===-1&&srs[w.id]&&!isDue(w)&&(srs[w.id].score||0)>=4;});var active=due.concat(missed).concat(unseen);var base=active.length>=n?active:active.concat(learning).concat(mastered);var words=spaced(base,n);var sid=Math.random().toString(36).slice(2,8);var canFB=function(w){if(!w.example||!w.example.basque)return false;if(new RegExp("\\b"+w.basque.replace(/[?!]$/,"").replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i").test(w.example.english||""))return false;var fbExclude={numbers:1,family:1,emotions:1,colors:1,adjectives:1,body:1};if(fbExclude[w.topic])return false;var ex=w.example.basque.toLowerCase(),root=w.basque.toLowerCase().replace(/[?!]$/,"").trim();var stems=[root];if(root.endsWith("tu")||root.endsWith("du")){var stem=root.slice(0,-2);stems.push(stem+"tzen",stem+"ten",stem+"dakit",stem+"t");}if(root.endsWith("i")&&root.length>=5){stems.push(root.slice(0,-1),root.slice(0,-1)+"tzen",root.slice(0,-1)+"ten");}if(root.length>=6&&root.endsWith("a"))stems.push(root.slice(0,-1));if(root.indexOf(" ")!==-1){var parts=root.split(" ");parts.forEach(function(p){if(p.length>=3)stems.push(p);});}return stems.some(function(s){return s.length>=3&&ex.indexOf(s)!==-1;});};var modes=shuffled(Array(Math.ceil(words.length/2)).fill("multipleChoice").concat(Array(Math.floor(words.length/2)).fill("typing"))).slice(0,words.length);// A word the learner has never been shown is asked as multiple choice the
+  // first time it comes up. Typing it, or picking it into a sentence, asked
+  // for Basque nobody had shown them: a first quiz typed Leg and Snow before
+  // either word had been on screen. If the word comes round again in the same
+  // session it takes the form it was dealt.
+  var firstSeen={};
+  return words.map(function(word,i){var mode=modes[i];if(!srs[word.id]&&!firstSeen[word.id]){firstSeen[word.id]=1;mode="multipleChoice";}if(word.mcOnly&&mode==="typing")mode="multipleChoice";if(!word.mcOnly&&mode==="typing"&&canFB(word)&&i%3===0)mode="fillBlank";var dist=pickDistractors(vocab,word);if(mode==="fillBlank"){var bare=function(t){return t.replace(/[?!]$/,"");};var distB=pickDistractors(vocab,word,"basque");var wb=word.basque.replace(/[?!]$/,"");var escaped=wb.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");var exb=word.example.basque;var fm=new RegExp("\\b"+escaped+"(\\w*)","i").exec(exb);var blanked=fm&&FB_TAIL.test(fm[1])?(exb.slice(0,fm.index)+"___"+fm[1]+exb.slice(fm.index+fm[0].length)).trim():"";var fill=fm?fm[0].slice(0,fm[0].length-fm[1].length):wb;if(blanked.indexOf("___")===-1){mode="multipleChoice";var opts2b=shuffled([word.english].concat(dist.map(function(w2){return w2.english;})));return{id:"q_"+sid+"_"+i,mode:mode,word:word,prompt:word.basque,promptLabel:"What does this mean?",options:opts2b,correct:word.english};}var opts=shuffled([bare(word.basque)].concat(distB.map(function(w2){return bare(w2.basque);})));return{id:"q_"+sid+"_"+i,mode:mode,word:word,prompt:blanked,promptLabel:"Fill in the blank",options:opts,correct:bare(word.basque),fill:fill};}if(mode==="multipleChoice"){var opts2=shuffled([word.english].concat(dist.map(function(w2){return w2.english;})));return{id:"q_"+sid+"_"+i,mode:mode,word:word,prompt:word.basque,promptLabel:"What does this mean?",options:opts2,correct:word.english};}return{id:"q_"+sid+"_"+i,mode:mode,word:word,prompt:word.english,promptLabel:"Translate to Basque",options:null,correct:word.basque};});}
 function norm(s){
   s=s.trim().toLowerCase();
   var suffixes=["ak","an","ra","ko","ren","ri","rekin","tik","rako","ean"];
@@ -2681,7 +2693,10 @@ function HomeScreen(props){
           {k:"games",icon:"🎮",t:TX("Games","Juegos"),s:TX("7 games","7 juegos"),go:onGames}
         ].map(function(q){return(
           <button key={q.k} onClick={q.go} style={{backgroundColor:"#fff",border:"none",borderRadius:16,padding:"12px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",display:"flex",alignItems:"center",gap:10,minWidth:0}}>
-            <span aria-hidden="true" style={{fontSize:22,flexShrink:0}}>{q.icon}</span>
+            {/* The one tinted icon on home. Its color is the level Practice will
+                use, the same color the level picker gives it, so it changes
+                when the level does. */}
+            {q.k==="practice"?<span aria-hidden="true" style={{width:36,height:36,borderRadius:10,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,backgroundColor:(CL[lvl]||CL.A1).color+"26"}}>{q.icon}</span>:<span aria-hidden="true" style={{fontSize:22,flexShrink:0}}>{q.icon}</span>}
             <span style={{minWidth:0}}>
               <span style={{display:"block",fontSize:14,fontWeight:800,color:"#1A1A1A"}}>{q.t}</span>
               <span style={{display:"block",fontSize:11,color:"#8E8E93",fontWeight:500,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{q.s}</span>
@@ -2857,7 +2872,22 @@ var _SNOOZE_UNTIL=null;
 function QuizScreen(props){
   var VOCABULARY=_VOCAB;
   var WC=_WC;
-  var questions=props.questions,onFinish=props.onFinish,onExit=props.onExit,srsData=props.srsData||{};
+  var onFinish=props.onFinish,onExit=props.onExit,srsData=props.srsData||{};
+  // A word missed in this quiz is asked once more at the end, after the rest.
+  // The second try is practice only: it is not scored, does not touch Word
+  // Memory, and is not in the results, so a quiz still reports what was known
+  // the first time.
+  var _rq=useState([]);var retryQs=_rq[0];var setRetryQs=_rq[1];
+  var questions=props.questions.concat(retryQs);
+  function queueRetry(qq){
+    if(qq.retry)return;
+    setRetryQs(function(list){
+      if(list.some(function(x){return x.word.id===qq.word.id;}))return list;
+      var copy=Object.assign({},qq,{id:qq.id+"_again",retry:true});
+      if(copy.options)copy.options=shuffled(copy.options);
+      return list.concat([copy]);
+    });
+  }
   var _s0=useState(0);var idx=_s0[0];var setIdx=_s0[1];
   var _s1=useState(null);var sel=_s1[0];var setSel=_s1[1];
   var _s2=useState("");var typed=_s2[0];var setTyped=_s2[1];
@@ -2907,7 +2937,7 @@ function QuizScreen(props){
   // Word memory is saved after every answer. It used to be saved every fifth
   // question, so a crash or a force-quit lost up to four answers.
   function saveNow(){try{if(props.onAutoSave)props.onAutoSave(latest.current);}catch(e){}}
-  function submit(ans){if(result)return;if(ans==="_SKIP_"){haptic("error");sfx("wrong");setResult({correct:false,wasClose:false,skipped:true});setCorrectStreak(0);setBurst("wrong");setTimeout(function(){setBurst(null);},700);var newLatest2=latest.current.concat([{question:q,correct:false,wasClose:false,skipped:true}]);latest.current=newLatest2;saveNow();return;}var qForCheck=isSnoozed&&origType==="typing"?Object.assign({},q,{correct:snoozeCorrect,mode:"multipleChoice"}):q;var r=checkAnswer(qForCheck,ans);r.snoozed=!!(isSnoozed&&origType==="typing");setResult(r);if(r.correct){var ns=correctStreak+1;setCorrectStreak(ns);haptic("success");sfx(ns>0&&ns%5===0?"streak":"correct");setBurst(ns>0&&ns%5===0?"streak":"correct");}else{setCorrectStreak(0);haptic("error");sfx("wrong");setBurst(r.wasClose?"close":"wrong");}setTimeout(function(){setBurst(null);},900);var newLatest=latest.current.concat([Object.assign({},r,{question:q})]);latest.current=newLatest;saveNow();}
+  function submit(ans){if(result)return;if(ans==="_SKIP_"){haptic("error");sfx("wrong");setResult({correct:false,wasClose:false,skipped:true});setCorrectStreak(0);setBurst("wrong");setTimeout(function(){setBurst(null);},700);queueRetry(q);if(q.retry)return;var newLatest2=latest.current.concat([{question:q,correct:false,wasClose:false,skipped:true}]);latest.current=newLatest2;saveNow();return;}var qForCheck=isSnoozed&&origType==="typing"?Object.assign({},q,{correct:snoozeCorrect,mode:"multipleChoice"}):q;var r=checkAnswer(qForCheck,ans);r.snoozed=!!(isSnoozed&&origType==="typing");setResult(r);if(r.correct){var ns=correctStreak+1;setCorrectStreak(ns);haptic("success");sfx(ns>0&&ns%5===0?"streak":"correct");setBurst(ns>0&&ns%5===0?"streak":"correct");}else{setCorrectStreak(0);haptic("error");sfx("wrong");setBurst(r.wasClose?"close":"wrong");}setTimeout(function(){setBurst(null);},900);if(!r.correct&&!r.wasClose)queueRetry(q);if(q.retry)return;var newLatest=latest.current.concat([Object.assign({},r,{question:q})]);latest.current=newLatest;saveNow();}
   var advancing=React.useRef(false);function advance(){if(advancing.current)return;advancing.current=true;setTimeout(function(){advancing.current=false;},2000);var delay=result&&result.correct?180:0;var currentLatest=latest.current;var nextIdx=idx+1;if(nextIdx>=questions.length){advancing.current=false;onFinish(currentLatest);}else{setTimeout(function(){setIdx(function(i){return i+1;});setSel(null);setTyped("");setResult(null);setShowNote(false);advancing.current=false;},delay);}}
   var snoozeMin=Math.floor(snoozeLeft/60);
   var snoozeSec=("0"+(snoozeLeft%60)).slice(-2);
@@ -3006,7 +3036,7 @@ function QuizScreen(props){
       {/* Mode chip */}
       <div style={{display:"flex",alignItems:"center",gap:6}}>
         <span style={{fontSize:11,fontWeight:800,padding:"4px 12px",borderRadius:20,color:"#555",backgroundColor:"#E8E8E8",letterSpacing:0.2}}>{isFB?TX("Complete the sentence","Completa la frase"):isMC?(snz?TX("Choose the Basque word","Elige la palabra en euskera"):TX("Choose the meaning","Elige el significado")):TX("Type in Basque","Escribe en euskera")}</span>
-        {isNewWord&&<span style={{fontSize:11,fontWeight:800,color:"#0E7A40",backgroundColor:"#EDFAF3",padding:"3px 8px",borderRadius:12}}>{TX("NEW","NUEVA")}</span>}
+        {q.retry?<span style={{fontSize:11,fontWeight:800,color:"#B45309",backgroundColor:"#FFF7E6",padding:"3px 8px",borderRadius:12}}>{TX("TRY AGAIN","OTRA VEZ")}</span>:isNewWord&&<span style={{fontSize:11,fontWeight:800,color:"#0E7A40",backgroundColor:"#EDFAF3",padding:"3px 8px",borderRadius:12}}>{TX("NEW","NUEVA")}</span>}
       </div>
 
       {/* ── Question card ── */}
@@ -3205,7 +3235,7 @@ function ResultsScreen(props){
       <span style={{fontSize:streak>=7?36:28,filter:streak>=7?"drop-shadow(0 0 8px rgba(255,140,0,0.6))":"none",transition:"all 0.3s"}}>{streak>=7?"🔥":streak>=3?"⚡":streak>=1?"⭐":"😴"}</span>
       <div style={{flex:1}}>
         <p style={{margin:0,fontSize:14,fontWeight:800,color:"#1A1A1A"}}>{TX(streak+" day streak ","Racha de "+streak+(streak===1?" día ":" días "))}{streak===longest&&streak>1?TX(" ⭐ best!"," ⭐ ¡récord!"):""}</p>
-        <p style={{margin:0,fontSize:12,color:"#8E8E93"}}>{totalSessions===1?TX("Welcome to Ikasi & Go! Great first session!","¡Te damos la bienvenida a Ikasi & Go! ¡Gran primera sesión!"):smsg}</p>
+        <p style={{margin:0,fontSize:12,color:"#8E8E93"}}>{totalSessions===1?TX("Welcome to Ikasi & Go! Your first session is done.","¡Te damos la bienvenida a Ikasi & Go! Tu primera sesión está hecha."):smsg}</p>
         {milestoneEl}
         {isPro&&streak>=3&&!props.streakFrozen&&(
           <button onClick={function(){if(props.onUseStreakFreeze)props.onUseStreakFreeze();}} style={{marginTop:6,background:"none",border:"1px solid #E8E8E8",borderRadius:20,padding:"4px 12px",fontSize:11,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>{TX("❄️ Use streak freeze","❄️ Usar protector de racha")}</button>
@@ -3259,7 +3289,7 @@ function ResultsScreen(props){
             <button onClick={onUpgrade} style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,backgroundColor:"#FFF8F0",border:"1.5px solid #F59E0B",borderRadius:14,padding:"12px 16px",cursor:"pointer",fontFamily:"inherit",width:"100%"}}>
               <div style={{textAlign:"left"}}>
                 <p style={{margin:0,fontSize:13,fontWeight:800,color:"#D97706"}}>{TX("Unlock A2, B1, and B2 words","Desbloquea las palabras de A2, B1 y B2")}</p>
-                <p style={{margin:0,fontSize:11,color:"#8E8E93"}}>{TX("Retry missed words and more with Pro","Repite las palabras falladas y mucho más con Pro")}</p>
+                <p style={{margin:0,fontSize:11,color:"#8E8E93"}}>{TX("Every level, lesson, and story with Pro","Todos los niveles, lecciones e historias con Pro")}</p>
               </div>
               <span style={{color:"#D97706",fontWeight:900,fontSize:16,flexShrink:0}}>{"›"}</span>
             </button>
@@ -3288,15 +3318,13 @@ function ResultsScreen(props){
         </div>
       )}
       <div style={{display:"flex",gap:10,marginTop:16}}>
-        {isPro&&(score.genuinelyWrong>0||score.closeButWrong>0)?(
+        {(score.genuinelyWrong>0||score.closeButWrong>0)?(
           <button style={{flex:2,backgroundColor:"#19A85A",color:"#fff",border:"none",borderRadius:14,padding:"14px",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #0E7A40"}} onClick={function(){onRetry(score.missedWords.concat(score.closeWords).map(function(w){return w.id;}).filter(function(v,i,a){return a.indexOf(v)===i;}));}}>
             {TX("Practice mistakes","Practicar errores")} ({score.missedWords.length+score.closeWords.length})
           </button>
-        ):(!isPro&&(score.genuinelyWrong>0||score.closeButWrong>0))?(
-          <button style={{flex:1,backgroundColor:"#fff",color:"#333",border:"1.5px solid #E8E8E8",borderRadius:14,padding:"14px",fontSize:15,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 3px 0 #CCC"}} onClick={function(){onUpgrade&&onUpgrade();}}>{TX("Get Pro","Hazte Pro")}</button>
         ):null}
         <button style={{flex:1,backgroundColor:"#fff",color:"#555",border:"1.5px solid #E8E8E8",borderRadius:14,padding:"14px",fontSize:14,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}} onClick={function(){onHome();}}>{props.homeLabel||TX("Home","Inicio")}</button>
-        <button style={(isPro&&(score.genuinelyWrong>0||score.closeButWrong>0))?{flex:2,backgroundColor:"#fff",color:"#0E7A40",border:"1.5px solid #19A85A",borderRadius:14,padding:"14px",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}:{flex:2,backgroundColor:"#19A85A",color:"#fff",border:"none",borderRadius:16,padding:"14px",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #0E7A40",letterSpacing:-0.3}} onClick={function(){if(isLesson){onBackToLessons&&onBackToLessons();}else{onRetry([]);}}}>{isLesson?TX("Back to lessons \u2192","Volver a las lecciones \u2192"):props.nextLabel||TX("New quiz \u2192","Nuevo test \u2192")}</button>
+        <button style={((score.genuinelyWrong>0||score.closeButWrong>0))?{flex:2,backgroundColor:"#fff",color:"#0E7A40",border:"1.5px solid #19A85A",borderRadius:14,padding:"14px",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}:{flex:2,backgroundColor:"#19A85A",color:"#fff",border:"none",borderRadius:16,padding:"14px",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #0E7A40",letterSpacing:-0.3}} onClick={function(){if(isLesson){onBackToLessons&&onBackToLessons();}else{onRetry([]);}}}>{isLesson?TX("Back to lessons \u2192","Volver a las lecciones \u2192"):props.nextLabel||TX("New quiz \u2192","Nuevo test \u2192")}</button>
       </div>
     </div>
   </div>);}
@@ -3593,7 +3621,6 @@ function PaywallScreen(props){
     {label:TX("Memory Pairs","Parejas"),sub:TX("Match words face up, from memory, or against the clock, with boards dealt from Word Memory","Empareja palabras boca arriba, de memoria o contra el reloj, con tableros sacados de tu Memoria de palabras")},
     {label:TX("Tap the Word, unlocked","Toca la palabra, desbloqueado"),sub:TX("Free plays it with A1 words. Pro plays all "+numFmt(vocabCount)+".","Gratis se juega con las palabras de A1. Con Pro, con las "+numFmt(vocabCount)+".")},
     {label:"Kalkulagailua",sub:TX("A math game for Basque numbers, from zero to a thousand","Un juego de cálculo con los números en euskera, del cero al mil")},
-    {label:TX("Retry missed words","Repetir las palabras falladas"),sub:TX("Drill your weakest words until they stick","Practica las palabras que más te cuestan hasta que se te queden")},
     {label:TX("Cumulative mode","Modo acumulativo"),sub:TX("Mix lower levels into any session","Mezcla niveles anteriores en cualquier sesión")},
     {label:TX("Word Memory at every level","Memoria de palabras en todos los niveles"),sub:TX("Spaced review for A2, B1, and B2 words too","Repaso espaciado también para las palabras de A2, B1 y B2")},
   ];
