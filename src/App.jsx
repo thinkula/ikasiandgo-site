@@ -2489,10 +2489,12 @@ function HomeScreen(props){
     var pct=srsStats.total>0?Math.round(srsStats.learned/srsStats.total*100):0;
     srsCard=React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:16,padding:"14px 16px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}},
       React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}},React.createElement("p",{style:{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}},TX("Word Memory","Memoria de palabras")),React.createElement("button",{onClick:onProgress,style:{background:"none",border:"none",padding:"14px 8px",margin:"-14px -8px",cursor:"pointer",fontFamily:"inherit",fontSize:12,fontWeight:800,color:"#19A85A"}},TX("Full progress →","Todo el progreso →"))),
-      React.createElement("div",{style:{height:8,backgroundColor:"#F2F2F7",borderRadius:4,overflow:"hidden",marginBottom:8}},React.createElement("div",{style:{height:"100%",backgroundColor:"#19A85A",borderRadius:3,width:pct+"%"}})),
+      React.createElement("div",{style:{height:8,backgroundColor:"#F2F2F7",borderRadius:4,overflow:"hidden",marginBottom:8}},React.createElement("div",{style:{height:"100%",backgroundColor:"#19A85A",borderRadius:3,width:(srsStats.learned>0?Math.max(pct,3):0)+"%"}})),
       React.createElement("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:8}},
         React.createElement("p",{style:{margin:0,fontSize:11,color:"#8E8E93",fontWeight:500}},numFmt(srsStats.learned)+TX(" of "," de ")+numFmt(isPro?VOCABULARY.length:VOCABULARY.filter(isFreeWord).length)+TX(" words learned"," palabras aprendidas")),
-        React.createElement("p",{style:{margin:0,fontSize:11,color:srsStats.mastered>0?"#19A85A":"#8E8E93",fontWeight:700,whiteSpace:"nowrap",display:"flex",alignItems:"center",gap:5}},React.createElement(Txapela,{size:22,color:srsStats.mastered>0?"#2C2C2E":"#C7C7CC"}),numFmt(srsStats.mastered)+TX(" mastered"," dominadas"))),
+        // Mastered shows from the first one. A gray beret at "0 mastered"
+        // was one more thing telling a new learner how little they had done.
+        srsStats.mastered>0?React.createElement("p",{style:{margin:0,fontSize:11,color:"#19A85A",fontWeight:700,whiteSpace:"nowrap",display:"flex",alignItems:"center",gap:5}},React.createElement(Txapela,{size:22,color:"#2C2C2E"}),numFmt(srsStats.mastered)+TX(" mastered"," dominadas")):null),
       (!isPro&&srsStats.learned>0&&srsStats.learned===srsStats.total)?React.createElement("div",{style:{marginTop:10,backgroundColor:"#FFF8F0",border:"1.5px solid #F59E0B",borderRadius:12,padding:"10px 12px"}},React.createElement("p",{style:{margin:0,fontSize:12,fontWeight:800,color:"#D97706"}},TX("A1 complete! Unlock A2, B1, and B2 to keep going.","¡A1 completado! Desbloquea A2, B1 y B2 para seguir.")),React.createElement("button",{onClick:onUpgrade,style:{marginTop:8,backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"6px 12px",fontSize:11,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}},TX("Get Pro","Hazte Pro"))):null
     );
   }
@@ -2745,7 +2747,7 @@ function HomeScreen(props){
             <div role="img" aria-label={spoken} style={{display:"flex",justifyContent:"space-between",margin:"12px 0 10px"}}>
               {counts.map(function(c,k){var isToday=k===6;var state=c>=goals[k]?"met":c>0?"some":"none";return (
                 <div key={k} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:5,minWidth:34}}>
-                  <div style={{width:32,height:32,borderRadius:16,boxSizing:"border-box",display:"flex",alignItems:"center",justifyContent:"center",fontSize:11,fontWeight:900,backgroundColor:state==="met"?"#19A85A":state==="some"?"#E8F7EE":"#F2F2F7",color:state==="met"?"#fff":"#0E7A40",border:isToday?"2px solid #19A85A":"none"}}>{state==="met"?"✓":state==="some"?c:""}</div>
+                  <div style={{width:32,height:32,borderRadius:16,boxSizing:"border-box",display:"flex",alignItems:"center",justifyContent:"center",fontSize:11,fontWeight:900,backgroundColor:state==="met"?"#19A85A":state==="some"?"#E8F7EE":"transparent",color:state==="met"?"#fff":"#0E7A40",border:isToday?"2px solid #19A85A":state==="none"?"1.5px solid #E6E2DB":"none"}}>{state==="met"?"✓":state==="some"?c:""}</div>
                   <span style={{fontSize:10,fontWeight:800,color:isToday?"#0E7A40":"#8E8E93"}}>{labels[k]}</span>
                 </div>);})}
             </div>
