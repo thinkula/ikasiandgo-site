@@ -178,34 +178,8 @@ word maldikoa      # zaldiko-maldiko has an entry in both dictionaries
 word pilean        # pil-pilean is listed in Elhuyar under pil-pil
 word trikitixa     # in Elhuyar, which points to trikiti; 1,530 corpus uses
 
-# BASELINE, 1.13. Compositions whose pieces change shape where they meet, in
-# a note or lesson that does not say how: a dropped letter (edan plus -ari is
-# edaria), a changed one (egun plus aldi is eguraldia), or pieces run together
-# (hamar plus bi is hamabi). They were all in the app when this check was
-# added. They are listed so the check starts clean and catches every new one.
-# The better fix for any of them is a few words in the note, after which its
-# line here can go.
-join card:ezinbestekoa:es=ezin+beste
-join card:ezinbestekoa=ezin+beste
-join card:ikastetxea:es=ikasi+etxe
-join card:ikastetxea=ikasi+etxe
-join card:ilargia:es=mes+argi
-join card:ilargia=month+argi
-join card:iraupena:es=iraun+-pena
-join card:iraupena=iraun+-pena
-join card:kamioia:es=furgoneta+pequeña
-join card:katagorria:es=katu+gorri
-join card:katagorria=katu+gorri
-join card:piperrautsa:es=pimiento+hauts
-join card:piperrautsa=piper+hauts
-join card:txapelketa:es=txapela+-keta
-join card:txapelketa=txapela+-keta
-join lesson:l54_tradition:build:es=txapela+-keta
-join lesson:l54_tradition:build=txapela+-keta
-join lesson:l54_tradition:gbody=txapela+-keta
-join lesson:l65_labor:gbody=lehiakor+-tasuna+-kor
-join lesson:l73_cannot:build:es=ezin+beste
-join lesson:l73_cannot:build=ezin+beste
-join lesson:l73_cannot:gbody=ezin+beste
-join lesson:l78_ukan:tipText=du+-t+-zu
-join lesson:l82_classes:tipText=jan+-le
+# Compositions. When this check was added in 1.13, 56 compositions in notes
+# and lessons named pieces that change shape where they meet without saying
+# how (edan plus -ari is edaria, egun plus aldi is eguraldia). All were fixed
+# by 2026-12-14 with a few words in the note, so none is listed here. Prefer
+# that fix to a "join" line for any new one.
