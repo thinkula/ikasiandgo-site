@@ -305,11 +305,14 @@ for (const [script, label] of [
  * in 1.6), a lesson path reading "3 / 26 lessons" directly under a stats block
  * claiming 99 lessons, and "Browse 303 words" against a free tier of 341.
  *
- * A PNG cannot be read for its numbers, so this checks age instead. The last
- * commit to shipped.json is when the currently shipped version was recorded,
- * so any shot committed before that was taken for an older release and is
- * suspect by construction. sync-vocab reads shipped.json and never writes it,
- * which is what makes that date meaningful.
+ * A PNG cannot be read for its numbers, so this checks age instead. Shots are
+ * retaken while a release is being prepared, before it goes live, and
+ * shipped.json is set only once it is live. So the line is the commit that
+ * recorded the previous version: a shot older than that was taken for an
+ * older release. (Comparing against the current version's commit, as this
+ * did until 1.13, failed on every release, since the shots always come
+ * first.) sync-vocab reads shipped.json and never writes it, which is what
+ * makes these dates meaningful.
  */
 
 console.log("\npreflight: website screenshots");
@@ -336,24 +339,37 @@ try {
   const missing = [...referenced].filter(r => !fs.existsSync(path.join(ROOT, "assets", r)));
   if (missing.length) fail("a page references a screenshot that is not there", missing.join(", "));
 
-  const shippedAt = gitDate("shipped.json");
+  // Walk shipped.json's history, newest first, to the commit that recorded
+  // the version before the current one.
+  let current = null, previous = null;
+  {
+    const r = sh("git", ["log", "--format=%H %cI", "--", "shipped.json"], { cwd: ROOT });
+    for (const line of (r.ok ? r.out.trim().split("\n") : [])) {
+      const [hash, date] = line.split(" ");
+      const show = sh("git", ["show", hash + ":shipped.json"], { cwd: ROOT });
+      let v = null;
+      try { v = JSON.parse(show.out).version; } catch (e) { continue; }
+      if (!current) current = v;
+      else if (v !== current) { previous = { version: v, date }; break; }
+    }
+  }
   if (!referenced.size) {
     warn("no screenshots referenced by any page", "nothing to check");
-  } else if (!shippedAt) {
-    warn("could not read the shipped.json commit date", "skipping the age check");
+  } else if (!previous) {
+    warn("could not find the previous version in shipped.json's history", "skipping the age check");
   } else {
     const stale = [];
     for (const rel of [...referenced].sort()) {
       const d = gitDate(path.join("assets", rel));
-      if (d && d < shippedAt) stale.push(rel + " (" + d.slice(0, 10) + ")");
+      if (d && d < previous.date) stale.push(rel + " (" + d.slice(0, 10) + ")");
     }
     if (stale.length) {
-      fail("screenshots predate the shipped version",
-        stale.join(", ") + "; shipped.json last set " + shippedAt.slice(0, 10) +
+      fail("screenshots are from " + previous.version + " or earlier",
+        stale.join(", ") + "; " + previous.version + " was recorded " + previous.date.slice(0, 10) +
         ". Retake them from the build being advertised.");
     } else {
-      pass("screenshots are no older than the shipped version",
-        referenced.size + " checked against " + shippedAt.slice(0, 10));
+      pass("screenshots were taken after " + previous.version + " shipped",
+        referenced.size + " checked against " + previous.date.slice(0, 10));
     }
   }
 
