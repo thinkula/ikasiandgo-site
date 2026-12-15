@@ -2540,16 +2540,20 @@ function HomeScreen(props){
           panel. A pill on the right was tried first: during a trial the
           days-left badge is wide, and on a 375pt iPhone the pill ran over the
           name, so the right side is left as it was. */}
+      {/* No ™ on the in-app name: the header had six things in it, and the
+          mark adds nothing inside the app (the store listing and site keep it).
+          Once the goal is met the count reads "✓ 25 today"; "25/10" read like
+          a mistake. */}
       <div style={{display:"flex",alignItems:"center",gap:8,paddingBottom:12,position:"relative"}}>
         <Logo size={28}/>
         <div style={{flex:1,minWidth:0}}>
-          <h1 style={{margin:0,fontSize:18,fontWeight:900,color:"#fff",letterSpacing:-0.5,lineHeight:1,whiteSpace:"nowrap"}}>Ikasi & Go™</h1>
+          <h1 style={{margin:0,fontSize:18,fontWeight:900,color:"#fff",letterSpacing:-0.5,lineHeight:1,whiteSpace:"nowrap"}}>Ikasi & Go</h1>
           {streakLoaded&&(
             <button className="hit44" onClick={function(){setShowToday(function(v){return !v;});}} aria-expanded={showToday} aria-label={(streak>0?TX(streak+" day streak","Racha de "+streak+(streak===1?" día":" días")):TX("No streak yet","Aún sin racha"))+", "+(goalDone?TX("daily goal met","objetivo diario cumplido"):TX(todayCount+" of "+dailyGoal+" words today",todayCount+" de "+dailyGoal+" palabras hoy"))} style={{background:"none",border:"none",padding:"8px 0",margin:"-5px 0 -8px",cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",gap:4,whiteSpace:"nowrap",maxWidth:"100%"}}>
               <span aria-hidden="true" style={{fontSize:11,lineHeight:1}}>{streak>0?"🔥":"🌱"}</span>
               <span aria-hidden="true" style={{fontSize:11,fontWeight:800,color:"rgba(255,255,255,0.92)",lineHeight:1.1}}>{streak>0?TX(streak+" day"+(streak===1?"":"s"),streak+(streak===1?" día":" días")):TX("No streak yet","Aún sin racha")}</span>
               <span aria-hidden="true" style={{fontSize:11,color:"rgba(255,255,255,0.5)",lineHeight:1.1}}>·</span>
-              <span aria-hidden="true" style={{fontSize:11,fontWeight:800,color:goalDone?"#B7F5CF":"rgba(255,255,255,0.92)",lineHeight:1.1}}>{goalDone?"✓ ":""}{todayCount}/{dailyGoal}{TX(" today"," hoy")}</span>
+              <span aria-hidden="true" style={{fontSize:11,fontWeight:800,color:goalDone?"#B7F5CF":"rgba(255,255,255,0.92)",lineHeight:1.1}}>{goalDone?"✓ "+todayCount:todayCount+"/"+dailyGoal}{TX(" today"," hoy")}</span>
               <span aria-hidden="true" style={{fontSize:9,color:"rgba(255,255,255,0.6)",lineHeight:1}}>{showToday?"▲":"▼"}</span>
             </button>
           )}
