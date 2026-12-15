@@ -3727,7 +3727,11 @@ function PairsScreen(props){
   function fmtT(n){var m=Math.floor(n/60);return m>0?m+TX("m "," min ")+("0"+(n%60)).slice(-2)+TX("s"," s"):n+TX("s"," s");}
   // Tea, Banana, Sofa and five more are spelled the same in both languages.
   // As a pair they are two identical cards, so they are left off the board.
-  function sameBothWays(w){return (w.basque||"").trim().toLowerCase()===(w.english||"").trim().toLowerCase();}
+  // Accents are ignored, so Sofa and Sofá, Gastronomia and Gastronomía, and
+  // Formula and Fórmula stay off Spanish boards too. In Match, with every card
+  // face up, two cards that look the same give the pair away.
+  function plainForm(x){return (x||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+  function sameBothWays(w){return plainForm(w.basque)===plainForm(w.english);}
   var timerRef=React.useRef(null);
   var chipRowRef=React.useRef(null);
   var boardKey=React.useRef(0);
