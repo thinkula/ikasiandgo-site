@@ -62,6 +62,11 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
 .list{margin-top:18px;display:grid;gap:10px;max-width:62ch;padding:0;list-style:none;}
 .list li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:15px;color:var(--ink);box-shadow:var(--shadow-sm);}
 .list li b{color:var(--green-text);font-weight:900;}
+/* Feature blocks and the topic list, matching the English homepage. */
+.eyebrow{font-size:12px;font-weight:900;letter-spacing:0.11em;text-transform:uppercase;color:var(--green-text);margin-bottom:10px;}
+.topic-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+.topic{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:9px 14px;font-size:14px;font-weight:700;color:var(--ink);box-shadow:var(--shadow-sm);}
+.topic b{color:var(--green-text);font-weight:900;margin-left:5px;}
 
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;gap:36px;padding:40px 0 28px;text-align:center;}
@@ -108,6 +113,60 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
   <h2>En español o en inglés</h2>
   <p>La interfaz, las lecciones, las historias, los juegos y las notas de cada palabra están en español. Si prefieres el inglés, puedes cambiar de idioma en el menú cuando quieras.</p>
   <p>La primera lección incluye una guía para leer el euskera, que se lee casi como el español.</p>
+</section>
+
+<section class="block">
+  <div class="eyebrow">Sigue</div>
+  <h2>Un camino, no un montón.</h2>
+  <p>Ikasbidea te lleva del primer saludo a frases reales, con <span data-count="lessons">120</span> lecciones en <span data-count="chapters">40</span> capítulos, y cada una abre la siguiente. <span data-count="lessons-free">44</span> de ellas son gratis. Si ya sabes algo de euskera, un test te permite saltar a un capítulo posterior.</p>
+</section>
+
+<section class="block">
+  <div class="eyebrow">Aprende</div>
+  <h2>Tests que enseñan.</h2>
+  <p>Opción múltiple, escritura y completar la frase, mezclados de forma automática. Cada respuesta muestra una frase real, así que las palabras llegan con su contexto y no solas.</p>
+</section>
+
+<section class="block">
+  <div class="eyebrow">Entiende</div>
+  <h2>Una nota en cada palabra.</h2>
+  <p>Algunas notas explican de dónde viene una palabra. Otras cuentan su historia o muestran cómo se usa. Aprende <em>arreba</em> y descubre que el euskera elige la palabra para hermana según de quién sea hermana. Aprende <em>etxea</em> y descubre por qué tantos apellidos vascos son nombres de casas.</p>
+</section>
+
+<section class="block">
+  <div class="eyebrow">Juega</div>
+  <h2>Siete juegos y una cocina.</h2>
+  <p>Cocina 31 platos vascos clásicos eligiendo los ingredientes correctos, construye árboles familiares, empareja colores, haz cuentas con los números en euskera y juega contra el reloj. El vocabulario se queda porque lo has usado.</p>
+</section>
+
+<section class="block">
+  <div class="eyebrow">Repasa</div>
+  <h2>Un repaso que perdona.</h2>
+  <p>La repetición espaciada te devuelve cada palabra tras un intervalo más largo cada vez que aciertas, y antes cuando fallas. Una racha diaria y un objetivo diario te mantienen en marcha, y con Pro puedes saltarte un día sin perder la racha.</p>
+</section>
+
+<section class="block">
+  <div class="eyebrow">Dentro</div>
+  <h2>Diecisiete temas, de kaixo a la política.</h2>
+  <div class="topic-list">
+    <span class="topic">Saludos <b data-topic="greetings">127</b></span>
+    <span class="topic">Comida y bebida <b data-topic="food">110</b></span>
+    <span class="topic">Números <b data-topic="numbers">76</b></span>
+    <span class="topic">Familia <b data-topic="family">58</b></span>
+    <span class="topic">Colores <b data-topic="colors">40</b></span>
+    <span class="topic">Naturaleza <b data-topic="nature">51</b></span>
+    <span class="topic">Cuerpo <b data-topic="body">59</b></span>
+    <span class="topic">Tiempo <b data-topic="time">67</b></span>
+    <span class="topic">Viajes <b data-topic="travel">76</b></span>
+    <span class="topic">Emociones <b data-topic="emotions">56</b></span>
+    <span class="topic">Trabajo y estudios <b data-topic="work">49</b></span>
+    <span class="topic">Cultura <b data-topic="culture">56</b></span>
+    <span class="topic">Sociedad <b data-topic="society">59</b></span>
+    <span class="topic">Adjetivos <b data-topic="adjectives">64</b></span>
+    <span class="topic">Casa <b data-topic="home">40</b></span>
+    <span class="topic">Ciudad y pueblo <b data-topic="city">41</b></span>
+    <span class="topic">Animales <b data-topic="animals">54</b></span>
+  </div>
 </section>
 
 <section class="block">
