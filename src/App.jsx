@@ -2349,6 +2349,16 @@ function HomeScreen(props){
   var _s2=useState(false);var cumul=_s2[0];var setCumulRaw=_s2[1];
   var _s3=useState(null);var modal=_s3[0];var setModal=_s3[1];
   var _s4=useState(20);var sessionLen=_s4[0];var setSessionLenRaw=_s4[1];
+  // The Last 7 days card. The six past days come from the today_count_<day>
+  // keys the daily goal already writes, so a returning learner's history is
+  // there from the first launch. Today comes from todayCount so it moves as
+  // they practice. Goal met is judged against the current goal: past goals
+  // are not kept. Keyed on the day so it reloads after midnight.
+  var _wk=useState(null);var weekCounts=_wk[0];var setWeekCounts=_wk[1];
+  var weekKey=localDay();
+  useEffect(function(){var alive=true;var days=[];for(var i=6;i>=1;i--){var d=new Date();d.setDate(d.getDate()-i);days.push(localDay(d));}
+    Promise.all(days.map(function(k){return STORE.get("today_count_"+k).then(function(r){return r&&r.value?(parseInt(r.value)||0):0;}).catch(function(){return 0;});})).then(function(v){if(alive)setWeekCounts(v);});
+    return function(){alive=false;};},[weekKey]);
   // The quiz length is kept like level and topic, so a 10 or 30 picked in
   // options is still picked the next time Home opens.
   function setSessionLen(n){setSessionLenRaw(n);STORE.set("session_len",String(n)).catch(function(){});}
@@ -2678,6 +2688,43 @@ function HomeScreen(props){
 
       {/* ── SRS / Word memory ── */}
       {srsCard}
+
+      {/* ── Last 7 days ── One dot per day, ending today. Solid green with a
+          check: the daily goal was met. Light green with a number: some
+          words, short of the goal. Gray: none. The total is a sum of the
+          daily counts, so a word practiced on two days counts twice. */}
+      {weekCounts&&(function(){
+        var goal=dailyGoal||10;
+        var counts=weekCounts.concat([todayCount]);
+        var total=0,practiced=0,met=0;
+        for(var i=0;i<7;i++){total+=counts[i];if(counts[i]>0)practiced++;if(counts[i]>=goal)met++;}
+        var loc=LANG==="es"?"es-ES":"en-US";
+        var labels=[];for(var j=6;j>=0;j--){var dd=new Date();dd.setDate(dd.getDate()-j);labels.push(j===0?TX("Today","Hoy"):dd.toLocaleDateString(loc,{weekday:"short"}).replace(".",""));}
+        var spoken=counts.map(function(c,k){return labels[k]+", "+(c>=goal?TX("goal met","objetivo cumplido"):c>0?(c+TX(c===1?" word":" words",c===1?" palabra":" palabras")):TX("no practice","sin práctica"));}).join(". ");
+        return (
+          <div style={{backgroundColor:"#fff",borderRadius:16,padding:"14px 16px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}}>
+            <div style={{display:"flex",alignItems:"baseline",justifyContent:"space-between"}}>
+              <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{TX("Last 7 days","Últimos 7 días")}</p>
+              <p style={{margin:0,fontSize:12,fontWeight:800,color:total>0?"#19A85A":"#8E8E93"}}>{numFmt(total)+TX(total===1?" word":" words",total===1?" palabra":" palabras")}</p>
+            </div>
+            <div role="img" aria-label={spoken} style={{display:"flex",justifyContent:"space-between",margin:"12px 0 10px"}}>
+              {counts.map(function(c,k){var isToday=k===6;var state=c>=goal?"met":c>0?"some":"none";return (
+                <div key={k} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:5,minWidth:34}}>
+                  <div style={{width:32,height:32,borderRadius:16,boxSizing:"border-box",display:"flex",alignItems:"center",justifyContent:"center",fontSize:11,fontWeight:900,backgroundColor:state==="met"?"#19A85A":state==="some"?"#E8F7EE":"#F2F2F7",color:state==="met"?"#fff":"#0E7A40",border:isToday?"2px solid #19A85A":"none"}}>{state==="met"?"✓":state==="some"?c:""}</div>
+                  <span style={{fontSize:10,fontWeight:800,color:isToday?"#0E7A40":"#8E8E93"}}>{labels[k]}</span>
+                </div>);})}
+            </div>
+            {total>0?(
+              <div style={{display:"flex",justifyContent:"space-between",gap:8,fontSize:11,fontWeight:600,color:"#8E8E93"}}>
+                <span>{TX("Practiced "+practiced+" of 7 days","Practicaste "+practiced+" de 7 días")}</span>
+                {met>0&&<span style={{color:"#19A85A",fontWeight:800}}>{TX(met===1?"Goal met once":"Goal met "+met+" times",met===1?"Objetivo cumplido 1 vez":"Objetivo cumplido "+met+" veces")}</span>}
+              </div>
+            ):(
+              <p style={{margin:0,fontSize:11,fontWeight:600,color:"#8E8E93"}}>{TX("Each day you practice gets marked here.","Cada día que practiques se marca aquí.")}</p>
+            )}
+          </div>
+        );
+      })()}
 
       {/* ── Pro, for free players ── The Levels grid that sat here repeated
           the level tabs at the top of the quiz card, and per-level progress
