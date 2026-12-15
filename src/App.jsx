@@ -3700,7 +3700,8 @@ function PairsScreen(props){
   var SIZES=[{key:'small',label:TX('Easy','Fácil'),pairs:4,timedSecs:60},{key:'medium',label:TX('Medium','Medio'),pairs:6,timedSecs:90},{key:'large',label:TX('Hard','Difícil'),pairs:8,timedSecs:120}];
   var _t=useState('greetings');var topic=_t[0];var setTopic=_t[1];
   var _sz=useState('medium');var size=_sz[0];var setSize=_sz[1];
-  var _mode=useState('classic');var mode=_mode[0];var setMode=_mode[1];
+  var _mode=useState('match'); // Match first: it practices meaning, Classic practices position.
+  var mode=_mode[0];var setMode=_mode[1];
   var _f=useState([]);var flipped=_f[0];var setFlipped=_f[1];
   var _m=useState([]);var matched=_m[0];var setMatched=_m[1];
   var _mv=useState(0);var moves=_mv[0];var setMoves=_mv[1];
@@ -4278,7 +4279,7 @@ function GamesScreen(props){
     {id:"tap",emoji:"⚡",title:TX("Tap the Word","Toca la palabra"),desc:TX("Tap the right translation before the timer runs out. Speed increases every 3 rounds","Toca la traducción correcta antes de que se acabe el tiempo. La velocidad aumenta cada 3 rondas"),tag:TX("Speed","Velocidad"),color:"#F97316",dark:"#C2510E",fn:onTap,best:tapBest,stats:[TX("10 rounds","10 rondas"),TX("Gets faster","Cada vez más rápido"),TX("Combo points","Puntos por racha")],pro:false},
     {id:"ordutegi",emoji:"🕐",title:"Ordutegi",desc:TX("Plan your day in Basque, using numbers and times in real-life scenarios","Organiza tu día en euskera usando números y horas en situaciones reales"),tag:TX("Numbers","Números"),color:"#0369A1",dark:"#0C4A6E",fn:onOrdutegi,best:ordBest,bestLabel:TX("Completed","Completadas"),stats:[TX("23 scenarios","23 situaciones"),TX("Numbers & time","Números y horas"),"A1-B2"],pro:false},
     {id:"kalkulua",emoji:"🧮",title:"Kalkulagailua",desc:TX("Work out the sum, then pick the answer written as a Basque number, from zero to a thousand","Haz la operación y elige la respuesta escrita como número en euskera, del cero al mil"),tag:TX("Math","Cálculo"),color:"#4F46E5",dark:"#312E81",fn:onKalkulua,best:kalkBest,bestLabel:TX("Highest level","Nivel más alto"),stats:[TX("4 levels","4 niveles"),"+ − × ÷",TX("0 to 1,000","Del 0 al 1000")],pro:true},
-    {id:"pairs",emoji:"🃏",title:TX("Memory Pairs","Parejas"),desc:TX("Flip cards to match Basque words with their English translations","Da la vuelta a las cartas para emparejar las palabras en euskera con su traducción al español"),tag:TX("Memory","Memoria"),color:"#19A85A",dark:"#0E7A40",fn:onPairs,best:pairsBest,bestLabel:TX("Cleared","Completados"),stats:[TX("4-8 pairs","4-8 parejas"),TX("Timed","Con tiempo"),TX("All topics","Todos los temas")],pro:false},
+    {id:"pairs",emoji:"🃏",title:TX("Memory Pairs","Parejas"),desc:TX("Match Basque words to their English meanings, face up or from memory","Empareja las palabras en euskera con su significado en español, boca arriba o de memoria"),tag:TX("Memory","Memoria"),color:"#19A85A",dark:"#0E7A40",fn:onPairs,best:pairsBest,bestLabel:TX("Cleared","Completados"),stats:[TX("4-8 pairs","4-8 parejas"),TX("Three modes","Tres modos"),TX("All topics","Todos los temas")],pro:false},
   ];
 
   return(
