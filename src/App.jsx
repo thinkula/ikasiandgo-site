@@ -2237,6 +2237,21 @@ async function recordSession(){var today=dayAgo(0),yest=dayAgo(1),ns=streak;try{
   function countToday(res){var today3=localDay();var countedSoFar=countDay.current===today3?todayCount:0;countDay.current=today3;if(todayIds.current.day!==today3)todayIds.current={day:today3,ids:{}};var seen=todayIds.current.ids,n=0;for(var i=0;i<res.length;i++){var r=res[i],id=r&&r.question&&r.question.word?r.question.word.id:null;if(r&&r.correct&&id&&!seen[id]){seen[id]=1;n++;}}if(!n)return;var newTodayCount=countedSoFar+n;setTodayCount(newTodayCount);STORE.set("today_count_"+today3,String(newTodayCount)).catch(function(){});STORE.set("today_words_"+today3,JSON.stringify(Object.keys(seen))).catch(function(){});}
   // Leaving a quiz early used to keep the answers up to the last multiple of
   // five in word memory, drop the rest, and count none of them toward the day.
+  // Games count toward the daily goal and the streak. Each right answer tied
+  // to a word card counts once a day, as in Practice, through countToday. The
+  // streak needs five right answers, as a Practice session does; it is
+  // recorded once a day from games, so totalSessions is not raised by every
+  // round. Word Memory is left alone: a game answer is not always a true
+  // recall (in Memory Pairs a miss is usually a forgotten position).
+  var gameDay=useRef({day:"",right:0,recorded:false});
+  function onGameAnswer(wordId,correct){
+    if(!correct||!wordId)return;
+    countToday([{correct:true,question:{word:{id:wordId}}}]);
+    var g=gameDay.current,d=localDay();
+    if(g.day!==d){g.day=d;g.right=0;g.recorded=false;}
+    g.right++;
+    if(g.right>=5&&!g.recorded){g.recorded=true;recordSession().catch(function(){});}
+  }
   function leaveQuiz(res){skipPending.current=null;if(res&&res.length){countToday(res);updateSRS(res).catch(function(){});}if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}
   async function finishQuiz(res){if(!res||res.length===0){if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");return;}countToday(res);if(quizOrigin==="learn"&&lessonPending.current&&res.length>=lessonPending.current.n){completeLesson(lessonPending.current.id);lessonPending.current=null;setLessonJustDone(true);}var sc=scoreSession(res);var worthStreak=res.length>=5||res.length>=questions.length;
     // A skip test passes on enough right answers with every question answered.
@@ -2302,13 +2317,13 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
     onStart={function(){doPurchase(function(){if(paywallQuiz.current&&cfg){var qs=buildSession(VOCABULARY,cfg.cefr,cfg.topic,cfg.cumulative,20,[],srsData,true);if(qs.length){beginQuiz();setMistakesRound(false);setQuizOrigin(null);setCustomQuizWords(null);setQs(qs);setResults([]);setScreen("quiz");return;}}leavePaywall();});}}
   />}
     {screen==="games"&&<GamesScreen onBack={function(){setScreen("home");}} onUpgrade={function(){openPaywall();}} onPairs={function(){setScreen("pairs");}} onTap={function(){setScreen("tap");}} onTxoko={function(){setScreen("txoko");}} onOrdutegi={function(){setScreen("ordutegi");}} onKoloreak={function(){setScreen("koloreak");}} onArbola={function(){setScreen("arbola");}} onKalkulua={function(){setScreen("kalkulua");}} isPro={isProOrTrial}/>}
-    {screen==="kalkulua"&&<KalkulagailuaScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
-    {screen==="pairs"&&<PairsScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
-    {screen==="tap"&&<TapScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
-    {screen==="txoko"&&<BasqueKitchenScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
-    {screen==="ordutegi"&&<OrduegiScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
-    {screen==="koloreak"&&<KoloreakScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
-    {screen==="arbola"&&<ArbolaScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="kalkulua"&&<KalkulagailuaScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="pairs"&&<PairsScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="tap"&&<TapScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="txoko"&&<BasqueKitchenScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="ordutegi"&&<OrduegiScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="koloreak"&&<KoloreakScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="arbola"&&<ArbolaScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
     {screen==="browse"&&<BrowseScreen isPro={isProOrTrial} srsData={srsData} initialWord={browseWord} onBack={function(){_BROWSE_KEEP=null;setBrowseWord(null);setScreen("home");}} onUpgrade={function(){openPaywall();}} onQuiz={function(words){setBrowseWord(null);startCustomQuiz(words,"browse");}}/>}
     {screen==="story"&&<StoryScreen isPro={isProOrTrial} onBack={function(){setScreen("home");}} onUpgrade={function(){openPaywall();}}/>}
     {screen==="menu"&&<MenuScreen proKind={isPro?proKind:""} onBack={function(){setScreen("home");}} onFeedback={function(){setScreen("feedback");}} onReplayIntro={function(){setScreen("home");setShowOnb(true);}}/>}
@@ -3737,9 +3752,13 @@ function PairsScreen(props){
   var sizeCfg=availSizes.find(function(s){return s.key===size;})||availSizes[availSizes.length-1];
   var effSize=sizeCfg.key;
   var isTimed=mode==='timed';
+  // Match: every card face up, Basque on the left and meanings on the right,
+  // each column shuffled. A miss means not knowing the word, where in Classic
+  // it is usually a forgotten position. Untimed, with its own records.
+  var isMatch=mode==='match';
 
   React.useEffect(function(){
-    var key='pairs_best_'+topic+'_'+effSize+(isTimed?'_timed':'');
+    var key='pairs_best_'+topic+'_'+effSize+(isTimed?'_timed':isMatch?'_match':'');
     bestRef.current={moves:0,time:0};setBestMoves(0);setBestTime(0);
     try{STORE.get(key).then(function(r){
       if(r&&r.value){
@@ -3775,10 +3794,11 @@ function PairsScreen(props){
     order.forEach(function(w){if(chosen.length<n&&noMeaningClash(chosen,w).length===chosen.length)chosen.push(w);});
     order.forEach(function(w){if(chosen.length<n&&chosen.indexOf(w)===-1)chosen.push(w);});
     var pc=chosen.length;
-    var pairs=shuffled(
-      chosen.map(function(w,i){return{uid:i,type:'basque',text:w.basque,pair:i};}).concat(
-      chosen.map(function(w,i){return{uid:i+pc,type:'english',text:w.english,pair:i};}))
-    );
+    var bq=chosen.map(function(w,i){return{uid:i,type:'basque',text:w.basque,pair:i,wordId:w.id};});
+    var mn=chosen.map(function(w,i){return{uid:i+pc,type:'english',text:w.english,pair:i,wordId:w.id};});
+    var pairs;
+    if(isMatch){bq=shuffled(bq);mn=shuffled(mn);pairs=[];for(var pi=0;pi<pc;pi++){pairs.push(bq[pi]);pairs.push(mn[pi]);}}
+    else pairs=shuffled(bq.concat(mn));
     var initSecs=isTimed?sizeCfg.timedSecs:0;
     secsRef.current=initSecs;
     setCards(pairs);setFlipped([]);setMatched([]);setMoves(0);setLocked(false);
@@ -3830,7 +3850,7 @@ function PairsScreen(props){
     // The first board played here has nothing to beat, so it is "first",
     // which saves the record and gets no star.
     setNewBest(!prev.moves&&!prev.time?"first":betterMoves&&betterTime?"both":betterMoves?"moves":"time");
-    var key='pairs_best_'+topic+'_'+effSize+(isTimed?'_timed':'');
+    var key='pairs_best_'+topic+'_'+effSize+(isTimed?'_timed':isMatch?'_match':'');
     try{STORE.set(key,JSON.stringify(next)).catch(function(){});}catch(e){}
   }
 
@@ -3844,6 +3864,9 @@ function PairsScreen(props){
       setStarted(true);
       startTimer();
     }
+    // In Match, a second tap in the same column changes the pick instead of
+    // counting as a try.
+    if(isMatch&&flipped.length===1&&cards[flipped[0]].type===card.type){setFlipped([idx]);sfx("flip");return;}
     var newFlipped=flipped.concat([idx]);
     setFlipped(newFlipped);
     sfx("flip");
@@ -3855,6 +3878,7 @@ function PairsScreen(props){
       setMoves(movesRef.current);
       setLocked(true);
       if(a.pair===b.pair&&a.type!==b.type){
+        if(props.onAnswer)props.onAnswer(a.wordId,true);
         haptic("success");sfx("correct");
         // The board is won the moment its last pair is turned, so the clock
         // stops here. It used to run on through the 0.4s the cards take to
@@ -3915,7 +3939,7 @@ function PairsScreen(props){
   var timeStr=mins>0?(LANG==="es"?mins+':'+ss:mins+'m '+ss+'s'):displaySecs+TX('s',' s');
   var fmins=Math.floor(finalSecs/60);var fss=('0'+(finalSecs%60)).slice(-2);
   var finalTimeStr=fmins>0?(LANG==="es"?fmins+':'+fss:fmins+'m '+fss+'s'):finalSecs+TX('s',' s');
-  var cols=sizeCfg.pairs<=4?'repeat(2,1fr)':sizeCfg.pairs<=6?'repeat(3,1fr)':'repeat(4,1fr)';
+  var cols=isMatch?'repeat(2,1fr)':sizeCfg.pairs<=4?'repeat(2,1fr)':sizeCfg.pairs<=6?'repeat(3,1fr)':'repeat(4,1fr)';
   var waitingForSecond=flipped.length===1&&!locked;
   var timerDanger=isTimed&&secs<=10&&started;
   var timerColor=timerDanger?"#EF4444":"#19A85A";
@@ -3995,7 +4019,7 @@ function PairsScreen(props){
             var isMatched=matched.indexOf(card.pair)!==-1;
             var isMismatched=mismatch&&flipped.indexOf(idx)!==-1&&!isMatched;
             var isWaiting=waitingForSecond&&isFlipped;
-            var show=isFlipped||isMatched;
+            var show=isMatch||isFlipped||isMatched;
             // A card is a button to a screen reader, with a label: every other
             // game uses real buttons, and these were unlabelled boxes that read
             // as "?" with nothing to say they could be turned.
@@ -4007,16 +4031,16 @@ function PairsScreen(props){
             var bg=isMatched?"#EDFAF3":isMismatched?"#FEF2F2":show?"#fff":"#0E7A40";
             var border=isMatched?"#19A85A":isWaiting?"#F97316":isMismatched?"#EF4444":show?"#E0E0E0":"#093D24";
             var shadow=isMatched?"inset 0 0 0 1px rgba(25,168,90,0.2)":isMismatched?"0 0 0 3px rgba(239,68,68,0.15)":isWaiting?"0 0 0 3px rgba(249,115,22,0.2), 0 8px 20px rgba(14,122,64,0.3)":isFlipped?"0 8px 20px rgba(0,0,0,0.15)":"0 3px 10px rgba(14,122,64,0.25)";
-            var fzMax=sizeCfg.pairs<=4?17:sizeCfg.pairs<=6?14:13;
+            var fzMax=isMatch?15:sizeCfg.pairs<=4?17:sizeCfg.pairs<=6?14:13;
             return(
               <div key={card.uid} data-card="1" role="button" tabIndex={isMatched?-1:0} aria-disabled={isMatched}
                 aria-label={show?(card.text+", "+(card.type==='basque'?TX("Basque","euskera"):TX("English","español"))+(isMatched?TX(", matched",", emparejada"):"")):TX("Card "+(idx+1)+" of "+cards.length+", face down","Carta "+(idx+1)+" de "+cards.length+", boca abajo")}
                 onKeyDown={function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();onFlip(idx);}}}
                 onClick={function(){onFlip(idx);}}
                 style={{
-                  aspectRatio:sizeCfg.pairs<=4?"5/3":sizeCfg.pairs<=6?"1":HARD_RATIO,
+                  aspectRatio:isMatch?undefined:sizeCfg.pairs<=4?"5/3":sizeCfg.pairs<=6?"1":HARD_RATIO,minHeight:isMatch?(sizeCfg.pairs<=6?64:54):undefined,
                   borderRadius:18,
-                  cursor:isMatched?"default":show?"default":"pointer",
+                  cursor:isMatched?"default":(show&&!isMatch)?"default":"pointer",
                   transition:"transform 0.18s cubic-bezier(0.34,1.56,0.64,1), background-color 0.15s, box-shadow 0.2s, border-color 0.2s",
                   transform:isMatched?"scale(0.93)":isFlipped?"scale(1.06)":isMismatched?"scale(0.92)":"scale(1)",
                   backgroundColor:bg,border:"1.5px solid "+border,boxShadow:shadow,
@@ -4100,7 +4124,7 @@ function PairsScreen(props){
             <div style={{padding:"20px 24px 0",textAlign:"center"}}>
               <div style={{width:72,height:72,borderRadius:"50%",background:starred?"linear-gradient(135deg,#F97316,#FBBF24)":"linear-gradient(135deg,#0E7A40,#19A85A)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:34,boxShadow:starred?"0 8px 24px rgba(249,115,22,0.35)":"0 8px 24px rgba(25,168,90,0.3)"}}>{starred?"⭐":"🎉"}</div>
               <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{newBest==="both"?TX("Best on both counts!","¡Récord en las dos cosas!"):newBest==="moves"?TX("Fewest moves yet!","¡Tu menor número de jugadas!"):newBest==="time"?TX("Fastest yet!","¡Tu mejor tiempo!"):TX("All matched!","¡Todas emparejadas!")}</p>
-              <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93",fontWeight:600}}>{topicShort(topic)} · {sizeCfg.label}{isTimed?TX(" · ⏱️ Timed"," · ⏱️ Con tiempo"):""}</p>
+              <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93",fontWeight:600}}>{topicShort(topic)} · {sizeCfg.label}{isTimed?TX(" · ⏱️ Timed"," · ⏱️ Con tiempo"):isMatch?TX(" · Match"," · Relacionar"):""}</p>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:10,marginBottom:16}}>
                 {[{v:moves,l:TX("Moves","Jugadas"),c:"#1A1A1A"},{v:finalTimeStr,l:isTimed?TX("Used","Usado"):TX("Time","Tiempo"),c:"#19A85A"},{v:pairCount,l:TX("Pairs","Parejas"),c:"#F97316"}].map(function(s){return(
                   <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 8px"}}>
@@ -4144,6 +4168,12 @@ function PairsScreen(props){
                   <p style={{margin:0,fontSize:18}}>⏱️</p>
                   <p style={{margin:"4px 0 0",fontSize:12,fontWeight:900,color:mode==='timed'?"#EF4444":"#555"}}>{TX("Timed","Con tiempo")}</p>
                   <p style={{margin:"1px 0 0",fontSize:11,color:"#8E8E93"}}>{TX("Race the clock","Contra el reloj")}</p>
+                </button>
+                <button onClick={function(){setMode('match');closeSettings();}}
+                  style={{flex:1,padding:"12px 8px",borderRadius:14,border:"2px solid "+(mode==='match'?"#19A85A":"#E8E8E8"),backgroundColor:mode==='match'?"#EDFAF3":"#F2F2F7",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
+                  <p style={{margin:0,fontSize:18}}>🔗</p>
+                  <p style={{margin:"4px 0 0",fontSize:12,fontWeight:900,color:mode==='match'?"#19A85A":"#555"}}>{TX("Match","Relacionar")}</p>
+                  <p style={{margin:"1px 0 0",fontSize:11,color:"#8E8E93"}}>{TX("All cards face up","Cartas boca arriba")}</p>
                 </button>
               </div>
               <p style={{margin:"0 0 10px",fontSize:16,fontWeight:900,color:"#1A1A1A"}}>{TX("Difficulty","Dificultad")}</p>
@@ -4493,6 +4523,7 @@ function TapScreen(props){
     answeredRef.current=true;
     clearInterval(timerRef.current);
     var isCorrect=word.id===question.id;
+    if(isCorrect&&props.onAnswer)props.onAnswer(question.id,true);
     setSel(word.id);
     var currentCorrect=correct; // capture at call time
     var currentScore=score;     // capture at call time
@@ -5242,6 +5273,7 @@ function BasqueKitchenScreen(props){
     var correct=dish.stages[stage];
     var correctWord2=findWord(correct.keyword);
     var isCorrect=correctWord2&&word.id===correctWord2.id;
+    if(isCorrect&&props.onAnswer)props.onAnswer(correctWord2.id,true);
     setSel(word.id);
     if(isCorrect){
       haptic("light");sfx("correct");
@@ -6221,6 +6253,7 @@ function OrduegiScreen(props){
     var run=runRef.current;
     var correctWord=findWord(scenario.stages[stage].keyword);
     var isCorrect=correctWord&&word.id===correctWord.id;
+    if(isCorrect&&props.onAnswer)props.onAnswer(correctWord.id,true);
     setSel(word.id);
     if(isCorrect){
       haptic("light");sfx("correct");
@@ -6808,6 +6841,8 @@ function KalkulagailuaScreen(props){
     if(sel!==null||!q)return;
     setSel(n);
     if(n===q.c){
+      // Counts toward the daily goal when the answer has a word card (0 to 20, the round tens, and so on). Compound numbers such as 37 have none.
+      if(props.onAnswer){var kw=euNumber(q.c).toLowerCase();var kc=VOCABULARY.find(function(w){return w.basque.toLowerCase()===kw;});if(kc)props.onAnswer(kc.id,true);}
       haptic("light");sfx("correct");
       streakRef.current+=1;
       scoreRef.current+=streakRef.current>=3?2:1;
@@ -7224,6 +7259,7 @@ function KoloreakScreen(props){
     if(sel||showResult||!question)return;
     var run=runRef.current;
     var isCorrect=word.id===question.id;
+    if(isCorrect&&props.onAnswer)props.onAnswer(question.id,true);
     setSel(word.id);setShowResult(true);
     if(isCorrect){
       haptic("light");sfx("correct");
@@ -7847,6 +7883,7 @@ function ArbolaScreen(props){
     // whatever it actually put on the card.
     var correctWord3=findWord(keyword);
     var isCorrect=!!correctWord3&&word.id===correctWord3.id;
+    if(isCorrect&&props.onAnswer)props.onAnswer(correctWord3.id,true);
     setSel(word.id);
     if(isCorrect){
       haptic("light");sfx("correct");
