@@ -639,7 +639,7 @@
       "notesEs": "La palabra ama aparece en compuestos y títulos como Amalur (Madre Tierra) y Ama Birjina (la Virgen María).",
       "example": {
         "basque": "Eskerrik asko, ama!",
-        "english": "Thank you, Mother!",
+        "english": "Thank you, Mom!",
         "spanish": "¡Gracias, mamá!"
       }
     },
@@ -655,7 +655,7 @@
       "notesEs": "Aita también se usa en contextos religiosos. Aita Gurea es el Padre Nuestro en euskera.",
       "example": {
         "basque": "Kaixo, aita!",
-        "english": "Hello, Father!",
+        "english": "Hello, Dad!",
         "spanish": "¡Hola, papá!"
       }
     },
@@ -832,7 +832,7 @@
       "example": {
         "basque": "Osaba adeitsua da.",
         "english": "The uncle is polite.",
-        "spanish": "El tío es amable."
+        "spanish": "El tío es educado."
       }
     },
     {
@@ -1774,7 +1774,7 @@
       "notes": "Txarra is bad, and txarrena is worst. For badly, gaizki is the widespread word, and txarto is mainly Bizkaian.",
       "notesEs": "Txarra es malo y txarrena es el peor. Para decir mal, gaizki es la palabra más extendida y txarto es sobre todo vizcaíno.",
       "example": {
-        "basque": "Eguraldia txarra da.",
+        "basque": "Eguraldi txarra egiten du.",
         "english": "The weather is bad.",
         "spanish": "Hace mal tiempo."
       }
@@ -5314,7 +5314,7 @@
       "notesEs": "Esnea es leche. Kafesnea es café con leche y esnegaina es nata.",
       "example": {
         "basque": "Esnea edan dut.",
-        "english": "I drank milk.",
+        "english": "I have drunk milk.",
         "spanish": "He bebido leche."
       }
     },
@@ -8582,7 +8582,7 @@
       "notesEs": "Sagarra es una manzana. Sagardoa, sidra, es sagar más ardoa, vino, con los dos sonidos ar fundidos en uno. Sagarrondoa es un manzano y sagastia es un manzanal.",
       "example": {
         "basque": "Sagarra jan dut.",
-        "english": "I ate an apple.",
+        "english": "I have eaten an apple.",
         "spanish": "He comido una manzana."
       }
     },
@@ -13015,7 +13015,7 @@
       "notesEs": "Bazkaldu es comer, en el sentido de la comida del mediodía. Une bazkal-, la forma de composición de bazkari, y -du. Eguerdian bazkaldu es comer a mediodía. Bazkaria es la comida, el sustantivo. La comida del mediodía es la principal en la cultura vasca.",
       "example": {
         "basque": "Jatetxean bazkaldu dugu.",
-        "english": "We had lunch at the restaurant.",
+        "english": "We have had lunch at the restaurant.",
         "spanish": "Hemos comido en el restaurante."
       }
     },
@@ -17893,7 +17893,7 @@
         {
           "w": [
             [
-              "Zakurra",
+              "Txakurra",
               "The dog"
             ],
             [
@@ -18043,7 +18043,7 @@
         {
           "w": [
             [
-              "Zakurra",
+              "Txakurra",
               "The dog"
             ],
             [
@@ -20262,7 +20262,7 @@
           "tr": "I have one brother.",
           "wEs": [
             "Hermano",
-            "uno",
+            "un",
             "tengo."
           ],
           "trEs": "Tengo un hermano."
@@ -20270,12 +20270,12 @@
         {
           "w": [
             [
-              "Ahizpa",
-              "Sister"
+              "Bi",
+              "Two"
             ],
             [
-              "bi",
-              "two"
+              "ahizpa",
+              "sister"
             ],
             [
               "ditut.",
@@ -20284,8 +20284,8 @@
           ],
           "tr": "I have two sisters.",
           "wEs": [
-            "Hermana",
-            "dos",
+            "Dos",
+            "hermana",
             "tengo."
           ],
           "trEs": "Tengo dos hermanas."
