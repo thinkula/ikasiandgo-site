@@ -6847,7 +6847,7 @@ function KalkulagailuaScreen(props){
     setSel(n);
     if(n===q.c){
       // Counts toward the daily goal when the answer has a word card (0 to 20, the round tens, and so on). Compound numbers such as 37 have none.
-      if(props.onAnswer){var kw=euNumber(q.c).toLowerCase();var kc=VOCABULARY.find(function(w){return w.basque.toLowerCase()===kw;});if(kc)props.onAnswer(kc.id,true);}
+      if(props.onAnswer){var kw=euNumber(q.c).toLowerCase();var kc=_VOCAB.find(function(w){return w.basque.toLowerCase()===kw;});if(kc)props.onAnswer(kc.id,true);}
       haptic("light");sfx("correct");
       streakRef.current+=1;
       scoreRef.current+=streakRef.current>=3?2:1;
