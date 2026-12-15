@@ -3702,6 +3702,25 @@ function PairsScreen(props){
   var _sz=useState('medium');var size=_sz[0];var setSize=_sz[1];
   var _mode=useState('match'); // Match first: it practices meaning, Classic practices position.
   var mode=_mode[0];var setMode=_mode[1];
+  // The last mode picked is remembered. The first board waits for it, so a
+  // Classic player doesn't see a Match board dealt and then replaced.
+  var _mr=useState(false);var modeReady=_mr[0];var setModeReady=_mr[1];
+  React.useEffect(function(){
+    var done=false;
+    function finish(){if(!done){done=true;setModeReady(true);}}
+    try{STORE.get('pairs_mode').then(function(r){
+      var m=r&&r.value;
+      if(m==='classic'||m==='timed'||m==='match')setMode(m);
+      finish();
+    }).catch(finish);}catch(e){finish();}
+    // Storage that never answers still gets a board.
+    var t=setTimeout(finish,1500);
+    return function(){clearTimeout(t);};
+  },[]);
+  function chooseMode(m){
+    setMode(m);
+    try{STORE.set('pairs_mode',m).catch(function(){});}catch(e){}
+  }
   var _f=useState([]);var flipped=_f[0];var setFlipped=_f[1];
   var _m=useState([]);var matched=_m[0];var setMatched=_m[1];
   var _mv=useState(0);var moves=_mv[0];var setMoves=_mv[1];
@@ -3816,7 +3835,7 @@ function PairsScreen(props){
   }
 
   var vocabVer=_VOCAB.length;
-  React.useEffect(function(){buildGame();},[topic,effSize,mode,vocabVer]);
+  React.useEffect(function(){if(modeReady)buildGame();},[topic,effSize,mode,vocabVer,modeReady]);
 
   function startTimer(){
     clearInterval(timerRef.current);
@@ -4157,7 +4176,7 @@ function PairsScreen(props){
               {wordList(true)}
               <div style={{display:"flex",gap:10}}>
                 <button onClick={function(){buildGame();}} style={{flex:1,padding:"15px",borderRadius:18,border:"none",backgroundColor:"#EF4444",color:"#fff",fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #991B1B"}}>{TX("Try again","Intentar de nuevo")}</button>
-                <button onClick={function(){setMode('classic');buildGame();}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{TX("Classic mode","Modo clásico")}</button>
+                <button onClick={function(){chooseMode('classic');}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{TX("Classic mode","Modo clásico")}</button>
               </div>
               {/* The sheet covers the header, close button and all. */}
               <button onClick={onBack} style={{marginTop:12,background:"none",border:"none",color:"#8E8E93",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit",padding:"6px 12px"}}>{TX("Back to games","Volver a los juegos")}</button>
@@ -4209,19 +4228,19 @@ function PairsScreen(props){
             <div style={{padding:"0 20px"}}>
               <p style={{margin:"0 0 10px",fontSize:16,fontWeight:900,color:"#1A1A1A"}}>{TX("Mode","Modo")}</p>
               <div style={{display:"flex",gap:8,marginBottom:20}}>
-                <button onClick={function(){setMode('classic');closeSettings();}}
+                <button onClick={function(){chooseMode('classic');closeSettings();}}
                   style={{flex:1,padding:"12px 8px",borderRadius:14,border:"2px solid "+(mode==='classic'?"#19A85A":"#E8E8E8"),backgroundColor:mode==='classic'?"#EDFAF3":"#F2F2F7",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
                   <p style={{margin:0,fontSize:18}}>🃏</p>
                   <p style={{margin:"4px 0 0",fontSize:12,fontWeight:900,color:mode==='classic'?"#19A85A":"#555"}}>{TX("Classic","Clásico")}</p>
                   <p style={{margin:"1px 0 0",fontSize:11,color:"#8E8E93"}}>{TX("No time limit","Sin límite de tiempo")}</p>
                 </button>
-                <button onClick={function(){setMode('timed');closeSettings();}}
+                <button onClick={function(){chooseMode('timed');closeSettings();}}
                   style={{flex:1,padding:"12px 8px",borderRadius:14,border:"2px solid "+(mode==='timed'?"#EF4444":"#E8E8E8"),backgroundColor:mode==='timed'?"#FEF2F2":"#F2F2F7",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
                   <p style={{margin:0,fontSize:18}}>⏱️</p>
                   <p style={{margin:"4px 0 0",fontSize:12,fontWeight:900,color:mode==='timed'?"#EF4444":"#555"}}>{TX("Timed","Con tiempo")}</p>
                   <p style={{margin:"1px 0 0",fontSize:11,color:"#8E8E93"}}>{TX("Race the clock","Contra el reloj")}</p>
                 </button>
-                <button onClick={function(){setMode('match');closeSettings();}}
+                <button onClick={function(){chooseMode('match');closeSettings();}}
                   style={{flex:1,padding:"12px 8px",borderRadius:14,border:"2px solid "+(mode==='match'?"#19A85A":"#E8E8E8"),backgroundColor:mode==='match'?"#EDFAF3":"#F2F2F7",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
                   <p style={{margin:0,fontSize:18}}>🔗</p>
                   <p style={{margin:"4px 0 0",fontSize:12,fontWeight:900,color:mode==='match'?"#19A85A":"#555"}}>{TX("Match","Relacionar")}</p>
