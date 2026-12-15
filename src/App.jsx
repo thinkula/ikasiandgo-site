@@ -448,8 +448,8 @@ const SEED_VOCAB=[
 {"id":"neba","basque":"Neba","english":"Brother (of a woman)","spanish":"Hermano (de una mujer)","cefr":"A1","topic":"family","pronunciation":"NEH-bah","notes":"Neba is a woman's brother, mainly in Bizkaia. Anaia, brother, is the standard word whoever is speaking.","notesEs":"Neba es el hermano de una mujer, sobre todo en Bizkaia. Anaia, hermano, es la palabra estándar hable quien hable.","example":{"basque":"Nire neba medikua da.","english":"My brother is a doctor.","spanish":"Mi hermano es médico."}},
 {"id":"semea","basque":"Semea","english":"Son","spanish":"Hijo","cefr":"A1","topic":"family","pronunciation":"SEH-meh-ah","notes":"The -a at the end is the definite article. Seme is son, and semea is the son.","notesEs":"La -a final es el artículo determinado. Seme es hijo y semea es el hijo.","example":{"basque":"Jon semea da.","english":"Jon is the son.","spanish":"Jon es el hijo."}},
 {"id":"alaba","basque":"Alaba","english":"Daughter","spanish":"Hija","cefr":"A1","topic":"family","pronunciation":"ah-LAH-bah","notes":"Do not confuse alaba, daughter, with Araba (Álava), the Basque province. The sound is similar, but the word is different.","notesEs":"No confundas alaba, hija, con Araba (Álava), la provincia vasca. Suenan parecido, pero son palabras distintas.","example":{"basque":"Miren alaba da.","english":"Miren is the daughter.","spanish":"Miren es la hija."}},
-{"id":"amona","basque":"Amona","english":"Grandmother","spanish":"Abuela","cefr":"A1","topic":"family","pronunciation":"ah-MOH-nah","notes":"Amona combines ama, mother, and ona, good. It is literally good mother.","notesEs":"Amona une las palabras ama, madre, y ona, buena. Es literalmente madre buena.","example":{"basque":"Egun on, amona!","english":"Good morning, Grandmother!","spanish":"¡Buenos días, abuela!"}},
-{"id":"aitona","basque":"Aitona","english":"Grandfather","spanish":"Abuelo","cefr":"A1","topic":"family","pronunciation":"ai-TOH-nah","notes":"Aitona combines aita, father, and ona, good. It is literally good father.","notesEs":"Aitona une aita, padre, y ona, bueno. Es literalmente padre bueno.","example":{"basque":"Gabon, aitona.","english":"Good night, Grandfather.","spanish":"Buenas noches, abuelo."}},
+{"id":"amona","basque":"Amona","english":"Grandmother","spanish":"Abuela","cefr":"A1","topic":"family","pronunciation":"ah-MOH-nah","notes":"Amona combines ama, mother, and ona, good, and the final a of ama drops. It is literally good mother.","notesEs":"Amona une las palabras ama, madre, y ona, buena, y la a final de ama cae. Es literalmente madre buena.","example":{"basque":"Egun on, amona!","english":"Good morning, Grandmother!","spanish":"¡Buenos días, abuela!"}},
+{"id":"aitona","basque":"Aitona","english":"Grandfather","spanish":"Abuelo","cefr":"A1","topic":"family","pronunciation":"ai-TOH-nah","notes":"Aitona combines aita, father, and ona, good, and the final a of aita drops. It is literally good father.","notesEs":"Aitona une aita, padre, y ona, bueno, y la a final de aita cae. Es literalmente padre bueno.","example":{"basque":"Gabon, aitona.","english":"Good night, Grandfather.","spanish":"Buenas noches, abuelo."}},
 {"id":"familia","basque":"Familia","english":"Family","spanish":"Familia","cefr":"A1","topic":"family","pronunciation":"fah-MEE-lee-ah","notes":"Familia comes from Latin or Spanish. Sendia is another Basque word for family.","notesEs":"Familia viene del latín o del español. Sendia es otra palabra vasca para familia.","example":{"basque":"Familia bat gara.","english":"We are a family.","spanish":"Somos una familia."}},
 {"id":"laguna","basque":"Laguna","english":"Friend","spanish":"Amigo","cefr":"A1","topic":"family","pronunciation":"lah-GOON-ah","notes":"Laguna is a friend or companion. Adiskidea is also used for friend. Lagunartea is a circle of friends. Lagundu, to help or accompany, has the same root. Nire laguna is my friend.","notesEs":"La palabra laguna significa amigo o compañero. Adiskidea también se usa para amigo. Lagunartea es un grupo de amigos. Lagundu, ayudar o acompañar, tiene la misma raíz. Nire laguna es mi amigo.","example":{"basque":"Ane nire laguna da.","english":"Ane is my friend.","spanish":"Ane es mi amiga."}},
 {"id":"osaba","basque":"Osaba","english":"Uncle","spanish":"Tío","cefr":"A1","topic":"family","pronunciation":"oh-SAH-bah","notes":"Osaba is uncle, and izeba is aunt. Osaba-izebak is uncles and aunts.","notesEs":"Osaba es tío e izeba es tía. Osaba-izebak es tíos y tías.","example":{"basque":"Osaba adeitsua da.","english":"The uncle is polite.","spanish":"El tío es amable."}},
@@ -8283,9 +8283,9 @@ var LESSONS=[
     emoji:"\uD83D\uDC6A",
     blurb:"The people closest to you.",
     intro:"The household. Mother, father, grandmother, grandfather, a brother, a sister, a son, a daughter, and a child. One of the words depends on whose sister she is. Ahizpa is a woman's sister. A man's sister is arreba, which comes later.",
-    grammar:{title:"The article on the end",body:"Basque has no separate word for the. It adds -a to the end of the noun, so seme is son, and semea is the son. In a sentence like hura haurra da, she is a child, Basque keeps the -a where English says a. Ama and aita already end in -a, so they look the same either way. Amona is ama plus ona, good, and aitona is aita plus ona, literally good mother and good father."},
+    grammar:{title:"The article on the end",body:"Basque has no separate word for the. It adds -a to the end of the noun, so seme is son, and semea is the son. In a sentence like hura haurra da, she is a child, Basque keeps the -a where English says a. Ama and aita already end in -a, so they look the same either way. Amona is ama plus ona, good, and aitona is aita plus ona, literally good mother and good father. The final a of ama and aita drops before ona."},
     wordIds:["ama","aita","anaia","ahizpa","semea","alaba","amona","aitona","familia","haurra"],
-    tip:[["note","Basque has no separate word for the. It adds -a to the end of the noun."],["pair",["seme","son"],["semea","the son"]],["note","In a sentence like hura haurra da, she is a child, Basque keeps the -a where English says a."],["note","Ama and aita already end in -a, so they look the same either way."],["build",[["ama","mother"],["ona","good"]],"amona","grandmother"],["build",[["aita","father"],["ona","good"]],"aitona","grandfather"]],
+    tip:[["note","Basque has no separate word for the. It adds -a to the end of the noun."],["pair",["seme","son"],["semea","the son"]],["note","In a sentence like hura haurra da, she is a child, Basque keeps the -a where English says a."],["note","Ama and aita already end in -a, so they look the same either way."],["build",[["ama","mother"],["ona","good"]],"amona","grandmother"],["build",[["aita","father"],["ona","good"]],"aitona","grandfather"],["note","The final a of ama and aita drops before ona."]],
   },
   {
     id:"l89_plural",
@@ -8511,9 +8511,9 @@ var LESSONS=[
     emoji:"\uD83D\uDCC5",
     blurb:"January through December.",
     intro:"The twelve months. Five names come from Latin, martxoa, apirila, maiatza, abuztua, and abendua. The rest are Basque, and several name the season's work or weather, like uztaila, July, from uzta, the harvest.",
-    grammar:{title:"Hil, and saying in a month",body:"Hil means month, and it closes four of the names, urtarrila, otsaila, uztaila, and iraila. Urtarrila is urte, year, plus hil. Otsaila is otso, wolf, plus hil. Uztaila is uzta, harvest, plus hil. Iraila is ira, fern, plus hil. These are the usual explanations. To say in a month, the name ends in -an or -ean, so martxoan is in March, and urtarrilean is in January."},
+    grammar:{title:"Hil, and saying in a month",body:"Hil means month, and it closes four of the names, urtarrila, otsaila, uztaila, and iraila. Urtarrila is urte, year, plus hil. Otsaila is otso, wolf, plus hil. Uztaila is uzta, harvest, plus hil. Iraila is ira, fern, plus hil. In each name hil loses its h, and otso becomes otsa-. Urtarrila changes more, and its history is less certain. These are the usual explanations. To say in a month, the name ends in -an or -ean, so martxoan is in March, and urtarrilean is in January."},
     wordIds:["urtarrila","otsaila","martxoa","apirila","maiatza","ekaina","uztaila","abuztua","iraila","urria","azaroa","abendua"],
-    tip:[["note","Hil means month, and it closes four of the names, urtarrila, otsaila, uztaila, and iraila."],["build",[["urte","year"],["hil","month"]],"urtarrila","January"],["build",[["otso","wolf"],["hil","month"]],"otsaila","February"],["build",[["uzta","harvest"],["hil","month"]],"uztaila","July"],["build",[["ira","fern"],["hil","month"]],"iraila","September"],["note","These are the usual explanations."],["note","To say in a month, the name ends in -an or -ean."],["pair",["martxoan","in March"],["urtarrilean","in January"]]],
+    tip:[["note","Hil means month, and it closes four of the names, urtarrila, otsaila, uztaila, and iraila."],["build",[["urte","year"],["hil","month"]],"urtarrila","January"],["build",[["otso","wolf"],["hil","month"]],"otsaila","February"],["build",[["uzta","harvest"],["hil","month"]],"uztaila","July"],["build",[["ira","fern"],["hil","month"]],"iraila","September"],["note","In each name hil loses its h, and otso becomes otsa-. Urtarrila changes more, and its history is less certain."],["note","These are the usual explanations."],["note","To say in a month, the name ends in -an or -ean."],["pair",["martxoan","in March"],["urtarrilean","in January"]]],
   },
   {
     id:"l13_jobs",
@@ -8692,9 +8692,9 @@ var LESSONS=[
     emoji:"\uD83D\uDC11",
     blurb:"Forest, earth, sheep, cows, and the weather.",
     intro:"Forest, earth, sheep, and cow. Weather, and the word for sunny. Then three measures of time, the second, the month, and the year.",
-    grammar:{title:"Words you can take apart",body:"Eguraldia, weather, is egun, day, plus aldi, a period, and the n of egun turns to r. Hilabetea, month, is hil, moon or month, plus bete, full, literally a full moon cycle. Eguzkitsua, sunny, is eguzki, sun, plus -tsu, full of. Urtebete, one full year, uses the same bete. Basoa is forest, and basa- means wild, as in Basajaun, lord of the forest, a figure of Basque mythology."},
+    grammar:{title:"Words you can take apart",body:"Eguraldia, weather, is egun, day, plus aldi, a period, and the n of egun turns to r. Hilabetea, month, is hil, moon or month, plus bete, full, with hil becoming hila-, literally a full moon cycle. Eguzkitsua, sunny, is eguzki, sun, plus -tsu, full of. Urtebete, one full year, uses the same bete. Basoa is forest, and basa- means wild, as in Basajaun, lord of the forest, a figure of Basque mythology."},
     wordIds:["basoa","lurra","ardia","behia","eguraldi","eguzkitsua","hilabetea","urtea","segundoa"],
-    tip:[["build",[["egun","day"],["aldi","a period"]],"eguraldia","weather"],["note","The n of egun turns to r."],["build",[["hil","moon or month"],["bete","full"]],"hilabetea","month"],["note","Literally a full moon cycle. Urtebete, one full year, uses the same bete."],["build",[["eguzki","sun"],["-tsu","full of"]],"eguzkitsua","sunny"],["note","Basoa is forest, and basa- means wild, as in Basajaun, lord of the forest, a figure of Basque mythology."]],
+    tip:[["build",[["egun","day"],["aldi","a period"]],"eguraldia","weather"],["note","The n of egun turns to r."],["build",[["hil","moon or month"],["bete","full"]],"hilabetea","month"],["note","Hil becomes hila- before bete. Literally a full moon cycle. Urtebete, one full year, uses the same bete."],["build",[["eguzki","sun"],["-tsu","full of"]],"eguzkitsua","sunny"],["note","Basoa is forest, and basa- means wild, as in Basajaun, lord of the forest, a figure of Basque mythology."]],
   },
   {
     id:"l31_feast",
@@ -8847,9 +8847,9 @@ var LESSONS=[
     emoji:"🍰",
     blurb:"Cake, ice cream, chestnuts, and the afternoon snack.",
     intro:"The Basque afternoon has its own meal, the askaria, between lunch and dinner. It completes the series gosaria, bazkaria, askaria, and afaria. The rest is the sweet end of a menu, with cake, a bun, ice cream, cream, chestnut, walnut, juice, and a drink.",
-    grammar:{title:"Sweet, and three words to take apart",body:"Goxoa is the warm, everyday form of gozoa, the standard word. Both mean sweet and delicious, so they praise a cake and a stew alike. The x in goxoa is a sh sound. Izozkia, ice cream, is izotz, ice, plus -ki, the ending that makes a foodstuff. Esnegaina, cream, is esne, milk, plus gaina, top, so it is the top of the milk. Edaria, drink, is edan plus -ari, with edan shortened to ed-. Janaria is jan plus the same -ari."},
+    grammar:{title:"Sweet, and three words to take apart",body:"Goxoa is the warm, everyday form of gozoa, the standard word. Both mean sweet and delicious, so they praise a cake and a stew alike. The x in goxoa is a sh sound. Izozkia, ice cream, is izotz, ice, plus -ki, the ending that makes a foodstuff, and the tz of izotz softens to z. Esnegaina, cream, is esne, milk, plus gaina, top, so it is the top of the milk. Edaria, drink, is edan plus -ari, with edan shortened to ed-. Janaria is jan plus the same -ari."},
     wordIds:["goxoa","gozoa","opila","pastela","izozkia","esnegaina","gaztaina","intxaurra","askaria","zukua","edaria"],
-    tip:[["pair",["goxoa","the warm, everyday form"],["gozoa","the standard word"]],["note","Both mean sweet and delicious, so they praise a cake and a stew alike. The x in goxoa is a sh sound."],["build",[["izotz","ice"],["-ki","makes a foodstuff"]],"izozkia","ice cream"],["build",[["esne","milk"],["gaina","top"]],"esnegaina","cream"],["note","Literally the top of the milk."],["build",[["edan","to drink"],["-ari",""]],"edaria","drink"],["note","Edan shortens to ed- here. Janaria is jan plus the same -ari."]],
+    tip:[["pair",["goxoa","the warm, everyday form"],["gozoa","the standard word"]],["note","Both mean sweet and delicious, so they praise a cake and a stew alike. The x in goxoa is a sh sound."],["build",[["izotz","ice"],["-ki","makes a foodstuff"]],"izozkia","ice cream"],["note","The tz of izotz softens to z before -ki."],["build",[["esne","milk"],["gaina","top"]],"esnegaina","cream"],["note","Literally the top of the milk."],["build",[["edan","to drink"],["-ari",""]],"edaria","drink"],["note","Edan shortens to ed- here. Janaria is jan plus the same -ari."]],
   },
   {
     id:"l41_pantry",
@@ -9015,9 +9015,9 @@ var LESSONS=[
     emoji:"\uD83E\uDECF",
     blurb:"Donkeys, deer, ducks, and other farm and forest animals.",
     intro:"The animals of the countryside and the farmyard. Cat, wolf, goat, rabbit, donkey, deer, squirrel, rat, pigeon, duck, goose, and rooster.",
-    grammar:{title:"The red cat",body:"Otsoa, wolf, is in otsaila, February, usually explained as the wolf month. Aker is the billy goat, and akelarre, a witches' gathering, is aker plus larre, meadow. Katagorria, squirrel, is katu, cat, plus gorri, red, literally a red cat. Katu becomes kata- at the start of a compound, as in katakume. Oilarra, rooster, shares its root with oiloa, hen, and oilaskoa, chicken. Ahatea, duck, and antzara, goose, both came from Latin, anatem and anser. Arratoia, rat, is a loan with a vowel added in front, because old Basque avoided words beginning with r. That is also why Rome is Erroma. Usoa is one word for both pigeon and dove."},
+    grammar:{title:"The red cat",body:"Otsoa, wolf, is in otsaila, February, usually explained as the wolf month. Aker is the billy goat, and akelarre, a witches' gathering, is aker plus larre, meadow, and the r of aker drops. Katagorria, squirrel, is katu, cat, plus gorri, red, literally a red cat. Katu becomes kata- at the start of a compound, as in katakume. Oilarra, rooster, shares its root with oiloa, hen, and oilaskoa, chicken. Ahatea, duck, and antzara, goose, both came from Latin, anatem and anser. Arratoia, rat, is a loan with a vowel added in front, because old Basque avoided words beginning with r. That is also why Rome is Erroma. Usoa is one word for both pigeon and dove."},
     wordIds:["katua","otsoa","ahuntza","untxia","astoa","oreina","katagorria","arratoia","usoa","ahatea","antzara","oilarra"],
-    tip:[["pair",["otsoa","wolf"],["otsaila","February, usually explained as the wolf month"]],["build",[["aker","billy goat"],["larre","meadow"]],"akelarre","a witches' gathering"],["build",[["katu","cat"],["gorri","red"]],"katagorria","squirrel"],["note","Literally a red cat. Katu becomes kata- at the start of a compound, as in katakume."],["note","Oilarra, rooster, shares its root with oiloa, hen, and oilaskoa, chicken."],["pair",["ahatea","duck, from Latin anatem"],["antzara","goose, from Latin anser"]],["note","Arratoia, rat, is a loan with a vowel added in front, because old Basque avoided words beginning with r. That is also why Rome is Erroma."],["note","Usoa is one word for both pigeon and dove."]],
+    tip:[["pair",["otsoa","wolf"],["otsaila","February, usually explained as the wolf month"]],["build",[["aker","billy goat"],["larre","meadow"]],"akelarre","a witches' gathering"],["note","The r of aker drops in akelarre."],["build",[["katu","cat"],["gorri","red"]],"katagorria","squirrel"],["note","Literally a red cat. Katu becomes kata- at the start of a compound, as in katakume."],["note","Oilarra, rooster, shares its root with oiloa, hen, and oilaskoa, chicken."],["pair",["ahatea","duck, from Latin anatem"],["antzara","goose, from Latin anser"]],["note","Arratoia, rat, is a loan with a vowel added in front, because old Basque avoided words beginning with r. That is also why Rome is Erroma."],["note","Usoa is one word for both pigeon and dove."]],
   },
   {
     id:"l53_sea",
@@ -9108,7 +9108,7 @@ var LESSONS=[
     intro:"Festival, cider house, and pintxo-pote. Theater, painting, and literature. And the sports center.",
     grammar:{title:"Tegi, the place for a thing",body:"Sagardotegia, cider house, is sagardo, cider, plus -tegi, place, the same ending as in lantegia and liburutegia. The houses open from January to April, and the cider comes straight from the barrel when someone calls Txotx. Kiroldegia, sports center, is kirol, sport, plus the same ending, written -degi after the l. Pintxo-pote is going from bar to bar with a pintxo and a drink at each, common on Thursday and Friday evenings."},
     wordIds:["festa","sagardotegia","pintxo_pote","antzerkia","margolana","kiroldegi","literatura"],
-    tip:[["build",[["sagardo","cider"],["-tegi","place"]],"sagardotegia","cider house"],["note","The same ending as in lantegia and liburutegia."],["note","The houses open from January to April, and the cider comes straight from the barrel when someone calls Txotx."],["build",[["kirol","sport"],["-tegi",""]],"kiroldegia","sports center"],["note","Here the ending is written -degi, after the l."],["note","Pintxo-pote is going from bar to bar with a pintxo and a drink at each, common on Thursday and Friday evenings."]],
+    tip:[["build",[["sagardo","cider"],["-tegi","place"]],"sagardotegia","cider house"],["note","The same ending as in lantegia and liburutegia."],["note","The houses open from January to April, and the cider comes straight from the barrel when someone calls Txotx."],["build",[["kirol","sport"],["-tegi",""]],"kiroldegia","sports center"],["note","In kiroldegia the ending is written -degi, after the l."],["note","Pintxo-pote is going from bar to bar with a pintxo and a drink at each, common on Thursday and Friday evenings."]],
   },
   {
     id:"l60_colors3",
@@ -9652,9 +9652,9 @@ var LESSONS=[
     emoji:"\uD83E\uDD1D",
     blurb:"Welcomes, toasts, apologies, and the word that ends them.",
     intro:"You have had kaixo, agur, and barkatu since the first lesson. These are the words for more formal moments, a warm welcome, a greeting sent to someone, a formal apology, a wish of good luck, and a toast.",
-    grammar:{title:"\"On\", the good that ends a wish",body:"\"On\" means good, and it ends a wish, as in egun on, good day, and zorte on, good luck. Gabon is from gau, night, and \"on\". Ongi etorri, welcome, is ongi, well, plus etorri, to come. Osasuna means health, and said over a raised glass it is the toast. Topa! is the other common one. Agur is the word you say, and agurra is the noun, a greeting or a farewell. Barkamen eske is more formal and serious than barkatu. It is barkamen, forgiveness, plus eske, asking for, as in laguntza eske nator, I come asking for help."},
+    grammar:{title:"\"On\", the good that ends a wish",body:"\"On\" means good, and it ends a wish, as in egun on, good day, and zorte on, good luck. Gabon is from gau, night, and \"on\", and the u of gau becomes b. Ongi etorri, welcome, is ongi, well, plus etorri, to come. Osasuna means health, and said over a raised glass it is the toast. Topa! is the other common one. Agur is the word you say, and agurra is the noun, a greeting or a farewell. Barkamen eske is more formal and serious than barkatu. It is barkamen, forgiveness, plus eske, asking for, as in laguntza eske nator, I come asking for help."},
     wordIds:["harrera_ona","agurra","adeitasuna","ongi_etorri","zorte_on","osasun","barkamen_eske"],
-    tip:[["note","\"On\" means good, and it ends a wish."],["pair",["egun on","good day"],["zorte on","good luck"]],["build",[["gau","night"],["on","good"]],"gabon","good evening, good night"],["build",[["ongi","well"],["etorri","to come"]],"ongi etorri","welcome"],["note","Osasuna means health, and said over a raised glass it is the toast. Topa! is the other common one."],["pair",["agur","the word you say"],["agurra","the noun, a greeting or a farewell"]],["note","Barkamen eske is more formal and serious than barkatu."],["build",[["barkamen","forgiveness"],["eske","asking for"]],"barkamen eske","asking forgiveness"],["say","Laguntza eske nator.","I come asking for help."]],
+    tip:[["note","\"On\" means good, and it ends a wish."],["pair",["egun on","good day"],["zorte on","good luck"]],["build",[["gau","night"],["on","good"]],"gabon","good evening, good night"],["note","The u of gau becomes b in gabon."],["build",[["ongi","well"],["etorri","to come"]],"ongi etorri","welcome"],["note","Osasuna means health, and said over a raised glass it is the toast. Topa! is the other common one."],["pair",["agur","the word you say"],["agurra","the noun, a greeting or a farewell"]],["note","Barkamen eske is more formal and serious than barkatu."],["build",[["barkamen","forgiveness"],["eske","asking for"]],"barkamen eske","asking forgiveness"],["say","Laguntza eske nator.","I come asking for help."]],
   },
   {
     id:"l72_pairs",
@@ -9774,12 +9774,12 @@ var LESSON_ES={
  "tip":[["pair",["lau","suena como la primera sílaba de laurel"],["sei","suena como seis sin la s final"]],["note","La z de zazpi y zortzi suena parecida a una s, no como la z del español, y la h de hiru y hamar es muda."],["say","etxe bat","una casa","Bat es uno y también un o una."],["note","Bat va detrás de su sustantivo. Los demás números van delante y el sustantivo no lleva terminación de plural, como en bi etxe, dos casas."],["note","A partir de hogei, veinte, el euskera cuenta de veinte en veinte. Hogeita hamar, veinte y diez, es 30."]]
 },
 "l3_family":{
- "h":"0c25ef80",
+ "h":"c0072e92",
  "title":"La familia",
  "blurb":"Las personas más cercanas a ti.",
  "intro":"La gente de casa. Madre, padre, abuela, abuelo, un hermano, una hermana, un hijo, una hija y un niño. Una de las palabras cambia según de quién sea la hermana. Ahizpa es la hermana de una mujer. La hermana de un hombre es arreba, que llega más adelante.",
  "gtitle":"El artículo al final",
- "tip":[["note","El euskera no tiene una palabra aparte para el o la. Añade -a al final del sustantivo."],["pair",["seme","hijo"],["semea","el hijo"]],["note","En una frase como hura haurra da, \"Es una niña\", el euskera mantiene la -a donde el español dice un o una."],["note","Ama y aita ya terminan en -a, así que quedan igual de las dos maneras."],["build",[["ama","madre"],["ona","buena"]],"amona","abuela"],["build",[["aita","padre"],["ona","bueno"]],"aitona","abuelo"]]
+ "tip":[["note","El euskera no tiene una palabra aparte para el o la. Añade -a al final del sustantivo."],["pair",["seme","hijo"],["semea","el hijo"]],["note","En una frase como hura haurra da, \"Es una niña\", el euskera mantiene la -a donde el español dice un o una."],["note","Ama y aita ya terminan en -a, así que quedan igual de las dos maneras."],["build",[["ama","madre"],["ona","buena"]],"amona","abuela"],["build",[["aita","padre"],["ona","bueno"]],"aitona","abuelo"],["note","La a final de ama y aita cae delante de ona."]]
 },
 "l89_plural":{
  "h":"e8b9c38c",
@@ -9926,12 +9926,12 @@ var LESSON_ES={
  "tip":[["say","etxe handia","la casa grande","La palabra que describe va detrás del sustantivo, igual que el color."],["build",[["handi","grande"],["-ago","más"]],"handiago","más grande"],["note","Para comparar, añade -ago. Gehiago, más, se forma igual, a partir de gehi y -ago."],["warn","Ona es la excepción. Mejor es hobea, no onago. En cambio, el mejor se forma de manera regular y es onena, como handiena, el más grande."],["say","Zer berri?","¿Qué hay de nuevo?","Berria también significa noticia."]]
 },
 "l12_months":{
- "h":"fd31f57e",
+ "h":"68776526",
  "title":"Los meses del año",
  "blurb":"De enero a diciembre.",
  "intro":"Los doce meses. Cinco nombres vienen del latín, martxoa, apirila, maiatza, abuztua y abendua. Los demás son propios del euskera, y varios nombran las labores o el tiempo de la época, como uztaila, julio, de uzta, la cosecha.",
  "gtitle":"Hil y cómo decir en qué mes",
- "tip":[["note","Hil significa mes y cierra cuatro de los nombres, urtarrila, otsaila, uztaila e iraila."],["build",[["urte","año"],["hil","mes"]],"urtarrila","enero"],["build",[["otso","lobo"],["hil","mes"]],"otsaila","febrero"],["build",[["uzta","cosecha"],["hil","mes"]],"uztaila","julio"],["build",[["ira","helecho"],["hil","mes"]],"iraila","septiembre"],["note","Estas son las explicaciones habituales."],["note","Para decir en qué mes pasa algo, el nombre termina en -an o -ean."],["pair",["martxoan","en marzo"],["urtarrilean","en enero"]]]
+ "tip":[["note","Hil significa mes y cierra cuatro de los nombres, urtarrila, otsaila, uztaila e iraila."],["build",[["urte","año"],["hil","mes"]],"urtarrila","enero"],["build",[["otso","lobo"],["hil","mes"]],"otsaila","febrero"],["build",[["uzta","cosecha"],["hil","mes"]],"uztaila","julio"],["build",[["ira","helecho"],["hil","mes"]],"iraila","septiembre"],["note","En cada nombre hil pierde la h, y otso pasa a otsa-. Urtarrila cambia más, y su historia es menos segura."],["note","Estas son las explicaciones habituales."],["note","Para decir en qué mes pasa algo, el nombre termina en -an o -ean."],["pair",["martxoan","en marzo"],["urtarrilean","en enero"]]]
 },
 "l13_jobs":{
  "h":"5d84a8ac",
@@ -10046,12 +10046,12 @@ var LESSON_ES={
  "tip":[["note","Gorputza, cuerpo, viene probablemente del latín corpus, un préstamo de época romana."],["note","Algunas palabras de esta lección se forman con piezas sencillas."],["pair",["lepokoa","un collar, lo del cuello"],["hatz lodia","el pulgar, el dedo gordo"]],["note","Zapata es un préstamo romance y su -a final pertenece a la palabra, así que nunca lleva una segunda."],["say","Hortzetako mina dut.","Me duelen los dientes.","Hortzak es plural, así que la terminación es -etako."]]
 },
 "l30_outdoors":{
- "h":"f67eb2f6",
+ "h":"eed7880c",
  "title":"Bosques, campos y tiempo",
  "blurb":"Bosque, tierra, ovejas, vacas y el tiempo.",
  "intro":"Bosque, tierra, oveja y vaca. El tiempo que hace y la palabra para soleado. Después, tres medidas de tiempo, el segundo, el mes y el año.",
  "gtitle":"Palabras que se pueden desmontar",
- "tip":[["build",[["egun","día"],["aldi","un período"]],"eguraldia","el tiempo que hace"],["note","La n de egun se convierte en r."],["build",[["hil","luna o mes"],["bete","lleno"]],"hilabetea","mes"],["note","Literalmente un ciclo completo de la luna. Urtebete, un año entero, usa el mismo bete."],["build",[["eguzki","sol"],["-tsu","lleno de"]],"eguzkitsua","soleado"],["note","Basoa es bosque y basa- significa salvaje, como en Basajaun, el señor del bosque, una figura de la mitología vasca."]]
+ "tip":[["build",[["egun","día"],["aldi","un período"]],"eguraldia","el tiempo que hace"],["note","La n de egun se convierte en r."],["build",[["hil","luna o mes"],["bete","lleno"]],"hilabetea","mes"],["note","Hil pasa a hila- delante de bete. Literalmente un ciclo completo de la luna. Urtebete, un año entero, usa el mismo bete."],["build",[["eguzki","sol"],["-tsu","lleno de"]],"eguzkitsua","soleado"],["note","Basoa es bosque y basa- significa salvaje, como en Basajaun, el señor del bosque, una figura de la mitología vasca."]]
 },
 "l31_feast":{
  "h":"a626e82b",
@@ -10142,12 +10142,12 @@ var LESSON_ES={
  "tip":[["note","Un plato es lo principal y después aquello en lo que viene, con la terminación -an, que equivale a la preposición en."],["say","legatza saltsa berdean","merluza en salsa verde"],["say","antxoa olioan","anchoa en aceite"],["pair",["txuleta","el chuletón grueso hecho a la brasa"],["xerra","un filete o una loncha de carne"]],["build",[["hegal","aleta"],["luze","largo"]],"hegaluzea","bonito del norte"],["note","El atún de aleta larga."],["note","Seis de estas palabras terminan en una -a propia, txuleta, tortilla, oliba, saltsa, antxoa y xerra. Esa -a no es el artículo, así que se queda, como en tortilla bat y saltsa berdea."]]
 },
 "l40_sweet":{
- "h":"7f1045ff",
+ "h":"bff87bc5",
  "title":"Dulces y meriendas",
  "blurb":"Pastel, helado, castañas y la merienda.",
  "intro":"La tarde tiene su propia comida, askaria, la merienda, entre la comida del mediodía y la cena. Completa la serie gosaria, bazkaria, askaria y afaria. El resto es la parte dulce de un menú, con pastel, un bollo, helado, nata, castaña, nuez, zumo y una bebida.",
  "gtitle":"Dulce, y tres palabras para desmontar",
- "tip":[["pair",["goxoa","la forma cariñosa y de todos los días"],["gozoa","la palabra estándar"]],["note","Las dos significan dulce y rico, así que sirven para alabar tanto un pastel como un guiso. La x de goxoa suena como la sh de show."],["build",[["izotz","hielo"],["-ki","forma un alimento"]],"izozkia","helado"],["build",[["esne","leche"],["gaina","parte de arriba"]],"esnegaina","nata"],["note","Literalmente lo de encima de la leche."],["build",[["edan","beber"],["-ari",""]],"edaria","bebida"],["note","Aquí edan se acorta en ed-. Janaria es jan más el mismo -ari."]]
+ "tip":[["pair",["goxoa","la forma cariñosa y de todos los días"],["gozoa","la palabra estándar"]],["note","Las dos significan dulce y rico, así que sirven para alabar tanto un pastel como un guiso. La x de goxoa suena como la sh de show."],["build",[["izotz","hielo"],["-ki","forma un alimento"]],"izozkia","helado"],["note","La tz de izotz se suaviza en z delante de -ki."],["build",[["esne","leche"],["gaina","parte de arriba"]],"esnegaina","nata"],["note","Literalmente lo de encima de la leche."],["build",[["edan","beber"],["-ari",""]],"edaria","bebida"],["note","Aquí edan se acorta en ed-. Janaria es jan más el mismo -ari."]]
 },
 "l41_pantry":{
  "h":"7f32dee5",
@@ -10246,12 +10246,12 @@ var LESSON_ES={
  "tip":[["note","Toma un número y añade -garren, y después la -a."],["forms",[["bi","bigarrena"],["hiru","hirugarrena"],["lau","laugarrena"],["bost","bosgarrena"]]],["note","Bost pierde su t."],["warn","Primero es la excepción. Es lehena, no batgarrena."],["say","lehenengo aldiz","por primera vez","Lehenengo es otra palabra corriente para primero."],["note","A diferencia de una palabra que describe, el ordinal va delante de su sustantivo y le pasa la -a."],["pair",["bosgarren solairua","el quinto piso"],["hirugarren aldiz","por tercera vez"]]]
 },
 "l52_farm":{
- "h":"e398041a",
+ "h":"64e42656",
  "title":"Animales de granja y de bosque",
  "blurb":"Burros, ciervos, patos y otros animales de granja y de bosque.",
  "intro":"Los animales del campo y del corral. Gato, lobo, cabra, conejo, burro, ciervo, ardilla, rata, paloma, pato, ganso y gallo.",
  "gtitle":"El gato rojo",
- "tip":[["pair",["otsoa","lobo"],["otsaila","febrero, que se suele explicar como el mes del lobo"]],["build",[["aker","macho cabrío"],["larre","prado"]],"akelarre","aquelarre, reunión de brujas"],["build",[["katu","gato"],["gorri","rojo"]],"katagorria","ardilla"],["note","Literalmente un gato rojo. Katu pasa a ser kata- al principio de un compuesto, como en katakume."],["note","Oilarra, gallo, comparte raíz con oiloa, gallina, y oilaskoa, pollo."],["pair",["ahatea","pato, del latín anatem"],["antzara","ganso, del latín anser"]],["note","Arratoia, rata, es un préstamo con una vocal añadida delante, porque el euskera antiguo evitaba las palabras que empezaban por r. Por eso también Roma es Erroma."],["note","Usoa vale para todo tipo de palomas."]]
+ "tip":[["pair",["otsoa","lobo"],["otsaila","febrero, que se suele explicar como el mes del lobo"]],["build",[["aker","macho cabrío"],["larre","prado"]],"akelarre","aquelarre, reunión de brujas"],["note","La r de aker cae en akelarre."],["build",[["katu","gato"],["gorri","rojo"]],"katagorria","ardilla"],["note","Literalmente un gato rojo. Katu pasa a ser kata- al principio de un compuesto, como en katakume."],["note","Oilarra, gallo, comparte raíz con oiloa, gallina, y oilaskoa, pollo."],["pair",["ahatea","pato, del latín anatem"],["antzara","ganso, del latín anser"]],["note","Arratoia, rata, es un préstamo con una vocal añadida delante, porque el euskera antiguo evitaba las palabras que empezaban por r. Por eso también Roma es Erroma."],["note","Usoa vale para todo tipo de palomas."]]
 },
 "l53_sea":{
  "h":"c7159c92",
@@ -10302,12 +10302,12 @@ var LESSON_ES={
  "tip":[["note","La terminación -ari nombra a quien hace algo, como en sukaldaria."],["forms",[["dantza","dantzaria","un bailarín"],["pilota","pilotaria","un pelotari"]]],["note","A veces lleva una l delante."],["forms",[["abestu","abeslaria","de cantar sale el cantante"],["bertsoa","bertsolaria","quien improvisa versos cantados"]]],["note","Bailar es dantza egin, con el egin de lan egin."],["say","Musika tresna bat jotzen duzu?","¿Tocas algún instrumento musical?","Para tocar un instrumento se usa jo."]]
 },
 "l59_festival":{
- "h":"cfe59264",
+ "h":"934d80a5",
  "title":"Fiestas y la sidrería",
  "blurb":"Sidrerías, pintxo-pote, teatro y dónde encontrarlos.",
  "intro":"Fiesta, sidrería y pintxo-pote. Teatro, pintura y literatura. Y el polideportivo.",
  "gtitle":"Tegi, el lugar de algo",
- "tip":[["build",[["sagardo","sidra"],["-tegi","lugar"]],"sagardotegia","sidrería"],["note","La misma terminación que en lantegia y liburutegia."],["note","Las sidrerías abren de enero a abril, y la sidra sale directamente de la barrica cuando alguien grita Txotx."],["build",[["kirol","deporte"],["-tegi",""]],"kiroldegia","polideportivo"],["note","Aquí la terminación se escribe -degi, detrás de la l."],["note","Pintxo-pote es ir de bar en bar tomando un pintxo y una bebida en cada uno, algo habitual los jueves y viernes por la tarde."]]
+ "tip":[["build",[["sagardo","sidra"],["-tegi","lugar"]],"sagardotegia","sidrería"],["note","La misma terminación que en lantegia y liburutegia."],["note","Las sidrerías abren de enero a abril, y la sidra sale directamente de la barrica cuando alguien grita Txotx."],["build",[["kirol","deporte"],["-tegi",""]],"kiroldegia","polideportivo"],["note","En kiroldegia la terminación se escribe -degi, detrás de la l."],["note","Pintxo-pote es ir de bar en bar tomando un pintxo y una bebida en cada uno, algo habitual los jueves y viernes por la tarde."]]
 },
 "l60_colors3":{
  "h":"91cb48a5",
@@ -10638,12 +10638,12 @@ var LESSON_ES={
  "tip":[["build",[["ñabar","abigarrado o de muchos colores"],["-dura",""]],"ñabardura","un matiz o un tono de color"],["note","Ñabar es una forma de nabar, abigarrado, que es la grafía estándar del adjetivo. El sustantivo es siempre ñabardura, y se usa también para una diferencia sutil de significado."],["build",[["kolore","color"],["gabea","sin"]],"koloregabea","incoloro"],["note","El mismo gabe que en ezkongabea."],["build",[["distira","brillo"],["-tsu","lleno de"]],"distiratsua","brillante"],["note","Como en indartsua."],["say","kolorea galdu","desteñirse","Literalmente perder el color."],["note","El bizia de kolore biziak significa también vivo, que tiene vida, igual que en español."]]
 },
 "l71_courtesy":{
- "h":"07b75fb8",
+ "h":"1e5205d8",
  "title":"Cortesía y buenos deseos",
  "blurb":"Bienvenidas, brindis, disculpas y la palabra que los cierra.",
  "intro":"Conoces kaixo, agur y barkatu desde la primera lección. Estas son las palabras para momentos más formales, una buena acogida, un saludo que se envía a alguien, una disculpa formal, un deseo de buena suerte y un brindis.",
  "gtitle":"On, bueno, la palabra que cierra un deseo",
- "tip":[["note","On significa bueno y cierra un deseo."],["pair",["egun on","buenos días"],["zorte on","buena suerte"]],["build",[["gau","noche"],["on","bueno"]],"gabon","buenas noches"],["build",[["ongi","bien"],["etorri","venir"]],"ongi etorri","bienvenido"],["note","Osasuna significa salud, y dicho con la copa en alto es el brindis. Topa! es el otro brindis habitual."],["pair",["agur","la palabra que dices"],["agurra","el sustantivo, un saludo o una despedida"]],["note","Barkamen eske es más formal y más serio que barkatu."],["build",[["barkamen","perdón"],["eske","pidiendo"]],"barkamen eske","pidiendo perdón"],["say","Laguntza eske nator.","Vengo a pedir ayuda."]]
+ "tip":[["note","On significa bueno y cierra un deseo."],["pair",["egun on","buenos días"],["zorte on","buena suerte"]],["build",[["gau","noche"],["on","bueno"]],"gabon","buenas noches"],["note","La u de gau pasa a b en gabon."],["build",[["ongi","bien"],["etorri","venir"]],"ongi etorri","bienvenido"],["note","Osasuna significa salud, y dicho con la copa en alto es el brindis. Topa! es el otro brindis habitual."],["pair",["agur","la palabra que dices"],["agurra","el sustantivo, un saludo o una despedida"]],["note","Barkamen eske es más formal y más serio que barkatu."],["build",[["barkamen","perdón"],["eske","pidiendo"]],"barkamen eske","pidiendo perdón"],["say","Laguntza eske nator.","Vengo a pedir ayuda."]]
 },
 "l72_pairs":{
  "h":"811ddd50",
