@@ -3896,6 +3896,11 @@ function PairsScreen(props){
         var last=newMatched.length===pairCount;
         var elapsed=0;
         if(last){clearInterval(timerRef.current);elapsed=isTimed?sizeCfg.timedSecs-secsRef.current:secsRef.current;}
+        // In Match every card is face up, so there is nothing to settle: the
+        // pair turns green and the next tap counts at once. Waiting 0.4s here
+        // dropped a quick player's next tap, and the tap after it could
+        // count as a wrong move.
+        if(isMatch&&!last){setMatched(newMatched);setFlipped([]);setLocked(false);return;}
         setTimeout(function(){
           // Shuffle pressed while the cards were settling deals a new board.
           if(boardKey.current!==board)return;
@@ -3941,7 +3946,9 @@ function PairsScreen(props){
   // minutes start. "1 min 25 s" is the right way to write it out, and it is
   // what fmtT gives a sentence, but it is too wide for a box this size and
   // pushed the line under the title onto two lines.
-  var timeStr=mins>0?(LANG==="es"?mins+':'+ss:mins+'m '+ss+'s'):displaySecs+TX('s',' s');
+  // The header clock reads 1:05 past a minute in both languages. "1m 05s"
+  // was wide enough to push the title onto two lines on a 362pt phone.
+  var timeStr=mins>0?mins+':'+ss:displaySecs+TX('s',' s');
   var fmins=Math.floor(finalSecs/60);var fss=('0'+(finalSecs%60)).slice(-2);
   var finalTimeStr=fmins>0?(LANG==="es"?fmins+':'+fss:fmins+'m '+fss+'s'):finalSecs+TX('s',' s');
   var cols=isMatch?'repeat(2,1fr)':sizeCfg.pairs<=4?'repeat(2,1fr)':sizeCfg.pairs<=6?'repeat(3,1fr)':'repeat(4,1fr)';
@@ -3958,9 +3965,9 @@ function PairsScreen(props){
       <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,background:"linear-gradient(160deg,#0E7A40,#19A85A)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:14}}>
         {/* An arrow to go back to the games, a cross to quit a round partway. */}
         <button className="hit44" aria-label={(started&&!won&&!failed)?TX("Close","Cerrar"):TX("Back","Atrás")} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{(started&&!won&&!failed)?"✕":"←"}</button>
-        <div style={{flex:1}}>
-          <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>{TX("Memory Pairs","Parejas")}</p>
-          <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.75)",fontWeight:600}}>
+        <div style={{flex:1,minWidth:0}}>
+          <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{TX("Memory Pairs","Parejas")}</p>
+          <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.75)",fontWeight:600,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>
             {started&&moves>0?matched.length+"/"+pairCount+TX(" matched"," emparejadas"):topicShort(topic)+" · "+sizeCfg.label}
           </p>
         </div>
