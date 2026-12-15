@@ -2318,7 +2318,7 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
   />}
     {screen==="games"&&<GamesScreen onBack={function(){setScreen("home");}} onUpgrade={function(){openPaywall();}} onPairs={function(){setScreen("pairs");}} onTap={function(){setScreen("tap");}} onTxoko={function(){setScreen("txoko");}} onOrdutegi={function(){setScreen("ordutegi");}} onKoloreak={function(){setScreen("koloreak");}} onArbola={function(){setScreen("arbola");}} onKalkulua={function(){setScreen("kalkulua");}} isPro={isProOrTrial}/>}
     {screen==="kalkulua"&&<KalkulagailuaScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
-    {screen==="pairs"&&<PairsScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="pairs"&&<PairsScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} srsData={srsData} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
     {screen==="tap"&&<TapScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
     {screen==="txoko"&&<BasqueKitchenScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
     {screen==="ordutegi"&&<OrduegiScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
@@ -3586,7 +3586,8 @@ function PaywallScreen(props){
     {label:TX(proWords+" more words",proWords+" palabras más"),sub:TX("All of A2, B1, and B2, on top of the "+freeCount+" free A1 words","Todo A2, B1 y B2, además de las "+freeCount+" palabras gratuitas de A1")},
     {label:TX(proLessons+" more lessons",proLessons+" lecciones más"),sub:TX("The rest of the guided path, and every lesson added later","El resto del camino guiado y todas las lecciones que se añadan después")},
     {label:TX(proStories+" more stories",proStories+" historias más"),sub:TX("Longer Basque stories at A2, B1, and B2","Historias más largas en euskera en A2, B1 y B2")},
-    {label:TX("Memory Pairs and Tap the Word, unlocked","Parejas y Toca la palabra, desbloqueados"),sub:TX("Free plays them with A1 words. Pro plays all "+numFmt(vocabCount)+".","Gratis se juega con las palabras de A1. Con Pro, con las "+numFmt(vocabCount)+".")},
+    {label:TX("Memory Pairs","Parejas"),sub:TX("Match words face up, from memory, or against the clock, with boards dealt from Word Memory","Empareja palabras boca arriba, de memoria o contra el reloj, con tableros sacados de tu Memoria de palabras")},
+    {label:TX("Tap the Word, unlocked","Toca la palabra, desbloqueado"),sub:TX("Free plays it with A1 words. Pro plays all "+numFmt(vocabCount)+".","Gratis se juega con las palabras de A1. Con Pro, con las "+numFmt(vocabCount)+".")},
     {label:"Kalkulagailua",sub:TX("A math game for Basque numbers, from zero to a thousand","Un juego de cálculo con los números en euskera, del cero al mil")},
     {label:TX("Retry missed words","Repetir las palabras falladas"),sub:TX("Drill your weakest words until they stick","Practica las palabras que más te cuestan hasta que se te queden")},
     {label:TX("Cumulative mode","Modo acumulativo"),sub:TX("Mix lower levels into any session","Mezcla niveles anteriores en cualquier sesión")},
@@ -3698,7 +3699,22 @@ function PairsScreen(props){
   // included, a player who never forgot a card and took two seconds a move
   // won the Hard board about one time in eleven.
   var SIZES=[{key:'small',label:TX('Easy','Fácil'),pairs:4,timedSecs:60},{key:'medium',label:TX('Medium','Medio'),pairs:6,timedSecs:90},{key:'large',label:TX('Hard','Difícil'),pairs:8,timedSecs:120}];
-  var _t=useState('greetings');var topic=_t[0];var setTopic=_t[1];
+  // Review deals from Word Memory: the words most due come first. Due means
+  // the same as on home, a review date within the next 12 hours. The chip
+  // shows once at least four words have been seen, and Pairs opens on it when
+  // at least four are due. A game answer still leaves Word Memory alone.
+  var srsData=props.srsData||{};
+  var reviewNow=Date.now()+SRS_SOON;
+  var reviewList=VOCABULARY.filter(function(w){
+    var d=srsData[w.id];
+    if(!d||!d.nextReview)return false;
+    if(!isPro&&!isFreeWord(w))return false;
+    return !sameBothWays(w);
+  }).sort(function(a,b){return new Date(srsData[a.id].nextReview)-new Date(srsData[b.id].nextReview);});
+  var reviewDue=reviewList.filter(function(w){return new Date(srsData[w.id].nextReview).getTime()<=reviewNow;}).length;
+  var reviewOK=reviewList.length>=4;
+  var _t=useState(function(){return reviewDue>=4?'review':'greetings';});var topic=_t[0];var setTopic=_t[1];
+  function topicName(t){return t==='review'?TX("Review","Repaso"):topicShort(t);}
   var _sz=useState('medium');var size=_sz[0];var setSize=_sz[1];
   var _mode=useState('match'); // Match first: it practices meaning, Classic practices position.
   var mode=_mode[0];var setMode=_mode[1];
@@ -3767,7 +3783,7 @@ function PairsScreen(props){
   // Math.min, so an oversized choice never broke anything, it just quietly dealt
   // fewer pairs than the button promised: a free player picking Hard in city got
   // four pairs, because city has four A1 words and free play is A1 only.
-  var poolCount=VOCABULARY.filter(function(w){
+  var poolCount=topic==='review'?reviewList.length:VOCABULARY.filter(function(w){
     if(w.topic!==topic)return false;
     if(!isPro&&!isFreeWord(w))return false;
     if(sameBothWays(w))return false;
@@ -3810,13 +3826,22 @@ function PairsScreen(props){
       if(sameBothWays(w))return false;
       return true;
     });
-    if(pool.length<4){pool=VOCABULARY.filter(function(w){return w.topic===topic&&w.cefr==="A1"&&!sameBothWays(w);});}
+    if(topic!=='review'&&pool.length<4){pool=VOCABULARY.filter(function(w){return w.topic===topic&&w.cefr==="A1"&&!sameBothWays(w);});}
+    var order;
+    if(topic==='review'){
+      // Every due word is in the running, shuffled so Play again deals a
+      // different board. If fewer are due than the board holds, the rest
+      // come from the words due soonest after them.
+      pool=reviewList;
+      var due=reviewList.slice(0,reviewDue),later=reviewList.slice(reviewDue,reviewDue+sizeCfg.pairs*2);
+      order=shuffled(due).concat(shuffled(later)).concat(reviewList.slice(reviewDue+sizeCfg.pairs*2));
+    }
     var n=Math.min(sizeCfg.pairs,pool.length);
     // A board never holds two words whose meanings overlap. Gabon, "Good
     // evening / Good night", and Gau on, "Good evening", could be dealt
     // together, and picking the other Good evening counted as a miss. The
     // second pass only runs if a topic cannot fill the board without one.
-    var order=shuffled(pool);var chosen=[];
+    if(!order)order=shuffled(pool);var chosen=[];
     order.forEach(function(w){if(chosen.length<n&&noMeaningClash(chosen,w).length===chosen.length)chosen.push(w);});
     order.forEach(function(w){if(chosen.length<n&&chosen.indexOf(w)===-1)chosen.push(w);});
     var pc=chosen.length;
@@ -3835,6 +3860,7 @@ function PairsScreen(props){
   }
 
   var vocabVer=_VOCAB.length;
+  React.useEffect(function(){if(topic==='review'&&!reviewOK)setTopic('greetings');},[topic,reviewOK]);
   React.useEffect(function(){if(modeReady)buildGame();},[topic,effSize,mode,vocabVer,modeReady]);
 
   function startTimer(){
@@ -4025,7 +4051,7 @@ function PairsScreen(props){
         <div style={{flex:1,minWidth:0}}>
           <p style={{margin:0,fontSize:"clamp(15px, 4.4vw, 20px)",fontWeight:900,color:"#fff",letterSpacing:-0.5,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{TX("Memory Pairs","Parejas")}</p>
           <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.75)",fontWeight:600,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>
-            {started&&moves>0?matched.length+"/"+pairCount+TX(" matched"," emparejadas"):topicShort(topic)+" · "+sizeCfg.label}
+            {started&&moves>0?matched.length+"/"+pairCount+TX(" matched"," emparejadas"):topicName(topic)+" · "+sizeCfg.label}
           </p>
         </div>
         <div style={{display:"flex",gap:5,alignItems:"center"}}>
@@ -4057,12 +4083,12 @@ function PairsScreen(props){
           the whole board up by a third of a card under the player's finger. */}
       {(
         <div className="hscroll" ref={chipRowRef} aria-disabled={started} style={{display:"flex",gap:5,overflowX:"auto",padding:"8px 14px",WebkitOverflowScrolling:"touch",backgroundColor:"#fff",borderBottom:"1px solid #E8E8E8",opacity:started?0.4:1,pointerEvents:started?"none":"auto",transition:"opacity 0.2s"}}>
-          {TOPICS_LIST.map(function(t){
+          {(reviewOK?['review'].concat(TOPICS_LIST):TOPICS_LIST).map(function(t){
             var active=t===topic;var isFree=true;// depth-gate: games run on A1, all topics free
             return(
               <button key={t} disabled={started} data-active={active?"true":"false"} onClick={function(){if(started)return;if(!isFree){onUpgrade();return;}setTopic(t);}}
                 style={{flexShrink:0,fontSize:12,padding:"9px 13px",borderRadius:20,border:"1.5px solid "+(active?"#19A85A":"#E8E8E8"),backgroundColor:active?"#19A85A":"#fff",color:active?"#fff":isFree?"#555":"#CCC",cursor:"pointer",fontWeight:700,fontFamily:"inherit",transition:"all 0.15s"}}>
-                {!isFree?"🔒 ":""}{topicShort(t)}
+                {!isFree?"🔒 ":""}{topicName(t)}{t==='review'&&reviewDue>0&&<span aria-label={TX(reviewDue+" due",reviewDue+" pendientes")} style={{marginLeft:6,fontSize:11,fontWeight:900,padding:"1px 6px",borderRadius:10,backgroundColor:active?"rgba(255,255,255,0.25)":"#EDFAF3",color:active?"#fff":"#0E7A40"}}>{reviewDue}</span>}
               </button>
             );
           })}
@@ -4194,7 +4220,7 @@ function PairsScreen(props){
             <div style={{padding:"20px 24px 0",textAlign:"center"}}>
               <div style={{width:72,height:72,borderRadius:"50%",background:starred?"linear-gradient(135deg,#F97316,#FBBF24)":"linear-gradient(135deg,#0E7A40,#19A85A)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:34,boxShadow:starred?"0 8px 24px rgba(249,115,22,0.35)":"0 8px 24px rgba(25,168,90,0.3)"}}>{starred?"⭐":"🎉"}</div>
               <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{newBest==="both"?TX("Best on both counts!","¡Récord en las dos cosas!"):newBest==="moves"?TX("Fewest moves yet!","¡Tu menor número de jugadas!"):newBest==="time"?TX("Fastest yet!","¡Tu mejor tiempo!"):TX("All matched!","¡Todas emparejadas!")}</p>
-              <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93",fontWeight:600}}>{topicShort(topic)} · {sizeCfg.label}{isTimed?TX(" · ⏱️ Timed"," · ⏱️ Con tiempo"):isMatch?TX(" · Match"," · Relacionar"):""}</p>
+              <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93",fontWeight:600}}>{topicName(topic)} · {sizeCfg.label}{isTimed?TX(" · ⏱️ Timed"," · ⏱️ Con tiempo"):isMatch?TX(" · Match"," · Relacionar"):""}</p>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:10,marginBottom:16}}>
                 {[{v:moves,l:TX("Moves","Jugadas"),c:"#1A1A1A"},{v:finalTimeStr,l:isTimed?TX("Used","Usado"):TX("Time","Tiempo"),c:"#19A85A"},{v:pairCount,l:TX("Pairs","Parejas"),c:"#F97316"}].map(function(s){return(
                   <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 8px"}}>
@@ -4260,7 +4286,7 @@ function PairsScreen(props){
               </div>
               {(bestMoves>0||bestTime>0)&&(
                 <div style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 14px",display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}>
-                  <span style={{fontSize:12,color:"#8E8E93",fontWeight:600}}>{topicShort(topic)} · {sizeCfg.label}</span>
+                  <span style={{fontSize:12,color:"#8E8E93",fontWeight:600}}>{topicName(topic)} · {sizeCfg.label}</span>
                   <span style={{fontSize:12,color:"#19A85A",fontWeight:800,textAlign:"right"}}>{TX("Fewest "+bestMoves+" moves · fastest "+fmtT(bestTime),"Mínimo "+bestMoves+" jugadas · mejor tiempo "+fmtT(bestTime))}</span>
                 </div>
               )}
@@ -4277,9 +4303,10 @@ var GAME_TOTALS={txoko:31,ordutegi:23,arbola:10};
 function GamesScreen(props){
   var onBack=props.onBack,onPairs=props.onPairs,onTap=props.onTap,onTxoko=props.onTxoko,onOrdutegi=props.onOrdutegi,onKoloreak=props.onKoloreak,onArbola=props.onArbola,onKalkulua=props.onKalkulua,isPro=props.isPro,onUpgrade=props.onUpgrade;
   // pro:true locks a game behind the purchase. All six games that shipped
-  // before this flag existed stay free, deliberately: they were free from
-  // day one and taking them back would punish the people who already have
-  // them. New games can set it. Kalkulagailua (1.10) is the first that does.
+  // before this flag existed were kept free, since taking a game back
+  // punishes the people who already have it. Kalkulagailua (1.10) was the
+  // first Pro game. Memory Pairs moved to Pro in 1.14, Joe's call, when it
+  // gained boards dealt from Word Memory.
   var _pairsBest=useState(null);var pairsBest=_pairsBest[0];var setPairsBest=_pairsBest[1];
   var _tapBest=useState(null);var tapBest=_tapBest[0];var setTapBest=_tapBest[1];
   var _txokoBest=useState(null);var txokoBest=_txokoBest[0];var setTxokoBest=_txokoBest[1];
@@ -4349,7 +4376,7 @@ function GamesScreen(props){
     {id:"tap",emoji:"⚡",title:TX("Tap the Word","Toca la palabra"),desc:TX("Tap the right translation before the timer runs out. Speed increases every 3 rounds","Toca la traducción correcta antes de que se acabe el tiempo. La velocidad aumenta cada 3 rondas"),tag:TX("Speed","Velocidad"),color:"#F97316",dark:"#C2510E",fn:onTap,best:tapBest,stats:[TX("10 rounds","10 rondas"),TX("Gets faster","Cada vez más rápido"),TX("Combo points","Puntos por racha")],pro:false},
     {id:"ordutegi",emoji:"🕐",title:"Ordutegi",desc:TX("Plan your day in Basque, using numbers and times in real-life scenarios","Organiza tu día en euskera usando números y horas en situaciones reales"),tag:TX("Numbers","Números"),color:"#0369A1",dark:"#0C4A6E",fn:onOrdutegi,best:ordBest,bestLabel:TX("Completed","Completadas"),stats:[TX("23 scenarios","23 situaciones"),TX("Numbers & time","Números y horas"),"A1-B2"],pro:false},
     {id:"kalkulua",emoji:"🧮",title:"Kalkulagailua",desc:TX("Work out the sum, then pick the answer written as a Basque number, from zero to a thousand","Haz la operación y elige la respuesta escrita como número en euskera, del cero al mil"),tag:TX("Math","Cálculo"),color:"#4F46E5",dark:"#312E81",fn:onKalkulua,best:kalkBest,bestLabel:TX("Highest level","Nivel más alto"),stats:[TX("4 levels","4 niveles"),"+ − × ÷",TX("0 to 1,000","Del 0 al 1000")],pro:true},
-    {id:"pairs",emoji:"🃏",title:TX("Memory Pairs","Parejas"),desc:TX("Match Basque words to their English meanings, face up or from memory","Empareja las palabras en euskera con su significado en español, boca arriba o de memoria"),tag:TX("Memory","Memoria"),color:"#19A85A",dark:"#0E7A40",fn:onPairs,best:pairsBest,bestLabel:TX("Cleared","Completados"),stats:[TX("4-8 pairs","4-8 parejas"),TX("Three modes","Tres modos"),TX("All topics","Todos los temas")],pro:false},
+    {id:"pairs",emoji:"🃏",title:TX("Memory Pairs","Parejas"),desc:TX("Match Basque words to their English meanings, face up or from memory","Empareja las palabras en euskera con su significado en español, boca arriba o de memoria"),tag:TX("Memory","Memoria"),color:"#19A85A",dark:"#0E7A40",fn:onPairs,best:pairsBest,bestLabel:TX("Cleared","Completados"),stats:[TX("4-8 pairs","4-8 parejas"),TX("Three modes","Tres modos"),TX("Word Memory review","Repaso de Memoria")],pro:true},
   ];
 
   return(
@@ -4376,7 +4403,7 @@ function GamesScreen(props){
             {emoji:"⚡",label:TX("Tap","Toca"),id:"tap",sub:tapBest||""},
             {emoji:"🕐",label:"Ordutegi",id:"ordutegi",sub:ordBest||""},
             {emoji:"🧮",label:"Kalkulu",id:"kalkulua",sub:(!isPro?"PRO":kalkBest)||""},
-            {emoji:"🃏",label:TX("Pairs","Parejas"),id:"pairs",sub:pairsBest||""},
+            {emoji:"🃏",label:TX("Pairs","Parejas"),id:"pairs",sub:(!isPro?"PRO":pairsBest)||""},
           ].map(function(s){
             var g=games.find(function(x){return x.id===s.id;});
             var open=(!isPro&&g.pro)?onUpgrade:g.fn;
