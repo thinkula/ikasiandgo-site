@@ -86,8 +86,8 @@ function loadAllowlist() {
 // anywhere in the same note or paragraph is taken as the explanation.
 // "Usually explained as" marks an etymology the note does not vouch for letter
 // by letter (otso plus hil for otsaila), which is a different kind of claim.
-const EXPLAINS_EN = /\b(written|is spelled|becom\w+|shorten\w*|drop\w*|soften\w*|los(?:es?|ing)|combining form|the root|the stem|turns? into|chang\w+ to|contract\w*|run together|irregular|worn down|usually (?:explained|analyzed)|often (?:explained|analyzed))\b/i;
-const EXPLAINS_ES = /(se escribe|escrit[oa]|pasa a|se acorta|acortad[oa]|pierde|se suaviza|suaviz\w+|forma combinatoria|la raíz|se conviert\w+|cambia a|se contrae|contraíd[oa]|irregular|desgastad[oa]|suele (?:explicarse|analizarse)|se suele (?:explicar|analizar))/i;
+const EXPLAINS_EN = /\b(written|is spelled|becom\w+|shorten\w*|drop\w*|soften\w*|los(?:es?|ing)|combining form|the root|the stem|turns? (?:in)?to|merg\w+|chang\w+ to|contract\w*|run together|irregular|worn down|usually (?:explained|analyzed)|usual explanations?|often (?:explained|analyzed))\b/i;
+const EXPLAINS_ES = /(se escribe|escrit[oa]|pasa a\s|caen?\b|fundid[oa]|explicaciones habituales|se acorta|acortad[oa]|pierde|se suaviza|suaviz\w+|forma combinatoria|la raíz|se conviert\w+|se funden?|cambia a|se contrae|contraíd[oa]|irregular|desgastad[oa]|suele (?:explicarse|analizarse)|se suele (?:explicar|analizar))/i;
 
 const norm = (s) => String(s).toLowerCase().replace(/[^a-zñçüáéíóú]/g, "");
 const lastWord = (s) => { const m = String(s).trim().match(/([A-Za-zñÑçüáéíóúÁÉÍÓÚ-]+)[^A-Za-zñÑçüáéíóúÁÉÍÓÚ-]*$/); return m ? m[1] : ""; };
@@ -293,19 +293,31 @@ function tokenize(text) {
     joinsSeen += checkJoins(p.text, fallback, p.where, p.lang, joinFindings);
   }
   // The "build" rows of a lesson tip state a composition outright:
-  // ["build", [[piece, gloss], …], whole, gloss].
-  const buildRows = (tip, where) => {
-    for (const row of tip || []) {
-      if (row[0] !== "build") continue;
+  // ["build", [[piece, gloss], …], whole, gloss]. A tile has no room for a
+  // reason, so a note or warn row in the same tip counts as its explanation
+  // when it gives a reason and names the tile: the whole word, or the first
+  // three letters of one of its pieces ("Each verb drops its ending first,
+  // giving irakur-, entzu-, and idaz-" names entzun). A reason that names
+  // another tile does not count.
+  const buildRows = (tip, where, lang) => {
+    const rows = tip || [];
+    const explains = lang === "es" ? EXPLAINS_ES : EXPLAINS_EN;
+    const notes = rows.filter((r) => (r[0] === "note" || r[0] === "warn") && explains.test(String(r[1])))
+      .map((r) => norm(String(r[1])));
+    rows.forEach((row) => {
+      if (row[0] !== "build") return;
       joinsSeen++;
       const pieces = row[1].map((c) => c[0]);
-      if (addsUp(row[2], pieces)) continue;
+      if (addsUp(row[2], pieces)) return;
+      const names = [norm(row[2]).replace(/a$/, "")]
+        .concat(pieces.map((p) => norm(p)).filter((p) => p.length >= 3).map((p) => p.slice(0, 3)));
+      if (notes.some((n) => names.some((x) => x && n.includes(x)))) return;
       joinFindings.push({ where, whole: row[2], pieces, sentence: "build row: " + pieces.join(" + ") + " = " + row[2] });
-    }
+    });
   };
   for (const l of lessons) {
-    buildRows(l.tip, "lesson:" + l.id + ":build");
-    if (lessonsEs[l.id]) buildRows(lessonsEs[l.id].tip, "lesson:" + l.id + ":build:es");
+    buildRows(l.tip, "lesson:" + l.id + ":build", "en");
+    if (lessonsEs[l.id]) buildRows(lessonsEs[l.id].tip, "lesson:" + l.id + ":build:es", "es");
   }
   const keyOf = (f) => f.where + "=" + f.pieces.map((p) => p.toLowerCase()).join("+");
   const joinOpen = joinFindings.filter((f) => !allow.joins.has(keyOf(f)));
