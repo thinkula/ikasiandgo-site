@@ -24,12 +24,9 @@ word boletus
 word camion
 word castellum
 word catillus
-word cattus
 word cochlearium
 word cuniculus
 word ecclesia
-word hospitale
-word justitia
 word magister
 word Martius
 word mascotte
