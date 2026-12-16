@@ -15,6 +15,9 @@
  *      after, the right period word, and no two minutes read the same.
  *   4. The alternative reading is plain minutes after the hour.
  *   5. Every word passes Xuxen (hunspell).
+ *   6. The pieces the clock screen shows add up to the reading, each has
+ *      an English and a Spanish meaning, and the English and Spanish
+ *      renderings of sample times are right.
  *
  *   node tools/check-time.js        (or: npm run check-time)
  *
@@ -39,7 +42,7 @@ const to = src.indexOf("var KALK_OP_WORD=");
 if (from < 0 || to < 0 || to < from || src.slice(from, to).indexOf("function euTime(") < 0) {
   console.error("check-time: could not find euNumber and euTime in src/App.jsx"); process.exit(1);
 }
-const api = new Function(src.slice(from, to) + "\nreturn {euTime:euTime,euTimePeriod:euTimePeriod};")();
+const api = new Function(src.slice(from, to) + "\nreturn {euTime:euTime,euTimePeriod:euTimePeriod,euTimeGloss:euTimeGloss,euTimeMeaning:euTimeMeaning,EU_HOUR_BARE:EU_HOUR_BARE};")();
 const T = function (hhmm) { const p = hhmm.split(":"); return api.euTime(+p[0], +p[1]); };
 
 // 1. Academy examples. Readings with "eta laurden" use the form A203 calls the
@@ -97,6 +100,14 @@ academyAlt.forEach(function (c) {
   if (got !== c[1]) bad(c[0] + " alternative gives \"" + got + "\", A203 has \"" + c[1] + "\"");
 });
 
+// The clock's quarter-past note quotes the other accepted form, the plural
+// on laurden (A35 decision 2b, A203 14.3.2.3: ordu bat eta laurdenak, ordu
+// bi eta laurdenak, hiru eta laurdenak, sei eta laurdenak).
+[[1, "ordu bat eta laurdenak"], [2, "ordu bi eta laurdenak"], [3, "hiru eta laurdenak"], [6, "sei eta laurdenak"]].forEach(function (c) {
+  const got = api.EU_HOUR_BARE[c[0] % 12] + " eta laurdenak";
+  if (got !== c[1]) bad("quarter-past note gives \"" + got + "\", the academy has \"" + c[1] + "\"");
+});
+
 // 2. The time cards. Each example, without its verb, must be euTime's phrase.
 const vocab = JSON.parse(fs.readFileSync(VOCAB, "utf8"));
 const words = Array.isArray(vocab) ? vocab : (vocab.words || vocab.vocabulary || Object.values(vocab));
@@ -133,10 +144,52 @@ for (let h = 0; h < 24; h++) for (let m = 0; m < 60; m++) {
   if (!wantsAlt && r.alt !== null) bad(at + " has an alternative it should not: " + r.alt);
 }
 
+// 6. Pieces, meanings, and renderings.
+const kinds = { period: 1, hour: 1, hourBare: 1, and: 1, quarter: 1, half: 1, less: 1, min: 1 };
+for (let h = 0; h < 24; h++) for (let m = 0; m < 60; m++) {
+  const r = api.euTime(h, m);
+  const at = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+  if (r.parts.map(function (x) { return x.w; }).join(" ") !== r.text) bad(at + " pieces do not add up to \"" + r.text + "\"");
+  r.parts.forEach(function (x) {
+    if (!kinds[x.k]) bad(at + " piece \"" + x.w + "\" has kind " + x.k);
+    [false, true].forEach(function (es) {
+      const g = api.euTimeGloss(x, m === 0, es);
+      if (typeof g !== "string" || !g || /undefined/.test(g)) bad(at + " piece \"" + x.w + "\" has no " + (es ? "Spanish" : "English") + " meaning");
+    });
+  });
+  [false, true].forEach(function (es) {
+    const mean = api.euTimeMeaning(h, m, es);
+    if (typeof mean !== "string" || !mean || /undefined/.test(mean)) bad(at + " has no " + (es ? "Spanish" : "English") + " rendering");
+  });
+}
+const renderings = [
+  ["17:00", "five o'clock", "las cinco"], ["01:00", "one o'clock", "la una"], ["00:00", "twelve o'clock", "las doce"],
+  ["17:15", "quarter past five", "las cinco y cuarto"], ["17:30", "half past five", "las cinco y media"],
+  ["13:30", "half past one", "la una y media"], ["17:05", "five past five", "las cinco y cinco"],
+  ["17:07", "seven minutes past five", "las cinco y siete"], ["17:01", "one minute past five", "las cinco y un minuto"],
+  ["17:25", "twenty-five past five", "las cinco y veinticinco"], ["17:35", "twenty-five to six", "las seis menos veinticinco"],
+  ["03:40", "twenty to four", "las cuatro menos veinte"], ["12:45", "quarter to one", "la una menos cuarto"],
+  ["11:45", "quarter to twelve", "las doce menos cuarto"], ["23:59", "one minute to twelve", "las doce menos un minuto"],
+  ["05:31", "twenty-nine minutes to six", "las seis menos veintinueve"],
+];
+renderings.forEach(function (c) {
+  const p = c[0].split(":").map(Number);
+  const en = api.euTimeMeaning(p[0], p[1], false), es = api.euTimeMeaning(p[0], p[1], true);
+  if (en !== c[1]) bad(c[0] + " English gives \"" + en + "\", want \"" + c[1] + "\"");
+  if (es !== c[2]) bad(c[0] + " Spanish gives \"" + es + "\", want \"" + c[2] + "\"");
+});
+// Each hour piece means the hour it names, in both languages.
+[["17:40", 1, "six", "las seis"], ["13:00", 1, "one o'clock", "la una"], ["14:30", 1, "two", "dos"], ["21:50", 0, "of the night", "de la noche"]].forEach(function (c) {
+  const p = c[0].split(":").map(Number), part = api.euTime(p[0], p[1]).parts[c[1]];
+  const en = api.euTimeGloss(part, p[1] === 0, false), es = api.euTimeGloss(part, p[1] === 0, true);
+  if (en !== c[2] || es !== c[3]) bad(c[0] + " piece \"" + part.w + "\" means \"" + en + "\" / \"" + es + "\", want \"" + c[2] + "\" / \"" + c[3] + "\"");
+});
+
 // 5. Xuxen.
 const all = new Set();
 Object.keys(seen).forEach(function (t) { t.split(" ").forEach(function (x) { all.add(x); }); });
 for (let h = 0; h < 24; h++) for (let m = 1; m < 60; m++) { const a = api.euTime(h, m).alt; if (a) a.split(" ").forEach(function (x) { all.add(x); }); }
+all.add("laurdenak");
 if (!fs.existsSync(DICT + ".dic")) {
   bad("tools/.eu-dict/ is missing. Run npm run check-vocab once to download it.");
 } else {
@@ -147,4 +200,4 @@ if (!fs.existsSync(DICT + ".dic")) {
 
 if (failures) { console.error("check-time: " + failures + " problem(s)."); process.exit(1); }
 console.log("check-time: clean. " + count + " minutes, " + academy.length + " academy readings and " +
-  academyAlt.length + " alternatives match, " + cards.length + " cards agree, " + all.size + " distinct words accepted by Xuxen.");
+  academyAlt.length + " alternatives match, " + cards.length + " cards agree, " + renderings.length + " English and Spanish renderings right, " + all.size + " distinct words accepted by Xuxen.");

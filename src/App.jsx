@@ -3628,6 +3628,7 @@ function PaywallScreen(props){
     {label:TX("Memory Pairs","Parejas"),sub:TX("Match words face up, from memory, or against the clock, with boards dealt from Word Memory","Empareja palabras boca arriba, de memoria o contra el reloj, con tableros sacados de tu Memoria de palabras")},
     {label:TX("Tap the Word, unlocked","Toca la palabra, desbloqueado"),sub:TX("Free plays it with A1 words. Pro plays all "+numFmt(vocabCount)+".","Gratis se juega con las palabras de A1. Con Pro, con las "+numFmt(vocabCount)+".")},
     {label:"Kalkulagailua",sub:TX("A math game for Basque numbers, from zero to a thousand","Un juego de cálculo con los números en euskera, del cero al mil")},
+    {label:"Erlojua",sub:TX("A clock in Ordutegi that tells the time in Basque, word by word","Un reloj en Ordutegi que dice la hora en euskera, palabra por palabra")},
     {label:TX("Cumulative mode","Modo acumulativo"),sub:TX("Mix lower levels into any session","Mezcla niveles anteriores en cualquier sesión")},
     {label:TX("Word Memory at every level","Memoria de palabras en todos los niveles"),sub:TX("Spaced review for A2, B1, and B2 words too","Repaso espaciado también para las palabras de A2, B1 y B2")},
   ];
@@ -5939,6 +5940,105 @@ function BasqueKitchenScreen(props){
     </div>
   );
 }
+// Erlojua, the clock in Ordutegi (Pro). The time now in digits, on a face,
+// and in Basque from euTime, with what each piece means and the rule behind
+// it. The arrows step five minutes to look at other times; Now goes back.
+function ErlojuaScreen(props){
+  var onBack=props.onBack;
+  var _now=useState(function(){return new Date();});var now=_now[0];var setNow=_now[1];
+  var _pin=useState(null);var pin=_pin[0];var setPin=_pin[1];
+  useEffect(function(){
+    if(pin!==null)return undefined;
+    setNow(new Date());
+    var id=setInterval(function(){setNow(new Date());},1000);
+    return function(){clearInterval(id);};
+  },[pin]);
+  var live=pin===null;
+  var nowMins=now.getHours()*60+now.getMinutes();
+  var mins=live?nowMins:pin;
+  var h=Math.floor(mins/60),m=mins%60,s=live?now.getSeconds():0;
+  function step(d){
+    var base=live?nowMins:pin;
+    var next=d>0?Math.floor(base/5)*5+5:Math.ceil(base/5)*5-5;
+    haptic("light");setPin(((next%1440)+1440)%1440);
+  }
+  function cap(x){return x.charAt(0).toUpperCase()+x.slice(1);}
+  var es=LANG==="es";
+  var t=euTime(h,m);
+  var meaning=euTimeMeaning(h,m,es);
+  var digits=(h<10?"0":"")+h+":"+(m<10?"0":"")+m;
+  var bare=EU_HOUR_BARE[h%12];
+  var note;
+  if(m===0)note=TX("On the hour, say the hour alone. Only one o'clock is singular, ordu bata. Two o'clock keeps ordu, ordu biak, and from three on the number stands alone, as in hirurak.","En punto se dice solo la hora. Solo la una va en singular, ordu bata. Las dos llevan ordu, ordu biak, y desde las tres el número va solo, como en hirurak.");
+  else if(m===15)note=TX("Quarter past is eta laurden, and a quarter. The Basque Language Academy also accepts the plural on laurden, as in "+bare+" eta laurdenak.","Y cuarto es eta laurden, y un cuarto. La Academia de la Lengua Vasca también acepta el plural en laurden, como en "+bare+" eta laurdenak.");
+  else if(m===30)note=TX("For half past the hour has no article and erdi takes the plural, so it is "+t.phrase+".","En las horas y media la hora va sin artículo y erdi lleva el plural, así que se dice "+t.phrase+".");
+  else if(m===45)note=TX("Quarter to is laurden gutxi, literally a quarter less. "+cap(t.phrase)+" is "+meaning+".","Menos cuarto es laurden gutxi, literalmente un cuarto menos. "+cap(t.phrase)+" es "+meaning+".");
+  else if(m<30)note=TX("Minutes past the hour come after eta, which means and. "+cap(t.phrase)+" is "+meaning+".","Los minutos después de la hora van tras eta, que significa y. "+cap(t.phrase)+" es "+meaning+".");
+  else note=TX("After half past, Basque counts down to the next hour with gutxi, less. "+cap(t.phrase)+" is "+meaning+".","Después de la media, el euskera cuenta hacia la hora siguiente con gutxi, menos. "+cap(t.phrase)+" es "+meaning+".");
+  var hourA=((h%12)+m/60)*30,minA=(m+s/60)*6,secA=s*6;
+  function hand(a,len,tail){var r=a*Math.PI/180;return {x1:100-tail*Math.sin(r),y1:100+tail*Math.cos(r),x2:100+len*Math.sin(r),y2:100-len*Math.cos(r)};}
+  var stepBtn={background:"#fff",border:"1.5px solid #0369A1",color:"#0369A1",borderRadius:20,padding:"8px 14px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit",minWidth:84};
+  var label={margin:"0 0 8px",fontSize:11,fontWeight:900,color:"#8E8E93",letterSpacing:1.2};
+  return(
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
+      <div data-hdr="1" style={{background:"linear-gradient(160deg,#0C4A6E,#0369A1)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
+        <div style={{display:"flex",alignItems:"center",gap:10}}>
+          <button className="hit44" aria-label={TX("Back","Atrás")} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
+          <div style={{flex:1}}>
+            <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Erlojua</p>
+            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:600}}>{TX("The clock, in Basque","El reloj, en euskera")}</p>
+          </div>
+        </div>
+      </div>
+
+      <div style={{padding:14}}>
+        <div style={{backgroundColor:"#fff",borderRadius:22,padding:"18px 16px 16px",boxShadow:"0 2px 12px rgba(0,0,0,0.08)",textAlign:"center"}}>
+          <p style={Object.assign({},label,{margin:"0 0 6px"})}>{live?TX("NOW","AHORA"):TX("ANOTHER TIME","OTRA HORA")}</p>
+          <svg viewBox="0 0 200 200" width="190" height="190" role="img" aria-label={digits} style={{display:"block",margin:"0 auto"}}>
+            <circle cx="100" cy="100" r="94" fill="#fff" stroke="#0C4A6E" strokeWidth="4"/>
+            {Array.from({length:60}).map(function(_,i){var r=i*6*Math.PI/180,big=i%5===0,r1=big?80:85;
+              return <line key={i} x1={100+r1*Math.sin(r)} y1={100-r1*Math.cos(r)} x2={100+89*Math.sin(r)} y2={100-89*Math.cos(r)} stroke={big?"#3A3A3C":"#C7C7CC"} strokeWidth={big?2.5:1} strokeLinecap="round"/>;})}
+            {[12,1,2,3,4,5,6,7,8,9,10,11].map(function(n,i){var r=i*30*Math.PI/180;
+              return <text key={n} x={100+66*Math.sin(r)} y={100-66*Math.cos(r)} textAnchor="middle" dominantBaseline="central" fontSize="15" fontWeight="800" fill="#1C1C1E" fontFamily="Nunito,system-ui,sans-serif">{n}</text>;})}
+            <line {...hand(hourA,40,8)} stroke="#0C4A6E" strokeWidth="6" strokeLinecap="round"/>
+            <line {...hand(minA,56,10)} stroke="#0369A1" strokeWidth="4" strokeLinecap="round"/>
+            {live&&<line {...hand(secA,78,14)} stroke="#F59E0B" strokeWidth="1.5" strokeLinecap="round"/>}
+            <circle cx="100" cy="100" r="5" fill="#0C4A6E"/>
+          </svg>
+          <p style={{margin:"10px 0 0",fontSize:40,fontWeight:900,color:"#1C1C1E",letterSpacing:-1,fontVariantNumeric:"tabular-nums",lineHeight:1.1}}>{digits}</p>
+          <p style={{margin:"8px 0 0",fontSize:22,fontWeight:900,color:"#0C4A6E",letterSpacing:-0.3,lineHeight:1.25,minHeight:55,display:"flex",alignItems:"center",justifyContent:"center"}}>{cap(t.text)}</p>
+          <p style={{margin:"4px 0 0",fontSize:13,color:"#6B6B70",fontWeight:600}}>{cap(meaning)}</p>
+          <div style={{display:"flex",gap:8,justifyContent:"center",marginTop:16}}>
+            <button aria-label={TX("Five minutes earlier","Cinco minutos antes")} onClick={function(){step(-1);}} style={stepBtn}>−5 min</button>
+            <button disabled={live} onClick={function(){haptic("light");setPin(null);}} style={Object.assign({},stepBtn,{backgroundColor:live?"#fff":"#0369A1",color:live?"#0369A1":"#fff",opacity:live?0.4:1,cursor:live?"default":"pointer"})}>{TX("Now","Ahora")}</button>
+            <button aria-label={TX("Five minutes later","Cinco minutos después")} onClick={function(){step(1);}} style={stepBtn}>+5 min</button>
+          </div>
+        </div>
+
+        <div style={{backgroundColor:"#fff",borderRadius:22,padding:"16px",boxShadow:"0 2px 12px rgba(0,0,0,0.08)",marginTop:12}}>
+          <p style={label}>{TX("WORD BY WORD","PALABRA POR PALABRA")}</p>
+          <div style={{display:"flex",flexWrap:"wrap",gap:8}}>
+            {t.parts.map(function(p,i){return(
+              <div key={i} style={{backgroundColor:"#EFF6FF",borderRadius:12,padding:"7px 11px"}}>
+                <p style={{margin:0,fontSize:15,fontWeight:900,color:"#0369A1"}}>{p.w}</p>
+                <p style={{margin:"1px 0 0",fontSize:11,fontWeight:600,color:"#6B6B70"}}>{euTimeGloss(p,m===0,es)}</p>
+              </div>
+            );})}
+          </div>
+          <p style={{margin:"14px 0 0",fontSize:13,color:"#3A3A3C",fontWeight:600,lineHeight:1.45}}>{note}</p>
+          {t.alt&&(
+            <div style={{marginTop:14}}>
+              <p style={label}>{TX("ALSO SAID","TAMBIÉN SE DICE")}</p>
+              <p style={{margin:0,fontSize:15,fontWeight:800,color:"#0C4A6E"}}>{cap(t.alt)}</p>
+            </div>
+          )}
+          <p style={{margin:"14px 0 0",fontSize:12,color:"#8E8E93",fontWeight:500,lineHeight:1.45}}>{TX("Basque speech uses the 12-hour clock, with a word in front for the part of the day. Written times use 24 hours, like the digits above.","Al hablar, el euskera usa el reloj de 12 horas, con una palabra delante para la parte del día. Por escrito se usan las 24 horas, como en los números de arriba.")}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function OrduegiScreen(props){
   var VOCABULARY=_VOCAB;
   var onBack=props.onBack,isPro=props.isPro,onUpgrade=props.onUpgrade;
@@ -6116,6 +6216,7 @@ function OrduegiScreen(props){
   gameEs("ordutegi",SCENARIOS,"stages");
 
   var _scenario=useState(null);var scenario=_scenario[0];var setScenario=_scenario[1];
+  var _clockOpen=useState(false);var clockOpen=_clockOpen[0];var setClockOpen=_clockOpen[1];
   var _scenIdx=useState(0);var scenIdx=_scenIdx[0];var setScenIdx=_scenIdx[1];
   var _stage=useState(0);var stage=_stage[0];var setStage=_stage[1];
   var _opts=useState([]);var opts=_opts[0];var setOpts=_opts[1];
@@ -6454,6 +6555,13 @@ function OrduegiScreen(props){
   var timerColor=timerSecs<=2?"#EF4444":timerSecs<=4?"#F97316":COLOR;
 
 
+  // Erlojua is Pro. A free player sees the PRO badge and the paywall.
+  function openClock(){
+    if(!isPro){onUpgrade();return;}
+    setClockOpen(true);try{window.scrollTo(0,0);}catch(e){}
+  }
+  if(clockOpen&&!scenario)return <ErlojuaScreen onBack={function(){setClockOpen(false);try{window.scrollTo(0,0);}catch(e){}}}/>;
+
   // ── Menu screen ──
   if(!scenario){return(
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
@@ -6483,6 +6591,20 @@ function OrduegiScreen(props){
       </div>
 
       <div style={{padding:"14px"}}>
+        <button onClick={openClock}
+          style={{width:"100%",marginBottom:10,borderRadius:20,border:"none",cursor:"pointer",fontFamily:"inherit",textAlign:"left",padding:0,overflow:"hidden",boxShadow:"0 2px 12px rgba(0,0,0,0.08)",display:"block"}}>
+          <div style={{background:"linear-gradient(135deg,#0C4A6E,#0369A1)",padding:"15px 16px",position:"relative",overflow:"hidden"}}>
+            <div style={{position:"absolute",inset:0,opacity:0.04,backgroundImage:"radial-gradient(circle,#fff 1px,transparent 1px)",backgroundSize:"16px 16px"}}/>
+            <div style={{display:"flex",alignItems:"center",gap:12,position:"relative"}}>
+              <div style={{width:50,height:50,borderRadius:14,backgroundColor:"rgba(255,255,255,0.2)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:26,flexShrink:0}}>🕰️</div>
+              <div style={{flex:1}}>
+                <p style={{margin:0,fontSize:15,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>Erlojua</p>
+                <p style={{margin:"1px 0 0",fontSize:11,color:"rgba(255,255,255,0.7)",fontWeight:500,fontStyle:"italic"}}>{TX("The time right now in Basque, word by word","La hora de ahora en euskera, palabra por palabra")}</p>
+              </div>
+              {!isPro?<span style={{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"3px 9px",borderRadius:20,letterSpacing:0.4,flexShrink:0}}>PRO</span>:<span style={{fontSize:15,color:"#fff",fontWeight:700}}>{"›"}</span>}
+            </div>
+          </div>
+        </button>
         {SCENARIOS.map(function(s,i){
           var isDone=completed.indexOf(s.key)!==-1;
           var opensTime=isTimeScenario(s)&&(i===0||!isTimeScenario(SCENARIOS[i-1]));
@@ -6715,17 +6837,55 @@ function euTimePeriod(h24){
 // gutxi). Quarter past is "eta laurden", the form A203 calls most widespread.
 // alt is the other ordinary reading A203 gives: plain minutes after the hour
 // (hirurak eta berrogei for 03:40), or null on the hour.
+// parts lists the pieces in order, each {w: the Basque, k: its kind, n: the
+// number it stands for}, so the clock can say what every piece means.
 function euTime(h24,m){
-  var h=((h24%24)+24)%24;
-  var phrase,named=h,alt=null;
-  if(m===0){phrase=EU_HOUR_ABS[h%12];}
-  else if(m===15){phrase=EU_HOUR_ABS[h%12]+" eta laurden";}
-  else if(m===30){phrase=EU_HOUR_BARE[h%12]+" eta erdiak";}
-  else if(m<30){phrase=EU_HOUR_ABS[h%12]+" eta "+euNumber(m);}
-  else{named=(h+1)%24;phrase=EU_HOUR_ABS[named%12]+" "+(m===45?"laurden":euNumber(60-m))+" gutxi";}
+  var h=((h24%24)+24)%24,h12=h%12||12;
+  var named=h,alt=null,p;
+  if(m===0){p=[[EU_HOUR_ABS[h%12],"hour",h12]];}
+  else if(m===15){p=[[EU_HOUR_ABS[h%12],"hour",h12],["eta","and"],["laurden","quarter"]];}
+  else if(m===30){p=[[EU_HOUR_BARE[h%12],"hourBare",h12],["eta","and"],["erdiak","half"]];}
+  else if(m<30){p=[[EU_HOUR_ABS[h%12],"hour",h12],["eta","and"],[euNumber(m),"min",m]];}
+  else{named=(h+1)%24;p=[[EU_HOUR_ABS[named%12],"hour",named%12||12],m===45?["laurden","quarter"]:[euNumber(60-m),"min",60-m],["gutxi","less"]];}
   if(m===15||m===30||m>30)alt=euTimePeriod(h)+" "+EU_HOUR_ABS[h%12]+" eta "+euNumber(m);
   var period=euTimePeriod(named);
-  return {period:period,phrase:phrase,text:period+" "+phrase,alt:alt};
+  p.unshift([period,"period"]);
+  var phrase=p.slice(1).map(function(x){return x[0];}).join(" ");
+  return {period:period,phrase:phrase,text:period+" "+phrase,alt:alt,named:named%12||12,
+    parts:p.map(function(x){return {w:x[0],k:x[1],n:x[2]};})};
+}
+// What each piece means, in English or Spanish. The period words follow the
+// goizean, arratsaldean, and gaua cards (goizeko is of the morning).
+var EN_NUM=["","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty","twenty-one","twenty-two","twenty-three","twenty-four","twenty-five","twenty-six","twenty-seven","twenty-eight","twenty-nine"];
+var ES_NUM=["","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte","veintiuno","veintidós","veintitrés","veinticuatro","veinticinco","veintiséis","veintisiete","veintiocho","veintinueve"];
+var TIME_PERIOD_GLOSS={goizeko:["of the morning","de la mañana"],eguerdiko:["of midday","del mediodía"],arratsaldeko:["of the afternoon","de la tarde"],gaueko:["of the night","de la noche"]};
+function esHour(n){return n===1?"la una":"las "+ES_NUM[n];}
+function euTimeGloss(part,onHour,es){
+  var i=es?1:0;
+  if(part.k==="period")return TIME_PERIOD_GLOSS[part.w][i];
+  if(part.k==="hour")return es?esHour(part.n):EN_NUM[part.n]+(onHour?" o'clock":"");
+  if(part.k==="hourBare")return es?(part.n===1?"una":ES_NUM[part.n]):EN_NUM[part.n];
+  if(part.k==="min")return es?ES_NUM[part.n]:EN_NUM[part.n];
+  return {and:["and","y"],quarter:["a quarter","cuarto"],half:["half","media"],less:["less","menos"]}[part.k][i];
+}
+// The time as an English or Spanish speaker would say it, without the part
+// of the day: half past five, las seis menos veinte.
+function euTimeMeaning(h24,m,es){
+  var h12=(((h24%24)+24)%24)%12||12,n12=h12%12+1,k=60-m;
+  if(es){
+    if(m===0)return esHour(h12);
+    if(m===15)return esHour(h12)+" y cuarto";
+    if(m===30)return esHour(h12)+" y media";
+    if(m<30)return esHour(h12)+" y "+(m===1?"un minuto":ES_NUM[m]);
+    if(m===45)return esHour(n12)+" menos cuarto";
+    return esHour(n12)+" menos "+(k===1?"un minuto":ES_NUM[k]);
+  }
+  if(m===0)return EN_NUM[h12]+" o'clock";
+  if(m===15)return "quarter past "+EN_NUM[h12];
+  if(m===30)return "half past "+EN_NUM[h12];
+  if(m<30)return (m%5===0?EN_NUM[m]:m===1?"one minute":EN_NUM[m]+" minutes")+" past "+EN_NUM[h12];
+  if(m===45)return "quarter to "+EN_NUM[n12];
+  return (k%5===0?EN_NUM[k]:k===1?"one minute":EN_NUM[k]+" minutes")+" to "+EN_NUM[n12];
 }
 var KALK_OP_WORD={"+":"gehi","−":"ken","×":"bider","÷":"zati"};
 // Each level is a range of answers. No number in a sum is above the level's
