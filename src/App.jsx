@@ -2514,12 +2514,14 @@ function HomeScreen(props){
   var wotd=freeWords.length>0?freeWords[dayNum%freeWords.length]:null;
   // A Basque greeting above the path, taken from the cards the app teaches,
   // so a tap opens the card. The hours follow the card notes. Egun on is used
-  // until around noon, arratsalde on from around midday until dark, and gabon
-  // after dark. The cut points are 13:00 and 20:00. lastOpened is null only on
+  // until around noon, arratsalde on from around midday until dark, and gau on
+  // after dark. Gau on is the word Lesson 1 teaches and the one the Academy
+  // lists with no regional label. Gabon, the southern word, is on its card.
+  // The cut points are 13:00 and 20:00. lastOpened is null only on
   // the very first launch (last_opened has been saved since before 1.0), and
   // that launch gets ongi etorri, welcome.
   var hr=new Date().getHours();
-  var greetId=lastOpened===null?"ongi_etorri":(hr>=5&&hr<13?"egun_on":(hr>=13&&hr<20?"arratsalde_on":"gabon"));
+  var greetId=lastOpened===null?"ongi_etorri":(hr>=5&&hr<13?"egun_on":(hr>=13&&hr<20?"arratsalde_on":"gau_on"));
   var greet=null;for(var gi=0;gi<VOCABULARY.length;gi++){if(VOCABULARY[gi].id===greetId){greet=VOCABULARY[gi];break;}}
   var _ml=modal&&CL[modal]?CL[modal]:null;
   // Days of trial left, rounded up so the last day reads "1 day left", not 0.
@@ -2636,7 +2638,7 @@ function HomeScreen(props){
               (5.2:1). A red lauburu was tried here first, but with the icon
               and the header that made too many lauburus. */}
           <span style={{fontSize:16,fontWeight:900,color:"#C42418",letterSpacing:-0.3}}>{greet.basque}!</span>
-          <span style={{fontSize:12,fontWeight:600,color:"#8E8E93",marginLeft:7}}>{gl(greet)}</span>
+          <span style={{fontSize:12,fontWeight:600,color:"#8E8E93",marginLeft:7}}>{gl(greet).replace(/\s*\([^)]*\)\s*$/,"")}</span>
           {daysSinceOpened>=2&&<span style={{display:"block",fontSize:12,fontWeight:600,color:"#8E8E93"}}>{TX("Back after "+daysSinceOpened+" days!","¡De vuelta después de "+daysSinceOpened+" días!")}</span>}
         </button>
       </div>
@@ -8695,9 +8697,9 @@ var LESSONS=[
     emoji:"🌇",
     blurb:"Goodbyes that name the next time, the rest of the day's greetings, and two casual hellos.",
     intro:"You have egun on for the morning and gau on for the evening. Here are arratsalde on for the afternoon and gabon, which is what people say after dark in the south of the Basque Country. With them come ongi etorri, welcome, two goodbyes that say when you will meet again, a greeting for someone you have not seen in a long time, and two casual hellos, aupa and iepa.",
-    grammar:{title:"Until later, until tomorrow",body:"Gero arte and bihar arte are a time word plus arte, until, so they mean until later and until tomorrow. Through the day the greetings run egun on, arratsalde on, and gau on, or gabon in the south. Gabon is gau on run together into one word. Ongi etorri, welcome, is ongi, well, plus etorri, to come. Aspaldiko is for someone you have not seen in ages, almost always as Kaixo, aspaldiko! Aupa and iepa are casual hellos, and aupa is also a cheer."},
+    grammar:{title:"Until later, until tomorrow",body:"Gero arte and bihar arte are a time word plus arte, until, so they mean until later and until tomorrow. Through the day the greetings run egun on, arratsalde on, and gau on, or gabon in the south. Gabon joins gau and on into one word. The b comes from gab-, the form gau takes in much of the southwest. Ongi etorri, welcome, is ongi, well, plus etorri, to come. Aspaldiko is for someone you have not seen in ages, almost always as Kaixo, aspaldiko! Aupa and iepa are casual hellos, and aupa is also a cheer."},
     wordIds:["aspaldiko","aupa","iepa","gero_arte","bihar_arte","arratsalde_on","gabon","ongi_etorri"],
-    tip:[["build",[["gero","later"],["arte","until"]],"gero arte","see you later"],["build",[["bihar","tomorrow"],["arte","until"]],"bihar arte","see you tomorrow"],["note","Through the day the greetings run egun on, arratsalde on, and gau on, or gabon in the south."],["build",[["gau","night"],["on","good"]],"gabon","good evening, good night"],["note","Gabon is gau on run together into one word."],["build",[["ongi","well"],["etorri","to come"]],"ongi etorri","welcome"],["say","Kaixo, aspaldiko!","Hello, long time no see!","Aspaldiko is for someone you have not seen in ages."],["say","Aupa, zer moduz?","Hi, how are you?","Aupa is a casual hello between friends. It is also a cheer, as in Aupa neskak!, \"Come on, girls!\""],["say","Iepa, Maite!","Hey, Maite!","Iepa is another casual hi."]],
+    tip:[["build",[["gero","later"],["arte","until"]],"gero arte","see you later"],["build",[["bihar","tomorrow"],["arte","until"]],"bihar arte","see you tomorrow"],["note","Through the day the greetings run egun on, arratsalde on, and gau on, or gabon in the south."],["build",[["gau","night"],["on","good"]],"gabon","good evening, good night"],["note","Gabon joins gau and on into one word. The b comes from gab-, the form gau takes in much of the southwest."],["build",[["ongi","well"],["etorri","to come"]],"ongi etorri","welcome"],["say","Kaixo, aspaldiko!","Hello, long time no see!","Aspaldiko is for someone you have not seen in ages."],["say","Aupa, zer moduz?","Hi, how are you?","Aupa is a casual hello between friends. It is also a cheer, as in Aupa neskak!, \"Come on, girls!\""],["say","Iepa, Maite!","Hey, Maite!","Iepa is another casual hi."]],
   },
   {
     id:"l2_numbers",
@@ -10194,12 +10196,12 @@ var LESSON_ES={
  "tip":[["forms",[["hau","este, cerca de mí"],["hori","ese, cerca de ti"],["hura","aquel, lejos de los dos"]]],["note","Son los mismos tres pasos que hemen, hor y han, es decir, aquí, ahí y allí."],["say","etxe hau","esta casa","La palabra que señala va detrás de su sustantivo."],["say","lagun hauek","estos amigos","También lleva el plural, así que el sustantivo queda sin terminación."],["pair",["edo","el o de todos los días"],["ala","ofrece una elección real en una pregunta"]],["say","Kafea ala tea?","¿Café o té?","Ala espera que elijas uno."],["note","Eta significa y. Baina significa pero."]]
 },
 "l85_seeyou":{
- "h":"32cb6ccb",
+ "h":"1cd77c8b",
  "title":"Hasta luego",
  "blurb":"Despedidas que dicen cuándo os veréis, el resto de los saludos del día y dos saludos informales.",
  "intro":"Ya tienes egun on para la mañana y gau on para la noche. Ahora llegan arratsalde on para la tarde y gabon, que es lo que se dice de noche en el sur de Euskal Herria. Con ellos vienen ongi etorri, bienvenido, dos despedidas que dicen cuándo os volveréis a ver, un saludo para alguien a quien no ves desde hace mucho y dos saludos informales, aupa y iepa.",
  "gtitle":"Hasta luego, hasta mañana",
- "tip":[["build",[["gero","luego"],["arte","hasta"]],"gero arte","hasta luego"],["build",[["bihar","mañana"],["arte","hasta"]],"bihar arte","hasta mañana"],["note","A lo largo del día los saludos son egun on, arratsalde on y gau on, o gabon en el sur."],["build",[["gau","noche"],["on","bueno"]],"gabon","buenas noches"],["note","Gabon es gau on fundido en una sola palabra."],["build",[["ongi","bien"],["etorri","venir"]],"ongi etorri","bienvenido"],["say","Kaixo, aspaldiko!","¡Hola, cuánto tiempo!","Aspaldiko se dice a alguien a quien no ves desde hace siglos."],["say","Aupa, zer moduz?","Hola, ¿qué tal?","Aupa es un hola informal entre amigos. También sirve para animar, como en Aupa neskak!, \"¡Ánimo, chicas!\"."],["say","Iepa, Maite!","¡Hola, Maite!","Iepa es otro saludo informal."]]
+ "tip":[["build",[["gero","luego"],["arte","hasta"]],"gero arte","hasta luego"],["build",[["bihar","mañana"],["arte","hasta"]],"bihar arte","hasta mañana"],["note","A lo largo del día los saludos son egun on, arratsalde on y gau on, o gabon en el sur."],["build",[["gau","noche"],["on","bueno"]],"gabon","buenas noches"],["note","Gabon une gau y on en una sola palabra. La b viene de gab-, la forma que toma gau en buena parte del suroeste."],["build",[["ongi","bien"],["etorri","venir"]],"ongi etorri","bienvenido"],["say","Kaixo, aspaldiko!","¡Hola, cuánto tiempo!","Aspaldiko se dice a alguien a quien no ves desde hace siglos."],["say","Aupa, zer moduz?","Hola, ¿qué tal?","Aupa es un hola informal entre amigos. También sirve para animar, como en Aupa neskak!, \"¡Ánimo, chicas!\"."],["say","Iepa, Maite!","¡Hola, Maite!","Iepa es otro saludo informal."]]
 },
 "l2_numbers":{
  "h":"ba251a4a",
