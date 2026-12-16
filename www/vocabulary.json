@@ -8594,8 +8594,8 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "bah-NAH-nah",
-      "notes": "Banana is the same word as in Spanish and English, though in everyday stores you will often hear platanoa, from Spanish plátano. Bananondoa is a banana tree.",
-      "notesEs": "Banana es la misma palabra que en español y en inglés, aunque en las tiendas oirás a menudo platanoa, del español plátano. Bananondoa es un platanero.",
+      "notes": "Banana is the same word as in Spanish and English. In the south of the Basque Country people also say platanoa, like Spanish plátano. Bananondoa is a banana tree.",
+      "notesEs": "Banana es la misma palabra que en español y en inglés. En el sur de Euskal Herria también se dice platanoa, como el español plátano. Bananondoa es un platanero.",
       "example": {
         "basque": "Banana horia da.",
         "english": "The banana is yellow.",
@@ -14376,8 +14376,8 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "ar-rah-TSAL-deh ON",
-      "notes": "The standard afternoon greeting, used from around midday until dark. It is egun on in the morning, arratsalde on in the afternoon, and gabon at night. Arratsalde combines arrats, dusk or evening, and alde, part, the evening part of the day.",
-      "notesEs": "El saludo habitual de la tarde, desde más o menos el mediodía hasta que oscurece. Es egun on por la mañana, arratsalde on por la tarde y gabon por la noche. Arratsalde une arrats, anochecer, y alde, parte, la parte del día cercana al anochecer.",
+      "notes": "The standard afternoon greeting, used from around midday until dark. It is egun on in the morning and arratsalde on in the afternoon. After dark people say gabon in the south of the Basque Country and gau on mostly in the north. Arratsalde combines arrats, dusk or evening, and alde, part, the evening part of the day.",
+      "notesEs": "El saludo habitual de la tarde, desde más o menos el mediodía hasta que oscurece. Es egun on por la mañana y arratsalde on por la tarde. De noche se dice gabon en el sur de Euskal Herria y gau on sobre todo en el norte. Arratsalde une arrats, anochecer, y alde, parte, la parte del día cercana al anochecer.",
       "example": {
         "basque": "Arratsalde on, Miren!",
         "english": "Good afternoon, Miren!",
@@ -14904,8 +14904,8 @@
       "cefr": "A1",
       "topic": "city",
       "pronunciation": "eh-LEE-sah",
-      "notes": "From Latin ecclesia, one of the many early Latin loanwords in Basque. Villages often grew around the eliza, and the covered portico (elizpea) long served as a meeting place for village assemblies. In many towns the church wall doubled as the first pilota court.",
-      "notesEs": "Del latín ecclesia, uno de los muchos préstamos latinos tempranos del euskera. Los pueblos crecieron a menudo alrededor de la eliza, y el pórtico cubierto (elizpea) sirvió durante mucho tiempo de lugar de reunión para las asambleas del pueblo. En muchos pueblos la pared de la iglesia hizo también de primer frontón de pelota.",
+      "notes": "Eliza comes in the end from Latin ecclesia, probably by way of an early Romance language. The covered porch of a church is the eliz ataria, or elizpea in Bizkaia, and people played pilota there.",
+      "notesEs": "Eliza viene en último término del latín ecclesia, probablemente a través de una lengua romance temprana. El pórtico cubierto de una iglesia es el eliz ataria, o elizpea en Bizkaia, y allí se jugaba a pelota.",
       "example": {
         "basque": "Eliza plazan dago.",
         "english": "The church is on the square.",
