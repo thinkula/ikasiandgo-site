@@ -160,6 +160,7 @@ word ly
 word nya
 word rr
 word SAHS
+word shoh
 word shee
 word TAH
 

@@ -105,8 +105,8 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "es-KER-reek AS-koh",
-      "notes": "Eskerrik asko is many thanks. It joins esker, thanks, the partitive ending -ik, and asko, much or many. The partitive -ik marks an indefinite quantity, so the phrase is indefinitely many thanks.",
-      "notesEs": "Eskerrik asko es muchas gracias. Une esker, gracias, la terminación partitiva -ik y asko, mucho o muchos. El partitivo -ik marca una cantidad indefinida, así que la frase habla de muchas gracias en número indefinido.",
+      "notes": "Eskerrik asko is many thanks. It joins esker, gratitude, the partitive ending -ik, and asko, much or many. The partitive marks an indefinite amount, and the r of esker is written double before it, which gives eskerrik.",
+      "notesEs": "Eskerrik asko es muchas gracias. Une esker, agradecimiento, la terminación partitiva -ik y asko, mucho o muchos. El partitivo marca una cantidad indefinida, y la r de esker se escribe doble delante de él, así que queda eskerrik.",
       "example": {
         "basque": "Eskerrik asko, Miren.",
         "english": "Thank you, Miren.",
@@ -218,8 +218,8 @@
       "topic": "greetings",
       "pronunciation": "GOW ON",
       "mcOnly": true,
-      "notes": "Gau on is gau, night, plus on, good. You will hear it in the evening, but gabon is the usual after-dark greeting, arriving or parting. Learners can safely stick to gabon.",
-      "notesEs": "Gau on es gau, noche, más on, bueno. Lo oirás al anochecer, pero gabon es el saludo habitual de noche, al llegar o al despedirse. Quien está aprendiendo puede quedarse con gabon sin problema.",
+      "notes": "Gau on is gau, night, plus on, good. It is heard mostly in the north of the Basque Country, after dark, when arriving or parting. In the south the usual word is gabon.",
+      "notesEs": "Gau on es gau, noche, más on, bueno. Se oye sobre todo en el norte de Euskal Herria, de noche, al llegar o al despedirse. En el sur lo habitual es gabon.",
       "example": {
         "basque": "Gau on, Ane.",
         "english": "Good evening, Ane.",
