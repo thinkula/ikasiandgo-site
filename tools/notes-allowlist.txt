@@ -27,7 +27,6 @@ word camion
 word castellum
 word catillus
 word cattus
-word cepulla
 word cochlearium
 word cuniculus
 word ecclesia
