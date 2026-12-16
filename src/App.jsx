@@ -175,8 +175,12 @@ var STORE=(function(){
 })();
 // Load mute preference at startup (after storage polyfill is guaranteed)
 try{STORE.get("sfx_on").then(function(r){if(r&&r.value==="0")_SFX_ON=false;}).catch(function(){});}catch(e){}
-const STYLE=document.createElement("style");STYLE.textContent=":root{--sat:env(safe-area-inset-top,44px);--shell:440px;--shell-wide:480px;--bleed-ofs:0px;}@media (min-width:768px){:root{--shell:620px;--shell-wide:620px;--bleed-ofs:calc(50vw - 50%);}}html,body{overflow-x:hidden;}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url('fonts/Nunito.woff2') format('woff2');}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}body{margin:0;background:#F6F6F6;font-family:Nunito,-apple-system,BlinkMacSystemFont,'SF Pro Rounded',sans-serif;}input,textarea{font-size:16px!important;}@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}@keyframes popIn{0%{transform:scale(0.5);opacity:0;}70%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}@keyframes slideUp{0%{transform:translateY(12px);opacity:0;}100%{transform:translateY(0);opacity:1;}}@keyframes fadeIn{0%{opacity:0;transform:translateY(6px);}100%{opacity:1;transform:translateY(0);}}button:active{transform:scale(0.97)!important;opacity:0.9!important;}@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}@keyframes cardIn{from{opacity:0;transform:scale(0.85) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes waitingPulse{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,0.4)}50%{box-shadow:0 0 0 6px rgba(249,115,22,0)}}@keyframes waitingDot{0%,100%{opacity:1}50%{opacity:0.3}}@keyframes correctPop{0%{transform:scale(0.7);opacity:0}50%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}@keyframes badgeBounce{0%{transform:scale(0) rotate(-12deg);opacity:0}60%{transform:scale(1.2) rotate(4deg)}100%{transform:scale(1) rotate(0);opacity:1}}@keyframes correctGlow{0%{box-shadow:0 0 0 0 rgba(25,168,90,0)}40%{box-shadow:0 0 0 5px rgba(25,168,90,0.18)}100%{box-shadow:0 0 0 0 rgba(25,168,90,0)}}@keyframes wrongGlow{0%{box-shadow:0 0 0 0 rgba(239,68,68,0)}40%{box-shadow:0 0 0 5px rgba(239,68,68,0.18)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}@keyframes streakPop{0%{transform:scale(0) translateY(8px);opacity:0}55%{transform:scale(1.25) translateY(0)}100%{transform:scale(1);opacity:1}}.hit44::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);}.hit44{position:relative;}.hscroll{scrollbar-width:none;-ms-overflow-style:none;}.hscroll::-webkit-scrollbar{display:none;height:0;width:0;}@keyframes riseSoft{0%{transform:translateY(8px);opacity:0}100%{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}}@keyframes risePop{0%{transform:translateY(14px) scale(0.9);opacity:0}60%{transform:translateY(-3px) scale(1.04)}100%{transform:translateY(0) scale(1);opacity:1}}@keyframes sparkle{0%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1.3) rotate(180deg);opacity:1}100%{transform:scale(0) rotate(360deg);opacity:0}}@keyframes lauburuArm{0%{opacity:0;transform:rotate(-115deg) scale(0.28)}55%{opacity:1}100%{opacity:1;transform:rotate(0deg) scale(1)}}";var VP=document.querySelector('meta[name=viewport]');if(VP)VP.content="width=device-width,initial-scale=1,viewport-fit=cover";else{var VM=document.createElement("meta");VM.name="viewport";VM.content="width=device-width,initial-scale=1,viewport-fit=cover";document.head.appendChild(VM);};document.head.appendChild(STYLE);
-const VERSION="1.13.0";
+// The page background behind the cards: a light warm stone. It was iOS system
+// gray (#F2F2F7), which read cool and clinical. Chips, empty dots, and tracks
+// inside white cards keep #F2F2F7; only full-screen backgrounds use this.
+const PAGE_BG="#F6F3EE";
+const STYLE=document.createElement("style");STYLE.textContent=":root{--sat:env(safe-area-inset-top,44px);--shell:440px;--shell-wide:480px;--bleed-ofs:0px;}@media (min-width:768px){:root{--shell:620px;--shell-wide:620px;--bleed-ofs:calc(50vw - 50%);}}html,body{overflow-x:hidden;}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url('fonts/Nunito.woff2') format('woff2');}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}body{margin:0;background:#F6F3EE;font-family:Nunito,-apple-system,BlinkMacSystemFont,'SF Pro Rounded',sans-serif;}input,textarea{font-size:16px!important;}@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}@keyframes popIn{0%{transform:scale(0.5);opacity:0;}70%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}@keyframes slideUp{0%{transform:translateY(12px);opacity:0;}100%{transform:translateY(0);opacity:1;}}@keyframes fadeIn{0%{opacity:0;transform:translateY(6px);}100%{opacity:1;transform:translateY(0);}}button:active{transform:scale(0.97)!important;opacity:0.9!important;}@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}@keyframes cardIn{from{opacity:0;transform:scale(0.85) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes waitingPulse{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,0.4)}50%{box-shadow:0 0 0 6px rgba(249,115,22,0)}}@keyframes waitingDot{0%,100%{opacity:1}50%{opacity:0.3}}@keyframes correctPop{0%{transform:scale(0.7);opacity:0}50%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}@keyframes badgeBounce{0%{transform:scale(0) rotate(-12deg);opacity:0}60%{transform:scale(1.2) rotate(4deg)}100%{transform:scale(1) rotate(0);opacity:1}}@keyframes correctGlow{0%{box-shadow:0 0 0 0 rgba(25,168,90,0)}40%{box-shadow:0 0 0 5px rgba(25,168,90,0.18)}100%{box-shadow:0 0 0 0 rgba(25,168,90,0)}}@keyframes wrongGlow{0%{box-shadow:0 0 0 0 rgba(239,68,68,0)}40%{box-shadow:0 0 0 5px rgba(239,68,68,0.18)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}@keyframes streakPop{0%{transform:scale(0) translateY(8px);opacity:0}55%{transform:scale(1.25) translateY(0)}100%{transform:scale(1);opacity:1}}.hit44::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);}.hit44{position:relative;}.hscroll{scrollbar-width:none;-ms-overflow-style:none;}.hscroll::-webkit-scrollbar{display:none;height:0;width:0;}@keyframes riseSoft{0%{transform:translateY(8px);opacity:0}100%{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}}@keyframes risePop{0%{transform:translateY(14px) scale(0.9);opacity:0}60%{transform:translateY(-3px) scale(1.04)}100%{transform:translateY(0) scale(1);opacity:1}}@keyframes sparkle{0%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1.3) rotate(180deg);opacity:1}100%{transform:scale(0) rotate(360deg);opacity:0}}@keyframes lauburuArm{0%{opacity:0;transform:rotate(-115deg) scale(0.28)}55%{opacity:1}100%{opacity:1;transform:rotate(0deg) scale(1)}}";var VP=document.querySelector('meta[name=viewport]');if(VP)VP.content="width=device-width,initial-scale=1,viewport-fit=cover";else{var VM=document.createElement("meta");VM.name="viewport";VM.content="width=device-width,initial-scale=1,viewport-fit=cover";document.head.appendChild(VM);};document.head.appendChild(STYLE);
+const VERSION="1.14.0";
 // Language. Spanish when the phone is set to Spanish, Basque, Galician, or
 // Catalan, unless the person chose one in the Menu. It is read once at launch
 // and changing it reloads the app, so every label can be picked at load time
@@ -205,6 +209,9 @@ var LANG=(function(){
   }catch(e){}
   return "en";
 })();
+// The page was always tagged English, so VoiceOver read Spanish screens with
+// an English voice. Tag it with the language the app is showing.
+try{document.documentElement.lang=LANG;}catch(e){}
 function TX(en,es){return LANG==="es"&&es!=null?es:en;}
 // A score with its unit, so a best of 1 reads "1 pt" and not "1 pts".
 function ptsLabel(n){return n+" "+(Number(n)===1?TX("pt","pto"):TX("pts","ptos"));}
@@ -1628,6 +1635,12 @@ function pickDistractors(vocab,word,field){
     if(/o.clock|^quarter (past|to)\b|^half past\b/i.test(en))return "clock";
     if(/^to /i.test(e))return "verb";
     if(/^(i|you|he|she|it|we|they)\b/i.test(e)&&e.split(/\s+/).length>=2)return "person";
+    // Three months around Week, or three nouns around His / Her / Its, give
+    // the answer away the same way: it is the only one not like the others.
+    var gp=glossParts(en);
+    if(gp.length&&gp.every(function(x){return /^(january|february|march|april|may|june|july|august|september|october|november|december)$/.test(x);}))return "month";
+    if(gp.length&&gp.every(function(x){return /^(monday|tuesday|wednesday|thursday|friday|saturday|sunday)$/.test(x);}))return "weekday";
+    if(gp.length&&gp.every(function(x){return /^(my|your|his|her|its|our|their)$/.test(x);}))return "possessive";
     return "other";
   };
   var k0=kindOf(word);
@@ -1651,7 +1664,13 @@ function buildSession(vocab,cefr,topic,cumul,n,missedIds,srs,isPro){if(!n)n=20;i
   // new word, so the same twenty words filled four quizzes in a row, and a
   // word answered right four times in one sitting was called mastered and
   // never asked again. A mastered word now comes back when its date does.
-  var due=f(function(w){return missedIds.indexOf(w.id)===-1&&isDue(w);});var unseen=f(function(w){return missedIds.indexOf(w.id)===-1&&!srs[w.id];});var learning=f(function(w){return missedIds.indexOf(w.id)===-1&&srs[w.id]&&!isDue(w)&&(srs[w.id].score||0)<4;});var mastered=f(function(w){return missedIds.indexOf(w.id)===-1&&srs[w.id]&&!isDue(w)&&(srs[w.id].score||0)>=4;});var active=due.concat(missed).concat(unseen);var base=active.length>=n?active:active.concat(learning).concat(mastered);var words=spaced(base,n);var sid=Math.random().toString(36).slice(2,8);var canFB=function(w){if(!w.example||!w.example.basque)return false;if(new RegExp("\\b"+w.basque.replace(/[?!]$/,"").replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i").test(w.example.english||""))return false;var fbExclude={numbers:1,family:1,emotions:1,colors:1,adjectives:1,body:1};if(fbExclude[w.topic])return false;var ex=w.example.basque.toLowerCase(),root=w.basque.toLowerCase().replace(/[?!]$/,"").trim();var stems=[root];if(root.endsWith("tu")||root.endsWith("du")){var stem=root.slice(0,-2);stems.push(stem+"tzen",stem+"ten",stem+"dakit",stem+"t");}if(root.endsWith("i")&&root.length>=5){stems.push(root.slice(0,-1),root.slice(0,-1)+"tzen",root.slice(0,-1)+"ten");}if(root.length>=6&&root.endsWith("a"))stems.push(root.slice(0,-1));if(root.indexOf(" ")!==-1){var parts=root.split(" ");parts.forEach(function(p){if(p.length>=3)stems.push(p);});}return stems.some(function(s){return s.length>=3&&ex.indexOf(s)!==-1;});};var modes=shuffled(Array(Math.ceil(words.length/2)).fill("multipleChoice").concat(Array(Math.floor(words.length/2)).fill("typing"))).slice(0,words.length);return words.map(function(word,i){var mode=modes[i];if(word.mcOnly&&mode==="typing")mode="multipleChoice";if(!word.mcOnly&&mode==="typing"&&canFB(word)&&i%3===0)mode="fillBlank";var dist=pickDistractors(vocab,word);if(mode==="fillBlank"){var bare=function(t){return t.replace(/[?!]$/,"");};var distB=pickDistractors(vocab,word,"basque");var wb=word.basque.replace(/[?!]$/,"");var escaped=wb.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");var exb=word.example.basque;var fm=new RegExp("\\b"+escaped+"(\\w*)","i").exec(exb);var blanked=fm&&FB_TAIL.test(fm[1])?(exb.slice(0,fm.index)+"___"+fm[1]+exb.slice(fm.index+fm[0].length)).trim():"";var fill=fm?fm[0].slice(0,fm[0].length-fm[1].length):wb;if(blanked.indexOf("___")===-1){mode="multipleChoice";var opts2b=shuffled([word.english].concat(dist.map(function(w2){return w2.english;})));return{id:"q_"+sid+"_"+i,mode:mode,word:word,prompt:word.basque,promptLabel:"What does this mean?",options:opts2b,correct:word.english};}var opts=shuffled([bare(word.basque)].concat(distB.map(function(w2){return bare(w2.basque);})));return{id:"q_"+sid+"_"+i,mode:mode,word:word,prompt:blanked,promptLabel:"Fill in the blank",options:opts,correct:bare(word.basque),fill:fill};}if(mode==="multipleChoice"){var opts2=shuffled([word.english].concat(dist.map(function(w2){return w2.english;})));return{id:"q_"+sid+"_"+i,mode:mode,word:word,prompt:word.basque,promptLabel:"What does this mean?",options:opts2,correct:word.english};}return{id:"q_"+sid+"_"+i,mode:mode,word:word,prompt:word.english,promptLabel:"Translate to Basque",options:null,correct:word.basque};});}
+  var due=f(function(w){return missedIds.indexOf(w.id)===-1&&isDue(w);});var unseen=f(function(w){return missedIds.indexOf(w.id)===-1&&!srs[w.id];});var learning=f(function(w){return missedIds.indexOf(w.id)===-1&&srs[w.id]&&!isDue(w)&&(srs[w.id].score||0)<4;});var mastered=f(function(w){return missedIds.indexOf(w.id)===-1&&srs[w.id]&&!isDue(w)&&(srs[w.id].score||0)>=4;});var active=due.concat(missed).concat(unseen);var base=active.length>=n?active:active.concat(learning).concat(mastered);var words=spaced(base,n);var sid=Math.random().toString(36).slice(2,8);var canFB=function(w){if(!w.example||!w.example.basque)return false;if(new RegExp("\\b"+w.basque.replace(/[?!]$/,"").replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i").test(w.example.english||""))return false;var fbExclude={numbers:1,family:1,emotions:1,colors:1,adjectives:1,body:1};if(fbExclude[w.topic])return false;var ex=w.example.basque.toLowerCase(),root=w.basque.toLowerCase().replace(/[?!]$/,"").trim();var stems=[root];if(root.endsWith("tu")||root.endsWith("du")){var stem=root.slice(0,-2);stems.push(stem+"tzen",stem+"ten",stem+"dakit",stem+"t");}if(root.endsWith("i")&&root.length>=5){stems.push(root.slice(0,-1),root.slice(0,-1)+"tzen",root.slice(0,-1)+"ten");}if(root.length>=6&&root.endsWith("a"))stems.push(root.slice(0,-1));if(root.indexOf(" ")!==-1){var parts=root.split(" ");parts.forEach(function(p){if(p.length>=3)stems.push(p);});}return stems.some(function(s){return s.length>=3&&ex.indexOf(s)!==-1;});};var modes=shuffled(Array(Math.ceil(words.length/2)).fill("multipleChoice").concat(Array(Math.floor(words.length/2)).fill("typing"))).slice(0,words.length);// A word the learner has never been shown is asked as multiple choice the
+  // first time it comes up. Typing it, or picking it into a sentence, asked
+  // for Basque nobody had shown them: a first quiz typed Leg and Snow before
+  // either word had been on screen. If the word comes round again in the same
+  // session it takes the form it was dealt.
+  var firstSeen={};
+  return words.map(function(word,i){var mode=modes[i];if(!srs[word.id]&&!firstSeen[word.id]){firstSeen[word.id]=1;mode="multipleChoice";}if(word.mcOnly&&mode==="typing")mode="multipleChoice";if(!word.mcOnly&&mode==="typing"&&canFB(word)&&i%3===0)mode="fillBlank";var dist=pickDistractors(vocab,word);if(mode==="fillBlank"){var bare=function(t){return t.replace(/[?!]$/,"");};var distB=pickDistractors(vocab,word,"basque");var wb=word.basque.replace(/[?!]$/,"");var escaped=wb.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");var exb=word.example.basque;var fm=new RegExp("\\b"+escaped+"(\\w*)","i").exec(exb);var blanked=fm&&FB_TAIL.test(fm[1])?(exb.slice(0,fm.index)+"___"+fm[1]+exb.slice(fm.index+fm[0].length)).trim():"";var fill=fm?fm[0].slice(0,fm[0].length-fm[1].length):wb;if(blanked.indexOf("___")===-1){mode="multipleChoice";var opts2b=shuffled([word.english].concat(dist.map(function(w2){return w2.english;})));return{id:"q_"+sid+"_"+i,mode:mode,word:word,prompt:word.basque,promptLabel:"What does this mean?",options:opts2b,correct:word.english};}var opts=shuffled([bare(word.basque)].concat(distB.map(function(w2){return bare(w2.basque);})));return{id:"q_"+sid+"_"+i,mode:mode,word:word,prompt:blanked,promptLabel:"Fill in the blank",options:opts,correct:bare(word.basque),fill:fill};}if(mode==="multipleChoice"){var opts2=shuffled([word.english].concat(dist.map(function(w2){return w2.english;})));return{id:"q_"+sid+"_"+i,mode:mode,word:word,prompt:word.basque,promptLabel:"What does this mean?",options:opts2,correct:word.english};}return{id:"q_"+sid+"_"+i,mode:mode,word:word,prompt:word.english,promptLabel:"Translate to Basque",options:null,correct:word.basque};});}
 function norm(s){
   s=s.trim().toLowerCase();
   var suffixes=["ak","an","ra","ko","ren","ri","rekin","tik","rako","ean"];
@@ -1865,7 +1884,7 @@ class ErrorBoundary extends React.Component{
   componentDidCatch(error,info){try{console.error("App crash caught by ErrorBoundary:",error,info);}catch(e){}}
   render(){
     if(this.state.hasError){
-      return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"24px",textAlign:"center"}},
+      return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"24px",textAlign:"center"}},
         React.createElement("div",{style:{fontSize:52,marginBottom:18}},"\uD83D\uDE15"),
         React.createElement("h1",{style:{margin:"0 0 10px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.4}},TX("Something went wrong","Algo ha fallado")),
         React.createElement("p",{style:{margin:"0 0 28px",fontSize:15,color:"#8E8E93",fontWeight:500,lineHeight:1.5,maxWidth:300}},TX("The app hit an unexpected error. Your progress is saved. Tap below to reload and continue.","La app ha tenido un error inesperado. Tu progreso está guardado. Toca abajo para recargar y continuar.")),
@@ -2231,9 +2250,24 @@ async function recordSession(){var today=dayAgo(0),yest=dayAgo(1),ns=streak;try{
   // lesson, so its "Skipped" tag goes.
   function completeLesson(id){if(!id)return Promise.resolve();return Promise.all([STORE.get("lessons_done"),STORE.get("lessons_skipped")]).then(function(rs){var arr=readList(rs[0]),sk=readList(rs[1]);var w=[];if(arr.indexOf(id)===-1){arr.push(id);w.push(STORE.set("lessons_done",JSON.stringify(arr)));}if(sk.indexOf(id)!==-1){w.push(STORE.set("lessons_skipped",JSON.stringify(sk.filter(function(x){return x!==id;}))));}return Promise.all(w);}).catch(function(){});}
   function markSkipped(ids){return Promise.all([STORE.get("lessons_done"),STORE.get("lessons_skipped")]).then(function(rs){var arr=readList(rs[0]),sk=readList(rs[1]);ids.forEach(function(id){if(arr.indexOf(id)===-1){arr.push(id);if(sk.indexOf(id)===-1)sk.push(id);}});return Promise.all([STORE.set("lessons_done",JSON.stringify(arr)),STORE.set("lessons_skipped",JSON.stringify(sk))]);}).catch(function(){});}
-  function countToday(res){var today3=localDay();var countedSoFar=countDay.current===today3?todayCount:0;countDay.current=today3;if(todayIds.current.day!==today3)todayIds.current={day:today3,ids:{}};var seen=todayIds.current.ids,n=0;for(var i=0;i<res.length;i++){var r=res[i],id=r&&r.question&&r.question.word?r.question.word.id:null;if(r&&r.correct&&id&&!seen[id]){seen[id]=1;n++;}}if(!n)return;var newTodayCount=countedSoFar+n;setTodayCount(newTodayCount);STORE.set("today_count_"+today3,String(newTodayCount)).catch(function(){});STORE.set("today_words_"+today3,JSON.stringify(Object.keys(seen))).catch(function(){});}
+  function countToday(res){var today3=localDay();var countedSoFar=countDay.current===today3?todayCount:0;countDay.current=today3;if(todayIds.current.day!==today3)todayIds.current={day:today3,ids:{}};var seen=todayIds.current.ids,n=0;for(var i=0;i<res.length;i++){var r=res[i],id=r&&r.question&&r.question.word?r.question.word.id:null;if(r&&r.correct&&id&&!seen[id]){seen[id]=1;n++;}}if(!n)return;var newTodayCount=countedSoFar+n;setTodayCount(newTodayCount);STORE.set("today_count_"+today3,String(newTodayCount)).catch(function(){});STORE.set("today_words_"+today3,JSON.stringify(Object.keys(seen))).catch(function(){});STORE.set("today_goal_"+today3,String(dailyGoal||10)).catch(function(){});}
   // Leaving a quiz early used to keep the answers up to the last multiple of
   // five in word memory, drop the rest, and count none of them toward the day.
+  // Games count toward the daily goal and the streak. Each right answer tied
+  // to a word card counts once a day, as in Practice, through countToday. The
+  // streak needs five right answers, as a Practice session does; it is
+  // recorded once a day from games, so totalSessions is not raised by every
+  // round. Word Memory is left alone: a game answer is not always a true
+  // recall (in Memory Pairs a miss is usually a forgotten position).
+  var gameDay=useRef({day:"",right:0,recorded:false});
+  function onGameAnswer(wordId,correct){
+    if(!correct||!wordId)return;
+    countToday([{correct:true,question:{word:{id:wordId}}}]);
+    var g=gameDay.current,d=localDay();
+    if(g.day!==d){g.day=d;g.right=0;g.recorded=false;}
+    g.right++;
+    if(g.right>=5&&!g.recorded){g.recorded=true;recordSession().catch(function(){});}
+  }
   function leaveQuiz(res){skipPending.current=null;if(res&&res.length){countToday(res);updateSRS(res).catch(function(){});}if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}
   async function finishQuiz(res){if(!res||res.length===0){if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");return;}countToday(res);if(quizOrigin==="learn"&&lessonPending.current&&res.length>=lessonPending.current.n){completeLesson(lessonPending.current.id);lessonPending.current=null;setLessonJustDone(true);}var sc=scoreSession(res);var worthStreak=res.length>=5||res.length>=questions.length;
     // A skip test passes on enough right answers with every question answered.
@@ -2248,11 +2282,11 @@ async function recordSession(){var today=dayAgo(0),yest=dayAgo(1),ns=streak;try{
     await Promise.all([skipSave,worthStreak?recordSession():Promise.resolve(),updateSRS(res),stoppedEarly?Promise.resolve():saveSessionHistory(sc.accuracy,cfg?cfg.cefr:"A1",cfg?cfg.topic:"all")]);setResults(res);setScreen("results");if(!stoppedEarly)maybeAskForRating(sc);}
   var isBooting=!streakLoaded&&screen==="home";
   var isLoadingVocab=!isBooting&&vocabNet==="loading"&&vocabVersion===0&&screen==="home";
-return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backgroundColor:"#F2F2F7",minHeight:"100vh"}}>
+return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backgroundColor:PAGE_BG,minHeight:"100vh"}}>
     {isLoadingVocab&&<div style={{position:"fixed",top:0,left:0,right:0,height:3,zIndex:9998,background:"linear-gradient(90deg,#19A85A,#22C070,#19A85A)",backgroundSize:"200% 100%",animation:"shimmer 1.5s infinite"}}/>}
     {toast&&<div style={{position:"fixed",top:"calc(env(safe-area-inset-top) + 12px)",left:"50%",transform:"translateX(-50%)",zIndex:9999,backgroundColor:toast==="offline"?"#555":toast==="loading"?"#8E8E93":"#19A85A",color:"#fff",fontSize:13,fontWeight:700,padding:"10px 20px",borderRadius:24,boxShadow:"0 4px 16px rgba(0,0,0,0.2)",whiteSpace:"nowrap",pointerEvents:"none"}}>{toast==="offline"?TX("Offline. Showing saved words.","Sin conexión. Mostrando las palabras guardadas."):toast==="loading"?TX("Loading...","Cargando..."):toast==="restored"?TX("Purchase restored. Pro is unlocked.","Compra restaurada. Pro está desbloqueado."):toast==="thanks"?TX("Thank you. That helps.","Gracias. Es de gran ayuda."):TX("Vocabulary updated!","¡Vocabulario actualizado!")}</div>}
     {isBooting&&(
-      <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7"}}>
+      <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG}}>
         {/* The placeholder follows the home screen it gives way to: a flat
             header, the greeting line, the lesson card, four tiles, today's
             word, and the word memory card. When the home screen changes
@@ -2285,7 +2319,7 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
         </div>
       </div>
     )}
-  {!isBooting&&screen==="home"&&<HomeScreen proPrice={rcPrice} onStart={startQuiz} isPro={isProOrTrial} isTrialActive={isTrialActive} trialUntil={trialUntil} trialEnded={trialUsed&&!isTrialActive&&!isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} streak={streak} longest={longest} streakLoaded={streakLoaded} dailyGoal={dailyGoal} todayCount={todayCount} streakFrozen={streakFrozen} lastOpened={lastOpened} onSetDailyGoal={function(g){setDailyGoal(g);STORE.set("daily_goal",String(g)).catch(function(){});}} onUseStreakFreeze={armStreakFreeze} srsStats={srsStats} srsLoaded={srsLoaded} dueWords={dueWords} onReview={function(){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");}} onBrowse={function(wordId){_BROWSE_KEEP=null;setBrowseWord(typeof wordId==="string"?wordId:null);setScreen("browse");}} onGames={function(){setScreen("games");}} onStories={function(){setScreen("story");}} onProgress={function(){setScreen("progress");}} onLearn={function(){setScreen("learn");}} onUpgrade={function(){openPaywall();}} onReplayIntro={function(){setShowOnb(true);}} onFeedback={function(){setScreen("feedback");}} onMenu={function(){setScreen("menu");}} totalSessions={totalSess} srsData={srsData} vocabVersion={vocabVersion} offline={vocabNet==="offline"}/>}
+  {!isBooting&&screen==="home"&&<HomeScreen proPrice={rcPrice} onStart={startQuiz} isPro={isProOrTrial} isTrialActive={isTrialActive} trialUntil={trialUntil} trialEnded={trialUsed&&!isTrialActive&&!isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} streak={streak} longest={longest} streakLoaded={streakLoaded} dailyGoal={dailyGoal} todayCount={todayCount} streakFrozen={streakFrozen} lastOpened={lastOpened} onSetDailyGoal={function(g){setDailyGoal(g);STORE.set("daily_goal",String(g)).catch(function(){});STORE.set("today_goal_"+localDay(),String(g)).catch(function(){});}} onUseStreakFreeze={armStreakFreeze} srsStats={srsStats} srsLoaded={srsLoaded} dueWords={dueWords} onReview={function(){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");}} onBrowse={function(wordId){_BROWSE_KEEP=null;setBrowseWord(typeof wordId==="string"?wordId:null);setScreen("browse");}} onGames={function(){setScreen("games");}} onStories={function(){setScreen("story");}} onProgress={function(){setScreen("progress");}} onLearn={function(){setScreen("learn");}} onUpgrade={function(){openPaywall();}} onReplayIntro={function(){setShowOnb(true);}} onFeedback={function(){setScreen("feedback");}} onMenu={function(){setScreen("menu");}} totalSessions={totalSess} srsData={srsData} vocabVersion={vocabVersion} offline={vocabNet==="offline"}/>}
     {screen==="quiz"&&<QuizScreen questions={questions} onFinish={finishQuiz} onExit={leaveQuiz} srsData={srsData} quizTopic={cfg?cfg.topic:"all"} quizLevel={cfg?cfg.cefr:null} quizLabel={mistakesRound?TX("Practice mistakes","Practicar errores"):quizOrigin==="skip"&&skipPending.current?TX("Skip to Chapter "+skipPending.current.chapter,"Saltar al capítulo "+skipPending.current.chapter):quizOrigin==="learn"?TX("Lesson practice","Práctica de la lección"):quizOrigin==="review"?TX("Review","Repaso"):cfg?null:TX("Practice","Práctica")} onAutoSave={function(res){updateSRS(res).catch(function(){});}}/>}
     {screen==="results"&&<ResultsScreen results={results} streak={streak} longest={longest} totalSessions={totalSess} srsStats={srsStats} isPro={isProOrTrial} sessionHistory={sessionHistory} isLesson={quizOrigin==="learn"||quizOrigin==="skip"} lessonDone={lessonJustDone} skip={skipResult} masteredBefore={masteredBefore.current} milestoneSeen={milestoneSeen.current} onMilestone={function(m){milestoneSeen.current=m;STORE.set("milestone_seen",String(m)).catch(function(){});}} memoryChanged={srsChanges.current>0} planned={partialRun} nextLabel={quizOrigin==="browse"?TX("Practice again \u2192","Practicar otra vez \u2192"):quizOrigin==="review"?(dueWords.length?TX("Review "+Math.min(dueWords.length,20)+" more \u2192","Repasar "+Math.min(dueWords.length,20)+" más \u2192"):TX("Done \u2192","Listo \u2192")):null} onRetry={function(ids){if(ids&&ids.length){if(cfg){startQuiz(cfg,ids,true);}else if(customQuizWords&&customQuizWords.length){var filt=customQuizWords.filter(function(w){return ids.indexOf(w.id)!==-1;});if(filt.length)startCustomQuiz(filt,quizOrigin,true);else startCustomQuiz(customQuizWords,quizOrigin);}else if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}else{if(quizOrigin==="review"){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");else{setQuizOrigin(null);setScreen("home");}}else if(cfg)startQuiz(cfg,[]);else if(customBase.current&&customBase.current.length)startCustomQuiz(customBase.current,quizOrigin);else if(customQuizWords&&customQuizWords.length)startCustomQuiz(customQuizWords,quizOrigin);else if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}}} onHome={function(){var toBrowse=quizOrigin==="browse";setQuizOrigin(null);setScreen(toBrowse?"browse":"home");}} homeLabel={quizOrigin==="browse"?TX("Back to words","Volver a las palabras"):null} onBackToLessons={function(){setQuizOrigin(null);setScreen("learn");}} onUpgrade={function(){openPaywall();}} streakFrozen={streakFrozen} onUseStreakFreeze={armStreakFreeze}/>}
     {screen==="paywall"&&<PaywallScreen
@@ -2299,13 +2333,13 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
     onStart={function(){doPurchase(function(){if(paywallQuiz.current&&cfg){var qs=buildSession(VOCABULARY,cfg.cefr,cfg.topic,cfg.cumulative,20,[],srsData,true);if(qs.length){beginQuiz();setMistakesRound(false);setQuizOrigin(null);setCustomQuizWords(null);setQs(qs);setResults([]);setScreen("quiz");return;}}leavePaywall();});}}
   />}
     {screen==="games"&&<GamesScreen onBack={function(){setScreen("home");}} onUpgrade={function(){openPaywall();}} onPairs={function(){setScreen("pairs");}} onTap={function(){setScreen("tap");}} onTxoko={function(){setScreen("txoko");}} onOrdutegi={function(){setScreen("ordutegi");}} onKoloreak={function(){setScreen("koloreak");}} onArbola={function(){setScreen("arbola");}} onKalkulua={function(){setScreen("kalkulua");}} isPro={isProOrTrial}/>}
-    {screen==="kalkulua"&&<KalkulagailuaScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
-    {screen==="pairs"&&<PairsScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
-    {screen==="tap"&&<TapScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
-    {screen==="txoko"&&<BasqueKitchenScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
-    {screen==="ordutegi"&&<OrduegiScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
-    {screen==="koloreak"&&<KoloreakScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
-    {screen==="arbola"&&<ArbolaScreen onBack={function(){setScreen("games");}} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="kalkulua"&&<KalkulagailuaScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="pairs"&&<PairsScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} srsData={srsData} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="tap"&&<TapScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="txoko"&&<BasqueKitchenScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="ordutegi"&&<OrduegiScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="koloreak"&&<KoloreakScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="arbola"&&<ArbolaScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
     {screen==="browse"&&<BrowseScreen isPro={isProOrTrial} srsData={srsData} initialWord={browseWord} onBack={function(){_BROWSE_KEEP=null;setBrowseWord(null);setScreen("home");}} onUpgrade={function(){openPaywall();}} onQuiz={function(words){setBrowseWord(null);startCustomQuiz(words,"browse");}}/>}
     {screen==="story"&&<StoryScreen isPro={isProOrTrial} onBack={function(){setScreen("home");}} onUpgrade={function(){openPaywall();}}/>}
     {screen==="menu"&&<MenuScreen proKind={isPro?proKind:""} onBack={function(){setScreen("home");}} onFeedback={function(){setScreen("feedback");}} onReplayIntro={function(){setScreen("home");setShowOnb(true);}}/>}
@@ -2346,6 +2380,20 @@ function HomeScreen(props){
   var _s2=useState(false);var cumul=_s2[0];var setCumulRaw=_s2[1];
   var _s3=useState(null);var modal=_s3[0];var setModal=_s3[1];
   var _s4=useState(20);var sessionLen=_s4[0];var setSessionLenRaw=_s4[1];
+  // The Last 7 days card. The six past days come from the today_count_<day>
+  // keys the daily goal already writes, so a returning learner's history is
+  // there from the first launch. Today comes from todayCount so it moves as
+  // they practice. Each day is judged against the goal it had: countToday and
+  // the goal picker write today_goal_<day>. Days from before 1.14 have no
+  // saved goal and fall back to the current one. Keyed on the day so it
+  // reloads after midnight.
+  var _wk=useState(null);var weekCounts=_wk[0];var setWeekCounts=_wk[1];
+  var _wg=useState([]);var weekGoals=_wg[0];var setWeekGoals=_wg[1];
+  var weekKey=localDay();
+  useEffect(function(){var alive=true;var days=[];for(var i=6;i>=1;i--){var d=new Date();d.setDate(d.getDate()-i);days.push(localDay(d));}
+    Promise.all(days.map(function(k){return STORE.get("today_count_"+k).then(function(r){return r&&r.value?(parseInt(r.value)||0):0;}).catch(function(){return 0;});})).then(function(v){if(alive)setWeekCounts(v);});
+    Promise.all(days.map(function(k){return STORE.get("today_goal_"+k).then(function(r){return r&&r.value?(parseInt(r.value)||0):0;}).catch(function(){return 0;});})).then(function(v){if(alive)setWeekGoals(v);});
+    return function(){alive=false;};},[weekKey]);
   // The quiz length is kept like level and topic, so a 10 or 30 picked in
   // options is still picked the next time Home opens.
   function setSessionLen(n){setSessionLenRaw(n);STORE.set("session_len",String(n)).catch(function(){});}
@@ -2441,10 +2489,12 @@ function HomeScreen(props){
     var pct=srsStats.total>0?Math.round(srsStats.learned/srsStats.total*100):0;
     srsCard=React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:16,padding:"14px 16px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}},
       React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}},React.createElement("p",{style:{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}},TX("Word Memory","Memoria de palabras")),React.createElement("button",{onClick:onProgress,style:{background:"none",border:"none",padding:"14px 8px",margin:"-14px -8px",cursor:"pointer",fontFamily:"inherit",fontSize:12,fontWeight:800,color:"#19A85A"}},TX("Full progress →","Todo el progreso →"))),
-      React.createElement("div",{style:{height:8,backgroundColor:"#F2F2F7",borderRadius:4,overflow:"hidden",marginBottom:8}},React.createElement("div",{style:{height:"100%",backgroundColor:"#19A85A",borderRadius:3,width:pct+"%"}})),
+      React.createElement("div",{style:{height:8,backgroundColor:"#F2F2F7",borderRadius:4,overflow:"hidden",marginBottom:8}},React.createElement("div",{style:{height:"100%",backgroundColor:"#19A85A",borderRadius:3,width:(srsStats.learned>0?Math.max(pct,3):0)+"%"}})),
       React.createElement("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:8}},
         React.createElement("p",{style:{margin:0,fontSize:11,color:"#8E8E93",fontWeight:500}},numFmt(srsStats.learned)+TX(" of "," de ")+numFmt(isPro?VOCABULARY.length:VOCABULARY.filter(isFreeWord).length)+TX(" words learned"," palabras aprendidas")),
-        React.createElement("p",{style:{margin:0,fontSize:11,color:srsStats.mastered>0?"#19A85A":"#8E8E93",fontWeight:700,whiteSpace:"nowrap",display:"flex",alignItems:"center",gap:5}},React.createElement(Txapela,{size:22,color:srsStats.mastered>0?"#2C2C2E":"#C7C7CC"}),numFmt(srsStats.mastered)+TX(" mastered"," dominadas"))),
+        // Mastered shows from the first one. A gray beret at "0 mastered"
+        // was one more thing telling a new learner how little they had done.
+        srsStats.mastered>0?React.createElement("p",{style:{margin:0,fontSize:11,color:"#19A85A",fontWeight:700,whiteSpace:"nowrap",display:"flex",alignItems:"center",gap:5}},React.createElement(Txapela,{size:22,color:"#2C2C2E"}),numFmt(srsStats.mastered)+TX(" mastered"," dominadas")):null),
       (!isPro&&srsStats.learned>0&&srsStats.learned===srsStats.total)?React.createElement("div",{style:{marginTop:10,backgroundColor:"#FFF8F0",border:"1.5px solid #F59E0B",borderRadius:12,padding:"10px 12px"}},React.createElement("p",{style:{margin:0,fontSize:12,fontWeight:800,color:"#D97706"}},TX("A1 complete! Unlock A2, B1, and B2 to keep going.","¡A1 completado! Desbloquea A2, B1 y B2 para seguir.")),React.createElement("button",{onClick:onUpgrade,style:{marginTop:8,backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"6px 12px",fontSize:11,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}},TX("Get Pro","Hazte Pro"))):null
     );
   }
@@ -2476,7 +2526,7 @@ function HomeScreen(props){
   var trialDaysLeft=trialUntil?Math.max(0,Math.ceil((new Date(trialUntil)-new Date())/86400000)):0;
   function onClose(){setModal(null);}
   var modalJSX=_ml?(<div style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.55)",zIndex:200,display:"flex",alignItems:"flex-end"}} onClick={function(){onClose();}}><div style={{backgroundColor:"#fff",borderTopLeftRadius:28,borderTopRightRadius:28,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",overflow:"hidden"}} onClick={function(e){e.stopPropagation();}}><div style={{backgroundColor:_ml.color,padding:"20px 20px 16px"}}><div style={{display:"flex",alignItems:"center",gap:12}}><span style={{fontSize:28,fontWeight:900,color:"rgba(255,255,255,0.9)"}}>{modal}</span><div style={{flex:1}}><p style={{margin:0,fontSize:18,fontWeight:900,color:"#fff"}}>{_ml.title}</p><p style={{margin:"2px 0 0",fontSize:12,color:"rgba(255,255,255,0.8)"}}>{_ml.tagline}</p></div><button className="hit44" aria-label={TX("Close","Cerrar")} style={{background:"rgba(255,255,255,0.2)",border:"none",color:"#fff",width:30,height:30,borderRadius:"50%",cursor:"pointer",fontSize:14,fontFamily:"inherit"}} onClick={function(){onClose();}}>✕</button></div></div><div style={{padding:"16px 20px 32px",maxHeight:"70vh",overflowY:"auto"}}><p style={{margin:"0 0 10px",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.8}}>{TX("At this level you can...","En este nivel puedes...")}</p>{_ml.canDo.map(function(c,i){return(<div key={i} style={{display:"flex",gap:10,marginBottom:8}}><span style={{fontSize:12,fontWeight:800,color:"#fff",backgroundColor:_ml.color,width:18,height:18,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,marginTop:1}}>✓</span><p style={{margin:0,fontSize:13,color:"#1A1A1A",fontWeight:500,lineHeight:1.4}}>{c}</p></div>);})}<div style={{backgroundColor:_ml.bg,borderRadius:12,padding:"12px 14px",marginTop:12,border:"1.5px solid rgba(0,0,0,0.1)"}}><p style={{margin:0,fontSize:13,color:"#555",lineHeight:1.55,fontWeight:500}}>{TX("Tip: ","Consejo: ")}{_ml.tip}</p></div><div style={{display:"flex",gap:8,marginTop:12}}><div style={{flex:1,backgroundColor:"#F2F2F7",borderRadius:12,padding:"10px",textAlign:"center"}}><p style={{margin:0,fontSize:16,fontWeight:900,color:_ml.color}}>{WC[modal]}</p><p style={{margin:0,fontSize:11,color:"#8E8E93",fontWeight:600}}>{TX("WORDS","PALABRAS")}</p></div><div style={{flex:1,backgroundColor:"#F2F2F7",borderRadius:12,padding:"10px",textAlign:"center"}}><p style={{margin:0,fontSize:12,fontWeight:800,color:"#1A1A1A"}}>{_ml.studyHours}</p><p style={{margin:0,fontSize:11,color:"#8E8E93",fontWeight:600}}>{TX("GUIDED STUDY","ESTUDIO GUIADO")}</p></div></div><button style={{width:"100%",marginTop:14,border:"none",borderRadius:12,padding:"14px",fontSize:15,fontWeight:800,color:"#fff",cursor:"pointer",backgroundColor:_ml.color,boxShadow:"0 1px 3px rgba(0,0,0,0.10)",fontFamily:"inherit"}} onClick={function(){if(!isPro&&modal!=="A1"){onClose();onUpgrade();return;}setLvl(modal);onClose();}}>{!isPro&&modal!=="A1"?TX("Unlock "+modal+" words","Desbloquear las palabras de "+modal):TX("Study "+modal+" words","Estudiar las palabras de "+modal)}</button></div></div></div>):null;
-  return(<div style={{maxWidth:"var(--shell)",margin:"0 auto",display:"flex",flexDirection:"column",minHeight:"100vh",backgroundColor:"#F2F2F7"}}>
+  return(<div style={{maxWidth:"var(--shell)",margin:"0 auto",display:"flex",flexDirection:"column",minHeight:"100vh",backgroundColor:PAGE_BG}}>
 
     {/* ── Header ── */}
     <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:0,flexShrink:0,position:"relative",overflow:"hidden"}}>
@@ -2490,16 +2540,20 @@ function HomeScreen(props){
           panel. A pill on the right was tried first: during a trial the
           days-left badge is wide, and on a 375pt iPhone the pill ran over the
           name, so the right side is left as it was. */}
+      {/* No ™ on the in-app name: the header had six things in it, and the
+          mark adds nothing inside the app (the store listing and site keep it).
+          Once the goal is met the count reads "✓ 25 today"; "25/10" read like
+          a mistake. */}
       <div style={{display:"flex",alignItems:"center",gap:8,paddingBottom:12,position:"relative"}}>
         <Logo size={28}/>
         <div style={{flex:1,minWidth:0}}>
-          <h1 style={{margin:0,fontSize:18,fontWeight:900,color:"#fff",letterSpacing:-0.5,lineHeight:1,whiteSpace:"nowrap"}}>Ikasi & Go™</h1>
+          <h1 style={{margin:0,fontSize:18,fontWeight:900,color:"#fff",letterSpacing:-0.5,lineHeight:1,whiteSpace:"nowrap"}}>Ikasi & Go</h1>
           {streakLoaded&&(
             <button className="hit44" onClick={function(){setShowToday(function(v){return !v;});}} aria-expanded={showToday} aria-label={(streak>0?TX(streak+" day streak","Racha de "+streak+(streak===1?" día":" días")):TX("No streak yet","Aún sin racha"))+", "+(goalDone?TX("daily goal met","objetivo diario cumplido"):TX(todayCount+" of "+dailyGoal+" words today",todayCount+" de "+dailyGoal+" palabras hoy"))} style={{background:"none",border:"none",padding:"8px 0",margin:"-5px 0 -8px",cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",gap:4,whiteSpace:"nowrap",maxWidth:"100%"}}>
               <span aria-hidden="true" style={{fontSize:11,lineHeight:1}}>{streak>0?"🔥":"🌱"}</span>
               <span aria-hidden="true" style={{fontSize:11,fontWeight:800,color:"rgba(255,255,255,0.92)",lineHeight:1.1}}>{streak>0?TX(streak+" day"+(streak===1?"":"s"),streak+(streak===1?" día":" días")):TX("No streak yet","Aún sin racha")}</span>
               <span aria-hidden="true" style={{fontSize:11,color:"rgba(255,255,255,0.5)",lineHeight:1.1}}>·</span>
-              <span aria-hidden="true" style={{fontSize:11,fontWeight:800,color:goalDone?"#B7F5CF":"rgba(255,255,255,0.92)",lineHeight:1.1}}>{goalDone?"✓ ":""}{todayCount}/{dailyGoal}{TX(" today"," hoy")}</span>
+              <span aria-hidden="true" style={{fontSize:11,fontWeight:800,color:goalDone?"#B7F5CF":"rgba(255,255,255,0.92)",lineHeight:1.1}}>{goalDone?"✓ "+todayCount:todayCount+"/"+dailyGoal}{TX(" today"," hoy")}</span>
               <span aria-hidden="true" style={{fontSize:9,color:"rgba(255,255,255,0.6)",lineHeight:1}}>{showToday?"▲":"▼"}</span>
             </button>
           )}
@@ -2595,7 +2649,9 @@ function HomeScreen(props){
         <div style={{fontSize:38,flexShrink:0,position:"relative"}}>🎓</div>
         <div style={{flex:1,position:"relative"}}>
           <p style={{margin:0,fontSize:11,fontWeight:800,color:"#0E7A40",letterSpacing:0.2}}>{nextLesson?TX("Ikasbidea · next lesson","Ikasbidea · siguiente lección"):TX("Ikasbidea · your path","Ikasbidea · tu camino")}</p>
-          <p style={{margin:"3px 0 0",fontSize:18,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.4}}>{heroTitle}</p>
+          {/* "Lección 1 · Primeras palabras" wrapped to two lines on the smallest
+              iPhone. The title scales down a little on narrow screens. */}
+          <p style={{margin:"3px 0 0",fontSize:"clamp(15px, 4.3vw, 18px)",fontWeight:900,color:"#1A1A1A",letterSpacing:-0.4}}>{heroTitle}</p>
           {doneLessons.length>0?(
             <div>
               <div style={{margin:"9px 0 0",height:5,backgroundColor:"#E8E8E8",borderRadius:3,overflow:"hidden"}}>
@@ -2673,6 +2729,43 @@ function HomeScreen(props){
 
       {/* ── SRS / Word memory ── */}
       {srsCard}
+
+      {/* ── Last 7 days ── One dot per day, ending today. Solid green with a
+          check: the daily goal was met. Light green with a number: some
+          words, short of the goal. Gray: none. The total is a sum of the
+          daily counts, so a word practiced on two days counts twice. */}
+      {weekCounts&&(function(){
+        var counts=weekCounts.concat([todayCount]);
+        var goals=[];for(var gi=0;gi<6;gi++)goals.push(weekGoals[gi]||dailyGoal||10);goals.push(dailyGoal||10);
+        var total=0,practiced=0,met=0;
+        for(var i=0;i<7;i++){total+=counts[i];if(counts[i]>0)practiced++;if(counts[i]>=goals[i])met++;}
+        var loc=LANG==="es"?"es-ES":"en-US";
+        var labels=[];for(var j=6;j>=0;j--){var dd=new Date();dd.setDate(dd.getDate()-j);labels.push(j===0?TX("Today","Hoy"):dd.toLocaleDateString(loc,{weekday:"short"}).replace(".",""));}
+        var spoken=counts.map(function(c,k){return labels[k]+", "+(c>=goals[k]?TX("goal met","objetivo cumplido"):c>0?(c+TX(c===1?" word":" words",c===1?" palabra":" palabras")):TX("no practice","sin práctica"));}).join(". ");
+        return (
+          <div style={{backgroundColor:"#fff",borderRadius:16,padding:"14px 16px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}}>
+            <div style={{display:"flex",alignItems:"baseline",justifyContent:"space-between"}}>
+              <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{TX("Last 7 days","Últimos 7 días")}</p>
+              <p style={{margin:0,fontSize:12,fontWeight:800,color:total>0?"#19A85A":"#8E8E93"}}>{numFmt(total)+TX(total===1?" word":" words",total===1?" palabra":" palabras")}</p>
+            </div>
+            <div role="img" aria-label={spoken} style={{display:"flex",justifyContent:"space-between",margin:"12px 0 10px"}}>
+              {counts.map(function(c,k){var isToday=k===6;var state=c>=goals[k]?"met":c>0?"some":"none";return (
+                <div key={k} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:5,minWidth:34}}>
+                  <div style={{width:32,height:32,borderRadius:16,boxSizing:"border-box",display:"flex",alignItems:"center",justifyContent:"center",fontSize:11,fontWeight:900,backgroundColor:state==="met"?"#19A85A":state==="some"?"#E8F7EE":"transparent",color:state==="met"?"#fff":"#0E7A40",border:isToday?"2px solid #19A85A":state==="none"?"1.5px solid #E6E2DB":"none"}}>{state==="met"?"✓":state==="some"?c:""}</div>
+                  <span style={{fontSize:10,fontWeight:800,color:isToday?"#0E7A40":"#8E8E93"}}>{labels[k]}</span>
+                </div>);})}
+            </div>
+            {total>0?(
+              <div style={{display:"flex",justifyContent:"space-between",gap:8,fontSize:11,fontWeight:600,color:"#8E8E93"}}>
+                <span>{TX("Practiced "+practiced+" of 7 days","Practicaste "+practiced+" de 7 días")}</span>
+                {met>0&&<span style={{color:"#19A85A",fontWeight:800}}>{TX(met===1?"Goal met once":"Goal met "+met+" times",met===1?"Objetivo cumplido 1 vez":"Objetivo cumplido "+met+" veces")}</span>}
+              </div>
+            ):(
+              <p style={{margin:0,fontSize:11,fontWeight:600,color:"#8E8E93"}}>{TX("Each day you practice gets marked here.","Cada día que practiques se marca aquí.")}</p>
+            )}
+          </div>
+        );
+      })()}
 
       {/* ── Pro, for free players ── The Levels grid that sat here repeated
           the level tabs at the top of the quiz card, and per-level progress
@@ -2786,7 +2879,22 @@ var _SNOOZE_UNTIL=null;
 function QuizScreen(props){
   var VOCABULARY=_VOCAB;
   var WC=_WC;
-  var questions=props.questions,onFinish=props.onFinish,onExit=props.onExit,srsData=props.srsData||{};
+  var onFinish=props.onFinish,onExit=props.onExit,srsData=props.srsData||{};
+  // A word missed in this quiz is asked once more at the end, after the rest.
+  // The second try is practice only: it is not scored, does not touch Word
+  // Memory, and is not in the results, so a quiz still reports what was known
+  // the first time.
+  var _rq=useState([]);var retryQs=_rq[0];var setRetryQs=_rq[1];
+  var questions=props.questions.concat(retryQs);
+  function queueRetry(qq){
+    if(qq.retry)return;
+    setRetryQs(function(list){
+      if(list.some(function(x){return x.word.id===qq.word.id;}))return list;
+      var copy=Object.assign({},qq,{id:qq.id+"_again",retry:true});
+      if(copy.options)copy.options=shuffled(copy.options);
+      return list.concat([copy]);
+    });
+  }
   var _s0=useState(0);var idx=_s0[0];var setIdx=_s0[1];
   var _s1=useState(null);var sel=_s1[0];var setSel=_s1[1];
   var _s2=useState("");var typed=_s2[0];var setTyped=_s2[1];
@@ -2836,7 +2944,7 @@ function QuizScreen(props){
   // Word memory is saved after every answer. It used to be saved every fifth
   // question, so a crash or a force-quit lost up to four answers.
   function saveNow(){try{if(props.onAutoSave)props.onAutoSave(latest.current);}catch(e){}}
-  function submit(ans){if(result)return;if(ans==="_SKIP_"){haptic("error");sfx("wrong");setResult({correct:false,wasClose:false,skipped:true});setCorrectStreak(0);setBurst("wrong");setTimeout(function(){setBurst(null);},700);var newLatest2=latest.current.concat([{question:q,correct:false,wasClose:false,skipped:true}]);latest.current=newLatest2;saveNow();return;}var qForCheck=isSnoozed&&origType==="typing"?Object.assign({},q,{correct:snoozeCorrect,mode:"multipleChoice"}):q;var r=checkAnswer(qForCheck,ans);r.snoozed=!!(isSnoozed&&origType==="typing");setResult(r);if(r.correct){var ns=correctStreak+1;setCorrectStreak(ns);haptic("success");sfx(ns>0&&ns%5===0?"streak":"correct");setBurst(ns>0&&ns%5===0?"streak":"correct");}else{setCorrectStreak(0);haptic("error");sfx("wrong");setBurst(r.wasClose?"close":"wrong");}setTimeout(function(){setBurst(null);},900);var newLatest=latest.current.concat([Object.assign({},r,{question:q})]);latest.current=newLatest;saveNow();}
+  function submit(ans){if(result)return;if(ans==="_SKIP_"){haptic("error");sfx("wrong");setResult({correct:false,wasClose:false,skipped:true});setCorrectStreak(0);setBurst("wrong");setTimeout(function(){setBurst(null);},700);queueRetry(q);if(q.retry)return;var newLatest2=latest.current.concat([{question:q,correct:false,wasClose:false,skipped:true}]);latest.current=newLatest2;saveNow();return;}var qForCheck=isSnoozed&&origType==="typing"?Object.assign({},q,{correct:snoozeCorrect,mode:"multipleChoice"}):q;var r=checkAnswer(qForCheck,ans);r.snoozed=!!(isSnoozed&&origType==="typing");setResult(r);if(r.correct){var ns=correctStreak+1;setCorrectStreak(ns);haptic("success");sfx(ns>0&&ns%5===0?"streak":"correct");setBurst(ns>0&&ns%5===0?"streak":"correct");}else{setCorrectStreak(0);haptic("error");sfx("wrong");setBurst(r.wasClose?"close":"wrong");}setTimeout(function(){setBurst(null);},900);if(!r.correct&&!r.wasClose)queueRetry(q);if(q.retry)return;var newLatest=latest.current.concat([Object.assign({},r,{question:q})]);latest.current=newLatest;saveNow();}
   var advancing=React.useRef(false);function advance(){if(advancing.current)return;advancing.current=true;setTimeout(function(){advancing.current=false;},2000);var delay=result&&result.correct?180:0;var currentLatest=latest.current;var nextIdx=idx+1;if(nextIdx>=questions.length){advancing.current=false;onFinish(currentLatest);}else{setTimeout(function(){setIdx(function(i){return i+1;});setSel(null);setTyped("");setResult(null);setShowNote(false);advancing.current=false;},delay);}}
   var snoozeMin=Math.floor(snoozeLeft/60);
   var snoozeSec=("0"+(snoozeLeft%60)).slice(-2);
@@ -2900,7 +3008,7 @@ function QuizScreen(props){
   var doneCount=latest.current.length;
   var correctCount=latest.current.filter(function(r){return r.correct;}).length;
   var opts=q.options||snoozeOpts;
-  return(<div style={{maxWidth:"var(--shell)",margin:"0 auto",display:"flex",flexDirection:"column",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
+  return(<div style={{maxWidth:"var(--shell)",margin:"0 auto",display:"flex",flexDirection:"column",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
 
     {/* ── Header ── */}
     <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,paddingTop:56,paddingLeft:14,paddingRight:14,paddingBottom:12,backgroundColor:"#fff",flexShrink:0}}>
@@ -2935,7 +3043,7 @@ function QuizScreen(props){
       {/* Mode chip */}
       <div style={{display:"flex",alignItems:"center",gap:6}}>
         <span style={{fontSize:11,fontWeight:800,padding:"4px 12px",borderRadius:20,color:"#555",backgroundColor:"#E8E8E8",letterSpacing:0.2}}>{isFB?TX("Complete the sentence","Completa la frase"):isMC?(snz?TX("Choose the Basque word","Elige la palabra en euskera"):TX("Choose the meaning","Elige el significado")):TX("Type in Basque","Escribe en euskera")}</span>
-        {isNewWord&&<span style={{fontSize:11,fontWeight:800,color:"#0E7A40",backgroundColor:"#EDFAF3",padding:"3px 8px",borderRadius:12}}>{TX("NEW","NUEVA")}</span>}
+        {q.retry?<span style={{fontSize:11,fontWeight:800,color:"#B45309",backgroundColor:"#FFF7E6",padding:"3px 8px",borderRadius:12}}>{TX("TRY AGAIN","OTRA VEZ")}</span>:isNewWord&&<span style={{fontSize:11,fontWeight:800,color:"#0E7A40",backgroundColor:"#EDFAF3",padding:"3px 8px",borderRadius:12}}>{TX("NEW","NUEVA")}</span>}
       </div>
 
       {/* ── Question card ── */}
@@ -3112,7 +3220,7 @@ function ResultsScreen(props){
   var tabs=[["summary",TX("Summary","Resumen")]];
   if(score.missedWords.length+score.closeWords.length>0)tabs.push(["missed",TX("Missed","Falladas")+(score.missedWords.length>0?" ("+score.missedWords.length+")":" ≈("+score.closeWords.length+")")]);
   tabs.push(["all",TX("All (","Todas (")+results.length+")"]);
-  return(<div style={{maxWidth:"var(--shell)",margin:"0 auto",backgroundColor:"#F2F2F7",minHeight:"100vh",animation:"fadeIn 0.2s ease"}}>
+  return(<div style={{maxWidth:"var(--shell)",margin:"0 auto",backgroundColor:PAGE_BG,minHeight:"100vh",animation:"fadeIn 0.2s ease"}}>
     {acc===100&&!props.planned&&<Confetti/>}
     <div data-hdr="1" style={{background:heroGrad,paddingTop:64,paddingLeft:20,paddingRight:20,paddingBottom:28,display:"flex",flexDirection:"column",alignItems:"center",borderBottomLeftRadius:32,borderBottomRightRadius:32}}>
       {/* Finishing a lesson is the moment worth marking. A plain practice
@@ -3134,7 +3242,7 @@ function ResultsScreen(props){
       <span style={{fontSize:streak>=7?36:28,filter:streak>=7?"drop-shadow(0 0 8px rgba(255,140,0,0.6))":"none",transition:"all 0.3s"}}>{streak>=7?"🔥":streak>=3?"⚡":streak>=1?"⭐":"😴"}</span>
       <div style={{flex:1}}>
         <p style={{margin:0,fontSize:14,fontWeight:800,color:"#1A1A1A"}}>{TX(streak+" day streak ","Racha de "+streak+(streak===1?" día ":" días "))}{streak===longest&&streak>1?TX(" ⭐ best!"," ⭐ ¡récord!"):""}</p>
-        <p style={{margin:0,fontSize:12,color:"#8E8E93"}}>{totalSessions===1?TX("Welcome to Ikasi & Go! Great first session!","¡Te damos la bienvenida a Ikasi & Go! ¡Gran primera sesión!"):smsg}</p>
+        <p style={{margin:0,fontSize:12,color:"#8E8E93"}}>{totalSessions===1?TX("Welcome to Ikasi & Go! Your first session is done.","¡Te damos la bienvenida a Ikasi & Go! Tu primera sesión está hecha."):smsg}</p>
         {milestoneEl}
         {isPro&&streak>=3&&!props.streakFrozen&&(
           <button onClick={function(){if(props.onUseStreakFreeze)props.onUseStreakFreeze();}} style={{marginTop:6,background:"none",border:"1px solid #E8E8E8",borderRadius:20,padding:"4px 12px",fontSize:11,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>{TX("❄️ Use streak freeze","❄️ Usar protector de racha")}</button>
@@ -3188,7 +3296,7 @@ function ResultsScreen(props){
             <button onClick={onUpgrade} style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,backgroundColor:"#FFF8F0",border:"1.5px solid #F59E0B",borderRadius:14,padding:"12px 16px",cursor:"pointer",fontFamily:"inherit",width:"100%"}}>
               <div style={{textAlign:"left"}}>
                 <p style={{margin:0,fontSize:13,fontWeight:800,color:"#D97706"}}>{TX("Unlock A2, B1, and B2 words","Desbloquea las palabras de A2, B1 y B2")}</p>
-                <p style={{margin:0,fontSize:11,color:"#8E8E93"}}>{TX("Retry missed words and more with Pro","Repite las palabras falladas y mucho más con Pro")}</p>
+                <p style={{margin:0,fontSize:11,color:"#8E8E93"}}>{TX("Every level, lesson, and story with Pro","Todos los niveles, lecciones e historias con Pro")}</p>
               </div>
               <span style={{color:"#D97706",fontWeight:900,fontSize:16,flexShrink:0}}>{"›"}</span>
             </button>
@@ -3217,15 +3325,13 @@ function ResultsScreen(props){
         </div>
       )}
       <div style={{display:"flex",gap:10,marginTop:16}}>
-        {isPro&&(score.genuinelyWrong>0||score.closeButWrong>0)?(
+        {(score.genuinelyWrong>0||score.closeButWrong>0)?(
           <button style={{flex:2,backgroundColor:"#19A85A",color:"#fff",border:"none",borderRadius:14,padding:"14px",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #0E7A40"}} onClick={function(){onRetry(score.missedWords.concat(score.closeWords).map(function(w){return w.id;}).filter(function(v,i,a){return a.indexOf(v)===i;}));}}>
             {TX("Practice mistakes","Practicar errores")} ({score.missedWords.length+score.closeWords.length})
           </button>
-        ):(!isPro&&(score.genuinelyWrong>0||score.closeButWrong>0))?(
-          <button style={{flex:1,backgroundColor:"#fff",color:"#333",border:"1.5px solid #E8E8E8",borderRadius:14,padding:"14px",fontSize:15,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 3px 0 #CCC"}} onClick={function(){onUpgrade&&onUpgrade();}}>{TX("Get Pro","Hazte Pro")}</button>
         ):null}
         <button style={{flex:1,backgroundColor:"#fff",color:"#555",border:"1.5px solid #E8E8E8",borderRadius:14,padding:"14px",fontSize:14,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}} onClick={function(){onHome();}}>{props.homeLabel||TX("Home","Inicio")}</button>
-        <button style={(isPro&&(score.genuinelyWrong>0||score.closeButWrong>0))?{flex:2,backgroundColor:"#fff",color:"#0E7A40",border:"1.5px solid #19A85A",borderRadius:14,padding:"14px",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}:{flex:2,backgroundColor:"#19A85A",color:"#fff",border:"none",borderRadius:16,padding:"14px",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #0E7A40",letterSpacing:-0.3}} onClick={function(){if(isLesson){onBackToLessons&&onBackToLessons();}else{onRetry([]);}}}>{isLesson?TX("Back to lessons \u2192","Volver a las lecciones \u2192"):props.nextLabel||TX("New quiz \u2192","Nuevo test \u2192")}</button>
+        <button style={((score.genuinelyWrong>0||score.closeButWrong>0))?{flex:2,backgroundColor:"#fff",color:"#0E7A40",border:"1.5px solid #19A85A",borderRadius:14,padding:"14px",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}:{flex:2,backgroundColor:"#19A85A",color:"#fff",border:"none",borderRadius:16,padding:"14px",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #0E7A40",letterSpacing:-0.3}} onClick={function(){if(isLesson){onBackToLessons&&onBackToLessons();}else{onRetry([]);}}}>{isLesson?TX("Back to lessons \u2192","Volver a las lecciones \u2192"):props.nextLabel||TX("New quiz \u2192","Nuevo test \u2192")}</button>
       </div>
     </div>
   </div>);}
@@ -3345,6 +3451,10 @@ function BrowseScreen(props){
   // and dropped when the learner leaves for the home screen.
   var kept=_BROWSE_KEEP||{};
   var _s0=useState(kept.query||"");var query=_s0[0];var setQuery=_s0[1];
+  // The clear button empties the field and leaves the keyboard up, so the
+  // next search can be typed straight away. It used to take focus from the
+  // field, which closed the keyboard and needed another tap on the field.
+  var searchRef=React.useRef(null);
   var _s1=useState(kept.lvl||"all");var filterLvl=_s1[0];var setFilterLvl=_s1[1];
   var _s2=useState(kept.topic||"all");var filterTopic=_s2[0];var setFilterTopic=_s2[1];
   var _s3=useState(null);var expanded=_s3[0];var setExpanded=_s3[1];
@@ -3383,7 +3493,7 @@ function BrowseScreen(props){
   // Words the current user can actually quiz (gated words are view-only teasers).
   var quizzable=useMemo(function(){return filtered.filter(function(w){return isPro||isFreeWord(w);});},[filtered,isPro]);
   return(
-    <div style={{maxWidth:"var(--shell)",margin:"0 auto",display:"flex",flexDirection:"column",minHeight:"100vh",backgroundColor:"#F2F2F7",animation:"fadeIn 0.2s ease"}}>
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",display:"flex",flexDirection:"column",minHeight:"100vh",backgroundColor:PAGE_BG,animation:"fadeIn 0.2s ease"}}>
       <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(20px + env(safe-area-inset-top,0px))",paddingLeft:16,paddingRight:16,paddingBottom:16,flexShrink:0}}>
         <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:14}}>
           {/* The visible circle and pill keep their size; the buttons around them
@@ -3396,8 +3506,8 @@ function BrowseScreen(props){
           <span style={{fontSize:12,fontWeight:700,color:"rgba(255,255,255,0.85)"}}>{numFmt(filtered.length)}</span>
         </div>
         <div style={{position:"relative"}}>
-          <input style={{width:"100%",border:"none",borderRadius:12,padding:"11px 40px 11px 14px",fontSize:15,fontWeight:500,color:"#1A1A1A",outline:"none",boxSizing:"border-box",backgroundColor:"rgba(255,255,255,0.95)"}} placeholder={TX("Search Basque or English...","Busca en euskera o en español...")} value={query} onChange={function(e){setQuery(e.target.value);setExpanded(null);setShowAll(false);}} autoComplete="off" spellCheck={false}/>
-          {query.length>0&&<button aria-label={TX("Clear search","Borrar la búsqueda")} onClick={function(){setQuery("");}} style={{position:"absolute",right:0,top:"50%",marginTop:-22,background:"none",border:"none",color:"#AEAEB2",fontSize:15,cursor:"pointer",width:44,height:44,padding:0,fontFamily:"inherit"}}>✕</button>}
+          <input style={{width:"100%",border:"none",borderRadius:12,padding:"11px 40px 11px 14px",fontSize:15,fontWeight:500,color:"#1A1A1A",outline:"none",boxSizing:"border-box",backgroundColor:"rgba(255,255,255,0.95)"}} placeholder={TX("Search Basque or English...","Busca en euskera o en español...")} ref={searchRef} value={query} onChange={function(e){setQuery(e.target.value);setExpanded(null);setShowAll(false);}} autoComplete="off" spellCheck={false}/>
+          {query.length>0&&<button aria-label={TX("Clear search","Borrar la búsqueda")} onMouseDown={function(e){e.preventDefault();}} onClick={function(){setQuery("");if(searchRef.current)searchRef.current.focus();}} style={{position:"absolute",right:0,top:"50%",marginTop:-22,background:"none",border:"none",color:"#AEAEB2",fontSize:15,cursor:"pointer",width:44,height:44,padding:0,fontFamily:"inherit"}}>✕</button>}
         </div>
       </div>
       <div style={{backgroundColor:"#fff",borderBottom:"1px solid #E8E8E8",padding:"10px 16px",flexShrink:0}}>
@@ -3515,9 +3625,9 @@ function PaywallScreen(props){
     {label:TX(proWords+" more words",proWords+" palabras más"),sub:TX("All of A2, B1, and B2, on top of the "+freeCount+" free A1 words","Todo A2, B1 y B2, además de las "+freeCount+" palabras gratuitas de A1")},
     {label:TX(proLessons+" more lessons",proLessons+" lecciones más"),sub:TX("The rest of the guided path, and every lesson added later","El resto del camino guiado y todas las lecciones que se añadan después")},
     {label:TX(proStories+" more stories",proStories+" historias más"),sub:TX("Longer Basque stories at A2, B1, and B2","Historias más largas en euskera en A2, B1 y B2")},
-    {label:TX("Memory Pairs and Tap the Word, unlocked","Parejas y Toca la palabra, desbloqueados"),sub:TX("Free plays them with A1 words. Pro plays all "+numFmt(vocabCount)+".","Gratis se juega con las palabras de A1. Con Pro, con las "+numFmt(vocabCount)+".")},
+    {label:TX("Memory Pairs","Parejas"),sub:TX("Match words face up, from memory, or against the clock, with boards dealt from Word Memory","Empareja palabras boca arriba, de memoria o contra el reloj, con tableros sacados de tu Memoria de palabras")},
+    {label:TX("Tap the Word, unlocked","Toca la palabra, desbloqueado"),sub:TX("Free plays it with A1 words. Pro plays all "+numFmt(vocabCount)+".","Gratis se juega con las palabras de A1. Con Pro, con las "+numFmt(vocabCount)+".")},
     {label:"Kalkulagailua",sub:TX("A math game for Basque numbers, from zero to a thousand","Un juego de cálculo con los números en euskera, del cero al mil")},
-    {label:TX("Retry missed words","Repetir las palabras falladas"),sub:TX("Drill your weakest words until they stick","Practica las palabras que más te cuestan hasta que se te queden")},
     {label:TX("Cumulative mode","Modo acumulativo"),sub:TX("Mix lower levels into any session","Mezcla niveles anteriores en cualquier sesión")},
     {label:TX("Word Memory at every level","Memoria de palabras en todos los niveles"),sub:TX("Spaced review for A2, B1, and B2 words too","Repaso espaciado también para las palabras de A2, B1 y B2")},
   ];
@@ -3525,7 +3635,7 @@ function PaywallScreen(props){
   // lifetime unlock makes its own, narrower promise in the callout above.
   if(annual)features.unshift({label:TX("Everything new, as it arrives","Todo lo nuevo, en cuanto llegue"),sub:TX("New lessons, games, and features added while you subscribe","Nuevas lecciones, juegos y funciones que se añadan mientras dure tu suscripción")});
   return(
-    <div style={{maxWidth:"var(--shell)",margin:"0 auto",backgroundColor:"#F2F2F7",minHeight:"100vh",display:"flex",flexDirection:"column",animation:"fadeIn 0.2s ease"}}>
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",backgroundColor:PAGE_BG,minHeight:"100vh",display:"flex",flexDirection:"column",animation:"fadeIn 0.2s ease"}}>
       <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingTop:"max(36px, calc(env(safe-area-inset-top, 0px) + 8px))",paddingBottom:0,paddingLeft:"calc(var(--bleed-ofs) + 24px)",paddingRight:"calc(var(--bleed-ofs) + 24px)",textAlign:"center",flexShrink:0,position:"relative"}}>
         <button onClick={onContinueFree} aria-label={TX("Close","Cerrar")} style={{position:"absolute",top:"calc(env(safe-area-inset-top, 20px) + 8px)",right:16,zIndex:10,background:"rgba(255,255,255,0.25)",border:"none",color:"#fff",width:36,height:36,borderRadius:"50%",cursor:"pointer",fontSize:18,fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",lineHeight:1}}>✕</button>
         <Logo size={44}/>
@@ -3627,14 +3737,51 @@ function PairsScreen(props){
   // included, a player who never forgot a card and took two seconds a move
   // won the Hard board about one time in eleven.
   var SIZES=[{key:'small',label:TX('Easy','Fácil'),pairs:4,timedSecs:60},{key:'medium',label:TX('Medium','Medio'),pairs:6,timedSecs:90},{key:'large',label:TX('Hard','Difícil'),pairs:8,timedSecs:120}];
-  var _t=useState('greetings');var topic=_t[0];var setTopic=_t[1];
+  // Review deals from Word Memory: the words most due come first. Due means
+  // the same as on home, a review date within the next 12 hours. The chip
+  // shows once at least four words have been seen, and Pairs opens on it when
+  // at least four are due. A game answer still leaves Word Memory alone.
+  var srsData=props.srsData||{};
+  var reviewNow=Date.now()+SRS_SOON;
+  var reviewList=VOCABULARY.filter(function(w){
+    var d=srsData[w.id];
+    if(!d||!d.nextReview)return false;
+    if(!isPro&&!isFreeWord(w))return false;
+    return !sameBothWays(w);
+  }).sort(function(a,b){return new Date(srsData[a.id].nextReview)-new Date(srsData[b.id].nextReview);});
+  var reviewDue=reviewList.filter(function(w){return new Date(srsData[w.id].nextReview).getTime()<=reviewNow;}).length;
+  var reviewOK=reviewList.length>=4;
+  var _t=useState(function(){return reviewDue>=4?'review':'greetings';});var topic=_t[0];var setTopic=_t[1];
+  function topicName(t){return t==='review'?TX("Review","Repaso"):topicShort(t);}
   var _sz=useState('medium');var size=_sz[0];var setSize=_sz[1];
-  var _mode=useState('classic');var mode=_mode[0];var setMode=_mode[1];
+  var _mode=useState('match'); // Match first: it practices meaning, Classic practices position.
+  var mode=_mode[0];var setMode=_mode[1];
+  // The last mode picked is remembered. The first board waits for it, so a
+  // Classic player doesn't see a Match board dealt and then replaced.
+  var _mr=useState(false);var modeReady=_mr[0];var setModeReady=_mr[1];
+  React.useEffect(function(){
+    var done=false;
+    function finish(){if(!done){done=true;setModeReady(true);}}
+    try{STORE.get('pairs_mode').then(function(r){
+      var m=r&&r.value;
+      if(m==='classic'||m==='timed'||m==='match')setMode(m);
+      finish();
+    }).catch(finish);}catch(e){finish();}
+    // Storage that never answers still gets a board.
+    var t=setTimeout(finish,1500);
+    return function(){clearTimeout(t);};
+  },[]);
+  function chooseMode(m){
+    setMode(m);
+    try{STORE.set('pairs_mode',m).catch(function(){});}catch(e){}
+  }
   var _f=useState([]);var flipped=_f[0];var setFlipped=_f[1];
   var _m=useState([]);var matched=_m[0];var setMatched=_m[1];
   var _mv=useState(0);var moves=_mv[0];var setMoves=_mv[1];
   var _cards=useState([]);var cards=_cards[0];var setCards=_cards[1];
   var _locked=useState(false);var locked=_locked[0];var setLocked=_locked[1];
+  var _sw=useState(false);var showWords=_sw[0];var setShowWords=_sw[1];
+  var wordsRef=useRef(null);
   var _won=useState(false);var won=_won[0];var setWon=_won[1];
   var _failed=useState(false);var failed=_failed[0];var setFailed=_failed[1];
   var _secs=useState(0);var secs=_secs[0];var setSecs=_secs[1];
@@ -3655,7 +3802,11 @@ function PairsScreen(props){
   function fmtT(n){var m=Math.floor(n/60);return m>0?m+TX("m "," min ")+("0"+(n%60)).slice(-2)+TX("s"," s"):n+TX("s"," s");}
   // Tea, Banana, Sofa and five more are spelled the same in both languages.
   // As a pair they are two identical cards, so they are left off the board.
-  function sameBothWays(w){return (w.basque||"").trim().toLowerCase()===(w.english||"").trim().toLowerCase();}
+  // Accents are ignored, so Sofa and Sofá, Gastronomia and Gastronomía, and
+  // Formula and Fórmula stay off Spanish boards too. In Match, with every card
+  // face up, two cards that look the same give the pair away.
+  function plainForm(x){return (x||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+  function sameBothWays(w){return plainForm(w.basque)===plainForm(w.english);}
   var timerRef=React.useRef(null);
   var chipRowRef=React.useRef(null);
   var boardKey=React.useRef(0);
@@ -3670,7 +3821,7 @@ function PairsScreen(props){
   // Math.min, so an oversized choice never broke anything, it just quietly dealt
   // fewer pairs than the button promised: a free player picking Hard in city got
   // four pairs, because city has four A1 words and free play is A1 only.
-  var poolCount=VOCABULARY.filter(function(w){
+  var poolCount=topic==='review'?reviewList.length:VOCABULARY.filter(function(w){
     if(w.topic!==topic)return false;
     if(!isPro&&!isFreeWord(w))return false;
     if(sameBothWays(w))return false;
@@ -3681,9 +3832,13 @@ function PairsScreen(props){
   var sizeCfg=availSizes.find(function(s){return s.key===size;})||availSizes[availSizes.length-1];
   var effSize=sizeCfg.key;
   var isTimed=mode==='timed';
+  // Match: every card face up, Basque on the left and meanings on the right,
+  // each column shuffled. A miss means not knowing the word, where in Classic
+  // it is usually a forgotten position. Untimed, with its own records.
+  var isMatch=mode==='match';
 
   React.useEffect(function(){
-    var key='pairs_best_'+topic+'_'+effSize+(isTimed?'_timed':'');
+    var key='pairs_best_'+topic+'_'+effSize+(isTimed?'_timed':isMatch?'_match':'');
     bestRef.current={moves:0,time:0};setBestMoves(0);setBestTime(0);
     try{STORE.get(key).then(function(r){
       if(r&&r.value){
@@ -3709,31 +3864,42 @@ function PairsScreen(props){
       if(sameBothWays(w))return false;
       return true;
     });
-    if(pool.length<4){pool=VOCABULARY.filter(function(w){return w.topic===topic&&w.cefr==="A1"&&!sameBothWays(w);});}
+    if(topic!=='review'&&pool.length<4){pool=VOCABULARY.filter(function(w){return w.topic===topic&&w.cefr==="A1"&&!sameBothWays(w);});}
+    var order;
+    if(topic==='review'){
+      // Every due word is in the running, shuffled so Play again deals a
+      // different board. If fewer are due than the board holds, the rest
+      // come from the words due soonest after them.
+      pool=reviewList;
+      var due=reviewList.slice(0,reviewDue),later=reviewList.slice(reviewDue,reviewDue+sizeCfg.pairs*2);
+      order=shuffled(due).concat(shuffled(later)).concat(reviewList.slice(reviewDue+sizeCfg.pairs*2));
+    }
     var n=Math.min(sizeCfg.pairs,pool.length);
     // A board never holds two words whose meanings overlap. Gabon, "Good
     // evening / Good night", and Gau on, "Good evening", could be dealt
     // together, and picking the other Good evening counted as a miss. The
     // second pass only runs if a topic cannot fill the board without one.
-    var order=shuffled(pool);var chosen=[];
+    if(!order)order=shuffled(pool);var chosen=[];
     order.forEach(function(w){if(chosen.length<n&&noMeaningClash(chosen,w).length===chosen.length)chosen.push(w);});
     order.forEach(function(w){if(chosen.length<n&&chosen.indexOf(w)===-1)chosen.push(w);});
     var pc=chosen.length;
-    var pairs=shuffled(
-      chosen.map(function(w,i){return{uid:i,type:'basque',text:w.basque,pair:i};}).concat(
-      chosen.map(function(w,i){return{uid:i+pc,type:'english',text:w.english,pair:i};}))
-    );
+    var bq=chosen.map(function(w,i){return{uid:i,type:'basque',text:w.basque,pair:i,wordId:w.id};});
+    var mn=chosen.map(function(w,i){return{uid:i+pc,type:'english',text:w.english,pair:i,wordId:w.id};});
+    var pairs;
+    if(isMatch){bq=shuffled(bq);mn=shuffled(mn);pairs=[];for(var pi=0;pi<pc;pi++){pairs.push(bq[pi]);pairs.push(mn[pi]);}}
+    else pairs=shuffled(bq.concat(mn));
     var initSecs=isTimed?sizeCfg.timedSecs:0;
     secsRef.current=initSecs;
     setCards(pairs);setFlipped([]);setMatched([]);setMoves(0);setLocked(false);
     setWon(false);setFailed(false);setSecs(initSecs);setFinalSecs(0);setStarted(false);
     movesRef.current=0;
-    setPairCount(pc);setMismatch(false);setNewBest(null);setPenalty(false);
+    setPairCount(pc);setMismatch(false);setNewBest(null);setPenalty(false);setShowWords(false);
     boardKey.current=boardKey.current+1;
   }
 
   var vocabVer=_VOCAB.length;
-  React.useEffect(function(){buildGame();},[topic,effSize,mode,vocabVer]);
+  React.useEffect(function(){if(topic==='review'&&!reviewOK)setTopic('greetings');},[topic,reviewOK]);
+  React.useEffect(function(){if(modeReady)buildGame();},[topic,effSize,mode,vocabVer,modeReady]);
 
   function startTimer(){
     clearInterval(timerRef.current);
@@ -3774,7 +3940,7 @@ function PairsScreen(props){
     // The first board played here has nothing to beat, so it is "first",
     // which saves the record and gets no star.
     setNewBest(!prev.moves&&!prev.time?"first":betterMoves&&betterTime?"both":betterMoves?"moves":"time");
-    var key='pairs_best_'+topic+'_'+effSize+(isTimed?'_timed':'');
+    var key='pairs_best_'+topic+'_'+effSize+(isTimed?'_timed':isMatch?'_match':'');
     try{STORE.set(key,JSON.stringify(next)).catch(function(){});}catch(e){}
   }
 
@@ -3788,6 +3954,9 @@ function PairsScreen(props){
       setStarted(true);
       startTimer();
     }
+    // In Match, a second tap in the same column changes the pick instead of
+    // counting as a try.
+    if(isMatch&&flipped.length===1&&cards[flipped[0]].type===card.type){setFlipped([idx]);sfx("flip");return;}
     var newFlipped=flipped.concat([idx]);
     setFlipped(newFlipped);
     sfx("flip");
@@ -3799,6 +3968,7 @@ function PairsScreen(props){
       setMoves(movesRef.current);
       setLocked(true);
       if(a.pair===b.pair&&a.type!==b.type){
+        if(props.onAnswer)props.onAnswer(a.wordId,true);
         haptic("success");sfx("correct");
         // The board is won the moment its last pair is turned, so the clock
         // stops here. It used to run on through the 0.4s the cards take to
@@ -3811,6 +3981,11 @@ function PairsScreen(props){
         var last=newMatched.length===pairCount;
         var elapsed=0;
         if(last){clearInterval(timerRef.current);elapsed=isTimed?sizeCfg.timedSecs-secsRef.current:secsRef.current;}
+        // In Match every card is face up, so there is nothing to settle: the
+        // pair turns green and the next tap counts at once. Waiting 0.4s here
+        // dropped a quick player's next tap, and the tap after it could
+        // count as a wrong move.
+        if(isMatch&&!last){setMatched(newMatched);setFlipped([]);setLocked(false);return;}
         setTimeout(function(){
           // Shuffle pressed while the cards were settling deals a new board.
           if(boardKey.current!==board)return;
@@ -3856,27 +4031,65 @@ function PairsScreen(props){
   // minutes start. "1 min 25 s" is the right way to write it out, and it is
   // what fmtT gives a sentence, but it is too wide for a box this size and
   // pushed the line under the title onto two lines.
-  var timeStr=mins>0?(LANG==="es"?mins+':'+ss:mins+'m '+ss+'s'):displaySecs+TX('s',' s');
+  // The header clock reads 1:05 past a minute in both languages. "1m 05s"
+  // was wide enough to push the title onto two lines on a 362pt phone.
+  var timeStr=mins>0?mins+':'+ss:displaySecs+TX('s',' s');
   var fmins=Math.floor(finalSecs/60);var fss=('0'+(finalSecs%60)).slice(-2);
   var finalTimeStr=fmins>0?(LANG==="es"?fmins+':'+fss:fmins+'m '+fss+'s'):finalSecs+TX('s',' s');
-  var cols=sizeCfg.pairs<=4?'repeat(2,1fr)':sizeCfg.pairs<=6?'repeat(3,1fr)':'repeat(4,1fr)';
+  var cols=isMatch?'repeat(2,1fr)':sizeCfg.pairs<=4?'repeat(2,1fr)':sizeCfg.pairs<=6?'repeat(3,1fr)':'repeat(4,1fr)';
   var waitingForSecond=flipped.length===1&&!locked;
+
+  // The words on the board, in the order they were dealt, for the list on
+  // the end-of-board sheet. On Time's up the pairs left unmatched are marked.
+  var boardWords=[];
+  cards.forEach(function(c){
+    if(!boardWords[c.pair])boardWords[c.pair]={pair:c.pair,basque:"",meaning:""};
+    if(c.type==='basque')boardWords[c.pair].basque=c.text;else boardWords[c.pair].meaning=c.text;
+  });
+  boardWords=boardWords.filter(Boolean);
+  function toggleWords(){
+    var open=!showWords;setShowWords(open);
+    if(open)setTimeout(function(){if(wordsRef.current)wordsRef.current.scrollIntoView({behavior:"smooth",block:"nearest"});},50);
+  }
+  function wordList(markMissed){
+    return(
+      <div style={{marginBottom:14}}>
+        <button onClick={toggleWords} aria-expanded={showWords} style={{width:"100%",padding:"10px 12px",borderRadius:14,border:"none",backgroundColor:"#F2F2F7",color:"#1A1A1A",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",gap:6}}>
+          {showWords?TX("Hide the words","Ocultar las palabras"):TX("See the "+boardWords.length+" words","Ver las "+boardWords.length+" palabras")}
+          <span aria-hidden="true" style={{fontSize:11,color:"#8E8E93",transform:showWords?"rotate(180deg)":"none",transition:"transform 0.2s"}}>▼</span>
+        </button>
+        {showWords&&(
+          <div ref={wordsRef} style={{marginTop:8,textAlign:"left",border:"1px solid #EEEEEE",borderRadius:14,overflow:"hidden"}}>
+            {boardWords.map(function(w,i){
+              var missed=markMissed&&matched.indexOf(w.pair)===-1;
+              return(
+                <div key={w.pair} style={{display:"flex",alignItems:"baseline",gap:10,padding:"9px 12px",borderTop:i?"1px solid #F2F2F7":"none",backgroundColor:missed?"#FEF2F2":"#fff"}}>
+                  <span lang="eu" style={{flex:"0 0 42%",fontSize:15,fontWeight:900,color:missed?"#B91C1C":"#0E7A40",overflowWrap:"anywhere"}}>{w.basque}</span>
+                  <span style={{flex:1,fontSize:14,color:"#3A3A3C",fontWeight:600,overflowWrap:"anywhere"}}>{w.meaning}{missed&&<span style={{display:"block",fontSize:11,color:"#B91C1C",fontWeight:800,marginTop:2}}>{TX("Not matched","Sin emparejar")}</span>}</span>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    );
+  }
   var timerDanger=isTimed&&secs<=10&&started;
   var timerColor=timerDanger?"#EF4444":"#19A85A";
   var timerPct=isTimed?(secs/sizeCfg.timedSecs*100):100;
   var starred=!!newBest&&newBest!=="first";
 
   return(
-    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
 
       {/* ── Header ── */}
       <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,background:"linear-gradient(160deg,#0E7A40,#19A85A)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:14}}>
         {/* An arrow to go back to the games, a cross to quit a round partway. */}
         <button className="hit44" aria-label={(started&&!won&&!failed)?TX("Close","Cerrar"):TX("Back","Atrás")} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{(started&&!won&&!failed)?"✕":"←"}</button>
-        <div style={{flex:1}}>
-          <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>{TX("Memory Pairs","Parejas")}</p>
-          <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.75)",fontWeight:600}}>
-            {started&&moves>0?matched.length+"/"+pairCount+TX(" matched"," emparejadas"):topicShort(topic)+" · "+sizeCfg.label}
+        <div style={{flex:1,minWidth:0}}>
+          <p style={{margin:0,fontSize:"clamp(15px, 4.4vw, 20px)",fontWeight:900,color:"#fff",letterSpacing:-0.5,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{TX("Memory Pairs","Parejas")}</p>
+          <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.75)",fontWeight:600,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>
+            {started&&moves>0?matched.length+"/"+pairCount+TX(" matched"," emparejadas"):topicName(topic)+" · "+sizeCfg.label}
           </p>
         </div>
         <div style={{display:"flex",gap:5,alignItems:"center"}}>
@@ -3908,12 +4121,12 @@ function PairsScreen(props){
           the whole board up by a third of a card under the player's finger. */}
       {(
         <div className="hscroll" ref={chipRowRef} aria-disabled={started} style={{display:"flex",gap:5,overflowX:"auto",padding:"8px 14px",WebkitOverflowScrolling:"touch",backgroundColor:"#fff",borderBottom:"1px solid #E8E8E8",opacity:started?0.4:1,pointerEvents:started?"none":"auto",transition:"opacity 0.2s"}}>
-          {TOPICS_LIST.map(function(t){
+          {(reviewOK?['review'].concat(TOPICS_LIST):TOPICS_LIST).map(function(t){
             var active=t===topic;var isFree=true;// depth-gate: games run on A1, all topics free
             return(
               <button key={t} disabled={started} data-active={active?"true":"false"} onClick={function(){if(started)return;if(!isFree){onUpgrade();return;}setTopic(t);}}
                 style={{flexShrink:0,fontSize:12,padding:"9px 13px",borderRadius:20,border:"1.5px solid "+(active?"#19A85A":"#E8E8E8"),backgroundColor:active?"#19A85A":"#fff",color:active?"#fff":isFree?"#555":"#CCC",cursor:"pointer",fontWeight:700,fontFamily:"inherit",transition:"all 0.15s"}}>
-                {!isFree?"🔒 ":""}{topicShort(t)}
+                {!isFree?"🔒 ":""}{topicName(t)}{t==='review'&&reviewDue>0&&<span aria-label={TX(reviewDue+" due",reviewDue+" pendientes")} style={{marginLeft:6,fontSize:11,fontWeight:900,padding:"1px 6px",borderRadius:10,backgroundColor:active?"rgba(255,255,255,0.25)":"#EDFAF3",color:active?"#fff":"#0E7A40"}}>{reviewDue}</span>}
               </button>
             );
           })}
@@ -3939,7 +4152,7 @@ function PairsScreen(props){
             var isMatched=matched.indexOf(card.pair)!==-1;
             var isMismatched=mismatch&&flipped.indexOf(idx)!==-1&&!isMatched;
             var isWaiting=waitingForSecond&&isFlipped;
-            var show=isFlipped||isMatched;
+            var show=isMatch||isFlipped||isMatched;
             // A card is a button to a screen reader, with a label: every other
             // game uses real buttons, and these were unlabelled boxes that read
             // as "?" with nothing to say they could be turned.
@@ -3951,16 +4164,16 @@ function PairsScreen(props){
             var bg=isMatched?"#EDFAF3":isMismatched?"#FEF2F2":show?"#fff":"#0E7A40";
             var border=isMatched?"#19A85A":isWaiting?"#F97316":isMismatched?"#EF4444":show?"#E0E0E0":"#093D24";
             var shadow=isMatched?"inset 0 0 0 1px rgba(25,168,90,0.2)":isMismatched?"0 0 0 3px rgba(239,68,68,0.15)":isWaiting?"0 0 0 3px rgba(249,115,22,0.2), 0 8px 20px rgba(14,122,64,0.3)":isFlipped?"0 8px 20px rgba(0,0,0,0.15)":"0 3px 10px rgba(14,122,64,0.25)";
-            var fzMax=sizeCfg.pairs<=4?17:sizeCfg.pairs<=6?14:13;
+            var fzMax=isMatch?15:sizeCfg.pairs<=4?17:sizeCfg.pairs<=6?14:13;
             return(
               <div key={card.uid} data-card="1" role="button" tabIndex={isMatched?-1:0} aria-disabled={isMatched}
                 aria-label={show?(card.text+", "+(card.type==='basque'?TX("Basque","euskera"):TX("English","español"))+(isMatched?TX(", matched",", emparejada"):"")):TX("Card "+(idx+1)+" of "+cards.length+", face down","Carta "+(idx+1)+" de "+cards.length+", boca abajo")}
                 onKeyDown={function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();onFlip(idx);}}}
                 onClick={function(){onFlip(idx);}}
                 style={{
-                  aspectRatio:sizeCfg.pairs<=4?"5/3":sizeCfg.pairs<=6?"1":HARD_RATIO,
+                  aspectRatio:isMatch?undefined:sizeCfg.pairs<=4?"5/3":sizeCfg.pairs<=6?"1":HARD_RATIO,minHeight:isMatch?(sizeCfg.pairs<=6?64:54):undefined,
                   borderRadius:18,
-                  cursor:isMatched?"default":show?"default":"pointer",
+                  cursor:isMatched?"default":(show&&!isMatch)?"default":"pointer",
                   transition:"transform 0.18s cubic-bezier(0.34,1.56,0.64,1), background-color 0.15s, box-shadow 0.2s, border-color 0.2s",
                   transform:isMatched?"scale(0.93)":isFlipped?"scale(1.06)":isMismatched?"scale(0.92)":"scale(1)",
                   backgroundColor:bg,border:"1.5px solid "+border,boxShadow:shadow,
@@ -4010,7 +4223,7 @@ function PairsScreen(props){
       {/* ── Failed overlay (timed mode) ── */}
       {failed&&(
         <div style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.6)",zIndex:200,display:"flex",alignItems:"flex-end"}}>
-          <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",paddingBottom:40}}>
+          <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",paddingBottom:40,maxHeight:"100%",overflowY:"auto"}}>
             <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"12px auto 0"}}/>
             <div style={{padding:"20px 24px 0",textAlign:"center"}}>
               <div style={{width:72,height:72,borderRadius:"50%",background:"linear-gradient(135deg,#991B1B,#EF4444)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:34,boxShadow:"0 8px 24px rgba(239,68,68,0.3)"}}>⏰</div>
@@ -4024,9 +4237,10 @@ function PairsScreen(props){
                   </div>
                 );})}
               </div>
+              {wordList(true)}
               <div style={{display:"flex",gap:10}}>
                 <button onClick={function(){buildGame();}} style={{flex:1,padding:"15px",borderRadius:18,border:"none",backgroundColor:"#EF4444",color:"#fff",fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #991B1B"}}>{TX("Try again","Intentar de nuevo")}</button>
-                <button onClick={function(){setMode('classic');buildGame();}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{TX("Classic mode","Modo clásico")}</button>
+                <button onClick={function(){chooseMode('classic');}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{TX("Classic mode","Modo clásico")}</button>
               </div>
               {/* The sheet covers the header, close button and all. */}
               <button onClick={onBack} style={{marginTop:12,background:"none",border:"none",color:"#8E8E93",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit",padding:"6px 12px"}}>{TX("Back to games","Volver a los juegos")}</button>
@@ -4038,13 +4252,13 @@ function PairsScreen(props){
       {/* ── Win overlay ── */}
       {won&&(
         <div style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.55)",zIndex:200,display:"flex",alignItems:"flex-end"}}>
-          <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",paddingBottom:40}}>
+          <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",paddingBottom:40,maxHeight:"100%",overflowY:"auto"}}>
             {/* Drag handle */}
             <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"12px auto 0"}}/>
             <div style={{padding:"20px 24px 0",textAlign:"center"}}>
               <div style={{width:72,height:72,borderRadius:"50%",background:starred?"linear-gradient(135deg,#F97316,#FBBF24)":"linear-gradient(135deg,#0E7A40,#19A85A)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:34,boxShadow:starred?"0 8px 24px rgba(249,115,22,0.35)":"0 8px 24px rgba(25,168,90,0.3)"}}>{starred?"⭐":"🎉"}</div>
               <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{newBest==="both"?TX("Best on both counts!","¡Récord en las dos cosas!"):newBest==="moves"?TX("Fewest moves yet!","¡Tu menor número de jugadas!"):newBest==="time"?TX("Fastest yet!","¡Tu mejor tiempo!"):TX("All matched!","¡Todas emparejadas!")}</p>
-              <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93",fontWeight:600}}>{topicShort(topic)} · {sizeCfg.label}{isTimed?TX(" · ⏱️ Timed"," · ⏱️ Con tiempo"):""}</p>
+              <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93",fontWeight:600}}>{topicName(topic)} · {sizeCfg.label}{isTimed?TX(" · ⏱️ Timed"," · ⏱️ Con tiempo"):isMatch?TX(" · Match"," · Relacionar"):""}</p>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:10,marginBottom:16}}>
                 {[{v:moves,l:TX("Moves","Jugadas"),c:"#1A1A1A"},{v:finalTimeStr,l:isTimed?TX("Used","Usado"):TX("Time","Tiempo"),c:"#19A85A"},{v:pairCount,l:TX("Pairs","Parejas"),c:"#F97316"}].map(function(s){return(
                   <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 8px"}}>
@@ -4058,6 +4272,7 @@ function PairsScreen(props){
               </div>}
               {/* Left out when it would only repeat the numbers above it. */}
               {(bestMoves>0||bestTime>0)&&newBest!=="first"&&newBest!=="both"&&<p style={{margin:"0 0 16px",fontSize:12,color:"#8E8E93",fontWeight:600}}>{TX("Best here: fewest "+bestMoves+" moves · fastest "+fmtT(bestTime),"Tu récord aquí: "+bestMoves+" jugadas · "+fmtT(bestTime))}</p>}
+              {wordList(false)}
               <div style={{display:"flex",gap:10}}>
                 <button onClick={function(){buildGame();}} style={{flex:1,padding:"15px",borderRadius:18,border:"none",backgroundColor:"#19A85A",color:"#fff",fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #0E7A40"}}>{TX("Play again","Jugar otra vez")}</button>
                 <button onClick={function(){var next=TOPICS_LIST[(TOPICS_LIST.indexOf(topic)+1)%TOPICS_LIST.length];setTopic(next);}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{TX("Next topic","Siguiente tema")}</button>
@@ -4077,17 +4292,23 @@ function PairsScreen(props){
             <div style={{padding:"0 20px"}}>
               <p style={{margin:"0 0 10px",fontSize:16,fontWeight:900,color:"#1A1A1A"}}>{TX("Mode","Modo")}</p>
               <div style={{display:"flex",gap:8,marginBottom:20}}>
-                <button onClick={function(){setMode('classic');closeSettings();}}
+                <button onClick={function(){chooseMode('classic');closeSettings();}}
                   style={{flex:1,padding:"12px 8px",borderRadius:14,border:"2px solid "+(mode==='classic'?"#19A85A":"#E8E8E8"),backgroundColor:mode==='classic'?"#EDFAF3":"#F2F2F7",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
                   <p style={{margin:0,fontSize:18}}>🃏</p>
                   <p style={{margin:"4px 0 0",fontSize:12,fontWeight:900,color:mode==='classic'?"#19A85A":"#555"}}>{TX("Classic","Clásico")}</p>
                   <p style={{margin:"1px 0 0",fontSize:11,color:"#8E8E93"}}>{TX("No time limit","Sin límite de tiempo")}</p>
                 </button>
-                <button onClick={function(){setMode('timed');closeSettings();}}
+                <button onClick={function(){chooseMode('timed');closeSettings();}}
                   style={{flex:1,padding:"12px 8px",borderRadius:14,border:"2px solid "+(mode==='timed'?"#EF4444":"#E8E8E8"),backgroundColor:mode==='timed'?"#FEF2F2":"#F2F2F7",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
                   <p style={{margin:0,fontSize:18}}>⏱️</p>
                   <p style={{margin:"4px 0 0",fontSize:12,fontWeight:900,color:mode==='timed'?"#EF4444":"#555"}}>{TX("Timed","Con tiempo")}</p>
                   <p style={{margin:"1px 0 0",fontSize:11,color:"#8E8E93"}}>{TX("Race the clock","Contra el reloj")}</p>
+                </button>
+                <button onClick={function(){chooseMode('match');closeSettings();}}
+                  style={{flex:1,padding:"12px 8px",borderRadius:14,border:"2px solid "+(mode==='match'?"#19A85A":"#E8E8E8"),backgroundColor:mode==='match'?"#EDFAF3":"#F2F2F7",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
+                  <p style={{margin:0,fontSize:18}}>🔗</p>
+                  <p style={{margin:"4px 0 0",fontSize:12,fontWeight:900,color:mode==='match'?"#19A85A":"#555"}}>{TX("Match","Relacionar")}</p>
+                  <p style={{margin:"1px 0 0",fontSize:11,color:"#8E8E93"}}>{TX("All cards face up","Cartas boca arriba")}</p>
                 </button>
               </div>
               <p style={{margin:"0 0 10px",fontSize:16,fontWeight:900,color:"#1A1A1A"}}>{TX("Difficulty","Dificultad")}</p>
@@ -4103,7 +4324,7 @@ function PairsScreen(props){
               </div>
               {(bestMoves>0||bestTime>0)&&(
                 <div style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 14px",display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}>
-                  <span style={{fontSize:12,color:"#8E8E93",fontWeight:600}}>{topicShort(topic)} · {sizeCfg.label}</span>
+                  <span style={{fontSize:12,color:"#8E8E93",fontWeight:600}}>{topicName(topic)} · {sizeCfg.label}</span>
                   <span style={{fontSize:12,color:"#19A85A",fontWeight:800,textAlign:"right"}}>{TX("Fewest "+bestMoves+" moves · fastest "+fmtT(bestTime),"Mínimo "+bestMoves+" jugadas · mejor tiempo "+fmtT(bestTime))}</span>
                 </div>
               )}
@@ -4120,9 +4341,10 @@ var GAME_TOTALS={txoko:31,ordutegi:23,arbola:10};
 function GamesScreen(props){
   var onBack=props.onBack,onPairs=props.onPairs,onTap=props.onTap,onTxoko=props.onTxoko,onOrdutegi=props.onOrdutegi,onKoloreak=props.onKoloreak,onArbola=props.onArbola,onKalkulua=props.onKalkulua,isPro=props.isPro,onUpgrade=props.onUpgrade;
   // pro:true locks a game behind the purchase. All six games that shipped
-  // before this flag existed stay free, deliberately: they were free from
-  // day one and taking them back would punish the people who already have
-  // them. New games can set it. Kalkulagailua (1.10) is the first that does.
+  // before this flag existed were kept free, since taking a game back
+  // punishes the people who already have it. Kalkulagailua (1.10) was the
+  // first Pro game. Memory Pairs moved to Pro in 1.14, Joe's call, when it
+  // gained boards dealt from Word Memory.
   var _pairsBest=useState(null);var pairsBest=_pairsBest[0];var setPairsBest=_pairsBest[1];
   var _tapBest=useState(null);var tapBest=_tapBest[0];var setTapBest=_tapBest[1];
   var _txokoBest=useState(null);var txokoBest=_txokoBest[0];var setTxokoBest=_txokoBest[1];
@@ -4192,11 +4414,11 @@ function GamesScreen(props){
     {id:"tap",emoji:"⚡",title:TX("Tap the Word","Toca la palabra"),desc:TX("Tap the right translation before the timer runs out. Speed increases every 3 rounds","Toca la traducción correcta antes de que se acabe el tiempo. La velocidad aumenta cada 3 rondas"),tag:TX("Speed","Velocidad"),color:"#F97316",dark:"#C2510E",fn:onTap,best:tapBest,stats:[TX("10 rounds","10 rondas"),TX("Gets faster","Cada vez más rápido"),TX("Combo points","Puntos por racha")],pro:false},
     {id:"ordutegi",emoji:"🕐",title:"Ordutegi",desc:TX("Plan your day in Basque, using numbers and times in real-life scenarios","Organiza tu día en euskera usando números y horas en situaciones reales"),tag:TX("Numbers","Números"),color:"#0369A1",dark:"#0C4A6E",fn:onOrdutegi,best:ordBest,bestLabel:TX("Completed","Completadas"),stats:[TX("23 scenarios","23 situaciones"),TX("Numbers & time","Números y horas"),"A1-B2"],pro:false},
     {id:"kalkulua",emoji:"🧮",title:"Kalkulagailua",desc:TX("Work out the sum, then pick the answer written as a Basque number, from zero to a thousand","Haz la operación y elige la respuesta escrita como número en euskera, del cero al mil"),tag:TX("Math","Cálculo"),color:"#4F46E5",dark:"#312E81",fn:onKalkulua,best:kalkBest,bestLabel:TX("Highest level","Nivel más alto"),stats:[TX("4 levels","4 niveles"),"+ − × ÷",TX("0 to 1,000","Del 0 al 1000")],pro:true},
-    {id:"pairs",emoji:"🃏",title:TX("Memory Pairs","Parejas"),desc:TX("Flip cards to match Basque words with their English translations","Da la vuelta a las cartas para emparejar las palabras en euskera con su traducción al español"),tag:TX("Memory","Memoria"),color:"#19A85A",dark:"#0E7A40",fn:onPairs,best:pairsBest,bestLabel:TX("Cleared","Completados"),stats:[TX("4-8 pairs","4-8 parejas"),TX("Timed","Con tiempo"),TX("All topics","Todos los temas")],pro:false},
+    {id:"pairs",emoji:"🃏",title:TX("Memory Pairs","Parejas"),desc:TX("Match Basque words to their English meanings, face up or from memory","Empareja las palabras en euskera con su significado en español, boca arriba o de memoria"),tag:TX("Memory","Memoria"),color:"#19A85A",dark:"#0E7A40",fn:onPairs,best:pairsBest,bestLabel:TX("Cleared","Completados"),stats:[TX("4-8 pairs","4-8 parejas"),TX("Three modes","Tres modos"),TX("Word Memory review","Repaso de Memoria")],pro:true},
   ];
 
   return(
-    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
 
       {/* Header */}
       <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
@@ -4219,14 +4441,16 @@ function GamesScreen(props){
             {emoji:"⚡",label:TX("Tap","Toca"),id:"tap",sub:tapBest||""},
             {emoji:"🕐",label:"Ordutegi",id:"ordutegi",sub:ordBest||""},
             {emoji:"🧮",label:"Kalkulu",id:"kalkulua",sub:(!isPro?"PRO":kalkBest)||""},
-            {emoji:"🃏",label:TX("Pairs","Parejas"),id:"pairs",sub:pairsBest||""},
+            {emoji:"🃏",label:TX("Pairs","Parejas"),id:"pairs",sub:(!isPro?"PRO":pairsBest)||""},
           ].map(function(s){
             var g=games.find(function(x){return x.id===s.id;});
             var open=(!isPro&&g.pro)?onUpgrade:g.fn;
             return(
             <button key={s.label} onClick={open} aria-label={TX("Play ","Jugar a ")+g.title+(s.sub?", "+s.sub:"")} style={{backgroundColor:"rgba(255,255,255,0.08)",borderRadius:10,padding:"7px 1px",textAlign:"center",border:"1px solid rgba(255,255,255,0.1)",cursor:"pointer",fontFamily:"inherit",color:"#fff",minWidth:0,display:"block",width:"100%"}}>
               <p style={{margin:0,fontSize:14,lineHeight:1}}>{s.emoji}</p>
-              <p style={{margin:"4px 0 1px",fontSize:11,fontWeight:800,color:"#fff",letterSpacing:-0.2,whiteSpace:"nowrap"}}>{s.label}</p>
+              {/* On the smallest iPhone a chip is about 45px wide and "Koloreak" at 11px
+                  filled it edge to edge. The label shrinks a little on narrow screens. */}
+              <p style={{margin:"4px 0 1px",fontSize:"clamp(9.5px, 2.6vw, 11px)",fontWeight:800,color:"#fff",letterSpacing:-0.3,whiteSpace:"nowrap"}}>{s.label}</p>
               {/* A game with no record yet shows an empty line, not a dot. */}
               <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.8)",fontWeight:700,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{s.sub||"\u00A0"}</p>
             </button>
@@ -4435,6 +4659,7 @@ function TapScreen(props){
     answeredRef.current=true;
     clearInterval(timerRef.current);
     var isCorrect=word.id===question.id;
+    if(isCorrect&&props.onAnswer)props.onAnswer(question.id,true);
     setSel(word.id);
     var currentCorrect=correct; // capture at call time
     var currentScore=score;     // capture at call time
@@ -4473,7 +4698,7 @@ function TapScreen(props){
   
 
   return(
-    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
 
       {/* ── Header ── */}
       <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,background:"linear-gradient(160deg,#C2510E,#F97316)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:14}}>
@@ -5184,6 +5409,7 @@ function BasqueKitchenScreen(props){
     var correct=dish.stages[stage];
     var correctWord2=findWord(correct.keyword);
     var isCorrect=correctWord2&&word.id===correctWord2.id;
+    if(isCorrect&&props.onAnswer)props.onAnswer(correctWord2.id,true);
     setSel(word.id);
     if(isCorrect){
       haptic("light");sfx("correct");
@@ -5459,7 +5685,7 @@ function BasqueKitchenScreen(props){
 
   // ── Menu screen ──
   if(!dish){return(
-    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
 
       {/* Warm kitchen header */}
       <div data-hdr="1" style={{background:"linear-gradient(160deg,#92400E,#C2510E)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
@@ -6163,6 +6389,7 @@ function OrduegiScreen(props){
     var run=runRef.current;
     var correctWord=findWord(scenario.stages[stage].keyword);
     var isCorrect=correctWord&&word.id===correctWord.id;
+    if(isCorrect&&props.onAnswer)props.onAnswer(correctWord.id,true);
     setSel(word.id);
     if(isCorrect){
       haptic("light");sfx("correct");
@@ -6229,7 +6456,7 @@ function OrduegiScreen(props){
 
   // ── Menu screen ──
   if(!scenario){return(
-    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
       <div data-hdr="1" style={{background:"linear-gradient(160deg,#0C4A6E,#0369A1)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:4}}>
           <button className="hit44" aria-label={TX("Back","Atrás")} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
@@ -6750,6 +6977,8 @@ function KalkulagailuaScreen(props){
     if(sel!==null||!q)return;
     setSel(n);
     if(n===q.c){
+      // Counts toward the daily goal when the answer has a word card (0 to 20, the round tens, and so on). Compound numbers such as 37 have none.
+      if(props.onAnswer){var kw=euNumber(q.c).toLowerCase();var kc=_VOCAB.find(function(w){return w.basque.toLowerCase()===kw;});if(kc)props.onAnswer(kc.id,true);}
       haptic("light");sfx("correct");
       streakRef.current+=1;
       scoreRef.current+=streakRef.current>=3?2:1;
@@ -6795,7 +7024,7 @@ function KalkulagailuaScreen(props){
   // The game is Pro only. The Games screen sends a free player to the paywall
   // instead of here, so this only shows if something else links in.
   if(!isPro){return(
-    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
       {header("Kalkulagailua",TX("Sums with Basque numbers","Operaciones con números en euskera"),onBack,"Back",null)}
       <div style={{padding:"24px 18px",textAlign:"center"}}>
         <p style={{margin:"0 0 6px",fontSize:17,fontWeight:900,color:"#1A1A1A"}}>{TX("Kalkulagailua is part of Pro","Kalkulagailua forma parte de Pro")}</p>
@@ -6806,7 +7035,7 @@ function KalkulagailuaScreen(props){
   );}
 
   return(
-    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
 
     {phase==="menu"&&(
       <div>
@@ -7166,6 +7395,7 @@ function KoloreakScreen(props){
     if(sel||showResult||!question)return;
     var run=runRef.current;
     var isCorrect=word.id===question.id;
+    if(isCorrect&&props.onAnswer)props.onAnswer(question.id,true);
     setSel(word.id);setShowResult(true);
     if(isCorrect){
       haptic("light");sfx("correct");
@@ -7204,7 +7434,7 @@ function KoloreakScreen(props){
   }
 
   return(
-    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",fontFamily:"Nunito,system-ui,sans-serif",backgroundColor:!active&&!won?"#F2F2F7":won?"#F2F2F7":activeBg,transition:"background-color 0.5s ease"}}>
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",fontFamily:"Nunito,system-ui,sans-serif",backgroundColor:!active&&!won?PAGE_BG:won?PAGE_BG:activeBg,transition:"background-color 0.5s ease"}}>
 
     {/* ── START SCREEN ── */}
     {(!active&&!won)&&(
@@ -7384,7 +7614,11 @@ function KoloreakScreen(props){
                     <div style={{position:"absolute",right:"100%",marginRight:6,top:"50%",transform:"translateY(-50%)",width:12,height:12,borderRadius:"50%",backgroundColor:COLOR_HEX[word.id]||"#8E8E93",border:"1px solid rgba(0,0,0,0.1)",opacity:showResult?1:0,transition:"opacity 0.25s ease"}}/>
                     <p style={{margin:0,fontSize:word.basque.length>12?11:14,fontWeight:900,color:txtC,letterSpacing:-0.2}}>{word.basque}</p>
                   </div>
-                  <p style={{margin:0,fontSize:11,color:showResult?(isCorrectOpt?"#19A85A":isPicked?"#EF4444":"#D1D1D6"):"#8E8E93",fontWeight:600,opacity:showResult?1:0,transition:"opacity 0.25s ease"}} aria-hidden={!showResult}>{word.english}</p>
+                  {/* The meaning is hidden until the answer, and it used to hold its line
+                      even then, so the word sat high in the button. It is pinned to
+                      the bottom edge instead: the word stays centered, and nothing
+                      moves when the meaning appears. */}
+                  <p style={{position:"absolute",left:8,right:8,bottom:7,margin:0,fontSize:11,lineHeight:1.2,color:showResult?(isCorrectOpt?"#19A85A":isPicked?"#EF4444":"#D1D1D6"):"#8E8E93",fontWeight:600,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",opacity:showResult?1:0,transition:"opacity 0.25s ease"}} aria-hidden={!showResult}>{word.english}</p>
                 </button>
               );
             })}
@@ -7785,6 +8019,7 @@ function ArbolaScreen(props){
     // whatever it actually put on the card.
     var correctWord3=findWord(keyword);
     var isCorrect=!!correctWord3&&word.id===correctWord3.id;
+    if(isCorrect&&props.onAnswer)props.onAnswer(correctWord3.id,true);
     setSel(word.id);
     if(isCorrect){
       haptic("light");sfx("correct");
@@ -7864,7 +8099,7 @@ function ArbolaScreen(props){
 
   // ── Menu screen ──
   if(!family){return(
-    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}}>
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
       <div data-hdr="1" style={{background:"linear-gradient(160deg,#134E4A,#0D9488)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:4}}>
           <button className="hit44" aria-label={TX("Back","Atrás")} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
@@ -10760,7 +10995,7 @@ function StatusBarGuard(props){
     document.addEventListener("scroll",check,true);window.addEventListener("resize",check);
     return function(){clearTimeout(t);document.removeEventListener("scroll",check,true);window.removeEventListener("resize",check);};
   },[props.watch]);
-  return React.createElement("div",{ref:ref,"aria-hidden":true,style:{position:"fixed",top:0,left:0,right:0,height:"env(safe-area-inset-top,0px)",backgroundColor:"#F2F2F7",zIndex:40,opacity:on?1:0,transition:"opacity 0.15s",pointerEvents:"none"}});
+  return React.createElement("div",{ref:ref,"aria-hidden":true,style:{position:"fixed",top:0,left:0,right:0,height:"env(safe-area-inset-top,0px)",backgroundColor:PAGE_BG,zIndex:40,opacity:on?1:0,transition:"opacity 0.15s",pointerEvents:"none"}});
 }
 // Words from earlier lessons to mix into a lesson's practice. Before 1.9 a
 // lesson quizzed only its own words, so nothing came back unless the learner
@@ -10925,6 +11160,9 @@ function TipParts(props){
     return null;
   }));
 }
+// The headers on the lesson path, a lesson, Progress, and a story used 44px
+// plus the safe area, which counted the status bar twice and left a tall empty
+// band above the back arrow. They now use 56, as every other screen does.
 function LearnScreen(props){
   var isPro=props.isPro,onUpgrade=props.onUpgrade;
   var onBack=props.onBack,onPractice=props.onPractice,onSkipTest=props.onSkipTest;
@@ -11077,9 +11315,9 @@ function LearnScreen(props){
     var reviewWords=words.filter(function(w){var f=firstLessonFor(w.id);return f&&f.id!==lesson.id;});
     var isDone=doneLessons.indexOf(lesson.id)!==-1;
     var isSkipped=isDone&&skippedLessons.indexOf(lesson.id)!==-1;
-    return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}},
+    return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}},
       // Header
-      React.createElement("div",{"data-hdr":1,id:"lesson-hdr",style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:22,paddingLeft:18,paddingRight:18}},
+      React.createElement("div",{"data-hdr":1,id:"lesson-hdr",style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,paddingBottom:22,paddingLeft:18,paddingRight:18}},
         React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:function(){setSelLesson(null);window.scrollTo(0,0);},style:{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:14}},"\u2190"),
         React.createElement("div",{style:{display:"flex",alignItems:"center",gap:8,marginBottom:4}},
           React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"3px 10px",borderRadius:12}},TX("Lesson ","Lección ")+lesson.num),
@@ -11150,8 +11388,8 @@ function LearnScreen(props){
     return{chapter:c,lessons:inCh,done:done,total:inCh.length};
   });
   var currentChapter=(chapterStats.filter(function(cs){return cs.done<cs.total;})[0]||{}).chapter||null;
-  return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}},
-    React.createElement("div",{"data-hdr":1,id:"learn-hdr",style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:24,paddingLeft:18,paddingRight:18}},
+  return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}},
+    React.createElement("div",{"data-hdr":1,id:"learn-hdr",style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,paddingBottom:24,paddingLeft:18,paddingRight:18}},
       React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
       React.createElement("h1",{style:{margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},"Ikasbidea"),
       React.createElement("p",{style:{margin:"4px 0 14px",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}},TX("Your step-by-step path into Basque. Start at lesson one, or take a test to skip what you already know.","Tu camino paso a paso hacia el euskera. Empieza por la lección uno o haz un test para saltarte lo que ya sabes.")),
@@ -11235,7 +11473,7 @@ function MenuScreen(props){
   }
 
   return(
-  <div style={{minHeight:"100vh",backgroundColor:"#F2F2F7"}}>
+  <div style={{minHeight:"100vh",backgroundColor:PAGE_BG}}>
     <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",padding:"calc(var(--sat) + 10px) 16px 18px"}}>
       <button className="hit44" aria-label={TX("Back","Atrás")} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:10}}>←</button>
       <p style={{margin:0,fontSize:22,fontWeight:900,color:"#fff",letterSpacing:-0.4}}>{TX("Menu","Menú")}</p>
@@ -11298,7 +11536,7 @@ function FeedbackScreen(props){
      body:""}
   ];
   return(
-  <div style={{minHeight:"100vh",backgroundColor:"#F2F2F7"}}>
+  <div style={{minHeight:"100vh",backgroundColor:PAGE_BG}}>
     <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",padding:"calc(var(--sat) + 10px) 16px 18px"}}>
       <button className="hit44" aria-label={TX("Back","Atrás")} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:10}}>←</button>
       <p style={{margin:0,fontSize:22,fontWeight:900,color:"#fff",letterSpacing:-0.4}}>{TX("Tell me","Cuéntame")}</p>
@@ -11527,9 +11765,9 @@ function ProgressScreen(props){
     )
   ):null;
 
-  return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}},
+  return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}},
     shareOverlay,
-    React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:24,paddingLeft:18,paddingRight:18}},
+    React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,paddingBottom:24,paddingLeft:18,paddingRight:18}},
       React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
       React.createElement("h1",{style:{margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},TX("Progress","Progreso")),
       React.createElement("p",{style:{margin:"4px 0 0",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}},TX("Your words, levels, and week","Tus palabras, tus niveles y tu semana"))
@@ -11756,9 +11994,9 @@ function StoryScreen(props){
   if(!selStory){
     var byLevel={A1:[],A2:[],B1:[],B2:[]};
     _STORIES.forEach(function(s){if(byLevel[s.level])byLevel[s.level].push(s);});
-    return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#F2F2F7",fontFamily:"Nunito,system-ui,sans-serif"}},
+    return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}},
       // Header
-      React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:24,paddingLeft:18,paddingRight:18,position:"relative"}},
+      React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,paddingBottom:24,paddingLeft:18,paddingRight:18,position:"relative"}},
         React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
         React.createElement("h1",{style:{margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},TX("Read","Leer")),
         React.createElement("p",{style:{margin:"4px 0 0",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}},TX("Read short stories in Basque. Tap any word for its meaning.","Lee historias cortas en euskera. Toca cualquier palabra para ver su significado."))
@@ -11808,7 +12046,7 @@ function StoryScreen(props){
   return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:"#FBFBFD",fontFamily:"Nunito,system-ui,sans-serif"}},
     wordPopup,
     // Reader header
-    React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(44px + env(safe-area-inset-top,0px))",paddingBottom:20,paddingLeft:18,paddingRight:18}},
+    React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:56,paddingBottom:20,paddingLeft:18,paddingRight:18}},
       React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:12}},
         React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:function(){setSelStory(null);setTappedWord(null);window.scrollTo(0,0);},style:{background:"none",border:"none",width:44,height:44,margin:-5,padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
         React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"4px 11px",borderRadius:12}},st.level+" \u00B7 "+cat.label)
