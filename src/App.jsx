@@ -9047,9 +9047,9 @@ var LESSONS=[
     emoji:"🛒",
     blurb:"Five places in town, and the traffic light.",
     intro:"These are the errands of a town, the market, the bakery, the butcher shop, the gas station, and the bar. The sixth word is the traffic light.",
-    grammar:{title:"The -tegi ending marks the place for something",body:"Okindegia, harategia, and gasolindegia all carry -tegi, the place for something, as in liburutegia. After n it is written -degi. Okindegia is okin, baker, plus -tegi. Harategia is haragi, meat, plus -tegi, and the gi of haragi drops before it. A taberna is a bar, and in the Basque Country it is also where you eat pintxos."},
+    grammar:{title:"The -tegi ending marks the place for something",body:"Okindegia, harategia, and gasolindegia all carry -tegi, the place for something, as in liburutegia. After n it is written -degi. Okindegia is okin, baker, plus -tegi. Harategia is haragi, meat, plus -tegi. It is built on harat-, the form haragi takes in compounds. A taberna is a bar, and in the Basque Country it is also where you eat pintxos."},
     wordIds:["merkatua","taberna","okindegia","harategia","semaforoa","gasolindegia"],
-    tip:[["note","Okindegia, harategia, and gasolindegia all carry -tegi, the place for something, as in liburutegia. After n it is written -degi."],["build",[["okin","baker"],["-tegi",""]],"okindegia","bakery"],["build",[["haragi","meat"],["-tegi",""]],"harategia","butcher shop"],["note","The gi of haragi drops before -tegi."],["note","A taberna is a bar, and in the Basque Country it is also where you eat pintxos."]],
+    tip:[["note","Okindegia, harategia, and gasolindegia all carry -tegi, the place for something, as in liburutegia. After n it is written -degi."],["build",[["okin","baker"],["-tegi",""]],"okindegia","bakery"],["build",[["haragi","meat"],["-tegi",""]],"harategia","butcher shop"],["note","Harategia is built on harat-, the form haragi takes in compounds."],["note","A taberna is a bar, and in the Basque Country it is also where you eat pintxos."]],
   },
   {
     id:"l20_home",
@@ -10429,12 +10429,12 @@ var LESSON_ES={
  "tip":[["build",[["lagun","amigo"],["arte","el espacio intermedio"]],"lagunartea","el espacio entre amigos"],["note","La palabra laguna, amigo, comparte raíz con lagundu, ayudar."],["note","Auzoa es el barrio y auzolan es el trabajo que un barrio hace en común."],["build",[["auzo","barrio"],["apez","sacerdote"]],"auzapeza","alcalde"],["note","La o de auzo cae delante de apez."],["pair",["auzapeza","la palabra del norte"],["alkatea","la palabra del sur"]],["say","Jendea pozik dago.","La gente está contenta.","Jendea lleva el verbo en singular, igual que la gente en español."]]
 },
 "l75_errands":{
- "h":"0ff7036d",
+ "h":"90ac0486",
  "title":"Tiendas y recados",
  "blurb":"Cinco sitios del pueblo y el semáforo.",
  "intro":"Estos son los recados de un pueblo, el mercado, la panadería, la carnicería, la gasolinera y el bar. La sexta palabra es el semáforo.",
  "gtitle":"La terminación -tegi marca el lugar de algo",
- "tip":[["note","Okindegia, harategia y gasolindegia llevan -tegi, el lugar de algo, como en liburutegia. Detrás de n se escribe -degi."],["build",[["okin","panadero"],["-tegi",""]],"okindegia","panadería"],["build",[["haragi","carne"],["-tegi",""]],"harategia","carnicería"],["note","El gi de haragi cae delante de -tegi."],["note","En euskera una taberna es un bar, y en Euskal Herria es también donde se comen pintxos."]]
+ "tip":[["note","Okindegia, harategia y gasolindegia llevan -tegi, el lugar de algo, como en liburutegia. Detrás de n se escribe -degi."],["build",[["okin","panadero"],["-tegi",""]],"okindegia","panadería"],["build",[["haragi","carne"],["-tegi",""]],"harategia","carnicería"],["note","Harategia se forma sobre harat-, la forma que toma haragi en los compuestos."],["note","En euskera una taberna es un bar, y en Euskal Herria es también donde se comen pintxos."]]
 },
 "l20_home":{
  "h":"7cf88ce6",
