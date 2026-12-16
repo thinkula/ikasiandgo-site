@@ -238,6 +238,7 @@ function rcSubActive(ci){
   return !!(subs&&subs.indexOf&&subs.indexOf(RC_SUB_PRODUCT_ID)!==-1);
 }
 // Opens the App Store page with the review sheet already up.
+const APP_STORE_URL="https://apps.apple.com/app/id6779068134";
 const APP_STORE_REVIEW_URL="https://apps.apple.com/app/id6779068134?action=write-review";
 // Pro if the entitlement is active OR the lifetime product was purchased. The
 // product-id fallback covers the window right after store setup when the
@@ -11691,6 +11692,20 @@ function MenuScreen(props){
   var _sfx=useState(getSfxOn());var sfxOn=_sfx[0];var setSfxOnState=_sfx[1];
   useEffect(function(){try{STORE.get("sfx_on").then(function(r){setSfxOnState(!(r&&r.value==="0"));}).catch(function(){});}catch(e){}},[]);
   function openUrl(u){try{window.open(u,"_blank");}catch(e){}}
+  // Tell a friend opens the share sheet with the App Store link. Where there is
+  // no share sheet, the link is copied instead. Closing the sheet copies nothing.
+  var _cp=useState(false);var copied=_cp[0];var setCopied=_cp[1];
+  function tellAFriend(){
+    var url=APP_STORE_URL;
+    var text=TX("I'm learning Basque with Ikasi & Go.","Estoy aprendiendo euskera con Ikasi & Go.");
+    function copy(){
+      try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text+" "+url).then(function(){setCopied(true);}).catch(function(){});}}catch(e){}
+    }
+    try{
+      if(navigator.share){navigator.share({text:text,url:url}).catch(function(e){if(!e||e.name!=="AbortError")copy();});return;}
+    }catch(e){}
+    copy();
+  }
 
   function Row(p){
     return(
@@ -11723,6 +11738,7 @@ function MenuScreen(props){
            badge={TX("English","Español")}
            onClick={function(){setLang(LANG==="es"?"en":"es");}}/>
       <Row emoji={"\u2B50"} title={TX("Rate this app","Valora esta app")} sub={TX("Leave a rating on the App Store","Deja una valoración en el App Store")} onClick={function(){openUrl(APP_STORE_REVIEW_URL);}}/>
+      <Row emoji={"\uD83D\uDC8C"} title={TX("Tell a friend","Recomienda la app")} sub={copied?TX("Link copied","Enlace copiado"):TX("Share a link to the app","Comparte un enlace a la app")} onClick={tellAFriend}/>
       {/* Apple's own page. Only a subscriber has anything to manage there. */}
       {(proKind==="sub"||proKind==="both")&&<Row emoji={"\uD83D\uDCB3"} title={TX("Manage subscription","Gestionar la suscripción")} sub={TX("Change or cancel it in your Apple account","Cámbiala o cancélala en tu cuenta de Apple")} onClick={function(){openUrl("https://apps.apple.com/account/subscriptions");}}/>}
 
