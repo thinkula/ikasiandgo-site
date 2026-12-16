@@ -13893,8 +13893,8 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "EE-sahn",
-      "notes": "Izan is one of the two Basque verbs for to be, the one for identity, meaning who you are, where you are from, and what you do. Its present forms are naiz, zara, da, gara, zarete, and dira, and each stands on its own without a pronoun. The other to be is egon, which covers where you are and how you feel at this moment.",
-      "notesEs": "Izan es ser, el verbo de la identidad, es decir, quién eres, de dónde eres y a qué te dedicas. Sus formas de presente son naiz, zara, da, gara, zarete y dira, y cada una se sostiene sola, sin pronombre. El otro verbo es egon, estar, que cubre dónde estás y cómo te sientes en este momento.",
+      "notes": "Izan is one of the two Basque verbs for to be, the one for identity, meaning who you are, where you are from, and what you do. Its present forms are naiz, zara, da, gara, zarete, and dira, and each stands on its own without a pronoun. The other to be is egon, mostly for where you are and how you are, as in nekatuta nago, \"I am tired.\" Hunger and thirst usually take izan, as in gose naiz, \"I am hungry,\" and egarri naiz, \"I am thirsty.\"",
+      "notesEs": "Izan es ser, el verbo de la identidad, es decir, quién eres, de dónde eres y a qué te dedicas. Sus formas de presente son naiz, zara, da, gara, zarete y dira, y cada una se sostiene sola, sin pronombre. El otro verbo es egon, estar, sobre todo para dónde estás y cómo estás, como en nekatuta nago, \"Estoy cansado\". El hambre y la sed suelen ir con izan, como en gose naiz, \"Tengo hambre\", y egarri naiz, \"Tengo sed\".",
       "example": {
         "basque": "Mikel naiz.",
         "english": "I am Mikel.",
@@ -13909,8 +13909,8 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "NIGHS",
-      "notes": "Naiz is the form of izan for ni, I. The verb already carries the person, so naiz by itself is a complete I am and ni is added only for emphasis. Use it for what you are and where you are from, as in Bilbokoa naiz, \"I am from Bilbao.\" For how you feel right now, Basque switches to egon and nago.",
-      "notesEs": "Naiz es la forma de izan que va con el pronombre ni, yo. El verbo ya lleva la persona, así que naiz por sí solo es un soy completo, y el pronombre ni se añade solo para dar énfasis. Úsalo para lo que eres y de dónde eres, como en Bilbokoa naiz, \"Soy de Bilbao\". Para decir cómo te sientes ahora mismo, el euskera cambia a egon y nago.",
+      "notes": "Naiz is the form of izan for ni, I. The verb already carries the person, so naiz by itself is a complete I am and ni is added only for emphasis. Use it for what you are and where you are from, as in Bilbokoa naiz, \"I am from Bilbao.\" For how you are, Basque usually switches to egon and nago, as in nekatuta nago, \"I am tired.\" Hunger and thirst usually take naiz, as in gose naiz, \"I am hungry.\"",
+      "notesEs": "Naiz es la forma de izan que va con el pronombre ni, yo. El verbo ya lleva la persona, así que naiz por sí solo es un soy completo, y el pronombre ni se añade solo para dar énfasis. Úsalo para lo que eres y de dónde eres, como en Bilbokoa naiz, \"Soy de Bilbao\". Para decir cómo estás, el euskera suele cambiar a egon y nago, como en nekatuta nago, \"Estoy cansado\". El hambre y la sed suelen ir con naiz, como en gose naiz, \"Tengo hambre\".",
       "example": {
         "basque": "Ane naiz.",
         "english": "I am Ane.",
