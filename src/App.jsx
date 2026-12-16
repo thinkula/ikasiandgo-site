@@ -8622,10 +8622,10 @@ var LESSONS=[
     titleEu:"Lehen hitzak",
     emoji:"\uD83D\uDC4B",
     blurb:"Hello, goodbye, yes, no, and the polite words.",
-    intro:"With these nine words you can greet someone, answer a question, be polite, and say goodbye. The everyday hello is kaixo, pronounced KAI-shoh. It is informal, but you will hear it with friends and in shops alike. Agur is goodbye, and people also say agur in passing. Egun on, good morning, is a little less casual, and people use it until around noon.",
-    grammar:{title:"The little word \"on\"",body:"\"On\" means good, and it comes second. Egun is day, so egun on is good day, which is how you say good morning. Gau is night, so gau on is good evening. Gau on is heard mostly in the north of the Basque Country. In the south the usual greeting after dark is gabon."},
+    intro:"With these words you can greet someone, answer a question, be polite, and say goodbye. The everyday hello is kaixo, pronounced KAI-shoh. It is informal, but you will hear it with friends and in shops alike. Agur is goodbye, and people also say agur in passing. Egun on, good morning, is a little less casual, and people use it until around noon.",
+    grammar:{title:"The little word \"on\"",body:"On means good, and it comes second. Egun is day, so egun on is good day, which is how you say good morning. Gau is night, so gau on is good evening. Gau on is heard mostly in the north of the Basque Country. In the south the usual greeting after dark is gabon."},
     wordIds:["kaixo","agur","bai","ez","eskerrik_asko","mesedez","barkatu","egun_on","gau_on"],
-    tip:[["note","\"On\" means good, and it comes second."],["build",[["egun","day"],["on","good"]],"egun on","good morning"],["build",[["gau","night"],["on","good"]],"gau on","good evening"],["note","Gau on is heard mostly in the north of the Basque Country. In the south the usual greeting after dark is gabon."]],
+    tip:[["note","On means good, and it comes second."],["build",[["egun","day"],["on","good"]],"egun on","good morning"],["build",[["gau","night"],["on","good"]],"gau on","good evening"],["note","Gau on is heard mostly in the north of the Basque Country. In the south the usual greeting after dark is gabon."]],
   },
   {
     id:"l02_pronouns",
@@ -10145,10 +10145,10 @@ var LESSONS=[
 // the gate can read them.
 var LESSON_ES={
 "l1_greetings":{
- "h":"46f8a886",
+ "h":"580407d3",
  "title":"Primeras palabras",
  "blurb":"Hola, adiós, sí, no y las palabras de cortesía.",
- "intro":"Con estas nueve palabras puedes saludar, responder a una pregunta, usar las fórmulas de cortesía y despedirte. El hola de todos los días es kaixo, con la x como la sh de show. Es informal, pero se oye tanto entre amigos como en las tiendas. Agur es adiós, y también se dice agur al cruzarse con alguien. Egun on, buenos días, es un poco menos informal y se usa hasta más o menos el mediodía.",
+ "intro":"Con estas palabras puedes saludar, responder a una pregunta, usar las fórmulas de cortesía y despedirte. El hola de todos los días es kaixo, con la x como la sh de show. Es informal, pero se oye tanto entre amigos como en las tiendas. Agur es adiós, y también se dice agur al cruzarse con alguien. Egun on, buenos días, es un poco menos informal y se usa hasta más o menos el mediodía.",
  "gtitle":"La pequeña palabra on",
  "sound":{"title":"Cómo se lee el euskera","parts":[["note","El euskera se lee casi como el español. Las vocales suenan igual. Estas son las letras que se leen de otra manera."],["forms",[["x","suena como la sh de show, como en kaixo"],["tx","suena como la ch de coche, como en etxea, casa"],["tz, ts","suenan como una t y una s juntas, como en zortzi, ocho"],["z","suena parecida a una s, no como la z del español, como en ez y mesedez"],["j","suena como la y de yo en unas zonas y como la jota española en otras, como en jan, comer"],["g","suena siempre como en gato, así que ge y gi se leen gue y gui, como en gizona, hombre"],["in, il","en muchas zonas la n y la l que van detrás de una i suenan como ñ y ll, así que baina, que significa pero, suena baña"],["h","es muda en casi todas partes, como en hiru, tres"]]],["note","El euskera no lleva tildes, y el acento es suave y cambia de una zona a otra."]]},
  "tip":[["note","On significa bueno y va en segundo lugar."],["build",[["egun","día"],["on","bueno"]],"egun on","buenos días"],["build",[["gau","noche"],["on","bueno"]],"gau on","buenas noches"],["note","Gau on se oye sobre todo en el norte de Euskal Herria. En el sur, cuando ya es de noche, el saludo habitual es gabon."]]
@@ -11297,6 +11297,33 @@ function skipTestWords(lessons){
   return out;
 }
 
+// Basque words in a lesson paragraph, picked out so the reader can see which
+// words are the ones to learn. It matches the lesson's own card headwords,
+// longest first, as whole words, in any case, in the intro and in the tip
+// box's plain lines. A lesson goes in this list only after its text has been
+// read for false matches, since some Basque words are also English or
+// Spanish words (on, hi, ni, su, da, lo, ama). Its list names any Basque
+// word the text uses that is not one of the lesson's own cards.
+var MARK_WORDS_LESSONS={l1_greetings:["gabon","on"]};
+var WORD_MARK={color:"#0E7A40",fontWeight:800};
+function markWords(text,words,extra){
+  var heads=[];
+  (words||[]).map(function(w){return w.basque;}).concat(extra||[]).forEach(function(x){var b=String(x||"").replace(/[!?\u00A1\u00BF.,]/g,"").trim().toLowerCase();if(b&&heads.indexOf(b)<0)heads.push(b);});
+  if(!text||!heads.length)return text;
+  heads.sort(function(a,b){return b.length-a.length;});
+  var alt=heads.map(function(h){return h.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ +/g,"\\s+");}).join("|");
+  var re;try{re=new RegExp("(^|[^\\p{L}])("+alt+")(?![\\p{L}])","giu");}catch(e){return text;}
+  var out=[],last=0,m,k=0;
+  while((m=re.exec(text))){
+    var s=m.index+m[1].length;
+    if(s>last)out.push(text.slice(last,s));
+    out.push(React.createElement("span",{key:k++,style:WORD_MARK},m[2]));
+    last=s+m[2].length;
+  }
+  if(last<text.length)out.push(text.slice(last));
+  return out;
+}
+
 // The tip box, drawn from typed pieces instead of one paragraph. A lesson
 // that has a tip array uses this; one that does not still shows grammar.body.
 // The body stays in the data either way: it is what check-lessons reads and
@@ -11309,13 +11336,14 @@ function skipTestWords(lessons){
 //   ["forms", [[...2 or 3 cells]...]]   a small table
 function TipParts(props){
   var E=React.createElement;var parts=props.parts||[];
+  var mk=props.mark||function(t){return t;};
   var ink="#093D24",soft="#3D7A5A",dark="#1A1A1A";
   var chip={backgroundColor:"#D4EDE0",color:"#093D24",borderRadius:8,padding:"2px 8px",fontSize:14,fontWeight:800,whiteSpace:"nowrap"};
   var small={fontSize:12.5,color:soft,fontWeight:600};
   function row(i,kids,extra){var st={padding:i===0?"0 0 9px":"9px 0",borderTop:i===0?"none":"1px solid #D4EDE0"};if(extra)for(var k in extra)st[k]=extra[k];return E("div",{key:i,style:st},kids);}
   return E("div",null,parts.map(function(p,i){
     var kind=p[0];
-    if(kind==="note")return row(i,E("p",{style:{margin:0,fontSize:14,color:ink,lineHeight:1.55,fontWeight:500}},p[1]));
+    if(kind==="note")return row(i,E("p",{style:{margin:0,fontSize:14,color:ink,lineHeight:1.55,fontWeight:500}},mk(p[1])));
     if(kind==="warn")return row(i,E("div",{style:{display:"flex",gap:8,alignItems:"flex-start",backgroundColor:"#FEF3C7",borderRadius:12,padding:"9px 11px"}},
       E("span",{style:{fontSize:13,fontWeight:900,color:"#92400E",flexShrink:0,lineHeight:1.5}},"!"),
       E("p",{style:{margin:0,fontSize:13.5,color:"#92400E",lineHeight:1.5,fontWeight:600}},p[1])));
@@ -11512,6 +11540,8 @@ function LearnScreen(props){
   if(selLesson){
     var lesson=selLesson;
     var words=lessonWords(lesson);
+    var markList=MARK_WORDS_LESSONS[lesson.id];
+    var mark=markList?function(t){return markWords(t,words,markList);}:null;
     var newWords=words.filter(function(w){var f=firstLessonFor(w.id);return !f||f.id===lesson.id;});
     var reviewWords=words.filter(function(w){var f=firstLessonFor(w.id);return f&&f.id!==lesson.id;});
     var isDone=doneLessons.indexOf(lesson.id)!==-1;
@@ -11535,7 +11565,7 @@ function LearnScreen(props){
       React.createElement("div",{style:{padding:"18px 16px calc(40px + env(safe-area-inset-bottom,0px))"}},
         // Intro teaching
         React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:18,padding:"18px",marginBottom:14,boxShadow:"0 1px 3px rgba(0,0,0,0.06)"}},
-          React.createElement("p",{style:{margin:0,fontSize:15,color:"#1A1A1A",lineHeight:1.6,fontWeight:500}},lesson.intro)
+          React.createElement("p",{style:{margin:0,fontSize:15,color:"#1A1A1A",lineHeight:1.6,fontWeight:500}},mark?mark(lesson.intro):lesson.intro)
         ),
         // How to read Basque, in Spanish only (see LESSON_ES)
         lesson.sound?React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:18,padding:"16px 18px",marginBottom:14,border:"1.5px solid #D4EDE0"}},
@@ -11552,7 +11582,7 @@ function LearnScreen(props){
             React.createElement("span",{style:{fontSize:16}},"\uD83D\uDCA1"),
             React.createElement("p",{style:{margin:0,fontSize:14,fontWeight:900,color:"#0E7A40"}},lesson.grammar.title)
           ),
-          lesson.tip?React.createElement(TipParts,{parts:lesson.tip}):React.createElement("p",{style:{margin:0,fontSize:14,color:"#093D24",lineHeight:1.6,fontWeight:500}},lesson.grammar.body)
+          lesson.tip?React.createElement(TipParts,{parts:lesson.tip,mark:mark}):React.createElement("p",{style:{margin:0,fontSize:14,color:"#093D24",lineHeight:1.6,fontWeight:500}},mark?mark(lesson.grammar.body):lesson.grammar.body)
         ),
         // Vocab section heading
         // New words first, then the ones an earlier lesson already taught.
