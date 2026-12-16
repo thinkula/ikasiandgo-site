@@ -1275,8 +1275,8 @@
       "cefr": "A1",
       "topic": "body",
       "pronunciation": "soo-DOOR-rah",
-      "notes": "Sudurra is the nose. Sudurra sartu, to stick your nose in, is to meddle.",
-      "notesEs": "Sudurra es la nariz. Sudurra sartu, meter la nariz, es entrometerse.",
+      "notes": "Sudurra is the nose. In casual speech sudurra sartu, to stick your nose in, is to meddle in someone else's business.",
+      "notesEs": "Sudurra es la nariz. En lenguaje coloquial sudurra sartu, meter la nariz, es entrometerse en asuntos ajenos.",
       "example": {
         "basque": "Sudurra gorria da.",
         "english": "The nose is red.",
@@ -9731,8 +9731,8 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "eh-KAI-nah",
-      "notes": "June. Usually explained as the sunny month, with eki (sun) in the root.",
-      "notesEs": "Junio. Suele explicarse como el mes del sol, con eki (sol) en la raíz.",
+      "notes": "June. It is usually explained as eg-, the combining form of egun, day, plus gain, top. Eg-gain became ekain. The name would mean the month when the sun is highest or the days are longest.",
+      "notesEs": "Junio. Suele explicarse como eg-, la forma combinatoria de egun, día, más gain, la parte de arriba. Eg-gain pasó a ekain. El nombre significaría el mes en que el sol está más alto o los días son más largos.",
       "example": {
         "basque": "Ekainean uda hasten da.",
         "english": "Summer begins in June.",
