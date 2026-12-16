@@ -652,7 +652,7 @@
       "topic": "family",
       "pronunciation": "AI-tah",
       "notes": "Aita is also used in religious contexts. The Lord's Prayer is the aitagurea, and it opens with Gure Aita, Our Father.",
-      "notesEs": "Aita también se usa en contextos religiosos. El Padrenuestro es el aitagurea, y empieza con Gure Aita, Padre nuestro.",
+      "notesEs": "Aita también se usa en contextos religiosos. El padrenuestro es el aitagurea, y empieza con Gure Aita, Padre nuestro.",
       "example": {
         "basque": "Kaixo, aita!",
         "english": "Hello, Dad!",
@@ -1499,8 +1499,8 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "TREH-nah",
-      "notes": "Trena is train, like Spanish tren. Euskotren, the Basque Government's transport company, runs trains in Bizkaia and Gipuzkoa. Trena gelditzen da is \"The train stops.\"",
-      "notesEs": "Trena es tren, como en español. Euskotren, la empresa de transporte del Gobierno Vasco, opera trenes en Bizkaia y Gipuzkoa. Trena gelditzen da es \"El tren se para\".",
+      "notes": "Trena is train, like Spanish tren. Euskotren, a Basque public transport company, runs trains in Bizkaia and Gipuzkoa and on to Hendaia. Trena gelditzen da is \"The train stops.\"",
+      "notesEs": "Trena es tren, como en español. Euskotren, una empresa pública vasca de transporte, opera trenes en Bizkaia y Gipuzkoa y hasta Hendaia. Trena gelditzen da es \"El tren se para\".",
       "example": {
         "basque": "Trena ala autobusa?",
         "english": "Train or bus?",
@@ -1547,7 +1547,7 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "os-TAH-too-ah",
-      "notes": "Ostatua is an inn or lodging, a house where you can eat and sleep for money. Compare Spanish hostal. A modern hotel is hotela.",
+      "notes": "Ostatua is an inn or lodging, a house where you pay to eat and sleep. Compare Spanish hostal. A modern hotel is hotela.",
       "notesEs": "Ostatua es una posada o un alojamiento, una casa donde se come y se duerme pagando. Compáralo con el español hostal. Un hotel moderno es hotela.",
       "example": {
         "basque": "Ostatua erosoa da.",
@@ -16093,8 +16093,8 @@
       "cefr": "A1",
       "topic": "city",
       "pronunciation": "ah-rah-TEH-ghee-ah (h is silent)",
-      "notes": "Harategia is a butcher shop. It is haragi, meat, plus -tegi, place for. It is built on harat-, the form haragi takes in compounds, and so is harakina, a butcher.",
-      "notesEs": "Harategia es carnicería. Es haragi, carne, más -tegi, lugar de. Se forma sobre harat-, la forma que toma haragi en los compuestos, igual que harakina, carnicero.",
+      "notes": "Harategia is a butcher shop. It is haragi, meat, plus -tegi, place for. It is built on harat-, a form haragi often takes in compounds, and so is harakina, a butcher.",
+      "notesEs": "Harategia es carnicería. Es haragi, carne, más -tegi, lugar de. Se forma sobre harat-, una forma que suele tomar haragi en los compuestos, igual que harakina, carnicero.",
       "example": {
         "basque": "Harategia handia da.",
         "english": "The butcher shop is big.",
