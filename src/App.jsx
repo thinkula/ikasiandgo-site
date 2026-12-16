@@ -431,7 +431,7 @@ const SEED_VOCAB=[
 {"id":"pintxoa","basque":"Pintxoa","english":"Pintxo (bar snack)","spanish":"Pintxo (tapa de bar)","cefr":"A1","topic":"food","pronunciation":"PEEN-choh-ah","mcOnly":true,"notes":"Pintxoa is a pintxo, and the plural is pintxoak. It is a small snack, often served on bread and held with a toothpick. The name comes from Spanish pincho, a spike. Donostia is especially known for them.","notesEs":"Pintxoa es un pintxo y el plural es pintxoak. Es un bocado pequeño, a menudo servido sobre pan y sujeto con un palillo. El nombre viene del español pincho. Donostia es especialmente conocida por sus pintxos.","example":{"basque":"Bi pintxo, mesedez.","english":"Two pintxos, please.","spanish":"Dos pintxos, por favor."}},
 {"id":"bazkaria","basque":"Bazkaria","english":"Lunch","spanish":"Comida (del mediodía) / Almuerzo","cefr":"A1","topic":"food","pronunciation":"bas-KAH-ree-ah","notes":"Lunch is the main meal. Many restaurants serve an eguneko menua, a set lunch menu.","notesEs":"La comida del mediodía es la principal del día. Muchos restaurantes sirven un eguneko menua, el menú del día.","example":{"basque":"Bazkaria jan dut.","english":"I have eaten lunch.","spanish":"He comido."}},
 {"id":"afaria","basque":"Afaria","english":"Dinner","spanish":"Cena","cefr":"A1","topic":"food","pronunciation":"ah-FAH-ree-ah","notes":"Dinner in Basque culture is typically lighter than lunch. The related verb is afaldu, to have dinner. Afalordua is dinnertime.","notesEs":"En la cultura vasca la cena suele ser más ligera que la comida del mediodía. El verbo relacionado es afaldu, cenar. Afalordua es la hora de cenar.","example":{"basque":"Afaria ona da.","english":"The dinner is good.","spanish":"La cena es buena."}},
-{"id":"tomatea","basque":"Tomatea","english":"Tomato","spanish":"Tomate","cefr":"A1","topic":"food","pronunciation":"toh-MAH-teh-ah","notes":"Tomatea goes into pintxos, sauces, and piperrada (tomato and pepper stew). From Spanish tomate.","notesEs":"Tomatea se usa en pintxos, salsas y piperrada (guiso de tomate y pimiento). Viene del español tomate.","example":{"basque":"Tomatea gorria da.","english":"The tomato is red.","spanish":"El tomate es rojo."}},
+{"id":"tomatea","basque":"Tomatea","english":"Tomato","spanish":"Tomate","cefr":"A1","topic":"food","pronunciation":"toh-MAH-teh-ah","notes":"Tomatea goes into pintxos, sauces, and piperrada. It looks like Spanish tomate.","notesEs":"Tomatea se usa en pintxos, salsas y piperrada. Se parece al español tomate.","example":{"basque":"Tomatea gorria da.","english":"The tomato is red.","spanish":"El tomate es rojo."}},
 {"id":"oilaskoa","basque":"Oilaskoa","english":"Chicken","spanish":"Pollo","cefr":"A1","topic":"food","pronunciation":"oy-LAS-koh-ah","notes":"Oilaskoa is chicken. Oilasko errea is roast chicken, oilasko saltsan is chicken in sauce, and oilasko salda is chicken broth.","notesEs":"Oilaskoa es pollo. Oilasko errea es pollo asado, oilasko saltsan es pollo en salsa y oilasko salda es caldo de pollo.","example":{"basque":"Oilaskoa ala arraina?","english":"Chicken or fish?","spanish":"¿Pollo o pescado?"}},
 {"id":"gazta","basque":"Gazta","english":"Cheese","spanish":"Queso","cefr":"A1","topic":"food","pronunciation":"GAS-tah","notes":"Gazta is cheese. It may be related to gatz, salt, though the etymology is uncertain. Idiazabal is the famous sheep's milk cheese from the Basque Country, often smoked and PDO protected. Gazta freskoa is fresh cheese, and gaztagintza is cheesemaking.","notesEs":"Gazta es queso. Puede estar relacionado con gatz, sal, aunque la etimología es incierta. Idiazabal es el famoso queso de leche de oveja de Euskal Herria, a menudo ahumado y con denominación de origen protegida. Gazta freskoa es queso fresco y gaztagintza es la elaboración de queso.","example":{"basque":"Gazta ona da.","english":"The cheese is good.","spanish":"El queso es bueno."}},
 {"id":"bat","basque":"Bat","english":"One","spanish":"Uno","cefr":"A1","topic":"numbers","pronunciation":"BAT","notes":"Bat means one, and it also works as the indefinite article, so etxe bat is a house. It comes after its noun, where the other numbers come before it.","notesEs":"Bat significa uno y también funciona como un o una, así que etxe bat es una casa. Va detrás de su sustantivo, mientras que los demás números van delante.","example":{"basque":"Bat, bi, hiru.","english":"One, two, three.","spanish":"Uno, dos, tres."}},
@@ -9080,11 +9080,11 @@ var LESSONS=[
     title:"At the Market",
     titleEu:"Azokan",
     emoji:"\uD83E\uDD55",
-    blurb:"Fruit and vegetables, and where their names came from.",
+    blurb:"Fruit and vegetables, and names that look familiar.",
     intro:"What goes in the basket at the market. Tomato, potato, onion, carrot, lettuce, garlic, apple, and banana.",
-    grammar:{title:"Where the names came from",body:"Several of these names came from Spanish, tomatea from tomate, letxuga from lechuga, and azenarioa from an older form of zanahoria. Patata is the same word as in Spanish. Tipula goes back to Latin cepulla, little onion, so Spanish cebolla is its cousin, not its source. Sagarra, apple, is the sagar you met inside sagardoa."},
+    grammar:{title:"Names that look familiar",body:"Several of these names look like the Spanish ones, such as tomatea and tomate, letxuga and lechuga, and azenarioa and zanahoria. Patata is the same word as in Spanish. Sagarra, apple, is the sagar you met inside sagardoa."},
     wordIds:["tomatea","patata","tipula","azenarioa","letxuga","baratxuria","sagarra","banana"],
-    tip:[["note","Several of these names came from Spanish."],["forms",[["tomatea","from tomate"],["letxuga","from lechuga"],["azenarioa","from an older form of zanahoria"]]],["note","Patata is the same word as in Spanish."],["note","Tipula goes back to Latin cepulla, little onion, so Spanish cebolla is its cousin, not its source."],["note","Sagarra, apple, is the sagar you met inside sagardoa."]],
+    tip:[["note","Several of these names look like the Spanish ones."],["forms",[["tomatea","like tomate"],["letxuga","like lechuga"],["azenarioa","like zanahoria"]]],["note","Patata is the same word as in Spanish."],["note","Sagarra, apple, is the sagar you met inside sagardoa."]],
   },
   {
     id:"l27_table",
@@ -10452,12 +10452,12 @@ var LESSON_ES={
  "tip":[["pair",["oiloa","gallina"],["oilaskoa","el pollo del plato"]],["note","Saguzar, murciélago, es literalmente ratón viejo, de sagu."],["build",[["txakur","perro"],["kume","cría de un animal"]],"txakurkumea","un cachorro"],["note","Zaldiko-maldikoa, un tiovivo, se forma sobre zaldi, caballo."]]
 },
 "l26_market":{
- "h":"1f2fa777",
+ "h":"2e736cdc",
  "title":"En el mercado",
- "blurb":"Frutas y verduras, y de dónde vienen sus nombres.",
+ "blurb":"Frutas y verduras, y nombres que te sonarán.",
  "intro":"Lo que va en la cesta en el mercado. Tomate, patata, cebolla, zanahoria, lechuga, ajo, manzana y plátano.",
- "gtitle":"De dónde vienen los nombres",
- "tip":[["note","Varios de estos nombres vienen del español."],["forms",[["tomatea","de tomate"],["letxuga","de lechuga"],["azenarioa","de una forma antigua de zanahoria"]]],["note","Patata es la misma palabra que en español."],["note","Tipula se remonta al latín cepulla, cebollita, así que la palabra española cebolla es su prima y no su origen."],["note","Sagarra, manzana, es el sagar que encontraste dentro de sagardoa."]]
+ "gtitle":"Nombres que te sonarán",
+ "tip":[["note","Varios de estos nombres se parecen a los del español."],["forms",[["tomatea","como tomate"],["letxuga","como lechuga"],["azenarioa","como zanahoria"]]],["note","Patata es la misma palabra que en español."],["note","Sagarra, manzana, es el sagar que encontraste dentro de sagardoa."]]
 },
 "l27_table":{
  "h":"dfcdb83a",
