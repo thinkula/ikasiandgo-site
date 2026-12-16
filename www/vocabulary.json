@@ -1003,8 +1003,8 @@
       "cefr": "A1",
       "topic": "nature",
       "pronunciation": "MEN-dee-ah",
-      "notes": "Mendia fills Basque surnames and place names, such as Mendizabal, broad mountain, and Mendieta, place of mountains.",
-      "notesEs": "Mendia abunda en apellidos y topónimos vascos, como Mendizabal, monte ancho, y Mendieta, lugar de montes.",
+      "notes": "Mendia fills Basque surnames and place names, such as Mendizabal, broad mountain.",
+      "notesEs": "Mendia abunda en apellidos y topónimos vascos, como Mendizabal, monte ancho.",
       "example": {
         "basque": "Mendia ederra da.",
         "english": "The mountain is beautiful.",
@@ -1547,8 +1547,8 @@
       "cefr": "A1",
       "topic": "travel",
       "pronunciation": "os-TAH-too-ah",
-      "notes": "Ostatua is an inn or lodging, a Romance loan. Compare Spanish hostal. A modern hotel is hotela.",
-      "notesEs": "Ostatua es una posada o un alojamiento, un préstamo romance. Compáralo con el español hostal. Un hotel moderno es hotela.",
+      "notes": "Ostatua is an inn or lodging, a house where you can eat and sleep for money. Compare Spanish hostal. A modern hotel is hotela.",
+      "notesEs": "Ostatua es una posada o un alojamiento, una casa donde se come y se duerme pagando. Compáralo con el español hostal. Un hotel moderno es hotela.",
       "example": {
         "basque": "Ostatua erosoa da.",
         "english": "The inn is comfortable.",
@@ -10787,8 +10787,8 @@
       "cefr": "A1",
       "topic": "work",
       "pronunciation": "ah-boh-KAH-too-ah",
-      "notes": "Abokatua is a lawyer, a Romance loan from Latin advocatus. Abokatu ona is a good lawyer, and abokatuarengana joan is to go to a lawyer.",
-      "notesEs": "Abokatua es un abogado, un préstamo romance del latín advocatus. Abokatu ona es un buen abogado y abokatuarengana joan es ir al abogado.",
+      "notes": "Abokatua is a lawyer, like Spanish abogado. Abokatu ona is a good lawyer, and abokatuarengana joan is to go to a lawyer.",
+      "notesEs": "Abokatua es un abogado, y se parece a la palabra española. Abokatu ona es un buen abogado y abokatuarengana joan es ir al abogado.",
       "example": {
         "basque": "Ane abokatua da.",
         "english": "Ane is a lawyer.",
@@ -14488,8 +14488,8 @@
       "cefr": "A1",
       "topic": "home",
       "pronunciation": "bai-NOO-geh-lah (bai sounds like bye)",
-      "notes": "Bainugela is bainu, bath, from Latin balneum, plus gela, room. Use bainugela for the room at home. Komuna is the toilet itself and what you ask for in a bar, as in Non dago komuna?",
-      "notesEs": "Bainugela es bainu, baño, del latín balneum, más gela, habitación. Usa bainugela para el baño de casa. Komuna es el váter en sí y es por lo que preguntas en un bar, como en Non dago komuna?",
+      "notes": "Bainugela is bainu, bath, plus gela, room. Use bainugela for the room at home. Komuna is the toilet itself and what you ask for in a bar, as in Non dago komuna?",
+      "notesEs": "Bainugela es bainu, baño, más gela, habitación. Usa bainugela para el baño de casa. Komuna es el váter en sí y es por lo que preguntas en un bar, como en Non dago komuna?",
       "example": {
         "basque": "Non dago bainugela?",
         "english": "Where is the bathroom?",

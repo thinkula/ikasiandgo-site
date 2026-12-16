@@ -13,7 +13,6 @@
 
 # Words from other languages that a note quotes as the origin of a Basque word (Latin, French, Greek, Arabic, older Spanish).
 word adventus
-word advocatus
 word anatem
 word anser
 word apotheke
@@ -21,7 +20,6 @@ word Aprilis
 word armarium
 word armoire
 word azanoria
-word balneum
 word boletus
 word camion
 word castellum
