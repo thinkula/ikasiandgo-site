@@ -5958,10 +5958,15 @@ function ErlojuaScreen(props){
   var mins=live?nowMins:pin;
   var h=Math.floor(mins/60),m=mins%60,s=live?now.getSeconds():0;
   function step(d){
-    var base=live?nowMins:pin;
-    var next=d>0?Math.floor(base/5)*5+5:Math.ceil(base/5)*5-5;
+    var next=(live?nowMins:pin)+d;
     haptic("light");setPin(((next%1440)+1440)%1440);
   }
+  var STEPS=[
+    {d:1,label:"1 min",en:["One minute earlier","One minute later"],es:["Un minuto antes","Un minuto después"]},
+    {d:5,label:"5 min",en:["Five minutes earlier","Five minutes later"],es:["Cinco minutos antes","Cinco minutos después"]},
+    {d:10,label:"10 min",en:["Ten minutes earlier","Ten minutes later"],es:["Diez minutos antes","Diez minutos después"]},
+    {d:60,label:"1 h",en:["One hour earlier","One hour later"],es:["Una hora antes","Una hora después"]}
+  ];
   function cap(x){return x.charAt(0).toUpperCase()+x.slice(1);}
   var es=LANG==="es";
   var t=euTime(h,m);
@@ -5977,7 +5982,7 @@ function ErlojuaScreen(props){
   else note=TX("After half past, Basque counts down to the next hour with gutxi, less. "+cap(t.phrase)+" is "+meaning+".","Después de la media, el euskera cuenta hacia la hora siguiente con gutxi, menos. "+cap(t.phrase)+" es "+meaning+".");
   var hourA=((h%12)+m/60)*30,minA=(m+s/60)*6,secA=s*6;
   function hand(a,len,tail){var r=a*Math.PI/180;return {x1:100-tail*Math.sin(r),y1:100+tail*Math.cos(r),x2:100+len*Math.sin(r),y2:100-len*Math.cos(r)};}
-  var stepBtn={background:"#fff",border:"1.5px solid #0369A1",color:"#0369A1",borderRadius:20,padding:"8px 14px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit",minWidth:84};
+  var stepBtn={background:"#fff",border:"1.5px solid #0369A1",color:"#0369A1",borderRadius:20,padding:"8px 0",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"};
   var label={margin:"0 0 8px",fontSize:11,fontWeight:900,color:"#8E8E93",letterSpacing:1.2};
   return(
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
@@ -6008,11 +6013,12 @@ function ErlojuaScreen(props){
           <p style={{margin:"10px 0 0",fontSize:40,fontWeight:900,color:"#1C1C1E",letterSpacing:-1,fontVariantNumeric:"tabular-nums",lineHeight:1.1}}>{digits}</p>
           <p style={{margin:"8px 0 0",fontSize:22,fontWeight:900,color:"#0C4A6E",letterSpacing:-0.3,lineHeight:1.25,minHeight:55,display:"flex",alignItems:"center",justifyContent:"center"}}>{cap(t.text)}</p>
           <p style={{margin:"4px 0 0",fontSize:13,color:"#6B6B70",fontWeight:600}}>{cap(meaning)}</p>
-          <div style={{display:"flex",gap:8,justifyContent:"center",marginTop:16}}>
-            <button aria-label={TX("Five minutes earlier","Cinco minutos antes")} onClick={function(){step(-1);}} style={stepBtn}>−5 min</button>
-            <button disabled={live} onClick={function(){haptic("light");setPin(null);}} style={Object.assign({},stepBtn,{backgroundColor:live?"#fff":"#0369A1",color:live?"#0369A1":"#fff",opacity:live?0.4:1,cursor:live?"default":"pointer"})}>{TX("Now","Ahora")}</button>
-            <button aria-label={TX("Five minutes later","Cinco minutos después")} onClick={function(){step(1);}} style={stepBtn}>+5 min</button>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:8,marginTop:16}}>
+            {[-1,1].map(function(sign){return STEPS.map(function(st){return(
+              <button key={sign+"_"+st.d} aria-label={TX(st.en[sign<0?0:1],st.es[sign<0?0:1])} onClick={function(){step(sign*st.d);}} style={stepBtn}>{(sign<0?"−":"+")+st.label}</button>
+            );});})}
           </div>
+          <button disabled={live} onClick={function(){haptic("light");setPin(null);}} style={Object.assign({},stepBtn,{marginTop:10,padding:"8px 28px",backgroundColor:live?"#fff":"#0369A1",color:live?"#0369A1":"#fff",opacity:live?0.4:1,cursor:live?"default":"pointer"})}>{TX("Now","Ahora")}</button>
         </div>
 
         <div style={{backgroundColor:"#fff",borderRadius:22,padding:"16px",boxShadow:"0 2px 12px rgba(0,0,0,0.08)",marginTop:12}}>
