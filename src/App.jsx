@@ -9974,9 +9974,9 @@ var LESSONS=[
     emoji:"🕊️",
     blurb:"Regret, longing, compassion, and the weight of missing something.",
     intro:"Words for the difficult feelings. Nostalgia and melancholy, heartache, regret, despair, compassion, fury, hatred, jealousy, and a fit of anger.",
-    grammar:{title:"Feelings you can take apart",body:"Bihozmina, heartache, is bihotz, heart, plus mina, pain, with the tz softening to z. Haserrealdia, a fit of anger, is haserre plus aldi, a period. Etsipena, despair, is the opposite of itxaropena, hope. Damu dut is I regret it, and it means real remorse, deeper than barkatu. Nostalgia, melankolia, and jelosia are loans, and nostalgia is the same word as in English."},
+    grammar:{title:"Feelings you can take apart",body:"Bihozmina, heartache, is bihotz, heart, plus mina, pain, with the tz softening to z. Haserrealdia, a fit of anger, is haserre plus aldi, a period. Etsipena, despair, is the opposite of itxaropena, hope. Damu dut is I regret it, and it means real remorse, deeper than barkatu. Nostalgia is the same word as in English and Spanish, and melankolia and jelosia look like melancholy and French jalousie."},
     wordIds:["nostalgia","melankoliia","mina","damua","etsipena","errukia","sumindura","gorrotoa","jelosia","haserrealdi"],
-    tip:[["build",[["bihotz","heart"],["mina","pain"]],"bihozmina","heartache"],["note","The tz of bihotz softens to z."],["build",[["haserre","angry"],["aldi","a period"]],"haserrealdia","a fit of anger"],["note","Etsipena, despair, is the opposite of itxaropena, hope."],["say","Damu dut.","I regret it.","It means real remorse, deeper than barkatu."],["note","Nostalgia, melankolia, and jelosia are loans, and nostalgia is the same word as in English."]],
+    tip:[["build",[["bihotz","heart"],["mina","pain"]],"bihozmina","heartache"],["note","The tz of bihotz softens to z."],["build",[["haserre","angry"],["aldi","a period"]],"haserrealdia","a fit of anger"],["note","Etsipena, despair, is the opposite of itxaropena, hope."],["say","Damu dut.","I regret it.","It means real remorse, deeper than barkatu."],["note","Nostalgia is the same word as in English and Spanish, and melankolia and jelosia look like melancholy and French jalousie."]],
   },
   {
     id:"l38_world",
@@ -11005,12 +11005,12 @@ var LESSON_ES={
  "tip":[["build",[["giza","humano"],["arte","el espacio intermedio"]],"gizartea","sociedad"],["note","Ya has visto las dos piezas."],["note","Giza eskubideak, derechos humanos, une giza al eskubideak que ya conoces."],["build",[["herritar","ciudadano"],["-tasuna",""]],"herritartasuna","ciudadanía"],["build",[["konpondu","arreglar"],["bide","camino"]],"konponbidea","solución"],["note","Literalmente el camino del arreglo. Primero, konpondu pierde su -du, como ezkondu en ezkongabea."],["note","Gutxiengoa, minoría, se forma sobre gutxien, los menos."]]
 },
 "l37_feelings2":{
- "h":"c885c943",
+ "h":"39959788",
  "title":"Los sentimientos más duros",
  "blurb":"Arrepentimiento, añoranza, compasión y el peso de echar algo de menos.",
  "intro":"Palabras para los sentimientos difíciles. Nostalgia y melancolía, congoja, arrepentimiento, desesperación, compasión, furia, odio, celos y un arrebato de ira.",
  "gtitle":"Sentimientos que puedes desmontar",
- "tip":[["build",[["bihotz","corazón"],["mina","dolor"]],"bihozmina","congoja"],["note","La tz de bihotz se suaviza en z."],["build",[["haserre","enfadado"],["aldi","un período"]],"haserrealdia","un arrebato de ira"],["note","Etsipena, desesperación, es lo contrario de itxaropena, esperanza."],["say","Damu dut.","Me arrepiento.","Expresa un remordimiento real, más profundo que barkatu."],["note","Nostalgia, melankolia y jelosia son préstamos, y nostalgia es la misma palabra que en español."]]
+ "tip":[["build",[["bihotz","corazón"],["mina","dolor"]],"bihozmina","congoja"],["note","La tz de bihotz se suaviza en z."],["build",[["haserre","enfadado"],["aldi","un período"]],"haserrealdia","un arrebato de ira"],["note","Etsipena, desesperación, es lo contrario de itxaropena, esperanza."],["say","Damu dut.","Me arrepiento.","Expresa un remordimiento real, más profundo que barkatu."],["note","Nostalgia es la misma palabra que en español, y melankolia y jelosia se parecen a melancolía y al francés jalousie."]]
 },
 "l38_world":{
  "h":"187b07c7",
