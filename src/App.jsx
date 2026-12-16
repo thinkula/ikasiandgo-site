@@ -6692,6 +6692,41 @@ function euNumber(n){
   var h=Math.floor(n/100),r=n%100;
   return r?EU_HUNDREDS[h]+" eta "+euUnder100(r):EU_HUNDREDS[h];
 }
+// Telling the time, from Euskaltzaindia's Araua 35 (Orduak nola esan, 1995)
+// and Araua 203 section 14.3 (2025). Speech uses the 12-hour clock with a
+// period word in front, even when the digits are 24-hour (A203 14.3.2).
+// One o'clock is singular and two keeps ordu; from three on the number
+// stands alone (A203 14.3.2, footnote 41).
+var EU_HOUR_ABS=["hamabiak","ordu bata","ordu biak","hirurak","laurak","bostak","seiak","zazpiak","zortziak","bederatziak","hamarrak","hamaikak"];
+// Half past puts the plural on erdi only, so the hour has no article:
+// ordu bat eta erdiak, hiru eta erdiak (A35 decision 2, A203 14.3.2.4).
+var EU_HOUR_BARE=["hamabi","ordu bat","ordu bi","hiru","lau","bost","sei","zazpi","zortzi","bederatzi","hamar","hamaika"];
+// Period of the hour named, from the A203 tables. A203 allows arratsaldeko or
+// gaueko at 20 and gaueko or gauerdiko at 0; the first listed is used.
+function euTimePeriod(h24){
+  if(h24>=1&&h24<=11)return "goizeko";
+  if(h24===12||h24===13)return "eguerdiko";
+  if(h24>=14&&h24<=20)return "arratsaldeko";
+  return "gaueko";
+}
+// euTime(h24, m) -> {period, phrase, text, alt}. Minutes 1-30 count up from
+// the hour with eta; 31-59 count down to the next hour with gutxi, and the
+// period follows the hour named (A203: 00:45 is goizeko ordu bata laurden
+// gutxi). Quarter past is "eta laurden", the form A203 calls most widespread.
+// alt is the other ordinary reading A203 gives: plain minutes after the hour
+// (hirurak eta berrogei for 03:40), or null on the hour.
+function euTime(h24,m){
+  var h=((h24%24)+24)%24;
+  var phrase,named=h,alt=null;
+  if(m===0){phrase=EU_HOUR_ABS[h%12];}
+  else if(m===15){phrase=EU_HOUR_ABS[h%12]+" eta laurden";}
+  else if(m===30){phrase=EU_HOUR_BARE[h%12]+" eta erdiak";}
+  else if(m<30){phrase=EU_HOUR_ABS[h%12]+" eta "+euNumber(m);}
+  else{named=(h+1)%24;phrase=EU_HOUR_ABS[named%12]+" "+(m===45?"laurden":euNumber(60-m))+" gutxi";}
+  if(m===15||m===30||m>30)alt=euTimePeriod(h)+" "+EU_HOUR_ABS[h%12]+" eta "+euNumber(m);
+  var period=euTimePeriod(named);
+  return {period:period,phrase:phrase,text:period+" "+phrase,alt:alt};
+}
 var KALK_OP_WORD={"+":"gehi","−":"ken","×":"bider","÷":"zati"};
 // Each level is a range of answers. No number in a sum is above the level's
 // highest answer, so a teen never appears before level 2's intro, a number
