@@ -827,8 +827,8 @@
       "cefr": "A1",
       "topic": "family",
       "pronunciation": "oh-SAH-bah",
-      "notes": "Osaba is uncle, and izeba is aunt. Osaba-izebak is uncles and aunts.",
-      "notesEs": "Osaba es tío e izeba es tía. Osaba-izebak es tíos y tías.",
+      "notes": "Osaba is uncle, a mother's or father's brother. Osaba-izebak is uncles and aunts.",
+      "notesEs": "Osaba es tío, el hermano de la madre o del padre. Osaba-izebak es tíos y tías.",
       "example": {
         "basque": "Osaba adeitsua da.",
         "english": "The uncle is polite.",
@@ -843,8 +843,8 @@
       "cefr": "A1",
       "topic": "family",
       "pronunciation": "ee-SEH-bah",
-      "notes": "Izeba is aunt, a mother's or father's sister. Osaba is uncle.",
-      "notesEs": "Izeba es tía, la hermana de la madre o del padre. Osaba es tío.",
+      "notes": "Izeba is aunt, a mother's or father's sister. Osaba-izebak is uncles and aunts.",
+      "notesEs": "Izeba es tía, la hermana de la madre o del padre. Osaba-izebak es tíos y tías.",
       "example": {
         "basque": "Izeba bizkorra da.",
         "english": "The aunt is clever.",
