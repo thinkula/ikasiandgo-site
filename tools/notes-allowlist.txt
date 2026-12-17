@@ -15,7 +15,6 @@
 word adventus
 word anatem
 word anser
-word apotheke
 word Aprilis
 word boletus
 word camion
