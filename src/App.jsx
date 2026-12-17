@@ -9119,9 +9119,9 @@ var LESSONS=[
     emoji:"\uD83E\uDDB6",
     blurb:"Back, stomach, neck, hair, and the parts the first lesson skipped.",
     intro:"More of the body. Back, stomach, teeth, neck, hair, and finger, the body itself, and a shoe. The pattern for saying where it hurts still works, so bizkarreko mina dut is my back hurts.",
-    grammar:{title:"Old loans and plain names",body:"Gorputza, body, likely comes from Latin corpus, borrowed in Roman times. Some words here are built from plain parts. Lepokoa, a necklace, is the neck-thing, and the thumb is hatz lodia, the thick finger. Zapata is a Romance loan, and its final -a belongs to the word, so it never takes a second one. Hortzak is plural, so for a toothache the pattern gives hortzetako mina dut."},
+    grammar:{title:"A word from Latin and plain names",body:"Gorputza, body, comes from Latin corpus. Some words here are built from plain parts. Lepokoa, a necklace, is the neck-thing, and the thumb is hatz lodia, the thick finger. Zapata is like Spanish zapato, and its final -a belongs to the word, so it never takes a second one. Hortzak is plural, so for a toothache the pattern gives hortzetako mina dut."},
     wordIds:["bizkarra","sabela","hortzak","lepoa","zapata","gorputza","ilea","hatza"],
-    tip:[["note","Gorputza, body, likely comes from Latin corpus, borrowed in Roman times."],["note","Some words here are built from plain parts."],["pair",["lepokoa","a necklace, the neck-thing"],["hatz lodia","the thumb, the thick finger"]],["note","Zapata is a Romance loan, and its final -a belongs to the word, so it never takes a second one."],["say","Hortzetako mina dut.","I have a toothache.","Hortzak is plural, so the ending is -etako."]],
+    tip:[["note","Gorputza, body, comes from Latin corpus."],["note","Some words here are built from plain parts."],["pair",["lepokoa","a necklace, the neck-thing"],["hatz lodia","the thumb, the thick finger"]],["note","Zapata is like Spanish zapato, and its final -a belongs to the word, so it never takes a second one."],["say","Hortzetako mina dut.","I have a toothache.","Hortzak is plural, so the ending is -etako."]],
   },
   {
     id:"l30_outdoors",
@@ -10477,12 +10477,12 @@ var LESSON_ES={
  "tip":[["note","El euskera elige la palabra para un hermano según de quién sea hermano."],["forms",[["De un hombre","anaia","hermano"],["De un hombre","arreba","hermana"],["De una mujer","ahizpa","hermana"],["De una mujer","neba","hermano"]]],["say","Xabierren arreba","la hermana de Xabier","Hable quien hable."],["note","Neba es sobre todo vizcaíno, y muchos hablantes dicen anaia en su lugar."],["pair",["umea","la palabra de todos los días para un crío"],["haurra","la más neutra"]],["note","Gizon, hombre, es la raíz de gizaki, ser humano."]]
 },
 "l29_body2":{
- "h":"04619145",
+ "h":"ea1f091a",
  "title":"Más partes del cuerpo",
  "blurb":"Espalda, vientre, cuello, pelo y las partes que la primera lección se saltó.",
  "intro":"Más partes del cuerpo. Espalda, vientre, dientes, cuello, pelo y dedo, el propio cuerpo y un zapato. El patrón para decir dónde duele sigue funcionando, así que bizkarreko mina dut es \"Me duele la espalda\".",
- "gtitle":"Préstamos antiguos y nombres sencillos",
- "tip":[["note","Gorputza, cuerpo, viene probablemente del latín corpus, un préstamo de época romana."],["note","Algunas palabras de esta lección se forman con piezas sencillas."],["pair",["lepokoa","un collar, lo del cuello"],["hatz lodia","el pulgar, el dedo gordo"]],["note","Zapata es un préstamo romance y su -a final pertenece a la palabra, así que nunca lleva una segunda."],["say","Hortzetako mina dut.","Me duelen los dientes.","Hortzak es plural, así que la terminación es -etako."]]
+ "gtitle":"Una palabra del latín y nombres sencillos",
+ "tip":[["note","Gorputza, cuerpo, viene del latín corpus."],["note","Algunas palabras de esta lección se forman con piezas sencillas."],["pair",["lepokoa","un collar, lo del cuello"],["hatz lodia","el pulgar, el dedo gordo"]],["note","Zapata se parece al español zapato y su -a final pertenece a la palabra, así que nunca lleva una segunda."],["say","Hortzetako mina dut.","Me duelen los dientes.","Hortzak es plural, así que la terminación es -etako."]]
 },
 "l30_outdoors":{
  "h":"6f5ae1e0",
