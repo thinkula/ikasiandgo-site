@@ -16,7 +16,7 @@
  *      lorategia, harategia, egutegia, abertzalea, and others). So when a
  *      note says "X is Y plus Z", Y and Z are joined and compared with X. If
  *      they differ, the same note has to say why (written, becomes, shortens,
- *      drops, softens, and so on), or the card is listed in
+ *      drops, softens, takes the form, and so on), or the card is listed in
  *      tools/notes-allowlist.txt with a reason. The "build" rows of a lesson
  *      tip get the same test.
  *
@@ -86,8 +86,8 @@ function loadAllowlist() {
 // anywhere in the same note or paragraph is taken as the explanation.
 // "Usually explained as" marks an etymology the note does not vouch for letter
 // by letter (otso plus hil for otsaila), which is a different kind of claim.
-const EXPLAINS_EN = /\b(written|is spelled|becom\w+|shorten\w*|drop\w*|soften\w*|los(?:es?|ing)|combining form|the root|the stem|turns? (?:in)?to|merg\w+|chang\w+ to|contract\w*|run together|\w+-, (?:the|a) form \w+ (?:often )?takes|irregular|worn down|usually (?:explained|analyzed)|usual explanations?|often (?:explained|analyzed))\b/i;
-const EXPLAINS_ES = /(se escribe|escrit[oa]|pasa a\s|caen?\b|fundid[oa]|explicaciones habituales|se acorta|acortad[oa]|pierde|se suaviza|suaviz\w+|forma combinatoria|la raíz|se conviert\w+|se funden?|cambia a|se contrae|\w+-, (?:la|una) forma que (?:toma|suele tomar)|contraíd[oa]|irregular|desgastad[oa]|suele (?:explicarse|analizarse)|se suele (?:explicar|analizar))/i;
+const EXPLAINS_EN = /\b(written|is spelled|becom\w+|shorten\w*|drop\w*|soften\w*|los(?:es?|ing)|combining form|the root|the stem|turns? (?:in)?to|merg\w+|chang\w+ to|contract\w*|run together|\w+-, (?:the|a) form \w+ (?:often )?takes|takes? the form|irregular|worn down|usually (?:explained|analyzed)|usual explanations?|often (?:explained|analyzed))\b/i;
+const EXPLAINS_ES = /(se escribe|escrit[oa]|pasa a\s|caen?\b|fundid[oa]|explicaciones habituales|se acorta|acortad[oa]|pierde|se suaviza|suaviz\w+|forma combinatoria|la raíz|se conviert\w+|se funden?|cambia a|se contrae|\w+-, (?:la|una) forma que (?:toma|suele tomar)|toman? la forma|contraíd[oa]|irregular|desgastad[oa]|suele (?:explicarse|analizarse)|se suele (?:explicar|analizar))/i;
 
 const norm = (s) => String(s).toLowerCase().replace(/[^a-zñçüáéíóú]/g, "");
 const lastWord = (s) => { const m = String(s).trim().match(/([A-Za-zñÑçüáéíóúÁÉÍÓÚ-]+)[^A-Za-zñÑçüáéíóúÁÉÍÓÚ-]*$/); return m ? m[1] : ""; };
