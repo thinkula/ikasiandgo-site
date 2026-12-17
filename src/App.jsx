@@ -9299,9 +9299,9 @@ var LESSONS=[
     emoji:"🫘",
     blurb:"The everyday food behind the famous dishes.",
     intro:"Ordinary cooking. Beans, mushrooms, pork, pasta, parsley, a glass, a cup, and the butter, flour, honey, and cinnamon of home baking.",
-    grammar:{title:"Plurals, meat, and vessels",body:"Babarrunak, beans, and onddoak, mushrooms, are usually said in the plural, with -ak. Txerrikia, pork, is txerri, pig, plus the -ki you met in izozkia. Edalontzia, a glass, is edan plus ontzi, vessel, and the n of edan turns to l. Itsasontzia, a ship, is a sea vessel. Use edalontzia for water and cold drinks, and katilua for coffee with milk or hot chocolate. Pasta and kanela end in an -a of their own. Perrexila, parsley, is what turns saltsa berdea, green sauce, green."},
+    grammar:{title:"Plurals, meat, and vessels",body:"Babarrunak, beans, and onddoak, mushrooms, are usually said in the plural, with -ak. Txerrikia, pork, is txerri, pig, plus the -ki you met in izozkia. Edalontzia, a glass, is edari, a drink, plus ontzi, vessel, and edari takes the form edal- in this word. Itsasontzia, a ship, is a sea vessel. Use edalontzia for water and cold drinks, and katilua for coffee with milk or hot chocolate. Pasta and kanela end in an -a of their own. Perrexila, parsley, is what turns saltsa berdea, green sauce, green."},
     wordIds:["babarrunak","onddo","txerria","txerrikia","pasta","perrexila","edalontzia","katilua","gurina","irina","eztia","kanela"],
-    tip:[["note","Babarrunak, beans, and onddoak, mushrooms, are usually said in the plural, with -ak."],["build",[["txerri","pig"],["-ki",""]],"txerrikia","pork"],["note","The same -ki you met in izozkia."],["build",[["edan","to drink"],["ontzi","vessel"]],"edalontzia","a glass"],["note","The n of edan turns to l."],["note","Itsasontzia, a ship, is a sea vessel."],["pair",["edalontzia","for water and cold drinks"],["katilua","for coffee with milk or hot chocolate"]],["note","Pasta and kanela end in an -a of their own."],["note","Perrexila, parsley, is what turns saltsa berdea, green sauce, green."]],
+    tip:[["note","Babarrunak, beans, and onddoak, mushrooms, are usually said in the plural, with -ak."],["build",[["txerri","pig"],["-ki",""]],"txerrikia","pork"],["note","The same -ki you met in izozkia."],["build",[["edari","a drink"],["ontzi","vessel"]],"edalontzia","a glass"],["note","In this word edari takes the form edal-."],["note","Itsasontzia, a ship, is a sea vessel."],["pair",["edalontzia","for water and cold drinks"],["katilua","for coffee with milk or hot chocolate"]],["note","Pasta and kanela end in an -a of their own."],["note","Perrexila, parsley, is what turns saltsa berdea, green sauce, green."]],
   },
   {
     id:"l42_road",
@@ -10589,12 +10589,12 @@ var LESSON_ES={
  "tip":[["pair",["goxoa","la forma cariñosa y de todos los días"],["gozoa","la palabra estándar"]],["note","Las dos significan dulce y rico, así que sirven para alabar tanto un pastel como un guiso. La x de goxoa suena como la sh de show."],["build",[["izotz","hielo"],["-ki","forma un alimento"]],"izozkia","helado"],["note","La tz de izotz se suaviza en z delante de -ki."],["build",[["esne","leche"],["gaina","parte de arriba"]],"esnegaina","nata"],["note","Literalmente lo de encima de la leche."],["build",[["edan","beber"],["-ari",""]],"edaria","bebida"],["note","Aquí edan se acorta en ed-. Janaria es jan más el mismo -ari."]]
 },
 "l41_pantry":{
- "h":"7f32dee5",
+ "h":"497a3a0f",
  "title":"Alubias, setas y cerdo",
  "blurb":"La comida de todos los días que hay detrás de los platos famosos.",
  "intro":"La cocina de diario. Alubias, setas, cerdo, pasta, perejil, un vaso y una taza, además de la mantequilla, la harina, la miel y la canela de la repostería casera.",
  "gtitle":"Plurales, carne y recipientes",
- "tip":[["note","Babarrunak, alubias, y onddoak, setas, se dicen normalmente en plural, con -ak."],["build",[["txerri","cerdo"],["-ki",""]],"txerrikia","carne de cerdo"],["note","El mismo -ki que encontraste en izozkia."],["build",[["edan","beber"],["ontzi","recipiente"]],"edalontzia","un vaso"],["note","La n de edan se convierte en l."],["note","Itsasontzia, un barco, es literalmente un recipiente de mar."],["pair",["edalontzia","para agua y bebidas frías"],["katilua","para café con leche o chocolate caliente"]],["note","Pasta y kanela terminan en una -a propia."],["note","Perrexila, perejil, es lo que da el color verde a la saltsa berdea, la salsa verde."]]
+ "tip":[["note","Babarrunak, alubias, y onddoak, setas, se dicen normalmente en plural, con -ak."],["build",[["txerri","cerdo"],["-ki",""]],"txerrikia","carne de cerdo"],["note","El mismo -ki que encontraste en izozkia."],["build",[["edari","bebida"],["ontzi","recipiente"]],"edalontzia","un vaso"],["note","En esta palabra edari toma la forma edal-."],["note","Itsasontzia, un barco, es literalmente un recipiente de mar."],["pair",["edalontzia","para agua y bebidas frías"],["katilua","para café con leche o chocolate caliente"]],["note","Pasta y kanela terminan en una -a propia."],["note","Perrexila, perejil, es lo que da el color verde a la saltsa berdea, la salsa verde."]]
 },
 "l42_road":{
  "h":"fc1b1021",
