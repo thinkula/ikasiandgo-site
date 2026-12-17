@@ -1146,7 +1146,7 @@
   "lesson:l50_talk": ["c792e8b942","2026-12-14","baseline 1.13"],
   "lesson:l51_twenties2": ["137c36d933","2026-12-14","baseline 1.13"],
   "lesson:l51_working": ["d8ee29f3df","2026-12-17","main session (origins batch 6: erretiro not in EHHE, 'from Spanish' softened to 'like Spanish'; Academy has erretiroa hartu and erretiro pentsio; lesson already says 'look like Spanish negocio and retiro')"],
-  "lesson:l52_farm": ["5ca6bfa6c9","2026-12-17","main session (antzara not in EHHE, 'From Latin anser' dropped; Academy has antzara; the Lekeitio Antzar Eguna line was not re-checked today; the lesson's Latin line and tips for duck and goose are the next item for Joe)"],
+  "lesson:l52_farm": ["08eee69b0e","2026-12-17","main session (Latin anatem and anser removed from the duck and goose line and tip pair, to match the cards; neither word is in EHHE; the -a point comes from the Antzara card; English body and tip, Spanish tip)"],
   "lesson:l52_insidebody": ["837bc68736","2026-12-17","main session (origins batch 6: tendoi not in EHHE, 'from Spanish' softened to 'like Spanish'; lesson text does not repeat the origin)"],
   "lesson:l53_familychanges": ["f4baa8418a","2026-12-16","main session (origins batch 4: none in EHHE; arbola per Academy 'Ik. zuhaitz', zuhaitz genealogiko per Academy)"],
   "lesson:l53_sea": ["5a5cd65705","2026-12-14","second reader (Claude subagent)","No problems found."],
