@@ -26,7 +26,6 @@ word ecclesia
 word magister
 word Martius
 word mascotte
-word mercatus
 word mutilus
 word parc
 word parcere
