@@ -28,6 +28,7 @@ word putillus
 word qadi
 word quatre
 word solum
+word speculum
 word vingt
 word vingts
 
