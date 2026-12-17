@@ -1146,7 +1146,7 @@
   "lesson:l50_talk": ["c792e8b942","2026-12-14","baseline 1.13"],
   "lesson:l51_twenties2": ["137c36d933","2026-12-14","baseline 1.13"],
   "lesson:l51_working": ["d8ee29f3df","2026-12-17","main session (origins batch 6: erretiro not in EHHE, 'from Spanish' softened to 'like Spanish'; Academy has erretiroa hartu and erretiro pentsio; lesson already says 'look like Spanish negocio and retiro')"],
-  "lesson:l52_farm": ["047a0ff62d","2026-12-17","main session ('a Romance loan' dropped; EHHE s.v. errege: 'Hastapeneko e- bokal protetikoa da, euskararen lege fonotaktikoek ez baitzuten baimentzen dardarkaririk hitz hasieran (cf. arropa, arratoi)'; the lesson still says 'is a loan', next item for Joe)"],
+  "lesson:l52_farm": ["e847e42cc6","2026-12-17","main session ('is a loan' removed from the arratoia line, English twice and Spanish once, to match the card; EHHE s.v. errege names arratoi as a prothetic-vowel example; the ahatea and antzara 'came from Latin' line is still to be raised with Joe)"],
   "lesson:l52_insidebody": ["837bc68736","2026-12-17","main session (origins batch 6: tendoi not in EHHE, 'from Spanish' softened to 'like Spanish'; lesson text does not repeat the origin)"],
   "lesson:l53_familychanges": ["f4baa8418a","2026-12-16","main session (origins batch 4: none in EHHE; arbola per Academy 'Ik. zuhaitz', zuhaitz genealogiko per Academy)"],
   "lesson:l53_sea": ["5a5cd65705","2026-12-14","second reader (Claude subagent)","No problems found."],
