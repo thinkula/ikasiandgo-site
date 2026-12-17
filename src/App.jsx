@@ -9195,9 +9195,9 @@ var LESSONS=[
     emoji:"\u26EA",
     blurb:"The square, the church, the fronton, the bridge.",
     intro:"The places a town is made of, the square, the church, the fronton, the bridge, the park, the shops, and the bank. The plaza is where festivals, markets, and dances happen, and villages often grew around the church.",
-    grammar:{title:"What stands where, and what people call it",body:"The frontoia usually stands on or beside the plaza. In many villages its wall was the side of the church. Zubi, bridge, is inside surnames such as Zubizarreta, place of the old bridges. Farmazia is the word on signs, but many people say botika. Bankua can mean a bench as well as a bank."},
+    grammar:{title:"What stands where, and what people call it",body:"The frontoia usually stands on or beside the plaza. In many villages its wall was the side of the church. Zubi, bridge, is inside surnames such as Zubizarreta, place of the old bridges. Farmazia and botika both mean pharmacy, and botika is also the medicine itself. Bankua can mean a bench as well as a bank."},
     wordIds:["plaza","denda","eliza","parkea","frontoia","zubia","eraikina","supermerkatua","farmazia","bankua","museoa"],
-    tip:[["note","The frontoia usually stands on or beside the plaza. In many villages its wall was the side of the church."],["note","Zubi, bridge, is inside surnames such as Zubizarreta, place of the old bridges."],["pair",["farmazia","the word on signs"],["botika","what many people say"]],["note","Bankua can mean a bench as well as a bank."]],
+    tip:[["note","The frontoia usually stands on or beside the plaza. In many villages its wall was the side of the church."],["note","Zubi, bridge, is inside surnames such as Zubizarreta, place of the old bridges."],["pair",["farmazia","pharmacy"],["botika","pharmacy, and also the medicine"]],["note","Bankua can mean a bench as well as a bank."]],
   },
   {
     id:"l23_numbers2",
@@ -10525,12 +10525,12 @@ var LESSON_ES={
  "tip":[["note","Toma la forma que aprendiste y añade -ko. Detrás de n es -go."],["forms",[["ikusi","ikusiko","futuro de ver"],["lagundu","lagunduko","futuro de ayudar"],["esan","esango","futuro de decir"],["egin","egingo","futuro de hacer"],["joan","joango","futuro de ir"]]],["note","El verbo auxiliar se queda igual que en presente."],["say","Ikusiko dut.","Lo veré."],["say","Bihar egingo dut.","Lo haré mañana."],["say","Joango naiz.","Iré."],["say","Ez naiz etorriko.","No vendré.","Ez y naiz se adelantan juntos, como antes."]]
 },
 "l22_town":{
- "h":"394a3776",
+ "h":"09da1231",
  "title":"Lugares del pueblo",
  "blurb":"La plaza, la iglesia, el frontón, el puente.",
  "intro":"Los lugares que forman un pueblo, la plaza, la iglesia, el frontón, el puente, el parque, las tiendas y el banco. En la plaza se hacen las fiestas, los mercados y los bailes, y los pueblos crecieron a menudo alrededor de la iglesia.",
  "gtitle":"Qué hay en cada sitio y cómo lo llama la gente",
- "tip":[["note","El frontoia suele estar en la plaza o junto a ella. En muchos pueblos su pared era el lateral de la iglesia."],["note","Zubi, puente, está dentro de apellidos como Zubizarreta, lugar de los puentes viejos."],["pair",["farmazia","la palabra de los letreros"],["botika","lo que dice mucha gente"]],["note","Bankua puede ser tanto el banco del dinero como el banco para sentarse, igual que banco en español."]]
+ "tip":[["note","El frontoia suele estar en la plaza o junto a ella. En muchos pueblos su pared era el lateral de la iglesia."],["note","Zubi, puente, está dentro de apellidos como Zubizarreta, lugar de los puentes viejos."],["pair",["farmazia","farmacia"],["botika","farmacia, y también el medicamento"]],["note","Bankua puede ser tanto el banco del dinero como el banco para sentarse, igual que banco en español."]]
 },
 "l23_numbers2":{
  "h":"aacaf0c7",
