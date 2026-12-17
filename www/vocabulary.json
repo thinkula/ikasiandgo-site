@@ -15336,8 +15336,8 @@
       "cefr": "A1",
       "topic": "animals",
       "pronunciation": "ah-nee-MAH-lee-ah",
-      "notes": "Animalia is an animal, from Latin animalia. Basque also has older words that split the idea. Aberea is a farm animal, and piztia is a wild beast.",
-      "notesEs": "Animalia es un animal, del latín animalia. El euskera también tiene palabras más antiguas que dividen la idea. Aberea es un animal de granja y piztia es una fiera.",
+      "notes": "Animalia is the general word for an animal. Aberea is a farm animal, and piztia is a wild beast.",
+      "notesEs": "Animalia es la palabra general para un animal. Aberea es un animal de granja y piztia es una fiera.",
       "example": {
         "basque": "Txakurra animalia bat da.",
         "english": "The dog is an animal.",
