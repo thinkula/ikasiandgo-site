@@ -35,7 +35,6 @@ word qadi
 word quatre
 word stadion
 word sucus
-word tendere
 word vingt
 word vingts
 
