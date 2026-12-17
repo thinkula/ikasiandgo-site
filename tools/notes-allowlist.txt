@@ -16,7 +16,6 @@ word adventus
 word anatem
 word Aprilis
 word boletus
-word camion
 word castellum
 word catillus
 word cepulla
