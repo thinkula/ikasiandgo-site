@@ -17,7 +17,6 @@ word Aprilis
 word boletus
 word camion
 word castellum
-word catillus
 word ecclesia
 word magister
 word Martius
