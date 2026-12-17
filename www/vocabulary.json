@@ -2861,8 +2861,8 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "MER-keh-ah",
-      "notes": "Merkea is cheap or affordable. Merke is cheaply, and merkatu is to make or become cheaper. Merkatua is also a market, like Spanish mercado. The opposite is garestia, expensive.",
-      "notesEs": "Merkea es barato o asequible. Merke es el adverbio, barato, y merkatu es abaratar o abaratarse. Merkatua es también un mercado. Lo contrario es garestia, caro.",
+      "notes": "Merkea is cheap or affordable. Merke is cheaply, and merkatu is to make or become cheaper. Merkatua is also a market, from Latin mercatus. The opposite is garestia, expensive.",
+      "notesEs": "Merkea es barato o asequible. Merke es el adverbio, barato, y merkatu es abaratar o abaratarse. Merkatua es también un mercado, del latín mercatus. Lo contrario es garestia, caro.",
       "example": {
         "basque": "Janaria merkea da.",
         "english": "The food is cheap.",
@@ -8610,8 +8610,8 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "tee-POO-lah",
-      "notes": "Tipula is an onion. Tipula betea is stuffed onion, and tipula-saltsa is onion sauce.",
-      "notesEs": "Tipula es una cebolla. Tipula betea es cebolla rellena y tipula-saltsa es salsa de cebolla.",
+      "notes": "Tipula is an onion, from Latin cepulla. Tipula betea is stuffed onion, and tipula-saltsa is onion sauce.",
+      "notesEs": "Tipula es una cebolla, del latín cepulla. Tipula betea es cebolla rellena y tipula-saltsa es salsa de cebolla.",
       "example": {
         "basque": "Tipula zuria da.",
         "english": "The onion is white.",
@@ -14824,8 +14824,8 @@
       "cefr": "A2",
       "topic": "city",
       "pronunciation": "soo-per-mer-kah-TOO-ah",
-      "notes": "Supermerkatua is super plus merkatua, market. Erosketak egin is to do the shopping.",
-      "notesEs": "Supermerkatua es super más merkatua, mercado. Erosketak egin es hacer la compra.",
+      "notes": "Supermerkatua is super plus merkatua, market, from Latin mercatus. Erosketak egin is to do the shopping.",
+      "notesEs": "Supermerkatua es super más merkatua, mercado, del latín mercatus. Erosketak egin es hacer la compra.",
       "example": {
         "basque": "Supermerkatuan ogia erosten dut.",
         "english": "I buy bread at the supermarket.",
@@ -15480,8 +15480,8 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "kah-TEE-yoo-ah",
-      "notes": "Katilua is the wide cup for kafesnea or hot chocolate, round and usually without a handle. Kikara is the smaller cup with one handle, used for coffee and tea.",
-      "notesEs": "Katilua es la taza ancha para el kafesnea o el chocolate caliente, redonda y normalmente sin asa. Kikara es la taza más pequeña con un asa, para el café y el té.",
+      "notes": "Katilua, from Latin catillus, is the wide cup for kafesnea or hot chocolate, round and usually without a handle. Kikara is the smaller cup with one handle, used for coffee and tea.",
+      "notesEs": "Katilua, del latín catillus, es la taza ancha para el kafesnea o el chocolate caliente, redonda y normalmente sin asa. Kikara es la taza más pequeña con un asa, para el café y el té.",
       "example": {
         "basque": "Katilua esnez beteta dago.",
         "english": "The cup is full of milk.",
