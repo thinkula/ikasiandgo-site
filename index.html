@@ -99,6 +99,8 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
 .stat{flex:1 1 150px;max-width:220px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 14px;text-align:center;box-shadow:var(--shadow-sm);}
 .stat .n{font-size:30px;font-weight:900;color:var(--green);letter-spacing:-0.02em;line-height:1.1;}
 .stat .l{font-size:11px;font-weight:800;color:var(--faint);text-transform:uppercase;letter-spacing:0.09em;margin-top:4px;}
+/* Five across once there is room, instead of a row of three over a row of two. */
+@media (min-width:640px){.stats{flex-wrap:nowrap;}.stat{flex:1 1 0;min-width:0;padding:20px 8px;}}
 
 /* alternating feature rows */
 .feature-row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:52px 0;border-top:1px solid var(--line);}
@@ -168,6 +170,7 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
       <span class="cta-note">iPhone &amp; iPad</span>
     </div>
     <p class="price-line">Free to start. <b>Ikasi Pro is a yearly plan</b> that unlocks everything, including new lessons, games, and vocabulary as they arrive.</p>
+    <p class="price-line">In English and Spanish. Works offline, with no account and no ads.</p>
   </div>
   <div class="phone reveal"><img src="/assets/shots/01-home.png" width="414" height="900" fetchpriority="high" alt="Ikasi &amp; Go home screen showing the next lesson, practice, and today's word"></div>
 </section>
@@ -197,7 +200,7 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
       <h2>Quizzes that actually teach.</h2>
       <p>Multiple choice, typing, and fill-in-the-blank, mixed automatically. Every answer shows the pronunciation and a real sentence, so words arrive with context instead of alone.</p>
     </div>
-    <div class="feature-shot reveal"><img src="/assets/shots/02-quiz.png" width="414" height="900" loading="lazy" decoding="async" alt="A quiz question completing a Basque sentence, answered correctly"></div>
+    <div class="feature-shot reveal"><img src="/assets/shots/02-quiz.png" width="414" height="900" loading="lazy" decoding="async" alt="A typing question answered correctly with beltza, the Basque for black, shown with its pronunciation and an example sentence"></div>
   </div>
 
   <div class="feature-row" id="culture">
