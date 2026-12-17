@@ -17,8 +17,6 @@ word anatem
 word anser
 word apotheke
 word Aprilis
-word armarium
-word armoire
 word boletus
 word camion
 word castellum
