@@ -33,7 +33,6 @@ word parcere
 word putillus
 word qadi
 word quatre
-word solum
 word speculum
 word stadion
 word sucus
