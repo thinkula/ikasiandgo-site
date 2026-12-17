@@ -9390,9 +9390,9 @@ var LESSONS=[
     emoji:"🛏️",
     blurb:"Wardrobe, shelf, mirror, curtain, blanket.",
     intro:"You know the rooms. These are the things inside them, the wardrobe, ceiling, floor, shelf, lamp, mirror, curtain, rug, pillow, and blanket.",
-    grammar:{title:"No gender, and four words that keep their -a",body:"Basque nouns have no grammatical gender. Four words here are loans that already end in -a and never add another, lanpara, gortina, alfonbra, and manta. Gortina is the everyday word, and the academy prefers errezela. Burkoa, pillow, comes from buru, head. It is the head thing, like lepokoa. Mind one vowel. Zorua is the floor, and zoroa is the crazy one."},
+    grammar:{title:"No gender, and four words that keep their -a",body:"Basque nouns have no grammatical gender. Four words here already end in -a and never add another, lanpara, gortina, alfonbra, and manta. Gortina is the everyday word, and the academy prefers errezela. Burkoa, pillow, comes from buru, head. It is the head thing, like lepokoa. Mind one vowel. Zorua is the floor, and zoroa is the crazy one."},
     wordIds:["armairua","sabaia","zorua","apala","lanpara","ispilua","gortina","alfonbra","burkoa","manta"],
-    tip:[["note","Basque nouns have no grammatical gender."],["note","Four words here are loans that already end in -a and never add another, lanpara, gortina, alfonbra, and manta."],["note","Gortina is the everyday word. The academy prefers errezela."],["note","Burkoa, pillow, comes from buru, head. It is the head thing, like lepokoa."],["warn","Mind one vowel. Zorua is the floor, and zoroa is the crazy one."]],
+    tip:[["note","Basque nouns have no grammatical gender."],["note","Four words here already end in -a and never add another, lanpara, gortina, alfonbra, and manta."],["note","Gortina is the everyday word. The academy prefers errezela."],["note","Burkoa, pillow, comes from buru, head. It is the head thing, like lepokoa."],["warn","Mind one vowel. Zorua is the floor, and zoroa is the crazy one."]],
   },
   {
     id:"l49_family",
@@ -10645,12 +10645,12 @@ var LESSON_ES={
  "tip":[["note","Varias palabras de esta lección se forman con otras que ya conoces."],["build",[["sagu","ratón"],["zahar","viejo"]],"saguzarra","murciélago"],["build",[["basa","salvaje"],["urde","cerdo"]],"basurdea","jabalí"],["note","La a de basa cae, y zahar se acorta en -zar, cuando las piezas se unen."],["note","Sugegorria, víbora, es literalmente serpiente roja."],["note","Ilargia, luna, puede venir de hil, mes, y argi, luz, aunque se discute."],["warn","No confundas hotsa, sonido, con hotza, frío. Hotsa lleva ts y hotza lleva tz."]]
 },
 "l48_house":{
- "h":"bba940bf",
+ "h":"f4579242",
  "title":"Por la casa",
  "blurb":"Armario, estante, espejo, cortina, manta.",
  "intro":"Ya conoces las habitaciones. Estas son las cosas que hay dentro, el armario, el techo, el suelo, el estante, la lámpara, el espejo, la cortina, la alfombra, la almohada y la manta.",
  "gtitle":"Sin género, y cuatro palabras que mantienen su -a",
- "tip":[["note","Los sustantivos del euskera no tienen género gramatical."],["note","Cuatro palabras de esta lección son préstamos que ya terminan en -a y nunca añaden otra, lanpara, gortina, alfonbra y manta."],["note","Gortina es la palabra de todos los días. Euskaltzaindia prefiere errezela."],["note","Burkoa, almohada, viene de buru, cabeza. Es lo de la cabeza, como lepokoa."],["warn","Cuidado con una vocal. Zorua es el suelo y zoroa es el loco."]]
+ "tip":[["note","Los sustantivos del euskera no tienen género gramatical."],["note","Cuatro palabras de esta lección ya terminan en -a y nunca añaden otra, lanpara, gortina, alfonbra y manta."],["note","Gortina es la palabra de todos los días. Euskaltzaindia prefiere errezela."],["note","Burkoa, almohada, viene de buru, cabeza. Es lo de la cabeza, como lepokoa."],["warn","Cuidado con una vocal. Zorua es el suelo y zoroa es el loco."]]
 },
 "l49_family":{
  "h":"d1d08a8b",
