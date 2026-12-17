@@ -20,7 +20,6 @@ word castellum
 word catillus
 word cepulla
 word ecclesia
-word magister
 word Martius
 word mercatus
 word mutilus
