@@ -31,7 +31,6 @@ word parcere
 word putillus
 word qadi
 word quatre
-word stadion
 word sucus
 word vingt
 word vingts
