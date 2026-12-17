@@ -39,7 +39,6 @@ word solum
 word speculum
 word stadion
 word sucus
-word suffa
 word tendere
 word vingt
 word vingts
