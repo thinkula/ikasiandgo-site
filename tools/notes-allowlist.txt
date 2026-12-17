@@ -27,6 +27,7 @@ word parcere
 word putillus
 word qadi
 word quatre
+word solum
 word vingt
 word vingts
 
