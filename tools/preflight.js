@@ -60,6 +60,13 @@ function sh(cmd, args, opts) {
   const r = spawnSync(cmd, args, Object.assign({ encoding: "utf8" }, opts || {}));
   return { ok: r.status === 0, out: (r.stdout || "") + (r.stderr || ""), status: r.status };
 }
+// simctl sometimes prints a status line such as "Install Started" around its
+// JSON, and sh() joins stdout and stderr, so read only the JSON object itself.
+function jsonFrom(out) {
+  const a = out.indexOf("{"), b = out.lastIndexOf("}");
+  if (a === -1 || b < a) throw new Error("no JSON in output: " + out.slice(0, 200));
+  return JSON.parse(out.slice(a, b + 1));
+}
 function plist(key, file) {
   const r = sh("/usr/libexec/PlistBuddy", ["-c", "Print :" + key, file]);
   return r.ok ? r.out.trim() : null;
@@ -418,11 +425,11 @@ if (QUICK) {
 
   const rtRaw = sh("xcrun", ["simctl", "list", "runtimes", "--json"]);
   const runtimes = rtRaw.ok
-    ? JSON.parse(rtRaw.out).runtimes
+    ? jsonFrom(rtRaw.out).runtimes
         .filter(r => r.isAvailable && /iOS/.test(r.name))
         .sort((a, b) => a.version.localeCompare(b.version, undefined, { numeric: true }))
     : [];
-  const devJson = JSON.parse(sh("xcrun", ["simctl", "list", "devices", "--json"]).out);
+  const devJson = jsonFrom(sh("xcrun", ["simctl", "list", "devices", "--json"]).out);
 
   // Smallest and largest by model name. Crude, but the alternative is booting
   // every device just to ask its screen size.
