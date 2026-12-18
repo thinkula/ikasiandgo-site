@@ -143,6 +143,14 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
 .diaspora{margin:56px 0;background:var(--night);color:#EAF3ED;border-radius:24px;padding:52px 34px;text-align:center;}
 .diaspora h2{font-size:clamp(22px,3.4vw,32px);font-weight:900;line-height:1.2;letter-spacing:-0.02em;}
 .diaspora p{margin:14px auto 0;font-size:16px;color:#A9C6B6;max-width:56ch;}
+/* On phones the panel and its button give up some padding so the button stays on one line. */
+@media (max-width:420px){
+  .diaspora{padding:44px 18px;}
+  .diaspora .cta{padding:15px 20px;}
+}
+@media (max-width:359px){
+  .diaspora .cta{padding:14px 12px;font-size:13px;gap:8px;}
+}
 
 /* reveal, fails open: content is visible unless JS opts in to animating it */
 .js-reveal .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
