@@ -2476,7 +2476,7 @@ function HomeScreen(props){
     // tracker", which explain nothing.
     srsCard=React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:16,padding:"14px 16px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}},
       React.createElement("p",{style:{margin:"0 0 4px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},TX("Word Memory","Memoria de palabras")),
-      React.createElement("p",{style:{margin:0,fontSize:12,color:"#8E8E93",lineHeight:1.45}},TX("Nothing here yet. Once you start, we bring each word back just before you would forget it.","Aún no hay nada aquí. Cuando empieces, te traeremos cada palabra justo antes de que la olvides."))
+      React.createElement("p",{style:{margin:0,fontSize:12,color:"#8E8E93",lineHeight:1.45}},TX("Nothing here yet. Words you practice come back for review.","Aún no hay nada aquí. Cuando empieces, te traeremos cada palabra justo antes de que la olvides."))
     );
   } else if(srsLoaded){
     // The bar counts words learned: answered right at least once. Mastered
