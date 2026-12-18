@@ -159,3 +159,14 @@ word trikitixa     # in Elhuyar, which points to trikiti; 1,530 corpus uses
 # how (edan plus -ari is edaria, egun plus aldi is eguraldia). All were fixed
 # by 2026-12-14 with a few words in the note, so none is listed here. Prefer
 # that fix to a "join" line for any new one.
+
+# Izurdea. The Academy's word-history dictionary (s.v. gizon) gives giza-urde:
+# the g is lost (cf. medieval Guiçairudiaga, today Izurdiaga) and the a goes
+# before urde (cf. basurde from basa-urde). The notes do not say so yet,
+# because Joe approved their wording as it stands on 2026-12-17. If the reason
+# goes into the notes, these five lines come out.
+join card:izurdea=human+urde
+join card:izurdea:es=humano+urde
+join lesson:l53_sea:gbody=izurdea+urde
+join lesson:l53_sea:build=giza-+urde
+join lesson:l53_sea:build:es=giza-+urde
