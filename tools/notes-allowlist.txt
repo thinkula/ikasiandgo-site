@@ -18,6 +18,7 @@ word boletus
 word catillus
 word cepulla
 word ecclesia
+word gâteau        # French, in the cake name gâteau basque on the Pastela card
 word Maias
 word mercatus
 word merx
