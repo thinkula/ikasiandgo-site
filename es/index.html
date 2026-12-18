@@ -23,6 +23,34 @@
 <link rel="alternate" hreflang="es" href="https://ikasiandgo.com/es/">
 <link rel="alternate" hreflang="x-default" href="https://ikasiandgo.com/">
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Ikasi & Go",
+  "applicationCategory": "EducationalApplication",
+  "applicationSubCategory": "Aprendizaje de idiomas",
+  "operatingSystem": "iOS 15.0 or later",
+  "url": "https://ikasiandgo.com/es/",
+  "installUrl": "https://apps.apple.com/es/app/ikasi-go/id6779068134",
+  "image": "https://ikasiandgo.com/assets/social-card.png",
+  "inLanguage": "es",
+  "description": "Aprende euskera en español. Un camino de lecciones guiadas y un vocabulario en el que cada palabra lleva una frase de ejemplo y una nota breve.",
+  "sameAs": [
+    "https://www.facebook.com/ikasiandgo"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Joseph Ugalde"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR",
+    "description": "Descarga gratuita. El nivel inicial es gratis. Ikasi Pro, una suscripción anual, desbloquea todos los niveles."
+  }
+}
+</script>
 <style>
 /* Language switch: the same outlined button in the same place on both pages,
    reading ES on the English page and EN on the Spanish one. Inline, not in
@@ -34,11 +62,15 @@
 @media (max-width:640px){.nav-links a[href="/es/"]{display:none;}}
 /* Below 360px wide Soporte (also in the footer) makes room for EN and Descargar. */
 @media (max-width:359px){.nav-links a[href="/es/soporte.html"]{display:none;}}
-/* Spanish page. Shared theme lives in /assets/site.css; this page carries
-   only its own layout, kept close to the homepage's. */
-.hero{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;padding:64px 0 40px;}
+/* Spanish homepage. Shared theme lives in /assets/site.css. The layout below is
+   the English homepage's, section for section, so the two pages can be compared
+   side by side. Differences that are meant: no pronunciation guides (the app
+   hides them in Spanish), a language section, and its own closing. */
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;padding:64px 0 48px;}
 .kaixo{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:900;color:var(--red);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:18px;}
 .kaixo::after{content:"";width:26px;height:2px;background:var(--red);opacity:.5;}
+/* A little smaller than the English h1: the Spanish headline is longer. */
 h1{font-size:clamp(34px,5.2vw,54px);font-weight:900;line-height:1.05;letter-spacing:-0.035em;}
 h1 .green{color:var(--green);}
 .sub{margin-top:20px;font-size:18px;color:var(--muted);max-width:50ch;}
@@ -49,31 +81,73 @@ a.cta:hover{color:#fff;transform:translateY(2px);box-shadow:0 3px 0 var(--green-
 a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
 .cta svg{width:19px;height:19px;fill:currentColor;flex:0 0 auto;}
 .cta-note{font-size:13px;font-weight:700;color:var(--faint);}
+.diaspora .cta{margin-top:26px;background:#fff;color:var(--green-deep);box-shadow:0 5px 0 rgba(0,0,0,.35);}
+.diaspora a.cta:hover{color:var(--green-deep);box-shadow:0 3px 0 rgba(0,0,0,.35);}
+.diaspora a.cta:active{box-shadow:0 0 0 rgba(0,0,0,.35);}
 .price-line{margin-top:14px;font-size:14px;color:var(--muted);max-width:44ch;}
 .price-line b{color:var(--ink);font-weight:800;}
+
+/* phone frame */
 .phone{position:relative;margin:0 auto;width:min(300px,80vw);border-radius:42px;padding:10px;background:linear-gradient(160deg,#2b3134,#0e1112);box-shadow:var(--shadow);}
 .phone img{border-radius:33px;width:100%;height:auto;}
 .phone-cap{margin-top:12px;font-size:13px;font-weight:700;color:var(--faint);text-align:center;}
-
-.block{padding:44px 0;border-top:1px solid var(--line);}
-.block h2{font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:-0.025em;line-height:1.15;}
-.block p{margin-top:12px;font-size:16px;color:var(--muted);max-width:62ch;}
-.block p a{font-weight:800;}
-.list{margin-top:18px;display:grid;gap:10px;max-width:62ch;padding:0;list-style:none;}
-.list li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:15px;color:var(--ink);box-shadow:var(--shadow-sm);}
-.list li b{color:var(--green-text);font-weight:900;}
-/* Feature blocks and the topic list, matching the English homepage. */
-.eyebrow{font-size:12px;font-weight:900;letter-spacing:0.11em;text-transform:uppercase;color:var(--green-text);margin-bottom:10px;}
-.topic-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
-.topic{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:9px 14px;font-size:14px;font-weight:700;color:var(--ink);box-shadow:var(--shadow-sm);}
-.topic b{color:var(--green-text);font-weight:900;margin-left:5px;}
-
 @media (max-width:860px){
-  .hero{grid-template-columns:1fr;gap:36px;padding:40px 0 28px;text-align:center;}
+  .hero{grid-template-columns:1fr;gap:40px;padding:40px 0 32px;text-align:center;}
   .kaixo{justify-content:center;}
   .sub,.price-line{margin-left:auto;margin-right:auto;}
   .cta-row{justify-content:center;}
 }
+
+/* stats */
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:10px 0 44px;}
+.stat{flex:1 1 150px;max-width:220px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 14px;text-align:center;box-shadow:var(--shadow-sm);}
+.stat .n{font-size:30px;font-weight:900;color:var(--green);letter-spacing:-0.02em;line-height:1.1;}
+.stat .l{font-size:11px;font-weight:800;color:var(--faint);text-transform:uppercase;letter-spacing:0.09em;margin-top:4px;}
+/* Five across once there is room, instead of a row of three over a row of two. */
+@media (min-width:640px){.stats{flex-wrap:nowrap;}.stat{flex:1 1 0;min-width:0;padding:20px 8px;}}
+
+/* alternating feature rows */
+.feature-row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:52px 0;border-top:1px solid var(--line);}
+.feature-row:nth-child(even) .feature-shot{order:-1;}
+.eyebrow{font-size:12px;font-weight:900;letter-spacing:0.11em;text-transform:uppercase;color:var(--green-text);margin-bottom:10px;}
+.feature-copy h2{font-size:clamp(23px,3vw,31px);font-weight:900;letter-spacing:-0.025em;line-height:1.15;}
+.feature-copy p{margin-top:12px;font-size:16px;color:var(--muted);}
+.feature-shot img{width:min(270px,72vw);height:auto;margin:0 auto;border-radius:26px;border:1px solid var(--line);box-shadow:var(--shadow);}
+@media (max-width:860px){
+  .feature-row{grid-template-columns:1fr;gap:28px;padding:40px 0;text-align:center;}
+  .feature-row:nth-child(even) .feature-shot{order:0;}
+}
+
+/* word card */
+.note-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow-sm);max-width:420px;}
+.note-card .w{font-size:34px;font-weight:900;letter-spacing:-0.02em;}
+.note-card .g{font-size:15px;font-weight:700;color:var(--muted);}
+.note-card .n{margin-top:14px;font-size:14px;color:var(--muted);border-left:3px solid var(--green);padding-left:12px;text-align:left;}
+@media (max-width:860px){.note-card{margin:0 auto;}}
+
+/* topics */
+.topics{padding:54px 0 10px;border-top:1px solid var(--line);}
+.topics-head{max-width:56ch;}
+.topics-head h2{font-size:clamp(23px,3vw,31px);font-weight:900;letter-spacing:-0.025em;line-height:1.15;}
+.topics-head p{margin-top:12px;font-size:16px;color:var(--muted);}
+.topic-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
+.topic{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:9px 14px;font-size:14px;font-weight:700;color:var(--ink);box-shadow:var(--shadow-sm);}
+.topic b{color:var(--green-text);font-weight:900;margin-left:5px;}
+
+/* language section: this page only */
+.block{margin-top:44px;padding:44px 0 0;border-top:1px solid var(--line);}
+.block h2{font-size:clamp(23px,3vw,31px);font-weight:900;letter-spacing:-0.025em;line-height:1.15;}
+.block p{margin-top:12px;font-size:16px;color:var(--muted);max-width:62ch;}
+
+/* closing: the same dark panel as the English page, with its own words */
+.diaspora{margin:56px 0;background:var(--night);color:#EAF3ED;border-radius:24px;padding:52px 34px;text-align:center;}
+.diaspora h2{font-size:clamp(22px,3.4vw,32px);font-weight:900;line-height:1.2;letter-spacing:-0.02em;}
+.diaspora p{margin:14px auto 0;font-size:16px;color:#A9C6B6;max-width:56ch;}
+
+/* reveal, fails open: content is visible unless JS opts in to animating it */
+.js-reveal .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
+.js-reveal .reveal.in{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){.js-reveal .reveal{opacity:1;transform:none;transition:none;}}
 </style>
 </head>
 <body>
@@ -102,52 +176,83 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
       <span class="cta-note">iPhone y iPad</span>
     </div>
     <p class="price-line">Gratis para empezar. <b>Ikasi Pro es una suscripción anual</b> que lo desbloquea todo, incluidas las lecciones, los juegos y el vocabulario nuevos que vayan llegando.</p>
+    <p class="price-line">En español y en inglés. Funciona sin conexión, sin cuenta y sin anuncios.</p>
   </div>
   <div>
-    <div class="phone"><img src="/assets/shots/es-01-home.png" width="414" height="900" fetchpriority="high" alt="Pantalla de inicio de Ikasi &amp; Go en español, con la siguiente lección, la práctica y la palabra del día"></div>
+    <div class="phone reveal"><img src="/assets/shots/es-01-home.png" width="414" height="900" fetchpriority="high" alt="Pantalla de inicio de Ikasi &amp; Go en español, con la siguiente lección, la práctica y la palabra del día"></div>
     <p class="phone-cap">Así se ve la app en español.</p>
   </div>
 </section>
 
-<section class="block">
-  <h2>En español o en inglés</h2>
-  <p>La interfaz, las lecciones, las historias, los juegos y las notas de cada palabra están en español. Si prefieres el inglés, puedes cambiar de idioma en el menú cuando quieras.</p>
-  <p>La primera lección incluye una guía para leer el euskera, que se lee casi como el español.</p>
+<section class="stats">
+  <div class="stat reveal"><div class="n"><span data-count="words">1083</span></div><div class="l">Palabras y expresiones</div></div>
+  <div class="stat reveal"><div class="n"><span data-count="lessons">120</span></div><div class="l">Lecciones</div></div>
+  <div class="stat reveal"><div class="n"><span data-count="topics">17</span></div><div class="l">Temas</div></div>
+  <div class="stat reveal"><div class="n">A1-B2</div><div class="l">Niveles MCER</div></div>
+  <div class="stat reveal"><div class="n">7</div><div class="l">Juegos</div></div>
 </section>
 
-<section class="block">
-  <div class="eyebrow">Sigue</div>
-  <h2>Un camino, no un montón.</h2>
-  <p>Ikasbidea te lleva del primer saludo a frases reales, con <span data-count="lessons">120</span> lecciones en <span data-count="chapters">40</span> capítulos, y cada una abre la siguiente. <span data-count="lessons-free">44</span> de ellas son gratis. Si ya sabes algo de euskera, un test te permite saltar a un capítulo posterior.</p>
+<section id="features">
+
+  <div class="feature-row">
+    <div class="feature-copy reveal">
+      <div class="eyebrow">Sigue</div>
+      <h2>Un camino, no un montón.</h2>
+      <p>Ikasbidea te lleva del primer saludo a frases reales, con <span data-count="lessons">120</span> lecciones en <span data-count="chapters">40</span> capítulos, y cada una abre la siguiente. <span data-count="lessons-free">44</span> de ellas son gratis. Si ya sabes algo de euskera, un test te permite saltar a un capítulo posterior.</p>
+    </div>
+    <div class="feature-shot reveal"><img src="/assets/shots/es-06-lessons.png" width="414" height="900" loading="lazy" decoding="async" alt="El camino de lecciones Ikasbidea en español, con el capítulo uno, sus lecciones y el progreso"></div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feature-copy reveal">
+      <div class="eyebrow">Aprende</div>
+      <h2>Tests que enseñan.</h2>
+      <p>Opción múltiple, escritura y completar la frase, mezclados de forma automática. Cada respuesta muestra una frase real, así que las palabras llegan con su contexto y no solas.</p>
+    </div>
+    <div class="feature-shot reveal"><img src="/assets/shots/es-02-quiz.png" width="414" height="900" loading="lazy" decoding="async" alt="Una pregunta de completar la frase respondida correctamente con gazta, queso en euskera, con su frase de ejemplo"></div>
+  </div>
+
+  <div class="feature-row" id="culture">
+    <div class="feature-copy reveal">
+      <div class="eyebrow">Entiende</div>
+      <h2>Una nota en cada palabra.</h2>
+      <p>Algunas notas explican de dónde viene una palabra. Otras cuentan su historia o muestran cómo se usa. Aprende <em>arreba</em> y descubre que el euskera elige la palabra para hermana según de quién sea hermana. Aprende <em>etxea</em> y descubre por qué tantos apellidos vascos son nombres de casas.</p>
+    </div>
+    <div class="feature-shot reveal"><img src="/assets/shots/es-03-note.png" width="414" height="900" loading="lazy" decoding="async" alt="La tarjeta de la palabra etxea en español, con su frase de ejemplo y su nota"></div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feature-copy reveal">
+      <div class="eyebrow">Juega</div>
+      <h2>Siete juegos y una cocina.</h2>
+      <p>Cocina 31 platos vascos clásicos eligiendo los ingredientes correctos, construye árboles familiares, empareja colores, haz cuentas con los números en euskera y juega contra el reloj. El vocabulario se queda porque lo has usado.</p>
+    </div>
+    <div class="feature-shot reveal"><img src="/assets/shots/es-04-games.png" width="414" height="900" loading="lazy" decoding="async" alt="El menú de juegos en español, con Koloreak, Cocina vasca, Arbola Familiarra y más"></div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feature-copy reveal">
+      <div class="eyebrow">Repasa</div>
+      <h2>Un repaso que perdona.</h2>
+      <p>La repetición espaciada te devuelve cada palabra tras un intervalo más largo cada vez que aciertas, y antes cuando fallas. Una racha diaria y un objetivo diario te mantienen en marcha, y con Pro puedes saltarte un día sin perder la racha.</p>
+    </div>
+    <div class="feature-shot reveal">
+      <div class="note-card">
+        <div class="w">Etxea</div>
+        <div class="g">Casa / Hogar</div>
+        <p class="n">Muchos apellidos vascos son en realidad nombres de casas. Etxeberria significa simplemente «la casa nueva».</p>
+      </div>
+    </div>
+  </div>
+
 </section>
 
-<section class="block">
-  <div class="eyebrow">Aprende</div>
-  <h2>Tests que enseñan.</h2>
-  <p>Opción múltiple, escritura y completar la frase, mezclados de forma automática. Cada respuesta muestra una frase real, así que las palabras llegan con su contexto y no solas.</p>
-</section>
-
-<section class="block">
-  <div class="eyebrow">Entiende</div>
-  <h2>Una nota en cada palabra.</h2>
-  <p>Algunas notas explican de dónde viene una palabra. Otras cuentan su historia o muestran cómo se usa. Aprende <em>arreba</em> y descubre que el euskera elige la palabra para hermana según de quién sea hermana. Aprende <em>etxea</em> y descubre por qué tantos apellidos vascos son nombres de casas.</p>
-</section>
-
-<section class="block">
-  <div class="eyebrow">Juega</div>
-  <h2>Siete juegos y una cocina.</h2>
-  <p>Cocina 31 platos vascos clásicos eligiendo los ingredientes correctos, construye árboles familiares, empareja colores, haz cuentas con los números en euskera y juega contra el reloj. El vocabulario se queda porque lo has usado.</p>
-</section>
-
-<section class="block">
-  <div class="eyebrow">Repasa</div>
-  <h2>Un repaso que perdona.</h2>
-  <p>La repetición espaciada te devuelve cada palabra tras un intervalo más largo cada vez que aciertas, y antes cuando fallas. Una racha diaria y un objetivo diario te mantienen en marcha, y con Pro puedes saltarte un día sin perder la racha.</p>
-</section>
-
-<section class="block">
-  <div class="eyebrow">Dentro</div>
-  <h2>Diecisiete temas, de kaixo a la política.</h2>
+<section class="topics" id="topics">
+  <div class="topics-head">
+    <div class="eyebrow">Dentro</div>
+    <h2>Diecisiete temas, de kaixo a la política.</h2>
+    <p>Cada palabra lleva una frase de ejemplo y una nota breve.</p>
+  </div>
   <div class="topic-list">
     <span class="topic">Saludos <b data-topic="greetings">127</b></span>
     <span class="topic">Comida y bebida <b data-topic="food">110</b></span>
@@ -169,18 +274,16 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
   </div>
 </section>
 
-<section class="block">
-  <h2>Qué incluye</h2>
-  <ul class="list">
-    <li><b><span data-count="words">1083</span></b> palabras y expresiones, de A1 a B2, en <b><span data-count="topics">17</span></b> temas</li>
-    <li><b><span data-count="lessons">120</span></b> lecciones guiadas en <b><span data-count="chapters">40</span></b> capítulos, <b><span data-count="lessons-free">44</span></b> de ellas gratis</li>
-    <li>Historias cortas en euskera y siete juegos</li>
-    <li>Funciona sin conexión. Sin cuenta y sin anuncios</li>
-  </ul>
-  <div class="cta-row">
-    <a class="cta" href="https://apps.apple.com/es/app/ikasi-go/id6779068134"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.42 2.2-1.13 3-.85.96-2.23 1.7-3.38 1.6-.14-1.1.42-2.25 1.1-3 .78-.86 2.16-1.5 3.24-1.55.03.15.04.3.04.45h.13zm3.98 15.8c-.6 1.4-.89 2.02-1.66 3.25-1.08 1.72-2.6 3.86-4.48 3.88-1.67.02-2.1-1.09-4.37-1.08-2.27.01-2.74 1.1-4.42 1.08-1.88-.02-3.32-1.95-4.4-3.67C-1.9 15.98-2.2 10.3.02 7.3 1.33 5.5 3.3 4.4 5.16 4.4c1.9 0 3.09 1.05 4.66 1.05 1.52 0 2.45-1.05 4.65-1.05 1.65 0 3.4.9 4.65 2.45-4.09 2.24-3.42 8.08.23 9.38z"/></svg>Descargar en el App&nbsp;Store</a>
-    <span class="cta-note">iPhone y iPad</span>
-  </div>
+<section class="block" id="idioma">
+  <h2>En español o en inglés</h2>
+  <p>La interfaz, las lecciones, las historias, los juegos y las notas de cada palabra están en español. Si prefieres el inglés, puedes cambiar de idioma en el menú cuando quieras.</p>
+  <p>La primera lección incluye una guía para leer el euskera, que se lee casi como el español.</p>
+</section>
+
+<section class="diaspora reveal">
+  <h2>El euskera, a tu alcance en español.</h2>
+  <p>Tanto si tus abuelos hablaban euskera en casa como si empiezas de cero, puedes aprenderlo en el idioma que ya hablas.</p>
+  <a class="cta" href="https://apps.apple.com/es/app/ikasi-go/id6779068134"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.42 2.2-1.13 3-.85.96-2.23 1.7-3.38 1.6-.14-1.1.42-2.25 1.1-3 .78-.86 2.16-1.5 3.24-1.55.03.15.04.3.04.45h.13zm3.98 15.8c-.6 1.4-.89 2.02-1.66 3.25-1.08 1.72-2.6 3.86-4.48 3.88-1.67.02-2.1-1.09-4.37-1.08-2.27.01-2.74 1.1-4.42 1.08-1.88-.02-3.32-1.95-4.4-3.67C-1.9 15.98-2.2 10.3.02 7.3 1.33 5.5 3.3 4.4 5.16 4.4c1.9 0 3.09 1.05 4.66 1.05 1.52 0 2.45-1.05 4.65-1.05 1.65 0 3.4.9 4.65 2.45-4.09 2.24-3.42 8.08.23 9.38z"/></svg>Descargar en el App&nbsp;Store</a>
 </section>
 
 <footer>
@@ -189,6 +292,24 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
 </footer>
 
 </div>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!els.length||!('IntersectionObserver' in window))return; // content already visible
+  var root=document.documentElement;
+  root.classList.add('js-reveal');
+  function showAll(){els.forEach(function(e){e.classList.add('in');});}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{rootMargin:'0px 0px -60px 0px'});
+  els.forEach(function(e){io.observe(e);});
+  // Safety net: if anything is still hidden shortly after load (backgrounded tab,
+  // observer never fires), show everything rather than leave the page blank.
+  setTimeout(showAll,2500);
+  window.addEventListener('load',function(){setTimeout(showAll,1200);});
+})();
+</script>
 
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "07c88ddf8a364ff090df382df4dff8d5"}'></script>
