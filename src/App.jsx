@@ -8949,7 +8949,7 @@ var LESSONS=[
     titleEu:"Urteko hilabeteak",
     emoji:"\uD83D\uDCC5",
     blurb:"January through December.",
-    intro:"The twelve months. Five names come from Latin, martxoa, apirila, maiatza, abuztua, and abendua. The rest are Basque, and several name the season's work or weather, like uztaila, July, from uzta, the harvest.",
+    intro:"The twelve months. Some names come from Latin, like maiatza, abuztua, and abendua. Others are Basque, and several name the season's work or weather, like uztaila, July, from uzta, the harvest.",
     grammar:{title:"Hil, and saying in a month",body:"Hil means month, and it closes four of the names, urtarrila, otsaila, uztaila, and iraila. Otsaila is otso, wolf, plus hil. Uztaila is uzta, harvest, plus hil. Iraila is ira, fern, plus hil. In each name hil loses its h, and otso becomes otsa-. Urtarrila likely comes from urte berri, new year, plus the same month ending, worn down over time. These are the usual explanations. To say in a month, the name ends in -an or -ean, so martxoan is in March, and urtarrilean is in January."},
     wordIds:["urtarrila","otsaila","martxoa","apirila","maiatza","ekaina","uztaila","abuztua","iraila","urria","azaroa","abendua"],
     tip:[["note","Hil means month, and it closes four of the names, urtarrila, otsaila, uztaila, and iraila."],["build",[["otso","wolf"],["hil","month"]],"otsaila","February"],["build",[["uzta","harvest"],["hil","month"]],"uztaila","July"],["build",[["ira","fern"],["hil","month"]],"iraila","September"],["note","In each name hil loses its h, and otso becomes otsa-."],["note","Urtarrila likely comes from urte berri, new year, plus the same month ending, worn down over time."],["note","These are the usual explanations."],["note","To say in a month, the name ends in -an or -ean."],["pair",["martxoan","in March"],["urtarrilean","in January"]]],
@@ -10365,10 +10365,10 @@ var LESSON_ES={
  "tip":[["say","etxe handia","la casa grande","La palabra que describe va detrás del sustantivo, igual que el color."],["build",[["handi","grande"],["-ago","más"]],"handiago","más grande"],["note","Para comparar, añade -ago. Gehiago, más, se forma igual, a partir de gehi y -ago."],["warn","Ona es la excepción. Mejor es hobea, no onago. En cambio, el mejor se forma de manera regular y es onena, como handiena, el más grande."],["say","Zer berri?","¿Qué hay de nuevo?","Berria también significa noticia."]]
 },
 "l12_months":{
- "h":"7362297c",
+ "h":"3ec3e87d",
  "title":"Los meses del año",
  "blurb":"De enero a diciembre.",
- "intro":"Los doce meses. Cinco nombres vienen del latín, martxoa, apirila, maiatza, abuztua y abendua. Los demás son propios del euskera, y varios nombran las labores o el tiempo de la época, como uztaila, julio, de uzta, la cosecha.",
+ "intro":"Los doce meses. Algunos nombres vienen del latín, como maiatza, abuztua y abendua. Otros son propios del euskera, y varios nombran las labores o el tiempo de la época, como uztaila, julio, de uzta, la cosecha.",
  "gtitle":"Hil y cómo decir en qué mes",
  "tip":[["note","Hil significa mes y cierra cuatro de los nombres, urtarrila, otsaila, uztaila e iraila."],["build",[["otso","lobo"],["hil","mes"]],"otsaila","febrero"],["build",[["uzta","cosecha"],["hil","mes"]],"uztaila","julio"],["build",[["ira","helecho"],["hil","mes"]],"iraila","septiembre"],["note","En cada nombre hil pierde la h, y otso pasa a otsa-."],["note","Lo más probable es que urtarrila venga de urte berri, año nuevo, más la misma terminación de mes, desgastada con el tiempo."],["note","Estas son las explicaciones habituales."],["note","Para decir en qué mes pasa algo, el nombre termina en -an o -ean."],["pair",["martxoan","en marzo"],["urtarrilean","en enero"]]]
 },
