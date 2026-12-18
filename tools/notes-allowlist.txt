@@ -14,12 +14,11 @@
 # Words from other languages that a note quotes as the origin of a Basque word (Latin, French, Greek, Arabic, older Spanish).
 word adventus
 word anatem
-word Aprilis
 word boletus
 word catillus
 word cepulla
 word ecclesia
-word Martius
+word Maias
 word mercatus
 word mutilus
 word parc

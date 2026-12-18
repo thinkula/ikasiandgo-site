@@ -9683,8 +9683,8 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "MAR-choh-ah",
-      "notes": "March. From Latin Martius.",
-      "notesEs": "Marzo. Del latín Martius.",
+      "notes": "March, like Spanish marzo.",
+      "notesEs": "Marzo. Se parece a la palabra española.",
       "example": {
         "basque": "Martxoan udaberria hasten da.",
         "english": "Spring begins in March.",
@@ -9699,8 +9699,8 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "ah-pee-REE-lah",
-      "notes": "April. From Latin Aprilis. Aberri Eguna (Basque Homeland Day) is held on Easter Sunday, which usually falls in April.",
-      "notesEs": "Abril. Del latín Aprilis. Aberri Eguna (Día de la Patria Vasca) se celebra el Domingo de Pascua, que suele caer en abril.",
+      "notes": "April, like Spanish abril. Aberri Eguna (Basque Homeland Day) is held on Easter Sunday, which usually falls in April.",
+      "notesEs": "Abril. Se parece a la palabra española. Aberri Eguna (Día de la Patria Vasca) se celebra el Domingo de Pascua, que suele caer en abril.",
       "example": {
         "basque": "Apirilean euria egiten du.",
         "english": "It rains in April.",
@@ -9715,8 +9715,8 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "mai-AH-tsah",
-      "notes": "May. From Latin Maius.",
-      "notesEs": "Mayo. Del latín Maius.",
+      "notes": "May. From Latin Maias.",
+      "notesEs": "Mayo. Del latín Maias.",
       "example": {
         "basque": "Maiatzean eguzkia egiten du.",
         "english": "It is sunny in May.",
