@@ -93,7 +93,6 @@ word Apréndelas
 word bilbaíno
 word borboteo
 word cebollita
-word chirimiri
 word ergativa
 word ergativo
 word gatito

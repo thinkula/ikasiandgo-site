@@ -356,7 +356,7 @@
   "card:etxera": ["a0c4326bf2","2026-12-14","baseline 1.13"],
   "card:etzi": ["5f2a78e5ba","2026-12-14","baseline 1.13"],
   "card:eulia": ["ae2f24298b","2026-12-14","baseline 1.13"],
-  "card:euria": ["9f8610fa8d","2026-12-14","baseline 1.13"],
+  "card:euria": ["ab981766ec","2026-12-18","main session (on Joe's yes of 2026-12-17, resting the claim on the Spanish Academy: DLE sirimiri 'Del vasco zirimiri, y este de or. expr.', read at dle.rae.es on 2026-12-17; DLE chirimiri has no origin line and is only cross-listed with sirimiri, so 'or chirimiri' is cut from the Zirimiria card and the Lesson 25 intro; on Euria the borrowing is cut as a detail about a side word with its own card; EHHE lists zirimiri as built on ziri and says nothing of the Spanish words; OEH has no Etim. line; Academy zirimiri 'Tanta guztiz xeheetan erortzen den euria'; 'one of the rainiest parts of Spain' is unverified and unchanged; Spanish follows)"],
   "card:euskal_herria": ["c75cba27d9","2026-12-14","baseline 1.13"],
   "card:euskal_literatura": ["5ba00c0e6e","2026-12-14","baseline 1.13"],
   "card:euskal_zinema": ["f6f98b9726","2026-12-14","baseline 1.13"],
@@ -1059,7 +1059,7 @@
   "card:zilarra": ["b4b76dc642","2026-12-14","baseline 1.13"],
   "card:zilarra_kolorea": ["acfd65d2f6","2026-12-14","baseline 1.13"],
   "card:zinema": ["09ccfa01bc","2026-12-14","baseline 1.13"],
-  "card:zirimiria": ["49d17c2a59","2026-12-14","baseline 1.13"],
+  "card:zirimiria": ["0471092801","2026-12-18","main session (on Joe's yes of 2026-12-17, resting the claim on the Spanish Academy: DLE sirimiri 'Del vasco zirimiri, y este de or. expr.', read at dle.rae.es on 2026-12-17; DLE chirimiri has no origin line and is only cross-listed with sirimiri, so 'or chirimiri' is cut from the Zirimiria card and the Lesson 25 intro; on Euria the borrowing is cut as a detail about a side word with its own card; EHHE lists zirimiri as built on ziri and says nothing of the Spanish words; OEH has no Etim. line; Academy zirimiri 'Tanta guztiz xeheetan erortzen den euria'; 'one of the rainiest parts of Spain' is unverified and unchanged; Spanish follows)"],
   "card:ziur_ez_nago": ["819ee67a9f","2026-12-14","baseline 1.13"],
   "card:zoaz": ["1b2e91abd8","2026-12-14","baseline 1.13"],
   "card:zorionak": ["145079206e","2026-12-14","baseline 1.13"],
@@ -1201,5 +1201,5 @@
   "lesson:l89_plural": ["cee1376ea9","2026-12-14","baseline 1.13"],
   "lesson:l8_body": ["2d0c2ed21d","2026-12-16","second reader (Ekaina tightened as it proposed)"],
   "lesson:l90_future": ["3dd7db885c","2026-12-14","baseline 1.13"],
-  "lesson:l9_nature": ["8e83a62c21","2026-12-16","main session (unsourced origins removed; new text is the Academy's ostatu definition and 'like Spanish abogado')"]
+  "lesson:l9_nature": ["9672781a85","2026-12-18","main session (on Joe's yes of 2026-12-17, resting the claim on the Spanish Academy: DLE sirimiri 'Del vasco zirimiri, y este de or. expr.', read at dle.rae.es on 2026-12-17; DLE chirimiri has no origin line and is only cross-listed with sirimiri, so 'or chirimiri' is cut from the Zirimiria card and the Lesson 25 intro; on Euria the borrowing is cut as a detail about a side word with its own card; EHHE lists zirimiri as built on ziri and says nothing of the Spanish words; OEH has no Etim. line; Academy zirimiri 'Tanta guztiz xeheetan erortzen den euria'; 'one of the rainiest parts of Spain' is unverified and unchanged; Spanish follows)"]
 }
