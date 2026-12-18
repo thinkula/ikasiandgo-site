@@ -31,12 +31,15 @@ word cepulla
 word cochlearium
 word cuniculus
 word ecclesia
+word gâteau        # French, in the cake name gâteau basque on the Pastela card
 word hospitale
 word justitia
 word magister
+word Maias
 word Martius
 word mascotte
 word medicus
+word merx
 word mercatus
 word mutilus
 word naranj
