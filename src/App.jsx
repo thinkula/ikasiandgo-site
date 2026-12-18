@@ -2008,7 +2008,9 @@ function App(){
   var _sDay=useState(0);var dayTick=_sDay[0];var setDayTick=_sDay[1];
   var _s18=useState(null);var freezeUntil=_s18[0];var setFreezeUntil=_s18[1];var streakFrozen=!!(freezeUntil&&new Date()<freezeUntil);
   var _s19=useState(null);var lastOpened=_s19[0];var setLastOpened=_s19[1];
-  var _s20=useState("$24.99");var rcPrice=_s20[0];var setRcPrice=_s20[1];var rcPkg=useRef(null);
+  // The price the App Store sends, in the buyer's own currency. Empty until it
+  // arrives: a built-in "$24.99" showed dollars to buyers in Spain.
+  var _s20=useState("");var rcPrice=_s20[0];var setRcPrice=_s20[1];var rcPkg=useRef(null);
   // The plan on sale ("annual" or "lifetime"), read from the store's package.
   // In the browser preview, localStorage dev_plan=lifetime shows the other one.
   // Days of free trial the store offers this person on the subscription.
@@ -2783,7 +2785,7 @@ function HomeScreen(props){
             <p style={{margin:0,fontSize:12,fontWeight:800,color:"#D97706"}}>✦ {trialAvailable?TX("Try Pro free for "+(props.trialDays||7)+" days","Prueba Pro gratis durante "+(props.trialDays||7)+" días"):TX("Unlock everything","Desbloquéalo todo")}</p>
           </button>
           {trialAvailable&&(
-            <p style={{margin:"5px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600,textAlign:"center"}}>{TX("Then "+(props.proPrice||"$24.99")+" a year. Cancel anytime.","Después, "+(props.proPrice||"$24.99")+" al año. Cancela cuando quieras.")}</p>
+            <p style={{margin:"5px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600,textAlign:"center"}}>{props.proPrice?TX("Then "+props.proPrice+" a year. Cancel anytime.","Después, "+props.proPrice+" al año. Cancela cuando quieras."):TX("Cancel anytime.","Cancela cuando quieras.")}</p>
           )}
         </div>
       )}
@@ -3612,7 +3614,9 @@ function PaywallScreen(props){
   var onSubscribe=props.onSubscribe,onContinueFree=props.onContinueFree,onStart=props.onStart,trialAvailable=props.trialAvailable,trialDays=props.trialDays||7;
   var VOCABULARY=_VOCAB;
   var vocabCount=props.vocabCount||VOCABULARY.length;
-  var price=props.price||"$24.99";
+  // Only the App Store's own price, in the buyer's currency. Until it arrives
+  // the screen names no amount rather than show one in the wrong currency.
+  var price=props.price||"";
   // "annual" is a yearly subscription, "lifetime" the one-time unlock. The
   // screen says what is true of the plan the store handed over.
   var annual=props.plan!=="lifetime";
@@ -3658,7 +3662,7 @@ function PaywallScreen(props){
         {/* ── The one price ── */}
         <div style={{backgroundColor:"#fff",borderRadius:18,border:"2px solid #19A85A",boxShadow:"0 0 0 3px rgba(25,168,90,0.15)",padding:"18px 16px",margin:"12px 0 14px",textAlign:"center",position:"relative"}}>
           <span style={{position:"absolute",top:-9,left:"50%",transform:"translateX(-50%)",fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"2px 10px",borderRadius:20,whiteSpace:"nowrap",letterSpacing:0.3}}>{annual?TX("⭐ YEARLY","⭐ ANUAL"):TX("⭐ LIFETIME","⭐ PARA SIEMPRE")}</span>
-          <p style={{margin:"4px 0 1px",fontSize:34,fontWeight:900,color:"#19A85A"}}>{price}</p>
+          <p style={{margin:"4px 0 1px",fontSize:price?34:17,fontWeight:900,color:price?"#19A85A":"#8E8E93"}}>{price||TX("Loading the price","Cargando el precio")}</p>
           <p style={{margin:0,fontSize:12,color:"#8E8E93",fontWeight:700}}>{annual?(trialAvailable?TX("per year, after "+trialDays+" days free","al año, después de "+trialDays+" días gratis"):TX("per year","al año")):TX("one-time purchase","compra única")}</p>
         </div>
 
@@ -3666,8 +3670,8 @@ function PaywallScreen(props){
         <div style={{backgroundColor:"#FFF7ED",borderRadius:14,padding:"12px 14px",marginBottom:16,border:"1.5px solid #FED7AA",display:"flex",gap:10,alignItems:"center"}}>
           <span style={{fontSize:20,flexShrink:0}}>⭐</span>
           <div>
-            <p style={{margin:"0 0 2px",fontSize:13,fontWeight:800,color:"#92400E"}}>{annual?(trialAvailable?TX(trialDays+" days free, then "+price+" a year",trialDays+" días gratis y después "+price+" al año"):TX("Ikasi Pro, one year","Ikasi Pro, un año")):TX("Pay once, use forever","Paga una vez, úsalo siempre")}</p>
-            <p style={{margin:0,fontSize:11,color:"#B45309",fontWeight:500,lineHeight:1.45}}>{annual?(trialAvailable?TX("Your subscription starts with "+trialDays+" free days. After that it renews at "+price+" a year until you cancel. Cancel anytime in your Apple account settings.","Tu suscripción empieza con "+trialDays+" días gratis. Después se renueva por "+price+" al año hasta que la canceles. Puedes cancelarla cuando quieras en los ajustes de tu cuenta de Apple."):TX("Renews every year at "+price+" until you cancel. Cancel anytime in your Apple account settings.","Se renueva cada año por "+price+" hasta que la canceles. Puedes cancelarla cuando quieras en los ajustes de tu cuenta de Apple.")):TX("All future vocabulary updates included.","Incluye todas las futuras actualizaciones de vocabulario.")}</p>
+            <p style={{margin:"0 0 2px",fontSize:13,fontWeight:800,color:"#92400E"}}>{annual?(trialAvailable?TX(trialDays+" days free, then "+(price?price+" a year":"the yearly price"),trialDays+" días gratis y después "+(price?price+" al año":"el precio anual")):TX("Ikasi Pro, one year","Ikasi Pro, un año")):TX("Pay once, use forever","Paga una vez, úsalo siempre")}</p>
+            <p style={{margin:0,fontSize:11,color:"#B45309",fontWeight:500,lineHeight:1.45}}>{annual?(trialAvailable?TX("Your subscription starts with "+trialDays+" free days. After that it renews at "+(price?price+" a year":"the yearly price")+" until you cancel. Cancel anytime in your Apple account settings.","Tu suscripción empieza con "+trialDays+" días gratis. Después se renueva por "+(price?price+" al año":"el precio anual")+" hasta que la canceles. Puedes cancelarla cuando quieras en los ajustes de tu cuenta de Apple."):TX("Renews every year"+(price?" at "+price:"")+" until you cancel. Cancel anytime in your Apple account settings.","Se renueva cada año"+(price?" por "+price:"")+" hasta que la canceles. Puedes cancelarla cuando quieras en los ajustes de tu cuenta de Apple.")):TX("All future vocabulary updates included.","Incluye todas las futuras actualizaciones de vocabulario.")}</p>
           </div>
         </div>
 
@@ -3686,11 +3690,11 @@ function PaywallScreen(props){
 
         {/* ── CTA buttons ── */}
         <button style={{width:"100%",border:"none",borderRadius:18,padding:"17px",fontSize:17,fontWeight:900,color:"#fff",cursor:"pointer",backgroundColor:"#D97706",boxShadow:"0 5px 0 #92400E",fontFamily:"inherit",marginBottom:trialAvailable&&annual?8:12}} onClick={onStart}>
-          {annual?(trialAvailable?TX("Start "+trialDays+"-day free trial","Empezar la prueba gratuita de "+trialDays+" días"):TX("Subscribe \u00B7 "+price+" a year","Suscribirme \u00B7 "+price+" al año")):TX("Unlock Lifetime \u00B7 "+price,"Desbloquear para siempre \u00B7 "+price)}
+          {annual?(trialAvailable?TX("Start "+trialDays+"-day free trial","Empezar la prueba gratuita de "+trialDays+" días"):(price?TX("Subscribe \u00B7 "+price+" a year","Suscribirme \u00B7 "+price+" al año"):TX("Subscribe","Suscribirme"))):(price?TX("Unlock Lifetime \u00B7 "+price,"Desbloquear para siempre \u00B7 "+price):TX("Unlock Lifetime","Desbloquear para siempre"))}
         </button>
         {/* The trial belongs to the subscription and turns into the yearly
             charge. The price and the way out sit right under the button. */}
-        {trialAvailable&&annual&&<p style={{textAlign:"center",fontSize:12,color:"#6B6B70",margin:"0 0 12px",lineHeight:1.45,fontWeight:600}}>{TX("Then "+price+" a year. Cancel at least 24 hours before the trial ends and you are not charged.","Después, "+price+" al año. Cancela al menos 24 horas antes de que termine la prueba y no se te cobrará.")}</p>}
+        {trialAvailable&&annual&&<p style={{textAlign:"center",fontSize:12,color:"#6B6B70",margin:"0 0 12px",lineHeight:1.45,fontWeight:600}}>{TX((price?"Then "+price+" a year. ":"")+"Cancel at least 24 hours before the trial ends and you are not charged.",(price?"Después, "+price+" al año. ":"")+"Cancela al menos 24 horas antes de que termine la prueba y no se te cobrará.")}</p>}
         <button style={{width:"100%",backgroundColor:"transparent",border:"none",color:"#8E8E93",fontSize:13,cursor:"pointer",fontFamily:"inherit",padding:"10px",fontWeight:500}} onClick={onContinueFree}>
           {TX("Continue with free A1 words","Seguir con las palabras gratuitas de A1")}
         </button>
