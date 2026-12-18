@@ -12374,9 +12374,9 @@
       "notes": "Indizea is index or rate, like Spanish índice. Gorputz-masaren indizea is body mass index, and prezio indizea is price index. Indizea is used in economic and social statistics.",
       "notesEs": "Indizea es índice o tasa y se parece al español índice. Gorputz-masaren indizea es índice de masa corporal y prezio indizea es índice de precios. Indizea se usa en estadísticas económicas y sociales.",
       "example": {
-        "basque": "Langabezia indizea jaitsi da.",
-        "english": "The unemployment rate has fallen.",
-        "spanish": "La tasa de desempleo ha bajado."
+        "basque": "Dow Jones indizeak behera egin du.",
+        "english": "The Dow Jones index has fallen.",
+        "spanish": "El índice Dow Jones ha bajado."
       }
     },
     {
