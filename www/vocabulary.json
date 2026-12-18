@@ -2075,8 +2075,8 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "bah-kai-LAH-oh-ah",
-      "notes": "Bakailaoa is cod, most often eaten salted. Bakailaoa pil-pilean and bakailaoa bizkaitar erara are two well-known dishes. The Euskara Batua spelling is bakailaoa. Spanish bacalao is the same word, and its origin is uncertain.",
-      "notesEs": "Bakailaoa es bacalao, que se come sobre todo en salazón. Bakailaoa pil-pilean y bakailaoa bizkaitar erara son dos platos muy conocidos. La grafía en euskera batua es bakailaoa. El español bacalao es la misma palabra, y su origen es incierto.",
+      "notes": "Bakailaoa is cod, most often eaten salted. Bakailaoa pil-pilean and bakailaoa bizkaitar erara are two well-known dishes. The Euskara Batua spelling is bakailaoa. Spanish bacalao is the same word.",
+      "notesEs": "Bakailaoa es bacalao, que se come sobre todo en salazón. Bakailaoa pil-pilean y bakailaoa bizkaitar erara son dos platos muy conocidos. La grafía en euskera batua es bakailaoa. El español bacalao es la misma palabra.",
       "example": {
         "basque": "Bakailaoa ohikoa da.",
         "english": "Cod is common.",
@@ -2540,8 +2540,8 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "os-tee-RAH-lah",
-      "notes": "Ostirala is Friday, and its origin is uncertain. Ostiralean is on Friday.",
-      "notesEs": "Ostirala es viernes y su origen es incierto. Ostiralean es el viernes, para decir cuándo.",
+      "notes": "Ostirala is Friday. Ostiralean is on Friday.",
+      "notesEs": "Ostirala es viernes. Ostiralean es el viernes, para decir cuándo.",
       "example": {
         "basque": "Ostiralean libre nago.",
         "english": "I am free on Friday.",
