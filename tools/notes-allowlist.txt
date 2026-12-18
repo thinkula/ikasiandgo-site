@@ -20,6 +20,7 @@ word cepulla
 word ecclesia
 word Maias
 word mercatus
+word merx
 word mutilus
 word parc
 word parcere
