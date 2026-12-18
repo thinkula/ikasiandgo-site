@@ -2764,7 +2764,7 @@ function HomeScreen(props){
                 {met>0&&<span style={{color:"#19A85A",fontWeight:800}}>{TX(met===1?"Goal met once":"Goal met "+met+" times",met===1?"Objetivo cumplido 1 vez":"Objetivo cumplido "+met+" veces")}</span>}
               </div>
             ):(
-              <p style={{margin:0,fontSize:11,fontWeight:600,color:"#8E8E93"}}>{TX("Each day you practice gets marked here.","Cada día que practiques se marca aquí.")}</p>
+              <p style={{margin:0,fontSize:11,fontWeight:600,color:"#8E8E93"}}>{TX("The days you practice are marked here.","Cada día que practiques se marca aquí.")}</p>
             )}
           </div>
         );
