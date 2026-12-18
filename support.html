@@ -25,6 +25,8 @@
 /* Same language switch as /index.html. */
 .nav-links a.nav-lang{display:inline-block;border:1.5px solid var(--line);color:var(--ink);font-weight:900;letter-spacing:0.04em;padding:6px 10px;border-radius:9px;line-height:1;}
 .nav-links a.nav-lang:hover{border-color:var(--green);color:var(--green);}
+/* On phones Support (also in the footer) makes room for the ES link, as on /index.html. */
+@media (max-width:420px){.nav-links a[href="/support.html"]{display:none;}}
 </style>
 </head>
 <body>
