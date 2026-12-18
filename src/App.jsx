@@ -11702,7 +11702,9 @@ function MenuScreen(props){
       try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text+" "+url).then(function(){setCopied(true);}).catch(function(){});}}catch(e){}
     }
     try{
-      if(navigator.share){navigator.share({text:text,url:url}).catch(function(e){if(!e||e.name!=="AbortError")copy();});return;}
+      // One piece of text, sentence then link. Shared as two items, the sheet's
+      // own Copy button pasted the sentence and dropped the link.
+      if(navigator.share){navigator.share({text:text+" "+url}).catch(function(e){if(!e||e.name!=="AbortError")copy();});return;}
     }catch(e){}
     copy();
   }
