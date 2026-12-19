@@ -98,8 +98,19 @@ the point.
 Entries marked `baseline 1.13` are the text as it shipped in 1.13. They were
 recorded when the gate was added and were not re-read for it.
 
+## check-time.js — the clock's Basque times
+
+The clock writes every minute of the day in code (`euTime` in src/App.jsx), so
+none of it passes through vocabulary.json. This checks that the readings the
+Basque Academy prints as examples (Araua 35, 1995; Araua 203 section 14.3,
+2025) come out exactly, that the time cards' example sentences agree with it,
+that all 1,440 minutes follow the pattern and read differently, and that every
+word passes Xuxen. Needs hunspell and tools/.eu-dict/, like check-vocab.
+
+    node tools/check-time.js        (or: npm run check-time)
+
 ## preflight runs all of these
 
-`tools/preflight.js` runs check-vocab, check-lessons, check-games, check-notes,
-and check-reviewed under "the teaching text", and will not clear a build while
+`tools/preflight.js` runs check-vocab, check-lessons, check-games, check-time,
+check-notes, and check-reviewed under "the teaching text", and will not clear a build while
 any of them fails.

@@ -13,53 +13,25 @@
 
 # Words from other languages that a note quotes as the origin of a Basque word (Latin, French, Greek, Arabic, older Spanish).
 word adventus
-word advocatus
 word anatem
-word anser
-word apotheke
-word Aprilis
-word armarium
-word armoire
-word azanoria
-word balneum
 word boletus
-word camion
-word castellum
 word catillus
-word cattus
 word cepulla
-word cochlearium
-word cuniculus
 word ecclesia
 word gâteau        # French, in the cake name gâteau basque on the Pastela card
-word hospitale
-word justitia
-word magister
 word Maias
-word Martius
-word mascotte
-word medicus
-word merx
 word mercatus
+word merx
 word mutilus
-word naranj
 word parc
 word parcere
 word putillus
 word qadi
 word quatre
-word ruzz
 word solum
 word speculum
-word stadion
-word sucus
-word suffa
-word sukkar
-word tendere
-word tristis
 word vingt
 word vingts
-word viridis
 
 # Names of people, places, companies, events, and works.
 word Adviento
@@ -123,7 +95,6 @@ word Apréndelas
 word bilbaíno
 word borboteo
 word cebollita
-word chirimiri
 word ergativa
 word ergativo
 word gatito
@@ -165,6 +136,7 @@ word ly
 word nya
 word rr
 word SAHS
+word shoh
 word shee
 word TAH
 

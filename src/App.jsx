@@ -179,8 +179,8 @@ try{STORE.get("sfx_on").then(function(r){if(r&&r.value==="0")_SFX_ON=false;}).ca
 // gray (#F2F2F7), which read cool and clinical. Chips, empty dots, and tracks
 // inside white cards keep #F2F2F7; only full-screen backgrounds use this.
 const PAGE_BG="#F6F3EE";
-const STYLE=document.createElement("style");STYLE.textContent=":root{--sat:env(safe-area-inset-top,44px);--shell:440px;--shell-wide:480px;--bleed-ofs:0px;}@media (min-width:768px){:root{--shell:620px;--shell-wide:620px;--bleed-ofs:calc(50vw - 50%);}}html,body{overflow-x:hidden;}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url('fonts/Nunito.woff2') format('woff2');}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}body{margin:0;background:#F6F3EE;font-family:Nunito,-apple-system,BlinkMacSystemFont,'SF Pro Rounded',sans-serif;}input,textarea{font-size:16px!important;}@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}@keyframes popIn{0%{transform:scale(0.5);opacity:0;}70%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}@keyframes slideUp{0%{transform:translateY(12px);opacity:0;}100%{transform:translateY(0);opacity:1;}}@keyframes fadeIn{0%{opacity:0;transform:translateY(6px);}100%{opacity:1;transform:translateY(0);}}button:active{transform:scale(0.97)!important;opacity:0.9!important;}@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}@keyframes cardIn{from{opacity:0;transform:scale(0.85) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes waitingPulse{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,0.4)}50%{box-shadow:0 0 0 6px rgba(249,115,22,0)}}@keyframes waitingDot{0%,100%{opacity:1}50%{opacity:0.3}}@keyframes correctPop{0%{transform:scale(0.7);opacity:0}50%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}@keyframes badgeBounce{0%{transform:scale(0) rotate(-12deg);opacity:0}60%{transform:scale(1.2) rotate(4deg)}100%{transform:scale(1) rotate(0);opacity:1}}@keyframes correctGlow{0%{box-shadow:0 0 0 0 rgba(25,168,90,0)}40%{box-shadow:0 0 0 5px rgba(25,168,90,0.18)}100%{box-shadow:0 0 0 0 rgba(25,168,90,0)}}@keyframes wrongGlow{0%{box-shadow:0 0 0 0 rgba(239,68,68,0)}40%{box-shadow:0 0 0 5px rgba(239,68,68,0.18)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}@keyframes streakPop{0%{transform:scale(0) translateY(8px);opacity:0}55%{transform:scale(1.25) translateY(0)}100%{transform:scale(1);opacity:1}}.hit44::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);}.hit44{position:relative;}.hscroll{scrollbar-width:none;-ms-overflow-style:none;}.hscroll::-webkit-scrollbar{display:none;height:0;width:0;}@keyframes riseSoft{0%{transform:translateY(8px);opacity:0}100%{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}}@keyframes risePop{0%{transform:translateY(14px) scale(0.9);opacity:0}60%{transform:translateY(-3px) scale(1.04)}100%{transform:translateY(0) scale(1);opacity:1}}@keyframes sparkle{0%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1.3) rotate(180deg);opacity:1}100%{transform:scale(0) rotate(360deg);opacity:0}}@keyframes lauburuArm{0%{opacity:0;transform:rotate(-115deg) scale(0.28)}55%{opacity:1}100%{opacity:1;transform:rotate(0deg) scale(1)}}";var VP=document.querySelector('meta[name=viewport]');if(VP)VP.content="width=device-width,initial-scale=1,viewport-fit=cover";else{var VM=document.createElement("meta");VM.name="viewport";VM.content="width=device-width,initial-scale=1,viewport-fit=cover";document.head.appendChild(VM);};document.head.appendChild(STYLE);
-const VERSION="1.14.0";
+const STYLE=document.createElement("style");STYLE.textContent=":root{--sat:env(safe-area-inset-top,44px);--shell:440px;--shell-wide:480px;--bleed-ofs:0px;}@media (min-width:441px){:root{--bleed-ofs:calc(50vw - 50%);}}@media (min-width:768px){:root{--shell:620px;--shell-wide:620px;--bleed-ofs:calc(50vw - 50%);}}html,body{overflow-x:hidden;}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url('fonts/Nunito.woff2') format('woff2');}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}body{margin:0;background:#F6F3EE;font-family:Nunito,-apple-system,BlinkMacSystemFont,'SF Pro Rounded',sans-serif;}input,textarea{font-size:16px!important;}@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}@keyframes popIn{0%{transform:scale(0.5);opacity:0;}70%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}@keyframes slideUp{0%{transform:translateY(12px);opacity:0;}100%{transform:translateY(0);opacity:1;}}@keyframes fadeIn{0%{opacity:0;transform:translateY(6px);}100%{opacity:1;transform:translateY(0);}}button:active{transform:scale(0.97)!important;opacity:0.9!important;}@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}@keyframes cardIn{from{opacity:0;transform:scale(0.85) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes waitingPulse{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,0.4)}50%{box-shadow:0 0 0 6px rgba(249,115,22,0)}}@keyframes waitingDot{0%,100%{opacity:1}50%{opacity:0.3}}@keyframes correctPop{0%{transform:scale(0.7);opacity:0}50%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}@keyframes badgeBounce{0%{transform:scale(0) rotate(-12deg);opacity:0}60%{transform:scale(1.2) rotate(4deg)}100%{transform:scale(1) rotate(0);opacity:1}}@keyframes correctGlow{0%{box-shadow:0 0 0 0 rgba(25,168,90,0)}40%{box-shadow:0 0 0 5px rgba(25,168,90,0.18)}100%{box-shadow:0 0 0 0 rgba(25,168,90,0)}}@keyframes wrongGlow{0%{box-shadow:0 0 0 0 rgba(239,68,68,0)}40%{box-shadow:0 0 0 5px rgba(239,68,68,0.18)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}@keyframes streakPop{0%{transform:scale(0) translateY(8px);opacity:0}55%{transform:scale(1.25) translateY(0)}100%{transform:scale(1);opacity:1}}.hit44::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);}.hit44{position:relative;}.hscroll{scrollbar-width:none;-ms-overflow-style:none;}.hscroll::-webkit-scrollbar{display:none;height:0;width:0;}@keyframes riseSoft{0%{transform:translateY(8px);opacity:0}100%{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}}@keyframes risePop{0%{transform:translateY(14px) scale(0.9);opacity:0}60%{transform:translateY(-3px) scale(1.04)}100%{transform:translateY(0) scale(1);opacity:1}}@keyframes sparkle{0%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1.3) rotate(180deg);opacity:1}100%{transform:scale(0) rotate(360deg);opacity:0}}@keyframes lauburuArm{0%{opacity:0;transform:rotate(-115deg) scale(0.28)}55%{opacity:1}100%{opacity:1;transform:rotate(0deg) scale(1)}}";var VP=document.querySelector('meta[name=viewport]');if(VP)VP.content="width=device-width,initial-scale=1,viewport-fit=cover";else{var VM=document.createElement("meta");VM.name="viewport";VM.content="width=device-width,initial-scale=1,viewport-fit=cover";document.head.appendChild(VM);};document.head.appendChild(STYLE);
+const VERSION="1.15.0";
 // Language. Spanish when the phone is set to Spanish, Basque, Galician, or
 // Catalan, unless the person chose one in the Menu. It is read once at launch
 // and changing it reloads the app, so every label can be picked at load time
@@ -239,6 +239,11 @@ function rcSubActive(ci){
 }
 // Opens the App Store page with the review sheet already up.
 const APP_STORE_REVIEW_URL="https://apps.apple.com/app/id6779068134?action=write-review";
+// What Tell a friend shares. These pages on the website forward straight to
+// the App Store. A message that carries the App Store link gets a preview
+// picture chosen by Apple. A message that carries one of these gets ours.
+const SHARE_URL_EN="https://ikasiandgo.com/get/";
+const SHARE_URL_ES="https://ikasiandgo.com/es/get/";
 // Pro if the entitlement is active OR the lifetime product was purchased. The
 // product-id fallback covers the window right after store setup when the
 // entitlement mapping has not yet propagated to a fresh CustomerInfo.
@@ -2007,7 +2012,9 @@ function App(){
   var _sDay=useState(0);var dayTick=_sDay[0];var setDayTick=_sDay[1];
   var _s18=useState(null);var freezeUntil=_s18[0];var setFreezeUntil=_s18[1];var streakFrozen=!!(freezeUntil&&new Date()<freezeUntil);
   var _s19=useState(null);var lastOpened=_s19[0];var setLastOpened=_s19[1];
-  var _s20=useState("$24.99");var rcPrice=_s20[0];var setRcPrice=_s20[1];var rcPkg=useRef(null);
+  // The price the App Store sends, in the buyer's own currency. Empty until it
+  // arrives: a built-in "$24.99" showed dollars to buyers in Spain.
+  var _s20=useState("");var rcPrice=_s20[0];var setRcPrice=_s20[1];var rcPkg=useRef(null);
   // The plan on sale ("annual" or "lifetime"), read from the store's package.
   // In the browser preview, localStorage dev_plan=lifetime shows the other one.
   // Days of free trial the store offers this person on the subscription.
@@ -2475,7 +2482,7 @@ function HomeScreen(props){
     // tracker", which explain nothing.
     srsCard=React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:16,padding:"14px 16px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}},
       React.createElement("p",{style:{margin:"0 0 4px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},TX("Word Memory","Memoria de palabras")),
-      React.createElement("p",{style:{margin:0,fontSize:12,color:"#8E8E93",lineHeight:1.45}},TX("Nothing here yet. Once you start, we bring each word back just before you would forget it.","Aún no hay nada aquí. Cuando empieces, te traeremos cada palabra justo antes de que la olvides."))
+      React.createElement("p",{style:{margin:0,fontSize:12,color:"#8E8E93",lineHeight:1.45}},TX("Nothing here yet. Words you practice come back for review.","Aún no hay nada aquí. Las palabras que practiques volverán para que las repases."))
     );
   } else if(srsLoaded){
     // The bar counts words learned: answered right at least once. Mastered
@@ -2514,12 +2521,14 @@ function HomeScreen(props){
   var wotd=freeWords.length>0?freeWords[dayNum%freeWords.length]:null;
   // A Basque greeting above the path, taken from the cards the app teaches,
   // so a tap opens the card. The hours follow the card notes. Egun on is used
-  // until around noon, arratsalde on from around midday until dark, and gabon
-  // after dark. The cut points are 13:00 and 20:00. lastOpened is null only on
+  // until around noon, arratsalde on from around midday until dark, and gau on
+  // after dark. Gau on is the word Lesson 1 teaches and the one the Academy
+  // lists with no regional label. Gabon, the southern word, is on its card.
+  // The cut points are 13:00 and 20:00. lastOpened is null only on
   // the very first launch (last_opened has been saved since before 1.0), and
   // that launch gets ongi etorri, welcome.
   var hr=new Date().getHours();
-  var greetId=lastOpened===null?"ongi_etorri":(hr>=5&&hr<13?"egun_on":(hr>=13&&hr<20?"arratsalde_on":"gabon"));
+  var greetId=lastOpened===null?"ongi_etorri":(hr>=5&&hr<13?"egun_on":(hr>=13&&hr<20?"arratsalde_on":"gau_on"));
   var greet=null;for(var gi=0;gi<VOCABULARY.length;gi++){if(VOCABULARY[gi].id===greetId){greet=VOCABULARY[gi];break;}}
   var _ml=modal&&CL[modal]?CL[modal]:null;
   // Days of trial left, rounded up so the last day reads "1 day left", not 0.
@@ -2636,7 +2645,7 @@ function HomeScreen(props){
               (5.2:1). A red lauburu was tried here first, but with the icon
               and the header that made too many lauburus. */}
           <span style={{fontSize:16,fontWeight:900,color:"#C42418",letterSpacing:-0.3}}>{greet.basque}!</span>
-          <span style={{fontSize:12,fontWeight:600,color:"#8E8E93",marginLeft:7}}>{gl(greet)}</span>
+          <span style={{fontSize:12,fontWeight:600,color:"#8E8E93",marginLeft:7}}>{gl(greet).replace(/\s*\([^)]*\)\s*$/,"")}</span>
           {daysSinceOpened>=2&&<span style={{display:"block",fontSize:12,fontWeight:600,color:"#8E8E93"}}>{TX("Back after "+daysSinceOpened+" days!","¡De vuelta después de "+daysSinceOpened+" días!")}</span>}
         </button>
       </div>
@@ -2761,7 +2770,7 @@ function HomeScreen(props){
                 {met>0&&<span style={{color:"#19A85A",fontWeight:800}}>{TX(met===1?"Goal met once":"Goal met "+met+" times",met===1?"Objetivo cumplido 1 vez":"Objetivo cumplido "+met+" veces")}</span>}
               </div>
             ):(
-              <p style={{margin:0,fontSize:11,fontWeight:600,color:"#8E8E93"}}>{TX("Each day you practice gets marked here.","Cada día que practiques se marca aquí.")}</p>
+              <p style={{margin:0,fontSize:11,fontWeight:600,color:"#8E8E93"}}>{TX("The days you practice are marked here.","Cada día que practiques se marca aquí.")}</p>
             )}
           </div>
         );
@@ -2780,7 +2789,7 @@ function HomeScreen(props){
             <p style={{margin:0,fontSize:12,fontWeight:800,color:"#D97706"}}>✦ {trialAvailable?TX("Try Pro free for "+(props.trialDays||7)+" days","Prueba Pro gratis durante "+(props.trialDays||7)+" días"):TX("Unlock everything","Desbloquéalo todo")}</p>
           </button>
           {trialAvailable&&(
-            <p style={{margin:"5px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600,textAlign:"center"}}>{TX("Then "+(props.proPrice||"$24.99")+" a year. Cancel anytime.","Después, "+(props.proPrice||"$24.99")+" al año. Cancela cuando quieras.")}</p>
+            <p style={{margin:"5px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600,textAlign:"center"}}>{props.proPrice?TX("Then "+props.proPrice+" a year. Cancel anytime.","Después, "+props.proPrice+" al año. Cancela cuando quieras."):TX("Cancel anytime.","Cancela cuando quieras.")}</p>
           )}
         </div>
       )}
@@ -3609,7 +3618,9 @@ function PaywallScreen(props){
   var onSubscribe=props.onSubscribe,onContinueFree=props.onContinueFree,onStart=props.onStart,trialAvailable=props.trialAvailable,trialDays=props.trialDays||7;
   var VOCABULARY=_VOCAB;
   var vocabCount=props.vocabCount||VOCABULARY.length;
-  var price=props.price||"$24.99";
+  // Only the App Store's own price, in the buyer's currency. Until it arrives
+  // the screen names no amount rather than show one in the wrong currency.
+  var price=props.price||"";
   // "annual" is a yearly subscription, "lifetime" the one-time unlock. The
   // screen says what is true of the plan the store handed over.
   var annual=props.plan!=="lifetime";
@@ -3628,6 +3639,7 @@ function PaywallScreen(props){
     {label:TX("Memory Pairs","Parejas"),sub:TX("Match words face up, from memory, or against the clock, with boards dealt from Word Memory","Empareja palabras boca arriba, de memoria o contra el reloj, con tableros sacados de tu Memoria de palabras")},
     {label:TX("Tap the Word, unlocked","Toca la palabra, desbloqueado"),sub:TX("Free plays it with A1 words. Pro plays all "+numFmt(vocabCount)+".","Gratis se juega con las palabras de A1. Con Pro, con las "+numFmt(vocabCount)+".")},
     {label:"Kalkulagailua",sub:TX("A math game for Basque numbers, from zero to a thousand","Un juego de cálculo con los números en euskera, del cero al mil")},
+    {label:"Erlojua",sub:TX("A clock in Ordutegi that tells the time in Basque, word by word","Un reloj en Ordutegi que dice la hora en euskera, palabra por palabra")},
     {label:TX("Cumulative mode","Modo acumulativo"),sub:TX("Mix lower levels into any session","Mezcla niveles anteriores en cualquier sesión")},
     {label:TX("Word Memory at every level","Memoria de palabras en todos los niveles"),sub:TX("Spaced review for A2, B1, and B2 words too","Repaso espaciado también para las palabras de A2, B1 y B2")},
   ];
@@ -3654,7 +3666,7 @@ function PaywallScreen(props){
         {/* ── The one price ── */}
         <div style={{backgroundColor:"#fff",borderRadius:18,border:"2px solid #19A85A",boxShadow:"0 0 0 3px rgba(25,168,90,0.15)",padding:"18px 16px",margin:"12px 0 14px",textAlign:"center",position:"relative"}}>
           <span style={{position:"absolute",top:-9,left:"50%",transform:"translateX(-50%)",fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"2px 10px",borderRadius:20,whiteSpace:"nowrap",letterSpacing:0.3}}>{annual?TX("⭐ YEARLY","⭐ ANUAL"):TX("⭐ LIFETIME","⭐ PARA SIEMPRE")}</span>
-          <p style={{margin:"4px 0 1px",fontSize:34,fontWeight:900,color:"#19A85A"}}>{price}</p>
+          <p style={{margin:"4px 0 1px",fontSize:price?34:17,fontWeight:900,color:price?"#19A85A":"#8E8E93"}}>{price||TX("Loading the price","Cargando el precio")}</p>
           <p style={{margin:0,fontSize:12,color:"#8E8E93",fontWeight:700}}>{annual?(trialAvailable?TX("per year, after "+trialDays+" days free","al año, después de "+trialDays+" días gratis"):TX("per year","al año")):TX("one-time purchase","compra única")}</p>
         </div>
 
@@ -3662,8 +3674,8 @@ function PaywallScreen(props){
         <div style={{backgroundColor:"#FFF7ED",borderRadius:14,padding:"12px 14px",marginBottom:16,border:"1.5px solid #FED7AA",display:"flex",gap:10,alignItems:"center"}}>
           <span style={{fontSize:20,flexShrink:0}}>⭐</span>
           <div>
-            <p style={{margin:"0 0 2px",fontSize:13,fontWeight:800,color:"#92400E"}}>{annual?(trialAvailable?TX(trialDays+" days free, then "+price+" a year",trialDays+" días gratis y después "+price+" al año"):TX("Ikasi Pro, one year","Ikasi Pro, un año")):TX("Pay once, use forever","Paga una vez, úsalo siempre")}</p>
-            <p style={{margin:0,fontSize:11,color:"#B45309",fontWeight:500,lineHeight:1.45}}>{annual?(trialAvailable?TX("Your subscription starts with "+trialDays+" free days. After that it renews at "+price+" a year until you cancel. Cancel anytime in your Apple account settings.","Tu suscripción empieza con "+trialDays+" días gratis. Después se renueva por "+price+" al año hasta que la canceles. Puedes cancelarla cuando quieras en los ajustes de tu cuenta de Apple."):TX("Renews every year at "+price+" until you cancel. Cancel anytime in your Apple account settings.","Se renueva cada año por "+price+" hasta que la canceles. Puedes cancelarla cuando quieras en los ajustes de tu cuenta de Apple.")):TX("All future vocabulary updates included.","Incluye todas las futuras actualizaciones de vocabulario.")}</p>
+            <p style={{margin:"0 0 2px",fontSize:13,fontWeight:800,color:"#92400E"}}>{annual?(trialAvailable?TX(trialDays+" days free, then "+(price?price+" a year":"the yearly price"),trialDays+" días gratis y después "+(price?price+" al año":"el precio anual")):TX("Ikasi Pro, one year","Ikasi Pro, un año")):TX("Pay once, use forever","Paga una vez, úsalo siempre")}</p>
+            <p style={{margin:0,fontSize:11,color:"#B45309",fontWeight:500,lineHeight:1.45}}>{annual?(trialAvailable?TX("Your subscription starts with "+trialDays+" free days. After that it renews at "+(price?price+" a year":"the yearly price")+" until you cancel. Cancel anytime in your Apple account settings.","Tu suscripción empieza con "+trialDays+" días gratis. Después se renueva por "+(price?price+" al año":"el precio anual")+" hasta que la canceles. Puedes cancelarla cuando quieras en los ajustes de tu cuenta de Apple."):TX("Renews every year"+(price?" at "+price:"")+" until you cancel. Cancel anytime in your Apple account settings.","Se renueva cada año"+(price?" por "+price:"")+" hasta que la canceles. Puedes cancelarla cuando quieras en los ajustes de tu cuenta de Apple.")):TX("All future vocabulary updates included.","Incluye todas las futuras actualizaciones de vocabulario.")}</p>
           </div>
         </div>
 
@@ -3682,11 +3694,11 @@ function PaywallScreen(props){
 
         {/* ── CTA buttons ── */}
         <button style={{width:"100%",border:"none",borderRadius:18,padding:"17px",fontSize:17,fontWeight:900,color:"#fff",cursor:"pointer",backgroundColor:"#D97706",boxShadow:"0 5px 0 #92400E",fontFamily:"inherit",marginBottom:trialAvailable&&annual?8:12}} onClick={onStart}>
-          {annual?(trialAvailable?TX("Start "+trialDays+"-day free trial","Empezar la prueba gratuita de "+trialDays+" días"):TX("Subscribe \u00B7 "+price+" a year","Suscribirme \u00B7 "+price+" al año")):TX("Unlock Lifetime \u00B7 "+price,"Desbloquear para siempre \u00B7 "+price)}
+          {annual?(trialAvailable?TX("Start "+trialDays+"-day free trial","Empezar la prueba gratuita de "+trialDays+" días"):(price?TX("Subscribe \u00B7 "+price+" a year","Suscribirme \u00B7 "+price+" al año"):TX("Subscribe","Suscribirme"))):(price?TX("Unlock Lifetime \u00B7 "+price,"Desbloquear para siempre \u00B7 "+price):TX("Unlock Lifetime","Desbloquear para siempre"))}
         </button>
         {/* The trial belongs to the subscription and turns into the yearly
             charge. The price and the way out sit right under the button. */}
-        {trialAvailable&&annual&&<p style={{textAlign:"center",fontSize:12,color:"#6B6B70",margin:"0 0 12px",lineHeight:1.45,fontWeight:600}}>{TX("Then "+price+" a year. Cancel at least 24 hours before the trial ends and you are not charged.","Después, "+price+" al año. Cancela al menos 24 horas antes de que termine la prueba y no se te cobrará.")}</p>}
+        {trialAvailable&&annual&&<p style={{textAlign:"center",fontSize:12,color:"#6B6B70",margin:"0 0 12px",lineHeight:1.45,fontWeight:600}}>{TX((price?"Then "+price+" a year. ":"")+"Cancel at least 24 hours before the trial ends and you are not charged.",(price?"Después, "+price+" al año. ":"")+"Cancela al menos 24 horas antes de que termine la prueba y no se te cobrará.")}</p>}
         <button style={{width:"100%",backgroundColor:"transparent",border:"none",color:"#8E8E93",fontSize:13,cursor:"pointer",fontFamily:"inherit",padding:"10px",fontWeight:500}} onClick={onContinueFree}>
           {TX("Continue with free A1 words","Seguir con las palabras gratuitas de A1")}
         </button>
@@ -4930,14 +4942,14 @@ var GAME_ES={
 "hegaluzea_tomatearekin":{"h":"73232ac1","desc":"Bonito del norte con tomate","s":[["Calienta un buen aceite de oliva","El suficiente para cubrir el fondo de la sartén"],["Pocha la cebolla despacio","La base de la salsa"],["Añade los tomates","Maduros, y se cuecen hasta que se deshacen"],["Coloca los tacos de bonito en la salsa","Hegaluzea es bonito del norte"],["Sazona con sal","Prueba antes"]]},
 "mamia":{"h":"d7b8173b","desc":"Cuajada, postre tradicional vasco","s":[["Calienta la leche de oveja","La leche de oveja da el resultado más cremoso"],["La leche cuaja, y esto es lo que resulta","Mamia es la cuajada, hecha con leche de oveja y servida con miel"],["Échale un hilo de miel","Eztia es miel. Mamia se come a menudo con ella"],["Sirve con nueces","Machacadas, por encima"],["Prueba si está dulce","Debe quedar ligeramente dulce"]]},
 "pintxo_bar_crawl":{"h":"44e1062e","desc":"Una tarde de bar en bar","s":[["Pide un pintxo","Uno o dos en cada bar, y al siguiente"],["Sirve una cerveza fría","Garagardoa une garagar, cebada, y ardoa, vino. Literalmente, vino de cebada"],["Mira a lo largo de la barra y di la palabra para toda esa comida","Janaria es comida. Cada bar tiene su especialidad"],["Llámalo cena","Una ronda de pintxos puede ser perfectamente la cena"],["Levanta el vaso y bebe antes de seguir","Edan es beber. Edaria es una bebida y edateko ura es agua potable"]]},
-"piperrada_euskalduna":{"h":"3a24d733","desc":"Seguir una receta, la de la piperrada","s":[["Busca las instrucciones escritas que vas a seguir","Errezeta es receta, y viene del español. Errezetari jarraitu es seguir una receta"],["Haz la lista de ingredientes","Pimiento, tomate, cebolla, aceite y huevo"],["Usa productos de la zona","Pimientos y tomates de huertas cercanas"],["Cocínalo a fuego lento, la técnica que pide este plato","Sukaldaritza teknika es técnica culinaria"],["Di el nombre del plato de la receta","Piperrada es el guiso de pimiento, tomate y cebolla"]]},
+"piperrada_euskalduna":{"h":"8425d344","desc":"Seguir una receta, la de la piperrada","s":[["Busca las instrucciones escritas que vas a seguir","Errezeta es receta, como en español. Errezetari jarraitu es seguir una receta"],["Haz la lista de ingredientes","Pimiento, tomate, cebolla, aceite y huevo"],["Usa productos de la zona","Pimientos y tomates de huertas cercanas"],["Cocínalo a fuego lento, la técnica que pide este plato","Sukaldaritza teknika es técnica culinaria"],["Di el nombre del plato de la receta","Piperrada es el guiso de pimiento, tomate y cebolla"]]},
 "ardandegi_bisita":{"h":"566c4eff","desc":"Una visita a una bodega vasca","s":[["Visita la bodega","Ardandegia une ardo, vino, y -tegi, lugar. Es la misma terminación que en sagardotegi"],["Cata los vinos","Una cata guiada. Sorber, remover y escupir"],["Aprende sobre gastronomía","Gastronomia es la cultura de la comida de un lugar"],["Sirve el vino","Rioja tinto o txakoli blanco"],["Reserva una mesa","El restaurante está junto a la bodega"]]},
 "bazkaria_etxean":{"h":"6ccbd0f0","desc":"La comida del domingo en casa","s":[["Prepara la comida del domingo","La gran comida familiar de la semana"],["Siéntate a comer, que es mediodía","Bazkaldu es comer a mediodía"],["Termina con una manzana del frutero","Sagarra es manzana, la primera mitad de sagardoa, sidra"],["Pon una jarra de agua en la mesa","Ura es agua, la que hay en todas las mesas"],["Come y disfruta","Come bien y come despacio"]]},
 "mahaia_prestatu":{"h":"6e80ec86","desc":"Poner la mesa para una persona","s":[["Pon el plato en el centro","Redondo, llano y lo primero que se pone"],["Pon el cuchillo a la derecha","El de cortar"],["Pon el tenedor a la izquierda","Una pequeña horca de labranza, si separas la palabra en sus piezas"],["Añade la cuchara a la derecha del cuchillo","Para la sopa"],["Termina con el vaso por encima del cuchillo","Literalmente, un recipiente para beber"]]},
 "askaria":{"h":"3b98432c","desc":"Algo ligero entre la comida y la cena","s":[["Corta dos rebanadas de pan","Casi todas las meriendas empiezan como un bocadillo"],["Pon entre las dos un trozo de chocolate","Dulce, oscuro y se derrite un poco"],["Sirve zumo de naranja","Fruta exprimida, en un vaso"],["Calienta un poco de leche en una taza ancha","La taza ancha en la que mojas las galletas"],["Di el nombre de esta comida ligera de media tarde","Va entre la comida y la cena"]]},
 "gilda":{"h":"05fd4840","desc":"Aceituna, anchoa y guindilla encurtida ensartadas en un palillo","s":[["Pincha una aceituna verde","Pequeña, verde y salada"],["Envuélvela con una anchoa","Un pescado pequeño y salado"],["Añade una guindilla verde, de las de Ibarra","Pipermina es guindilla"],["Di en qué se encurtió la guindilla","Ozpina es vinagre. Es lo que le da a la gilda su punto ácido"],["Pide una bebida para acompañarla","Cualquier cosa que pedirías en el bar"]]},
 "txistorra":{"h":"61941975","desc":"El embutido rojo y fino de Navarra","s":[["Empieza con carne fresca de cerdo picada","La carne, no el animal"],["Machaca un poco de ajo y añádelo","Fuerte, blanco y viene en dientes"],["Sazónala con sal","Una pizca, no un puñado"],["Dale el color rojo","Piperrautsa es pimentón, hecho de pimientos rojos secos y molidos"],["Di de qué animal viene la carne","Txerrikia se forma sobre esta palabra"]]},
-"pastela_eta_izozkia":{"h":"61221b7f","desc":"Pastel y helado","s":[["Corta un trozo de pastel","Ni un bollo ni una tarta de varias capas"],["Añade una cucharada de nata montada","Esnegaina es nata. Une esne, leche, y gaina, la parte de arriba"],["Añade una bola de helado","Su nombre se forma sobre la palabra para hielo"],["Ralla un poco de chocolate por encima","Dulce y oscuro"],["Da una cuchara a cada uno","Para el helado"]]}
+"pastela_eta_izozkia":{"h":"bdbef928","desc":"Pastel y helado","s":[["Corta un trozo de pastel","La palabra de euskal pastela, el pastel vasco"],["Añade una cucharada de nata montada","Esnegaina es nata. Une esne, leche, y gaina, la parte de arriba"],["Añade una bola de helado","Su nombre se forma sobre la palabra para hielo"],["Ralla un poco de chocolate por encima","Dulce y oscuro"],["Da una cuchara a cada uno","Para el helado"]]}
 },
 "ordutegi":{
 "goizeko_iratzargailua":{"h":"4c850d3a","desc":"Poner la alarma de la mañana","s":[["Tienes la alarma puesta a las 7 de la mañana. Di el número siete","Zazpi es siete. Zazpiak Bat, las siete son una, es el lema de las siete provincias"],["Tienes que estar listo en 15 minutos. Di quince","Hamabost es quince. Une hamar, 10, y bost, 5"],["El autobús pasa cada 10 minutos. Di diez","Hamar es diez. El euskera cuenta de veinte en veinte. Hogei es 20 y hogeita hamar, veinte y diez, es 30"],["Solo tienes 1 euro para el autobús. Di uno","Bat es uno, y también la palabra para un o una. Etxe bat es una casa"],["Pones 2 alarmas por si acaso. Di dos","Bi es dos, y también ambos. Bietan significa en ambos"]]},
@@ -4956,22 +4968,22 @@ var GAME_ES={
 "asteburua":{"h":"3970dcbe","desc":"El fin de semana y la forma de la semana","s":[["Los dos días del final de la semana, en una sola palabra","Asteburua es fin de semana. Une aste, semana, y burua, cabeza o final. Se forma igual que el español fin de semana"],["El primero de esos dos días","Larunbata es sábado. Larunbatean es el sábado, para decir cuándo, y larunbatero es todos los sábados"],["El segundo, el último día antes de la semana de trabajo","Igandea es domingo. Se suele relacionar con igan, subir, aunque el origen es incierto. Igandero es todos los domingos"],["Siete de ellos juntos","Astea es semana. Astero es todas las semanas y astebete es una semana entera"],["Uno de esos siete, de amanecer a amanecer","Eguna es el día. Egunero es todos los días y egunsentia es el amanecer"]]},
 "gaur_eta_bihar":{"h":"af1a8740","desc":"Situar un día respecto a hoy","s":[["El día en el que estás ahora mismo","Gaur es hoy. Gaur goizean es esta mañana"],["El que viene a continuación","Bihar es mañana. Solo una vocal lo separa de behar, que significa necesitar"],["El que acabas de dejar atrás","Atzo es ayer. Atzo arratsaldean es ayer por la tarde"],["Dentro de dos días, y el euskera tiene una palabra corta para eso","Etzi es pasado mañana. Etzi joango naiz es \"Iré pasado mañana\""],["Hace dos días, y también hay una palabra para eso","Herenegun es anteayer. Atzo es ayer y herenegun es dos días atrás"]]},
 "eguna":{"h":"a8becf4b","desc":"Mañana, tarde, noche y ahora","s":[["El tramo antes del mediodía, cuando te levantas","Goizean es por la mañana. Goizero es todas las mañanas y goiz jaiki es levantarse temprano"],["El tramo después de la comida y antes de que oscurezca","Arratsaldean es por la tarde. Arratsaldero es todas las tardes"],["El tramo oscuro entre un día y el siguiente","Gaua es la noche. Gauean es por la noche y gauerdia es medianoche, literalmente mitad de la noche"],["Este preciso momento, ni antes ni después","Orain es ahora. Oraintxe es ahora mismo y oraindik es todavía"],["La palabra que usas para preguntar en qué momento pasa algo","Noiz? es ¿cuándo? Noiz etorriko zara? es \"¿Cuándo vendrás?\""]]},
-"urtearen_hasiera":{"h":"426740cb","desc":"El año y los meses que lo abren","s":[["La vuelta completa de doce meses","Urtea es el año. Urteberri es Año Nuevo y urtebete es un año entero"],["Una doceava parte del año, que debe su nombre a un ciclo completo de la luna","Hilabetea es mes. Une hil, luna o mes, y bete, lleno. Literalmente, un ciclo completo de la luna"],["El que abre el año","Urtarrila es enero. Suele leerse como urte, año, más hil, mes. Es decir, el mes que empieza el año"],["El mes del lobo","Otsaila es febrero. Suele explicarse como otso, lobo, más hil, mes. Es decir, el mes del lobo"],["El tercer mes del año","Martxoa es marzo. Viene del latín Martius"]]},
-"udako_hilabeteak":{"h":"bfca7712","desc":"De la primavera a pleno verano","s":[["El mes en el que suele caer el Aberri Eguna","Apirila es abril. Viene del latín Aprilis. El Aberri Eguna, el Día de la Patria Vasca, se celebra el Domingo de Resurrección, que suele caer en abril"],["El quinto mes del año","Maiatza es mayo. Viene del latín Maius"],["El soleado, con eki en la raíz","Ekaina es junio. Eki, sol, está en la raíz"],["El mes de la cosecha, con uzta en la raíz","Uztaila es julio. Uzta, cosecha, está en la raíz"],["El mes de la Aste Nagusia en Bilbo y en Donostia","Abuztua es agosto. Viene del latín Augustus. Bilbo y Donostia celebran cada una su Aste Nagusia, la Semana Grande, en agosto"]]},
+"urtearen_hasiera":{"h":"d69e43f1","desc":"El año y los meses que lo abren","s":[["La vuelta completa de doce meses","Urtea es el año. Urteberri es Año Nuevo y urtebete es un año entero"],["Una doceava parte del año, que debe su nombre a un ciclo completo de la luna","Hilabetea es mes. Une hil, luna o mes, y bete, lleno. Literalmente, un ciclo completo de la luna"],["El que abre el año","Urtarrila es enero. Suele leerse como urte, año, más hil, mes. Es decir, el mes que empieza el año"],["El mes del lobo","Otsaila es febrero. Suele explicarse como otso, lobo, más hil, mes. Es decir, el mes del lobo"],["El tercer mes del año","Martxoa es marzo y se parece a la palabra española"]]},
+"udako_hilabeteak":{"h":"52aaa3f0","desc":"De la primavera a pleno verano","s":[["El mes en el que suele caer el Aberri Eguna","Apirila es abril y se parece a la palabra española. El Aberri Eguna, el Día de la Patria Vasca, se celebra el Domingo de Resurrección, que suele caer en abril"],["El quinto mes del año","Maiatza es mayo. Viene del latín Maias"],["El soleado, con eki en la raíz","Ekaina es junio. Eki, sol, está en la raíz"],["El mes de la cosecha, con uzta en la raíz","Uztaila es julio. Uzta, cosecha, está en la raíz"],["El mes de la Aste Nagusia en Bilbo y en Donostia","Abuztua es agosto. Viene del latín Augustus. Bilbo y Donostia celebran cada una su Aste Nagusia, la Semana Grande, en agosto"]]},
 "urtearen_amaiera":{"h":"60b97a82","desc":"Del otoño al final del año","s":[["El mes del helecho, cuando empieza la cosecha de manzana para la sidra","Iraila es septiembre. Suele explicarse como el mes del helecho. La palabra ira significa helecho e hil significa mes. En septiembre empieza la cosecha de manzana para la sidra"],["El mes cuyo nombre significa escaso","Urria es octubre. Urri significa escaso, el mes en que se acaba la abundancia del verano"],["El mes cuyo nombre también significa siembra","Azaroa es noviembre. Suele explicarse como hazi, semilla, más aro, época. Es decir, el mes de la siembra"],["El mes de Gabonak","Abendua es diciembre. Viene del latín adventus, Adviento. Gabonak, la Navidad, es una celebración importante"],["Lo que está en la pared y reúne los doce","Egutegia es calendario. Une egun, día, y -tegi, lugar. Literalmente, el lugar de los días"]]},
 "urtaroak":{"h":"33c5a1e6","desc":"Las cuatro estaciones del año","s":[["Las cuatro juntas","Urtaroak es las estaciones, en plural. Urtaroa es una estación"],["La estación cuyo nombre significa verano nuevo","Udaberria es primavera. Une uda, verano, y berria, nuevo. Literalmente, verano nuevo"],["La estación más calurosa, aunque el Atlántico la suaviza","Uda es verano. Udan es en verano. Los veranos vascos son suaves y rara vez muy calurosos"],["El final del verano y la temporada de setas","Udazkena es otoño. Une uda, verano, y azkena, último o final. Literalmente, el final del verano"],["Nieve en el monte y lluvia en la costa","Negua es invierno. Neguan es en invierno y neguko jaiak son las fiestas de invierno"]]},
-"ordua":{"h":"433050f7","desc":"Leer el reloj","s":[["Sesenta de estos hacen una hora","Minutua es minuto. Bost minutu es cinco minutos y ordubete es una hora"],["Sesenta de estos hacen uno de aquellos","Segundoa es segundo, la unidad de tiempo. Viene del español. Segundo bat es un segundo"],["La hora en la que el reloj da una sola campanada","Ordu batean es a la una. Ordu bietan es a las dos"],["Treinta minutos después de la hora en punto, una expresión que el euskera pone en plural","Eta erdiak es y media. Ordu bat eta erdiak es la una y media, con el plural solo en erdi"],["Un rato de treinta minutos, que no es la misma expresión","Ordu erdia es media hora. Para decir y media se usa eta erdiak, una expresión distinta"]]},
-"beti_eta_sekula":{"h":"f1fe372c","desc":"Con qué frecuencia pasa algo","s":[["Todas las veces, sin excepción","Beti es siempre. Beti bezala es como siempre y betiko es eterno"],["Ni una sola vez, dicho con fuerza","Sekula es nunca, con énfasis. Viene del latín saecula, siglos. Es más fuerte que inoiz ez"],["Alguna vez, la que sea. La palabra que se usa al preguntar","Inoiz es alguna vez en una pregunta y significa nunca cuando va con ez. Inoiz joan zara? es \"¿Has ido alguna vez?\""],["De cuando en cuando, pero no a menudo","Noizbehinka es de vez en cuando. Une noiz, cuándo, behin, una vez, y -ka"],["Ahora no, sino más adelante","Gero es luego o después. Gero arte! es \"¡Hasta luego!\""]]},
+"ordua":{"h":"f9830f78","desc":"Leer el reloj","s":[["Sesenta de estos hacen una hora","Minutua es minuto. Bost minutu es cinco minutos y ordubete es una hora"],["Sesenta de estos hacen uno de aquellos","Segundoa es segundo, la unidad de tiempo. Es la misma palabra que en español. Segundo bat es un segundo"],["La hora en la que el reloj da una sola campanada","Ordu batean es a la una. Ordu bietan es a las dos"],["Treinta minutos después de la hora en punto, una expresión que el euskera pone en plural","Eta erdiak es y media. Ordu bat eta erdiak es la una y media, con el plural solo en erdi"],["Un rato de treinta minutos, que no es la misma expresión","Ordu erdia es media hora. Para decir y media se usa eta erdiak, una expresión distinta"]]},
+"beti_eta_sekula":{"h":"3461ab28","desc":"Con qué frecuencia pasa algo","s":[["Todas las veces, sin excepción","Beti es siempre. Beti bezala es como siempre y betiko es eterno"],["Ni una sola vez, dicho con fuerza","Sekula es nunca, con énfasis. Es más fuerte que inoiz ez"],["Alguna vez, la que sea. La palabra que se usa al preguntar","Inoiz es alguna vez en una pregunta y significa nunca cuando va con ez. Inoiz joan zara? es \"¿Has ido alguna vez?\""],["De cuando en cuando, pero no a menudo","Noizbehinka es de vez en cuando. Une noiz, cuándo, behin, una vez, y -ka"],["Ahora no, sino más adelante","Gero es luego o después. Gero arte! es \"¡Hasta luego!\""]]},
 "iragana_eta_etorkizuna":{"h":"e601979c","desc":"Los periodos de tiempo más largos","s":[["Todo lo que ya queda atrás","Iragana es el pasado. Iragana ezin da aldatu es \"El pasado no se puede cambiar\""],["Todo lo que está por venir","Etorkizuna es el futuro. Viene de etorri, venir, más -kizun, que indica lo que está por ocurrir"],["Cien años","Mendea es siglo. Hogeita batgarren mendea es el siglo XXI"],["Diez años","Hamarkada es década. Une hamar, diez, y -kada. Azken hamarkadan es en la última década"],["La palabra que da nombre a todo este juego","Ordutegia es horario. Une ordu, hora, y -tegia. Ordutegi estua es un horario apretado"]]}
 },
 "arbola":{
-"etxeberria":{"h":"5c11ac95","desc":"Una familia tradicional de caserío vasco","s":[["Lleva cocinando desde el amanecer, la madre de la casa","Ama es madre. Aparece en Amalur, la Madre Tierra"],["El padre llega a casa justo antes de la cena","Aita es padre. Aita Gurea es el padrenuestro en euskera"],["El bebé de la casa duerme arriba","Haurra es niño o bebé. Haur es la raíz"],["La abuela ya está sentada a la mesa","Amona es abuela, de ama, madre, más ona, buena"],["El abuelo ha estado todo el día en el campo","Aitona es abuelo, de aita, padre, más ona, bueno"]]},
+"etxeberria":{"h":"13ade1bc","desc":"Una familia tradicional de caserío vasco","s":[["Lleva cocinando desde el amanecer, la madre de la casa","Ama es madre. Aparece en Amalur, la Madre Tierra"],["El padre llega a casa justo antes de la cena","Aita es padre. El padrenuestro es el aitagurea"],["El bebé de la casa duerme arriba","Haurra es niño o bebé. Haur es la raíz"],["La abuela ya está sentada a la mesa","Amona es abuela, de ama, madre, más ona, buena"],["El abuelo ha estado todo el día en el campo","Aitona es abuelo, de aita, padre, más ona, bueno"]]},
 "mendizabal":{"h":"da21ddee","desc":"Una casa de un pueblo de montaña y los parientes que pasan de visita","s":[["El chico mayor está fuera jugando, su hijo","Semea es hijo. Seme es la raíz y la -a es el artículo"],["La niña más pequeña es su hija","Alaba es hija. No la confundas con Araba, la provincia"],["Los niños tienen visita. El hermano de su madre ha venido a pasar el fin de semana","Osaba es tío. Osaba-izebak significa tíos y tías"],["La hermana de su padre también está aquí","Izeba es tía, por parte de padre o de madre"],["No es pariente, pero es como de la familia","La palabra laguna significa amigo. Lagunartea es un círculo de amigos"]]},
 "aizpurua":{"h":"ae911121","desc":"Una familia de la costa y los primos que vienen de visita","s":[["Un chico habla del hermano con el que creció","Anaia es hermano cuando habla un hombre. Una mujer dice neba"],["Un chico habla de su hermana pequeña","Arreba es hermana cuando habla un hombre. Una mujer dice ahizpa"],["Los dos que los criaron, juntos","Gurasoak es los padres. Guraso es uno de ellos, el padre o la madre"],["Llega un primo de Bilbo, un chico","Lehengusua es primo. Lehen significa primero"],["Llega una prima de Donostia, una chica","Lehengusina es prima, una de las pocas palabras del euskera con forma femenina propia"],["También ha venido el pequeño de su hermana","Iloba es sobrino o sobrina, la misma palabra para los dos"]]},
 "urrutia":{"h":"68722ff6","desc":"Una pareja vasca de hoy y las palabras para quienes la forman","s":[["Dos personas que construyen una vida juntas, tomadas las dos a la vez","Bikotea es pareja. Bikote es un par"],["La mujer con la que él se casó","Emaztea es esposa. Senar-emazteak significa marido y mujer"],["El hombre con el que ella se casó","Senarra es marido. Senar es la raíz"],["El día en que se casaron, y vinieron todos","Ezkontza es boda. Ezkondu es casarse"],["Ella dice que es su compañero, no su marido","Bikotekidea es pareja o compañero. Une bikote, pareja, y kidea, miembro. Vale para hombre y para mujer"]]},
 "goikoetxea":{"h":"bd81a67d","desc":"Una familia y las palabras para lo que ha sido de sus vidas","s":[["Ahora cría a los niños ella sola","Guraso bakarra es progenitor único. Une guraso, padre o madre, y bakarra, solo"],["Su hijo ya es todo un adulto","Semea es hijo. Seme es la raíz y la -a es el artículo"],["Una mujer habla de la hermana que la ayuda","Ahizpa es hermana cuando habla una mujer. Un hombre dice arreba"],["Los de la parte de él, todos esos parientes de su exmarido","Senitartea es los parientes, la familia extensa. Senide es un pariente"],["El matrimonio se acabó hace años, y así es como se describe ella","Dibortziatua es divorciado. Dibortzioa es el divorcio"],["Su hermano no se casó nunca","Ezkongabea es soltero, de ezkondu, casarse, más gabea, que significa sin"]]},
-"zubiaurre":{"h":"aa758737","desc":"Cuatro generaciones y las palabras que las unen","s":[["Todos los que vinieron antes, generaciones atrás","Arbasoak es antepasados. Arbaso es uno de ellos"],["Todos los que nacieron más o menos en la misma época, una capa de la familia","Belaunaldia es generación, de belaun, que es a la vez rodilla y generación"],["Los años antes de hacerte mayor","Haurtzaroa es infancia, de haur, niño"],["Lo que se transmite cuando alguien muere","Herentzia es herencia. La palabra jurídica propia del euskera es jaraunspena"],["Todo eso dibujado en una página, con forma de árbol","Arbola es árbol, un préstamo romance junto a zuhaitza, la palabra propia del euskera. Un árbol genealógico suele ser zuhaitz genealogikoa"]]},
-"arrieta":{"h":"65935a78","desc":"Una foto de familia y quién sale en ella","s":[["Todos juntos en la foto, la familia entera","Familia se dice igual que en español. La palabra viene del latín. Sendia es otra palabra del euskera para lo mismo"],["Una mujer señala a su hermano en la foto","Neba es hermano cuando habla una mujer. Un hombre dice anaia"],["El chico de delante, con una gran sonrisa","Mutila es chico. Mutilzaharra, literalmente chico viejo, significa solterón"],["La chica que está a su lado","Neska es chica. Neska-mutilak significa chicos y chicas"],["No el bebé. La palabra de todos los días para un crío","Umea es crío, la palabra de todos los días. Haurra es la más neutra"],["La foto la hizo alguien a quien nadie de la familia conoce, una persona sin más","Pertsona es persona, un préstamo del latín persona"]]},
+"zubiaurre":{"h":"d0d18594","desc":"Cuatro generaciones y las palabras que las unen","s":[["Todos los que vinieron antes, generaciones atrás","Arbasoak es antepasados. Arbaso es uno de ellos"],["Todos los que nacieron más o menos en la misma época, una capa de la familia","Belaunaldia es generación, de belaun, que es a la vez rodilla y generación"],["Los años antes de hacerte mayor","Haurtzaroa es infancia, de haur, niño"],["Lo que se transmite cuando alguien muere","Herentzia es herencia. La palabra jurídica propia del euskera es jaraunspena"],["Todo eso dibujado en una página, con forma de árbol","Arbola es árbol, como en español, y zuhaitza es otra palabra para lo mismo. Un árbol genealógico suele ser zuhaitz genealogikoa"]]},
+"arrieta":{"h":"e06fb764","desc":"Una foto de familia y quién sale en ella","s":[["Todos juntos en la foto, la familia entera","Familia se dice igual que en español. Sendia es otra palabra del euskera para lo mismo"],["Una mujer señala a su hermano en la foto","Neba es hermano cuando habla una mujer. Un hombre dice anaia"],["El chico de delante, con una gran sonrisa","Mutila es chico. Mutilzaharra, literalmente chico viejo, significa solterón"],["La chica que está a su lado","Neska es chica. Neska-mutilak significa chicos y chicas"],["No el bebé. La palabra de todos los días para un crío","Umea es crío, la palabra de todos los días. Haurra es la más neutra"],["La foto la hizo alguien a quien nadie de la familia conoce, una persona sin más","Pertsona es persona y se parece a la palabra española"]]},
 "uriarte":{"h":"0d3ff6fb","desc":"La calle en la que viven y la gente que hay en ella","s":[["La mujer de al lado, que conoce a la familia desde hace años","Bizilaguna es vecino, de bizi, vivir, más la palabra laguna, amigo"],["La persona de más edad de la calle, con ochenta y muchos años y sin parentesco con nadie de aquí","Adinekoa es persona mayor, la palabra respetuosa, más suave que zaharra, viejo"],["Un hombre saluda desde la puerta de la panadería","Gizona es hombre. Gizarte, sociedad, se forma sobre la misma raíz"],["Una mujer le devuelve el saludo desde el balcón","Emakumea es mujer. Andrea, señora, es una alternativa respetuosa"],["Todos los hijos de su hermana a la vez, sobrinos y sobrinas","Lobak es sobrinos y sobrinas. Una sola palabra para los dos"],["En el impreso oficial, una sola palabra para marido o mujer","Ezkontidea es cónyuge, la palabra formal tanto para el marido como para la mujer"]]},
 "larranaga":{"h":"84d8d925","desc":"Cómo se forma una familia, y cómo se vuelve a formar","s":[["La trajeron a casa con su hermano cuando eran bebés, y ahora los dos son sus hijos","Seme-alaba adoptatuak son hijos adoptados. Une seme-alabak, hijos e hijas, y adoptatuak"],["El trámite que lo hizo oficial","Adopzioa es adopción. Adoptatu es adoptar"],["Su abuela perdió a su marido hace años","Alarguna es viudo o viuda, la misma palabra para los dos"],["Lo que puso fin al matrimonio de sus padres","Dibortzioa es divorcio. Dibortziatua es divorciado"],["No solo padres e hijos. También tíos y primos","Familia zabala es familia extensa. Une familia y zabala, ancho"]]},
 "garmendia":{"h":"6fac4435","desc":"Familia política, herederos y la casa que les sobrevive","s":[["El hombre que se casó con su hija","Suhia es yerno. Suhi-errainak significa yernos y nueras"],["La mujer que se casó con su hijo","Erraina es nuera. Errain es la raíz"],["La casa misma, que se hereda con su propio nombre","Oinetxea es la casa solariega. Une oin, pie, y etxe, casa"],["Quien seguirá con todo cuando ellos falten","Ondorengoa es descendiente o heredero, de ondoren, después"],["Los lazos que los unen a todos, en una palabra","Ahaidetasuna es parentesco. Ahaide es un pariente"],["El hospital pregunta a quién llamar. A la familia más cercana","Senide hurbilak es familiares cercanos. Une senide, pariente, y hurbilak, cercanos"]]}
@@ -5179,7 +5191,7 @@ function BasqueKitchenScreen(props){
       {instruction:"Raise your glass and drink before you move on",keyword:"edan",hint:"Edan: to drink. Edaria is a drink, edateko ura is drinking water"},
     ]},
     {key:"piperrada_euskalduna",name:"Errezeta",emoji:"🌶️",desc:"Following a recipe, for piperrada",color:"#B91C1C",dark:"#7F1D1D",bg:"#FFF1F2",stages:[
-      {instruction:"Find the written method you are following",keyword:"errezeta",hint:"Errezeta: recipe, from Spanish receta. Errezetari jarraitu is to follow one"},
+      {instruction:"Find the written method you are following",keyword:"errezeta",hint:"Errezeta: recipe, like Spanish receta. Errezetari jarraitu is to follow one"},
       {instruction:"List the ingredients",keyword:"osagai",hint:"Pepper, tomato, onion, oil, egg"},
       {instruction:"Use local produce",keyword:"bertako_produktua",hint:"Peppers and tomatoes from nearby farms"},
       {instruction:"Cook it low and slow, the technique this dish calls for",keyword:"sukalde_teknika",hint:"Sukaldaritza teknika: cooking technique"},
@@ -5233,7 +5245,7 @@ function BasqueKitchenScreen(props){
       {instruction:"Name the animal the meat comes from",keyword:"txerria",hint:"Txerrikia is built from this word"},
     ]},
     {key:"pastela_eta_izozkia",name:"Pastela eta izozkia",emoji:"\u{1F382}",desc:"Cake and ice cream",color:"#BE185D",dark:"#831843",bg:"#FDF2F8",stages:[
-      {instruction:"Cut a slice of cake",keyword:"pastela",hint:"Not a bun, and not a layered tart"},
+      {instruction:"Cut a slice of cake",keyword:"pastela",hint:"The word in euskal pastela, the gâteau basque"},
       {instruction:"Add a spoonful of whipped cream",keyword:"esnegaina",hint:"Esnegaina: cream, esne (milk) + gaina (top)"},
       {instruction:"Add a scoop of ice cream",keyword:"izozkia",hint:"Its name is built on the word for ice"},
       {instruction:"Grate some chocolate over the top",keyword:"txokolatea",hint:"Sweet and dark"},
@@ -5939,6 +5951,111 @@ function BasqueKitchenScreen(props){
     </div>
   );
 }
+// Erlojua, the clock in Ordutegi (Pro). The time now in digits, on a face,
+// and in Basque from euTime, with what each piece means and the rule behind
+// it. The arrows step five minutes to look at other times; Now goes back.
+function ErlojuaScreen(props){
+  var onBack=props.onBack;
+  var _now=useState(function(){return new Date();});var now=_now[0];var setNow=_now[1];
+  var _pin=useState(null);var pin=_pin[0];var setPin=_pin[1];
+  useEffect(function(){
+    if(pin!==null)return undefined;
+    setNow(new Date());
+    var id=setInterval(function(){setNow(new Date());},1000);
+    return function(){clearInterval(id);};
+  },[pin]);
+  var live=pin===null;
+  var nowMins=now.getHours()*60+now.getMinutes();
+  var mins=live?nowMins:pin;
+  var h=Math.floor(mins/60),m=mins%60,s=live?now.getSeconds():0;
+  function step(d){
+    var next=(live?nowMins:pin)+d;
+    haptic("light");setPin(((next%1440)+1440)%1440);
+  }
+  var STEPS=[
+    {d:1,label:"1 min",en:["One minute earlier","One minute later"],es:["Un minuto antes","Un minuto después"]},
+    {d:5,label:"5 min",en:["Five minutes earlier","Five minutes later"],es:["Cinco minutos antes","Cinco minutos después"]},
+    {d:10,label:"10 min",en:["Ten minutes earlier","Ten minutes later"],es:["Diez minutos antes","Diez minutos después"]},
+    {d:60,label:"1 h",en:["One hour earlier","One hour later"],es:["Una hora antes","Una hora después"]}
+  ];
+  function cap(x){return x.charAt(0).toUpperCase()+x.slice(1);}
+  var es=LANG==="es";
+  var t=euTime(h,m);
+  var meaning=euTimeMeaning(h,m,es);
+  var digits=(h<10?"0":"")+h+":"+(m<10?"0":"")+m;
+  var bare=EU_HOUR_BARE[h%12];
+  var note;
+  if(m===0)note=TX("On the hour, say the hour alone. Only one o'clock is singular, ordu bata. Two o'clock keeps ordu, ordu biak, and from three on the number stands alone, as in hirurak.","En punto se dice solo la hora. Solo la una va en singular, ordu bata. Las dos llevan ordu, ordu biak, y desde las tres el número va solo, como en hirurak.");
+  else if(m===15)note=TX("Quarter past is eta laurden, and a quarter. The Basque Language Academy also accepts the plural on laurden, as in "+bare+" eta laurdenak.","Y cuarto es eta laurden, y un cuarto. La Academia de la Lengua Vasca también acepta el plural en laurden, como en "+bare+" eta laurdenak.");
+  else if(m===30)note=TX("For half past the hour has no article and erdi takes the plural, so it is "+t.phrase+".","En las horas y media la hora va sin artículo y erdi lleva el plural, así que se dice "+t.phrase+".");
+  else if(m===45)note=TX("Quarter to is laurden gutxi, literally a quarter less. "+cap(t.phrase)+" is "+meaning+".","Menos cuarto es laurden gutxi, literalmente un cuarto menos. "+cap(t.phrase)+" es "+meaning+".");
+  else if(m<30)note=TX("Minutes past the hour come after eta, which means and. "+cap(t.phrase)+" is "+meaning+".","Los minutos después de la hora van tras eta, que significa y. "+cap(t.phrase)+" es "+meaning+".");
+  else note=TX("After half past, Basque counts down to the next hour with gutxi, less. "+cap(t.phrase)+" is "+meaning+".","Después de la media, el euskera cuenta hacia la hora siguiente con gutxi, menos. "+cap(t.phrase)+" es "+meaning+".");
+  var hourA=((h%12)+m/60)*30,minA=(m+s/60)*6,secA=s*6;
+  function hand(a,len,tail){var r=a*Math.PI/180;return {x1:100-tail*Math.sin(r),y1:100+tail*Math.cos(r),x2:100+len*Math.sin(r),y2:100-len*Math.cos(r)};}
+  var stepBtn={background:"#fff",border:"1.5px solid #0369A1",color:"#0369A1",borderRadius:20,padding:"8px 0",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"};
+  var label={margin:"0 0 8px",fontSize:11,fontWeight:900,color:"#8E8E93",letterSpacing:1.2};
+  return(
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
+      <div data-hdr="1" style={{background:"linear-gradient(160deg,#0C4A6E,#0369A1)",paddingTop:56,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
+        <div style={{display:"flex",alignItems:"center",gap:10}}>
+          <button className="hit44" aria-label={TX("Back","Atrás")} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
+          <div style={{flex:1}}>
+            <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Erlojua</p>
+            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.65)",fontWeight:600}}>{TX("The clock, in Basque","El reloj, en euskera")}</p>
+          </div>
+        </div>
+      </div>
+
+      <div style={{padding:14}}>
+        <div style={{backgroundColor:"#fff",borderRadius:22,padding:"18px 16px 16px",boxShadow:"0 2px 12px rgba(0,0,0,0.08)",textAlign:"center"}}>
+          <p style={Object.assign({},label,{margin:"0 0 6px"})}>{live?TX("NOW","AHORA"):TX("ANOTHER TIME","OTRA HORA")}</p>
+          <svg viewBox="0 0 200 200" width="190" height="190" role="img" aria-label={digits} style={{display:"block",margin:"0 auto"}}>
+            <circle cx="100" cy="100" r="94" fill="#fff" stroke="#0C4A6E" strokeWidth="4"/>
+            {Array.from({length:60}).map(function(_,i){var r=i*6*Math.PI/180,big=i%5===0,r1=big?80:85;
+              return <line key={i} x1={100+r1*Math.sin(r)} y1={100-r1*Math.cos(r)} x2={100+89*Math.sin(r)} y2={100-89*Math.cos(r)} stroke={big?"#3A3A3C":"#C7C7CC"} strokeWidth={big?2.5:1} strokeLinecap="round"/>;})}
+            {[12,1,2,3,4,5,6,7,8,9,10,11].map(function(n,i){var r=i*30*Math.PI/180;
+              return <text key={n} x={100+66*Math.sin(r)} y={100-66*Math.cos(r)} textAnchor="middle" dominantBaseline="central" fontSize="15" fontWeight="800" fill="#1C1C1E" fontFamily="Nunito,system-ui,sans-serif">{n}</text>;})}
+            <line {...hand(hourA,40,8)} stroke="#0C4A6E" strokeWidth="6" strokeLinecap="round"/>
+            <line {...hand(minA,56,10)} stroke="#0369A1" strokeWidth="4" strokeLinecap="round"/>
+            {live&&<line {...hand(secA,78,14)} stroke="#F59E0B" strokeWidth="1.5" strokeLinecap="round"/>}
+            <circle cx="100" cy="100" r="5" fill="#0C4A6E"/>
+          </svg>
+          <p style={{margin:"10px 0 0",fontSize:40,fontWeight:900,color:"#1C1C1E",letterSpacing:-1,fontVariantNumeric:"tabular-nums",lineHeight:1.1}}>{digits}</p>
+          <p style={{margin:"8px 0 0",fontSize:22,fontWeight:900,color:"#0C4A6E",letterSpacing:-0.3,lineHeight:1.25,minHeight:55,display:"flex",alignItems:"center",justifyContent:"center"}}>{cap(t.text)}</p>
+          <p style={{margin:"4px 0 0",fontSize:13,color:"#6B6B70",fontWeight:600}}>{cap(meaning)}</p>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:8,marginTop:16}}>
+            {[-1,1].map(function(sign){return STEPS.map(function(st){return(
+              <button key={sign+"_"+st.d} aria-label={TX(st.en[sign<0?0:1],st.es[sign<0?0:1])} onClick={function(){step(sign*st.d);}} style={stepBtn}>{(sign<0?"−":"+")+st.label}</button>
+            );});})}
+          </div>
+          <button disabled={live} onClick={function(){haptic("light");setPin(null);}} style={Object.assign({},stepBtn,{marginTop:10,padding:"8px 28px",backgroundColor:live?"#fff":"#0369A1",color:live?"#0369A1":"#fff",opacity:live?0.4:1,cursor:live?"default":"pointer"})}>{TX("Now","Ahora")}</button>
+        </div>
+
+        <div style={{backgroundColor:"#fff",borderRadius:22,padding:"16px",boxShadow:"0 2px 12px rgba(0,0,0,0.08)",marginTop:12}}>
+          <p style={label}>{TX("WORD BY WORD","PALABRA POR PALABRA")}</p>
+          <div style={{display:"flex",flexWrap:"wrap",gap:8}}>
+            {t.parts.map(function(p,i){return(
+              <div key={i} style={{backgroundColor:"#EFF6FF",borderRadius:12,padding:"7px 11px"}}>
+                <p style={{margin:0,fontSize:15,fontWeight:900,color:"#0369A1"}}>{p.w}</p>
+                <p style={{margin:"1px 0 0",fontSize:11,fontWeight:600,color:"#6B6B70"}}>{euTimeGloss(p,m===0,es)}</p>
+              </div>
+            );})}
+          </div>
+          <p style={{margin:"14px 0 0",fontSize:13,color:"#3A3A3C",fontWeight:600,lineHeight:1.45}}>{note}</p>
+          {t.alt&&(
+            <div style={{marginTop:14}}>
+              <p style={label}>{TX("ALSO SAID","TAMBIÉN SE DICE")}</p>
+              <p style={{margin:0,fontSize:15,fontWeight:800,color:"#0C4A6E"}}>{cap(t.alt)}</p>
+            </div>
+          )}
+          <p style={{margin:"14px 0 0",fontSize:12,color:"#8E8E93",fontWeight:500,lineHeight:1.45}}>{TX("Basque speech uses the 12-hour clock, with a word in front for the part of the day. Written times use 24 hours, like the digits above.","Al hablar, el euskera usa el reloj de 12 horas, con una palabra delante para la parte del día. Por escrito se usan las 24 horas, como en los números de arriba.")}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function OrduegiScreen(props){
   var VOCABULARY=_VOCAB;
   var onBack=props.onBack,isPro=props.isPro,onUpgrade=props.onUpgrade;
@@ -6068,11 +6185,11 @@ function OrduegiScreen(props){
       {instruction:"One twelfth of it, named for a full moon cycle",keyword:"hilabetea",hint:"Hilabetea: month. Hil (moon or month) + bete (full), literally a full moon cycle"},
       {instruction:"The one that opens the year",keyword:"urtarrila",hint:"Urtarrila: January. Usually read as urte (year) + hil (month), the month that starts the year"},
       {instruction:"The wolf month",keyword:"otsaila",hint:"Otsaila: February. Usually explained as otso (wolf) + hil (month), the wolf month"},
-      {instruction:"The third month of the year",keyword:"martxoa",hint:"Martxoa: March. From Latin Martius"},
+      {instruction:"The third month of the year",keyword:"martxoa",hint:"Martxoa: March, like Spanish marzo"},
     ]},
     {key:"udako_hilabeteak",name:"Udako Hilabeteak",emoji:"☀️",desc:"Spring into the height of summer",color:"#CA8A04",dark:"#854D0E",bg:"#FEFCE8",stages:[
-      {instruction:"The month Aberri Eguna usually falls in",keyword:"apirila",hint:"Apirila: April. From Latin Aprilis. Aberri Eguna, Basque Homeland Day, is held on Easter Sunday, which usually falls in April"},
-      {instruction:"The fifth month of the year",keyword:"maiatza",hint:"Maiatza: May. From Latin Maius"},
+      {instruction:"The month Aberri Eguna usually falls in",keyword:"apirila",hint:"Apirila: April, like Spanish abril. Aberri Eguna, Basque Homeland Day, is held on Easter Sunday, which usually falls in April"},
+      {instruction:"The fifth month of the year",keyword:"maiatza",hint:"Maiatza: May. From Latin Maias"},
       {instruction:"The sunny one, with eki in its root",keyword:"ekaina",hint:"Ekaina: June. Eki, sun, is in the root"},
       {instruction:"The harvest month, with uzta in its name",keyword:"uztaila",hint:"Uztaila: July. Uzta, harvest, is in the root"},
       {instruction:"The month of Aste Nagusia in both Bilbo and Donostia",keyword:"abuztua",hint:"Abuztua: August. From Latin Augustus. Bilbo and Donostia each hold their Aste Nagusia, Great Week, in August"},
@@ -6093,14 +6210,14 @@ function OrduegiScreen(props){
     ]},
     {key:"ordua",name:"Ordua",emoji:"⏱️",desc:"Reading the clock",color:"#4338CA",dark:"#312E81",bg:"#EEF2FF",stages:[
       {instruction:"Sixty of these make an hour",keyword:"minutua",hint:"Minutua: minute. Bost minutu is five minutes, ordubete is one hour"},
-      {instruction:"Sixty of these make one of those",keyword:"segundoa",hint:"Segundoa: second, the unit of time. From Spanish segundo. Segundo bat is one second"},
+      {instruction:"Sixty of these make one of those",keyword:"segundoa",hint:"Segundoa: second, the unit of time. The same word as in Spanish. Segundo bat is one second"},
       {instruction:"The hour at which the clock strikes once",keyword:"ordu_batean",hint:"Ordu batean: at one o'clock. Ordu bietan is at two"},
       {instruction:"Thirty minutes past the hour, which Basque puts in the plural",keyword:"eta_erdia",hint:"Eta erdiak: half past. Ordu bat eta erdiak is half past one, with the plural on erdi only"},
       {instruction:"A span thirty minutes long, which is not the same phrase",keyword:"ordu_erdia",hint:"Ordu erdia: half an hour. Half past is eta erdiak, a different phrase"},
     ]},
     {key:"beti_eta_sekula",name:"Beti eta Sekula",emoji:"🔁",desc:"How often something happens",color:"#7C3AED",dark:"#4C1D95",bg:"#F5F3FF",stages:[
       {instruction:"Every time, without exception",keyword:"beti",hint:"Beti: always. Beti bezala is as always, betiko is eternal"},
-      {instruction:"Not once, said with force",keyword:"sekula",hint:"Sekula: never, emphatic. From Latin saecula, ages. Stronger than inoiz ez"},
+      {instruction:"Not once, said with force",keyword:"sekula",hint:"Sekula: never, emphatic. Stronger than inoiz ez"},
       {instruction:"At any point at all, the word a question reaches for",keyword:"inoiz",hint:"Inoiz: ever in a question, and never when paired with ez. Inoiz joan zara? is have you ever gone?"},
       {instruction:"Now and then, but not often",keyword:"noizbehinka",hint:"Noizbehinka: occasionally. Noiz (when) + behin (once) + -ka"},
       {instruction:"Not now, but at some point after",keyword:"gero",hint:"Gero: later or then. Gero arte! is see you later"},
@@ -6116,6 +6233,7 @@ function OrduegiScreen(props){
   gameEs("ordutegi",SCENARIOS,"stages");
 
   var _scenario=useState(null);var scenario=_scenario[0];var setScenario=_scenario[1];
+  var _clockOpen=useState(false);var clockOpen=_clockOpen[0];var setClockOpen=_clockOpen[1];
   var _scenIdx=useState(0);var scenIdx=_scenIdx[0];var setScenIdx=_scenIdx[1];
   var _stage=useState(0);var stage=_stage[0];var setStage=_stage[1];
   var _opts=useState([]);var opts=_opts[0];var setOpts=_opts[1];
@@ -6454,6 +6572,13 @@ function OrduegiScreen(props){
   var timerColor=timerSecs<=2?"#EF4444":timerSecs<=4?"#F97316":COLOR;
 
 
+  // Erlojua is Pro. A free player sees the PRO badge and the paywall.
+  function openClock(){
+    if(!isPro){onUpgrade();return;}
+    setClockOpen(true);try{window.scrollTo(0,0);}catch(e){}
+  }
+  if(clockOpen&&!scenario)return <ErlojuaScreen onBack={function(){setClockOpen(false);try{window.scrollTo(0,0);}catch(e){}}}/>;
+
   // ── Menu screen ──
   if(!scenario){return(
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
@@ -6483,6 +6608,20 @@ function OrduegiScreen(props){
       </div>
 
       <div style={{padding:"14px"}}>
+        <button onClick={openClock}
+          style={{width:"100%",marginBottom:10,borderRadius:20,border:"none",cursor:"pointer",fontFamily:"inherit",textAlign:"left",padding:0,overflow:"hidden",boxShadow:"0 2px 12px rgba(0,0,0,0.08)",display:"block"}}>
+          <div style={{background:"linear-gradient(135deg,#0C4A6E,#0369A1)",padding:"15px 16px",position:"relative",overflow:"hidden"}}>
+            <div style={{position:"absolute",inset:0,opacity:0.04,backgroundImage:"radial-gradient(circle,#fff 1px,transparent 1px)",backgroundSize:"16px 16px"}}/>
+            <div style={{display:"flex",alignItems:"center",gap:12,position:"relative"}}>
+              <div style={{width:50,height:50,borderRadius:14,backgroundColor:"rgba(255,255,255,0.2)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:26,flexShrink:0}}>🕰️</div>
+              <div style={{flex:1}}>
+                <p style={{margin:0,fontSize:15,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>Erlojua</p>
+                <p style={{margin:"1px 0 0",fontSize:11,color:"rgba(255,255,255,0.7)",fontWeight:500,fontStyle:"italic"}}>{TX("The time right now in Basque, word by word","La hora de ahora en euskera, palabra por palabra")}</p>
+              </div>
+              {!isPro?<span style={{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"3px 9px",borderRadius:20,letterSpacing:0.4,flexShrink:0}}>PRO</span>:<span style={{fontSize:15,color:"#fff",fontWeight:700}}>{"›"}</span>}
+            </div>
+          </div>
+        </button>
         {SCENARIOS.map(function(s,i){
           var isDone=completed.indexOf(s.key)!==-1;
           var opensTime=isTimeScenario(s)&&(i===0||!isTimeScenario(SCENARIOS[i-1]));
@@ -6691,6 +6830,79 @@ function euNumber(n){
   if(n<100)return euUnder100(n);
   var h=Math.floor(n/100),r=n%100;
   return r?EU_HUNDREDS[h]+" eta "+euUnder100(r):EU_HUNDREDS[h];
+}
+// Telling the time, from Euskaltzaindia's Araua 35 (Orduak nola esan, 1995)
+// and Araua 203 section 14.3 (2025). Speech uses the 12-hour clock with a
+// period word in front, even when the digits are 24-hour (A203 14.3.2).
+// One o'clock is singular and two keeps ordu; from three on the number
+// stands alone (A203 14.3.2, footnote 41).
+var EU_HOUR_ABS=["hamabiak","ordu bata","ordu biak","hirurak","laurak","bostak","seiak","zazpiak","zortziak","bederatziak","hamarrak","hamaikak"];
+// Half past puts the plural on erdi only, so the hour has no article:
+// ordu bat eta erdiak, hiru eta erdiak (A35 decision 2, A203 14.3.2.4).
+var EU_HOUR_BARE=["hamabi","ordu bat","ordu bi","hiru","lau","bost","sei","zazpi","zortzi","bederatzi","hamar","hamaika"];
+// Period of the hour named, from the A203 tables. A203 allows arratsaldeko or
+// gaueko at 20 and gaueko or gauerdiko at 0; the first listed is used.
+function euTimePeriod(h24){
+  if(h24>=1&&h24<=11)return "goizeko";
+  if(h24===12||h24===13)return "eguerdiko";
+  if(h24>=14&&h24<=20)return "arratsaldeko";
+  return "gaueko";
+}
+// euTime(h24, m) -> {period, phrase, text, alt}. Minutes 1-30 count up from
+// the hour with eta; 31-59 count down to the next hour with gutxi, and the
+// period follows the hour named (A203: 00:45 is goizeko ordu bata laurden
+// gutxi). Quarter past is "eta laurden", the form A203 calls most widespread.
+// alt is the other ordinary reading A203 gives: plain minutes after the hour
+// (hirurak eta berrogei for 03:40), or null on the hour.
+// parts lists the pieces in order, each {w: the Basque, k: its kind, n: the
+// number it stands for}, so the clock can say what every piece means.
+function euTime(h24,m){
+  var h=((h24%24)+24)%24,h12=h%12||12;
+  var named=h,alt=null,p;
+  if(m===0){p=[[EU_HOUR_ABS[h%12],"hour",h12]];}
+  else if(m===15){p=[[EU_HOUR_ABS[h%12],"hour",h12],["eta","and"],["laurden","quarter"]];}
+  else if(m===30){p=[[EU_HOUR_BARE[h%12],"hourBare",h12],["eta","and"],["erdiak","half"]];}
+  else if(m<30){p=[[EU_HOUR_ABS[h%12],"hour",h12],["eta","and"],[euNumber(m),"min",m]];}
+  else{named=(h+1)%24;p=[[EU_HOUR_ABS[named%12],"hour",named%12||12],m===45?["laurden","quarter"]:[euNumber(60-m),"min",60-m],["gutxi","less"]];}
+  if(m===15||m===30||m>30)alt=euTimePeriod(h)+" "+EU_HOUR_ABS[h%12]+" eta "+euNumber(m);
+  var period=euTimePeriod(named);
+  p.unshift([period,"period"]);
+  var phrase=p.slice(1).map(function(x){return x[0];}).join(" ");
+  return {period:period,phrase:phrase,text:period+" "+phrase,alt:alt,named:named%12||12,
+    parts:p.map(function(x){return {w:x[0],k:x[1],n:x[2]};})};
+}
+// What each piece means, in English or Spanish. The period words follow the
+// goizean, arratsaldean, and gaua cards (goizeko is of the morning).
+var EN_NUM=["","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty","twenty-one","twenty-two","twenty-three","twenty-four","twenty-five","twenty-six","twenty-seven","twenty-eight","twenty-nine"];
+var ES_NUM=["","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte","veintiuno","veintidós","veintitrés","veinticuatro","veinticinco","veintiséis","veintisiete","veintiocho","veintinueve"];
+var TIME_PERIOD_GLOSS={goizeko:["of the morning","de la mañana"],eguerdiko:["of midday","del mediodía"],arratsaldeko:["of the afternoon","de la tarde"],gaueko:["of the night","de la noche"]};
+function esHour(n){return n===1?"la una":"las "+ES_NUM[n];}
+function euTimeGloss(part,onHour,es){
+  var i=es?1:0;
+  if(part.k==="period")return TIME_PERIOD_GLOSS[part.w][i];
+  if(part.k==="hour")return es?esHour(part.n):EN_NUM[part.n]+(onHour?" o'clock":"");
+  if(part.k==="hourBare")return es?(part.n===1?"una":ES_NUM[part.n]):EN_NUM[part.n];
+  if(part.k==="min")return es?ES_NUM[part.n]:EN_NUM[part.n];
+  return {and:["and","y"],quarter:["a quarter","cuarto"],half:["half","media"],less:["less","menos"]}[part.k][i];
+}
+// The time as an English or Spanish speaker would say it, without the part
+// of the day: half past five, las seis menos veinte.
+function euTimeMeaning(h24,m,es){
+  var h12=(((h24%24)+24)%24)%12||12,n12=h12%12+1,k=60-m;
+  if(es){
+    if(m===0)return esHour(h12);
+    if(m===15)return esHour(h12)+" y cuarto";
+    if(m===30)return esHour(h12)+" y media";
+    if(m<30)return esHour(h12)+" y "+(m===1?"un minuto":ES_NUM[m]);
+    if(m===45)return esHour(n12)+" menos cuarto";
+    return esHour(n12)+" menos "+(k===1?"un minuto":ES_NUM[k]);
+  }
+  if(m===0)return EN_NUM[h12]+" o'clock";
+  if(m===15)return "quarter past "+EN_NUM[h12];
+  if(m===30)return "half past "+EN_NUM[h12];
+  if(m<30)return (m%5===0?EN_NUM[m]:m===1?"one minute":EN_NUM[m]+" minutes")+" past "+EN_NUM[h12];
+  if(m===45)return "quarter to "+EN_NUM[n12];
+  return (k%5===0?EN_NUM[k]:k===1?"one minute":EN_NUM[k]+" minutes")+" to "+EN_NUM[n12];
 }
 var KALK_OP_WORD={"+":"gehi","−":"ken","×":"bider","÷":"zati"};
 // Each level is a range of answers. No number in a sum is above the level's
@@ -7734,7 +7946,7 @@ function ArbolaScreen(props){
   var FAMILIES=[
     {key:"etxeberria",name:"Etxeberria",emoji:"🏡",desc:"A traditional Basque farmhouse family",color:"#0D9488",dark:"#134E4A",bg:"#F0FDFA",members:[
       {instruction:"She has been cooking since dawn, the mother of the house",keyword:"ama",hint:"Ama: mother. It turns up in Amalur, Mother Earth"},
-      {instruction:"The father comes home just before dinner",keyword:"aita",hint:"Aita: father. Aita Gurea is the Lord's Prayer in Basque"},
+      {instruction:"The father comes home just before dinner",keyword:"aita",hint:"Aita: father. The Lord's Prayer is the aitagurea"},
       {instruction:"The baby of the house is asleep upstairs",keyword:"haurra",hint:"Haurra: child or baby. Haur is the root"},
       {instruction:"The grandmother is already sitting at the table",keyword:"amona",hint:"Amona: grandmother, from ama (mother) + ona (good)"},
       {instruction:"The grandfather has been out in the fields all day",keyword:"aitona",hint:"Aitona: grandfather, from aita (father) + ona (good)"},
@@ -7774,17 +7986,17 @@ function ArbolaScreen(props){
       {instruction:"Everyone born around the same time, one layer of the family",keyword:"belaunaldia",hint:"Belaunaldia: generation, from belaun, which is both knee and generation"},
       {instruction:"The years before you grew up",keyword:"haurtzaroa",hint:"Haurtzaroa: childhood, from haur (child)"},
       {instruction:"What gets passed down when someone dies",keyword:"heredentzia",hint:"Herentzia: inheritance. The native legal word is jaraunspena"},
-      {instruction:"All of it drawn out on one page, in the shape of a tree",keyword:"arbola",hint:"Arbola: tree, a Romance loan beside the native zuhaitza. A family tree is usually zuhaitz genealogikoa"},
+      {instruction:"All of it drawn out on one page, in the shape of a tree",keyword:"arbola",hint:"Arbola: tree, like Spanish árbol, and zuhaitza is another word for it. A family tree is usually zuhaitz genealogikoa"},
     ]},
     // Four families added in 1.8, one per level, built from the 23 family
     // words that no portrait asked for. Hints restate the word cards.
     {key:"arrieta",name:"Arrieta",emoji:"📸",desc:"A family photo, and who is in it",color:"#0891B2",dark:"#155E75",bg:"#ECFEFF",members:[
-      {instruction:"Everyone in the photo together, the whole family",keyword:"familia",hint:"Familia: family. The word comes from Latin. Sendia is another Basque word for it"},
+      {instruction:"Everyone in the photo together, the whole family",keyword:"familia",hint:"Familia: family, the same word as in Spanish. Sendia is another Basque word for it"},
       {instruction:"A woman pointing at her brother in the photo",keyword:"neba",hint:"Neba: brother, as a woman says it. A man says anaia"},
       {instruction:"The boy at the front, grinning",keyword:"mutila",hint:"Mutila: boy. Mutilzaharra, literally old boy, means a bachelor"},
       {instruction:"The girl standing next to him",keyword:"neska",hint:"Neska: girl. Neska-mutilak means boys and girls"},
       {instruction:"Not the baby, the everyday word for a kid",keyword:"umea",hint:"Umea: kid, the everyday word. Haurra is the more neutral one"},
-      {instruction:"Someone nobody in the family knows took the picture, just a person",keyword:"pertsona",hint:"Pertsona: person, a loanword from Latin persona"},
+      {instruction:"Someone nobody in the family knows took the picture, just a person",keyword:"pertsona",hint:"Pertsona: person, like Spanish persona"},
     ]},
     {key:"uriarte",name:"Uriarte",emoji:"🏘️",desc:"The street they live on, and the people on it",color:"#CA8A04",dark:"#854D0E",bg:"#FEFCE8",members:[
       {instruction:"The woman next door, who has known the family for years",keyword:"bizilaguna",hint:"Bizilaguna: neighbor, from bizi (to live) + laguna (friend)"},
@@ -8421,10 +8633,10 @@ var LESSONS=[
     titleEu:"Lehen hitzak",
     emoji:"\uD83D\uDC4B",
     blurb:"Hello, goodbye, yes, no, and the polite words.",
-    intro:"These nine words carry a first exchange. They are hello, goodbye, yes, no, thank you, please, sorry, good morning, and good evening. Kaixo works with anyone, a friend or a shopkeeper. Egun on is a little less casual, and people use it until around noon.",
-    grammar:{title:"The little word \"on\"",body:"\"On\" means good, and it comes second. Egun is day, so egun on is good day, which is how you say good morning. Gau is night, so gau on is good evening. After dark the usual greeting is gabon."},
+    intro:"With these words you can greet someone, answer a question, be polite, and say goodbye. The everyday hello is kaixo, pronounced KAI-shoh. It is informal, but you will hear it with friends and in shops alike. Agur is goodbye, and people also say agur in passing. Egun on, good morning, is a little less casual, and people use it until around noon.",
+    grammar:{title:"The little word \"on\"",body:"On means good, and it comes second. Egun is day, so egun on is good day, which is how you say good morning. Gau is night, so gau on is good evening. Gau on is heard mostly in the north of the Basque Country. In the south the usual greeting after dark is gabon."},
     wordIds:["kaixo","agur","bai","ez","eskerrik_asko","mesedez","barkatu","egun_on","gau_on"],
-    tip:[["note","\"On\" means good, and it comes second."],["build",[["egun","day"],["on","good"]],"egun on","good morning"],["build",[["gau","night"],["on","good"]],"gau on","good evening"],["note","After dark the usual greeting is gabon."]],
+    tip:[["note","On means good, and it comes second."],["build",[["egun","day"],["on","good"]],"egun on","good morning"],["build",[["gau","night"],["on","good"]],"gau on","good evening"],["note","Gau on is heard mostly in the north of the Basque Country. In the south the usual greeting after dark is gabon."]],
   },
   {
     id:"l02_pronouns",
@@ -8493,10 +8705,10 @@ var LESSONS=[
     titleEu:"Gero arte",
     emoji:"🌇",
     blurb:"Goodbyes that name the next time, the rest of the day's greetings, and two casual hellos.",
-    intro:"You have egun on for the morning and gau on for the evening. Here are arratsalde on for the afternoon and gabon, the everyday way to say gau on. With them come ongi etorri, welcome, two goodbyes that say when you will meet again, a greeting for someone you have not seen in a long time, and two casual hellos, aupa and iepa.",
-    grammar:{title:"Until later, until tomorrow",body:"Gero arte and bihar arte are a time word plus arte, until, so they mean until later and until tomorrow. Through the day the greetings run egun on, arratsalde on, and gau on. Gabon is gau on run together into one word. Ongi etorri, welcome, is ongi, well, plus etorri, to come. Aspaldiko is for someone you have not seen in ages, almost always as Kaixo, aspaldiko! Aupa and iepa are casual hellos, and aupa is also a cheer."},
+    intro:"You have egun on for the morning and gau on for the evening. Here are arratsalde on for the afternoon and gabon, which is what people say after dark in the south of the Basque Country. With them come ongi etorri, welcome, two goodbyes that say when you will meet again, a greeting for someone you have not seen in a long time, and two casual hellos, aupa and iepa.",
+    grammar:{title:"Until later, until tomorrow",body:"Gero arte and bihar arte are a time word plus arte, until, so they mean until later and until tomorrow. Through the day the greetings run egun on, arratsalde on, and gau on, or gabon in the south. Gabon joins gau and on into one word. The b comes from gab-, the form gau takes in much of the southwest. Ongi etorri, welcome, is ongi, well, plus etorri, to come. Aspaldiko is for someone you have not seen in ages, almost always as Kaixo, aspaldiko! Aupa and iepa are casual hellos, and aupa is also a cheer."},
     wordIds:["aspaldiko","aupa","iepa","gero_arte","bihar_arte","arratsalde_on","gabon","ongi_etorri"],
-    tip:[["build",[["gero","later"],["arte","until"]],"gero arte","see you later"],["build",[["bihar","tomorrow"],["arte","until"]],"bihar arte","see you tomorrow"],["note","Through the day the greetings run egun on, arratsalde on, and gau on."],["build",[["gau","night"],["on","good"]],"gabon","good evening, good night"],["note","Gabon is gau on run together into one word."],["build",[["ongi","well"],["etorri","to come"]],"ongi etorri","welcome"],["say","Kaixo, aspaldiko!","Hello, long time no see!","Aspaldiko is for someone you have not seen in ages."],["say","Aupa, zer moduz?","Hi, how are you?","Aupa is a casual hello between friends. It is also a cheer, as in Aupa neskak!, \"Come on, girls!\""],["say","Iepa, Maite!","Hey, Maite!","Iepa is another casual hi."]],
+    tip:[["build",[["gero","later"],["arte","until"]],"gero arte","see you later"],["build",[["bihar","tomorrow"],["arte","until"]],"bihar arte","see you tomorrow"],["note","Through the day the greetings run egun on, arratsalde on, and gau on, or gabon in the south."],["build",[["gau","night"],["on","good"]],"gabon","good evening, good night"],["note","Gabon joins gau and on into one word. The b comes from gab-, the form gau takes in much of the southwest."],["build",[["ongi","well"],["etorri","to come"]],"ongi etorri","welcome"],["say","Kaixo, aspaldiko!","Hello, long time no see!","Aspaldiko is for someone you have not seen in ages."],["say","Aupa, zer moduz?","Hi, how are you?","Aupa is a casual hello between friends. It is also a cheer, as in Aupa neskak!, \"Come on, girls!\""],["say","Iepa, Maite!","Hey, Maite!","Iepa is another casual hi."]],
   },
   {
     id:"l2_numbers",
@@ -8542,9 +8754,9 @@ var LESSONS=[
     emoji:"🏷️",
     blurb:"My, your, our, and the word for a name.",
     intro:"These are the words for whose something is. Nire is my, zure is your, gure is our, and bere is his or her. With them comes izena, name, so you can say who you are.",
-    grammar:{title:"They go in front",body:"Nire, zure, gure, and bere go before the noun and do not change for the plural, so nire ama is my mother, and nire lagunak is my friends. Add the -a and nire becomes nirea, mine. Bere is his, her, or its, because Basque does not mark he or she. In standard Basque bere means his or her own, pointing back to whoever the sentence is about. For someone else's, the standard word is haren, though in Gipuzkoa and Bizkaia many people say bere for both. Nire izena Ane da is my name is Ane. Aita Gurea, the Our Father, has gure in it."},
+    grammar:{title:"They go in front",body:"Nire, zure, gure, and bere go before the noun and do not change for the plural, so nire ama is my mother, and nire lagunak is my friends. Add the -a and nire becomes nirea, mine. Bere is his, her, or its, because Basque does not mark he or she. In standard Basque bere means his or her own, pointing back to whoever the sentence is about. For someone else's, the standard word is haren, though in Gipuzkoa and Bizkaia many people say bere for both. Nire izena Ane da is my name is Ane. The Lord's Prayer opens with Gure Aita, Our Father."},
     wordIds:["nire","zure","gure","bere","izena"],
-    tip:[["note","Nire, zure, gure, and bere go before the noun and do not change for the plural."],["pair",["nire ama","my mother"],["nire lagunak","my friends"]],["note","Add the -a and nire becomes nirea, mine."],["note","Bere is his, her, or its, because Basque does not mark he or she."],["note","In standard Basque bere means his or her own, pointing back to whoever the sentence is about. For someone else's, the standard word is haren, though in Gipuzkoa and Bizkaia many people say bere for both."],["say","Nire izena Ane da.","My name is Ane."],["note","Aita Gurea, the Our Father, has gure in it."]],
+    tip:[["note","Nire, zure, gure, and bere go before the noun and do not change for the plural."],["pair",["nire ama","my mother"],["nire lagunak","my friends"]],["note","Add the -a and nire becomes nirea, mine."],["note","Bere is his, her, or its, because Basque does not mark he or she."],["note","In standard Basque bere means his or her own, pointing back to whoever the sentence is about. For someone else's, the standard word is haren, though in Gipuzkoa and Bizkaia many people say bere for both."],["say","Nire izena Ane da.","My name is Ane."],["note","The Lord's Prayer opens with Gure Aita, Our Father."]],
   },
   {
     id:"l4_colors",
@@ -8685,10 +8897,10 @@ var LESSONS=[
     titleEu:"Irakurri eta idatzi",
     emoji:"\uD83D\uDCDA",
     blurb:"Four everyday verbs, the people who do them, and one very useful noun.",
-    intro:"Four everyday verbs, to read, to write, to listen, and to look. Three of them also give you the person who does it. The noun here is hitza, word, which sits inside two common phrases.",
-    grammar:{title:"-le, the one who does it",body:"Add -le to a verb and you get the person who does it. Each verb drops its ending first, giving irakur-, entzu-, and idaz-, where the tz of idatzi becomes z. Irakurri gives irakurlea, a reader. Entzun gives entzulea, a listener. Idatzi gives idazlea, a writer. Hitza is a word. Hitza eman, to give your word, is to promise. Hitz egin, literally to make word, means to speak."},
+    intro:"Four everyday verbs, to read, to write, to listen, and to look. Three of them also give you the person who does it. The noun here is hitza, word, which also shows up in two common verbs.",
+    grammar:{title:"-le, the one who does it",body:"Add -le to a verb and you get the person who does it. Each verb drops its ending first, giving irakur-, entzu-, and idaz-, where the tz of idatzi becomes z. Irakurri gives irakurlea, a reader. Entzun gives entzulea, a listener. Idatzi gives idazlea, a writer. Hitza is a word. Hitzeman, written as one word, is to promise. Hitz egin, literally to make word, means to speak."},
     wordIds:["irakurri","idatzi","entzun","begiratu","hitza","irakurlea","idazlea","entzulea"],
-    tip:[["note","Add -le to a verb and you get the person who does it."],["build",[["irakurri","to read"],["-le",""]],"irakurlea","a reader"],["build",[["entzun","to listen"],["-le",""]],"entzulea","a listener"],["build",[["idatzi","to write"],["-le",""]],"idazlea","a writer"],["note","Each verb drops its ending first, giving irakur-, entzu-, and idaz-, where the tz of idatzi becomes z."],["say","hitza eman","to promise","Literally to give your word."],["say","hitz egin","to speak","Literally to make word."]],
+    tip:[["note","Add -le to a verb and you get the person who does it."],["build",[["irakurri","to read"],["-le",""]],"irakurlea","a reader"],["build",[["entzun","to listen"],["-le",""]],"entzulea","a listener"],["build",[["idatzi","to write"],["-le",""]],"idazlea","a writer"],["note","Each verb drops its ending first, giving irakur-, entzu-, and idaz-, where the tz of idatzi becomes z."],["say","hitzeman","to promise","Written as one word. Apart, hitza eman is to give someone the floor."],["say","hitz egin","to speak","Literally to make word."]],
   },
   {
     id:"l8_body",
@@ -8709,7 +8921,7 @@ var LESSONS=[
     titleEu:"Natura",
     emoji:"\uD83C\uDFD4\uFE0F",
     blurb:"Mountains, sea, sun, and rain.",
-    intro:"Mountain, sea, and river. Sun, rain, snow, and wind. A tree, a flower, and a bird. The Basque coast is one of the rainiest parts of Spain. Its fine drizzle is zirimiri, a word Spanish borrowed as sirimiri or chirimiri.",
+    intro:"Mountain, sea, and river. Sun, rain, snow, and wind. A tree, a flower, and a bird. The Basque coast is one of the rainiest parts of Spain. Its fine drizzle is zirimiri, a word Spanish borrowed as sirimiri.",
     grammar:{title:"Talking about weather",body:"Basque says the weather makes rain. Euria egiten du is it is raining, literally it makes rain. Snow works the same way, so elurra egiten du is it is snowing, and so does drizzle, in zirimiria egiten du. Mendia, mountain, is inside many surnames and place names. Mendizabal is broad mountain."},
     wordIds:["mendia","itsasoa","ibaia","eguzkia","euria","zirimiria","elurra","haizea","zuhaitza","lorea","txoria"],
     tip:[["note","Basque says the weather makes rain."],["say","Euria egiten du.","It is raining.","Literally it makes rain."],["say","Elurra egiten du.","It is snowing.","Snow works the same way."],["say","Zirimiria egiten du.","It is drizzling.","So does drizzle."],["note","Mendia, mountain, is inside many surnames and place names. Mendizabal is broad mountain."]],
@@ -8745,7 +8957,7 @@ var LESSONS=[
     titleEu:"Urteko hilabeteak",
     emoji:"\uD83D\uDCC5",
     blurb:"January through December.",
-    intro:"The twelve months. Five names come from Latin, martxoa, apirila, maiatza, abuztua, and abendua. The rest are Basque, and several name the season's work or weather, like uztaila, July, from uzta, the harvest.",
+    intro:"The twelve months. Some names come from Latin, like maiatza, abuztua, and abendua. Others are Basque, and several name the season's work or weather, like uztaila, July, from uzta, the harvest.",
     grammar:{title:"Hil, and saying in a month",body:"Hil means month, and it closes four of the names, urtarrila, otsaila, uztaila, and iraila. Otsaila is otso, wolf, plus hil. Uztaila is uzta, harvest, plus hil. Iraila is ira, fern, plus hil. In each name hil loses its h, and otso becomes otsa-. Urtarrila likely comes from urte berri, new year, plus the same month ending, worn down over time. These are the usual explanations. To say in a month, the name ends in -an or -ean, so martxoan is in March, and urtarrilean is in January."},
     wordIds:["urtarrila","otsaila","martxoa","apirila","maiatza","ekaina","uztaila","abuztua","iraila","urria","azaroa","abendua"],
     tip:[["note","Hil means month, and it closes four of the names, urtarrila, otsaila, uztaila, and iraila."],["build",[["otso","wolf"],["hil","month"]],"otsaila","February"],["build",[["uzta","harvest"],["hil","month"]],"uztaila","July"],["build",[["ira","fern"],["hil","month"]],"iraila","September"],["note","In each name hil loses its h, and otso becomes otsa-."],["note","Urtarrila likely comes from urte berri, new year, plus the same month ending, worn down over time."],["note","These are the usual explanations."],["note","To say in a month, the name ends in -an or -ean."],["pair",["martxoan","in March"],["urtarrilean","in January"]]],
@@ -8843,9 +9055,9 @@ var LESSONS=[
     emoji:"🛒",
     blurb:"Five places in town, and the traffic light.",
     intro:"These are the errands of a town, the market, the bakery, the butcher shop, the gas station, and the bar. The sixth word is the traffic light.",
-    grammar:{title:"The -tegi ending marks the place for something",body:"Okindegia, harategia, and gasolindegia all carry -tegi, the place for something, as in liburutegia. After n it is written -degi. Okindegia is okin, baker, plus -tegi. Harategia is haragi, meat, plus -tegi, and the gi of haragi drops before it. A taberna is a bar, and in the Basque Country it is also where you eat pintxos."},
+    grammar:{title:"The -tegi ending marks the place for something",body:"Okindegia, harategia, and gasolindegia all carry -tegi, the place for something, as in liburutegia. After n it is written -degi. Okindegia is okin, baker, plus -tegi. Harategia is haragi, meat, plus -tegi. It is built on harat-, a form haragi often takes in compounds. A taberna is a bar, and in the Basque Country it is also where you eat pintxos."},
     wordIds:["merkatua","taberna","okindegia","harategia","semaforoa","gasolindegia"],
-    tip:[["note","Okindegia, harategia, and gasolindegia all carry -tegi, the place for something, as in liburutegia. After n it is written -degi."],["build",[["okin","baker"],["-tegi",""]],"okindegia","bakery"],["build",[["haragi","meat"],["-tegi",""]],"harategia","butcher shop"],["note","The gi of haragi drops before -tegi."],["note","A taberna is a bar, and in the Basque Country it is also where you eat pintxos."]],
+    tip:[["note","Okindegia, harategia, and gasolindegia all carry -tegi, the place for something, as in liburutegia. After n it is written -degi."],["build",[["okin","baker"],["-tegi",""]],"okindegia","bakery"],["build",[["haragi","meat"],["-tegi",""]],"harategia","butcher shop"],["note","Harategia is built on harat-, a form haragi often takes in compounds."],["note","A taberna is a bar, and in the Basque Country it is also where you eat pintxos."]],
   },
   {
     id:"l20_home",
@@ -8877,11 +9089,11 @@ var LESSONS=[
     title:"At the Market",
     titleEu:"Azokan",
     emoji:"\uD83E\uDD55",
-    blurb:"Fruit and vegetables, and where their names came from.",
+    blurb:"Fruit and vegetables, and names that look familiar.",
     intro:"What goes in the basket at the market. Tomato, potato, onion, carrot, lettuce, garlic, apple, and banana.",
-    grammar:{title:"Where the names came from",body:"Several of these names came from Spanish, tomatea from tomate, letxuga from lechuga, and azenarioa from an older form of zanahoria. Patata is the same word as in Spanish. Tipula goes back to Latin cepulla, little onion, so Spanish cebolla is its cousin, not its source. Sagarra, apple, is the sagar you met inside sagardoa."},
+    grammar:{title:"Names that look familiar",body:"Several of these names look like the Spanish ones, such as tomatea and tomate, letxuga and lechuga, and azenarioa and zanahoria. Patata is the same word as in Spanish. Sagarra, apple, is the sagar you met inside sagardoa."},
     wordIds:["tomatea","patata","tipula","azenarioa","letxuga","baratxuria","sagarra","banana"],
-    tip:[["note","Several of these names came from Spanish."],["forms",[["tomatea","from tomate"],["letxuga","from lechuga"],["azenarioa","from an older form of zanahoria"]]],["note","Patata is the same word as in Spanish."],["note","Tipula goes back to Latin cepulla, little onion, so Spanish cebolla is its cousin, not its source."],["note","Sagarra, apple, is the sagar you met inside sagardoa."]],
+    tip:[["note","Several of these names look like the Spanish ones."],["forms",[["tomatea","like tomate"],["letxuga","like lechuga"],["azenarioa","like zanahoria"]]],["note","Patata is the same word as in Spanish."],["note","Sagarra, apple, is the sagar you met inside sagardoa."]],
   },
   {
     id:"l27_table",
@@ -8891,9 +9103,9 @@ var LESSONS=[
     emoji:"\uD83C\uDF74",
     blurb:"What goes in the pan, and what you eat it with.",
     intro:"What goes in the pan and on the table. Salt, oil, pepper, sugar, and rice. Tea, vegetables, and chocolate. Then the plate, spoon, fork, and knife.",
-    grammar:{title:"A little pitchfork",body:"Sardexka, fork, is sarde, a pitchfork, plus -xka, which makes a thing small, so it is a little pitchfork. Many people say tenedorea, the Spanish loan. The same -xka appears later, where it softens colors. Gatza, salt, is behind gazia, salty. Gazta, cheese, is popularly linked to it, though that is uncertain. Piperra is the pepper you cook, red or green. The spice is piperbeltza. Labana is knife, and aiztoa is another word for it."},
+    grammar:{title:"A little pitchfork",body:"Sardexka, fork, is sarde, a pitchfork, plus -xka, which makes a thing small, so it is a little pitchfork. Many people say tenedorea, like Spanish tenedor. The same -xka appears later, where it softens colors. Gatza, salt, is behind gazia, salty. Gazta, cheese, is popularly linked to it, though that is uncertain. Piperra is the pepper you cook, red or green. The spice is piperbeltza. Labana is knife, and aiztoa is another word for it."},
     wordIds:["gatz","olioa","piperra","azukrea","arroza","tea","barazkia","txokolatea","platera","koilara","sardexka","labana"],
-    tip:[["build",[["sarde","a pitchfork"],["-xka","makes a thing small"]],"sardexka","fork"],["note","Literally a little pitchfork. Many people say tenedorea, the Spanish loan."],["note","The same -xka appears later, where it softens colors."],["pair",["gatza","salt"],["gazia","salty"]],["note","Gazta, cheese, is popularly linked to gatza, though that is uncertain."],["note","Piperra is the pepper you cook, red or green. The spice is piperbeltza."],["pair",["labana","knife"],["aiztoa","another word for knife"]]],
+    tip:[["build",[["sarde","a pitchfork"],["-xka","makes a thing small"]],"sardexka","fork"],["note","Literally a little pitchfork. Many people say tenedorea, like Spanish tenedor."],["note","The same -xka appears later, where it softens colors."],["pair",["gatza","salt"],["gazia","salty"]],["note","Gazta, cheese, is popularly linked to gatza, though that is uncertain."],["note","Piperra is the pepper you cook, red or green. The spice is piperbeltza."],["pair",["labana","knife"],["aiztoa","another word for knife"]]],
   },
   {
     id:"l28_family2",
@@ -8915,9 +9127,9 @@ var LESSONS=[
     emoji:"\uD83E\uDDB6",
     blurb:"Back, stomach, neck, hair, and the parts the first lesson skipped.",
     intro:"More of the body. Back, stomach, teeth, neck, hair, and finger, the body itself, and a shoe. The pattern for saying where it hurts still works, so bizkarreko mina dut is my back hurts.",
-    grammar:{title:"Old loans and plain names",body:"Gorputza, body, likely comes from Latin corpus, borrowed in Roman times. Some words here are built from plain parts. Lepokoa, a necklace, is the neck-thing, and the thumb is hatz lodia, the thick finger. Zapata is a Romance loan, and its final -a belongs to the word, so it never takes a second one. Hortzak is plural, so for a toothache the pattern gives hortzetako mina dut."},
+    grammar:{title:"A word from Latin and plain names",body:"Gorputza, body, comes from Latin corpus. Some words here are built from plain parts. Lepokoa, a necklace, is the neck-thing, and the thumb is hatz lodia, the thick finger. Zapata is like Spanish zapato, and its final -a belongs to the word, so it never takes a second one. Hortzak is plural, so for a toothache the pattern gives hortzetako mina dut."},
     wordIds:["bizkarra","sabela","hortzak","lepoa","zapata","gorputza","ilea","hatza"],
-    tip:[["note","Gorputza, body, likely comes from Latin corpus, borrowed in Roman times."],["note","Some words here are built from plain parts."],["pair",["lepokoa","a necklace, the neck-thing"],["hatz lodia","the thumb, the thick finger"]],["note","Zapata is a Romance loan, and its final -a belongs to the word, so it never takes a second one."],["say","Hortzetako mina dut.","I have a toothache.","Hortzak is plural, so the ending is -etako."]],
+    tip:[["note","Gorputza, body, comes from Latin corpus."],["note","Some words here are built from plain parts."],["pair",["lepokoa","a necklace, the neck-thing"],["hatz lodia","the thumb, the thick finger"]],["note","Zapata is like Spanish zapato, and its final -a belongs to the word, so it never takes a second one."],["say","Hortzetako mina dut.","I have a toothache.","Hortzak is plural, so the ending is -etako."]],
   },
   {
     id:"l30_outdoors",
@@ -8927,9 +9139,9 @@ var LESSONS=[
     emoji:"\uD83D\uDC11",
     blurb:"Forest, earth, sheep, cows, and the weather.",
     intro:"Forest, earth, sheep, and cow. Weather, and the word for sunny. Then three measures of time, the second, the month, and the year.",
-    grammar:{title:"Words you can take apart",body:"Eguraldia, weather, is egun, day, plus aldi, a period, and the n of egun turns to r. Hilabetea, month, is hil, moon or month, plus bete, full, with hil becoming hila-, literally a full moon cycle. Eguzkitsua, sunny, is eguzki, sun, plus -tsu, full of. Urtebete, one full year, uses the same bete. Basoa is forest, and basa- means wild, as in Basajaun, lord of the forest, a figure of Basque mythology."},
+    grammar:{title:"Words you can take apart",body:"Eguraldia, weather, is egun, day, plus aldi, a period, and the n of egun turns to r. Hilabetea, month, is hil, moon or month, plus bete, full, with hil becoming hila-, literally a full moon cycle. Eguzkitsua, sunny, is eguzki, sun, plus -tsu, full of. Urtebete, one full year, uses the same bete. Basoa is forest, and basa- is one of its combining forms. Basajaun, a figure of Basque mythology, is the lord of the forest."},
     wordIds:["basoa","lurra","ardia","behia","eguraldi","eguzkitsua","hilabetea","urtea","segundoa"],
-    tip:[["build",[["egun","day"],["aldi","a period"]],"eguraldia","weather"],["note","The n of egun turns to r."],["build",[["hil","moon or month"],["bete","full"]],"hilabetea","month"],["note","Hil becomes hila- before bete. Literally a full moon cycle. Urtebete, one full year, uses the same bete."],["build",[["eguzki","sun"],["-tsu","full of"]],"eguzkitsua","sunny"],["note","Basoa is forest, and basa- means wild, as in Basajaun, lord of the forest, a figure of Basque mythology."]],
+    tip:[["build",[["egun","day"],["aldi","a period"]],"eguraldia","weather"],["note","The n of egun turns to r."],["build",[["hil","moon or month"],["bete","full"]],"hilabetea","month"],["note","Hil becomes hila- before bete. Literally a full moon cycle. Urtebete, one full year, uses the same bete."],["build",[["eguzki","sun"],["-tsu","full of"]],"eguzkitsua","sunny"],["note","Basoa is forest, and basa- is one of its combining forms. Basajaun, a figure of Basque mythology, is the lord of the forest."]],
   },
   {
     id:"l31_feast",
@@ -8991,9 +9203,9 @@ var LESSONS=[
     emoji:"\u26EA",
     blurb:"The square, the church, the fronton, the bridge.",
     intro:"The places a town is made of, the square, the church, the fronton, the bridge, the park, the shops, and the bank. The plaza is where festivals, markets, and dances happen, and villages often grew around the church.",
-    grammar:{title:"What stands where, and what people call it",body:"The frontoia usually stands on or beside the plaza. In many villages its wall was the side of the church. Zubi, bridge, is inside surnames such as Zubizarreta, place of the old bridges. Farmazia is the word on signs, but many people say botika. Bankua can mean a bench as well as a bank."},
+    grammar:{title:"What stands where, and what people call it",body:"The frontoia usually stands on or beside the plaza. In many villages its wall was the side of the church. Zubi, bridge, is inside surnames such as Zubizarreta, place of the old bridges. Farmazia and botika both mean pharmacy, and botika is also the medicine itself. Bankua can mean a bench as well as a bank."},
     wordIds:["plaza","denda","eliza","parkea","frontoia","zubia","eraikina","supermerkatua","farmazia","bankua","museoa"],
-    tip:[["note","The frontoia usually stands on or beside the plaza. In many villages its wall was the side of the church."],["note","Zubi, bridge, is inside surnames such as Zubizarreta, place of the old bridges."],["pair",["farmazia","the word on signs"],["botika","what many people say"]],["note","Bankua can mean a bench as well as a bank."]],
+    tip:[["note","The frontoia usually stands on or beside the plaza. In many villages its wall was the side of the church."],["note","Zubi, bridge, is inside surnames such as Zubizarreta, place of the old bridges."],["pair",["farmazia","pharmacy"],["botika","pharmacy, and also the medicine"]],["note","Bankua can mean a bench as well as a bank."]],
   },
   {
     id:"l23_numbers2",
@@ -9095,9 +9307,9 @@ var LESSONS=[
     emoji:"🫘",
     blurb:"The everyday food behind the famous dishes.",
     intro:"Ordinary cooking. Beans, mushrooms, pork, pasta, parsley, a glass, a cup, and the butter, flour, honey, and cinnamon of home baking.",
-    grammar:{title:"Plurals, meat, and vessels",body:"Babarrunak, beans, and onddoak, mushrooms, are usually said in the plural, with -ak. Txerrikia, pork, is txerri, pig, plus the -ki you met in izozkia. Edalontzia, a glass, is edan plus ontzi, vessel, and the n of edan turns to l. Itsasontzia, a ship, is a sea vessel. Use edalontzia for water and cold drinks, and katilua for coffee with milk or hot chocolate. Pasta and kanela end in an -a of their own. Perrexila, parsley, is what turns saltsa berdea, green sauce, green."},
+    grammar:{title:"Plurals, meat, and vessels",body:"Babarrunak, beans, and onddoak, mushrooms, are usually said in the plural, with -ak. Txerrikia, pork, is txerri, pig, plus the -ki you met in izozkia. Edalontzia, a glass, is edari, a drink, plus ontzi, vessel, and edari takes the form edal- in this word. Itsasontzia, a ship, is a sea vessel. Use edalontzia for water and cold drinks, and katilua for coffee with milk or hot chocolate. Pasta and kanela end in an -a of their own. Perrexila, parsley, is what turns saltsa berdea, green sauce, green."},
     wordIds:["babarrunak","onddo","txerria","txerrikia","pasta","perrexila","edalontzia","katilua","gurina","irina","eztia","kanela"],
-    tip:[["note","Babarrunak, beans, and onddoak, mushrooms, are usually said in the plural, with -ak."],["build",[["txerri","pig"],["-ki",""]],"txerrikia","pork"],["note","The same -ki you met in izozkia."],["build",[["edan","to drink"],["ontzi","vessel"]],"edalontzia","a glass"],["note","The n of edan turns to l."],["note","Itsasontzia, a ship, is a sea vessel."],["pair",["edalontzia","for water and cold drinks"],["katilua","for coffee with milk or hot chocolate"]],["note","Pasta and kanela end in an -a of their own."],["note","Perrexila, parsley, is what turns saltsa berdea, green sauce, green."]],
+    tip:[["note","Babarrunak, beans, and onddoak, mushrooms, are usually said in the plural, with -ak."],["build",[["txerri","pig"],["-ki",""]],"txerrikia","pork"],["note","The same -ki you met in izozkia."],["build",[["edari","a drink"],["ontzi","vessel"]],"edalontzia","a glass"],["note","In this word edari takes the form edal-."],["note","Itsasontzia, a ship, is a sea vessel."],["pair",["edalontzia","for water and cold drinks"],["katilua","for coffee with milk or hot chocolate"]],["note","Pasta and kanela end in an -a of their own."],["note","Perrexila, parsley, is what turns saltsa berdea, green sauce, green."]],
   },
   {
     id:"l42_road",
@@ -9108,9 +9320,9 @@ var LESSONS=[
     emoji:"🚗",
     blurb:"Roads, stations, cars, and public transportation.",
     intro:"Road, map, and station. Car, truck, and highway. Public transportation, a journey, the traveler, and the word for an entrance or a ticket.",
-    grammar:{title:"Bide, the road inside the words",body:"Bidea is the road, and it runs through this lesson. Autobidea, highway, is auto plus bide, though many people say autopista. In writing, the academy recommends autoa for car, the auto in autobidea. Kotxea is the everyday word. Bidaia, a separate word, is a journey, and bidaiaria, a traveler, adds the -ari of sukaldaria. Geltokia, station, comes from gelditu, to stop. It is the stopping place. Sarrera is an entrance and also a ticket, and its opposite is irteera, exit."},
+    grammar:{title:"Bide, the road inside the words",body:"Bidea is the road, and it runs through this lesson. Autobidea, highway, is auto plus bide, though many people say autopista. In writing, Euskaltzaindia, the Basque Language Academy, recommends autoa for car, the auto in autobidea. Kotxea is the everyday word. Bidaia, a separate word, is a journey, and bidaiaria, a traveler, adds the -ari of sukaldaria. Geltokia, station, comes from gelditu, to stop. It is the stopping place. Sarrera is an entrance and also a ticket, and its opposite is irteera, exit."},
     wordIds:["bidea","mapa","geltokia","kotxea","kamioia","autopista","garraio_publikoa","bidaia","bidaiari","sarrera"],
-    tip:[["note","Bidea is the road, and it runs through this lesson."],["build",[["auto","car"],["bide","road"]],"autobidea","highway"],["note","Many people say autopista."],["note","In writing, the academy recommends autoa for car, the auto in autobidea. Kotxea is the everyday word."],["pair",["bidaia","a journey"],["bidaiaria","a traveler"]],["note","Bidaia is a separate word, not built on bide."],["note","Bidaiaria adds the -ari of sukaldaria."],["note","Geltokia, station, comes from gelditu, to stop. It is the stopping place."],["pair",["sarrera","an entrance, and also a ticket"],["irteera","exit"]]],
+    tip:[["note","Bidea is the road, and it runs through this lesson."],["build",[["auto","car"],["bide","road"]],"autobidea","highway"],["note","Many people say autopista."],["note","In writing, Euskaltzaindia, the Basque Language Academy, recommends autoa for car, the auto in autobidea. Kotxea is the everyday word."],["pair",["bidaia","a journey"],["bidaiaria","a traveler"]],["note","Bidaia is a separate word, not built on bide."],["note","Bidaiaria adds the -ari of sukaldaria."],["note","Geltokia, station, comes from gelditu, to stop. It is the stopping place."],["pair",["sarrera","an entrance, and also a ticket"],["irteera","exit"]]],
   },
   {
     id:"l43_papers",
@@ -9186,9 +9398,9 @@ var LESSONS=[
     emoji:"🛏️",
     blurb:"Wardrobe, shelf, mirror, curtain, blanket.",
     intro:"You know the rooms. These are the things inside them, the wardrobe, ceiling, floor, shelf, lamp, mirror, curtain, rug, pillow, and blanket.",
-    grammar:{title:"No gender, and four words that keep their -a",body:"Basque nouns have no grammatical gender. Four words here are loans that already end in -a and never add another, lanpara, gortina, alfonbra, and manta. Gortina is the everyday word, and the academy prefers errezela. Burkoa, pillow, comes from buru, head. It is the head thing, like lepokoa. Mind one vowel. Zorua is the floor, and zoroa is the crazy one."},
+    grammar:{title:"No gender, and four words that keep their -a",body:"Basque nouns have no grammatical gender. Four words here already end in -a and never add another, lanpara, gortina, alfonbra, and manta. Gortina is the everyday word, and Euskaltzaindia, the Basque Language Academy, prefers errezela. Burkoa, pillow, comes from buru, head. It is the head thing, like lepokoa. Mind one vowel. Zorua is the floor, and zoroa is the crazy one."},
     wordIds:["armairua","sabaia","zorua","apala","lanpara","ispilua","gortina","alfonbra","burkoa","manta"],
-    tip:[["note","Basque nouns have no grammatical gender."],["note","Four words here are loans that already end in -a and never add another, lanpara, gortina, alfonbra, and manta."],["note","Gortina is the everyday word. The academy prefers errezela."],["note","Burkoa, pillow, comes from buru, head. It is the head thing, like lepokoa."],["warn","Mind one vowel. Zorua is the floor, and zoroa is the crazy one."]],
+    tip:[["note","Basque nouns have no grammatical gender."],["note","Four words here already end in -a and never add another, lanpara, gortina, alfonbra, and manta."],["note","Gortina is the everyday word. Euskaltzaindia, the Basque Language Academy, prefers errezela."],["note","Burkoa, pillow, comes from buru, head. It is the head thing, like lepokoa."],["warn","Mind one vowel. Zorua is the floor, and zoroa is the crazy one."]],
   },
   {
     id:"l49_family",
@@ -9250,9 +9462,9 @@ var LESSONS=[
     emoji:"\uD83E\uDECF",
     blurb:"Donkeys, deer, ducks, and other farm and forest animals.",
     intro:"The animals of the countryside and the farmyard. Cat, wolf, goat, rabbit, donkey, deer, squirrel, rat, pigeon, duck, goose, and rooster.",
-    grammar:{title:"The red cat",body:"Otsoa, wolf, is in otsaila, February, usually explained as the wolf month. Aker is the billy goat, and akelarre, a witches' gathering, is aker plus larre, meadow, and the r of aker drops. Katagorria, squirrel, is katu, cat, plus gorri, red, literally a red cat. Katu becomes kata- at the start of a compound, as in katakume. Oilarra, rooster, shares its root with oiloa, hen, and oilaskoa, chicken. Ahatea, duck, and antzara, goose, both came from Latin, anatem and anser. Arratoia, rat, is a loan with a vowel added in front, because old Basque avoided words beginning with r. That is also why Rome is Erroma. Usoa is one word for both pigeon and dove."},
+    grammar:{title:"The red cat",body:"Otsoa, wolf, is in otsaila, February, usually explained as the wolf month. Aker is the billy goat, and akelarre, a witches' gathering, is aker plus larre, meadow, and the r of aker drops. Katagorria, squirrel, is katu, cat, plus gorri, red, literally a red cat. Katu becomes kata- at the start of a compound, as in katakume. Oilarra, rooster, shares its root with oiloa, hen, and oilaskoa, chicken. Ahatea is a duck and antzara is a goose, and antzara already ends in -a, so it adds no article. Arratoia, rat, has a vowel added in front, because old Basque did not allow r at the start of a word. That is also why Rome is Erroma. Usoa is one word for both pigeon and dove."},
     wordIds:["katua","otsoa","ahuntza","untxia","astoa","oreina","katagorria","arratoia","usoa","ahatea","antzara","oilarra"],
-    tip:[["pair",["otsoa","wolf"],["otsaila","February, usually explained as the wolf month"]],["build",[["aker","billy goat"],["larre","meadow"]],"akelarre","a witches' gathering"],["note","The r of aker drops in akelarre."],["build",[["katu","cat"],["gorri","red"]],"katagorria","squirrel"],["note","Literally a red cat. Katu becomes kata- at the start of a compound, as in katakume."],["note","Oilarra, rooster, shares its root with oiloa, hen, and oilaskoa, chicken."],["pair",["ahatea","duck, from Latin anatem"],["antzara","goose, from Latin anser"]],["note","Arratoia, rat, is a loan with a vowel added in front, because old Basque avoided words beginning with r. That is also why Rome is Erroma."],["note","Usoa is one word for both pigeon and dove."]],
+    tip:[["pair",["otsoa","wolf"],["otsaila","February, usually explained as the wolf month"]],["build",[["aker","billy goat"],["larre","meadow"]],"akelarre","a witches' gathering"],["note","The r of aker drops in akelarre."],["build",[["katu","cat"],["gorri","red"]],"katagorria","squirrel"],["note","Literally a red cat. Katu becomes kata- at the start of a compound, as in katakume."],["note","Oilarra, rooster, shares its root with oiloa, hen, and oilaskoa, chicken."],["pair",["ahatea","duck"],["antzara","goose, a word that already ends in -a"]],["note","Arratoia, rat, has a vowel added in front, because old Basque did not allow r at the start of a word. That is also why Rome is Erroma."],["note","Usoa is one word for both pigeon and dove."]],
   },
   {
     id:"l53_sea",
@@ -9261,11 +9473,11 @@ var LESSONS=[
     title:"Creatures of the Sea and Sky",
     titleEu:"Itsasoa eta zerua",
     emoji:"\uD83D\uDC0B",
-    blurb:"Whales, octopus, eagles, and the water pig.",
+    blurb:"Whales, octopus, eagles, and the human pig.",
     intro:"Animals of the sea and the air. There are the eagle, butterfly, dolphin, whale, octopus, crab, and shrimp, and the word for a pet.",
-    grammar:{title:"Izurdea, the water pig",body:"Izurdea, dolphin, is usually explained as an old root iz, water, plus urde, pig, so it is a water pig. You met urde in basurdea, the wild boar, and the same iz may be in izotz, ice. Basque sailors were among the first commercial whalers in Europe, hunting balea from coastal watchtowers in the Middle Ages and reaching Newfoundland by the 1500s. The arrano beltza, the black eagle, was a seal of the kings of Navarre."},
+    grammar:{title:"Izurdea, the human pig",body:"Izurdea, dolphin, is thought to be giza-, human, plus urde, pig, so it is a pig with a human look. Giza- loses its g, and the final a drops before urde. You met urde in basurdea, the wild boar. Basque sailors were among the first commercial whalers in Europe, hunting balea from coastal watchtowers in the Middle Ages and reaching Newfoundland by the 1500s. The arrano beltza, the black eagle, was a seal of the kings of Navarre."},
     wordIds:["arranoa","tximeleta","izurdea","balea","olagarroa","karramarroa","ganba","maskota"],
-    tip:[["build",[["iz","water, an old root"],["urde","pig"]],"izurdea","dolphin"],["note","This is the usual explanation, a water pig. You met urde in basurdea, the wild boar, and the same iz may be in izotz, ice."],["note","Basque sailors were among the first commercial whalers in Europe, hunting balea from coastal watchtowers in the Middle Ages and reaching Newfoundland by the 1500s."],["note","The arrano beltza, the black eagle, was a seal of the kings of Navarre."]],
+    tip:[["build",[["giza-","human"],["urde","pig"]],"izurdea","dolphin"],["note","This is how the word is thought to be built, so a pig with a human look. Giza- loses its g, and the final a drops before urde. You met urde in basurdea, the wild boar."],["note","Basque sailors were among the first commercial whalers in Europe, hunting balea from coastal watchtowers in the Middle Ages and reaching Newfoundland by the 1500s."],["note","The arrano beltza, the black eagle, was a seal of the kings of Navarre."]],
   },
   {
     id:"l54_feeling",
@@ -9354,9 +9566,9 @@ var LESSONS=[
     emoji:"\uD83C\uDF08",
     blurb:"Silver, brown, gray, and light against dark.",
     intro:"Silver, brown, and gray, with the two words that make any color lighter or darker, argia and iluna.",
-    grammar:{title:"Argi and ilun, light and dark",body:"Put argia or iluna after a color and you have shaded it, so urdin argia is light blue, and urdin iluna is dark blue. The color drops its -a and the shade carries it, as with any describing word. Two colors can also join, so zuri-horia is white and yellow. Berdexka is greenish, with the -xka that made a fork out of a pitchfork, a little pitchfork. Marroia and grisa both came from Spanish."},
+    grammar:{title:"Argi and ilun, light and dark",body:"Put argia or iluna after a color and you have shaded it, so urdin argia is light blue, and urdin iluna is dark blue. The color drops its -a and the shade carries it, as with any describing word. Two colors can also join, so zuri-horia is white and yellow. Berdexka is greenish, with the -xka that made a fork out of a pitchfork, a little pitchfork. Marroia and grisa look like Spanish marrón and gris."},
     wordIds:["zilarra","urdina_iluna","urdin_argia","hori_iluna","berdexka","zuri_horia","marroia","gris","kolore_argia","kolore_iluna"],
-    tip:[["note","Put argia or iluna after a color and you have shaded it."],["pair",["urdin argia","light blue"],["urdin iluna","dark blue"]],["note","The color drops its -a and the shade carries it, as with any describing word."],["say","zuri-horia","white and yellow","Two colors can also join, and the pair names both."],["note","Berdexka is greenish, with the -xka that made a fork out of a pitchfork, a little pitchfork."],["note","Marroia and grisa both came from Spanish."]],
+    tip:[["note","Put argia or iluna after a color and you have shaded it."],["pair",["urdin argia","light blue"],["urdin iluna","dark blue"]],["note","The color drops its -a and the shade carries it, as with any describing word."],["say","zuri-horia","white and yellow","Two colors can also join, and the pair names both."],["note","Berdexka is greenish, with the -xka that made a fork out of a pitchfork, a little pitchfork."],["note","Marroia and grisa look like Spanish marrón and gris."]],
   },
   {
     id:"l61_town",
@@ -9536,9 +9748,9 @@ var LESSONS=[
     emoji:"\uD83D\uDCBC",
     blurb:"Salaries, contracts, companies, and the paperwork around them.",
     intro:"The words of working life, from the job offer to retirement. There are profession, salary, company, organization, industry, business, the report, the contract, the resume, and the union.",
-    grammar:{title:"Lanbidea, the work path",body:"Lanbidea, profession, is lan plus bide, the path in ibilbidea, so it is the work path. To ask what someone does, say zein da zure lanbidea? Lan eskaintza, a job offer, is lan plus eskaintza, offer. Erakundea, organization, is built on eratu, to form or organize. Soldata, negozioa, and erretiroa are loans from Romance or Spanish."},
+    grammar:{title:"Lanbidea, the work path",body:"Lanbidea, profession, is lan plus bide, the path in ibilbidea, so it is the work path. To ask what someone does, say zein da zure lanbidea? Lan eskaintza, a job offer, is lan plus eskaintza, offer. Erakundea, organization, is built on eratu, to form or organize. Negozioa and erretiroa look like Spanish negocio and retiro."},
     wordIds:["lanbidea","soldata","enpresa","erakundea","industria","negozioa","txostena","kontratua","lan_eskaintza","curriculum","erretiroa","sindikatu"],
-    tip:[["build",[["lan","work"],["bide","path"]],"lanbidea","profession"],["note","Literally the work path. Bide is the path in ibilbidea."],["say","Zein da zure lanbidea?","What is your profession?","To ask what someone does."],["build",[["lan","work"],["eskaintza","offer"]],"lan eskaintza","a job offer"],["note","Erakundea, organization, is built on eratu, to form or organize."],["note","Soldata, negozioa, and erretiroa are loans from Romance or Spanish."]],
+    tip:[["build",[["lan","work"],["bide","path"]],"lanbidea","profession"],["note","Literally the work path. Bide is the path in ibilbidea."],["say","Zein da zure lanbidea?","What is your profession?","To ask what someone does."],["build",[["lan","work"],["eskaintza","offer"]],"lan eskaintza","a job offer"],["note","Erakundea, organization, is built on eratu, to form or organize."],["note","Negozioa and erretiroa look like Spanish negocio and retiro."]],
   },
   {
     id:"l52_insidebody",
@@ -9718,9 +9930,9 @@ var LESSONS=[
     emoji:"🧬",
     blurb:"Ancestors, descendants, and the house that holds them.",
     intro:"Ancestors and descendants, a generation, kinship, inheritance, the in-laws, and the house that holds them. In Basque culture the family home has its own name and is passed down, and many surnames are the names of farmhouses. Arbola, tree, is here for the Tree of Gernika.",
-    grammar:{title:"The line through the house",body:"Belaunaldia, generation, is belaun, knee, and in older use a generation, plus aldi, a period, the aldi of eguraldia. Belaunaldiz belaunaldi is from generation to generation. Ondorengoa, descendant, is built on ondoren, after. Ahaidetasuna, kinship, is ahaide, a relative, plus the -tasuna of askatasuna. Herentzia is the everyday southern word for inheritance. The academy prefers oinordekotza, and jaraunspena is also used. In traditional Basque law the farmhouse went to one heir, to keep it whole."},
+    grammar:{title:"The line through the house",body:"Belaunaldia, generation, is belaun, knee, and in older use a generation, plus aldi, a period, the aldi of eguraldia. Belaunaldiz belaunaldi is from generation to generation. Ondorengoa, descendant, is built on ondoren, after. Ahaidetasuna, kinship, is ahaide, a relative, plus the -tasuna of askatasuna. Herentzia is the everyday southern word for inheritance. Euskaltzaindia, the Basque Language Academy, prefers oinordekotza, and jaraunspena is also used. In traditional Basque law the farmhouse went to one heir, to keep it whole."},
     wordIds:["arbasoak","ondorengoa","belaunaldia","etxea_ondarea","arbola","ahaidetasuna","heredentzia","senide_hurbilak","suhia","erraina"],
-    tip:[["build",[["belaun","knee, and in older use a generation"],["aldi","a period"]],"belaunaldia","generation"],["note","It is the aldi of eguraldia."],["say","belaunaldiz belaunaldi","from generation to generation"],["note","Ondorengoa, descendant, is built on ondoren, after."],["build",[["ahaide","a relative"],["-tasuna",""]],"ahaidetasuna","kinship"],["note","The same -tasuna as in askatasuna."],["note","Herentzia is the everyday southern word for inheritance. The academy prefers oinordekotza, and jaraunspena is also used."],["note","In traditional Basque law the farmhouse went to one heir, to keep it whole."]],
+    tip:[["build",[["belaun","knee, and in older use a generation"],["aldi","a period"]],"belaunaldia","generation"],["note","It is the aldi of eguraldia."],["say","belaunaldiz belaunaldi","from generation to generation"],["note","Ondorengoa, descendant, is built on ondoren, after."],["build",[["ahaide","a relative"],["-tasuna",""]],"ahaidetasuna","kinship"],["note","The same -tasuna as in askatasuna."],["note","Herentzia is the everyday southern word for inheritance. Euskaltzaindia, the Basque Language Academy, prefers oinordekotza, and jaraunspena is also used."],["note","In traditional Basque law the farmhouse went to one heir, to keep it whole."]],
   },
   {
     id:"l31_leaving",
@@ -9770,9 +9982,9 @@ var LESSONS=[
     emoji:"🕊️",
     blurb:"Regret, longing, compassion, and the weight of missing something.",
     intro:"Words for the difficult feelings. Nostalgia and melancholy, heartache, regret, despair, compassion, fury, hatred, jealousy, and a fit of anger.",
-    grammar:{title:"Feelings you can take apart",body:"Bihozmina, heartache, is bihotz, heart, plus mina, pain, with the tz softening to z. Haserrealdia, a fit of anger, is haserre plus aldi, a period. Etsipena, despair, is the opposite of itxaropena, hope. Damu dut is I regret it, and it means real remorse, deeper than barkatu. Nostalgia, melankolia, and jelosia are loans, and nostalgia is the same word as in English."},
+    grammar:{title:"Feelings you can take apart",body:"Bihozmina, heartache, is bihotz, heart, plus mina, pain, with the tz softening to z. Haserrealdia, a fit of anger, is haserre plus aldi, a period. Etsipena, despair, is the opposite of itxaropena, hope. Damu dut is I regret it, and it means real remorse, deeper than barkatu. Nostalgia is the same word as in English and Spanish, and melankolia and jelosia look like melancholy and French jalousie."},
     wordIds:["nostalgia","melankoliia","mina","damua","etsipena","errukia","sumindura","gorrotoa","jelosia","haserrealdi"],
-    tip:[["build",[["bihotz","heart"],["mina","pain"]],"bihozmina","heartache"],["note","The tz of bihotz softens to z."],["build",[["haserre","angry"],["aldi","a period"]],"haserrealdia","a fit of anger"],["note","Etsipena, despair, is the opposite of itxaropena, hope."],["say","Damu dut.","I regret it.","It means real remorse, deeper than barkatu."],["note","Nostalgia, melankolia, and jelosia are loans, and nostalgia is the same word as in English."]],
+    tip:[["build",[["bihotz","heart"],["mina","pain"]],"bihozmina","heartache"],["note","The tz of bihotz softens to z."],["build",[["haserre","angry"],["aldi","a period"]],"haserrealdia","a fit of anger"],["note","Etsipena, despair, is the opposite of itxaropena, hope."],["say","Damu dut.","I regret it.","It means real remorse, deeper than barkatu."],["note","Nostalgia is the same word as in English and Spanish, and melankolia and jelosia look like melancholy and French jalousie."]],
   },
   {
     id:"l38_world",
@@ -9835,9 +10047,9 @@ var LESSONS=[
     emoji:"\uD83E\uDE7B",
     blurb:"Breathing, digestion, surgery, and the words a diagnosis uses.",
     intro:"Medical vocabulary. Surgery, blood pressure, digestion, breathing, the immune system, the nervous system, cancer, diabetes, and physical activity. Some of these are international terms, and some are plain Basque compounds.",
-    grammar:{title:"A sharp pain, and the sick house",body:"Minbizia, cancer, is min, pain, plus bizi, sharp. Min bizi is a sharp pain. Erietxea, hospital, is eri, a sick person, plus etxea, house. It is a native word but rare in everyday speech, where people say ospitalea. The same eri is in hotzeria, a cold. Ebakuntza, surgery, is from ebaki, to cut. Arnasketa, breathing, is arnasa, breath, plus -keta, and the a of arnasa drops."},
+    grammar:{title:"A sharp pain, and the sick house",body:"Minbizia, cancer, is min, pain, plus bizi, sharp. Min bizi is a sharp pain. Erietxea, hospital, is eri, a sick person, plus etxea, house. Ospitalea is the more common word. The same eri is in hotzeria, a cold. Ebakuntza, surgery, is from ebaki, to cut. Arnasketa, breathing, is arnasa, breath, plus -keta, and the a of arnasa drops."},
     wordIds:["ebakuntza","immunitate_sistema","odol_presioa","digestioa","arnasaketa","nerbio_sistema","minbizia","diabetesa","erietxea","jarduera_fisikoa"],
-    tip:[["build",[["min","pain"],["bizi","sharp"]],"minbizia","cancer"],["note","Min bizi is a sharp pain."],["build",[["eri","a sick person"],["etxea","house"]],"erietxea","hospital"],["note","It is a native word but rare in everyday speech, where people say ospitalea. The same eri is in hotzeria, a cold."],["note","Ebakuntza, surgery, is from ebaki, to cut."],["build",[["arnas-","breath"],["-keta",""]],"arnasketa","breathing"],["note","The a of arnasa drops before -keta."]],
+    tip:[["build",[["min","pain"],["bizi","sharp"]],"minbizia","cancer"],["note","Min bizi is a sharp pain."],["build",[["eri","a sick person"],["etxea","house"]],"erietxea","hospital"],["note","Ospitalea is the more common word. The same eri is in hotzeria, a cold."],["note","Ebakuntza, surgery, is from ebaki, to cut."],["build",[["arnas-","breath"],["-keta",""]],"arnasketa","breathing"],["note","The a of arnasa drops before -keta."]],
   },
   {
     id:"l68_gastronomy",
@@ -9900,9 +10112,9 @@ var LESSONS=[
     emoji:"\u2696\uFE0F",
     blurb:"Adjectives that come as opposites and are easier to learn in pairs.",
     intro:"Most of these come with their opposite, which is the easiest way to learn them. They are rich and poor, weak and strong, and correct and wrong. The seventh is zehatza, precise.",
-    grammar:{title:"Words that come in pairs",body:"Learn these two at a time, aberatsa and pobrea, ahula and sendoa, and zuzena and okerra. You met zuzen as straight ahead. As an adjective it also means correct or just, and zuzendu is to correct or to direct. Okerra is both wrong and crooked. Pobrea comes from Latin, like Spanish pobre. Txiroa means the same. Sendoa also means healthy or solid. Zehatz-mehatz means precisely."},
+    grammar:{title:"Words that come in pairs",body:"Learn these two at a time, aberatsa and pobrea, ahula and sendoa, and zuzena and okerra. You met zuzen as straight ahead. As an adjective it also means correct or just, and zuzendu is to correct or to direct. Okerra is both wrong and crooked. Pobre is the same word as in Spanish. Txiroa means the same. Sendoa also means healthy or solid. Zehatz-mehatz means precisely."},
     wordIds:["aberatsa","pobrea","zuzena","okerra","ahula","sendoa","zehatza"],
-    tip:[["note","Learn these two at a time."],["forms",[["aberatsa","pobrea"],["ahula","sendoa"],["zuzena","okerra"]]],["note","You met zuzen as straight ahead. As an adjective it also means correct or just, and zuzendu is to correct or to direct."],["note","Okerra is both wrong and crooked."],["note","Pobrea comes from Latin, like Spanish pobre. Txiroa means the same."],["note","Sendoa also means healthy or solid."],["say","zehatz-mehatz","precisely"]],
+    tip:[["note","Learn these two at a time."],["forms",[["aberatsa","pobrea"],["ahula","sendoa"],["zuzena","okerra"]]],["note","You met zuzen as straight ahead. As an adjective it also means correct or just, and zuzendu is to correct or to direct."],["note","Okerra is both wrong and crooked."],["note","Pobre is the same word as in Spanish. Txiroa means the same."],["note","Sendoa also means healthy or solid."],["say","zehatz-mehatz","precisely"]],
   },
   {
     id:"l73_cannot",
@@ -9944,13 +10156,13 @@ var LESSONS=[
 // the gate can read them.
 var LESSON_ES={
 "l1_greetings":{
- "h":"4ece8d75",
+ "h":"580407d3",
  "title":"Primeras palabras",
  "blurb":"Hola, adiós, sí, no y las palabras de cortesía.",
- "intro":"Con estas nueve palabras puedes tener una primera conversación. Son hola, adiós, sí, no, gracias, por favor, perdón, buenos días y buenas noches. Kaixo sirve con cualquiera, sea un amigo o un tendero. Egun on es un poco menos informal y se usa hasta más o menos el mediodía.",
+ "intro":"Con estas palabras puedes saludar, responder a una pregunta, usar las fórmulas de cortesía y despedirte. El hola de todos los días es kaixo, con la x como la sh de show. Es informal, pero se oye tanto entre amigos como en las tiendas. Agur es adiós, y también se dice agur al cruzarse con alguien. Egun on, buenos días, es un poco menos informal y se usa hasta más o menos el mediodía.",
  "gtitle":"La pequeña palabra on",
  "sound":{"title":"Cómo se lee el euskera","parts":[["note","El euskera se lee casi como el español. Las vocales suenan igual. Estas son las letras que se leen de otra manera."],["forms",[["x","suena como la sh de show, como en kaixo"],["tx","suena como la ch de coche, como en etxea, casa"],["tz, ts","suenan como una t y una s juntas, como en zortzi, ocho"],["z","suena parecida a una s, no como la z del español, como en ez y mesedez"],["j","suena como la y de yo en unas zonas y como la jota española en otras, como en jan, comer"],["g","suena siempre como en gato, así que ge y gi se leen gue y gui, como en gizona, hombre"],["in, il","en muchas zonas la n y la l que van detrás de una i suenan como ñ y ll, así que baina, que significa pero, suena baña"],["h","es muda en casi todas partes, como en hiru, tres"]]],["note","El euskera no lleva tildes, y el acento es suave y cambia de una zona a otra."]]},
- "tip":[["note","On significa bueno y va en segundo lugar."],["build",[["egun","día"],["on","bueno"]],"egun on","buenos días"],["build",[["gau","noche"],["on","bueno"]],"gau on","buenas noches"],["note","Cuando ya es de noche, el saludo habitual es gabon."]]
+ "tip":[["note","On significa bueno y va en segundo lugar."],["build",[["egun","día"],["on","bueno"]],"egun on","buenos días"],["build",[["gau","noche"],["on","bueno"]],"gau on","buenas noches"],["note","Gau on se oye sobre todo en el norte de Euskal Herria. En el sur, cuando ya es de noche, el saludo habitual es gabon."]]
 },
 "l02_pronouns":{
  "h":"7147c7d9",
@@ -9993,12 +10205,12 @@ var LESSON_ES={
  "tip":[["forms",[["hau","este, cerca de mí"],["hori","ese, cerca de ti"],["hura","aquel, lejos de los dos"]]],["note","Son los mismos tres pasos que hemen, hor y han, es decir, aquí, ahí y allí."],["say","etxe hau","esta casa","La palabra que señala va detrás de su sustantivo."],["say","lagun hauek","estos amigos","También lleva el plural, así que el sustantivo queda sin terminación."],["pair",["edo","el o de todos los días"],["ala","ofrece una elección real en una pregunta"]],["say","Kafea ala tea?","¿Café o té?","Ala espera que elijas uno."],["note","Eta significa y. Baina significa pero."]]
 },
 "l85_seeyou":{
- "h":"81b3e89a",
+ "h":"1cd77c8b",
  "title":"Hasta luego",
  "blurb":"Despedidas que dicen cuándo os veréis, el resto de los saludos del día y dos saludos informales.",
- "intro":"Ya tienes egun on para la mañana y gau on para la noche. Ahora llegan arratsalde on para la tarde y gabon, la manera corriente de decir gau on. Con ellos vienen ongi etorri, bienvenido, dos despedidas que dicen cuándo os volveréis a ver, un saludo para alguien a quien no ves desde hace mucho y dos saludos informales, aupa y iepa.",
+ "intro":"Ya tienes egun on para la mañana y gau on para la noche. Ahora llegan arratsalde on para la tarde y gabon, que es lo que se dice de noche en el sur de Euskal Herria. Con ellos vienen ongi etorri, bienvenido, dos despedidas que dicen cuándo os volveréis a ver, un saludo para alguien a quien no ves desde hace mucho y dos saludos informales, aupa y iepa.",
  "gtitle":"Hasta luego, hasta mañana",
- "tip":[["build",[["gero","luego"],["arte","hasta"]],"gero arte","hasta luego"],["build",[["bihar","mañana"],["arte","hasta"]],"bihar arte","hasta mañana"],["note","A lo largo del día los saludos son egun on, arratsalde on y gau on."],["build",[["gau","noche"],["on","bueno"]],"gabon","buenas noches"],["note","Gabon es gau on fundido en una sola palabra."],["build",[["ongi","bien"],["etorri","venir"]],"ongi etorri","bienvenido"],["say","Kaixo, aspaldiko!","¡Hola, cuánto tiempo!","Aspaldiko se dice a alguien a quien no ves desde hace siglos."],["say","Aupa, zer moduz?","Hola, ¿qué tal?","Aupa es un hola informal entre amigos. También sirve para animar, como en Aupa neskak!, \"¡Ánimo, chicas!\"."],["say","Iepa, Maite!","¡Hola, Maite!","Iepa es otro saludo informal."]]
+ "tip":[["build",[["gero","luego"],["arte","hasta"]],"gero arte","hasta luego"],["build",[["bihar","mañana"],["arte","hasta"]],"bihar arte","hasta mañana"],["note","A lo largo del día los saludos son egun on, arratsalde on y gau on, o gabon en el sur."],["build",[["gau","noche"],["on","bueno"]],"gabon","buenas noches"],["note","Gabon une gau y on en una sola palabra. La b viene de gab-, la forma que toma gau en buena parte del suroeste."],["build",[["ongi","bien"],["etorri","venir"]],"ongi etorri","bienvenido"],["say","Kaixo, aspaldiko!","¡Hola, cuánto tiempo!","Aspaldiko se dice a alguien a quien no ves desde hace siglos."],["say","Aupa, zer moduz?","Hola, ¿qué tal?","Aupa es un hola informal entre amigos. También sirve para animar, como en Aupa neskak!, \"¡Ánimo, chicas!\"."],["say","Iepa, Maite!","¡Hola, Maite!","Iepa es otro saludo informal."]]
 },
 "l2_numbers":{
  "h":"ba251a4a",
@@ -10025,12 +10237,12 @@ var LESSON_ES={
  "tip":[["build",[["seme","hijo"],["-ak","los o las, para más de uno"]],"semeak","los hijos"],["pair",["haurra","el niño"],["haurrak","los niños"]],["note","Una palabra que ya termina en -a solo añade la k, así que alaba pasa a ser alabak."],["forms",[["uno","da","pasa a ser dira"],["uno, en un lugar","dago","pasa a ser daude"]]],["say","Haurrak hemen daude.","Los niños están aquí."],["say","Haiek anaiak dira.","Ellos son hermanos."],["note","Detrás de un número el sustantivo va sin terminación, como en bi seme, dos hijos. Con -ak se refiere a unos en concreto, así que bi semeak es los dos hijos."]]
 },
 "l86_mine":{
- "h":"aaa2e65d",
+ "h":"9602f0cd",
  "title":"Mío y tuyo",
  "blurb":"Mi, tu, nuestro y la palabra para nombre.",
  "intro":"Estas son las palabras para decir de quién es algo. Nire es mi, zure es tu, gure es nuestro y bere es su, de él o de ella. Con ellas llega izena, nombre, para que puedas decir quién eres.",
  "gtitle":"Van delante",
- "tip":[["note","Nire, zure, gure y bere van delante del sustantivo y no cambian en plural."],["pair",["nire ama","mi madre"],["nire lagunak","mis amigos"]],["note","Añade la -a y nire se convierte en nirea, el mío."],["note","Bere es su, de él, de ella o de una cosa. El euskera no distingue entre él y ella."],["note","En euskera estándar bere significa su propio, y remite a la persona de la que habla la frase. Para lo que es de otra persona, la palabra estándar es haren, aunque en Gipuzkoa y Bizkaia mucha gente dice bere para las dos cosas."],["say","Nire izena Ane da.","Mi nombre es Ane."],["note","Aita Gurea, el padrenuestro, lleva gure dentro."]]
+ "tip":[["note","Nire, zure, gure y bere van delante del sustantivo y no cambian en plural."],["pair",["nire ama","mi madre"],["nire lagunak","mis amigos"]],["note","Añade la -a y nire se convierte en nirea, el mío."],["note","Bere es su, de él, de ella o de una cosa. El euskera no distingue entre él y ella."],["note","En euskera estándar bere significa su propio, y remite a la persona de la que habla la frase. Para lo que es de otra persona, la palabra estándar es haren, aunque en Gipuzkoa y Bizkaia mucha gente dice bere para las dos cosas."],["say","Nire izena Ane da.","Mi nombre es Ane."],["note","El padrenuestro empieza con Gure Aita, Padre nuestro."]]
 },
 "l4_colors":{
  "h":"571845aa",
@@ -10121,12 +10333,12 @@ var LESSON_ES={
  "tip":[["say","Zenbat urte dituzu?","¿Cuántos años tienes?","El euskera usa tener para la edad, igual que el español."],["say","Hogei urte ditut.","Tengo veinte años.","La respuesta mantiene esa forma."],["say","Bilbokoa naiz.","Soy de Bilbao.","Nongoa zara pregunta de dónde eres. Se responde poniendo -koa en el nombre del lugar. Detrás de n o l suele ser -goa, como en Irungoa naiz."],["note","Pixka bat, un poco, es la respuesta modesta a ingelesez hitz egiten duzu."]]
 },
 "l05_reading":{
- "h":"ae23a6d2",
+ "h":"f88b082c",
  "title":"Leer, escribir y escuchar",
  "blurb":"Cuatro verbos de todos los días, las personas que los hacen y un sustantivo muy útil.",
- "intro":"Cuatro verbos de todos los días, leer, escribir, escuchar y mirar. Tres de ellos te dan también la persona que lo hace. El sustantivo es hitza, palabra, que está dentro de dos expresiones corrientes.",
+ "intro":"Cuatro verbos de todos los días, leer, escribir, escuchar y mirar. Tres de ellos te dan también la persona que lo hace. El sustantivo es hitza, palabra, que aparece también en dos verbos corrientes.",
  "gtitle":"-le, quien lo hace",
- "tip":[["note","Añade -le a un verbo y obtienes la persona que lo hace."],["build",[["irakurri","leer"],["-le",""]],"irakurlea","un lector"],["build",[["entzun","escuchar"],["-le",""]],"entzulea","un oyente"],["build",[["idatzi","escribir"],["-le",""]],"idazlea","un escritor"],["note","Primero, cada verbo pierde su terminación y queda irakur-, entzu- e idaz-, donde la tz de idatzi pasa a z."],["say","hitza eman","prometer","Literalmente dar tu palabra, como en español."],["say","hitz egin","hablar","Literalmente hacer palabra."]]
+ "tip":[["note","Añade -le a un verbo y obtienes la persona que lo hace."],["build",[["irakurri","leer"],["-le",""]],"irakurlea","un lector"],["build",[["entzun","escuchar"],["-le",""]],"entzulea","un oyente"],["build",[["idatzi","escribir"],["-le",""]],"idazlea","un escritor"],["note","Primero, cada verbo pierde su terminación y queda irakur-, entzu- e idaz-, donde la tz de idatzi pasa a z."],["say","hitzeman","prometer","Se escribe junto. Separado, hitza eman es dar la palabra a alguien en una reunión."],["say","hitz egin","hablar","Literalmente hacer palabra."]]
 },
 "l8_body":{
  "h":"c4d6dfbe",
@@ -10137,10 +10349,10 @@ var LESSON_ES={
  "tip":[["say","Buruko mina dut.","Me duele la cabeza."],["note","Es buru, cabeza, más -ko, que significa de, y después mina, dolor, y dut, tengo."],["note","Hanka es la única palabra de esta lista cuya -a pertenece a la propia palabra, así que hanka es tanto pierna como la pierna."]]
 },
 "l9_nature":{
- "h":"40c2a4e3",
+ "h":"943406b4",
  "title":"La naturaleza",
  "blurb":"Montañas, mar, sol y lluvia.",
- "intro":"Montaña, mar y río. Sol, lluvia, nieve y viento. Un árbol, una flor y un pájaro. La costa vasca es una de las zonas más lluviosas de España. Su llovizna fina es zirimiri, una palabra que el español tomó como sirimiri o chirimiri.",
+ "intro":"Montaña, mar y río. Sol, lluvia, nieve y viento. Un árbol, una flor y un pájaro. La costa vasca es una de las zonas más lluviosas de España. Su llovizna fina es zirimiri, una palabra que el español tomó como sirimiri.",
  "gtitle":"Hablar del tiempo",
  "tip":[["note","El euskera dice que el tiempo hace lluvia."],["say","Euria egiten du.","Está lloviendo.","Literalmente hace lluvia."],["say","Elurra egiten du.","Está nevando.","La nieve funciona igual."],["say","Zirimiria egiten du.","Está lloviznando.","Y la llovizna también."],["note","Mendia, monte, está dentro de muchos apellidos y nombres de lugar. Mendizabal es monte ancho."]]
 },
@@ -10161,10 +10373,10 @@ var LESSON_ES={
  "tip":[["say","etxe handia","la casa grande","La palabra que describe va detrás del sustantivo, igual que el color."],["build",[["handi","grande"],["-ago","más"]],"handiago","más grande"],["note","Para comparar, añade -ago. Gehiago, más, se forma igual, a partir de gehi y -ago."],["warn","Ona es la excepción. Mejor es hobea, no onago. En cambio, el mejor se forma de manera regular y es onena, como handiena, el más grande."],["say","Zer berri?","¿Qué hay de nuevo?","Berria también significa noticia."]]
 },
 "l12_months":{
- "h":"7362297c",
+ "h":"3ec3e87d",
  "title":"Los meses del año",
  "blurb":"De enero a diciembre.",
- "intro":"Los doce meses. Cinco nombres vienen del latín, martxoa, apirila, maiatza, abuztua y abendua. Los demás son propios del euskera, y varios nombran las labores o el tiempo de la época, como uztaila, julio, de uzta, la cosecha.",
+ "intro":"Los doce meses. Algunos nombres vienen del latín, como maiatza, abuztua y abendua. Otros son propios del euskera, y varios nombran las labores o el tiempo de la época, como uztaila, julio, de uzta, la cosecha.",
  "gtitle":"Hil y cómo decir en qué mes",
  "tip":[["note","Hil significa mes y cierra cuatro de los nombres, urtarrila, otsaila, uztaila e iraila."],["build",[["otso","lobo"],["hil","mes"]],"otsaila","febrero"],["build",[["uzta","cosecha"],["hil","mes"]],"uztaila","julio"],["build",[["ira","helecho"],["hil","mes"]],"iraila","septiembre"],["note","En cada nombre hil pierde la h, y otso pasa a otsa-."],["note","Lo más probable es que urtarrila venga de urte berri, año nuevo, más la misma terminación de mes, desgastada con el tiempo."],["note","Estas son las explicaciones habituales."],["note","Para decir en qué mes pasa algo, el nombre termina en -an o -ean."],["pair",["martxoan","en marzo"],["urtarrilean","en enero"]]]
 },
@@ -10225,12 +10437,12 @@ var LESSON_ES={
  "tip":[["build",[["lagun","amigo"],["arte","el espacio intermedio"]],"lagunartea","el espacio entre amigos"],["note","La palabra laguna, amigo, comparte raíz con lagundu, ayudar."],["note","Auzoa es el barrio y auzolan es el trabajo que un barrio hace en común."],["build",[["auzo","barrio"],["apez","sacerdote"]],"auzapeza","alcalde"],["note","La o de auzo cae delante de apez."],["pair",["auzapeza","la palabra del norte"],["alkatea","la palabra del sur"]],["say","Jendea pozik dago.","La gente está contenta.","Jendea lleva el verbo en singular, igual que la gente en español."]]
 },
 "l75_errands":{
- "h":"0ff7036d",
+ "h":"8c7addba",
  "title":"Tiendas y recados",
  "blurb":"Cinco sitios del pueblo y el semáforo.",
  "intro":"Estos son los recados de un pueblo, el mercado, la panadería, la carnicería, la gasolinera y el bar. La sexta palabra es el semáforo.",
  "gtitle":"La terminación -tegi marca el lugar de algo",
- "tip":[["note","Okindegia, harategia y gasolindegia llevan -tegi, el lugar de algo, como en liburutegia. Detrás de n se escribe -degi."],["build",[["okin","panadero"],["-tegi",""]],"okindegia","panadería"],["build",[["haragi","carne"],["-tegi",""]],"harategia","carnicería"],["note","El gi de haragi cae delante de -tegi."],["note","En euskera una taberna es un bar, y en Euskal Herria es también donde se comen pintxos."]]
+ "tip":[["note","Okindegia, harategia y gasolindegia llevan -tegi, el lugar de algo, como en liburutegia. Detrás de n se escribe -degi."],["build",[["okin","panadero"],["-tegi",""]],"okindegia","panadería"],["build",[["haragi","carne"],["-tegi",""]],"harategia","carnicería"],["note","Harategia se forma sobre harat-, una forma que suele tomar haragi en los compuestos."],["note","En euskera una taberna es un bar, y en Euskal Herria es también donde se comen pintxos."]]
 },
 "l20_home":{
  "h":"7cf88ce6",
@@ -10249,20 +10461,20 @@ var LESSON_ES={
  "tip":[["pair",["oiloa","gallina"],["oilaskoa","el pollo del plato"]],["note","Saguzar, murciélago, es literalmente ratón viejo, de sagu."],["build",[["txakur","perro"],["kume","cría de un animal"]],"txakurkumea","un cachorro"],["note","Zaldiko-maldikoa, un tiovivo, se forma sobre zaldi, caballo."]]
 },
 "l26_market":{
- "h":"1f2fa777",
+ "h":"2e736cdc",
  "title":"En el mercado",
- "blurb":"Frutas y verduras, y de dónde vienen sus nombres.",
+ "blurb":"Frutas y verduras, y nombres que te sonarán.",
  "intro":"Lo que va en la cesta en el mercado. Tomate, patata, cebolla, zanahoria, lechuga, ajo, manzana y plátano.",
- "gtitle":"De dónde vienen los nombres",
- "tip":[["note","Varios de estos nombres vienen del español."],["forms",[["tomatea","de tomate"],["letxuga","de lechuga"],["azenarioa","de una forma antigua de zanahoria"]]],["note","Patata es la misma palabra que en español."],["note","Tipula se remonta al latín cepulla, cebollita, así que la palabra española cebolla es su prima y no su origen."],["note","Sagarra, manzana, es el sagar que encontraste dentro de sagardoa."]]
+ "gtitle":"Nombres que te sonarán",
+ "tip":[["note","Varios de estos nombres se parecen a los del español."],["forms",[["tomatea","como tomate"],["letxuga","como lechuga"],["azenarioa","como zanahoria"]]],["note","Patata es la misma palabra que en español."],["note","Sagarra, manzana, es el sagar que encontraste dentro de sagardoa."]]
 },
 "l27_table":{
- "h":"dfcdb83a",
+ "h":"d299ddf9",
  "title":"Sal, aceite y la mesa",
  "blurb":"Lo que va en la sartén y con qué te lo comes.",
  "intro":"Lo que va en la sartén y en la mesa. Sal, aceite, pimiento, azúcar y arroz. Té, verduras y chocolate. Después, el plato, la cuchara, el tenedor y el cuchillo.",
  "gtitle":"Una pequeña horca",
- "tip":[["build",[["sarde","una horca de labranza"],["-xka","forma un diminutivo"]],"sardexka","tenedor"],["note","Literalmente una pequeña horca. Mucha gente dice tenedorea, el préstamo del español."],["note","El mismo -xka aparece más adelante, donde suaviza los colores."],["pair",["gatza","sal"],["gazia","salado"]],["note","Gazta, queso, se suele relacionar con gatza, aunque no es seguro."],["note","Piperra es el pimiento que se cocina, rojo o verde. La especia, la pimienta, es piperbeltza."],["pair",["labana","cuchillo"],["aiztoa","otra palabra para cuchillo"]]]
+ "tip":[["build",[["sarde","una horca de labranza"],["-xka","forma un diminutivo"]],"sardexka","tenedor"],["note","Literalmente una pequeña horca. Mucha gente dice tenedorea, que se parece a la palabra española."],["note","El mismo -xka aparece más adelante, donde suaviza los colores."],["pair",["gatza","sal"],["gazia","salado"]],["note","Gazta, queso, se suele relacionar con gatza, aunque no es seguro."],["note","Piperra es el pimiento que se cocina, rojo o verde. La especia, la pimienta, es piperbeltza."],["pair",["labana","cuchillo"],["aiztoa","otra palabra para cuchillo"]]]
 },
 "l28_family2":{
  "h":"d55dc1c1",
@@ -10273,20 +10485,20 @@ var LESSON_ES={
  "tip":[["note","El euskera elige la palabra para un hermano según de quién sea hermano."],["forms",[["De un hombre","anaia","hermano"],["De un hombre","arreba","hermana"],["De una mujer","ahizpa","hermana"],["De una mujer","neba","hermano"]]],["say","Xabierren arreba","la hermana de Xabier","Hable quien hable."],["note","Neba es sobre todo vizcaíno, y muchos hablantes dicen anaia en su lugar."],["pair",["umea","la palabra de todos los días para un crío"],["haurra","la más neutra"]],["note","Gizon, hombre, es la raíz de gizaki, ser humano."]]
 },
 "l29_body2":{
- "h":"04619145",
+ "h":"ea1f091a",
  "title":"Más partes del cuerpo",
  "blurb":"Espalda, vientre, cuello, pelo y las partes que la primera lección se saltó.",
  "intro":"Más partes del cuerpo. Espalda, vientre, dientes, cuello, pelo y dedo, el propio cuerpo y un zapato. El patrón para decir dónde duele sigue funcionando, así que bizkarreko mina dut es \"Me duele la espalda\".",
- "gtitle":"Préstamos antiguos y nombres sencillos",
- "tip":[["note","Gorputza, cuerpo, viene probablemente del latín corpus, un préstamo de época romana."],["note","Algunas palabras de esta lección se forman con piezas sencillas."],["pair",["lepokoa","un collar, lo del cuello"],["hatz lodia","el pulgar, el dedo gordo"]],["note","Zapata es un préstamo romance y su -a final pertenece a la palabra, así que nunca lleva una segunda."],["say","Hortzetako mina dut.","Me duelen los dientes.","Hortzak es plural, así que la terminación es -etako."]]
+ "gtitle":"Una palabra del latín y nombres sencillos",
+ "tip":[["note","Gorputza, cuerpo, viene del latín corpus."],["note","Algunas palabras de esta lección se forman con piezas sencillas."],["pair",["lepokoa","un collar, lo del cuello"],["hatz lodia","el pulgar, el dedo gordo"]],["note","Zapata se parece al español zapato y su -a final pertenece a la palabra, así que nunca lleva una segunda."],["say","Hortzetako mina dut.","Me duelen los dientes.","Hortzak es plural, así que la terminación es -etako."]]
 },
 "l30_outdoors":{
- "h":"eed7880c",
+ "h":"6f5ae1e0",
  "title":"Bosques, campos y tiempo",
  "blurb":"Bosque, tierra, ovejas, vacas y el tiempo.",
  "intro":"Bosque, tierra, oveja y vaca. El tiempo que hace y la palabra para soleado. Después, tres medidas de tiempo, el segundo, el mes y el año.",
  "gtitle":"Palabras que se pueden desmontar",
- "tip":[["build",[["egun","día"],["aldi","un período"]],"eguraldia","el tiempo que hace"],["note","La n de egun se convierte en r."],["build",[["hil","luna o mes"],["bete","lleno"]],"hilabetea","mes"],["note","Hil pasa a hila- delante de bete. Literalmente un ciclo completo de la luna. Urtebete, un año entero, usa el mismo bete."],["build",[["eguzki","sol"],["-tsu","lleno de"]],"eguzkitsua","soleado"],["note","Basoa es bosque y basa- significa salvaje, como en Basajaun, el señor del bosque, una figura de la mitología vasca."]]
+ "tip":[["build",[["egun","día"],["aldi","un período"]],"eguraldia","el tiempo que hace"],["note","La n de egun se convierte en r."],["build",[["hil","luna o mes"],["bete","lleno"]],"hilabetea","mes"],["note","Hil pasa a hila- delante de bete. Literalmente un ciclo completo de la luna. Urtebete, un año entero, usa el mismo bete."],["build",[["eguzki","sol"],["-tsu","lleno de"]],"eguzkitsua","soleado"],["note","Basoa es bosque y basa- es una de sus formas combinatorias. Basajaun, una figura de la mitología vasca, es el señor del bosque."]]
 },
 "l31_feast":{
  "h":"a626e82b",
@@ -10321,12 +10533,12 @@ var LESSON_ES={
  "tip":[["note","Toma la forma que aprendiste y añade -ko. Detrás de n es -go."],["forms",[["ikusi","ikusiko","futuro de ver"],["lagundu","lagunduko","futuro de ayudar"],["esan","esango","futuro de decir"],["egin","egingo","futuro de hacer"],["joan","joango","futuro de ir"]]],["note","El verbo auxiliar se queda igual que en presente."],["say","Ikusiko dut.","Lo veré."],["say","Bihar egingo dut.","Lo haré mañana."],["say","Joango naiz.","Iré."],["say","Ez naiz etorriko.","No vendré.","Ez y naiz se adelantan juntos, como antes."]]
 },
 "l22_town":{
- "h":"394a3776",
+ "h":"09da1231",
  "title":"Lugares del pueblo",
  "blurb":"La plaza, la iglesia, el frontón, el puente.",
  "intro":"Los lugares que forman un pueblo, la plaza, la iglesia, el frontón, el puente, el parque, las tiendas y el banco. En la plaza se hacen las fiestas, los mercados y los bailes, y los pueblos crecieron a menudo alrededor de la iglesia.",
  "gtitle":"Qué hay en cada sitio y cómo lo llama la gente",
- "tip":[["note","El frontoia suele estar en la plaza o junto a ella. En muchos pueblos su pared era el lateral de la iglesia."],["note","Zubi, puente, está dentro de apellidos como Zubizarreta, lugar de los puentes viejos."],["pair",["farmazia","la palabra de los letreros"],["botika","lo que dice mucha gente"]],["note","Bankua puede ser tanto el banco del dinero como el banco para sentarse, igual que banco en español."]]
+ "tip":[["note","El frontoia suele estar en la plaza o junto a ella. En muchos pueblos su pared era el lateral de la iglesia."],["note","Zubi, puente, está dentro de apellidos como Zubizarreta, lugar de los puentes viejos."],["pair",["farmazia","farmacia"],["botika","farmacia, y también el medicamento"]],["note","Bankua puede ser tanto el banco del dinero como el banco para sentarse, igual que banco en español."]]
 },
 "l23_numbers2":{
  "h":"aacaf0c7",
@@ -10385,20 +10597,20 @@ var LESSON_ES={
  "tip":[["pair",["goxoa","la forma cariñosa y de todos los días"],["gozoa","la palabra estándar"]],["note","Las dos significan dulce y rico, así que sirven para alabar tanto un pastel como un guiso. La x de goxoa suena como la sh de show."],["build",[["izotz","hielo"],["-ki","forma un alimento"]],"izozkia","helado"],["note","La tz de izotz se suaviza en z delante de -ki."],["build",[["esne","leche"],["gaina","parte de arriba"]],"esnegaina","nata"],["note","Literalmente lo de encima de la leche."],["build",[["edan","beber"],["-ari",""]],"edaria","bebida"],["note","Aquí edan se acorta en ed-. Janaria es jan más el mismo -ari."]]
 },
 "l41_pantry":{
- "h":"7f32dee5",
+ "h":"497a3a0f",
  "title":"Alubias, setas y cerdo",
  "blurb":"La comida de todos los días que hay detrás de los platos famosos.",
  "intro":"La cocina de diario. Alubias, setas, cerdo, pasta, perejil, un vaso y una taza, además de la mantequilla, la harina, la miel y la canela de la repostería casera.",
  "gtitle":"Plurales, carne y recipientes",
- "tip":[["note","Babarrunak, alubias, y onddoak, setas, se dicen normalmente en plural, con -ak."],["build",[["txerri","cerdo"],["-ki",""]],"txerrikia","carne de cerdo"],["note","El mismo -ki que encontraste en izozkia."],["build",[["edan","beber"],["ontzi","recipiente"]],"edalontzia","un vaso"],["note","La n de edan se convierte en l."],["note","Itsasontzia, un barco, es literalmente un recipiente de mar."],["pair",["edalontzia","para agua y bebidas frías"],["katilua","para café con leche o chocolate caliente"]],["note","Pasta y kanela terminan en una -a propia."],["note","Perrexila, perejil, es lo que da el color verde a la saltsa berdea, la salsa verde."]]
+ "tip":[["note","Babarrunak, alubias, y onddoak, setas, se dicen normalmente en plural, con -ak."],["build",[["txerri","cerdo"],["-ki",""]],"txerrikia","carne de cerdo"],["note","El mismo -ki que encontraste en izozkia."],["build",[["edari","bebida"],["ontzi","recipiente"]],"edalontzia","un vaso"],["note","En esta palabra edari toma la forma edal-."],["note","Itsasontzia, un barco, es literalmente un recipiente de mar."],["pair",["edalontzia","para agua y bebidas frías"],["katilua","para café con leche o chocolate caliente"]],["note","Pasta y kanela terminan en una -a propia."],["note","Perrexila, perejil, es lo que da el color verde a la saltsa berdea, la salsa verde."]]
 },
 "l42_road":{
- "h":"fc1b1021",
+ "h":"9b6138f2",
  "title":"En la carretera",
  "blurb":"Carreteras, estaciones, coches y transporte público.",
  "intro":"Camino, mapa y estación. Coche, camión y autopista. Transporte público, un viaje, el viajero y la palabra para una entrada, sea la puerta o la de un concierto.",
  "gtitle":"Bide, el camino que hay dentro de las palabras",
- "tip":[["note","Bidea es el camino y recorre toda esta lección."],["build",[["auto","coche"],["bide","camino"]],"autobidea","autopista"],["note","Mucha gente dice autopista también en euskera."],["note","Por escrito, la Academia recomienda autoa para coche, el auto de autobidea. Kotxea es la palabra de todos los días."],["pair",["bidaia","un viaje"],["bidaiaria","un viajero"]],["note","Bidaia es una palabra aparte, no se forma sobre bide."],["note","Bidaiaria añade el -ari de sukaldaria."],["note","Geltokia, estación, viene de gelditu, parar. Es el lugar donde se para."],["pair",["sarrera","una entrada, la puerta y también la de un concierto"],["irteera","salida"]]]
+ "tip":[["note","Bidea es el camino y recorre toda esta lección."],["build",[["auto","coche"],["bide","camino"]],"autobidea","autopista"],["note","Mucha gente dice autopista también en euskera."],["note","Por escrito, Euskaltzaindia, la Academia de la Lengua Vasca, recomienda autoa para coche, el auto de autobidea. Kotxea es la palabra de todos los días."],["pair",["bidaia","un viaje"],["bidaiaria","un viajero"]],["note","Bidaia es una palabra aparte, no se forma sobre bide."],["note","Bidaiaria añade el -ari de sukaldaria."],["note","Geltokia, estación, viene de gelditu, parar. Es el lugar donde se para."],["pair",["sarrera","una entrada, la puerta y también la de un concierto"],["irteera","salida"]]]
 },
 "l43_papers":{
  "h":"12f972a2",
@@ -10430,7 +10642,7 @@ var LESSON_ES={
  "blurb":"Haya, roble, prado, lago y la arena de la orilla.",
  "intro":"Dos árboles destacan aquí, el haya y el roble, el árbol de Gernika. Con ellos llegan la hoja, el prado, el lago, la cordillera y la playa con su arena y su piedra.",
  "gtitle":"Las palabras largas se desmontan",
- "tip":[["build",[["mendi","montaña"],["lerro","línea"]],"mendilerroa","cordillera"],["note","Literalmente una línea de montañas."],["build",[["hondar","arena"],["-tza","una terminación de abundancia"]],"hondartza","playa"],["note","Literalmente un lugar con mucha arena. Harea es la otra palabra para arena y viene del latín arena, igual que la palabra española."],["note","Larrea, prado, es el larre de akelarre, aquelarre."],["note","Harritu, asombrarse, significa literalmente convertirse en piedra, como el español quedarse de piedra."]]
+ "tip":[["build",[["mendi","montaña"],["lerro","línea"]],"mendilerroa","cordillera"],["note","Literalmente una línea de montañas."],["build",[["hondar","arena"],["-tza","una terminación de abundancia"]],"hondartza","playa"],["note","Literalmente un lugar con mucha arena. Harea es la otra palabra para arena y viene del latín arena."],["note","Larrea, prado, es el larre de akelarre, aquelarre."],["note","Harritu, asombrarse, significa literalmente convertirse en piedra, como el español quedarse de piedra."]]
 },
 "l47_weather":{
  "h":"f4cb8e11",
@@ -10441,12 +10653,12 @@ var LESSON_ES={
  "tip":[["note","Varias palabras de esta lección se forman con otras que ya conoces."],["build",[["sagu","ratón"],["zahar","viejo"]],"saguzarra","murciélago"],["build",[["basa","salvaje"],["urde","cerdo"]],"basurdea","jabalí"],["note","La a de basa cae, y zahar se acorta en -zar, cuando las piezas se unen."],["note","Sugegorria, víbora, es literalmente serpiente roja."],["note","Ilargia, luna, puede venir de hil, mes, y argi, luz, aunque se discute."],["warn","No confundas hotsa, sonido, con hotza, frío. Hotsa lleva ts y hotza lleva tz."]]
 },
 "l48_house":{
- "h":"bba940bf",
+ "h":"ed88bf07",
  "title":"Por la casa",
  "blurb":"Armario, estante, espejo, cortina, manta.",
  "intro":"Ya conoces las habitaciones. Estas son las cosas que hay dentro, el armario, el techo, el suelo, el estante, la lámpara, el espejo, la cortina, la alfombra, la almohada y la manta.",
  "gtitle":"Sin género, y cuatro palabras que mantienen su -a",
- "tip":[["note","Los sustantivos del euskera no tienen género gramatical."],["note","Cuatro palabras de esta lección son préstamos que ya terminan en -a y nunca añaden otra, lanpara, gortina, alfonbra y manta."],["note","Gortina es la palabra de todos los días. Euskaltzaindia prefiere errezela."],["note","Burkoa, almohada, viene de buru, cabeza. Es lo de la cabeza, como lepokoa."],["warn","Cuidado con una vocal. Zorua es el suelo y zoroa es el loco."]]
+ "tip":[["note","Los sustantivos del euskera no tienen género gramatical."],["note","Cuatro palabras de esta lección ya terminan en -a y nunca añaden otra, lanpara, gortina, alfonbra y manta."],["note","Gortina es la palabra de todos los días. Euskaltzaindia, la Academia de la Lengua Vasca, prefiere errezela."],["note","Burkoa, almohada, viene de buru, cabeza. Es lo de la cabeza, como lepokoa."],["warn","Cuidado con una vocal. Zorua es el suelo y zoroa es el loco."]]
 },
 "l49_family":{
  "h":"d1d08a8b",
@@ -10481,20 +10693,20 @@ var LESSON_ES={
  "tip":[["note","Toma un número y añade -garren, y después la -a."],["forms",[["bi","bigarrena"],["hiru","hirugarrena"],["lau","laugarrena"],["bost","bosgarrena"]]],["note","Bost pierde su t."],["warn","Primero es la excepción. Es lehena, no batgarrena."],["say","lehenengo aldiz","por primera vez","Lehenengo es otra palabra corriente para primero."],["note","A diferencia de una palabra que describe, el ordinal va delante de su sustantivo y le pasa la -a."],["pair",["bosgarren solairua","el quinto piso"],["hirugarren aldiz","por tercera vez"]]]
 },
 "l52_farm":{
- "h":"64e42656",
+ "h":"794a6947",
  "title":"Animales de granja y de bosque",
  "blurb":"Burros, ciervos, patos y otros animales de granja y de bosque.",
  "intro":"Los animales del campo y del corral. Gato, lobo, cabra, conejo, burro, ciervo, ardilla, rata, paloma, pato, ganso y gallo.",
  "gtitle":"El gato rojo",
- "tip":[["pair",["otsoa","lobo"],["otsaila","febrero, que se suele explicar como el mes del lobo"]],["build",[["aker","macho cabrío"],["larre","prado"]],"akelarre","aquelarre, reunión de brujas"],["note","La r de aker cae en akelarre."],["build",[["katu","gato"],["gorri","rojo"]],"katagorria","ardilla"],["note","Literalmente un gato rojo. Katu pasa a ser kata- al principio de un compuesto, como en katakume."],["note","Oilarra, gallo, comparte raíz con oiloa, gallina, y oilaskoa, pollo."],["pair",["ahatea","pato, del latín anatem"],["antzara","ganso, del latín anser"]],["note","Arratoia, rata, es un préstamo con una vocal añadida delante, porque el euskera antiguo evitaba las palabras que empezaban por r. Por eso también Roma es Erroma."],["note","Usoa vale para todo tipo de palomas."]]
+ "tip":[["pair",["otsoa","lobo"],["otsaila","febrero, que se suele explicar como el mes del lobo"]],["build",[["aker","macho cabrío"],["larre","prado"]],"akelarre","aquelarre, reunión de brujas"],["note","La r de aker cae en akelarre."],["build",[["katu","gato"],["gorri","rojo"]],"katagorria","ardilla"],["note","Literalmente un gato rojo. Katu pasa a ser kata- al principio de un compuesto, como en katakume."],["note","Oilarra, gallo, comparte raíz con oiloa, gallina, y oilaskoa, pollo."],["pair",["ahatea","pato"],["antzara","ganso, una palabra que ya termina en -a"]],["note","Arratoia, rata, lleva una vocal añadida delante, porque el euskera antiguo no admitía la r al principio de palabra. Por eso también Roma es Erroma."],["note","Usoa vale para todo tipo de palomas."]]
 },
 "l53_sea":{
- "h":"c7159c92",
+ "h":"cec6fc76",
  "title":"Animales del mar y del cielo",
- "blurb":"Ballenas, pulpos, águilas y el cerdo de agua.",
+ "blurb":"Ballenas, pulpos, águilas y el cerdo humano.",
  "intro":"Animales del mar y del aire. Están el águila, la mariposa, el delfín, la ballena, el pulpo, el cangrejo y la gamba, y la palabra para mascota.",
- "gtitle":"Izurdea, el cerdo de agua",
- "tip":[["build",[["iz","agua, una raíz antigua"],["urde","cerdo"]],"izurdea","delfín"],["note","Esta es la explicación habitual, un cerdo de agua. Ya viste urde en basurdea, el jabalí, y el mismo iz puede estar en izotz, hielo."],["note","Los marinos vascos estuvieron entre los primeros balleneros comerciales de Europa. Cazaban la balea desde atalayas costeras en la Edad Media y llegaron a Terranova en el siglo XVI."],["note","El arrano beltza, el águila negra, fue un sello de los reyes de Navarra."]]
+ "gtitle":"Izurdea, el cerdo humano",
+ "tip":[["build",[["giza-","humano"],["urde","cerdo"]],"izurdea","delfín"],["note","Se cree que la palabra se forma así, de modo que sería un cerdo con aspecto humano. Giza- pierde la g y la a final cae delante de urde. Ya viste urde en basurdea, el jabalí."],["note","Los marinos vascos estuvieron entre los primeros balleneros comerciales de Europa. Cazaban la balea desde atalayas costeras en la Edad Media y llegaron a Terranova en el siglo XVI."],["note","El arrano beltza, el águila negra, fue un sello de los reyes de Navarra."]]
 },
 "l54_feeling":{
  "h":"5df4ec8f",
@@ -10545,12 +10757,12 @@ var LESSON_ES={
  "tip":[["build",[["sagardo","sidra"],["-tegi","lugar"]],"sagardotegia","sidrería"],["note","La misma terminación que en lantegia y liburutegia."],["note","Las sidrerías abren de enero a abril, y la sidra sale directamente de la barrica cuando alguien grita Txotx."],["build",[["kirol","deporte"],["-tegi",""]],"kiroldegia","polideportivo"],["note","En kiroldegia la terminación se escribe -degi, detrás de la l."],["note","Pintxo-pote es ir de bar en bar tomando un pintxo y una bebida en cada uno, algo habitual los jueves y viernes por la tarde."]]
 },
 "l60_colors3":{
- "h":"91cb48a5",
+ "h":"dadc2646",
  "title":"Más colores",
  "blurb":"Plata, marrón, gris, y claro frente a oscuro.",
  "intro":"Plata, marrón y gris, con las dos palabras que aclaran u oscurecen cualquier color, argia e iluna.",
  "gtitle":"Argi e ilun, claro y oscuro",
- "tip":[["note","Pon argia o iluna detrás de un color y le habrás cambiado el tono."],["pair",["urdin argia","azul claro"],["urdin iluna","azul oscuro"]],["note","El color pierde su -a y la lleva el tono, como con cualquier palabra que describe."],["say","zuri-horia","blanco y amarillo","Dos colores también pueden unirse, y la pareja nombra los dos."],["note","Berdexka es verdoso, con el -xka que convirtió la horca en tenedor, una horca pequeña."],["note","Tanto marroia como grisa vienen del español."]]
+ "tip":[["note","Pon argia o iluna detrás de un color y le habrás cambiado el tono."],["pair",["urdin argia","azul claro"],["urdin iluna","azul oscuro"]],["note","El color pierde su -a y la lleva el tono, como con cualquier palabra que describe."],["say","zuri-horia","blanco y amarillo","Dos colores también pueden unirse, y la pareja nombra los dos."],["note","Berdexka es verdoso, con el -xka que convirtió la horca en tenedor, una horca pequeña."],["note","Marroia y grisa se parecen al español marrón y gris."]]
 },
 "l61_town":{
  "h":"31f886ad",
@@ -10657,12 +10869,12 @@ var LESSON_ES={
  "tip":[["note","Repetir un color lo hace absoluto."],["forms",[["gorri-gorria","rojo vivo"],["beltz-beltza","negro azabache"],["zuri-zuria","blanco puro"]]],["note","La terminación -xka hace lo contrario. Urdinxka es azulado, como berdexka era verdoso."],["note","Argia e iluna siguen haciendo su trabajo."],["pair",["hori argia","amarillo claro"],["more iluna","morado oscuro"]],["note","Para un color que lleva el nombre de una cosa, añade kolorea."],["pair",["zilar kolorea","color plata"],["krema kolorea","color crema"]]]
 },
 "l51_working":{
- "h":"05eac906",
+ "h":"74532ea3",
  "title":"Trabajo y medio de vida",
  "blurb":"Sueldos, contratos, empresas y el papeleo que los rodea.",
  "intro":"Las palabras de la vida laboral, de la oferta de trabajo a la jubilación. Están profesión, sueldo, empresa, organización, industria, un negocio, el informe, el contrato, el currículum y el sindicato.",
  "gtitle":"Lanbidea, el camino del trabajo",
- "tip":[["build",[["lan","trabajo"],["bide","camino"]],"lanbidea","profesión"],["note","Literalmente el camino del trabajo. Bide es el camino de ibilbidea."],["say","Zein da zure lanbidea?","¿Cuál es tu profesión?","Para preguntar a qué se dedica alguien."],["build",[["lan","trabajo"],["eskaintza","oferta"]],"lan eskaintza","una oferta de trabajo"],["note","Erakundea, organización, se forma sobre eratu, formar u organizar."],["note","Soldata, negozioa y erretiroa son préstamos del romance o del español."]]
+ "tip":[["build",[["lan","trabajo"],["bide","camino"]],"lanbidea","profesión"],["note","Literalmente el camino del trabajo. Bide es el camino de ibilbidea."],["say","Zein da zure lanbidea?","¿Cuál es tu profesión?","Para preguntar a qué se dedica alguien."],["build",[["lan","trabajo"],["eskaintza","oferta"]],"lan eskaintza","una oferta de trabajo"],["note","Erakundea, organización, se forma sobre eratu, formar u organizar."],["note","Negozioa y erretiroa se parecen al español negocio y retiro."]]
 },
 "l52_insidebody":{
  "h":"5767a829",
@@ -10769,7 +10981,7 @@ var LESSON_ES={
  "tip":[["note","-jale, el que come, es jan más el -le de irakurlea, y jan pierde la n. Haragijalea come carne y belarjalea come hierba."],["pair",["haragijalea","el que come carne, de haragi, carne"],["belarjalea","el que come hierba, de belar, hierba"]],["note","Ahora ordena los animales que ya conoces."],["forms",[["ugaztunak","balea e izurdea"],["narrastiak","sugea y muskerra"],["anfibioa","igela"],["intsektuak","eulia y erlea"]]],["note","Basatia, salvaje, lleva basoa, el bosque, en su raíz. Su contrario es etxekoa, doméstico."]]
 },
 "l30_lineage":{
- "h":"60bc46d3",
+ "h":"7bc0b5d1",
  "title":"El linaje familiar",
  "blurb":"Antepasados, descendientes y la casa que los reúne.",
  "intro":"Antepasados y descendientes, una generación, el parentesco, la herencia, la familia política y la casa que los reúne. En la cultura vasca la casa familiar tiene nombre propio y se transmite, y muchos apellidos son nombres de caseríos. Arbola, árbol, está aquí por el Árbol de Gernika.",
@@ -10801,12 +11013,12 @@ var LESSON_ES={
  "tip":[["build",[["giza","humano"],["arte","el espacio intermedio"]],"gizartea","sociedad"],["note","Ya has visto las dos piezas."],["note","Giza eskubideak, derechos humanos, une giza al eskubideak que ya conoces."],["build",[["herritar","ciudadano"],["-tasuna",""]],"herritartasuna","ciudadanía"],["build",[["konpondu","arreglar"],["bide","camino"]],"konponbidea","solución"],["note","Literalmente el camino del arreglo. Primero, konpondu pierde su -du, como ezkondu en ezkongabea."],["note","Gutxiengoa, minoría, se forma sobre gutxien, los menos."]]
 },
 "l37_feelings2":{
- "h":"c885c943",
+ "h":"39959788",
  "title":"Los sentimientos más duros",
  "blurb":"Arrepentimiento, añoranza, compasión y el peso de echar algo de menos.",
  "intro":"Palabras para los sentimientos difíciles. Nostalgia y melancolía, congoja, arrepentimiento, desesperación, compasión, furia, odio, celos y un arrebato de ira.",
  "gtitle":"Sentimientos que puedes desmontar",
- "tip":[["build",[["bihotz","corazón"],["mina","dolor"]],"bihozmina","congoja"],["note","La tz de bihotz se suaviza en z."],["build",[["haserre","enfadado"],["aldi","un período"]],"haserrealdia","un arrebato de ira"],["note","Etsipena, desesperación, es lo contrario de itxaropena, esperanza."],["say","Damu dut.","Me arrepiento.","Expresa un remordimiento real, más profundo que barkatu."],["note","Nostalgia, melankolia y jelosia son préstamos, y nostalgia es la misma palabra que en español."]]
+ "tip":[["build",[["bihotz","corazón"],["mina","dolor"]],"bihozmina","congoja"],["note","La tz de bihotz se suaviza en z."],["build",[["haserre","enfadado"],["aldi","un período"]],"haserrealdia","un arrebato de ira"],["note","Etsipena, desesperación, es lo contrario de itxaropena, esperanza."],["say","Damu dut.","Me arrepiento.","Expresa un remordimiento real, más profundo que barkatu."],["note","Nostalgia es la misma palabra que en español, y melankolia y jelosia se parecen a melancolía y al francés jalousie."]]
 },
 "l38_world":{
  "h":"187b07c7",
@@ -10841,12 +11053,12 @@ var LESSON_ES={
  "tip":[["warn","Bilioia es un millón de millones, igual que el billón español y no como el billion inglés. Para ese, el euskera dice mila milioi, mil millones."],["note","Batez bestekoa, media, viene de la expresión batez beste, literalmente uno con otro."],["build",[["gora","arriba"],["behera","abajo"]],"gorabehera","arriba y abajo"],["build",[["gutxi","poco"],["gorabehera","arriba y abajo"]],"gutxi gorabehera","aproximadamente"],["note","Zenbakia, número, viene de zenbat, cuántos, y zenbaki osoa, un número entero, usa el osoa que ya conoces."]]
 },
 "l67_systems":{
- "h":"4a296649",
+ "h":"29c6d4e5",
  "title":"Los sistemas del cuerpo",
  "blurb":"Respiración, digestión, cirugía y las palabras de un diagnóstico.",
  "intro":"Vocabulario médico. Cirugía, tensión arterial, digestión, respiración, el sistema inmunitario, el sistema nervioso, cáncer, diabetes y actividad física. Algunos son términos internacionales y otros son compuestos vascos sencillos.",
  "gtitle":"Un dolor agudo y la casa de los enfermos",
- "tip":[["build",[["min","dolor"],["bizi","agudo"]],"minbizia","cáncer"],["note","Min bizi es un dolor agudo."],["build",[["eri","un enfermo"],["etxea","casa"]],"erietxea","hospital"],["note","Es una palabra de raíz vasca pero poco frecuente en el habla diaria, donde la gente dice ospitalea. El mismo eri está en hotzeria, un resfriado."],["note","Ebakuntza, cirugía, viene de ebaki, cortar."],["build",[["arnas-","aliento"],["-keta",""]],"arnasketa","respiración"],["note","La a de arnasa cae delante de -keta."]]
+ "tip":[["build",[["min","dolor"],["bizi","agudo"]],"minbizia","cáncer"],["note","Min bizi es un dolor agudo."],["build",[["eri","un enfermo"],["etxea","casa"]],"erietxea","hospital"],["note","Ospitalea es la palabra más frecuente. El mismo eri está en hotzeria, un resfriado."],["note","Ebakuntza, cirugía, viene de ebaki, cortar."],["build",[["arnas-","aliento"],["-keta",""]],"arnasketa","respiración"],["note","La a de arnasa cae delante de -keta."]]
 },
 "l68_gastronomy":{
  "h":"b0baaf7b",
@@ -10881,12 +11093,12 @@ var LESSON_ES={
  "tip":[["note","On significa bueno y cierra un deseo."],["pair",["egun on","buenos días"],["zorte on","buena suerte"]],["build",[["gau","noche"],["on","bueno"]],"gabon","buenas noches"],["note","La u de gau pasa a b en gabon."],["build",[["ongi","bien"],["etorri","venir"]],"ongi etorri","bienvenido"],["note","Osasuna significa salud, y dicho con la copa en alto es el brindis. Topa! es el otro brindis habitual."],["pair",["agur","la palabra que dices"],["agurra","el sustantivo, un saludo o una despedida"]],["note","Barkamen eske es más formal y más serio que barkatu."],["build",[["barkamen","perdón"],["eske","pidiendo"]],"barkamen eske","pidiendo perdón"],["say","Laguntza eske nator.","Vengo a pedir ayuda."]]
 },
 "l72_pairs":{
- "h":"811ddd50",
+ "h":"f740b0a7",
  "title":"Rico, pobre y preciso",
  "blurb":"Adjetivos que vienen con su contrario y se aprenden mejor por parejas.",
  "intro":"La mayoría viene con su contrario, que es la manera más fácil de aprenderlos. Son rico y pobre, débil y robusto, y correcto y equivocado. El séptimo es zehatza, preciso.",
  "gtitle":"Palabras que vienen por parejas",
- "tip":[["note","Apréndelas de dos en dos."],["forms",[["aberatsa","pobrea"],["ahula","sendoa"],["zuzena","okerra"]]],["note","Conociste zuzen como todo recto. Como adjetivo significa también correcto o justo, y zuzendu es corregir o dirigir."],["note","Okerra es tanto equivocado como torcido."],["note","Pobrea viene del latín, como el español pobre. Txiroa significa lo mismo."],["note","Sendoa también significa sano o sólido."],["say","zehatz-mehatz","con precisión"]]
+ "tip":[["note","Apréndelas de dos en dos."],["forms",[["aberatsa","pobrea"],["ahula","sendoa"],["zuzena","okerra"]]],["note","Conociste zuzen como todo recto. Como adjetivo significa también correcto o justo, y zuzendu es corregir o dirigir."],["note","Okerra es tanto equivocado como torcido."],["note","Pobre es la misma palabra que en español. Txiroa significa lo mismo."],["note","Sendoa también significa sano o sólido."],["say","zehatz-mehatz","con precisión"]]
 },
 "l73_cannot":{
  "h":"e402a453",
@@ -11096,6 +11308,33 @@ function skipTestWords(lessons){
   return out;
 }
 
+// Basque words in a lesson paragraph, picked out so the reader can see which
+// words are the ones to learn. It matches the lesson's own card headwords,
+// longest first, as whole words, in any case, in the intro and in the tip
+// box's plain lines. A lesson goes in this list only after its text has been
+// read for false matches, since some Basque words are also English or
+// Spanish words (on, hi, ni, su, da, lo, ama). Its list names any Basque
+// word the text uses that is not one of the lesson's own cards.
+var MARK_WORDS_LESSONS={l1_greetings:["gabon","on"]};
+var WORD_MARK={color:"#0E7A40",fontWeight:800};
+function markWords(text,words,extra){
+  var heads=[];
+  (words||[]).map(function(w){return w.basque;}).concat(extra||[]).forEach(function(x){var b=String(x||"").replace(/[!?\u00A1\u00BF.,]/g,"").trim().toLowerCase();if(b&&heads.indexOf(b)<0)heads.push(b);});
+  if(!text||!heads.length)return text;
+  heads.sort(function(a,b){return b.length-a.length;});
+  var alt=heads.map(function(h){return h.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ +/g,"\\s+");}).join("|");
+  var re;try{re=new RegExp("(^|[^\\p{L}])("+alt+")(?![\\p{L}])","giu");}catch(e){return text;}
+  var out=[],last=0,m,k=0;
+  while((m=re.exec(text))){
+    var s=m.index+m[1].length;
+    if(s>last)out.push(text.slice(last,s));
+    out.push(React.createElement("span",{key:k++,style:WORD_MARK},m[2]));
+    last=s+m[2].length;
+  }
+  if(last<text.length)out.push(text.slice(last));
+  return out;
+}
+
 // The tip box, drawn from typed pieces instead of one paragraph. A lesson
 // that has a tip array uses this; one that does not still shows grammar.body.
 // The body stays in the data either way: it is what check-lessons reads and
@@ -11108,13 +11347,14 @@ function skipTestWords(lessons){
 //   ["forms", [[...2 or 3 cells]...]]   a small table
 function TipParts(props){
   var E=React.createElement;var parts=props.parts||[];
+  var mk=props.mark||function(t){return t;};
   var ink="#093D24",soft="#3D7A5A",dark="#1A1A1A";
   var chip={backgroundColor:"#D4EDE0",color:"#093D24",borderRadius:8,padding:"2px 8px",fontSize:14,fontWeight:800,whiteSpace:"nowrap"};
   var small={fontSize:12.5,color:soft,fontWeight:600};
   function row(i,kids,extra){var st={padding:i===0?"0 0 9px":"9px 0",borderTop:i===0?"none":"1px solid #D4EDE0"};if(extra)for(var k in extra)st[k]=extra[k];return E("div",{key:i,style:st},kids);}
   return E("div",null,parts.map(function(p,i){
     var kind=p[0];
-    if(kind==="note")return row(i,E("p",{style:{margin:0,fontSize:14,color:ink,lineHeight:1.55,fontWeight:500}},p[1]));
+    if(kind==="note")return row(i,E("p",{style:{margin:0,fontSize:14,color:ink,lineHeight:1.55,fontWeight:500}},mk(p[1])));
     if(kind==="warn")return row(i,E("div",{style:{display:"flex",gap:8,alignItems:"flex-start",backgroundColor:"#FEF3C7",borderRadius:12,padding:"9px 11px"}},
       E("span",{style:{fontSize:13,fontWeight:900,color:"#92400E",flexShrink:0,lineHeight:1.5}},"!"),
       E("p",{style:{margin:0,fontSize:13.5,color:"#92400E",lineHeight:1.5,fontWeight:600}},p[1])));
@@ -11311,6 +11551,8 @@ function LearnScreen(props){
   if(selLesson){
     var lesson=selLesson;
     var words=lessonWords(lesson);
+    var markList=MARK_WORDS_LESSONS[lesson.id];
+    var mark=markList?function(t){return markWords(t,words,markList);}:null;
     var newWords=words.filter(function(w){var f=firstLessonFor(w.id);return !f||f.id===lesson.id;});
     var reviewWords=words.filter(function(w){var f=firstLessonFor(w.id);return f&&f.id!==lesson.id;});
     var isDone=doneLessons.indexOf(lesson.id)!==-1;
@@ -11334,7 +11576,7 @@ function LearnScreen(props){
       React.createElement("div",{style:{padding:"18px 16px calc(40px + env(safe-area-inset-bottom,0px))"}},
         // Intro teaching
         React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:18,padding:"18px",marginBottom:14,boxShadow:"0 1px 3px rgba(0,0,0,0.06)"}},
-          React.createElement("p",{style:{margin:0,fontSize:15,color:"#1A1A1A",lineHeight:1.6,fontWeight:500}},lesson.intro)
+          React.createElement("p",{style:{margin:0,fontSize:15,color:"#1A1A1A",lineHeight:1.6,fontWeight:500}},mark?mark(lesson.intro):lesson.intro)
         ),
         // How to read Basque, in Spanish only (see LESSON_ES)
         lesson.sound?React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:18,padding:"16px 18px",marginBottom:14,border:"1.5px solid #D4EDE0"}},
@@ -11351,7 +11593,7 @@ function LearnScreen(props){
             React.createElement("span",{style:{fontSize:16}},"\uD83D\uDCA1"),
             React.createElement("p",{style:{margin:0,fontSize:14,fontWeight:900,color:"#0E7A40"}},lesson.grammar.title)
           ),
-          lesson.tip?React.createElement(TipParts,{parts:lesson.tip}):React.createElement("p",{style:{margin:0,fontSize:14,color:"#093D24",lineHeight:1.6,fontWeight:500}},lesson.grammar.body)
+          lesson.tip?React.createElement(TipParts,{parts:lesson.tip,mark:mark}):React.createElement("p",{style:{margin:0,fontSize:14,color:"#093D24",lineHeight:1.6,fontWeight:500}},mark?mark(lesson.grammar.body):lesson.grammar.body)
         ),
         // Vocab section heading
         // New words first, then the ones an earlier lesson already taught.
@@ -11458,6 +11700,23 @@ function MenuScreen(props){
   var _sfx=useState(getSfxOn());var sfxOn=_sfx[0];var setSfxOnState=_sfx[1];
   useEffect(function(){try{STORE.get("sfx_on").then(function(r){setSfxOnState(!(r&&r.value==="0"));}).catch(function(){});}catch(e){}},[]);
   function openUrl(u){try{window.open(u,"_blank");}catch(e){}}
+  // Tell a friend opens the share sheet with a link to the app, in the app's
+  // language. Where there is no share sheet, the link is copied instead.
+  // Closing the sheet copies nothing.
+  var _cp=useState(false);var copied=_cp[0];var setCopied=_cp[1];
+  function tellAFriend(){
+    var url=LANG==="es"?SHARE_URL_ES:SHARE_URL_EN;
+    var text=TX("I'm learning Basque with Ikasi & Go.","Estoy aprendiendo euskera con Ikasi & Go.");
+    function copy(){
+      try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text+" "+url).then(function(){setCopied(true);}).catch(function(){});}}catch(e){}
+    }
+    try{
+      // One piece of text, sentence then link. Shared as two items, the sheet's
+      // own Copy button pasted the sentence and dropped the link.
+      if(navigator.share){navigator.share({text:text+" "+url}).catch(function(e){if(!e||e.name!=="AbortError")copy();});return;}
+    }catch(e){}
+    copy();
+  }
 
   function Row(p){
     return(
@@ -11473,8 +11732,8 @@ function MenuScreen(props){
   }
 
   return(
-  <div style={{minHeight:"100vh",backgroundColor:PAGE_BG}}>
-    <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",padding:"calc(var(--sat) + 10px) 16px 18px"}}>
+  <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG}}>
+    <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(var(--sat) + 10px)",paddingBottom:18,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)"}}>
       <button className="hit44" aria-label={TX("Back","Atrás")} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:10}}>←</button>
       <p style={{margin:0,fontSize:22,fontWeight:900,color:"#fff",letterSpacing:-0.4}}>{TX("Menu","Menú")}</p>
     </div>
@@ -11490,12 +11749,17 @@ function MenuScreen(props){
            badge={TX("English","Español")}
            onClick={function(){setLang(LANG==="es"?"en":"es");}}/>
       <Row emoji={"\u2B50"} title={TX("Rate this app","Valora esta app")} sub={TX("Leave a rating on the App Store","Deja una valoración en el App Store")} onClick={function(){openUrl(APP_STORE_REVIEW_URL);}}/>
+      <Row emoji={"\uD83D\uDC8C"} title={TX("Tell a friend","Recomienda la app")} sub={copied?TX("Link copied","Enlace copiado"):TX("Share a link to the app","Comparte un enlace a la app")} onClick={tellAFriend}/>
       {/* Apple's own page. Only a subscriber has anything to manage there. */}
       {(proKind==="sub"||proKind==="both")&&<Row emoji={"\uD83D\uDCB3"} title={TX("Manage subscription","Gestionar la suscripción")} sub={TX("Change or cancel it in your Apple account","Cámbiala o cancélala en tu cuenta de Apple")} onClick={function(){openUrl("https://apps.apple.com/account/subscriptions");}}/>}
 
       <p style={{margin:"8px 0 0",fontSize:11,fontWeight:800,color:"#A1A1AA",letterSpacing:0.3,paddingLeft:4}}>{TX("ABOUT","ACERCA DE")}</p>
       <Row emoji={"\uD83C\uDF0D"} title={TX("About this app and Basque","Sobre esta app y el euskera")} sub={TX("The introduction, again","La introducción, otra vez")} onClick={onReplayIntro}/>
       <Row emoji={"\uD83C\uDF10"} title="ikasiandgo.com" sub={TX("The website","La web")} onClick={function(){openUrl("https://ikasiandgo.com");}}/>
+      {/* Credit for the sources the notes are checked against. Euskaltzaindia's
+          legal notice asks that credit not imply endorsement, hence the last
+          sentence. */}
+      <p style={{margin:"6px 4px 0",fontSize:11,lineHeight:1.5,color:"#8E8E93"}}><strong style={{fontWeight:800}}>{TX("Sources.","Fuentes.")}</strong> {TX("We check card notes and lessons against the dictionaries of Euskaltzaindia, the Basque Language Academy, and the Elhuyar dictionaries. Words and examples are spellchecked with Xuxen. Ikasi & Go is independent and not endorsed by them.","Comprobamos las notas y las lecciones con los diccionarios de Euskaltzaindia, la Academia de la Lengua Vasca, y los diccionarios Elhuyar. Las palabras y los ejemplos se revisan con el corrector Xuxen. Ikasi & Go es independiente y no cuenta con su respaldo.")}</p>
 
       <div style={{display:"flex",justifyContent:"center",gap:16,marginTop:10}}>
         <button className="hit44" onClick={function(){openUrl(TX("https://ikasiandgo.com/privacy","https://ikasiandgo.com/es/privacidad"));}} style={{background:"none",border:"none",fontSize:11,color:"#A1A1AA",cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>{TX("Privacy Policy","Política de privacidad")}</button>
@@ -11536,8 +11800,8 @@ function FeedbackScreen(props){
      body:""}
   ];
   return(
-  <div style={{minHeight:"100vh",backgroundColor:PAGE_BG}}>
-    <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",padding:"calc(var(--sat) + 10px) 16px 18px"}}>
+  <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG}}>
+    <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(var(--sat) + 10px)",paddingBottom:18,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)"}}>
       <button className="hit44" aria-label={TX("Back","Atrás")} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:10}}>←</button>
       <p style={{margin:0,fontSize:22,fontWeight:900,color:"#fff",letterSpacing:-0.4}}>{TX("Tell me","Cuéntame")}</p>
       <p style={{margin:"3px 0 0",fontSize:13,color:"rgba(255,255,255,0.85)",fontWeight:600}}>{TX("This app is made by one person","Esta app la hace una sola persona")}</p>
