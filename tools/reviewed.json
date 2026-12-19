@@ -149,7 +149,7 @@
   "card:basatia": ["bc4b5a0fc1","2026-12-14","baseline 1.13"],
   "card:baserria": ["bd7a89c56b","2026-12-14","baseline 1.13"],
   "card:basoa": ["4ac9f4e1db","2026-12-16","second reader (\"one of its combining forms\" as it proposed)"],
-  "card:bat": ["45822ef4bf","2026-12-14","baseline 1.13"],
+  "card:bat": ["355b38bccc","2026-12-19","accuracy pass 2026-12-18","bi can go before or after its noun (Academy bi 1: Bi etxe. Etxe bi.; Elhuyar: izenaren ezker zein eskuinean); reworded on Joe's yes. Lesson 8 still says 'The other numbers come before it' and is left open on purpose"],
   "card:batez_bestekoa": ["2d04f64ae3","2026-12-14","baseline 1.13"],
   "card:batuketak": ["78557f70fd","2026-12-14","baseline 1.13"],
   "card:bazkaldu": ["d5ed1a572e","2026-12-15","second reader (Claude subagent)","Accuracy pass 2026-12-14: example sentence and translation fixes; haurra kept as is because lesson l3 quotes it. No problems found."],
