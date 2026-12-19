@@ -923,8 +923,8 @@
       "cefr": "A1",
       "topic": "colors",
       "pronunciation": "BEL-tsah",
-      "notes": "Ardo beltza, literally black wine, is red wine.",
-      "notesEs": "Ardo beltza, literalmente vino negro, es vino tinto.",
+      "notes": "Beltza is black. Ardo beltza, literally black wine, is red wine.",
+      "notesEs": "Beltza es negro. Ardo beltza, literalmente vino negro, es vino tinto.",
       "example": {
         "basque": "Familia honetako ardi beltza naiz!",
         "english": "I am the black sheep of this family!",
@@ -1071,8 +1071,8 @@
       "notesEs": "Zirimiria es la lluvia que cae en gotas muy finas. El español tomó la palabra como sirimiri.",
       "example": {
         "basque": "Zirimiria egiten du.",
-        "english": "It is drizzling.",
-        "spanish": "Está lloviznando."
+        "english": "It drizzles.",
+        "spanish": "Llovizna."
       }
     },
     {

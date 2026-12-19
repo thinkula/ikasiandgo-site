@@ -169,7 +169,7 @@
   "card:beldurra": ["8886fbba49","2026-12-19","accuracy pass 2026-12-18","checker batch 2: meaning, labels, note claims, example, and guide checked against the Academy dictionary and Elhuyar; nothing found"],
   "card:belea": ["893a84c2de","2026-12-14","baseline 1.13"],
   "card:beltz_beltza": ["1789c24ba5","2026-12-14","baseline 1.13"],
-  "card:beltza": ["6e6718a98c","2026-12-19","accuracy pass 2026-12-18","side words cut (rule 3), nothing added; Eulia's mandeulia sentence and Fruta's southern label still wait for Joe"],
+  "card:beltza": ["70b6dd8ab5","2026-12-19","main session","Beltza note now opens by saying beltza is black (the card's own gloss), on Joe's yes; lesson text untouched"],
   "card:beraz": ["08d0b89ebb","2026-12-14","baseline 1.13"],
   "card:berde_iluna": ["feec78e3b5","2026-12-14","baseline 1.13"],
   "card:berdea": ["ee683b9adc","2026-12-16","main session (origins batch 1: mesede and barkatu per EHHE, others softened to 'like Spanish'; ilusio both senses per Academy and Elhuyar; Lesson 71 already says it can mean illusion)"],
@@ -1059,7 +1059,7 @@
   "card:zilarra": ["b4b76dc642","2026-12-14","baseline 1.13"],
   "card:zilarra_kolorea": ["acfd65d2f6","2026-12-14","baseline 1.13"],
   "card:zinema": ["09ccfa01bc","2026-12-14","baseline 1.13"],
-  "card:zirimiria": ["0471092801","2026-12-18","main session","Rainfall line checked 2026-12-18 on Joe's 'do 14', card text unchanged: 'The Basque coast is one of the rainiest parts of Spain' holds. Spanish Wikipedia, San Sebastián, Clima: 'es una de las ciudades más lluviosas de España, con una media anual de unos 1566 mm'; English Wikipedia, Climate of Spain: annual precipitation 'ranges from more than 2,600 millimetres on the northwest of Galicia and in the Pyrenees near San Sebastián'; English Wikipedia, Green Spain: 'wetter than almost anywhere in Spain'. These are encyclopedia articles, not AEMET tables read directly."],
+  "card:zirimiria": ["2f3c4e8eab","2026-12-19","main session","weather verbs: egin is finished or habitual, ari izan is falling now (Academy notes under euria egin and elurra egin; Elhuyar agrees). Zirimiria follows the pattern, no source states it for drizzle directly; example now It drizzles / Llovizna on Joe's yes. Lesson 25 rows match the three cards, new row Euria ari du is the Academy's own example"],
   "card:ziur_ez_nago": ["819ee67a9f","2026-12-14","baseline 1.13"],
   "card:zoaz": ["1b2e91abd8","2026-12-14","baseline 1.13"],
   "card:zorionak": ["145079206e","2026-12-14","baseline 1.13"],
@@ -1140,7 +1140,7 @@
   "lesson:l48_taste": ["cd11432441","2026-12-14","baseline 1.13"],
   "lesson:l49_character": ["d36fa5c9a9","2026-12-14","baseline 1.13"],
   "lesson:l49_family": ["6b1bd1269c","2026-12-15","second reader (Claude subagent)","Re-read after fixes; no problems found."],
-  "lesson:l4_colors": ["33aa3b2958","2026-12-19","main session","cards under these lessons lost side words or had an origin restated (accuracy pass 2026-12-18); lesson text searched for every cut item, only the flag line in l4_colors touches one and the Ikurrina card supports it"],
+  "lesson:l4_colors": ["c246fd1882","2026-12-19","main session","Beltza note now opens by saying beltza is black (the card's own gloss), on Joe's yes; lesson text untouched"],
   "lesson:l50_ordinals": ["c9f88f98d4","2026-12-14","baseline 1.13"],
   "lesson:l50_shades": ["9c2bcd2458","2026-12-14","baseline 1.13"],
   "lesson:l50_talk": ["c792e8b942","2026-12-14","baseline 1.13"],
@@ -1201,5 +1201,5 @@
   "lesson:l89_plural": ["cee1376ea9","2026-12-14","baseline 1.13"],
   "lesson:l8_body": ["c16a0b4592","2026-12-19","main session","cards under these lessons lost side words or had an origin restated (accuracy pass 2026-12-18); lesson text searched for every cut item, only the flag line in l4_colors touches one and the Ikurrina card supports it"],
   "lesson:l90_future": ["6af3e1d2c4","2026-12-19","main session","cards under these lessons lost side words or had an origin restated (accuracy pass 2026-12-18); lesson text searched for every cut item, only the flag line in l4_colors touches one and the Ikurrina card supports it"],
-  "lesson:l9_nature": ["dd1a46402d","2026-12-18","main session","second-read fixes, groups 1 to 4, on Joe's yes of 2026-12-18: wording only, no new claims. Group 1: hotza is 'the cold' (Academy hotz 'Berorik eza'); leftover 'Euskara Batua spelling' sentence cut from Bakailaoa (Academy bakailao, no hit for bakalao); Arratoia's prothetic-vowel sentence tied to arratoi (EHHE s.v. errege, 'cf. arropa, arratoi') and sagua glossed mouse (Academy sagu); Estadioa 'A soccer field is futbol zelaia' (Academy 'Ik. futbol zelai'); Denda 'In the southern Basque Country a shopkeeper is dendaria' (Academy dendari Heg.). Group 2: 'in the south' now 'in the southern Basque Country' on seven cards and Mutila's north line spelled out; one article wording ('so no article is added') on Lanpara, Alfonbra, Antzara, Pasta, Zapata, and '-a' on Denda; Euskaltzaindia named in full in English on Merkea and Gortina; Spanish 'como el español X' reworded on Tendoia, Indizea, Tenperatura; 'En euskera' before pena and pasta in Spanish. Group 3: small grammar and pronoun fixes (Euria, Granatea, Pena, Mutila, Armairua, Plaza, Eraikina, Untxia, Ahatea, Izurdea, Gorputza, Landa, Frontoia, Parkea Spanish, Erietxea Spanish); Izurdea's 'the final a drops' carried into Lesson 69 text and tip, English and Spanish. Group 4: side sentences cut from Erietxea (osasun zentroa, has its own card), Tenperatura (Zenbat gradu daude?), Lanpara (Argia is light, has its own card), Bankua (aurrezki kutxa and Kutxabank), Espezia (the unverified cooking sentence); Parkea keeps Jolastokia until its own card exists, per Joe. Lesson texts scanned for lines leaning on the cut sentences: none. Lesson 48 still says 'the academy prefers errezela', to raise with Joe. Indizea, Maisua, Emakumea, Katilua, Pastela, Antzara, Mutila and Zubia sentence splits, and the pronunciation doubts are still open with Joe."]
+  "lesson:l9_nature": ["9c01cb324c","2026-12-19","main session","weather verbs: egin is finished or habitual, ari izan is falling now (Academy notes under euria egin and elurra egin; Elhuyar agrees). Zirimiria follows the pattern, no source states it for drizzle directly; example now It drizzles / Llovizna on Joe's yes. Lesson 25 rows match the three cards, new row Euria ari du is the Academy's own example"]
 }
