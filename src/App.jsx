@@ -4480,12 +4480,17 @@ function GamesScreen(props){
               <div style={{position:"absolute",inset:0,opacity:0.05,backgroundImage:"radial-gradient(circle,#fff 1px,transparent 1px)",backgroundSize:"16px 16px"}}/>
               <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",marginBottom:10,position:"relative"}}>
                 <span style={{fontSize:38,lineHeight:1}}>{g.emoji}</span>
-                {/* A badge for something new inside a game, which the card would
-                    otherwise not show. It sits beside the topic tag. It is
-                    meant to come off again once the thing is no longer new. */}
-                {g.badge&&<span style={{fontSize:11,fontWeight:900,color:"#412402",backgroundColor:"#FAC775",padding:"3px 10px",borderRadius:20,letterSpacing:0.4,marginTop:4,marginLeft:"auto",marginRight:6,whiteSpace:"nowrap"}}>{g.badge}</span>}
-                <span style={{fontSize:11,fontWeight:800,color:"rgba(255,255,255,0.95)",backgroundColor:"rgba(255,255,255,0.18)",padding:"3px 10px",borderRadius:20,letterSpacing:0.5,marginTop:4}}>{g.tag}</span>
-                {gLocked&&<span style={{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"3px 9px",borderRadius:20,letterSpacing:0.4,marginTop:4,marginLeft:6}}>PRO</span>}
+                {/* The pills sit together at the right. They used to be loose in
+                    the row, which spreads its items out, so on a locked card the
+                    PRO pill pushed the topic tag into the middle. */}
+                <span style={{display:"flex",alignItems:"flex-start",gap:6,marginTop:4}}>
+                  {/* A badge for something new inside a game, which the card would
+                      otherwise not show. It is meant to come off again once the
+                      thing is no longer new. */}
+                  {g.badge&&<span style={{fontSize:11,fontWeight:900,color:"#412402",backgroundColor:"#FAC775",padding:"3px 10px",borderRadius:20,letterSpacing:0.4,whiteSpace:"nowrap"}}>{g.badge}</span>}
+                  <span style={{fontSize:11,fontWeight:800,color:"rgba(255,255,255,0.95)",backgroundColor:"rgba(255,255,255,0.18)",padding:"3px 10px",borderRadius:20,letterSpacing:0.5}}>{g.tag}</span>
+                  {gLocked&&<span style={{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"3px 9px",borderRadius:20,letterSpacing:0.4}}>PRO</span>}
+                </span>
               </div>
               <p style={{margin:"0 0 4px",fontSize:18,fontWeight:900,color:"#fff",letterSpacing:-0.3,position:"relative"}}>{g.title}</p>
               <p style={{margin:0,fontSize:12,color:"rgba(255,255,255,0.75)",fontWeight:500,lineHeight:1.4,position:"relative"}}>{g.desc}</p>
