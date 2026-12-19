@@ -313,7 +313,7 @@
       "spanish": "Comida",
       "cefr": "A1",
       "topic": "food",
-      "pronunciation": "yah-NAH-ree-ah or hah-NAH-ree-ah",
+      "pronunciation": "yah-NAH-ree-ah",
       "notes": "Janaria is food. It comes from jan, to eat, and so does jatekoa, something to eat.",
       "notesEs": "Janaria es comida. Viene de jan, comer, igual que jatekoa, algo de comer.",
       "example": {
@@ -954,9 +954,9 @@
       "spanish": "Naranja",
       "cefr": "A1",
       "topic": "colors",
-      "pronunciation": "lah-RAN-yah or lah-RAN-hah",
-      "notes": "Laranja is the color and the fruit. It is like Spanish naranja. The j sounds like the y in yes in some areas and like the Spanish jota in others.",
-      "notesEs": "Laranja es el color y la fruta. Se parece al español naranja. La j suena como la y de yo en unas zonas y como la jota española en otras.",
+      "pronunciation": "lah-RAN-yah",
+      "notes": "Laranja is the color and the fruit. It is like Spanish naranja.",
+      "notesEs": "Laranja es el color y la fruta. Se parece al español naranja.",
       "example": {
         "basque": "Hau laranja da.",
         "english": "This is orange.",
@@ -1562,7 +1562,7 @@
       "spanish": "Restaurante",
       "cefr": "A1",
       "topic": "travel",
-      "pronunciation": "yah-TEH-cheh-ah or hah-TEH-cheh-ah",
+      "pronunciation": "yah-TEH-cheh-ah",
       "notes": "Jatetxea is a restaurant. It is jate, eating, from jan, plus etxe, house, so it is an eating house.",
       "notesEs": "Jatetxea es un restaurante. Es jate, comer, de jan, más etxe, casa, así que es una casa de comidas.",
       "example": {
@@ -6705,9 +6705,9 @@
       "spanish": "Comer",
       "cefr": "A1",
       "topic": "food",
-      "pronunciation": "YAN or HAN",
-      "notes": "Jan is to eat. Zer jan duzu? asks \"What did you eat?\" Jaten ari naiz is \"I am eating,\" and jan eta edan is eat and drink. The j sounds like the y in yes in some areas and like the Spanish jota in others.",
-      "notesEs": "Jan es comer. Zer jan duzu? pregunta \"¿Qué has comido?\". Jaten ari naiz es \"Estoy comiendo\" y jan eta edan es comer y beber. La j suena como la y de yo en unas zonas y como la jota española en otras.",
+      "pronunciation": "YAN",
+      "notes": "Jan is to eat. Zer jan duzu? asks \"What did you eat?\" Jaten ari naiz is \"I am eating,\" and jan eta edan is eat and drink.",
+      "notesEs": "Jan es comer. Zer jan duzu? pregunta \"¿Qué has comido?\". Jaten ari naiz es \"Estoy comiendo\" y jan eta edan es comer y beber.",
       "example": {
         "basque": "Jan eta edan!",
         "english": "Eat and drink!",
