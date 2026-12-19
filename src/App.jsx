@@ -8727,9 +8727,9 @@ var LESSONS=[
     emoji:"\uD83D\uDD22",
     blurb:"The numbers one through ten.",
     intro:"The numbers one to ten, for prices, ages, times, and amounts. Count them out loud, bat, bi, hiru, lau, bost, sei, zazpi, zortzi, bederatzi, and hamar.",
-    grammar:{title:"How they sound, and what else they do",body:"Lau rhymes with the English now, and sei sounds like say. The z in zazpi and zortzi sounds like the English s, and the h in hiru and hamar is silent. Bat is one and also a, so etxe bat is a house. Bat comes after its noun. The other numbers come before it, and the noun takes no plural ending, as in bi etxe, two houses. From hogei, twenty, Basque counts in twenties. Hogeita hamar, twenty and ten, is 30."},
+    grammar:{title:"How they sound, and what else they do",body:"Lau rhymes with the English now, and sei sounds like say. The z in zazpi and zortzi sounds like the English s, and the h in hiru and hamar is silent. Bat is one and also a, so etxe bat is a house. Bat comes after its noun. Most other numbers come before it, and the noun takes no plural ending, as in bi etxe, two houses. From hogei, twenty, Basque counts in twenties. Hogeita hamar, twenty and ten, is 30."},
     wordIds:["bat","bi","hiru","lau","bost","sei","zazpi","zortzi","bederatzi","hamar"],
-    tip:[["pair",["lau","rhymes with the English now"],["sei","sounds like say"]],["note","The z in zazpi and zortzi sounds like the English s, and the h in hiru and hamar is silent."],["say","etxe bat","a house","Bat is one and also a."],["note","Bat comes after its noun. The other numbers come before it, and the noun takes no plural ending, as in bi etxe, two houses."],["note","From hogei, twenty, Basque counts in twenties. Hogeita hamar, twenty and ten, is 30."]],
+    tip:[["pair",["lau","rhymes with the English now"],["sei","sounds like say"]],["note","The z in zazpi and zortzi sounds like the English s, and the h in hiru and hamar is silent."],["say","etxe bat","a house","Bat is one and also a."],["note","Bat comes after its noun. Most other numbers come before it, and the noun takes no plural ending, as in bi etxe, two houses."],["note","From hogei, twenty, Basque counts in twenties. Hogeita hamar, twenty and ten, is 30."]],
   },
   {
     id:"l3_family",
@@ -10222,12 +10222,12 @@ var LESSON_ES={
  "tip":[["build",[["gero","luego"],["arte","hasta"]],"gero arte","hasta luego"],["build",[["bihar","mañana"],["arte","hasta"]],"bihar arte","hasta mañana"],["note","A lo largo del día los saludos son egun on, arratsalde on y gau on, o gabon en el sur."],["build",[["gau","noche"],["on","bueno"]],"gabon","buenas noches"],["note","Gabon une gau y on en una sola palabra. La b viene de gab-, la forma que toma gau en buena parte del suroeste."],["build",[["ongi","bien"],["etorri","venir"]],"ongi etorri","bienvenido"],["say","Kaixo, aspaldiko!","¡Hola, cuánto tiempo!","Aspaldiko se dice a alguien a quien no ves desde hace siglos."],["say","Aupa, zer moduz?","Hola, ¿qué tal?","Aupa es un hola informal entre amigos. También sirve para animar, como en Aupa neskak!, \"¡Ánimo, chicas!\"."],["say","Iepa, Maite!","¡Hola, Maite!","Iepa es otro saludo informal."]]
 },
 "l2_numbers":{
- "h":"ba251a4a",
+ "h":"29c4bebd",
  "title":"Contar hasta diez",
  "blurb":"Los números del uno al diez.",
  "intro":"Los números del uno al diez, para precios, edades, horas y cantidades. Cuéntalos en voz alta, bat, bi, hiru, lau, bost, sei, zazpi, zortzi, bederatzi y hamar.",
  "gtitle":"Cómo suenan y qué más hacen",
- "tip":[["pair",["lau","suena como la primera sílaba de laurel"],["sei","suena como seis sin la s final"]],["note","La z de zazpi y zortzi suena parecida a una s, no como la z del español, y la h de hiru y hamar es muda."],["say","etxe bat","una casa","Bat es uno y también un o una."],["note","Bat va detrás de su sustantivo. Los demás números van delante y el sustantivo no lleva terminación de plural, como en bi etxe, dos casas."],["note","A partir de hogei, veinte, el euskera cuenta de veinte en veinte. Hogeita hamar, veinte y diez, es 30."]]
+ "tip":[["pair",["lau","suena como la primera sílaba de laurel"],["sei","suena como seis sin la s final"]],["note","La z de zazpi y zortzi suena parecida a una s, no como la z del español, y la h de hiru y hamar es muda."],["say","etxe bat","una casa","Bat es uno y también un o una."],["note","Bat va detrás de su sustantivo. La mayoría de los demás números van delante y el sustantivo no lleva terminación de plural, como en bi etxe, dos casas."],["note","A partir de hogei, veinte, el euskera cuenta de veinte en veinte. Hogeita hamar, veinte y diez, es 30."]]
 },
 "l3_family":{
  "h":"c0072e92",
