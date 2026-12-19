@@ -238,8 +238,12 @@ function rcSubActive(ci){
   return !!(subs&&subs.indexOf&&subs.indexOf(RC_SUB_PRODUCT_ID)!==-1);
 }
 // Opens the App Store page with the review sheet already up.
-const APP_STORE_URL="https://apps.apple.com/app/id6779068134";
 const APP_STORE_REVIEW_URL="https://apps.apple.com/app/id6779068134?action=write-review";
+// What Tell a friend shares. These pages on the website forward straight to
+// the App Store. A message that carries the App Store link gets a preview
+// picture chosen by Apple. A message that carries one of these gets ours.
+const SHARE_URL_EN="https://ikasiandgo.com/get/";
+const SHARE_URL_ES="https://ikasiandgo.com/es/get/";
 // Pro if the entitlement is active OR the lifetime product was purchased. The
 // product-id fallback covers the window right after store setup when the
 // entitlement mapping has not yet propagated to a fresh CustomerInfo.
@@ -11696,11 +11700,12 @@ function MenuScreen(props){
   var _sfx=useState(getSfxOn());var sfxOn=_sfx[0];var setSfxOnState=_sfx[1];
   useEffect(function(){try{STORE.get("sfx_on").then(function(r){setSfxOnState(!(r&&r.value==="0"));}).catch(function(){});}catch(e){}},[]);
   function openUrl(u){try{window.open(u,"_blank");}catch(e){}}
-  // Tell a friend opens the share sheet with the App Store link. Where there is
-  // no share sheet, the link is copied instead. Closing the sheet copies nothing.
+  // Tell a friend opens the share sheet with a link to the app, in the app's
+  // language. Where there is no share sheet, the link is copied instead.
+  // Closing the sheet copies nothing.
   var _cp=useState(false);var copied=_cp[0];var setCopied=_cp[1];
   function tellAFriend(){
-    var url=APP_STORE_URL;
+    var url=LANG==="es"?SHARE_URL_ES:SHARE_URL_EN;
     var text=TX("I'm learning Basque with Ikasi & Go.","Estoy aprendiendo euskera con Ikasi & Go.");
     function copy(){
       try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text+" "+url).then(function(){setCopied(true);}).catch(function(){});}}catch(e){}
