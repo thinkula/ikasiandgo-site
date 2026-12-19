@@ -1051,12 +1051,12 @@
       "cefr": "A1",
       "topic": "nature",
       "pronunciation": "EH-oo-ree-ah",
-      "notes": "Euria egiten du is \"It is raining,\" literally \"It makes rain.\" The Basque coast is one of the rainiest parts of Spain. Its fine rain is zirimiri.",
-      "notesEs": "Euria egiten du es \"Está lloviendo\", literalmente \"Hace lluvia\". La costa vasca es una de las zonas más lluviosas de España. Su lluvia fina es zirimiri.",
+      "notes": "Euria egiten du is \"It rains,\" literally \"It makes rain.\" Euria ari du is \"It is raining.\" The Basque coast is one of the rainiest parts of Spain. Its fine rain is zirimiri.",
+      "notesEs": "Euria egiten du es \"Llueve\", literalmente \"Hace lluvia\". Euria ari du es \"Está lloviendo\". La costa vasca es una de las zonas más lluviosas de España. Su lluvia fina es zirimiri.",
       "example": {
         "basque": "Euria egiten du.",
-        "english": "It is raining.",
-        "spanish": "Está lloviendo."
+        "english": "It rains.",
+        "spanish": "Llueve."
       }
     },
     {
@@ -1099,12 +1099,12 @@
       "cefr": "A1",
       "topic": "nature",
       "pronunciation": "eh-LOOR-rah",
-      "notes": "Elurra egiten du is \"It is snowing,\" literally \"It makes snow.\" The Pyrenees get heavy snow.",
-      "notesEs": "Elurra egiten du es \"Está nevando\", literalmente \"Hace nieve\". En los Pirineos nieva mucho.",
+      "notes": "Elurra egiten du is \"It snows,\" literally \"It makes snow.\" Elurra ari du is \"It is snowing.\" The Pyrenees get heavy snow.",
+      "notesEs": "Elurra egiten du es \"Nieva\", literalmente \"Hace nieve\". Elurra ari du es \"Está nevando\". En los Pirineos nieva mucho.",
       "example": {
         "basque": "Elurra egiten du.",
-        "english": "It is snowing.",
-        "spanish": "Está nevando."
+        "english": "It snows.",
+        "spanish": "Nieva."
       }
     },
     {
