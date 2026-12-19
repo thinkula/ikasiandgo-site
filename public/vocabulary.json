@@ -10798,13 +10798,13 @@
     {
       "id": "idazkaria",
       "basque": "Idazkaria",
-      "english": "Secretary / Administrator",
-      "spanish": "Secretario / Administrativo",
+      "english": "Secretary",
+      "spanish": "Secretario",
       "cefr": "A1",
       "topic": "work",
       "pronunciation": "ee-das-KAH-ree-ah",
-      "notes": "Idazkaria is a secretary or administrator. It joins idaz-, write, and -kari. Idazkari nagusia is secretary general.",
-      "notesEs": "Idazkaria es un secretario o un administrativo. Une idaz-, escribir, y -kari. Idazkari nagusia es secretario general.",
+      "notes": "Idazkaria is a secretary. It joins idaz-, write, and -kari. Idazkari nagusia is secretary general.",
+      "notesEs": "Idazkaria es un secretario. Une idaz-, escribir, y -kari. Idazkari nagusia es secretario general.",
       "example": {
         "basque": "Idazkaria hemen dago.",
         "english": "The secretary is here.",
