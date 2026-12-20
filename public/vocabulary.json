@@ -6642,8 +6642,8 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "pee-PER-rah",
-      "notes": "Piperra is a pepper, and piperrak is peppers. Piper gorria is a red pepper, and piper berdea is a green one. Piperrada is a Basque stew of peppers and tomato. Gernikako piperrak are small green peppers from Gernika.",
-      "notesEs": "Piperra es un pimiento y piperrak es pimientos. Piper gorria es un pimiento rojo y piper berdea es uno verde. Piperrada es un guiso vasco de pimientos y tomate. Gernikako piperrak son pimientos verdes pequeños de Gernika.",
+      "notes": "Piperra is a pepper, and piperrak is peppers. Piper gorria is a red pepper, and piper berdea is a green one. Piperrada is a Basque dish of fried peppers, often with tomato. Gernikako piperrak are small green peppers from Gernika.",
+      "notesEs": "Piperra es un pimiento y piperrak es pimientos. Piper gorria es un pimiento rojo y piper berdea es uno verde. Piperrada es un plato vasco de pimientos fritos, a menudo con tomate. Gernikako piperrak son pimientos verdes pequeños de Gernika.",
       "example": {
         "basque": "Piper gorria ala berdea?",
         "english": "Red pepper or green?",
@@ -9165,13 +9165,13 @@
     {
       "id": "piperrada",
       "basque": "Piperrada",
-      "english": "Piperade / Pepper stew",
-      "spanish": "Piperrada (guiso de pimientos)",
+      "english": "Piperade / Fried peppers",
+      "spanish": "Piperrada (fritada de pimientos)",
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "pee-per-RAH-dah",
-      "notes": "Piperrada is a Basque stew of peppers and tomato, from piper, pepper. It is eaten with eggs, with cod, or on the side, and across southwest France too.",
-      "notesEs": "Piperrada es un guiso vasco de pimientos y tomate, de piper, pimiento. Se come con huevos, con bacalao o de guarnición, y también en todo el suroeste de Francia.",
+      "notes": "Piperrada is a Basque dish of fried peppers, often with tomato, from piper, pepper. It is eaten with eggs, with cod, or on the side, and across southwest France too.",
+      "notesEs": "Piperrada es un plato vasco de pimientos fritos, a menudo con tomate, de piper, pimiento. Se come con huevos, con bacalao o de guarnición, y también en todo el suroeste de Francia.",
       "example": {
         "basque": "Piperrada prestatzen dut.",
         "english": "I prepare piperade.",
