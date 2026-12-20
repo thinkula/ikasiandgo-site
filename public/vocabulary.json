@@ -4988,8 +4988,8 @@
       "cefr": "A1",
       "topic": "greetings",
       "pronunciation": "lah-GOON-tsah",
-      "notes": "Laguntza is help. Laguntza! is \"Help!\", and laguntza behar dut is \"I need help.\"",
-      "notesEs": "Laguntza es ayuda. Laguntza! es \"¡Ayuda!\" y laguntza behar dut es \"Necesito ayuda\".",
+      "notes": "Laguntza is help. Laguntza behar dut is \"I need help.\"",
+      "notesEs": "Laguntza es ayuda. Laguntza behar dut es \"Necesito ayuda\".",
       "example": {
         "basque": "Laguntza behar dut.",
         "english": "I need help.",
