@@ -6930,8 +6930,8 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "sah-goo-SAR-rah",
-      "notes": "Saguzarra is a bat. It joins sagu, mouse, and zahar, old, so it is literally old mouse. Zahar shortens to -zar here. Saguzarrak is the plural. Saguzarrek intsektuak jaten dituzte is \"Bats eat insects.\"",
-      "notesEs": "Saguzarra es un murciélago. Une sagu, ratón, y zahar, viejo, así que es literalmente ratón viejo. Aquí zahar se acorta en -zar. Saguzarrak es el plural. Saguzarrek intsektuak jaten dituzte es \"Los murciélagos comen insectos\".",
+      "notes": "Saguzarra is a bat. It is often explained as old mouse, from sagu, mouse, and zahar, old, shortened to -zar. Saguzarrak is the plural. Saguzarrek intsektuak jaten dituzte is \"Bats eat insects.\"",
+      "notesEs": "Saguzarra es un murciélago. A menudo se explica como ratón viejo, de sagu, ratón, y zahar, viejo, acortado en -zar. Saguzarrak es el plural. Saguzarrek intsektuak jaten dituzte es \"Los murciélagos comen insectos\".",
       "example": {
         "basque": "Saguzarrek gauez hegan egiten dute.",
         "english": "Bats fly at night.",
@@ -15080,8 +15080,8 @@
       "cefr": "A1",
       "topic": "animals",
       "pronunciation": "SAH-goo-ah",
-      "notes": "Sagu is mouse, the root. Like English, Basque uses sagua for the computer mouse too. Saguzar is a bat, literally old mouse.",
-      "notesEs": "Sagu es ratón, la raíz. Igual que el español, el euskera usa sagua también para el ratón del ordenador. Saguzar es un murciélago, literalmente ratón viejo.",
+      "notes": "Sagu is mouse, the root. Like English, Basque uses sagua for the computer mouse too. Saguzar is a bat, often explained as old mouse.",
+      "notesEs": "Sagu es ratón, la raíz. Igual que el español, el euskera usa sagua también para el ratón del ordenador. Saguzar es un murciélago, que a menudo se explica como ratón viejo.",
       "example": {
         "basque": "Sagua txikia da.",
         "english": "The mouse is small.",
