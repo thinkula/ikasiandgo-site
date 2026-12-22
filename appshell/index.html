@@ -3,6 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+/*
+ * iPad: the whole interface, enlarged.
+ *
+ * The app is laid out for a phone, in one column 620 points wide on a
+ * tablet. On a 13-inch iPad that column was 60% of the width, with
+ * phone-size text and the bottom third of the home screen empty. This scales
+ * the page up, the way a photo is enlarged, so the column fills about 80% of
+ * the width. Nothing in the layout itself changes.
+ *
+ * The scale is capped by the height (the screen must still show 800 points
+ * top to bottom, which is what holds it down in landscape) and at 1.4. A
+ * window under 700 points wide, which covers every iPhone in portrait and a
+ * narrow Split View, is left at 1.
+ *
+ * It is done with the viewport tag's initial-scale and no width, so the web
+ * view works out the layout width itself and rotation and Split View follow
+ * without help. At launch the web view may not know its size yet, so this
+ * tries again as the page loads.
+ *
+ * The keyboard shrinks the web view. That must not count as a shorter
+ * screen, or the page would shrink every time a field is tapped. So nothing
+ * is recalculated while a field has the focus.
+ */
+(function(){
+  var m=document.querySelector('meta[name="viewport"]');if(!m)return;
+  var BASE=m.getAttribute('content');
+  var COL=620,FILL=0.8,TALL=800,MOST=1.4,FROM=700;
+  var s=1;
+  function typing(){var a=document.activeElement;return !!(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'));}
+  function pick(w,h){if(w<FROM)return 1;return Math.max(1,Math.min(w*FILL/COL,h/TALL,MOST));}
+  function apply(){
+    if(typing())return;
+    var w=window.innerWidth*s,h=window.innerHeight*s;
+    if(!w||!h)return;
+    var n=Math.round(pick(w,h)*100)/100;
+    if(Math.abs(n-s)<0.02)return;
+    s=n;
+    m.setAttribute('content',n===1?BASE:'initial-scale='+n+', minimum-scale='+n+', maximum-scale='+n+', user-scalable=no, viewport-fit=cover');
+  }
+  function soon(){setTimeout(apply,60);}
+  apply();
+  window.addEventListener('resize',soon);
+  window.addEventListener('orientationchange',soon);
+  document.addEventListener('focusout',function(){setTimeout(apply,400);});
+  document.addEventListener('DOMContentLoaded',apply);
+  window.addEventListener('load',apply);
+  [50,200,600,1500].forEach(function(t){setTimeout(apply,t);});
+})();
+</script>
 <title>Ikasi &amp; Go</title>
 <script>
 /*
