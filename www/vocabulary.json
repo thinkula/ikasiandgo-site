@@ -12598,9 +12598,9 @@
       "notes": "Kenketa is subtraction, from ken, minus. Kenketa egin is to do subtraction. The four operations are batuketa, addition, kenketa, subtraction, biderketa, multiplication, and zatiketa, division.",
       "notesEs": "Kenketa es resta, de ken, menos. Kenketa egin es hacer una resta. Las cuatro operaciones son batuketa (suma), kenketa (resta), biderketa (multiplicación) y zatiketa (división).",
       "example": {
-        "basque": "Kenketa erraza da. Bost ken hiru, bi.",
-        "english": "Subtraction is easy. Five minus three is two.",
-        "spanish": "La resta es fácil. Cinco menos tres, dos."
+        "basque": "Kenketa erraza da. Bost ken hiru berdin bi.",
+        "english": "Subtraction is easy. Five minus three equals two.",
+        "spanish": "La resta es fácil. Cinco menos tres es igual a dos."
       }
     },
     {
@@ -12611,8 +12611,8 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "bee-der-KEH-tah",
-      "notes": "Biderketa is multiplication. Bider is times or multiplied by. Biderketa-taula is a multiplication table. Bi bider hiru sei da is \"Two times three is six.\"",
-      "notesEs": "Biderketa es multiplicación. Bider significa por, en el sentido de multiplicado por. Biderketa-taula es una tabla de multiplicar. Bi bider hiru sei da es \"Dos por tres son seis\".",
+      "notes": "Biderketa is multiplication. Bider is times or multiplied by. Biderketa-taula is a multiplication table. Bi bider hiru berdin sei is \"Two times three equals six.\"",
+      "notesEs": "Biderketa es multiplicación. Bider significa por, en el sentido de multiplicado por. Biderketa-taula es una tabla de multiplicar. Bi bider hiru berdin sei es \"Dos por tres es igual a seis\".",
       "example": {
         "basque": "Biderketa-taula ikasi behar duzu.",
         "english": "You need to learn the multiplication table.",
@@ -12627,8 +12627,8 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "sah-tee-KEH-tah",
-      "notes": "Zatiketa is division. Zati is part, and it is also the word for divided by. Zatiketa egin is to do division. Hamar zati bi bost da is \"Ten divided by two is five.\" Zatikia is a fraction.",
-      "notesEs": "Zatiketa es división. Zati es parte, y es también la palabra para dividido entre. Zatiketa egin es hacer una división. Hamar zati bi bost da es \"Diez entre dos son cinco\". Zatikia es una fracción.",
+      "notes": "Zatiketa is division. Zati is part, and it is also the word for divided by. Zatiketa egin is to do division. Hamar zati bi berdin bost is \"Ten divided by two equals five.\" Zatikia is a fraction.",
+      "notesEs": "Zatiketa es división. Zati es parte, y es también la palabra para dividido entre. Zatiketa egin es hacer una división. Hamar zati bi berdin bost es \"Diez entre dos es igual a cinco\". Zatikia es una fracción.",
       "example": {
         "basque": "Zatiketa matematikako oinarria da.",
         "english": "Division is a foundation of mathematics.",
