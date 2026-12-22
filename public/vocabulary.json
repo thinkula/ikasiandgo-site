@@ -907,8 +907,8 @@
       "cefr": "A1",
       "topic": "colors",
       "pronunciation": "SOO-ree-ah",
-      "notes": "Figuratively, zuri can mean flattering or insincere, as in hitz zuriak, empty flattery.",
-      "notesEs": "En sentido figurado, zuri puede significar adulador o poco sincero, como en hitz zuriak, halagos vacíos.",
+      "notes": "Zuri can also mean flattering or insincere. Ele zuriak are false words.",
+      "notesEs": "Zuri también puede significar adulador o poco sincero. Ele zuriak son palabras falsas.",
       "example": {
         "basque": "Elurra zuria da.",
         "english": "The snow is white.",
@@ -5617,8 +5617,8 @@
       "cefr": "A2",
       "topic": "nature",
       "pronunciation": "ain-TSEE-rah",
-      "notes": "Aintzira is the standard word for lake, and in everyday speech many people say lakua. Natural lakes are rare in the Basque Country. Arreo, in Araba, is the best-known one, and most other lakes are reservoirs, urtegiak.",
-      "notesEs": "Aintzira es la palabra estándar para lago, y en el habla diaria mucha gente dice lakua. Los lagos naturales son escasos en Euskal Herria. El de Arreo, en Álava, es el más conocido, y casi todos los demás son embalses, urtegiak.",
+      "notes": "Aintzira is the standard word for lake, and lakua is another word for it. Natural lakes are rare in the Basque Country. Arreo, in Araba, is the best-known one, and most other lakes are reservoirs, urtegiak.",
+      "notesEs": "Aintzira es la palabra estándar para lago, y lakua es otra palabra para lo mismo. Los lagos naturales son escasos en Euskal Herria. El de Arreo, en Álava, es el más conocido, y casi todos los demás son embalses, urtegiak.",
       "example": {
         "basque": "Aintzira lasai dago.",
         "english": "The lake is calm.",
@@ -8205,12 +8205,12 @@
     {
       "id": "zinema",
       "basque": "Zinema",
-      "english": "Cinema / Film",
+      "english": "Cinema",
       "spanish": "Cine",
       "cefr": "A1",
       "topic": "culture",
       "pronunciation": "see-NEH-mah",
-      "notes": "Zinema is cinema or film. Zinema-aretoa is a movie theater, and zinemara joan is to go to the movies. The San Sebastián International Film Festival, Donostia Zinemaldia, is held every September.",
+      "notes": "Zinema is cinema. Zinema-aretoa is a movie theater, and zinemara joan is to go to the movies. The San Sebastián International Film Festival, Donostia Zinemaldia, is held every September.",
       "notesEs": "Zinema es cine. Zinema-aretoa es una sala de cine y zinemara joan es ir al cine. El Festival Internacional de Cine de San Sebastián, Donostia Zinemaldia, se celebra cada septiembre.",
       "example": {
         "basque": "Zinema gustatzen zait.",
@@ -8677,9 +8677,9 @@
       "notes": "Antxoa is anchovy. Getaria and Ondarroa are fishing ports known for anchovy. The gilda pintxo is built around antxoa, olive, and pickled pepper. Antxoa olioan is anchovy in oil.",
       "notesEs": "Antxoa es anchoa. Getaria y Ondarroa son puertos pesqueros conocidos por la anchoa. El pintxo gilda se monta con antxoa, aceituna y guindilla encurtida. Antxoa olioan es anchoa en aceite.",
       "example": {
-        "basque": "Antxoa Gildaren osagaia da.",
-        "english": "Anchovy is an ingredient of the Gilda pintxo.",
-        "spanish": "La anchoa es un ingrediente de la Gilda."
+        "basque": "Antxoa gildaren osagaia da.",
+        "english": "Anchovy is an ingredient of the gilda pintxo.",
+        "spanish": "La anchoa es un ingrediente de la gilda."
       }
     },
     {
