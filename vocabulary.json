@@ -2166,13 +2166,13 @@
     {
       "id": "bertsoa",
       "basque": "Bertsoa",
-      "english": "Improvised verse",
-      "spanish": "Verso improvisado",
+      "english": "Verse",
+      "spanish": "Verso",
       "cefr": "A2",
       "topic": "culture",
       "pronunciation": "BER-tsoh-ah",
-      "notes": "Bertsoa is a verse sung on the spot, in strict meter and rhyme. Bertsolaritza is the art of improvising them, and its championships, txapelketak, fill sports arenas.",
-      "notesEs": "Bertsoa es un verso cantado e improvisado en el momento, con métrica y rima estrictas. Bertsolaritza es el arte de improvisarlos, y sus campeonatos, txapelketak, llenan pabellones deportivos.",
+      "notes": "Bertsoa is a verse of Basque folk tradition, in meter and rhyme. It can be improvised on the spot or written. Bertsolaritza is the art of improvising them, and its championships, txapelketak, fill sports arenas.",
+      "notesEs": "Bertsoa es un verso de la tradición popular vasca, con métrica y rima. Puede improvisarse en el momento o escribirse. Bertsolaritza es el arte de improvisarlos, y sus campeonatos, txapelketak, llenan pabellones deportivos.",
       "example": {
         "basque": "Bertsoa ederra da.",
         "english": "The verse is beautiful.",
