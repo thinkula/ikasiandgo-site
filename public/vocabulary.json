@@ -5310,8 +5310,8 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "ES-neh-ah",
-      "notes": "Esnea is milk. Kafesnea is coffee with milk, and esnegaina is cream.",
-      "notesEs": "Esnea es leche. Kafesnea es café con leche y esnegaina es nata.",
+      "notes": "Esnea is milk. Kafesnea is coffee with milk, and esne-gaina is cream.",
+      "notesEs": "Esnea es leche. Kafesnea es café con leche y esne-gaina es nata.",
       "example": {
         "basque": "Esnea edan dut.",
         "english": "I have drunk milk.",
@@ -7308,16 +7308,16 @@
     },
     {
       "id": "esnegaina",
-      "basque": "Esnegaina",
+      "basque": "Esne-gaina",
       "english": "Cream (dairy)",
       "spanish": "Nata",
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "es-neh-GAI-nah",
-      "notes": "Esnegaina is cream, also written esne-gaina. It joins esne, milk, and gaina, top, so it is literally the top of the milk. It is used in Basque desserts such as goxua.",
-      "notesEs": "Esnegaina es nata, y también se escribe esne-gaina. Une esne, leche, y gaina, parte de arriba, así que es literalmente lo de encima de la leche. Se usa en postres vascos como el goxua.",
+      "notes": "Esne-gaina is cream, also written esne gaina. It joins esne, milk, and gaina, top, so it is literally the top of the milk. It is used in Basque desserts such as goxua.",
+      "notesEs": "Esne-gaina es nata, y también se escribe esne gaina. Une esne, leche, y gaina, parte de arriba, así que es literalmente lo de encima de la leche. Se usa en postres vascos como el goxua.",
       "example": {
-        "basque": "Esnegaina gehitu dut.",
+        "basque": "Esne-gaina gehitu dut.",
         "english": "I added cream.",
         "spanish": "He añadido nata."
       }
