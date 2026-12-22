@@ -7378,8 +7378,8 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "boo-lar-RAL-deh-ah",
-      "notes": "Bularraldea is the chest. Bular is the root, chest or breast, and bularra is the chest. Bularreko mina is chest pain. Bular-hezurra is the breastbone, and saihets-hezurra is a rib. Bulartsu is brave or gutsy. Bularrez bular is chest to chest.",
-      "notesEs": "Bularraldea es el pecho. Bular es la raíz, pecho o seno, y bularra es el pecho. Bularreko mina es dolor de pecho. Bular-hezurra es el esternón y saihets-hezurra es una costilla. Bulartsu es valiente o con agallas. Bularrez bular es pecho con pecho.",
+      "notes": "Bularraldea is the chest. Bular is the root, chest or breast, and bularra is the chest. Bularreko mina is chest pain.",
+      "notesEs": "Bularraldea es el pecho. Bular es la raíz, pecho o seno, y bularra es el pecho. Bularreko mina es dolor de pecho.",
       "example": {
         "basque": "Bularraldeko mina dut.",
         "english": "I have chest pain.",
@@ -9138,8 +9138,8 @@
       "cefr": "A2",
       "topic": "society",
       "pronunciation": "el-KAR-teh-ah",
-      "notes": "Elkartea is an association, club, or society. Elkar is each other or together, and elkartu is to unite or join together. Sports clubs, cultural societies, and choirs are all elkarteak. Gazte elkartea is a youth association.",
-      "notesEs": "Elkartea es una asociación, un club o una sociedad. Elkar es el uno al otro o juntos y elkartu es unirse o juntarse. Los clubes deportivos, las sociedades culturales y los coros son todos elkarteak. Gazte elkartea es una asociación juvenil.",
+      "notes": "Elkartea is an association, club, or society. Elkar is each other, and elkartu is to unite or join together. Sports clubs, cultural societies, and choirs are all elkarteak. Gazte elkartea is a youth association.",
+      "notesEs": "Elkartea es una asociación, un club o una sociedad. Elkar es el uno al otro y elkartu es unirse o juntarse. Los clubes deportivos, las sociedades culturales y los coros son todos elkarteak. Gazte elkartea es una asociación juvenil.",
       "example": {
         "basque": "Elkarte bateko kide naiz.",
         "english": "I am a member of an association.",
@@ -15240,8 +15240,8 @@
       "cefr": "A2",
       "topic": "animals",
       "pronunciation": "ee-SOOR-deh-ah",
-      "notes": "Izurde is thought to be giza-, human, plus urde, pig, so a pig with a human look. Giza- loses its g, and the final a drops before urde. Dolphins are a common sight in the Bay of Biscay (Bizkaiko Golkoa), often trailing fishing boats.",
-      "notesEs": "Se cree que izurde es giza-, humano, más urde, cerdo, así que sería un cerdo con aspecto humano. Giza- pierde la g y la a final cae delante de urde. Los delfines se ven a menudo en el golfo de Vizcaya (Bizkaiko Golkoa), muchas veces siguiendo a los barcos de pesca.",
+      "notes": "Izurde is thought to be giza-, human, plus urde, pig, so a pig with a human look. Giza- loses its g, and the final a drops before urde. Dolphins are a common sight in the Bay of Biscay (Bizkaiko golkoa), often trailing fishing boats.",
+      "notesEs": "Se cree que izurde es giza-, humano, más urde, cerdo, así que sería un cerdo con aspecto humano. Giza- pierde la g y la a final cae delante de urde. Los delfines se ven a menudo en el golfo de Vizcaya (Bizkaiko golkoa), muchas veces siguiendo a los barcos de pesca.",
       "example": {
         "basque": "Izurdeak itsasoan igeri egiten du.",
         "english": "The dolphin swims in the sea.",
@@ -15964,8 +15964,8 @@
       "cefr": "A2",
       "topic": "nature",
       "pronunciation": "eh-KAI-tsah",
-      "notes": "Ekaitza is a storm. Sailors on the Bay of Biscay, Bizkaiko Golkoa, fear the galerna, a sudden squall that turns a calm afternoon dark in minutes. Ekaitz is also a given name for boys.",
-      "notesEs": "Ekaitza es una tormenta. Los marinos del golfo de Vizcaya, Bizkaiko Golkoa, temen la galerna, un temporal repentino que oscurece una tarde tranquila en minutos. Ekaitz es también un nombre de pila para niños.",
+      "notes": "Ekaitza is a storm. Sailors on the Bay of Biscay, Bizkaiko golkoa, fear the galerna, a sudden squall that turns a calm afternoon dark in minutes. Ekaitz is also a given name for boys.",
+      "notesEs": "Ekaitza es una tormenta. Los marinos del golfo de Vizcaya, Bizkaiko golkoa, temen la galerna, un temporal repentino que oscurece una tarde tranquila en minutos. Ekaitz es también un nombre de pila para niños.",
       "example": {
         "basque": "Ekaitza dator.",
         "english": "A storm is coming.",
