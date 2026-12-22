@@ -4924,7 +4924,7 @@ function TapScreen(props){
               {missed.length>0&&(
                 <div style={{textAlign:"left",marginBottom:16}}>
                   <p style={{margin:"0 0 6px",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.8}}>{TX("Missed this round","Falladas en esta ronda")}</p>
-                  <div style={{maxHeight:150,overflowY:"auto",borderRadius:14,border:"1px solid #E8E8E8"}}>
+                  <div style={{maxHeight:"max(150px,calc(100vh - 500px))",overflowY:"auto",borderRadius:14,border:"1px solid #E8E8E8"}}>
                     {missed.map(function(w,i){return(
                       <div key={w.id} style={{display:"flex",justifyContent:"space-between",gap:10,padding:"8px 12px",borderTop:i?"1px solid #F2F2F7":"none"}}>
                         <span style={{fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{w.basque}</span>
@@ -7557,6 +7557,9 @@ function KoloreakScreen(props){
   var _active=useState(false);var active=_active[0];var setActive=_active[1];
   var _won=useState(false);var won=_won[0];var setWon=_won[1];
   var _level=useState("A1");var level=_level[0];var setLevel=_level[1];
+  // The menu names the levels Basic, Extended, and All. Print the same word
+  // during play and on the results, not the key the records are saved under.
+  var levelName=level==="A1"?TX("Basic","Básico"):level==="A2"?TX("Extended","Ampliado"):TX("All","Todos");
   var _rounds=useState(10);var rounds=_rounds[0];var setRounds=_rounds[1];
   var _showResult=useState(false);var showResult=_showResult[0];var setShowResult=_showResult[1];
   var scoreRef=React.useRef(0);
@@ -7831,7 +7834,7 @@ function KoloreakScreen(props){
           <div style={{padding:"20px 24px 0",textAlign:"center"}}>
             <div style={{width:76,height:76,borderRadius:"50%",background:"linear-gradient(135deg,#4C1D95,#7C3AED)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:38,boxShadow:"0 8px 24px rgba(124,58,237,0.3)"}}>🎨</div>
             <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{score>prevBest&&score>0?TX("New best!","¡Nuevo récord!"):TX("Finished!","¡Terminado!")}</p>
-            <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93"}}>{level} · {isSwatchMode?TX("See color","Ves el color"):TX("See word","Ves la palabra")}</p>
+            <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93"}}>{levelName} · {isSwatchMode?TX("See color","Ves el color"):TX("See word","Ves la palabra")}</p>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:20}}>
               {[{v:score,l:TX("Points","Puntos"),c:"#7C3AED"},{v:right+"/"+total,l:TX("Right","Aciertos"),c:"#1A1A1A"},{v:best,l:TX("Best","Récord"),c:"#8E8E93"}].map(function(s){return(
                 <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 6px"}}>
@@ -7871,7 +7874,7 @@ function KoloreakScreen(props){
           <button className="hit44" aria-label={TX("Close","Cerrar")} onClick={function(){runRef.current=runRef.current+1;setActive(false);setWon(false);}} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}}>✕</button>
           <div style={{flex:1}}>
             <p style={{margin:0,fontSize:14,fontWeight:900,color:"#fff"}}>🎨 Koloreak</p>
-            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)"}}>{isSwatchMode?TX("See color, tap the word","Ves el color, tocas la palabra"):TX("See word, tap the color","Ves la palabra, tocas el color")} · {level}</p>
+            <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.6)"}}>{isSwatchMode?TX("See color, tap the word","Ves el color, tocas la palabra"):TX("See word, tap the color","Ves la palabra, tocas el color")} · {levelName}</p>
           </div>
           <div style={{display:"flex",gap:5,alignItems:"center"}}>
             {score>0&&<div style={{backgroundColor:"rgba(255,255,255,0.2)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid rgba(255,255,255,0.3)"}}>
