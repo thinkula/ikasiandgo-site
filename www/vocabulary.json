@@ -6658,8 +6658,8 @@
       "cefr": "A1",
       "topic": "food",
       "pronunciation": "pah-TAH-tah",
-      "notes": "Patata is the same word as in Spanish. Patata tortilla is potato omelette, and patata frijituak are fried potatoes.",
-      "notesEs": "Patata es la misma palabra que en español. Patata tortilla es tortilla de patatas y patata frijituak son patatas fritas.",
+      "notes": "Patata is the same word as in Spanish. Patata-tortilla is potato omelette in the south of the Basque Country. Patata frijituak are fried potatoes.",
+      "notesEs": "Patata es la misma palabra que en español. Patata-tortilla es tortilla de patatas en el sur de Euskal Herria. Patata frijituak son patatas fritas.",
       "example": {
         "basque": "Bi patata eta tipula bat.",
         "english": "Two potatoes and one onion.",
@@ -9234,8 +9234,8 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "tor-TEE-yah",
-      "notes": "Tortilla is an omelette, or the Spanish potato tortilla. Patata tortilla is potato omelette. Bakailao-tortilla, salt cod omelette, is served at cider house meals.",
-      "notesEs": "Tortilla es una tortilla, sea francesa o de patatas. Patata tortilla es tortilla de patatas. La bakailao-tortilla, tortilla de bacalao, se sirve en las comidas de sidrería.",
+      "notes": "Tortilla is an omelette, or the Spanish potato tortilla. The word is used in the south of the Basque Country. Patata-tortilla is potato omelette. Bakailao-tortilla, salt cod omelette, is served at cider house meals.",
+      "notesEs": "Tortilla es una tortilla, sea francesa o de patatas. La palabra se usa en el sur de Euskal Herria. Patata-tortilla es tortilla de patatas. La bakailao-tortilla, tortilla de bacalao, se sirve en las comidas de sidrería.",
       "example": {
         "basque": "Tortilla bat eskatuko dut.",
         "english": "I will order an omelette.",
