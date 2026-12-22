@@ -7555,6 +7555,23 @@ function KoloreakScreen(props){
   var _showResult=useState(false);var showResult=_showResult[0];var setShowResult=_showResult[1];
   var scoreRef=React.useRef(0);
   var lastQuestionId=React.useRef(null);
+  // The colors still to come this time through the palette, and the missed
+  // ones waiting to come back. Questions used to be drawn at random with only
+  // the last one barred, so a 10-round game over 9 colors repeated some and
+  // never showed others, and a missed color was gone for good.
+  var deckRef=React.useRef([]);
+  var retryRef=React.useRef([]);
+  // The run's counts live in refs. The game moves on from two places, the
+  // timer after a right answer and the Next button after a miss, and neither
+  // may read a count from the render it was made in.
+  var totalRef=React.useRef(0);
+  var rightRef=React.useRef(0);
+  var missesRef=React.useRef([]);
+  // Set by an answer and cleared by the next question, so a second tap on an
+  // answer or on Next does nothing.
+  var lockRef=React.useRef(false);
+  var _right=useState(0);var right=_right[0];var setRight=_right[1];
+  var _misses=useState([]);var misses=_misses[0];var setMisses=_misses[1];
   function kolKey(){return "koloreak_best_"+mode+"_"+level+"_"+rounds;}
   var best=bests[kolKey()]||0;
 
@@ -7594,6 +7611,30 @@ function KoloreakScreen(props){
     return out;
   }
 
+  // The next color to ask about, for question number idx (counted from 0).
+  // A missed color comes back once two other questions have gone by, or
+  // sooner when the rounds left are about to run out, and never straight
+  // after itself. Otherwise the palette is dealt like a deck: every color
+  // once, in a shuffled order, before any comes round again. Ids are looked
+  // up in the pool each time, since the vocabulary can be refreshed mid-run.
+  function draw(pool,idx){
+    var byId={};pool.forEach(function(w){byId[w.id]=w;});
+    var last=lastQuestionId.current;
+    var rq=retryRef.current.filter(function(r){return byId[r.id];});
+    var left=rounds-idx;
+    for(var i=0;i<rq.length;i++){
+      if(rq[i].id!==last&&(rq[i].due<=idx||left<=rq.length)){
+        var r=rq.splice(i,1)[0];retryRef.current=rq;return byId[r.id];
+      }
+    }
+    retryRef.current=rq;
+    var deck=deckRef.current.filter(function(id){return byId[id];});
+    if(!deck.length)deck=shuffled(pool.map(function(w){return w.id;}));
+    if(deck[0]===last&&deck.length>1){var t=deck[0];deck[0]=deck[1];deck[1]=t;}
+    var id=deck.shift();deckRef.current=deck;
+    return byId[id];
+  }
+
   function nextQuestion(pool,currentTotal){
     if(currentTotal>=rounds){
       var final=scoreRef.current;
@@ -7610,11 +7651,9 @@ function KoloreakScreen(props){
       }
       setWon(true);setActive(false);return;
     }
-    // Exclude last question to prevent repeats
-    var available=pool.filter(function(w){return w.id!==lastQuestionId.current;});
-    if(!available.length)available=pool;
-    var q=available[Math.floor(Math.random()*available.length)];
+    var q=draw(pool,currentTotal);
     lastQuestionId.current=q.id;
+    lockRef.current=false;
     var similarGroup=getSimilarGroup(q.id);
     var safePool=noMeaningClash(pool.filter(function(w){
       return w.id!==q.id&&similarGroup.indexOf(w.id)===-1;
@@ -7629,13 +7668,25 @@ function KoloreakScreen(props){
     runRef.current=runRef.current+1;
     scoreRef.current=0;
     lastQuestionId.current=null;
-    setScore(0);setTotal(0);setStreak(0);setWon(false);setActive(true);setSel(null);setShowResult(false);
+    deckRef.current=[];retryRef.current=[];
+    totalRef.current=0;rightRef.current=0;missesRef.current=[];lockRef.current=false;
+    setScore(0);setTotal(0);setRight(0);setMisses([]);setStreak(0);setWon(false);setActive(true);setSel(null);setShowResult(false);
     var pool=getPool();
     nextQuestion(pool,0);
   }
 
+  // On to the next question, or to the results after the last one.
+  function advance(){
+    if(!lockRef.current)return;
+    lockRef.current=false;
+    var nt=totalRef.current+1;
+    totalRef.current=nt;setTotal(nt);
+    nextQuestion(getPool(),nt);
+  }
+
   function pick(word){
-    if(sel||showResult||!question)return;
+    if(lockRef.current||sel||showResult||!question)return;
+    lockRef.current=true;
     var run=runRef.current;
     var isCorrect=word.id===question.id;
     if(isCorrect&&props.onAnswer)props.onAnswer(question.id,true);
@@ -7644,17 +7695,23 @@ function KoloreakScreen(props){
       haptic("light");sfx("correct");
       var ns=streak+1;var pts=ns>=3?2:1;
       scoreRef.current=scoreRef.current+pts;
-      setStreak(ns);setScore(scoreRef.current);
+      rightRef.current=rightRef.current+1;
+      setStreak(ns);setScore(scoreRef.current);setRight(rightRef.current);
+      // A right answer moves on by itself. A miss waits for the Next button:
+      // 0.9 seconds was not long enough to take in the answer.
+      setTimeout(function(){
+        if(runRef.current!==run)return;
+        advance();
+      },900);
     }else{
       haptic("error");sfx("wrong");
       setStreak(0);
+      retryRef.current=retryRef.current.concat([{id:question.id,due:totalRef.current+3}]);
+      // One line per color on the results screen, with the latest wrong pick.
+      var ms=missesRef.current.filter(function(m){return m.q.id!==question.id;});
+      ms.push({q:question,p:word});
+      missesRef.current=ms;setMisses(ms);
     }
-    setTimeout(function(){
-      if(runRef.current!==run)return;
-      var nt=total+1;
-      setTotal(nt);
-      nextQuestion(getPool(),nt);
-    },900);
   }
 
   var isSwatchMode=mode==="swatch_to_word";
@@ -7675,6 +7732,12 @@ function KoloreakScreen(props){
     var r2=parseInt(qColor.slice(1,3),16),g2=parseInt(qColor.slice(3,5),16),b2=parseInt(qColor.slice(5,7),16);
     activeBg="rgb("+tint(r2)+","+tint(g2)+","+tint(b2)+")";
   }
+  // Sizes follow the height of the screen. Fixed at 140 and 68 points, the
+  // swatch and the four answers stopped halfway down a phone and left the
+  // rest of the screen empty.
+  var BIG_H="clamp(140px,32vh,320px)",OPT_H="clamp(68px,12vh,120px)",SW_H="clamp(100px,20vh,200px)",CARD_H="clamp(110px,18vh,200px)";
+  var missed=showResult&&!!question&&sel!==question.id;
+  var lastRound=total+1>=rounds;
 
   return(
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",fontFamily:"Nunito,system-ui,sans-serif",backgroundColor:!active&&!won?PAGE_BG:won?PAGE_BG:activeBg,transition:"background-color 0.5s ease"}}>
@@ -7764,13 +7827,27 @@ function KoloreakScreen(props){
             <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{score>prevBest&&score>0?TX("New best!","¡Nuevo récord!"):TX("Finished!","¡Terminado!")}</p>
             <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93"}}>{level} · {isSwatchMode?TX("See color","Ves el color"):TX("See word","Ves la palabra")}</p>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:20}}>
-              {[{v:score,l:TX("Points","Puntos"),c:"#7C3AED"},{v:total,l:TX("Rounds","Rondas"),c:"#1A1A1A"},{v:best,l:TX("Best","Récord"),c:"#8E8E93"}].map(function(s){return(
+              {[{v:score,l:TX("Points","Puntos"),c:"#7C3AED"},{v:right+"/"+total,l:TX("Right","Aciertos"),c:"#1A1A1A"},{v:best,l:TX("Best","Récord"),c:"#8E8E93"}].map(function(s){return(
                 <div key={s.l} style={{backgroundColor:"#F2F2F7",borderRadius:14,padding:"12px 6px"}}>
                   <p style={{margin:0,fontSize:20,fontWeight:900,color:s.c,lineHeight:1}}>{s.v}</p>
                   <p style={{margin:"3px 0 0",fontSize:11,color:"#8E8E93",fontWeight:700}}>{s.l}</p>
                 </div>
               );})}
             </div>
+            {misses.length>0&&(
+              <div style={{textAlign:"left",backgroundColor:"#F9F9FB",borderRadius:16,padding:"10px 14px",marginBottom:16}}>
+                <p style={{margin:"0 0 6px",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>{TX("To look at again","Para repasar")}</p>
+                {misses.map(function(m,i){return(
+                  <div key={m.q.id} style={{display:"flex",alignItems:"center",gap:12,padding:"8px 0",borderTop:i?"1px solid #EFEFF4":"none"}}>
+                    <div style={{width:34,height:34,borderRadius:10,backgroundColor:COLOR_HEX[m.q.id]||"#8E8E93",border:"1px solid rgba(0,0,0,0.12)",flexShrink:0}}/>
+                    <div style={{flex:1,minWidth:0}}>
+                      <p style={{margin:0,fontSize:15,fontWeight:900,color:"#1A1A1A",lineHeight:1.3}}>{m.q.basque} <span style={{fontSize:13,fontWeight:700,color:"#8E8E93"}}>{m.q.english}</span></p>
+                      <p style={{margin:"2px 0 0",fontSize:12,color:"#8E8E93",fontWeight:600,lineHeight:1.4}}>{TX("You picked ","Has elegido ")}<span style={{display:"inline-block",width:10,height:10,borderRadius:"50%",backgroundColor:COLOR_HEX[m.p.id]||"#8E8E93",border:"1px solid rgba(0,0,0,0.12)",margin:"0 4px 0 1px",verticalAlign:"-1px"}}/>{m.p.basque+" · "+m.p.english}</p>
+                    </div>
+                  </div>
+                );})}
+              </div>
+            )}
             <div style={{display:"flex",gap:10}}>
               <button onClick={start} style={{flex:1,padding:"15px",borderRadius:18,border:"none",backgroundColor:"#7C3AED",color:"#fff",fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #4C1D95"}}>{TX("Play again","Jugar otra vez")}</button>
               <button onClick={function(){setWon(false);setActive(false);}} style={{flex:1,padding:"15px",borderRadius:18,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{TX("Menu","Menú")}</button>
@@ -7807,7 +7884,7 @@ function KoloreakScreen(props){
       </div>
       <div style={{padding:"14px",display:"flex",flexDirection:"column",gap:12}}>
         {isSwatchMode?(
-          <div style={{borderRadius:24,overflow:"hidden",boxShadow:"0 8px 32px rgba(0,0,0,0.15)",height:140,backgroundColor:qColor||"#8E8E93",display:"flex",alignItems:"flex-end",justifyContent:"center",position:"relative",transition:"background-color 0.3s ease"}}>
+          <div style={{borderRadius:24,overflow:"hidden",boxShadow:"0 8px 32px rgba(0,0,0,0.15)",height:BIG_H,backgroundColor:qColor||"#8E8E93",display:"flex",alignItems:"flex-end",justifyContent:"center",position:"relative",transition:"background-color 0.3s ease"}}>
             <div style={{position:"absolute",inset:0,boxShadow:"inset 0 0 60px rgba(0,0,0,0.12)"}}/>
             {streak>=3&&(
               <div style={{position:"absolute",top:12,right:12,animation:"popIn 0.25s cubic-bezier(0.34,1.56,0.64,1)"}}>
@@ -7816,21 +7893,25 @@ function KoloreakScreen(props){
             )}
             {showResult&&(
               <div style={{position:"relative",backgroundColor:"rgba(0,0,0,0.35)",borderRadius:"0 0 24px 24px",width:"100%",padding:"10px",textAlign:"center"}}>
-                <p style={{margin:0,fontSize:16,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>{question.basque}</p>
-                <p style={{margin:"1px 0 0",fontSize:11,color:"rgba(255,255,255,0.75)",fontWeight:600}}>{question.english}</p>
+                <p style={{margin:0,fontSize:19,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>{question.basque}</p>
+                <p style={{margin:"1px 0 0",fontSize:13,color:"rgba(255,255,255,0.8)",fontWeight:600}}>{question.english}</p>
               </div>
             )}
           </div>
         ):(
-          <div style={{backgroundColor:"#fff",borderRadius:24,padding:"28px 20px",textAlign:"center",boxShadow:"0 4px 20px rgba(0,0,0,0.08)",position:"relative",overflow:"hidden"}}>
+          <div style={{backgroundColor:"#fff",borderRadius:24,padding:"20px",minHeight:CARD_H,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",textAlign:"center",boxShadow:"0 4px 20px rgba(0,0,0,0.08)",position:"relative",overflow:"hidden"}}>
             {qColor&&colorShown&&<div style={{position:"absolute",left:0,top:0,bottom:0,width:5,backgroundColor:qColor}}/>}
             {streak>=3&&(
               <div style={{marginBottom:10,animation:"popIn 0.25s cubic-bezier(0.34,1.56,0.64,1)"}}>
                 <span style={{fontSize:12,fontWeight:900,color:"#7C3AED",backgroundColor:"#F5F3FF",padding:"4px 12px",borderRadius:20,border:"1px solid #DDD6FE"}}>{TX("🔥 "+streak+" in a row! +2 pts","🔥 ¡"+streak+" seguidas! +2 ptos")}</span>
               </div>
             )}
-            <p style={{margin:0,fontSize:30,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{question.basque}</p>
-            <p style={{margin:"6px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600}}>{question.english}</p>
+            <p style={{margin:0,fontSize:34,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{question.basque}</p>
+            {/* The meaning names the color, so it waits for the answer the way
+                the stripe does. Shown from the start, "Horia" over "Yellow"
+                could be answered without reading the Basque. It keeps its
+                line while hidden, so the word does not move when it appears. */}
+            <p style={{margin:"6px 0 0",fontSize:15,color:"#8E8E93",fontWeight:600,visibility:showResult?"visible":"hidden"}} aria-hidden={!showResult}>{question.english}</p>
           </div>
         )}
         {isSwatchMode?(
@@ -7844,7 +7925,7 @@ function KoloreakScreen(props){
               var sc=isPicked&&isCorrectOpt?"scale(1.04)":isPicked?"scale(0.95)":isCorrectOpt&&showResult?"scale(1.02)":"scale(1)";
               return(
                 <button key={word.id} onClick={function(){pick(word);}}
-                  style={{padding:"14px 10px",borderRadius:18,border:"2px solid "+border,backgroundColor:bg,cursor:showResult?"default":"pointer",fontFamily:"inherit",textAlign:"center",transition:"all 0.2s cubic-bezier(0.34,1.56,0.64,1)",transform:sc,boxShadow:showResult?"none":"0 2px 10px rgba(0,0,0,0.07)",minHeight:68,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:2,animation:"cardIn 0.2s ease "+(wi*0.05)+"s both",position:"relative",overflow:"hidden"}}>
+                  style={{padding:"14px 10px",borderRadius:18,border:"2px solid "+border,backgroundColor:bg,cursor:showResult?"default":"pointer",fontFamily:"inherit",textAlign:"center",transition:"all 0.2s cubic-bezier(0.34,1.56,0.64,1)",transform:sc,boxShadow:showResult?"none":"0 2px 10px rgba(0,0,0,0.07)",minHeight:OPT_H,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:2,animation:"cardIn 0.2s ease "+(wi*0.05)+"s both",position:"relative",overflow:"hidden"}}>
                   {showResult&&isCorrectOpt&&<div style={{position:"absolute",bottom:0,left:0,right:0,height:3,backgroundColor:"#19A85A"}}/>}
                   {showResult&&isPicked&&!isCorrectOpt&&<div style={{position:"absolute",bottom:0,left:0,right:0,height:3,backgroundColor:"#EF4444"}}/>}
                   {/* The swatch is hidden until the answer is shown, but an
@@ -7854,14 +7935,14 @@ function KoloreakScreen(props){
                       of the word keeps the word centered and still parks the
                       swatch beside it, with nothing moving on the reveal. */}
                   <div style={{position:"relative",display:"inline-flex",alignItems:"center"}}>
-                    <div style={{position:"absolute",right:"100%",marginRight:6,top:"50%",transform:"translateY(-50%)",width:12,height:12,borderRadius:"50%",backgroundColor:COLOR_HEX[word.id]||"#8E8E93",border:"1px solid rgba(0,0,0,0.1)",opacity:showResult?1:0,transition:"opacity 0.25s ease"}}/>
-                    <p style={{margin:0,fontSize:word.basque.length>12?11:14,fontWeight:900,color:txtC,letterSpacing:-0.2}}>{word.basque}</p>
+                    <div style={{position:"absolute",right:"100%",marginRight:6,top:"50%",transform:"translateY(-50%)",width:14,height:14,borderRadius:"50%",backgroundColor:COLOR_HEX[word.id]||"#8E8E93",border:"1px solid rgba(0,0,0,0.1)",opacity:showResult?1:0,transition:"opacity 0.25s ease"}}/>
+                    <p style={{margin:0,fontSize:word.basque.length>12?13:17,fontWeight:900,color:txtC,letterSpacing:-0.2}}>{word.basque}</p>
                   </div>
                   {/* The meaning is hidden until the answer, and it used to hold its line
                       even then, so the word sat high in the button. It is pinned to
                       the bottom edge instead: the word stays centered, and nothing
                       moves when the meaning appears. */}
-                  <p style={{position:"absolute",left:8,right:8,bottom:7,margin:0,fontSize:11,lineHeight:1.2,color:showResult?(isCorrectOpt?"#19A85A":isPicked?"#EF4444":"#D1D1D6"):"#8E8E93",fontWeight:600,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",opacity:showResult?1:0,transition:"opacity 0.25s ease"}} aria-hidden={!showResult}>{word.english}</p>
+                  <p style={{position:"absolute",left:8,right:8,bottom:9,margin:0,fontSize:12,lineHeight:1.2,color:showResult?(isCorrectOpt?"#19A85A":isPicked?"#EF4444":"#D1D1D6"):"#8E8E93",fontWeight:600,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",opacity:showResult?1:0,transition:"opacity 0.25s ease"}} aria-hidden={!showResult}>{word.english}</p>
                 </button>
               );
             })}
@@ -7876,23 +7957,27 @@ function KoloreakScreen(props){
               var sc=isPicked&&isCorrectOpt?"scale(1.05)":isPicked?"scale(0.95)":isCorrectOpt&&showResult?"scale(1.02)":"scale(1)";
               return(
                 <button key={word.id} onClick={function(){pick(word);}} aria-label={showResult?word.basque:TX("Color ","Color ")+(wi+1)}
-                  style={{borderRadius:20,border:"4px solid "+border,cursor:showResult?"default":"pointer",transition:"all 0.2s cubic-bezier(0.34,1.56,0.64,1)",transform:sc,boxShadow:showResult?"none":"0 4px 16px rgba(0,0,0,0.12)",height:100,backgroundColor:hex,position:"relative",overflow:"hidden",animation:"cardIn 0.2s ease "+(wi*0.05)+"s both"}}>
+                  style={{borderRadius:20,border:"4px solid "+border,cursor:showResult?"default":"pointer",transition:"all 0.2s cubic-bezier(0.34,1.56,0.64,1)",transform:sc,boxShadow:showResult?"none":"0 4px 16px rgba(0,0,0,0.12)",height:SW_H,backgroundColor:hex,fontFamily:"inherit",padding:0,position:"relative",overflow:"hidden",animation:"cardIn 0.2s ease "+(wi*0.05)+"s both"}}>
                   <div style={{position:"absolute",inset:0,boxShadow:"inset 0 0 20px rgba(0,0,0,0.1)"}}/>
-                  {showResult&&isCorrectOpt&&(
-                    <div style={{position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",backgroundColor:"rgba(0,0,0,0.25)"}}>
-                      <span style={{fontSize:22,color:"#fff"}}>✓</span>
-                      <p style={{margin:"2px 0 0",fontSize:11,fontWeight:800,color:"#fff"}}>{word.basque}</p>
-                    </div>
-                  )}
-                  {showResult&&isPicked&&!isCorrectOpt&&(
-                    <div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",backgroundColor:"rgba(0,0,0,0.3)"}}>
-                      <span style={{fontSize:22,color:"#fff"}}>✗</span>
+                  {/* The name sits on a label along the bottom and the color
+                      above it is left as it is. A dark layer used to cover the
+                      right swatch, which turned yellow to olive at the moment
+                      the color mattered most. After a miss all four are named. */}
+                  {showResult&&(isCorrectOpt||missed)&&(
+                    <div style={{position:"absolute",left:6,right:6,bottom:6,backgroundColor:"rgba(255,255,255,0.95)",borderRadius:12,padding:"5px 8px",textAlign:"center",border:"1px solid rgba(0,0,0,0.06)"}}>
+                      <p style={{margin:0,fontSize:word.basque.length>12?12:15,fontWeight:900,lineHeight:1.2,color:isCorrectOpt?"#19A85A":isPicked?"#EF4444":"#1A1A1A"}}>{(isCorrectOpt?"✓ ":isPicked?"✗ ":"")+word.basque}</p>
+                      <p style={{margin:"1px 0 0",fontSize:11,lineHeight:1.2,color:"#8E8E93",fontWeight:600,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{word.english}</p>
                     </div>
                   )}
                 </button>
               );
             })}
           </div>
+        )}
+        {missed&&(
+          <button onClick={advance} style={{width:"100%",padding:"16px",borderRadius:18,border:"none",backgroundColor:"#7C3AED",color:"#fff",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #4C1D95",animation:"fadeIn 0.2s ease"}}>
+            {lastRound?TX("See results","Ver resultados"):TX("Next","Siguiente")}
+          </button>
         )}
       </div>
       </div>
