@@ -9138,8 +9138,8 @@
       "cefr": "A2",
       "topic": "society",
       "pronunciation": "el-KAR-teh-ah",
-      "notes": "Elkartea is an association, club, or society. Elkar is each other, and elkartu is to unite or join together. Sports clubs, cultural societies, and choirs are all elkarteak. Gazte elkartea is a youth association.",
-      "notesEs": "Elkartea es una asociación, un club o una sociedad. Elkar es el uno al otro y elkartu es unirse o juntarse. Los clubes deportivos, las sociedades culturales y los coros son todos elkarteak. Gazte elkartea es una asociación juvenil.",
+      "notes": "Elkartea is an association, club, or society. Elkar is each other, and elkartu is to unite or join together. Sports clubs and cultural societies are elkarteak. Gazte elkartea is a youth association.",
+      "notesEs": "Elkartea es una asociación, un club o una sociedad. Elkar es el uno al otro y elkartu es unirse o juntarse. Los clubes deportivos y las sociedades culturales son elkarteak. Gazte elkartea es una asociación juvenil.",
       "example": {
         "basque": "Elkarte bateko kide naiz.",
         "english": "I am a member of an association.",
@@ -9382,7 +9382,7 @@
       "notes": "Laurdena is a quarter, from laur-, four, plus -den, a fraction ending. Ordu laurdena is a quarter of an hour, and ordu bata eta laurden is quarter past one. Herena is a third.",
       "notesEs": "Laurdena es un cuarto, de laur-, cuatro, más -den, una terminación de fracción. Ordu laurdena es un cuarto de hora y ordu bata eta laurden es la una y cuarto. Herena es un tercio.",
       "example": {
-        "basque": "Ordu laurdena pasa da.",
+        "basque": "Ordu laurdena pasatu da.",
         "english": "A quarter of an hour has passed.",
         "spanish": "Ha pasado un cuarto de hora."
       }
