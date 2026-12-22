@@ -2235,8 +2235,8 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "BEE-deh-ah",
-      "notes": "Bidea is a path, way, or road, and also a method or means. Bide eman is to allow or give way. Bidegabea is unjust, literally without a way. Autobidea is a highway. Burubidea is judgment or a course of action.",
-      "notesEs": "Bidea es un camino o una carretera, y también un método o un medio. Bide eman es permitir o dar paso. Bidegabea es injusto, literalmente sin camino. Autobidea es una autopista. Burubidea es juicio o una línea de actuación.",
+      "notes": "Bidea is a path, way, or road, and also a method or means. Bide eman is to allow or give way. Bidegabea is unjust. Autobidea is a highway. Burubidea is judgment or a course of action.",
+      "notesEs": "Bidea es un camino o una carretera, y también un método o un medio. Bide eman es permitir o dar paso. Bidegabea es injusto. Autobidea es una autopista. Burubidea es juicio o una línea de actuación.",
       "example": {
         "basque": "Bidea luzea da.",
         "english": "The road is long.",
@@ -2444,8 +2444,8 @@
       "cefr": "A2",
       "topic": "work",
       "pronunciation": "bee-LEH-rah",
-      "notes": "Bilera is meeting. Bildu is to meet or gather. Batzorde bilera is committee meeting, and bilerara joan is to go to a meeting.",
-      "notesEs": "Bilera es reunión. Bildu es reunirse o juntar. Batzorde bilera es reunión de comité y bilerara joan es ir a una reunión.",
+      "notes": "Bilera is meeting. Bildu is to meet or gather. Batzordearen bilera is a committee meeting, and bilerara joan is to go to a meeting.",
+      "notesEs": "Bilera es reunión. Bildu es reunirse o juntar. Batzordearen bilera es una reunión del comité y bilerara joan es ir a una reunión.",
       "example": {
         "basque": "Bilera luze bat dago.",
         "english": "There is a long meeting.",
@@ -2636,8 +2636,8 @@
       "cefr": "A2",
       "topic": "family",
       "pronunciation": "eh-mas-TEH-ah",
-      "notes": "Emaztea is a wife, and emazte is the root. Emaztearen is the wife's. Modern Basque also uses bikotekidea, partner, more neutrally.",
-      "notesEs": "Emaztea es una esposa y emazte es la raíz. Emaztearen es de la esposa. El euskera actual también usa bikotekidea, pareja, de forma más neutra.",
+      "notes": "Emaztea is a wife, and emazte is the root. Emaztearen is the wife's. Bikotekidea is a gender-neutral word for a partner.",
+      "notesEs": "Emaztea es una esposa y emazte es la raíz. Emaztearen es de la esposa. Bikotekidea es una palabra neutra en cuanto al género para la pareja.",
       "example": {
         "basque": "Emaztea langilea da.",
         "english": "The wife is hardworking.",
@@ -3310,8 +3310,8 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "BEH-roh-ah",
-      "notes": "Beroa is hot or warm, and bero is the root, heat. Berotasuna is warmth. Berokia is a coat or jacket, literally the warming thing. Berogailua is a heater.",
-      "notesEs": "Beroa es caliente o cálido y bero es la raíz, calor. Berotasuna es calidez. Berokia es un abrigo, literalmente lo que da calor. Berogailua es un calefactor.",
+      "notes": "Beroa is hot or warm, and bero is the root, heat. Berotasuna is warmth. Berokia is a coat. Berogailua is a heater.",
+      "notesEs": "Beroa es caliente o cálido y bero es la raíz, calor. Berotasuna es calidez. Berokia es un abrigo. Berogailua es un calefactor.",
       "example": {
         "basque": "Ura beroa da.",
         "english": "The water is hot.",
@@ -4780,8 +4780,8 @@
       "cefr": "A2",
       "topic": "time",
       "pronunciation": "BEH-tee",
-      "notes": "Beti is always. Betirako is forever, and betiko is eternal or permanent. Beti bezala is as always.",
-      "notesEs": "Beti es siempre. Betirako es para siempre y betiko es eterno o permanente. Beti bezala es como siempre.",
+      "notes": "Beti is always. Betiko and betirako both mean forever. Betiko is also eternal or permanent. Beti bezala is as always.",
+      "notesEs": "Beti es siempre. Betiko y betirako significan para siempre. Betiko es también eterno o permanente. Beti bezala es como siempre.",
       "example": {
         "basque": "Beti pozik dago.",
         "english": "He is always happy.",
@@ -6770,8 +6770,8 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "beh-LOW-nak (LOW rhymes with now)",
-      "notes": "Belaunak is knees, the plural, and belaun is one knee. Belaunetan is on one's knees, and belaunikatu is to kneel. Belaunaldi is a generation, from belaun, knee, which in older Basque was also a link of lineage, plus aldi, period.",
-      "notesEs": "Belaunak es rodillas, el plural, y belaun es una rodilla. Belaunetan es de rodillas y belaunikatu es arrodillarse. Belaunaldi es una generación, de belaun, rodilla, que en el euskera antiguo era también un eslabón del linaje, más aldi, período.",
+      "notes": "Belaunak is knees, the plural, and belaun is one knee. Belauniko is on one's knees, and belaunikatu is to kneel. Belaunaldi is a generation, from belaun plus aldi, period. Belaun can also mean a generation.",
+      "notesEs": "Belaunak es rodillas, el plural, y belaun es una rodilla. Belauniko es de rodillas y belaunikatu es arrodillarse. Belaunaldi es una generación, de belaun más aldi, período. Belaun también puede significar generación.",
       "example": {
         "basque": "Belaunetako mina dut.",
         "english": "My knees hurt.",
@@ -9395,8 +9395,8 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "beer-REE-tan (rolled rr)",
-      "notes": "Birritan is twice or two times. Behin is once, and hirugarrenez is for the third time. Behin eta berriz is once and again, meaning repeatedly. Birritan pentsatu is to think twice.",
-      "notesEs": "Birritan es dos veces. Behin es una vez e hirugarrenez es por tercera vez. Behin eta berriz es una y otra vez, es decir, repetidamente. Birritan pentsatu es pensárselo dos veces.",
+      "notes": "Birritan is twice or two times. Behin eta birritan is over and over again. Birritan pentsatu is to think twice.",
+      "notesEs": "Birritan es dos veces. Behin eta birritan es una y otra vez. Birritan pentsatu es pensárselo dos veces.",
       "example": {
         "basque": "Birritan esan dizut.",
         "english": "I told you twice.",
@@ -10323,8 +10323,8 @@
       "cefr": "A2",
       "topic": "family",
       "pronunciation": "bee-koh-teh-KEE-deh-ah",
-      "notes": "Bikotekidea is partner or significant other. It is bikote, couple, plus kidea, member. It is a gender-neutral term for a romantic partner, more neutral than senarra, husband, or emaztea, wife.",
-      "notesEs": "Bikotekidea es pareja o compañero sentimental. Es bikote, pareja, más kidea, miembro. Es un término neutro en cuanto al género para la pareja, más neutro que senarra, marido, o emaztea, esposa.",
+      "notes": "Bikotekidea is partner or significant other. It is bikote, couple, plus kidea, member. It is a gender-neutral term for a romantic partner.",
+      "notesEs": "Bikotekidea es pareja o compañero sentimental. Es bikote, pareja, más kidea, miembro. Es un término neutro en cuanto al género para la pareja.",
       "example": {
         "basque": "Nire bikotekidearekin bizi naiz.",
         "english": "I live with my partner.",
@@ -12611,10 +12611,10 @@
       "cefr": "A2",
       "topic": "numbers",
       "pronunciation": "bee-der-KEH-tah",
-      "notes": "Biderketa is multiplication. Bider is times or multiplied by. Biderketa taula is a multiplication table. Bi bider hiru sei da is \"Two times three is six.\"",
-      "notesEs": "Biderketa es multiplicación. Bider significa por, en el sentido de multiplicado por. Biderketa taula es una tabla de multiplicar. Bi bider hiru sei da es \"Dos por tres son seis\".",
+      "notes": "Biderketa is multiplication. Bider is times or multiplied by. Biderketa-taula is a multiplication table. Bi bider hiru sei da is \"Two times three is six.\"",
+      "notesEs": "Biderketa es multiplicación. Bider significa por, en el sentido de multiplicado por. Biderketa-taula es una tabla de multiplicar. Bi bider hiru sei da es \"Dos por tres son seis\".",
       "example": {
-        "basque": "Biderketa taula ikasi behar duzu.",
+        "basque": "Biderketa-taula ikasi behar duzu.",
         "english": "You need to learn the multiplication table.",
         "spanish": "Tienes que aprender la tabla de multiplicar."
       }
@@ -13091,8 +13091,8 @@
       "cefr": "A2",
       "topic": "adjectives",
       "pronunciation": "beh-TEH-reek",
-      "notes": "Beterik is full after eating. It is bete, full, plus -rik, which marks a state. Beterik nago means \"I am full,\" and Jan ondoren beterik nago means \"I am full after eating.\" It is the opposite of being hungry, gose.",
-      "notesEs": "Beterik es lleno después de comer. Es bete, lleno, más -rik, que marca un estado. Beterik nago significa \"Estoy lleno\" y Jan ondoren beterik nago significa \"Estoy lleno después de comer\". Es lo contrario de tener hambre, gose.",
+      "notes": "Beterik is full after eating. It is bete, full, plus -rik, which marks a state. Beterik nago means \"I am full,\" and Jan ondoren beterik nago means \"I am full after eating.\"",
+      "notesEs": "Beterik es lleno después de comer. Es bete, lleno, más -rik, que marca un estado. Beterik nago significa \"Estoy lleno\" y Jan ondoren beterik nago significa \"Estoy lleno después de comer\".",
       "example": {
         "basque": "Beterik nago, ezin dut gehiago jan.",
         "english": "I am full. I cannot eat any more.",
