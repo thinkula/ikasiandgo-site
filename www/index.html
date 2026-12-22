@@ -26,6 +26,16 @@
  * The keyboard shrinks the web view. That must not count as a shorter
  * screen, or the page would shrink every time a field is tapped. So nothing
  * is recalculated while a field has the focus.
+ *
+ * iPad windows. From iPadOS 26 an app that is not full screen sits in a
+ * window, and the system draws its window buttons over the window's top left
+ * corner, about 20 to 61 points across and 43 to 63 points down. In a narrow
+ * window that is where a screen's back button is. A window is recognised as
+ * one on an iPad (short side of the screen 700 points or more) that is
+ * narrower than that short side, and when the column's side margin is under
+ * 60 points every header gets 20 points more room at the top, through the
+ * --winc variable each header adds to its top padding. Wider windows keep
+ * the buttons in the empty margin and are left alone.
  */
 (function(){
   var m=document.querySelector('meta[name="viewport"]');if(!m)return;
@@ -43,6 +53,13 @@
     s=n;
     m.setAttribute('content',n===1?BASE:'initial-scale='+n+', minimum-scale='+n+', maximum-scale='+n+', user-scalable=no, viewport-fit=cover');
   }
+  function ctl(){
+    var cw=window.innerWidth,w=cw*s,sw=Math.min(screen.width,screen.height),on=false;
+    if(cw&&sw>=FROM&&w<sw-1){var col=cw>=FROM?COL:Math.min(cw,440);on=(cw-col)/2*s<60;}
+    document.documentElement.style.setProperty('--winc',on?'20px':'0px');
+  }
+  var scale=apply;
+  apply=function(){scale();ctl();setTimeout(ctl,300);};
   function soon(){setTimeout(apply,60);}
   apply();
   window.addEventListener('resize',soon);
@@ -147,7 +164,7 @@
   } catch (e) { /* nothing left to try */ }
 })();
 </script>
-  <script type="module" crossorigin src="/assets/index-BvE-kKX5.js"></script>
+  <script type="module" crossorigin src="/assets/index-c8QjWlh-.js"></script>
 </head>
 <!-- Cream, not white. This is the first thing the webview paints, before
      React mounts, and every other surface in the launch is #F8F7F5: the
