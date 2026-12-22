@@ -9588,9 +9588,9 @@ var LESSONS=[
     emoji:"\uD83C\uDFDB\uFE0F",
     blurb:"The council, the mayor, the stadium, and the pool.",
     intro:"The institutions of a town and the people who run them. Government, politics, the council, the mayor, the theater, the stadium, and the pool.",
-    grammar:{title:"Leku and tegi, two words for place",body:"Igerilekua, swimming pool, is igeri, swimming, plus leku, place, which does the same job as -tegi. Keep one pair apart. Antzerkia is theater as an art, and antzokia is the building. Udala is the council, and its building is the udaletxea, the council house. Alkatea is the southern word for mayor, where the north says auzapeza. Adinekoa, an elderly person, is adin, age, plus -eko, literally the one of age, and it is the respectful word."},
+    grammar:{title:"Leku and tegi, two words for place",body:"Igerilekua, swimming pool, is igeri, swimming, plus leku, place, which does the same job as -tegi. Keep one pair apart. Antzerkia is theater as an art, and antzokia is the building. Udala is the council, and its building is the udaletxea, the council house. Alkatea is the southern word for mayor, where the north says auzapeza. Adinekoa is an elderly person. It is adin plus -eko, literally the one of age."},
     wordIds:["gobernua","politika","hizkuntz_komunitatea","alkatea","udala","antzokia","estadioa","igerilekua","adinekoa"],
-    tip:[["build",[["igeri","swimming"],["leku","place"]],"igerilekua","swimming pool"],["note","Leku does the same job as -tegi."],["warn","Keep one pair apart. Antzerkia is theater as an art, and antzokia is the building."],["note","Udala is the council, and its building is the udaletxea, the council house."],["pair",["alkatea","mayor, the southern word"],["auzapeza","what the north says"]],["build",[["adin","age"],["-eko",""]],"adinekoa","an elderly person"],["note","Literally the one of age, and the respectful word."]],
+    tip:[["build",[["igeri","swimming"],["leku","place"]],"igerilekua","swimming pool"],["note","Leku does the same job as -tegi."],["warn","Keep one pair apart. Antzerkia is theater as an art, and antzokia is the building."],["note","Udala is the council, and its building is the udaletxea, the council house."],["pair",["alkatea","mayor, the southern word"],["auzapeza","what the north says"]],["build",[["adin","age"],["-eko",""]],"adinekoa","an elderly person"],["note","Literally the one of age."]],
   },
   {
     id:"l81_past",
@@ -10774,12 +10774,12 @@ var LESSON_ES={
  "tip":[["note","Pon argia o iluna detrás de un color y le habrás cambiado el tono."],["pair",["urdin argia","azul claro"],["urdin iluna","azul oscuro"]],["note","El color pierde su -a y la lleva el tono, como con cualquier palabra que describe."],["say","zuri-horia","blanco y amarillo","Dos colores también pueden unirse, y la pareja nombra los dos."],["note","Berdexka es verdoso, con el -xka que convirtió la horca en tenedor, una horca pequeña."],["note","Marroia y grisa se parecen al español marrón y gris."]]
 },
 "l61_town":{
- "h":"31f886ad",
+ "h":"d67ef0e7",
  "title":"Pueblo y gobierno",
  "blurb":"El ayuntamiento, el alcalde, el estadio y la piscina.",
  "intro":"Las instituciones de un pueblo y la gente que las dirige. Gobierno, política, el ayuntamiento, el alcalde, el teatro, el estadio y la piscina.",
  "gtitle":"Leku y tegi, dos palabras para lugar",
- "tip":[["build",[["igeri","natación"],["leku","lugar"]],"igerilekua","piscina"],["note","Leku hace el mismo trabajo que -tegi."],["warn","No confundas esta pareja. Antzerkia es el teatro como arte y antzokia es el edificio."],["note","Udala es el ayuntamiento como institución y su edificio es el udaletxea, la casa del ayuntamiento."],["pair",["alkatea","alcalde, la palabra del sur"],["auzapeza","lo que se dice en el norte"]],["build",[["adin","edad"],["-eko",""]],"adinekoa","una persona mayor"],["note","Literalmente el de edad, y es la palabra respetuosa."]]
+ "tip":[["build",[["igeri","natación"],["leku","lugar"]],"igerilekua","piscina"],["note","Leku hace el mismo trabajo que -tegi."],["warn","No confundas esta pareja. Antzerkia es el teatro como arte y antzokia es el edificio."],["note","Udala es el ayuntamiento como institución y su edificio es el udaletxea, la casa del ayuntamiento."],["pair",["alkatea","alcalde, la palabra del sur"],["auzapeza","lo que se dice en el norte"]],["build",[["adin","edad"],["-eko",""]],"adinekoa","una persona mayor"],["note","Literalmente el de edad."]]
 },
 "l81_past":{
  "h":"44d13f14",
