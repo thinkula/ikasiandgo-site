@@ -9264,9 +9264,9 @@ var LESSONS=[
     emoji:"\uD83E\uDD1D",
     blurb:"Language, culture, freedom, and the word that ties them together.",
     intro:"Herri is one word for the people, the town, and the nation. Around it come language, culture, history, freedom, solidarity, and peace, with the words for a country, its inhabitants, and an association.",
-    grammar:{title:"Herri, and the words built on it",body:"Herritar is a citizen, and herrialdea is a country. Herrialde is also the word for each of the seven territories of Euskal Herria. Elkar means each other. It gives elkartea, an association or club, and elkartasuna, solidarity. Askatasuna, freedom, is built on aske, free, with the same ending."},
+    grammar:{title:"Herri, and the words built on it",body:"Herritar is a citizen, and herrialdea is a country. Herrialde is also the word for each of the seven territories of Euskal Herria. Elkar means each other. It gives elkartea, an association or club, and elkartasuna, solidarity. Askatasuna is freedom, with the same ending."},
     wordIds:["herria","herrialdea","hizkuntza","kultura","historia","askatasuna","elkartasuna","bakea","biztanleak","elkartea"],
-    tip:[["pair",["herritar","a citizen"],["herrialdea","a country"]],["note","Herrialde is also the word for each of the seven territories of Euskal Herria."],["note","Elkar means each other."],["pair",["elkartea","an association or club"],["elkartasuna","solidarity"]],["note","Askatasuna, freedom, is built on aske, free, with the same ending."]],
+    tip:[["pair",["herritar","a citizen"],["herrialdea","a country"]],["note","Herrialde is also the word for each of the seven territories of Euskal Herria."],["note","Elkar means each other."],["pair",["elkartea","an association or club"],["elkartasuna","solidarity"]],["note","Askatasuna is freedom, with the same ending."]],
   },
   {
     id:"l26_opposites",
@@ -10574,12 +10574,12 @@ var LESSON_ES={
  "tip":[["note","Uda es verano."],["build",[["uda","verano"],["berri","nuevo"]],"udaberria","primavera"],["build",[["uda","verano"],["azken","último o final"]],"udazkena","otoño"],["note","Solo negua, invierno, va por su cuenta."],["say","Hotz egiten du.","Hace frío.","El frío usa el patrón que conoces de la lluvia, igual que en español se dice hace frío."],["say","Bero egiten du.","Hace calor."],["build",[["hodei","nube"],["-tsu",""]],"hodeitsua","nublado"],["note","El mismo -tsu que en eguzkitsua."],["pair",["hodeia","la nube del cielo"],["lainoa","la baja, la que se queda en los valles"]],["note","Un momento del día o del año lleva -an."],["forms",[["udan","en verano"],["goizean","por la mañana"],["arratsaldean","por la tarde"]]]]
 },
 "l25_society":{
- "h":"bcda3f2b",
+ "h":"711ce482",
  "title":"Pueblo y nación",
  "blurb":"Lengua, cultura, libertad y la palabra que las une.",
  "intro":"Herri es una sola palabra para la gente, la localidad y la nación, como el español pueblo. A su alrededor están lengua, cultura, historia, libertad, solidaridad y paz, con las palabras para un país, sus habitantes y una asociación.",
  "gtitle":"Herri y las palabras que se forman sobre él",
- "tip":[["pair",["herritar","un ciudadano"],["herrialdea","un país"]],["note","Herrialde es también la palabra para cada uno de los siete territorios de Euskal Herria."],["note","Elkar significa el uno al otro."],["pair",["elkartea","una asociación o un club"],["elkartasuna","solidaridad"]],["note","Askatasuna, libertad, se forma sobre aske, libre, con la misma terminación."]]
+ "tip":[["pair",["herritar","un ciudadano"],["herrialdea","un país"]],["note","Herrialde es también la palabra para cada uno de los siete territorios de Euskal Herria."],["note","Elkar significa el uno al otro."],["pair",["elkartea","una asociación o un club"],["elkartasuna","solidaridad"]],["note","Askatasuna es libertad, con la misma terminación."]]
 },
 "l26_opposites":{
  "h":"91921099",
