@@ -2135,8 +2135,12 @@ function App(){
   },[]);
   function armStreakFreeze(){var until=freezeEnd();setFreezeUntil(until);STORE.set("streak_freeze",JSON.stringify({until:until.toISOString()})).catch(function(){});}
   function grantPro(kind){setIsPro(true);STORE.set("pro_status","1").catch(function(){});if(kind){setProKind(kind);STORE.set("pro_kind",kind).catch(function(){});}setTrialUntil(null);STORE.set("trial_until","").catch(function(){});}
+  // One store request at a time, whatever the screen does. The purchase
+  // screen also guards its own buttons.
+  var storeBusy=useRef(false);
   async function doPurchase(after){
     if(!rcReady()){alert(TX("Purchases are not available in this build.","Las compras no están disponibles en esta versión."));return;}
+    if(storeBusy.current)return;storeBusy.current=true;
     try{
       var pkg=rcPkg.current;
       if(!pkg){var offs=await Purchases.getOfferings();pkg=rcPickPackage(offs);rcPkg.current=pkg;if(pkg){setRcPlan(rcPlanOf(pkg)||"annual");if(pkg.product&&pkg.product.priceString)setRcPrice(pkg.product.priceString);}}
@@ -2150,15 +2154,17 @@ function App(){
     }catch(e){
       var cancelled=(e&&e.userCancelled)||String(e&&e.message||"").toLowerCase().indexOf("cancel")!==-1;
       if(!cancelled)alert(TX("Purchase failed. You have not been charged.","La compra no se ha completado. No se te ha cobrado nada.")+(e&&e.message?" ("+e.message+")":""));
-    }
+    }finally{storeBusy.current=false;}
   }
   async function doRestore(){
     if(!rcReady()){alert(TX("Restore is not available in this build.","La restauración no está disponible en esta versión."));return;}
+    if(storeBusy.current)return;storeBusy.current=true;
     try{
       var res=await Purchases.restorePurchases();
       if(res&&rcHasPro(res.customerInfo)){haptic("success");grantPro(rcProKind(res.customerInfo)||"lifetime");if(screen==="paywall")leavePaywall();else setScreen("home");setToast("restored");setTimeout(function(){setToast(null);},3000);}
       else alert(TX("No previous purchase was found for this Apple ID.","No se ha encontrado ninguna compra anterior con este Apple ID."));
     }catch(e){alert(TX("Restore failed.","No se ha podido restaurar la compra.")+(e&&e.message?" ("+e.message+")":""));}
+    finally{storeBusy.current=false;}
   }
   async function updateSRS(res){var nd=Object.assign({},srsData),now=new Date();
   // Only apply results that haven't already been written to SRS.
@@ -2337,7 +2343,7 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
     price={rcPrice}
     plan={rcPlan}
     freeCount={VOCABULARY.filter(isFreeWord).length}
-    onStart={function(){doPurchase(function(){if(paywallQuiz.current&&cfg){var qs=buildSession(VOCABULARY,cfg.cefr,cfg.topic,cfg.cumulative,20,[],srsData,true);if(qs.length){beginQuiz();setMistakesRound(false);setQuizOrigin(null);setCustomQuizWords(null);setQs(qs);setResults([]);setScreen("quiz");return;}}leavePaywall();});}}
+    onStart={function(){return doPurchase(function(){if(paywallQuiz.current&&cfg){var qs=buildSession(VOCABULARY,cfg.cefr,cfg.topic,cfg.cumulative,20,[],srsData,true);if(qs.length){beginQuiz();setMistakesRound(false);setQuizOrigin(null);setCustomQuizWords(null);setQs(qs);setResults([]);setScreen("quiz");return;}}leavePaywall();});}}
   />}
     {screen==="games"&&<GamesScreen onBack={function(){setScreen("home");}} onUpgrade={function(){openPaywall();}} onPairs={function(){setScreen("pairs");}} onTap={function(){setScreen("tap");}} onTxoko={function(){setScreen("txoko");}} onOrdutegi={function(){setScreen("ordutegi");}} onKoloreak={function(){setScreen("koloreak");}} onArbola={function(){setScreen("arbola");}} onKalkulua={function(){setScreen("kalkulua");}} isPro={isProOrTrial}/>}
     {screen==="kalkulua"&&<KalkulagailuaScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
@@ -3616,6 +3622,22 @@ function BrowseScreen(props){
 }
 function PaywallScreen(props){
   var onSubscribe=props.onSubscribe,onContinueFree=props.onContinueFree,onStart=props.onStart,trialAvailable=props.trialAvailable,trialDays=props.trialDays||7;
+  // A purchase or a restore takes a moment to reach Apple's sheet, and nothing
+  // on the screen used to change while it did. A second tap started a second
+  // request, and the store answered that one with an error while the first
+  // went through. Now the tapped button says so and both ignore taps until
+  // the store has answered. The ref does the guarding, because two taps can
+  // land before the state has redrawn the buttons.
+  var _bz=useState(null);var busy=_bz[0],setBusy=_bz[1];
+  var busyRef=useRef(false),aliveRef=useRef(true);
+  useEffect(function(){aliveRef.current=true;return function(){aliveRef.current=false;};},[]);
+  function runStore(kind,fn){
+    if(busyRef.current||!fn)return;
+    busyRef.current=true;setBusy(kind);
+    function done(){busyRef.current=false;if(aliveRef.current)setBusy(null);}
+    var p;try{p=fn();}catch(e){}
+    Promise.resolve(p).then(done,done);
+  }
   var VOCABULARY=_VOCAB;
   var vocabCount=props.vocabCount||VOCABULARY.length;
   // Only the App Store's own price, in the buyer's currency. Until it arrives
@@ -3693,8 +3715,8 @@ function PaywallScreen(props){
         </div>
 
         {/* ── CTA buttons ── */}
-        <button style={{width:"100%",border:"none",borderRadius:18,padding:"17px",fontSize:17,fontWeight:900,color:"#fff",cursor:"pointer",backgroundColor:"#D97706",boxShadow:"0 5px 0 #92400E",fontFamily:"inherit",marginBottom:trialAvailable&&annual?8:12}} onClick={onStart}>
-          {annual?(trialAvailable?TX("Start "+trialDays+"-day free trial","Empezar la prueba gratuita de "+trialDays+" días"):(price?TX("Subscribe \u00B7 "+price+" a year","Suscribirme \u00B7 "+price+" al año"):TX("Subscribe","Suscribirme"))):(price?TX("Unlock Lifetime \u00B7 "+price,"Desbloquear para siempre \u00B7 "+price):TX("Unlock Lifetime","Desbloquear para siempre"))}
+        <button style={{width:"100%",border:"none",borderRadius:18,padding:"17px",fontSize:17,fontWeight:900,color:"#fff",cursor:"pointer",backgroundColor:"#D97706",boxShadow:"0 5px 0 #92400E",fontFamily:"inherit",marginBottom:trialAvailable&&annual?8:12,opacity:busy?0.6:1}} disabled={!!busy} aria-busy={busy==="buy"} onClick={function(){runStore("buy",onStart);}}>
+          {busy==="buy"?TX("One moment...","Un momento..."):annual?(trialAvailable?TX("Start "+trialDays+"-day free trial","Empezar la prueba gratuita de "+trialDays+" días"):(price?TX("Subscribe \u00B7 "+price+" a year","Suscribirme \u00B7 "+price+" al año"):TX("Subscribe","Suscribirme"))):(price?TX("Unlock Lifetime \u00B7 "+price,"Desbloquear para siempre \u00B7 "+price):TX("Unlock Lifetime","Desbloquear para siempre"))}
         </button>
         {/* The trial belongs to the subscription and turns into the yearly
             charge. The price and the way out sit right under the button. */}
@@ -3702,8 +3724,8 @@ function PaywallScreen(props){
         <button style={{width:"100%",backgroundColor:"transparent",border:"none",color:"#8E8E93",fontSize:13,cursor:"pointer",fontFamily:"inherit",padding:"10px",fontWeight:500}} onClick={onContinueFree}>
           {TX("Continue with free A1 words","Seguir con las palabras gratuitas de A1")}
         </button>
-        <button style={{width:"100%",backgroundColor:"transparent",border:"none",color:"#8E8E93",fontSize:12,cursor:"pointer",fontFamily:"inherit",padding:"12px"}} onClick={onSubscribe}>
-          {TX("Restore purchases","Restaurar compras")}
+        <button style={{width:"100%",backgroundColor:"transparent",border:"none",color:"#8E8E93",fontSize:12,cursor:"pointer",fontFamily:"inherit",padding:"12px",opacity:busy?0.6:1}} disabled={!!busy} aria-busy={busy==="restore"} onClick={function(){runStore("restore",onSubscribe);}}>
+          {busy==="restore"?TX("One moment...","Un momento..."):TX("Restore purchases","Restaurar compras")}
         </button>
         <p style={{textAlign:"center",fontSize:11,color:"#AEAEB2",margin:"8px 0 0",lineHeight:1.5}}>
           {annual?TX(freeCount+" A1 words always free. Ikasi Pro unlocks the rest. "+(trialAvailable?"Payment is charged to your Apple account when the free trial ends":"Payment is charged to your Apple account")+", and the subscription renews unless canceled at least 24 hours before the current period ends.",freeCount+" palabras de A1 siempre gratis. Ikasi Pro desbloquea el resto. "+(trialAvailable?"El pago se carga en tu cuenta de Apple cuando termina la prueba gratuita":"El pago se carga en tu cuenta de Apple")+" y la suscripción se renueva salvo que la canceles al menos 24 horas antes de que termine el periodo en curso."):TX(freeCount+" A1 words always free. One purchase unlocks the rest, forever.",freeCount+" palabras de A1 siempre gratis. Una sola compra desbloquea el resto, para siempre.")}
