@@ -2700,7 +2700,7 @@ function HomeScreen(props){
           <span aria-hidden="true" style={{fontSize:24,flexShrink:0}}>🧠</span>
           <span style={{flex:1,minWidth:0}}>
             <span style={{display:"block",fontSize:15,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.2}}>{TX("Review "+reviewN+" word"+(reviewN===1?"":"s"),"Repasar "+reviewN+" palabra"+(reviewN===1?"":"s"))}</span>
-            <span style={{display:"block",marginTop:2,fontSize:12,fontWeight:600,color:"#B45309"}}>{dueN>20?TX(dueN+" are due, 20 at a time",dueN+" pendientes, de 20 en 20"):TX("Due now, before you forget them","Pendientes ahora, antes de que se te olviden")}</span>
+            <span style={{display:"block",marginTop:2,fontSize:12,fontWeight:600,color:"#B45309"}}>{dueN>20?TX(dueN+" are due, 20 at a time",dueN+" pendientes, de 20 en 20"):reviewN===1?TX("Due now, before you forget it","Pendiente ahora, antes de que se te olvide"):TX("Due now, before you forget them","Pendientes ahora, antes de que se te olviden")}</span>
           </span>
           <span aria-hidden="true" style={{fontSize:20,color:"#D97706",flexShrink:0}}>→</span>
         </button>
