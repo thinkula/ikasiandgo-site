@@ -1933,8 +1933,12 @@ function App(){
   // The Pro screen goes back to the screen that opened it, so closing it from
   // Games lands on Games, not Home. Only a quiz that asked for Pro starts
   // right after a purchase; cfg alone can be left over from an older quiz.
-  var paywallFrom=useRef("home"),paywallQuiz=useRef(false);
-  function openPaywall(forQuiz){if(screen!=="paywall")paywallFrom.current=screen;paywallQuiz.current=forQuiz===true;setScreen("paywall");}
+  var paywallFrom=useRef("home"),paywallQuiz=useRef(false),paywallAsk=useRef(null);
+  function openPaywall(forQuiz,ask){if(screen!=="paywall")paywallFrom.current=screen;paywallQuiz.current=forQuiz===true;paywallAsk.current=ask&&ask.proAsk?ask:null;setScreen("paywall");}
+  // Every "Get Pro" button calls this. A locked item passes what was tapped
+  // (see askRow and the rest) and the Pro screen names it first. A plain
+  // button hands over its click event, which is not an ask and is ignored.
+  function openPro(ask){openPaywall(false,ask);}
   function leavePaywall(){setScreen(paywallFrom.current||"home");}
   // Every screen opens at its top. The page kept its scroll position across
   // screens, so opening the progress screen from low on the home screen showed
@@ -2260,7 +2264,7 @@ async function recordSession(){var today=dayAgo(0),yest=dayAgo(1),ns=streak;try{
     setMistakesRound(!!isRetry);
     setCustomQuizWords(words);setQuizOrigin(origin||null);setCfg(null);setQs(sess);setResults([]);setScreen("quiz");
   }
-  function startQuiz(config,missedIds,missedOnly){if(!srsLoaded){setToast("loading");setTimeout(function(){setToast(null);},1500);return;}if(!missedIds)missedIds=[];if(!isProOrTrial&&FREE.indexOf(config.cefr)===-1){setCfg(config);openPaywall(true);return;}var qs;if(missedOnly&&missedIds.length){var mWords=VOCABULARY.filter(function(w){return missedIds.indexOf(w.id)!==-1;});qs=buildMCSession(mWords);}else{qs=buildSession(VOCABULARY,config.cefr,config.topic,config.cumulative,config.count||20,missedIds,srsData,isProOrTrial);}if(!qs.length)return;beginQuiz();setMistakesRound(!!(missedOnly&&missedIds.length));setQuizOrigin(null);setCustomQuizWords(missedOnly&&missedIds.length?VOCABULARY.filter(function(w){return missedIds.indexOf(w.id)!==-1;}):null);setCfg(config);setQs(qs);setResults([]);setScreen("quiz");}
+  function startQuiz(config,missedIds,missedOnly){if(!srsLoaded){setToast("loading");setTimeout(function(){setToast(null);},1500);return;}if(!missedIds)missedIds=[];if(!isProOrTrial&&FREE.indexOf(config.cefr)===-1){setCfg(config);openPaywall(true,askLevel(config.cefr));return;}var qs;if(missedOnly&&missedIds.length){var mWords=VOCABULARY.filter(function(w){return missedIds.indexOf(w.id)!==-1;});qs=buildMCSession(mWords);}else{qs=buildSession(VOCABULARY,config.cefr,config.topic,config.cumulative,config.count||20,missedIds,srsData,isProOrTrial);}if(!qs.length)return;beginQuiz();setMistakesRound(!!(missedOnly&&missedIds.length));setQuizOrigin(null);setCustomQuizWords(missedOnly&&missedIds.length?VOCABULARY.filter(function(w){return missedIds.indexOf(w.id)!==-1;}):null);setCfg(config);setQs(qs);setResults([]);setScreen("quiz");}
   // The daily goal is in words, so a word answered right twice in one session
   // is one word. It used to count answers.
   var lessonPending=useRef(null);
@@ -2338,33 +2342,34 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
         </div>
       </div>
     )}
-  {!isBooting&&screen==="home"&&<HomeScreen proPrice={rcPrice} onStart={startQuiz} isPro={isProOrTrial} isTrialActive={isTrialActive} trialUntil={trialUntil} trialEnded={trialUsed&&!isTrialActive&&!isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} streak={streak} longest={longest} streakLoaded={streakLoaded} dailyGoal={dailyGoal} todayCount={todayCount} streakFrozen={streakFrozen} lastOpened={lastOpened} onSetDailyGoal={function(g){setDailyGoal(g);STORE.set("daily_goal",String(g)).catch(function(){});STORE.set("today_goal_"+localDay(),String(g)).catch(function(){});}} onUseStreakFreeze={armStreakFreeze} srsStats={srsStats} srsLoaded={srsLoaded} dueWords={dueWords} onReview={function(){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");}} onBrowse={function(wordId){_BROWSE_KEEP=null;setBrowseWord(typeof wordId==="string"?wordId:null);setScreen("browse");}} onGames={function(){setScreen("games");}} onStories={function(){setScreen("story");}} onProgress={function(){setScreen("progress");}} onLearn={function(){setScreen("learn");}} onUpgrade={function(){openPaywall();}} onReplayIntro={function(){setShowOnb(true);}} onFeedback={function(){setScreen("feedback");}} onMenu={function(){setScreen("menu");}} totalSessions={totalSess} srsData={srsData} vocabVersion={vocabVersion} offline={vocabNet==="offline"}/>}
+  {!isBooting&&screen==="home"&&<HomeScreen proPrice={rcPrice} onStart={startQuiz} isPro={isProOrTrial} isTrialActive={isTrialActive} trialUntil={trialUntil} trialEnded={trialUsed&&!isTrialActive&&!isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} streak={streak} longest={longest} streakLoaded={streakLoaded} dailyGoal={dailyGoal} todayCount={todayCount} streakFrozen={streakFrozen} lastOpened={lastOpened} onSetDailyGoal={function(g){setDailyGoal(g);STORE.set("daily_goal",String(g)).catch(function(){});STORE.set("today_goal_"+localDay(),String(g)).catch(function(){});}} onUseStreakFreeze={armStreakFreeze} srsStats={srsStats} srsLoaded={srsLoaded} dueWords={dueWords} onReview={function(){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");}} onBrowse={function(wordId){_BROWSE_KEEP=null;setBrowseWord(typeof wordId==="string"?wordId:null);setScreen("browse");}} onGames={function(){setScreen("games");}} onStories={function(){setScreen("story");}} onProgress={function(){setScreen("progress");}} onLearn={function(){setScreen("learn");}} onUpgrade={openPro} onReplayIntro={function(){setShowOnb(true);}} onFeedback={function(){setScreen("feedback");}} onMenu={function(){setScreen("menu");}} totalSessions={totalSess} srsData={srsData} vocabVersion={vocabVersion} offline={vocabNet==="offline"}/>}
     {screen==="quiz"&&<QuizScreen questions={questions} onFinish={finishQuiz} onExit={leaveQuiz} srsData={srsData} quizTopic={cfg?cfg.topic:"all"} quizLevel={cfg?cfg.cefr:null} quizLabel={mistakesRound?TX("Practice mistakes","Practicar errores"):quizOrigin==="skip"&&skipPending.current?TX("Skip to Chapter "+skipPending.current.chapter,"Saltar al capítulo "+skipPending.current.chapter):quizOrigin==="learn"?TX("Lesson practice","Práctica de la lección"):quizOrigin==="review"?TX("Review","Repaso"):cfg?null:TX("Practice","Práctica")} onAutoSave={function(res){updateSRS(res).catch(function(){});}}/>}
-    {screen==="results"&&<ResultsScreen results={results} streak={streak} longest={longest} totalSessions={totalSess} srsStats={srsStats} isPro={isProOrTrial} sessionHistory={sessionHistory} isLesson={quizOrigin==="learn"||quizOrigin==="skip"} lessonDone={lessonJustDone} skip={skipResult} masteredBefore={masteredBefore.current} milestoneSeen={milestoneSeen.current} onMilestone={function(m){milestoneSeen.current=m;STORE.set("milestone_seen",String(m)).catch(function(){});}} memoryChanged={srsChanges.current>0} planned={partialRun} nextLabel={quizOrigin==="browse"?TX("Practice again \u2192","Practicar otra vez \u2192"):quizOrigin==="review"?(dueWords.length?TX("Review "+Math.min(dueWords.length,20)+" more \u2192","Repasar "+Math.min(dueWords.length,20)+" más \u2192"):TX("Done \u2192","Listo \u2192")):null} onRetry={function(ids){if(ids&&ids.length){if(cfg){startQuiz(cfg,ids,true);}else if(customQuizWords&&customQuizWords.length){var filt=customQuizWords.filter(function(w){return ids.indexOf(w.id)!==-1;});if(filt.length)startCustomQuiz(filt,quizOrigin,true);else startCustomQuiz(customQuizWords,quizOrigin);}else if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}else{if(quizOrigin==="review"){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");else{setQuizOrigin(null);setScreen("home");}}else if(cfg)startQuiz(cfg,[]);else if(customBase.current&&customBase.current.length)startCustomQuiz(customBase.current,quizOrigin);else if(customQuizWords&&customQuizWords.length)startCustomQuiz(customQuizWords,quizOrigin);else if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}}} onHome={function(){var toBrowse=quizOrigin==="browse";setQuizOrigin(null);setScreen(toBrowse?"browse":"home");}} homeLabel={quizOrigin==="browse"?TX("Back to words","Volver a las palabras"):null} onBackToLessons={function(){setQuizOrigin(null);setScreen("learn");}} onUpgrade={function(){openPaywall();}} streakFrozen={streakFrozen} onUseStreakFreeze={armStreakFreeze}/>}
+    {screen==="results"&&<ResultsScreen results={results} streak={streak} longest={longest} totalSessions={totalSess} srsStats={srsStats} isPro={isProOrTrial} sessionHistory={sessionHistory} isLesson={quizOrigin==="learn"||quizOrigin==="skip"} lessonDone={lessonJustDone} skip={skipResult} masteredBefore={masteredBefore.current} milestoneSeen={milestoneSeen.current} onMilestone={function(m){milestoneSeen.current=m;STORE.set("milestone_seen",String(m)).catch(function(){});}} memoryChanged={srsChanges.current>0} planned={partialRun} nextLabel={quizOrigin==="browse"?TX("Practice again \u2192","Practicar otra vez \u2192"):quizOrigin==="review"?(dueWords.length?TX("Review "+Math.min(dueWords.length,20)+" more \u2192","Repasar "+Math.min(dueWords.length,20)+" más \u2192"):TX("Done \u2192","Listo \u2192")):null} onRetry={function(ids){if(ids&&ids.length){if(cfg){startQuiz(cfg,ids,true);}else if(customQuizWords&&customQuizWords.length){var filt=customQuizWords.filter(function(w){return ids.indexOf(w.id)!==-1;});if(filt.length)startCustomQuiz(filt,quizOrigin,true);else startCustomQuiz(customQuizWords,quizOrigin);}else if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}else{if(quizOrigin==="review"){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");else{setQuizOrigin(null);setScreen("home");}}else if(cfg)startQuiz(cfg,[]);else if(customBase.current&&customBase.current.length)startCustomQuiz(customBase.current,quizOrigin);else if(customQuizWords&&customQuizWords.length)startCustomQuiz(customQuizWords,quizOrigin);else if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}}} onHome={function(){var toBrowse=quizOrigin==="browse";setQuizOrigin(null);setScreen(toBrowse?"browse":"home");}} homeLabel={quizOrigin==="browse"?TX("Back to words","Volver a las palabras"):null} onBackToLessons={function(){setQuizOrigin(null);setScreen("learn");}} onUpgrade={openPro} streakFrozen={streakFrozen} onUseStreakFreeze={armStreakFreeze}/>}
     {screen==="paywall"&&<PaywallScreen
     trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays}
     vocabCount={VOCABULARY.length}
     onSubscribe={doRestore}
     onContinueFree={leavePaywall}
     price={rcPrice}
+    ask={paywallAsk.current}
     plan={rcPlan}
     freeCount={VOCABULARY.filter(isFreeWord).length}
     onStart={function(){return doPurchase(function(){if(paywallQuiz.current&&cfg){var qs=buildSession(VOCABULARY,cfg.cefr,cfg.topic,cfg.cumulative,20,[],srsData,true);if(qs.length){beginQuiz();setMistakesRound(false);setQuizOrigin(null);setCustomQuizWords(null);setQs(qs);setResults([]);setScreen("quiz");return;}}leavePaywall();});}}
   />}
-    {screen==="games"&&<GamesScreen onBack={function(){setScreen("home");}} onUpgrade={function(){openPaywall();}} onPairs={function(){setScreen("pairs");}} onTap={function(){setScreen("tap");}} onTxoko={function(){setScreen("txoko");}} onOrdutegi={function(){setScreen("ordutegi");}} onKoloreak={function(){setScreen("koloreak");}} onArbola={function(){setScreen("arbola");}} onKalkulua={function(){setScreen("kalkulua");}} isPro={isProOrTrial}/>}
-    {screen==="kalkulua"&&<KalkulagailuaScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
-    {screen==="pairs"&&<PairsScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} srsData={srsData} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
-    {screen==="tap"&&<TapScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
-    {screen==="txoko"&&<BasqueKitchenScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
-    {screen==="ordutegi"&&<OrduegiScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
-    {screen==="koloreak"&&<KoloreakScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
-    {screen==="arbola"&&<ArbolaScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={function(){openPaywall();}}/>}
-    {screen==="browse"&&<BrowseScreen isPro={isProOrTrial} srsData={srsData} initialWord={browseWord} onBack={function(){_BROWSE_KEEP=null;setBrowseWord(null);setScreen("home");}} onUpgrade={function(){openPaywall();}} onQuiz={function(words){setBrowseWord(null);startCustomQuiz(words,"browse");}}/>}
-    {screen==="story"&&<StoryScreen isPro={isProOrTrial} onBack={function(){setScreen("home");}} onUpgrade={function(){openPaywall();}}/>}
+    {screen==="games"&&<GamesScreen onBack={function(){setScreen("home");}} onUpgrade={openPro} onPairs={function(){setScreen("pairs");}} onTap={function(){setScreen("tap");}} onTxoko={function(){setScreen("txoko");}} onOrdutegi={function(){setScreen("ordutegi");}} onKoloreak={function(){setScreen("koloreak");}} onArbola={function(){setScreen("arbola");}} onKalkulua={function(){setScreen("kalkulua");}} isPro={isProOrTrial}/>}
+    {screen==="kalkulua"&&<KalkulagailuaScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={openPro}/>}
+    {screen==="pairs"&&<PairsScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} srsData={srsData} isPro={isProOrTrial} onUpgrade={openPro}/>}
+    {screen==="tap"&&<TapScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={openPro}/>}
+    {screen==="txoko"&&<BasqueKitchenScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={openPro}/>}
+    {screen==="ordutegi"&&<OrduegiScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={openPro}/>}
+    {screen==="koloreak"&&<KoloreakScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={openPro}/>}
+    {screen==="arbola"&&<ArbolaScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={openPro}/>}
+    {screen==="browse"&&<BrowseScreen isPro={isProOrTrial} srsData={srsData} initialWord={browseWord} onBack={function(){_BROWSE_KEEP=null;setBrowseWord(null);setScreen("home");}} onUpgrade={openPro} onQuiz={function(words){setBrowseWord(null);startCustomQuiz(words,"browse");}}/>}
+    {screen==="story"&&<StoryScreen isPro={isProOrTrial} onBack={function(){setScreen("home");}} onUpgrade={openPro}/>}
     {screen==="menu"&&<MenuScreen proKind={isPro?proKind:""} onBack={function(){setScreen("home");}} onFeedback={function(){setScreen("feedback");}} onReplayIntro={function(){setScreen("home");setShowOnb(true);}}/>}
     {screen==="feedback"&&<FeedbackScreen onBack={function(){setScreen("menu");}}/>}
     {screen==="progress"&&<ProgressScreen onBack={function(){setScreen("home");}} srsData={srsData} srsStats={srsStats} streak={streak} longest={longest} totalSessions={totalSess} isPro={isProOrTrial} vocabVersion={vocabVersion}/>}
-    {screen==="learn"&&<LearnScreen isPro={isProOrTrial} onUpgrade={function(){openPaywall();}} onBack={function(){setScreen("home");}} onPractice={function(wordIds,lessonId){
+    {screen==="learn"&&<LearnScreen isPro={isProOrTrial} onUpgrade={openPro} onBack={function(){setScreen("home");}} onPractice={function(wordIds,lessonId){
       var words=wordIds.map(wordById).filter(Boolean);
       // No words to practice means nothing to finish, and a lesson that can
       // never be finished would wall off every lesson after it.
@@ -2546,7 +2551,7 @@ function HomeScreen(props){
   // Days of trial left, rounded up so the last day reads "1 day left", not 0.
   var trialDaysLeft=trialUntil?Math.max(0,Math.ceil((new Date(trialUntil)-new Date())/86400000)):0;
   function onClose(){setModal(null);}
-  var modalJSX=_ml?(<div style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.55)",zIndex:200,display:"flex",alignItems:"flex-end"}} onClick={function(){onClose();}}><div style={{backgroundColor:"#fff",borderTopLeftRadius:28,borderTopRightRadius:28,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",overflow:"hidden"}} onClick={function(e){e.stopPropagation();}}><div style={{backgroundColor:_ml.color,padding:"20px 20px 16px"}}><div style={{display:"flex",alignItems:"center",gap:12}}><span style={{fontSize:28,fontWeight:900,color:"rgba(255,255,255,0.9)"}}>{modal}</span><div style={{flex:1}}><p style={{margin:0,fontSize:18,fontWeight:900,color:"#fff"}}>{_ml.title}</p><p style={{margin:"2px 0 0",fontSize:12,color:"rgba(255,255,255,0.8)"}}>{_ml.tagline}</p></div><button className="hit44" aria-label={TX("Close","Cerrar")} style={{background:"rgba(255,255,255,0.2)",border:"none",color:"#fff",width:30,height:30,borderRadius:"50%",cursor:"pointer",fontSize:14,fontFamily:"inherit"}} onClick={function(){onClose();}}>✕</button></div></div><div style={{padding:"16px 20px 32px",maxHeight:"70vh",overflowY:"auto"}}><p style={{margin:"0 0 10px",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.8}}>{TX("At this level you can...","En este nivel puedes...")}</p>{_ml.canDo.map(function(c,i){return(<div key={i} style={{display:"flex",gap:10,marginBottom:8}}><span style={{fontSize:12,fontWeight:800,color:"#fff",backgroundColor:_ml.color,width:18,height:18,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,marginTop:1}}>✓</span><p style={{margin:0,fontSize:13,color:"#1A1A1A",fontWeight:500,lineHeight:1.4}}>{c}</p></div>);})}<div style={{backgroundColor:_ml.bg,borderRadius:12,padding:"12px 14px",marginTop:12,border:"1.5px solid rgba(0,0,0,0.1)"}}><p style={{margin:0,fontSize:13,color:"#555",lineHeight:1.55,fontWeight:500}}>{TX("Tip: ","Consejo: ")}{_ml.tip}</p></div><div style={{display:"flex",gap:8,marginTop:12}}><div style={{flex:1,backgroundColor:"#F2F2F7",borderRadius:12,padding:"10px",textAlign:"center"}}><p style={{margin:0,fontSize:16,fontWeight:900,color:_ml.color}}>{WC[modal]}</p><p style={{margin:0,fontSize:11,color:"#8E8E93",fontWeight:600}}>{TX("WORDS","PALABRAS")}</p></div><div style={{flex:1,backgroundColor:"#F2F2F7",borderRadius:12,padding:"10px",textAlign:"center"}}><p style={{margin:0,fontSize:12,fontWeight:800,color:"#1A1A1A"}}>{_ml.studyHours}</p><p style={{margin:0,fontSize:11,color:"#8E8E93",fontWeight:600}}>{TX("GUIDED STUDY","ESTUDIO GUIADO")}</p></div></div><button style={{width:"100%",marginTop:14,border:"none",borderRadius:12,padding:"14px",fontSize:15,fontWeight:800,color:"#fff",cursor:"pointer",backgroundColor:_ml.color,boxShadow:"0 1px 3px rgba(0,0,0,0.10)",fontFamily:"inherit"}} onClick={function(){if(!isPro&&modal!=="A1"){onClose();onUpgrade();return;}setLvl(modal);onClose();}}>{!isPro&&modal!=="A1"?TX("Unlock "+modal+" words","Desbloquear las palabras de "+modal):TX("Study "+modal+" words","Estudiar las palabras de "+modal)}</button></div></div></div>):null;
+  var modalJSX=_ml?(<div style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.55)",zIndex:200,display:"flex",alignItems:"flex-end"}} onClick={function(){onClose();}}><div style={{backgroundColor:"#fff",borderTopLeftRadius:28,borderTopRightRadius:28,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",overflow:"hidden"}} onClick={function(e){e.stopPropagation();}}><div style={{backgroundColor:_ml.color,padding:"20px 20px 16px"}}><div style={{display:"flex",alignItems:"center",gap:12}}><span style={{fontSize:28,fontWeight:900,color:"rgba(255,255,255,0.9)"}}>{modal}</span><div style={{flex:1}}><p style={{margin:0,fontSize:18,fontWeight:900,color:"#fff"}}>{_ml.title}</p><p style={{margin:"2px 0 0",fontSize:12,color:"rgba(255,255,255,0.8)"}}>{_ml.tagline}</p></div><button className="hit44" aria-label={TX("Close","Cerrar")} style={{background:"rgba(255,255,255,0.2)",border:"none",color:"#fff",width:30,height:30,borderRadius:"50%",cursor:"pointer",fontSize:14,fontFamily:"inherit"}} onClick={function(){onClose();}}>✕</button></div></div><div style={{padding:"16px 20px 32px",maxHeight:"70vh",overflowY:"auto"}}><p style={{margin:"0 0 10px",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.8}}>{TX("At this level you can...","En este nivel puedes...")}</p>{_ml.canDo.map(function(c,i){return(<div key={i} style={{display:"flex",gap:10,marginBottom:8}}><span style={{fontSize:12,fontWeight:800,color:"#fff",backgroundColor:_ml.color,width:18,height:18,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,marginTop:1}}>✓</span><p style={{margin:0,fontSize:13,color:"#1A1A1A",fontWeight:500,lineHeight:1.4}}>{c}</p></div>);})}<div style={{backgroundColor:_ml.bg,borderRadius:12,padding:"12px 14px",marginTop:12,border:"1.5px solid rgba(0,0,0,0.1)"}}><p style={{margin:0,fontSize:13,color:"#555",lineHeight:1.55,fontWeight:500}}>{TX("Tip: ","Consejo: ")}{_ml.tip}</p></div><div style={{display:"flex",gap:8,marginTop:12}}><div style={{flex:1,backgroundColor:"#F2F2F7",borderRadius:12,padding:"10px",textAlign:"center"}}><p style={{margin:0,fontSize:16,fontWeight:900,color:_ml.color}}>{WC[modal]}</p><p style={{margin:0,fontSize:11,color:"#8E8E93",fontWeight:600}}>{TX("WORDS","PALABRAS")}</p></div><div style={{flex:1,backgroundColor:"#F2F2F7",borderRadius:12,padding:"10px",textAlign:"center"}}><p style={{margin:0,fontSize:12,fontWeight:800,color:"#1A1A1A"}}>{_ml.studyHours}</p><p style={{margin:0,fontSize:11,color:"#8E8E93",fontWeight:600}}>{TX("GUIDED STUDY","ESTUDIO GUIADO")}</p></div></div><button style={{width:"100%",marginTop:14,border:"none",borderRadius:12,padding:"14px",fontSize:15,fontWeight:800,color:"#fff",cursor:"pointer",backgroundColor:_ml.color,boxShadow:"0 1px 3px rgba(0,0,0,0.10)",fontFamily:"inherit"}} onClick={function(){if(!isPro&&modal!=="A1"){onClose();onUpgrade(askLevel(modal));return;}setLvl(modal);onClose();}}>{!isPro&&modal!=="A1"?TX("Unlock "+modal+" words","Desbloquear las palabras de "+modal):TX("Study "+modal+" words","Estudiar las palabras de "+modal)}</button></div></div></div>):null;
   return(<div style={{maxWidth:"var(--shell)",margin:"0 auto",display:"flex",flexDirection:"column",minHeight:"100vh",backgroundColor:PAGE_BG}}>
 
     {/* ── Header ── */}
@@ -2853,7 +2858,7 @@ function HomeScreen(props){
             {/* Controls + Start */}
             <div style={{padding:"12px 14px 14px"}}>
               
-              {pw&&<div style={{backgroundColor:pw.bg,border:"1.5px solid "+pw.b,borderRadius:12,padding:"9px 12px",marginBottom:10}}><p style={{margin:"0 0 "+(pw.cta?"6px":"0"),fontSize:12,color:pw.c,fontWeight:600}}>{pw.msg}</p>{pw.cta&&<button onClick={onUpgrade} style={{width:"100%",backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"8px",fontSize:12,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}}>{TX("Get Pro","Hazte Pro")}</button>}</div>}
+              {pw&&<div style={{backgroundColor:pw.bg,border:"1.5px solid "+pw.b,borderRadius:12,padding:"9px 12px",marginBottom:10}}><p style={{margin:"0 0 "+(pw.cta?"6px":"0"),fontSize:12,color:pw.c,fontWeight:600}}>{pw.msg}</p>{pw.cta&&<button onClick={function(){onUpgrade(askLevel(lvl));}} style={{width:"100%",backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"8px",fontSize:12,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}}>{TX("Get Pro","Hazte Pro")}</button>}</div>}
               <button style={{width:"100%",border:"2px solid "+(poolSize===0?"#C7C7CC":L.color),borderRadius:14,padding:"12px",fontSize:15,fontWeight:900,color:poolSize===0?"#AEAEB2":"#fff",cursor:poolSize===0?"not-allowed":"pointer",backgroundColor:poolSize===0?"#fff":L.color,boxShadow:poolSize===0?"none":"0 2px 8px rgba(0,0,0,0.12)",fontFamily:"inherit",letterSpacing:-0.2,transition:"all 0.15s"}} onClick={function(){
                 // The count the button states, not the session length setting. With
                 // sessionLen passed straight through, "Start · 10 questions" on a
@@ -3585,7 +3590,7 @@ function BrowseScreen(props){
               </button>
               {isOpen&&(locked?(
                 <div style={{padding:"10px 14px 14px",borderTop:"1px solid #F2F2F7"}}>
-                  <LockedNote text={word.notes} onUpgrade={onUpgrade}/>
+                  <LockedNote text={word.notes} onUpgrade={function(){onUpgrade(askWord(word));}}/>
                 </div>
               ):(
                 <div style={{padding:"10px 14px 14px",borderTop:"1px solid #F2F2F7"}}>
@@ -3626,6 +3631,13 @@ function BrowseScreen(props){
     </div>
   );
 }
+// What a locked item tells the Pro screen about itself. A game that has its own
+// row in the list there is named by the row's id and borrows the row's words.
+function askRow(id,emoji){return {proAsk:true,row:id,emoji:emoji};}
+function askLevel(key){var l=CL[key];return l?{proAsk:true,badge:key,color:l.color,title:key+" "+l.title,sub:l.tagline}:null;}
+function askWord(w){var l=CL[w.cefr];return {proAsk:true,badge:w.cefr,color:l?l.color:"#8E8E93",title:w.basque,sub:w.english};}
+function askLesson(l){return {proAsk:true,emoji:l.emoji,title:TX("Lesson ","Lección ")+l.num+" \u00B7 "+l.title,sub:l.blurb};}
+function askStory(st){return {proAsk:true,emoji:st.emoji,title:st.title,sub:st.titleEn};}
 function PaywallScreen(props){
   var onSubscribe=props.onSubscribe,onContinueFree=props.onContinueFree,onStart=props.onStart,trialAvailable=props.trialAvailable,trialDays=props.trialDays||7;
   // A purchase or a restore takes a moment to reach Apple's sheet, and nothing
@@ -3664,85 +3676,107 @@ function PaywallScreen(props){
     {label:TX(proWords+" more words",proWords+" palabras más"),sub:TX("All of A2, B1, and B2, on top of the "+freeCount+" free A1 words","Todo A2, B1 y B2, además de las "+freeCount+" palabras gratuitas de A1")},
     {label:TX(proLessons+" more lessons",proLessons+" lecciones más"),sub:TX("The rest of the guided path, and every lesson added later","El resto del camino guiado y todas las lecciones que se añadan después")},
     {label:TX(proStories+" more stories",proStories+" historias más"),sub:TX("Longer Basque stories at A2, B1, and B2","Historias más largas en euskera en A2, B1 y B2")},
-    {label:TX("Memory Pairs","Parejas"),sub:TX("Match words face up, from memory, or against the clock, with boards dealt from Word Memory","Empareja palabras boca arriba, de memoria o contra el reloj, con tableros sacados de tu Memoria de palabras")},
+    {id:"pairs",label:TX("Memory Pairs","Parejas"),sub:TX("Match words face up, from memory, or against the clock, with boards dealt from Word Memory","Empareja palabras boca arriba, de memoria o contra el reloj, con tableros sacados de tu Memoria de palabras")},
     {label:TX("Tap the Word, unlocked","Toca la palabra, desbloqueado"),sub:TX("Free plays it with A1 words. Pro plays all "+numFmt(vocabCount)+".","Gratis se juega con las palabras de A1. Con Pro, con las "+numFmt(vocabCount)+".")},
-    {label:"Kalkulagailua",sub:TX("A math game for Basque numbers, from zero to a thousand","Un juego de cálculo con los números en euskera, del cero al mil")},
-    {label:"Erlojua",sub:TX("A clock in Ordutegi that tells the time in Basque, word by word","Un reloj en Ordutegi que dice la hora en euskera, palabra por palabra")},
+    {id:"kalkulua",label:"Kalkulagailua",sub:TX("A math game for Basque numbers, from zero to a thousand","Un juego de cálculo con los números en euskera, del cero al mil")},
+    {id:"erlojua",label:"Erlojua",sub:TX("A clock in Ordutegi that tells the time in Basque, word by word","Un reloj en Ordutegi que dice la hora en euskera, palabra por palabra")},
     {label:TX("Cumulative mode","Modo acumulativo"),sub:TX("Mix lower levels into any session","Mezcla niveles anteriores en cualquier sesión")},
     {label:TX("Word Memory at every level","Memoria de palabras en todos los niveles"),sub:TX("Spaced review for A2, B1, and B2 words too","Repaso espaciado también para las palabras de A2, B1 y B2")},
   ];
   // A subscriber gets whatever Pro gains while the subscription runs. The
-  // lifetime unlock makes its own, narrower promise in the callout above.
+  // lifetime unlock makes its own, narrower promise under the button.
   if(annual)features.unshift({label:TX("Everything new, as it arrives","Todo lo nuevo, en cuanto llegue"),sub:TX("New lessons, games, and features added while you subscribe","Nuevas lecciones, juegos y funciones que se añadan mientras dure tu suscripción")});
+  // The item tapped to get here goes first, and its own row leaves the list so
+  // it is not said twice.
+  var ask=props.ask||null;
+  var askedRow=ask&&ask.row?features.find(function(f){return f.id===ask.row;}):null;
+  if(ask&&ask.row)ask=askedRow?{emoji:ask.emoji,title:askedRow.label,sub:askedRow.sub}:null;
+  if(askedRow)features=features.filter(function(f){return f!==askedRow;});
+  // The price and the button stay on screen while the list scrolls. The bar is
+  // fixed, and its height changes with the language and the plan, so the page
+  // leaves exactly that much room under its last line. Sticky does not work
+  // here, because html and body both hide sideways overflow.
+  var barRef=useRef(null);var _bh=useState(210);var barH=_bh[0],setBarH=_bh[1];
+  React.useLayoutEffect(function(){
+    var el=barRef.current;if(!el)return;
+    function measure(){setBarH(el.offsetHeight);}
+    measure();
+    if(typeof ResizeObserver==="undefined")return;
+    var ro=new ResizeObserver(measure);ro.observe(el);
+    return function(){ro.disconnect();};
+  },[]);
+  // The bar sits outside the page's own box. That box fades in with a
+  // transform, and a fixed bar inside it would move along with it.
   return(
-    <div style={{maxWidth:"var(--shell)",margin:"0 auto",backgroundColor:PAGE_BG,minHeight:"100vh",display:"flex",flexDirection:"column",animation:"fadeIn 0.2s ease"}}>
-      <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingTop:"calc(max(36px, calc(env(safe-area-inset-top, 0px) + 8px)) + var(--winc))",paddingBottom:0,paddingLeft:"calc(var(--bleed-ofs) + 24px)",paddingRight:"calc(var(--bleed-ofs) + 24px)",textAlign:"center",flexShrink:0,position:"relative"}}>
-        <button onClick={onContinueFree} aria-label={TX("Close","Cerrar")} style={{position:"absolute",top:"calc(env(safe-area-inset-top, 20px) + 8px)",right:16,zIndex:10,background:"rgba(255,255,255,0.25)",border:"none",color:"#fff",width:36,height:36,borderRadius:"50%",cursor:"pointer",fontSize:18,fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",lineHeight:1}}>✕</button>
-        <Logo size={44}/>
-        <h1 style={{margin:"14px 0 4px",fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.8,lineHeight:1.1}}>Ikasi Pro</h1>
-        <p style={{margin:"0 0 0",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:500}}>{TX("Every level, lesson, and story","Todos los niveles, lecciones e historias")}</p><div style={{display:"flex",gap:8,justifyContent:"center",marginTop:12,marginBottom:12,flexWrap:"wrap"}}>
-          {[numFmt(vocabCount)+TX(" words"," palabras"),TX("17 topics","17 temas"),TX("A1 to B2","De A1 a B2"),TX("Spaced repetition","Repetición espaciada")].map(function(s){return(
-            <span key={s} style={{fontSize:11,fontWeight:700,color:"rgba(255,255,255,0.9)",backgroundColor:"rgba(255,255,255,0.15)",padding:"4px 10px",borderRadius:20}}>{s}</span>
-          );})}
+    <React.Fragment>
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",backgroundColor:PAGE_BG,minHeight:"100vh",animation:"fadeIn 0.2s ease"}}>
+      <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingTop:"calc(max(28px, calc(env(safe-area-inset-top, 0px) + 8px)) + var(--winc))",paddingBottom:18,paddingLeft:"calc(var(--bleed-ofs) + 20px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",display:"flex",alignItems:"center",gap:13}}>
+        <Logo size={48}/>
+        <div style={{flex:1,minWidth:0}}>
+          <h1 style={{margin:0,fontSize:25,fontWeight:900,color:"#fff",letterSpacing:-0.6,lineHeight:1.1}}>Ikasi Pro</h1>
+          <p style={{margin:"3px 0 0",fontSize:14,color:"rgba(255,255,255,0.92)",fontWeight:600,lineHeight:1.25}}>{TX("Every level, lesson, and story","Todos los niveles, lecciones e historias")}</p>
         </div>
-        <svg viewBox="0 0 420 40" style={{display:"block",width:"100vw",height:32,marginTop:20,marginLeft:"calc(50% - 50vw)"}} preserveAspectRatio="none">
-          <path d="M0,20 C80,40 200,0 300,25 C370,40 400,15 420,20 L420,40 L0,40 Z" fill="#F2F2F7"/>
-        </svg>
+        <button className="hit44" onClick={onContinueFree} aria-label={TX("Close","Cerrar")} style={{background:"rgba(255,255,255,0.25)",border:"none",color:"#fff",width:36,height:36,borderRadius:"50%",cursor:"pointer",fontSize:18,fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",lineHeight:1,flexShrink:0}}>✕</button>
       </div>
-      <div style={{flex:1,padding:"4px 20px calc(40px + env(safe-area-inset-bottom, 0px))",overflowY:"auto"}}>
+      <div style={{padding:"16px 20px "+(barH+24)+"px"}}>
 
-        {/* ── The one price ── */}
-        <div style={{backgroundColor:"#fff",borderRadius:18,border:"2px solid #19A85A",boxShadow:"0 0 0 3px rgba(25,168,90,0.15)",padding:"18px 16px",margin:"12px 0 14px",textAlign:"center",position:"relative"}}>
-          <span style={{position:"absolute",top:-9,left:"50%",transform:"translateX(-50%)",fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"2px 10px",borderRadius:20,whiteSpace:"nowrap",letterSpacing:0.3}}>{annual?TX("⭐ YEARLY","⭐ ANUAL"):TX("⭐ LIFETIME","⭐ PARA SIEMPRE")}</span>
-          <p style={{margin:"4px 0 1px",fontSize:price?34:17,fontWeight:900,color:price?"#19A85A":"#8E8E93"}}>{price||TX("Loading the price","Cargando el precio")}</p>
-          <p style={{margin:0,fontSize:12,color:"#8E8E93",fontWeight:700}}>{annual?(trialAvailable?TX("per year, after "+trialDays+" days free","al año, después de "+trialDays+" días gratis"):TX("per year","al año")):TX("one-time purchase","compra única")}</p>
-        </div>
-
-        {/* ── What the price buys, and for how long ── */}
-        <div style={{backgroundColor:"#FFF7ED",borderRadius:14,padding:"12px 14px",marginBottom:16,border:"1.5px solid #FED7AA",display:"flex",gap:10,alignItems:"center"}}>
-          <span style={{fontSize:20,flexShrink:0}}>⭐</span>
-          <div>
-            <p style={{margin:"0 0 2px",fontSize:13,fontWeight:800,color:"#92400E"}}>{annual?(trialAvailable?TX(trialDays+" days free, then "+(price?price+" a year":"the yearly price"),trialDays+" días gratis y después "+(price?price+" al año":"el precio anual")):TX("Ikasi Pro, one year","Ikasi Pro, un año")):TX("Pay once, use forever","Paga una vez, úsalo siempre")}</p>
-            <p style={{margin:0,fontSize:11,color:"#B45309",fontWeight:500,lineHeight:1.45}}>{annual?(trialAvailable?TX("Your subscription starts with "+trialDays+" free days. After that it renews at "+(price?price+" a year":"the yearly price")+" until you cancel. Cancel anytime in your Apple account settings.","Tu suscripción empieza con "+trialDays+" días gratis. Después se renueva por "+(price?price+" al año":"el precio anual")+" hasta que la canceles. Puedes cancelarla cuando quieras en los ajustes de tu cuenta de Apple."):TX("Renews every year"+(price?" at "+price:"")+" until you cancel. Cancel anytime in your Apple account settings.","Se renueva cada año"+(price?" por "+price:"")+" hasta que la canceles. Puedes cancelarla cuando quieras en los ajustes de tu cuenta de Apple.")):TX("All future vocabulary updates included.","Incluye todas las futuras actualizaciones de vocabulario.")}</p>
+        {/* ── What was tapped ── */}
+        {ask&&<React.Fragment>
+          <div style={{backgroundColor:"#fff",borderRadius:18,border:"2px solid #19A85A",boxShadow:"0 0 0 3px rgba(25,168,90,0.15)",padding:"15px 16px",display:"flex",alignItems:"center",gap:14}}>
+            {ask.badge?<span style={{flexShrink:0,width:44,height:44,borderRadius:12,backgroundColor:ask.color,color:"#fff",fontSize:17,fontWeight:900,display:"flex",alignItems:"center",justifyContent:"center"}}>{ask.badge}</span>:<span aria-hidden="true" style={{flexShrink:0,fontSize:36,lineHeight:1}}>{ask.emoji}</span>}
+            <div style={{flex:1,minWidth:0}}>
+              <p style={{margin:0,fontSize:12,fontWeight:800,color:"#0E7A40"}}>{TX("Included in Ikasi Pro","Incluido en Ikasi Pro")}</p>
+              <p style={{margin:"1px 0",fontSize:19,fontWeight:900,color:"#1A1A1A",lineHeight:1.25,overflowWrap:"anywhere"}}>{ask.title}</p>
+              {ask.sub&&<p style={{margin:0,fontSize:13,color:"#6B6B70",fontWeight:500,lineHeight:1.4}}>{ask.sub}</p>}
+            </div>
           </div>
-        </div>
+          <p style={{margin:"16px 4px 9px",fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{TX("Ikasi Pro also includes","Ikasi Pro también incluye")}</p>
+        </React.Fragment>}
 
         {/* ── Feature list ── */}
-        <div style={{backgroundColor:"#fff",borderRadius:18,border:"1px solid #E8E8E8",marginBottom:20,overflow:"hidden",boxShadow:"0 2px 12px rgba(0,0,0,0.05)"}}>
+        <div style={{backgroundColor:"#fff",borderRadius:18,border:"1px solid #E8E8E8",marginBottom:12,overflow:"hidden",boxShadow:"0 2px 12px rgba(0,0,0,0.05)"}}>
           {features.map(function(f,i){return(
-            <div key={i} style={{display:"flex",alignItems:"center",gap:14,padding:"14px 18px",borderBottom:i<features.length-1?"1px solid #F2F2F7":"none"}}>
+            <div key={i} style={{display:"flex",alignItems:"center",gap:14,padding:"13px 18px",borderBottom:i<features.length-1?"1px solid #F2F2F7":"none"}}>
               <span style={{fontSize:13,fontWeight:900,color:"#fff",backgroundColor:"#19A85A",width:20,height:20,borderRadius:"50%",display:"inline-flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>✓</span>
               <div>
                 <p style={{margin:0,fontSize:14,fontWeight:700,color:"#1A1A1A"}}>{f.label}</p>
-                <p style={{margin:0,fontSize:12,color:"#8E8E93",fontWeight:500}}>{f.sub}</p>
+                <p style={{margin:0,fontSize:12,color:"#6B6B70",fontWeight:500}}>{f.sub}</p>
               </div>
             </div>
           );})}
         </div>
 
-        {/* ── CTA buttons ── */}
-        <button style={{width:"100%",border:"none",borderRadius:18,padding:"17px",fontSize:17,fontWeight:900,color:"#fff",cursor:"pointer",backgroundColor:"#D97706",boxShadow:"0 5px 0 #92400E",fontFamily:"inherit",marginBottom:trialAvailable&&annual?8:12,opacity:busy?0.6:1}} disabled={!!busy} aria-busy={busy==="buy"} onClick={function(){runStore("buy",onStart);}}>
-          {busy==="buy"?TX("One moment...","Un momento..."):annual?(trialAvailable?TX("Start "+trialDays+"-day free trial","Empezar la prueba gratuita de "+trialDays+" días"):(price?TX("Subscribe \u00B7 "+price+" a year","Suscribirme \u00B7 "+price+" al año"):TX("Subscribe","Suscribirme"))):(price?TX("Unlock Lifetime \u00B7 "+price,"Desbloquear para siempre \u00B7 "+price):TX("Unlock Lifetime","Desbloquear para siempre"))}
-        </button>
-        {/* The trial belongs to the subscription and turns into the yearly
-            charge. The price and the way out sit right under the button. */}
-        {trialAvailable&&annual&&<p style={{textAlign:"center",fontSize:12,color:"#6B6B70",margin:"0 0 12px",lineHeight:1.45,fontWeight:600}}>{TX((price?"Then "+price+" a year. ":"")+"Cancel at least 24 hours before the trial ends and you are not charged.",(price?"Después, "+price+" al año. ":"")+"Cancela al menos 24 horas antes de que termine la prueba y no se te cobrará.")}</p>}
-        <button style={{width:"100%",backgroundColor:"transparent",border:"none",color:"#8E8E93",fontSize:13,cursor:"pointer",fontFamily:"inherit",padding:"10px",fontWeight:500}} onClick={onContinueFree}>
+        <button style={{width:"100%",backgroundColor:"transparent",border:"none",color:"#6B6B70",fontSize:13,cursor:"pointer",fontFamily:"inherit",padding:"12px",fontWeight:600}} onClick={onContinueFree}>
           {TX("Continue with free A1 words","Seguir con las palabras gratuitas de A1")}
         </button>
-        <button style={{width:"100%",backgroundColor:"transparent",border:"none",color:"#8E8E93",fontSize:12,cursor:"pointer",fontFamily:"inherit",padding:"12px",opacity:busy?0.6:1}} disabled={!!busy} aria-busy={busy==="restore"} onClick={function(){runStore("restore",onSubscribe);}}>
+        <button style={{width:"100%",backgroundColor:"transparent",border:"none",color:"#6B6B70",fontSize:13,cursor:"pointer",fontFamily:"inherit",padding:"12px",fontWeight:600}} disabled={!!busy} aria-busy={busy==="restore"} onClick={function(){runStore("restore",onSubscribe);}}>
           {busy==="restore"?TX("One moment...","Un momento..."):TX("Restore purchases","Restaurar compras")}
         </button>
-        <p style={{textAlign:"center",fontSize:11,color:"#AEAEB2",margin:"8px 0 0",lineHeight:1.5}}>
-          {annual?TX(freeCount+" A1 words always free. Ikasi Pro unlocks the rest. "+(trialAvailable?"Payment is charged to your Apple account when the free trial ends":"Payment is charged to your Apple account")+", and the subscription renews unless canceled at least 24 hours before the current period ends.",freeCount+" palabras de A1 siempre gratis. Ikasi Pro desbloquea el resto. "+(trialAvailable?"El pago se carga en tu cuenta de Apple cuando termina la prueba gratuita":"El pago se carga en tu cuenta de Apple")+" y la suscripción se renueva salvo que la canceles al menos 24 horas antes de que termine el periodo en curso."):TX(freeCount+" A1 words always free. One purchase unlocks the rest, forever.",freeCount+" palabras de A1 siempre gratis. Una sola compra desbloquea el resto, para siempre.")}
+        <p style={{textAlign:"center",fontSize:11,color:"#6B6B70",margin:"8px 0 0",lineHeight:1.5}}>
+          {annual?TX(freeCount+" A1 words always free. Ikasi Pro unlocks the rest. "+(trialAvailable?"Payment is charged to your Apple account when the free trial ends":"Payment is charged to your Apple account")+", and the subscription renews unless canceled at least 24 hours before the current period ends. Cancel anytime in your Apple account settings.",freeCount+" palabras de A1 siempre gratis. Ikasi Pro desbloquea el resto. "+(trialAvailable?"El pago se carga en tu cuenta de Apple cuando termina la prueba gratuita":"El pago se carga en tu cuenta de Apple")+" y la suscripción se renueva salvo que la canceles al menos 24 horas antes de que termine el periodo en curso. Puedes cancelarla cuando quieras en los ajustes de tu cuenta de Apple."):TX(freeCount+" A1 words always free. One purchase unlocks the rest, forever.",freeCount+" palabras de A1 siempre gratis. Una sola compra desbloquea el resto, para siempre.")}
         </p>
         <div style={{display:"flex",justifyContent:"center",gap:16,marginTop:16}}>
-          <a className="hit44" href={TX("https://ikasiandgo.com/privacy","https://ikasiandgo.com/es/privacidad")} target="_blank" style={{fontSize:11,color:"#A1A1AA",textDecoration:"none",fontFamily:"inherit"}}>{TX("Privacy Policy","Política de privacidad")}</a>
-          <a className="hit44" href={TX("https://ikasiandgo.com/terms","https://ikasiandgo.com/es/condiciones")} target="_blank" style={{fontSize:11,color:"#A1A1AA",textDecoration:"none",fontFamily:"inherit"}}>{TX("Terms of Use","Condiciones de uso")}</a>
-          <span style={{fontSize:11,color:"#C7C7CC"}}>v{VERSION}</span>
+          <a className="hit44" href={TX("https://ikasiandgo.com/privacy","https://ikasiandgo.com/es/privacidad")} target="_blank" style={{fontSize:11,color:"#6B6B70",textDecoration:"none",fontFamily:"inherit"}}>{TX("Privacy Policy","Política de privacidad")}</a>
+          <a className="hit44" href={TX("https://ikasiandgo.com/terms","https://ikasiandgo.com/es/condiciones")} target="_blank" style={{fontSize:11,color:"#6B6B70",textDecoration:"none",fontFamily:"inherit"}}>{TX("Terms of Use","Condiciones de uso")}</a>
+          <span style={{fontSize:11,color:"#8E8E93"}}>v{VERSION}</span>
         </div>
       </div>
     </div>
+
+    {/* ── The price and the button, always in view ── The yearly amount stays
+        the largest thing here: App Review looks at that when a free trial is
+        offered beside it. */}
+    <div ref={barRef} data-paybar="1" style={{position:"fixed",left:0,right:0,bottom:0,zIndex:20,backgroundColor:"#fff",borderTop:"1px solid #E8E4DC",boxShadow:"0 -6px 22px rgba(0,0,0,0.09)",padding:"13px 20px calc(16px + env(safe-area-inset-bottom, 0px))"}}>
+      <div style={{maxWidth:"calc(var(--shell) - 40px)",margin:"0 auto",textAlign:"center"}}>
+        {price?<p style={{margin:0,lineHeight:1.1,color:"#1A1A1A"}}><span style={{fontSize:29,fontWeight:900,color:"#0E7A40"}}>{price}</span>{annual&&<span style={{fontSize:17,fontWeight:800}}> {TX("a year","al año")}</span>}</p>:<p style={{margin:0,fontSize:17,fontWeight:900,color:"#6B6B70",lineHeight:1.9}}>{TX("Loading the price","Cargando el precio")}</p>}
+        {(!annual||(trialAvailable&&price))&&<p style={{margin:"2px 0 0",fontSize:13,fontWeight:700,color:"#6B6B70"}}>{annual?TX("after "+trialDays+" days free","después de "+trialDays+" días gratis"):TX("one-time purchase","compra única")}</p>}
+        <button style={{width:"100%",border:"none",borderRadius:18,padding:"16px 8px",marginTop:10,fontSize:17,fontWeight:900,color:"#fff",cursor:"pointer",backgroundColor:"#D97706",boxShadow:"0 5px 0 #92400E",fontFamily:"inherit"}} disabled={!!busy} aria-busy={busy==="buy"} onClick={function(){runStore("buy",onStart);}}>
+          {busy==="buy"?TX("One moment...","Un momento..."):annual?(trialAvailable?TX("Start "+trialDays+"-day free trial","Empezar la prueba gratuita de "+trialDays+" días"):TX("Subscribe","Suscribirme")):TX("Unlock Lifetime","Desbloquear para siempre")}
+        </button>
+        <p style={{margin:"13px 0 0",fontSize:12,color:"#6B6B70",lineHeight:1.4,fontWeight:600}}>{annual?(trialAvailable?TX("Cancel at least 24 hours before the trial ends and you are not charged.","Cancela al menos 24 horas antes de que termine la prueba y no se te cobrará."):TX("Renews every year until you cancel.","Se renueva cada año hasta que la canceles.")):TX("All future vocabulary updates included.","Incluye todas las futuras actualizaciones de vocabulario.")}</p>
+      </div>
+    </div>
+    </React.Fragment>
   );
 }
 // A card's text, drawn at the largest size that fits the card and never
@@ -4484,7 +4518,7 @@ function GamesScreen(props){
             {emoji:"🃏",label:TX("Pairs","Parejas"),id:"pairs",sub:(!isPro?"PRO":pairsBest)||""},
           ].map(function(s){
             var g=games.find(function(x){return x.id===s.id;});
-            var open=(!isPro&&g.pro)?onUpgrade:g.fn;
+            var open=(!isPro&&g.pro)?function(){onUpgrade(askRow(g.id,g.emoji));}:g.fn;
             return(
             <button key={s.label} onClick={open} aria-label={TX("Play ","Jugar a ")+g.title+(s.sub?", "+s.sub:"")} style={{backgroundColor:"rgba(255,255,255,0.08)",borderRadius:10,padding:"7px 1px",textAlign:"center",border:"1px solid rgba(255,255,255,0.1)",cursor:"pointer",fontFamily:"inherit",color:"#fff",minWidth:0,display:"block",width:"100%"}}>
               <p style={{margin:0,fontSize:14,lineHeight:1}}>{s.emoji}</p>
@@ -4502,7 +4536,7 @@ function GamesScreen(props){
         {games.map(function(g){
           var gLocked=!isPro&&!!g.pro;
           return(
-          <button key={g.id} onClick={gLocked?onUpgrade:g.fn} style={{width:"100%",marginBottom:10,borderRadius:20,border:"none",cursor:"pointer",fontFamily:"inherit",textAlign:"left",overflow:"hidden",padding:0,boxShadow:"0 2px 12px rgba(0,0,0,0.09)",display:"block"}}>
+          <button key={g.id} onClick={gLocked?function(){onUpgrade(askRow(g.id,g.emoji));}:g.fn} style={{width:"100%",marginBottom:10,borderRadius:20,border:"none",cursor:"pointer",fontFamily:"inherit",textAlign:"left",overflow:"hidden",padding:0,boxShadow:"0 2px 12px rgba(0,0,0,0.09)",display:"block"}}>
             {/* Gradient hero */}
             <div style={{background:"linear-gradient(135deg,"+g.dark+" 0%,"+g.color+" 100%)",padding:"18px 18px 14px",position:"relative",overflow:"hidden"}}>
               <div style={{position:"absolute",inset:0,opacity:0.05,backgroundImage:"radial-gradient(circle,#fff 1px,transparent 1px)",backgroundSize:"16px 16px"}}/>
@@ -6611,7 +6645,7 @@ function OrduegiScreen(props){
 
   // Erlojua is Pro. A free player sees the PRO badge and the paywall.
   function openClock(){
-    if(!isPro){onUpgrade();return;}
+    if(!isPro){onUpgrade(askRow("erlojua","🕐"));return;}
     setClockOpen(true);try{window.scrollTo(0,0);}catch(e){}
   }
   if(clockOpen&&!scenario)return <ErlojuaScreen onBack={function(){setClockOpen(false);try{window.scrollTo(0,0);}catch(e){}}}/>;
@@ -7278,7 +7312,7 @@ function KalkulagailuaScreen(props){
       <div style={{padding:"24px 18px",textAlign:"center"}}>
         <p style={{margin:"0 0 6px",fontSize:17,fontWeight:900,color:"#1A1A1A"}}>{TX("Kalkulagailua is part of Pro","Kalkulagailua forma parte de Pro")}</p>
         <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93",lineHeight:1.5}}>{TX("Unlock it to practice Basque numbers from zero to a thousand.","Desbloquéalo para practicar los números en euskera del cero al mil.")}</p>
-        <button onClick={onUpgrade} style={{width:"100%",padding:"16px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+D}}>{TX("Get Pro","Hazte Pro")}</button>
+        <button onClick={function(){onUpgrade(askRow("kalkulua","🧮"));}} style={{width:"100%",padding:"16px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+D}}>{TX("Get Pro","Hazte Pro")}</button>
       </div>
     </div>
   );}
@@ -11596,7 +11630,7 @@ function LearnScreen(props){
   // can never disagree: a Pro lesson opens the paywall, an unlocked one opens.
   function openLesson(lesson){
     if(!lesson)return;
-    if(lesson.pro&&!isPro){if(onUpgrade)onUpgrade();return;}
+    if(lesson.pro&&!isPro){if(onUpgrade)onUpgrade(askLesson(lesson));return;}
     if(isUnlocked(LESSONS.indexOf(lesson))){setSelLesson(lesson);window.scrollTo(0,0);}
   }
 
@@ -12403,7 +12437,7 @@ function StoryScreen(props){
               var locked=isLocked(st);
               var cat=STORY_CATS[st.cat]||STORY_CATS.story;
               var isDone=doneStories.indexOf(st.id)!==-1;
-              return React.createElement("button",{key:st.id,onClick:function(){if(locked){onUpgrade();}else{setSelStory(st);setShowTr(false);window.scrollTo(0,0);}},style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:"none",borderRadius:18,padding:"15px 16px",marginBottom:10,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 1px 4px rgba(0,0,0,0.06)",position:"relative",overflow:"hidden",opacity:locked?0.65:1}},
+              return React.createElement("button",{key:st.id,onClick:function(){if(locked){onUpgrade(askStory(st));}else{setSelStory(st);setShowTr(false);window.scrollTo(0,0);}},style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:"none",borderRadius:18,padding:"15px 16px",marginBottom:10,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 1px 4px rgba(0,0,0,0.06)",position:"relative",overflow:"hidden",opacity:locked?0.65:1}},
                 isDone&&React.createElement("div",{style:{position:"absolute",top:0,left:0,bottom:0,width:4,backgroundColor:"#19A85A"}}),
                 React.createElement("div",{style:{display:"flex",alignItems:"center",gap:13}},
                   React.createElement("span",{style:{fontSize:30,flexShrink:0}},st.emoji),
