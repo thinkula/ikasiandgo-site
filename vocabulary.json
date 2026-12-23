@@ -4604,8 +4604,8 @@
       "cefr": "A2",
       "topic": "greetings",
       "pronunciation": "GAH-beh",
-      "notes": "Gabe is without, and it comes after the word it takes away. Zu gabe is without you, and lan gabe is out of work. It builds adjectives too, so ezkongabea is unmarried and koloregabea is colorless. Gabezia is a lack of something.",
-      "notesEs": "Gabe es sin y va detrás de la palabra que excluye. Zu gabe es sin ti y lan gabe es sin trabajo. También forma adjetivos, así que ezkongabea es soltero y koloregabea es incoloro. Gabezia es la falta de algo.",
+      "notes": "Gabe is without, and it comes after the word it takes away. Zu gabe is without you, and lanik gabe is out of work. It builds adjectives too, so ezkongabea is unmarried and koloregabea is colorless. Gabezia is a lack of something.",
+      "notesEs": "Gabe es sin y va detrás de la palabra que excluye. Zu gabe es sin ti y lanik gabe es sin trabajo. También forma adjetivos, así que ezkongabea es soltero y koloregabea es incoloro. Gabezia es la falta de algo.",
       "example": {
         "basque": "Kafea esnerik gabe nahi dut.",
         "english": "I want the coffee without milk.",
@@ -8226,8 +8226,8 @@
       "cefr": "A2",
       "topic": "travel",
       "pronunciation": "gar-RAI-oh poo-BLEE-koh-ah",
-      "notes": "Garraio publikoa is public transportation. It joins garraio, transport, and publikoa, public. Metro, autobus, and trena are metro, bus, and train. Euskotren and Metro Bilbao are two of the operators.",
-      "notesEs": "Garraio publikoa es transporte público. Une garraio, transporte, y publikoa, público. Metro, autobus y trena son metro, autobús y tren. Euskotren y Metro Bilbao son dos de los operadores.",
+      "notes": "Garraio publikoa is public transportation. It joins garraio, transport, and publikoa, public. Euskotren and Metro Bilbao are two of the operators.",
+      "notesEs": "Garraio publikoa es transporte público. Une garraio, transporte, y publikoa, público. Euskotren y Metro Bilbao son dos de los operadores.",
       "example": {
         "basque": "Garraio publikoa erabiltzen dut.",
         "english": "I use public transportation.",
@@ -13668,8 +13668,8 @@
       "topic": "greetings",
       "pronunciation": "EH-ser es",
       "mcOnly": true,
-      "notes": "Ezer ez is nothing, and on its own it is a whole answer. Inside a sentence the verb keeps its own ez as well, so ez dut ezer jan is \"I have eaten nothing,\" with two negatives adding up to one.",
-      "notesEs": "Ezer ez es nada, y por sí solo es una respuesta completa. Dentro de una frase el verbo mantiene también su propio ez, así que ez dut ezer jan es \"No he comido nada\", con dos negaciones que suman una, como en español.",
+      "notes": "Ezer ez is nothing, and on its own it is a whole answer. Inside a sentence ezer goes with the ez of the verb, so ez dut ezer jan is \"I have eaten nothing.\"",
+      "notesEs": "Ezer ez es nada, y por sí solo es una respuesta completa. Dentro de una frase, ezer va con el ez del verbo, así que ez dut ezer jan es \"No he comido nada\".",
       "example": {
         "basque": "Zer nahi duzu? Ezer ez.",
         "english": "What do you want? Nothing.",
