@@ -283,7 +283,7 @@
       "topic": "food",
       "pronunciation": "sah-gar-DOH-ah",
       "notes": "Sagardoa is cider. It is literally apple wine, from sagar plus ardoa. The two ar sounds merge into one. Basque cider houses are called sagardotegiak. They open from about January to April, the txotx season. Txotx! is the call to pour.",
-      "notesEs": "Sagardoa es sidra. Literalmente es vino de manzana, de sagar más ardoa. Los dos sonidos ar se funden en uno. Las sidrerías vascas se llaman sagardotegiak. Abren más o menos de enero a abril, la temporada del txotx. Txotx! es la llamada para servir.",
+      "notesEs": "Sagardoa es sidra. Literalmente es vino de manzana, de sagar más ardoa. Sagar es manzana y ardoa es vino. Los dos sonidos ar se funden en uno. Las sidrerías vascas se llaman sagardotegiak. Abren más o menos de enero a abril, la temporada del txotx. Txotx! es la llamada para servir.",
       "example": {
         "basque": "Sagardoa gustatzen zait.",
         "english": "I like cider.",
@@ -763,7 +763,7 @@
       "cefr": "A1",
       "topic": "family",
       "pronunciation": "ah-MOH-nah",
-      "notes": "Amona is literally good mother, from ama plus ona. The final a of ama drops.",
+      "notes": "Amona is literally good mother, from ama plus ona. Ama is mother, and ona is good. The final a of ama drops.",
       "notesEs": "Amona es literalmente madre buena, de la palabra ama más ona. La a final de ama cae.",
       "example": {
         "basque": "Egun on, amona!",
@@ -779,7 +779,7 @@
       "cefr": "A1",
       "topic": "family",
       "pronunciation": "ai-TOH-nah",
-      "notes": "Aitona is literally good father, from aita plus ona. The final a of aita drops.",
+      "notes": "Aitona is literally good father, from aita plus ona. Aita is father, and ona is good. The final a of aita drops.",
       "notesEs": "Aitona es literalmente padre bueno, de aita más ona. La a final de aita cae.",
       "example": {
         "basque": "Gabon, aitona.",
@@ -2476,8 +2476,8 @@
       "cefr": "A1",
       "topic": "time",
       "pronunciation": "as-teh-leh-EH-nah",
-      "notes": "Astelehena is Monday. It is the first of the week, from aste plus lehen.",
-      "notesEs": "Astelehena es lunes. Es el primero de la semana, de aste más lehen.",
+      "notes": "Astelehena is Monday. It is the first of the week, from aste plus lehen. Aste is week, and lehen is first.",
+      "notesEs": "Astelehena es lunes. Es el primero de la semana, de aste más lehen. Aste es semana y lehen es primero.",
       "example": {
         "basque": "Astelehenean lan egiten dut.",
         "english": "I work on Monday.",
@@ -4861,7 +4861,7 @@
       "topic": "food",
       "pronunciation": "gah-rah-GAR-doh-ah",
       "notes": "Garagardoa is beer. It is literally barley wine, from garagar plus ardoa. The two ar sounds merge into one.",
-      "notesEs": "Garagardoa es cerveza. Literalmente es vino de cebada, de garagar más ardoa. Los dos sonidos ar se funden en uno.",
+      "notesEs": "Garagardoa es cerveza. Literalmente es vino de cebada, de garagar más ardoa. Garagar es cebada y ardoa es vino. Los dos sonidos ar se funden en uno.",
       "example": {
         "basque": "Garagardo bat, mesedez.",
         "english": "One beer, please.",
@@ -8179,7 +8179,7 @@
       "topic": "culture",
       "pronunciation": "lee-boo-roo-TEH-ghee-ah",
       "notes": "Liburutegia is a library. It is literally book-place, from liburu plus -tegi. The Koldo Mitxelena library is in Donostia.",
-      "notesEs": "Liburutegia es una biblioteca. Es literalmente lugar de libros, de liburu más -tegi. La biblioteca Koldo Mitxelena está en Donostia.",
+      "notesEs": "Liburutegia es una biblioteca. Es literalmente lugar de libros, de liburu más -tegi. Liburu es libro y -tegi es lugar. La biblioteca Koldo Mitxelena está en Donostia.",
       "example": {
         "basque": "Liburutegian nago.",
         "english": "I am at the library.",
@@ -9668,7 +9668,7 @@
       "topic": "time",
       "pronunciation": "oh-TSAI-lah",
       "notes": "Otsaila is February. It is usually explained as the wolf month, from otso plus hil.",
-      "notesEs": "Otsaila es febrero. Suele explicarse como el mes del lobo, de otso más hil.",
+      "notesEs": "Otsaila es febrero. Suele explicarse como el mes del lobo, de otso más hil. Otso es lobo y hil es mes.",
       "example": {
         "basque": "Otsailean hotz egiten du.",
         "english": "It is cold in February.",
@@ -14441,7 +14441,7 @@
       "topic": "home",
       "pronunciation": "loh-GHEH-lah",
       "notes": "Logela is literally the sleep room, from lo plus gela. Egongela and bainugela are built the same way. Logela nagusia is the main bedroom.",
-      "notesEs": "Logela es literalmente la habitación de dormir, de la palabra lo más gela. Egongela y bainugela se forman igual. Logela nagusia es el dormitorio principal.",
+      "notesEs": "Logela es literalmente la habitación de dormir, de la palabra lo más gela. La palabra lo significa sueño y gela significa habitación. Egongela y bainugela se forman igual. Logela nagusia es el dormitorio principal.",
       "example": {
         "basque": "Logela txikia da.",
         "english": "The bedroom is small.",
@@ -14457,7 +14457,7 @@
       "topic": "home",
       "pronunciation": "soo-KAL-deh-ah",
       "notes": "Sukaldea is the fire side of the house, from su plus alde. In this word alde becomes -kalde. In the traditional baserri farmhouse the kitchen hearth was the center of family life. Sukaldaria is a cook, and kozinatu is to cook.",
-      "notesEs": "Sukaldea es el lado del fuego de la casa, de la palabra su más alde. En esta palabra alde pasa a -kalde. En el baserri tradicional, el caserío, el fogón de la cocina era el centro de la vida familiar. Sukaldaria es un cocinero y kozinatu es cocinar.",
+      "notesEs": "Sukaldea es el lado del fuego de la casa, de la palabra su más alde. La palabra su significa fuego y alde significa lado. En esta palabra alde pasa a -kalde. En el baserri tradicional, el caserío, el fogón de la cocina era el centro de la vida familiar. Sukaldaria es un cocinero y kozinatu es cocinar.",
       "example": {
         "basque": "Ama sukaldean dago.",
         "english": "Mom is in the kitchen.",
