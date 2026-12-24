@@ -9565,9 +9565,9 @@ var LESSONS=[
     emoji:"🛏️",
     blurb:"Wardrobe, shelf, mirror, curtain, blanket.",
     intro:"You know the rooms. These are the things inside them, the wardrobe, ceiling, floor, shelf, lamp, mirror, curtain, rug, pillow, and blanket.",
-    grammar:{title:"No gender, and four words that keep their -a",body:"Basque nouns have no grammatical gender. Four words here already end in -a and never add another. They are lanpara, gortina, alfonbra, and manta. Gortina is the everyday word, and Euskaltzaindia, the Basque Language Academy, prefers errezela. Burkoa, pillow, comes from buru, head. It is the head thing, like lepokoa. Mind one vowel. Zorua is the floor, and zoroa is the crazy one."},
+    grammar:{title:"No gender, and four words that keep their -a",body:"Basque nouns have no grammatical gender. Four words here already end in -a and never add another. They are lanpara, gortina, alfonbra, and manta. Gortina is the everyday word, and Euskaltzaindia, the Basque Language Academy, prefers errezela. Burkoa (pillow) comes from buru (head). It is the head thing, like lepokoa. Mind one vowel. Zorua is the floor, and zoroa is the crazy one."},
     wordIds:["armairua","sabaia","zorua","apala","lanpara","ispilua","gortina","alfonbra","burkoa","manta"],
-    tip:[["note","Basque nouns have no grammatical gender."],["note","Four words here already end in -a and never add another. They are lanpara, gortina, alfonbra, and manta."],["note","Gortina is the everyday word. Euskaltzaindia, the Basque Language Academy, prefers errezela."],["note","Burkoa, pillow, comes from buru, head. It is the head thing, like lepokoa."],["warn","Mind one vowel. Zorua is the floor, and zoroa is the crazy one."]],
+    tip:[["note","Basque nouns have no grammatical gender."],["note","Four words here already end in -a and never add another. They are lanpara, gortina, alfonbra, and manta."],["note","Gortina is the everyday word. Euskaltzaindia, the Basque Language Academy, prefers errezela."],["note","Burkoa (pillow) comes from buru (head). It is the head thing, like lepokoa."],["warn","Mind one vowel. Zorua is the floor, and zoroa is the crazy one."]],
   },
   {
     id:"l49_family",
@@ -9578,9 +9578,9 @@ var LESSONS=[
     emoji:"👪",
     blurb:"The wider family, and the people who live next door.",
     intro:"The wider family. The spouse, the partner, cousins, a nephew or niece, relatives, colleagues, and the neighbor.",
-    grammar:{title:"-kide means the one you share it with",body:"Kide is a member or companion, and it names the person you share something with. Bikotekidea, partner, is bikote, couple, plus kide. Lankidea, colleague, is lan, work, plus kide. Ezkontidea, spouse, is the formal word, built on ezkon-, from ezkondu, to marry. Ezkonlaguna means the same. Bizilaguna, neighbor, is bizi, to live, plus laguna, friend. Lehengusua and lehengusina are a rare pair. It is one of the few places Basque has a separate feminine form."},
+    grammar:{title:"-kide means the one you share it with",body:"Kide is a member or companion, and it names the person you share something with. Bikotekidea, partner, is bikote, couple, plus kide. Lankidea, colleague, is lan, work, plus kide. Ezkontidea (spouse) is the formal word. It is built on ezkon-, from ezkondu, to marry. Ezkonlaguna means the same. Bizilaguna, neighbor, is bizi, to live, plus laguna, friend. Lehengusua and lehengusina are a rare pair. It is one of the few places Basque has a separate feminine form."},
     wordIds:["senarra","emaztea","bikotea","bikotekidea","bizilaguna","lankidea","iloba","lehengusua","lehengusina","senitartea","ezkontidea"],
-    tip:[["note","Kide is a member or companion, and it names the person you share something with."],["build",[["bikote","couple"],["kide",""]],"bikotekidea","partner"],["build",[["lan","work"],["kide",""]],"lankidea","colleague"],["note","Ezkontidea, spouse, is the formal word, built on ezkon-, from ezkondu, to marry. Ezkonlaguna means the same."],["build",[["bizi","to live"],["laguna","friend"]],"bizilaguna","neighbor"],["note","Lehengusua and lehengusina are a rare pair. It is one of the few places Basque has a separate feminine form."]],
+    tip:[["note","Kide is a member or companion, and it names the person you share something with."],["build",[["bikote","couple"],["kide",""]],"bikotekidea","partner"],["build",[["lan","work"],["kide",""]],"lankidea","colleague"],["note","Ezkontidea (spouse) is the formal word. It is built on ezkon-, from ezkondu, to marry. Ezkonlaguna means the same."],["build",[["bizi","to live"],["laguna","friend"]],"bizilaguna","neighbor"],["note","Lehengusua and lehengusina are a rare pair. It is one of the few places Basque has a separate feminine form."]],
   },
   {
     id:"l50_talk",
@@ -9629,9 +9629,9 @@ var LESSONS=[
     emoji:"\uD83E\uDECF",
     blurb:"Donkeys, deer, ducks, and other farm and forest animals.",
     intro:"The animals of the countryside and the farmyard. Cat, wolf, goat, rabbit, donkey, deer, squirrel, rat, pigeon, duck, goose, and rooster.",
-    grammar:{title:"The red cat",body:"Otsoa, wolf, is in otsaila, February, usually explained as the wolf month. Aker is the billy goat, and akelarre, a witches' gathering, is aker plus larre, meadow, and the r of aker drops. Katagorria, squirrel, is katu, cat, plus gorri, red, literally a red cat. Katu becomes kata- at the start of a compound, as in katakume. Oilarra, rooster, shares its root with oiloa, hen, and oilaskoa, chicken. Ahatea is a duck and antzara is a goose, and antzara already ends in -a, so it adds no article. Arratoia, rat, has a vowel added in front, because old Basque did not allow r at the start of a word. That is also why Rome is Erroma. Usoa is one word for both pigeon and dove."},
+    grammar:{title:"The red cat",body:"Otsoa, wolf, is in otsaila, February, usually explained as the wolf month. Aker is the billy goat, and akelarre, a witches' gathering, is aker plus larre, meadow, and the r of aker drops. Katagorria, squirrel, is katu, cat, plus gorri, red, literally a red cat. Katu becomes kata- at the start of a compound, as in katakume. Oilarra (rooster) shares its root with oiloa (hen) and oilaskoa (chicken). Ahatea is a duck and antzara is a goose, and antzara already ends in -a, so it adds no article. Arratoia (rat) has a vowel added in front, because old Basque did not allow r at the start of a word. That is also why Rome is Erroma. Usoa is one word for both pigeon and dove."},
     wordIds:["katua","otsoa","ahuntza","untxia","astoa","oreina","katagorria","arratoia","usoa","ahatea","antzara","oilarra"],
-    tip:[["pair",["otsoa","wolf"],["otsaila","February, usually explained as the wolf month"]],["build",[["aker","billy goat"],["larre","meadow"]],"akelarre","a witches' gathering"],["note","The r of aker drops in akelarre."],["build",[["katu","cat"],["gorri","red"]],"katagorria","squirrel"],["note","Literally a red cat. Katu becomes kata- at the start of a compound, as in katakume."],["note","Oilarra, rooster, shares its root with oiloa, hen, and oilaskoa, chicken."],["pair",["ahatea","duck"],["antzara","goose, a word that already ends in -a"]],["note","Arratoia, rat, has a vowel added in front, because old Basque did not allow r at the start of a word. That is also why Rome is Erroma."],["note","Usoa is one word for both pigeon and dove."]],
+    tip:[["pair",["otsoa","wolf"],["otsaila","February, usually explained as the wolf month"]],["build",[["aker","billy goat"],["larre","meadow"]],"akelarre","a witches' gathering"],["note","The r of aker drops in akelarre."],["build",[["katu","cat"],["gorri","red"]],"katagorria","squirrel"],["note","Literally a red cat. Katu becomes kata- at the start of a compound, as in katakume."],["note","Oilarra (rooster) shares its root with oiloa (hen) and oilaskoa (chicken)."],["pair",["ahatea","duck"],["antzara","goose, a word that already ends in -a"]],["note","Arratoia (rat) has a vowel added in front, because old Basque did not allow r at the start of a word. That is also why Rome is Erroma."],["note","Usoa is one word for both pigeon and dove."]],
   },
   {
     id:"l53_sea",
@@ -9694,9 +9694,9 @@ var LESSONS=[
     emoji:"\uD83C\uDFEB",
     blurb:"Teachers, students, meetings, and being out of work.",
     intro:"Work and study. Teacher, student, office, meeting, worker, appointment, employment, sick leave, and unemployment. Most of these are made of parts you already know.",
-    grammar:{title:"Le and gile, two ways to name a doer",body:"Ikaslea, student, is ikasi, to learn, plus the -le of irakurlea. Irakaslea, teacher, is built the same way on irakatsi, to teach, and the ts of irakatsi becomes s. Langilea, worker, is lan plus -gile, maker. Langabezia, unemployment, is lan plus gabezia, lack. Hitzordua, appointment, is hitz, word, plus ordua, hour. Maisua and andereñoa are a man and a woman who teach primary school, another rare gendered pair. Irakaslea covers everyone."},
+    grammar:{title:"Le and gile, two ways to name a doer",body:"Ikaslea, student, is ikasi, to learn, plus the -le of irakurlea. Irakaslea (teacher) is built the same way on irakatsi (to teach), and the ts of irakatsi becomes s. Langilea, worker, is lan plus -gile, maker. Langabezia, unemployment, is lan plus gabezia, lack. Hitzordua, appointment, is hitz, word, plus ordua, hour. Maisua and andereñoa are a man and a woman who teach primary school, another rare gendered pair. Irakaslea covers everyone."},
     wordIds:["irakaslea","ikaslea","bulegoa","bilera","langilea","hitzordua","enplegua","baja","langabezia","maisua","anderenoa"],
-    tip:[["build",[["ikasi","to learn"],["-le",""]],"ikaslea","student"],["note","The same -le as in irakurlea. Irakaslea, teacher, is built the same way on irakatsi, to teach, and the ts becomes s."],["build",[["lan","work"],["-gile","maker"]],"langilea","worker"],["build",[["lan","work"],["gabezia","lack"]],"langabezia","unemployment"],["build",[["hitz","word"],["ordua","hour"]],"hitzordua","appointment"],["note","Maisua and andereñoa are a man and a woman who teach primary school, another rare gendered pair. Irakaslea covers everyone."]],
+    tip:[["build",[["ikasi","to learn"],["-le",""]],"ikaslea","student"],["note","The same -le as in irakurlea. Irakaslea (teacher) is built the same way on irakatsi (to teach), and the ts becomes s."],["build",[["lan","work"],["-gile","maker"]],"langilea","worker"],["build",[["lan","work"],["gabezia","lack"]],"langabezia","unemployment"],["build",[["hitz","word"],["ordua","hour"]],"hitzordua","appointment"],["note","Maisua and andereñoa are a man and a woman who teach primary school, another rare gendered pair. Irakaslea covers everyone."]],
   },
   {
     id:"l58_music",
@@ -9798,9 +9798,9 @@ var LESSONS=[
     emoji:"🥘",
     blurb:"Clams, cabbage, chili, and the rest of what the classic dishes are made of.",
     intro:"These are ingredients of the classic Basque dishes. There are the clams in hake in green sauce, the cabbage, chorizo, and blood sausage served with Tolosa beans, and the almond and cherry of the Basque cake. With them come lemon, beef, chili, paprika, vinegar, and quince.",
-    grammar:{title:"The ending that makes it food",body:"Behi is a cow and behikia is beef. Txerri is a pig and txerrikia is pork. The ending -ki makes the food, and it is the same ending as in izozkia, ice cream, from izotz, ice. Odolkia, blood sausage, is made with odol, blood. Two of these words change by region. In the north lemon is zitroina, and in the south many say almendra for almond. Ozpinetako describes something pickled in vinegar."},
+    grammar:{title:"The ending that makes it food",body:"Behi is a cow and behikia is beef. Txerri is a pig and txerrikia is pork. The ending -ki makes the food. It is the same ending as in izozkia (ice cream), from izotz (ice). Odolkia (blood sausage) is made with odol (blood). Two of these words change by region. In the north lemon is zitroina, and in the south many say almendra for almond. Ozpinetako describes something pickled in vinegar."},
     wordIds:["txirla","aza","limoia","gerezia","behikia","pipermina","piperrautsa","ozpina","odolkia","txorizoa","arbendola","irasagarra"],
-    tip:[["pair",["behi","a cow"],["behikia","beef"]],["pair",["txerri","a pig"],["txerrikia","pork"]],["note","The ending -ki makes the food, and it is the same ending as in izozkia, ice cream, from izotz, ice."],["note","Odolkia, blood sausage, is made with odol, blood."],["note","Two of these words change by region."],["pair",["zitroina","lemon, in the north"],["almendra","almond, as many say in the south"]],["note","Ozpinetako describes something pickled in vinegar."]],
+    tip:[["pair",["behi","a cow"],["behikia","beef"]],["pair",["txerri","a pig"],["txerrikia","pork"]],["note","The ending -ki makes the food. It is the same ending as in izozkia (ice cream), from izotz (ice)."],["note","Odolkia (blood sausage) is made with odol (blood)."],["note","Two of these words change by region."],["pair",["zitroina","lemon, in the north"],["almendra","almond, as many say in the south"]],["note","Ozpinetako describes something pickled in vinegar."]],
   },
   {
     id:"l34_land",
@@ -9824,9 +9824,9 @@ var LESSONS=[
     emoji:"💚",
     blurb:"Worried, proud, hopeful, and more feelings.",
     intro:"More feelings. Worried, proud, distressed, and moved, with hope, courage, pride, loneliness, and love. Three verbs come with them, kezkatu, to worry, saiatu, to try, and sentitu, to feel.",
-    grammar:{title:"States, things, and one verb with two meanings",body:"The states take egon, as before, so harro nago is I am proud, and kezkatuta nago is I am worried. The things take have, so esperantza dut is I have hope. Itxaropena, from itxaron, to wait, means the same. Harrotasuna, pride, and maitasuna, love, use the -tasuna of askatasuna. Keep harrotasuna apart from harrokeria, which is arrogance. Sentitzen dut is I am sorry. It also means I feel when you name the feeling, as in bakardadea sentitzen dut. With a describing word it takes naiz, as in pozik sentitzen naiz."},
+    grammar:{title:"States, things, and one verb with two meanings",body:"The states take egon, as before, so harro nago is I am proud, and kezkatuta nago is I am worried. The things take have, so esperantza dut is I have hope. Itxaropena means the same. It comes from itxaron, to wait. Harrotasuna (pride) and maitasuna (love) use the -tasuna of askatasuna. Keep harrotasuna apart from harrokeria, which is arrogance. Sentitzen dut is I am sorry. It also means I feel when you name the feeling, as in bakardadea sentitzen dut. With a describing word it takes naiz, as in pozik sentitzen naiz."},
     wordIds:["kezkatu","harro","esperantza","adorea","larrituta","hunkituta","saiatu","sentitu","harrotasuna","bakardadea","maitasuna"],
-    tip:[["note","The states take egon, as before."],["pair",["harro nago","I am proud"],["kezkatuta nago","I am worried"]],["say","Esperantza dut.","I have hope.","The things take have."],["note","Itxaropena, from itxaron, to wait, means the same."],["note","Harrotasuna, pride, and maitasuna, love, use the -tasuna of askatasuna."],["warn","Keep harrotasuna apart from harrokeria, which is arrogance."],["say","Sentitzen dut.","I am sorry.","It also means I feel when you name the feeling, as in bakardadea sentitzen dut. With a describing word it takes naiz, as in pozik sentitzen naiz."]],
+    tip:[["note","The states take egon, as before."],["pair",["harro nago","I am proud"],["kezkatuta nago","I am worried"]],["say","Esperantza dut.","I have hope.","The things take have."],["note","Itxaropena means the same. It comes from itxaron, to wait."],["note","Harrotasuna (pride) and maitasuna (love) use the -tasuna of askatasuna."],["warn","Keep harrotasuna apart from harrokeria, which is arrogance."],["say","Sentitzen dut.","I am sorry.","It also means I feel when you name the feeling, as in bakardadea sentitzen dut. With a describing word it takes naiz, as in pozik sentitzen naiz."]],
   },
   {
     id:"l45_motion",
@@ -9837,9 +9837,9 @@ var LESSONS=[
     emoji:"\uD83D\uDEB6",
     blurb:"The verbs of movement, and the words for where they take you.",
     intro:"You know joan, to go, and etorri, to come. Three more verbs of movement join them here, ibili, to walk, eraman, to carry, and jarraitu, to continue. With them come the route, the crossroads, the finish line, a shelter, the border area, insurance, and opening hours.",
-    grammar:{title:"Which verb goes with a verb of movement",body:"Going, coming, and walking put nothing on the receiving end, so they take naiz. Joango naiz is I will go, and etorri naiz is I have come. Eraman, to carry, has a thing carried, so it takes dut, and eramango dut is I will take it. Bide, the road in autobidea, builds two words here, ibilbidea, a route, and bidegurutzea, a crossroads. Helmuga, the finish line, is heldu, to arrive, plus muga, limit. Joan-etorri, go-come, is a round trip."},
+    grammar:{title:"Which verb goes with a verb of movement",body:"Going, coming, and walking put nothing on the receiving end, so they take naiz. Joango naiz is I will go, and etorri naiz is I have come. Eraman (to carry) has a thing carried, so it takes dut, and eramango dut is I will take it. Bide, the road in autobidea, builds two words here, ibilbidea, a route, and bidegurutzea, a crossroads. Helmuga, the finish line, is heldu, to arrive, plus muga, limit. Joan-etorri, go-come, is a round trip."},
     wordIds:["ibili","eraman","jarraitu","ibilbidea","bidegurutzea","helmuga","aterpea","mugaldea","asegurua","zerbitzu_ordua"],
-    tip:[["note","Going, coming, and walking put nothing on the receiving end, so they take naiz."],["pair",["joango naiz","I will go"],["etorri naiz","I have come"]],["say","Eramango dut.","I will take it.","Eraman, to carry, has a thing carried, so it takes dut."],["note","Bide, the road in autobidea, builds two words here."],["pair",["ibilbidea","a route"],["bidegurutzea","a crossroads"]],["build",[["heldu","to arrive"],["muga","limit"]],"helmuga","the finish line"],["note","Joan-etorri, go-come, is a round trip."]],
+    tip:[["note","Going, coming, and walking put nothing on the receiving end, so they take naiz."],["pair",["joango naiz","I will go"],["etorri naiz","I have come"]],["say","Eramango dut.","I will take it.","Eraman (to carry) has a thing carried, so it takes dut."],["note","Bide, the road in autobidea, builds two words here."],["pair",["ibilbidea","a route"],["bidegurutzea","a crossroads"]],["build",[["heldu","to arrive"],["muga","limit"]],"helmuga","the finish line"],["note","Joan-etorri, go-come, is a round trip."]],
   },
   {
     id:"l46_pastfuture",
@@ -9863,9 +9863,9 @@ var LESSONS=[
     emoji:"\uD83D\uDCCA",
     blurb:"Fractions, percentages, and the numbers in news reports.",
     intro:"The words for what people do with numbers, such as halves and thirds, percentages, amounts, and how figures are reported.",
-    grammar:{title:"Ehuneko, out of a hundred",body:"Ehunekoa, percentage, is ehun, a hundred, plus -eko, the -ko of buruko mina after a consonant, so it means of a hundred. The number comes after it, so ehuneko berrogeita hamar is fifty percent and ehuneko hogei is twenty. Laurdena, a quarter, is the word you know from the clock, built on four. Herena is a third. Bikoitza, double, is bi plus -koitz, fold."},
+    grammar:{title:"Ehuneko, out of a hundred",body:"Ehunekoa, percentage, is ehun, a hundred, plus -eko, the -ko of buruko mina after a consonant, so it means of a hundred. The number comes after it, so ehuneko berrogeita hamar is fifty percent and ehuneko hogei is twenty. Laurdena (a quarter) is the word you know from the clock. It is built on four. Herena is a third. Bikoitza, double, is bi plus -koitz, fold."},
     wordIds:["bikoitza","ehunekoa","laurdena","herena","milioia","ehun_mila","neurria","kopurua","zenbakiketa","ehuneko_berrogeita_hamar","azken_urtean","aldaketa_ehunekoa"],
-    tip:[["build",[["ehun","a hundred"],["-eko","of"]],"ehunekoa","percentage"],["note","It is the -ko of buruko mina, with an e after a consonant, so it means of a hundred. The number comes after it."],["pair",["ehuneko berrogeita hamar","fifty percent"],["ehuneko hogei","twenty percent"]],["note","Laurdena, a quarter, is the word you know from the clock, built on four. Herena is a third."],["build",[["bi","two"],["-koitz","fold"]],"bikoitza","double"]],
+    tip:[["build",[["ehun","a hundred"],["-eko","of"]],"ehunekoa","percentage"],["note","It is the -ko of buruko mina, with an e after a consonant, so it means of a hundred. The number comes after it."],["pair",["ehuneko berrogeita hamar","fifty percent"],["ehuneko hogei","twenty percent"]],["note","Laurdena (a quarter) is the word you know from the clock. It is built on four. Herena is a third."],["build",[["bi","two"],["-koitz","fold"]],"bikoitza","double"]],
   },
   {
     id:"l48_taste",
@@ -9876,9 +9876,9 @@ var LESSONS=[
     emoji:"\uD83E\uDDC2",
     blurb:"Salty, hard, stiff, and two words for a person's build.",
     intro:"How a thing tastes or feels. Salty and low-salt, whole, strong, hard, and stiff. Then two words for a person's build, fat and thin.",
-    grammar:{title:"The salt inside the word",body:"Gazia, salty, is built on gatz, salt, and gatz gutxiko, low-salt, adds gutxi, little. Indartsua, strong, is indar, strength, plus the -tsu of eguzkitsua. Osoa is whole, and oso, very, is the same word. Gogorra is hard as in tough, as in lan gogorra, hard work. Hard as in difficult is zaila."},
+    grammar:{title:"The salt inside the word",body:"Gazia (salty) is built on gatz (salt). Gatz gutxiko (low-salt) adds gutxi (little). Indartsua, strong, is indar, strength, plus the -tsu of eguzkitsua. Osoa is whole, and oso, very, is the same word. Gogorra is hard as in tough, as in lan gogorra, hard work. Hard as in difficult is zaila."},
     wordIds:["gazia","gatz_gutxiko","osoa","indartsu","gogorra","zurruna","gizena","argala"],
-    tip:[["note","Gazia, salty, is built on gatz, salt, and gatz gutxiko, low-salt, adds gutxi, little."],["build",[["indar","strength"],["-tsu",""]],"indartsua","strong"],["note","The same -tsu as in eguzkitsua."],["pair",["osoa","whole"],["oso","very, the same word"]],["pair",["gogorra","hard as in tough"],["zaila","hard as in difficult"]],["say","lan gogorra","hard work"]],
+    tip:[["note","Gazia (salty) is built on gatz (salt). Gatz gutxiko (low-salt) adds gutxi (little)."],["build",[["indar","strength"],["-tsu",""]],"indartsua","strong"],["note","The same -tsu as in eguzkitsua."],["pair",["osoa","whole"],["oso","very, the same word"]],["pair",["gogorra","hard as in tough"],["zaila","hard as in difficult"]],["say","lan gogorra","hard work"]],
   },
   {
     id:"l49_character",
@@ -9915,9 +9915,9 @@ var LESSONS=[
     emoji:"\uD83D\uDCBC",
     blurb:"Salaries, contracts, companies, and the paperwork around them.",
     intro:"The words of working life, from the job offer to retirement. There are profession, salary, company, organization, industry, business, the report, the contract, the resume, and the union.",
-    grammar:{title:"Lanbidea, the work path",body:"Lanbidea, profession, is lan plus bide, the path in ibilbidea, so it is the work path. To ask what someone does, say zein da zure lanbidea? Lan eskaintza, a job offer, is lan plus eskaintza, offer. Erakundea, organization, is built on eratu, to form or organize. Negozioa and erretiroa look like Spanish negocio and retiro."},
+    grammar:{title:"Lanbidea, the work path",body:"Lanbidea, profession, is lan plus bide, the path in ibilbidea, so it is the work path. To ask what someone does, say zein da zure lanbidea? Lan eskaintza, a job offer, is lan plus eskaintza, offer. Erakundea (organization) is built on eratu, to form or organize. Negozioa and erretiroa look like Spanish negocio and retiro."},
     wordIds:["lanbidea","soldata","enpresa","erakundea","industria","negozioa","txostena","kontratua","lan_eskaintza","curriculum","erretiroa","sindikatu"],
-    tip:[["build",[["lan","work"],["bide","path"]],"lanbidea","profession"],["note","Literally the work path. Bide is the path in ibilbidea."],["say","Zein da zure lanbidea?","What is your profession?","To ask what someone does."],["build",[["lan","work"],["eskaintza","offer"]],"lan eskaintza","a job offer"],["note","Erakundea, organization, is built on eratu, to form or organize."],["note","Negozioa and erretiroa look like Spanish negocio and retiro."]],
+    tip:[["build",[["lan","work"],["bide","path"]],"lanbidea","profession"],["note","Literally the work path. Bide is the path in ibilbidea."],["say","Zein da zure lanbidea?","What is your profession?","To ask what someone does."],["build",[["lan","work"],["eskaintza","offer"]],"lan eskaintza","a job offer"],["note","Erakundea (organization) is built on eratu, to form or organize."],["note","Negozioa and erretiroa look like Spanish negocio and retiro."]],
   },
   {
     id:"l52_insidebody",
@@ -9928,9 +9928,9 @@ var LESSONS=[
     emoji:"\uD83E\uDEC1",
     blurb:"Organs, muscles, and the words for when something is wrong.",
     intro:"The first body lessons covered what you can point at. This one goes under the skin, and adds the words you would need at a doctor's.",
-    grammar:{title:"Fever, medicine, and the hurts pattern",body:"Sukarra is fever. Sendagaia, medicine, is from sendatu, to heal, like sendagilea, the doctor. Giltzurrunak, kidneys, and tripak, guts, are usually said in the plural. The hurts pattern still works, so tripako mina dut is I have a stomach ache, and giltzadurako mina dut is I have joint pain. Gibela is the liver, and in eastern dialects gibel also means the back of something."},
+    grammar:{title:"Fever, medicine, and the hurts pattern",body:"Sukarra is fever. Sendagaia (medicine) is from sendatu (to heal), like sendagilea, the doctor. Giltzurrunak (kidneys) and tripak (guts) are usually said in the plural. The hurts pattern still works, so tripako mina dut is I have a stomach ache, and giltzadurako mina dut is I have joint pain. Gibela is the liver, and in eastern dialects gibel also means the back of something."},
     wordIds:["maskuria","gibela","birika","giltzurrunak","tripak","giltzadura","zauria","sukarra","sendagaia","muskulu","tendoia","azkura"],
-    tip:[["note","Sukarra is fever."],["note","Sendagaia, medicine, is from sendatu, to heal, like sendagilea, the doctor."],["note","Giltzurrunak, kidneys, and tripak, guts, are usually said in the plural."],["note","The hurts pattern still works."],["pair",["tripako mina dut","I have a stomach ache"],["giltzadurako mina dut","I have joint pain"]],["note","Gibela is the liver, and in eastern dialects gibel also means the back of something."]],
+    tip:[["note","Sukarra is fever."],["note","Sendagaia (medicine) is from sendatu (to heal), like sendagilea, the doctor."],["note","Giltzurrunak (kidneys) and tripak (guts) are usually said in the plural."],["note","The hurts pattern still works."],["pair",["tripako mina dut","I have a stomach ache"],["giltzadurako mina dut","I have joint pain"]],["note","Gibela is the liver, and in eastern dialects gibel also means the back of something."]],
   },
   {
     id:"l53_familychanges",
@@ -9941,9 +9941,9 @@ var LESSONS=[
     emoji:"\uD83D\uDC8D",
     blurb:"Marriage, widowhood, divorce, adoption, and growing up.",
     intro:"The earlier family lessons named who people are to each other. This one covers what happens to a family over a lifetime, wedding, divorce, widowhood, adoption, single parents, the extended family, and childhood.",
-    grammar:{title:"Gabe, the word for without",body:"Ezkongabea, single, is ezkondu, to marry, plus the gabe you met among the small words, literally without marrying. Ezkondu drops its -du first. Seme-alabak, sons and daughters, simply joins seme and alaba, and it is a plural word. Familia zabala, extended family, is literally wide family, and guraso bakarra is a parent alone. Alarguna is one word for widow and widower. Haurtzaroa, childhood, is haur, child, plus -tzaro, the period of something."},
+    grammar:{title:"Gabe, the word for without",body:"Ezkongabea, single, is ezkondu, to marry, plus the gabe you met among the small words, literally without marrying. Ezkondu drops its -du first. Seme-alabak (sons and daughters) simply joins seme and alaba. It is a plural word. Familia zabala, extended family, is literally wide family, and guraso bakarra is a parent alone. Alarguna is one word for widow and widower. Haurtzaroa, childhood, is haur, child, plus -tzaro, the period of something."},
     wordIds:["ezkontza","alargun","adopzioa","dibortzioa","ezkongabea","dibortziatua","familia_zabala","haurtzaroa","guraso_bakarra","seme_alaba_adoptatu"],
-    tip:[["build",[["ezkondu","to marry"],["gabe","without"]],"ezkongabea","single"],["note","Literally without marrying. It is the gabe you met among the small words. Ezkondu drops its -du first."],["note","Seme-alabak, sons and daughters, simply joins seme and alaba, and it is a plural word."],["pair",["familia zabala","extended family, literally wide family"],["guraso bakarra","a parent alone"]],["note","Alarguna is one word for widow and widower."],["build",[["haur","child"],["-tzaro","the period of something"]],"haurtzaroa","childhood"]],
+    tip:[["build",[["ezkondu","to marry"],["gabe","without"]],"ezkongabea","single"],["note","Literally without marrying. It is the gabe you met among the small words. Ezkondu drops its -du first."],["note","Seme-alabak (sons and daughters) simply joins seme and alaba. It is a plural word."],["pair",["familia zabala","extended family, literally wide family"],["guraso bakarra","a parent alone"]],["note","Alarguna is one word for widow and widower."],["build",[["haur","child"],["-tzaro","the period of something"]],"haurtzaroa","childhood"]],
   },
   {
     id:"l54_tradition",
@@ -9954,9 +9954,9 @@ var LESSONS=[
     emoji:"\uD83C\uDFB6",
     blurb:"Bertsolaris, the txalaparta, championships, and what they are for.",
     intro:"Three things from Basque life, the bertsolari, the txalaparta, and the txapela. With them come cuisine, custom, ritual, and sculpture, a championship, and the verb ikasi, to learn.",
-    grammar:{title:"Txapela, and the contests named after it",body:"Txapelketa, championship, is txapel, the beret, plus -keta, because the winner receives a txapela. A bertsolaria improvises sung verse in strict meter and rhyme on a given theme, and the national championship is held every four years. Sukaldaritza, cuisine, is built on sukaldea, the kitchen. Aberri Eguna, Basque Homeland Day, is aberri, homeland, plus eguna, day. Ikasi, to learn, is the word this app is named for."},
+    grammar:{title:"Txapela, and the contests named after it",body:"Txapelketa, championship, is txapel, the beret, plus -keta, because the winner receives a txapela. A bertsolaria improvises sung verse in strict meter and rhyme on a given theme, and the national championship is held every four years. Sukaldaritza (cuisine) is built on sukaldea (the kitchen). Aberri Eguna, Basque Homeland Day, is aberri, homeland, plus eguna, day. Ikasi, to learn, is the word this app is named for."},
     wordIds:["sukaldaritza","txapelketa","bertsolaria","ohitura","erritu","ikasi","txalaparta","aberri_eguna","eskultura","txapela"],
-    tip:[["build",[["txapel","the beret"],["-keta",""]],"txapelketa","championship"],["note","The winner receives a txapela."],["note","A bertsolaria improvises sung verse in strict meter and rhyme on a given theme, and the national championship is held every four years."],["note","Sukaldaritza, cuisine, is built on sukaldea, the kitchen."],["build",[["aberri","homeland"],["eguna","day"]],"Aberri Eguna","Basque Homeland Day"],["note","Ikasi, to learn, is the word this app is named for."]],
+    tip:[["build",[["txapel","the beret"],["-keta",""]],"txapelketa","championship"],["note","The winner receives a txapela."],["note","A bertsolaria improvises sung verse in strict meter and rhyme on a given theme, and the national championship is held every four years."],["note","Sukaldaritza (cuisine) is built on sukaldea (the kitchen)."],["build",[["aberri","homeland"],["eguna","day"]],"Aberri Eguna","Basque Homeland Day"],["note","Ikasi, to learn, is the word this app is named for."]],
   },
   {
     id:"l55_joygrief",
@@ -9980,9 +9980,9 @@ var LESSONS=[
     emoji:"\uD83D\uDDF3\uFE0F",
     blurb:"Elections, law, parties, and the words a ballot needs.",
     intro:"Political words, democracy, elections, equality, rights, the law, and the party. With them come three verbs, aukeratu, to choose, aldatu, to change, and lortu, to achieve.",
-    grammar:{title:"Eskubideak, built on esku and bide",body:"Eskubideak, rights, is esku plus bide, path, the bide of ibilbidea and lanbidea. Hauteskundeak, elections, is built on hautatu, to choose. Both words are said in the plural. Berdintasuna, equality, is berdin, equal, plus the -tasuna of askatasuna. Lortu dut! is I did it."},
+    grammar:{title:"Eskubideak, built on esku and bide",body:"Eskubideak, rights, is esku plus bide, path, the bide of ibilbidea and lanbidea. Hauteskundeak (elections) is built on hautatu (to choose). Eskubideak and hauteskundeak are both said in the plural. Berdintasuna, equality, is berdin, equal, plus the -tasuna of askatasuna. Lortu dut! is I did it."},
     wordIds:["demokrazia","hauteskundeak","berdintasuna","eskubideak","legea","alderdia","aukeratu","aldatu","lortu"],
-    tip:[["build",[["esku",""],["bide","path"]],"eskubideak","rights"],["note","It is the bide of ibilbidea and lanbidea."],["note","Hauteskundeak, elections, is built on hautatu, to choose. Both words are said in the plural."],["build",[["berdin","equal"],["-tasuna",""]],"berdintasuna","equality"],["note","The same -tasuna as in askatasuna."],["say","Lortu dut!","I did it!"]],
+    tip:[["build",[["esku",""],["bide","path"]],"eskubideak","rights"],["note","It is the bide of ibilbidea and lanbidea."],["note","Hauteskundeak (elections) is built on hautatu (to choose). Eskubideak and hauteskundeak are both said in the plural."],["build",[["berdin","equal"],["-tasuna",""]],"berdintasuna","equality"],["note","The same -tasuna as in askatasuna."],["say","Lortu dut!","I did it!"]],
   },
   {
     id:"l57_peoples",
@@ -9993,9 +9993,9 @@ var LESSONS=[
     emoji:"\uD83D\uDDE3\uFE0F",
     blurb:"Language policy, normalization, and the words for people in general.",
     intro:"Words for a language and the people who speak it, such as language policy, normalization, a social movement, the human being, humanity, an inhabitant, and war.",
-    grammar:{title:"Giza, the human prefix",body:"Giza is the joining form of gizon and means human. Gizakia is a human being, and gizadia is humanity. Gizarte, society, is giza plus arte, the space between, as in lagunartea. Normalizazioa is the process of making Basque normal in daily life. Hizkuntza politika, language policy, covers official status, the language of schooling, and public signs. Biztanlea, inhabitant, is from bizi, to live."},
+    grammar:{title:"Giza, the human prefix",body:"Giza is the joining form of gizon and means human. Gizakia is a human being, and gizadia is humanity. Gizarte, society, is giza plus arte, the space between, as in lagunartea. Normalizazioa is the process of making Basque normal in daily life. Hizkuntza politika is language policy. It covers official status, the language of schooling, and public signs. Biztanlea (inhabitant) is from bizi (to live)."},
     wordIds:["hizkuntza_politika","normalizazioa","gizarte_mugimendua","gizakia","gizadia","gerra","biztanlea"],
-    tip:[["note","Giza is the joining form of gizon and means human."],["pair",["gizakia","a human being"],["gizadia","humanity"]],["build",[["giza","human"],["arte","the space between"]],"gizarte","society"],["note","The same arte as in lagunartea."],["note","Normalizazioa is the process of making Basque normal in daily life."],["note","Hizkuntza politika, language policy, covers official status, the language of schooling, and public signs."],["note","Biztanlea, inhabitant, is from bizi, to live."]],
+    tip:[["note","Giza is the joining form of gizon and means human."],["pair",["gizakia","a human being"],["gizadia","humanity"]],["build",[["giza","human"],["arte","the space between"]],"gizarte","society"],["note","The same arte as in lagunartea."],["note","Normalizazioa is the process of making Basque normal in daily life."],["note","Hizkuntza politika is language policy. It covers official status, the language of schooling, and public signs."],["note","Biztanlea (inhabitant) is from bizi (to live)."]],
   },
   {
     id:"l76_streets",
@@ -10820,20 +10820,20 @@ var LESSON_ES={
  "tip":[["note","Varias palabras de esta lección se forman con otras que ya conoces."],["note","Saguzarra es un murciélago. A menudo se explica como ratón viejo, de sagu y un zahar acortado."],["build",[["basa","salvaje"],["urde","cerdo"]],"basurdea","jabalí"],["note","La a de basa cae cuando las piezas se unen."],["note","Sugegorria, víbora, es literalmente serpiente roja."],["note","Ilargia (luna) puede venir de hil (mes) y argi (luz), aunque se discute."],["warn","No confundas hotsa (sonido) con hotza (frío). Hotsa lleva ts y hotza lleva tz."]]
 },
 "l48_house":{
- "h":"ee106928",
+ "h":"07696f64",
  "title":"Por la casa",
  "blurb":"Armario, estante, espejo, cortina, manta.",
  "intro":"Ya conoces las habitaciones. Estas son las cosas que hay dentro, el armario, el techo, el suelo, el estante, la lámpara, el espejo, la cortina, la alfombra, la almohada y la manta.",
  "gtitle":"Sin género, y cuatro palabras que mantienen su -a",
- "tip":[["note","Los sustantivos del euskera no tienen género gramatical."],["note","Cuatro palabras de esta lección ya terminan en -a y nunca añaden otra. Son lanpara, gortina, alfonbra y manta."],["note","Gortina es la palabra de todos los días. Euskaltzaindia, la Academia de la Lengua Vasca, prefiere errezela."],["note","Burkoa, almohada, viene de buru, cabeza. Es lo de la cabeza, como lepokoa."],["warn","Cuidado con una vocal. Zorua es el suelo y zoroa es el loco."]]
+ "tip":[["note","Los sustantivos del euskera no tienen género gramatical."],["note","Cuatro palabras de esta lección ya terminan en -a y nunca añaden otra. Son lanpara, gortina, alfonbra y manta."],["note","Gortina es la palabra de todos los días. Euskaltzaindia, la Academia de la Lengua Vasca, prefiere errezela."],["note","Burkoa (almohada) viene de buru (cabeza). Es lo de la cabeza, como lepokoa."],["warn","Cuidado con una vocal. Zorua es el suelo y zoroa es el loco."]]
 },
 "l49_family":{
- "h":"d1d08a8b",
+ "h":"7cd1cfee",
  "title":"Maridos, primos y vecinos",
  "blurb":"La familia extensa y la gente que vive al lado.",
  "intro":"La familia extensa. El cónyuge, la pareja, los primos, un sobrino o sobrina, los parientes, los compañeros de trabajo y el vecino.",
  "gtitle":"-kide es la persona con quien lo compartes",
- "tip":[["note","Kide es miembro o compañero, y nombra a la persona con quien compartes algo."],["build",[["bikote","pareja"],["kide",""]],"bikotekidea","compañero sentimental"],["build",[["lan","trabajo"],["kide",""]],"lankidea","compañero de trabajo"],["note","Ezkontidea, cónyuge, es la palabra formal, formada sobre ezkon-, de ezkondu, casarse. Ezkonlaguna significa lo mismo."],["build",[["bizi","vivir"],["laguna","amigo"]],"bizilaguna","vecino"],["note","Lehengusua y lehengusina son una pareja poco común. Es uno de los pocos casos en que el euskera tiene una forma femenina aparte."]]
+ "tip":[["note","Kide es miembro o compañero, y nombra a la persona con quien compartes algo."],["build",[["bikote","pareja"],["kide",""]],"bikotekidea","compañero sentimental"],["build",[["lan","trabajo"],["kide",""]],"lankidea","compañero de trabajo"],["note","Ezkontidea (cónyuge) es la palabra formal. Se forma sobre ezkon-, de ezkondu, casarse. Ezkonlaguna significa lo mismo."],["build",[["bizi","vivir"],["laguna","amigo"]],"bizilaguna","vecino"],["note","Lehengusua y lehengusina son una pareja poco común. Es uno de los pocos casos en que el euskera tiene una forma femenina aparte."]]
 },
 "l50_talk":{
  "h":"63e4e91d",
@@ -10860,12 +10860,12 @@ var LESSON_ES={
  "tip":[["note","Toma un número y añade -garren, y después la -a."],["forms",[["bi","bigarrena"],["hiru","hirugarrena"],["lau","laugarrena"],["bost","bosgarrena"]]],["note","Bost pierde su t."],["warn","Primero es la excepción. Es lehena, no batgarrena."],["say","lehenengo aldiz","por primera vez","Lehenengo es otra palabra corriente para primero."],["note","A diferencia de una palabra que describe, el ordinal va delante de su sustantivo y le pasa la -a."],["pair",["bosgarren solairua","el quinto piso"],["hirugarren aldiz","por tercera vez"]]]
 },
 "l52_farm":{
- "h":"794a6947",
+ "h":"ee88f8d2",
  "title":"Animales de granja y de bosque",
  "blurb":"Burros, ciervos, patos y otros animales de granja y de bosque.",
  "intro":"Los animales del campo y del corral. Gato, lobo, cabra, conejo, burro, ciervo, ardilla, rata, paloma, pato, ganso y gallo.",
  "gtitle":"El gato rojo",
- "tip":[["pair",["otsoa","lobo"],["otsaila","febrero, que se suele explicar como el mes del lobo"]],["build",[["aker","macho cabrío"],["larre","prado"]],"akelarre","aquelarre, reunión de brujas"],["note","La r de aker cae en akelarre."],["build",[["katu","gato"],["gorri","rojo"]],"katagorria","ardilla"],["note","Literalmente un gato rojo. Katu pasa a ser kata- al principio de un compuesto, como en katakume."],["note","Oilarra, gallo, comparte raíz con oiloa, gallina, y oilaskoa, pollo."],["pair",["ahatea","pato"],["antzara","ganso, una palabra que ya termina en -a"]],["note","Arratoia, rata, lleva una vocal añadida delante, porque el euskera antiguo no admitía la r al principio de palabra. Por eso también Roma es Erroma."],["note","Usoa vale para todo tipo de palomas."]]
+ "tip":[["pair",["otsoa","lobo"],["otsaila","febrero, que se suele explicar como el mes del lobo"]],["build",[["aker","macho cabrío"],["larre","prado"]],"akelarre","aquelarre, reunión de brujas"],["note","La r de aker cae en akelarre."],["build",[["katu","gato"],["gorri","rojo"]],"katagorria","ardilla"],["note","Literalmente un gato rojo. Katu pasa a ser kata- al principio de un compuesto, como en katakume."],["note","Oilarra (gallo) comparte raíz con oiloa (gallina) y oilaskoa (pollo)."],["pair",["ahatea","pato"],["antzara","ganso, una palabra que ya termina en -a"]],["note","Arratoia (rata) lleva una vocal añadida delante, porque el euskera antiguo no admitía la r al principio de palabra. Por eso también Roma es Erroma."],["note","Usoa vale para todo tipo de palomas."]]
 },
 "l53_sea":{
  "h":"33a7a998",
@@ -10900,12 +10900,12 @@ var LESSON_ES={
  "tip":[["note","Epela es templado, entre beroa y hotza."],["pair",["ur epela","agua templada"],["eguraldi epela","tiempo templado"]],["build",[["osasun","salud"],["-tsu",""]],"osasuntsua","sano"],["note","El mismo -tsu que en eguzkitsua."],["note","Interesgarria termina en -garri, que indica que algo causa lo que se nombra. Es algo que causa interés."],["build",[["gutxi","poco"],["-ago",""]],"gutxiago","menos"],["note","Es lo contrario de gehiago."],["say","Beterik nago.","Estoy lleno.","Con la terminación de estado de gaixorik."]]
 },
 "l57_school":{
- "h":"09e38c8d",
+ "h":"96e28633",
  "title":"Escuela y oficina",
  "blurb":"Profesores, alumnos, reuniones y estar en paro.",
  "intro":"Trabajo y estudio. Profesor, alumno, oficina, reunión, trabajador, cita, empleo, baja y paro. La mayoría se forma con piezas que ya conoces.",
  "gtitle":"Las terminaciones -le y -gile, dos maneras de nombrar a quien hace algo",
- "tip":[["build",[["ikasi","aprender"],["-le",""]],"ikaslea","alumno"],["note","El mismo -le que en irakurlea. Irakaslea, profesor, se forma igual sobre irakatsi, enseñar, y la ts pasa a ser s."],["build",[["lan","trabajo"],["-gile","el que hace"]],"langilea","trabajador"],["build",[["lan","trabajo"],["gabezia","falta"]],"langabezia","desempleo"],["build",[["hitz","palabra"],["ordua","hora"]],"hitzordua","cita"],["note","Maisua y andereñoa son un hombre y una mujer que dan clase en primaria, otra de las pocas parejas con género. Irakaslea vale para todos."]]
+ "tip":[["build",[["ikasi","aprender"],["-le",""]],"ikaslea","alumno"],["note","El mismo -le que en irakurlea. Irakaslea (profesor) se forma igual sobre irakatsi (enseñar), y la ts pasa a ser s."],["build",[["lan","trabajo"],["-gile","el que hace"]],"langilea","trabajador"],["build",[["lan","trabajo"],["gabezia","falta"]],"langabezia","desempleo"],["build",[["hitz","palabra"],["ordua","hora"]],"hitzordua","cita"],["note","Maisua y andereñoa son un hombre y una mujer que dan clase en primaria, otra de las pocas parejas con género. Irakaslea vale para todos."]]
 },
 "l58_music":{
  "h":"e9b988e3",
@@ -10964,12 +10964,12 @@ var LESSON_ES={
  "tip":[["note","Una palabra de cocina es también un adjetivo. Erre es asar y también asado."],["forms",[["erre","txuleta errea","chuleta asada"],["egosi","arrautza egosia","un huevo cocido"],["frijitu","arrautza frijitua","un huevo frito"]]],["say","labean egina","al horno","Literalmente hecho en el horno, con el egin que ya conoces."],["note","Erre también significa quemar."],["note","Txotx es el grito que se da al abrir una barrica, y el nombre del palillo de madera que la tapa."]]
 },
 "l83_pot":{
- "h":"f9a62ccd",
+ "h":"a95faa85",
  "title":"Lo que va a la olla",
  "blurb":"Almejas, berza, guindilla y el resto de lo que llevan los platos clásicos.",
  "intro":"Estos son ingredientes de los platos vascos clásicos. Están las almejas de la merluza en salsa verde, la berza, el chorizo y la morcilla que acompañan a las alubias de Tolosa, y la almendra y la cereza del pastel vasco. Con ellos llegan limón, carne de vacuno, guindilla, pimentón, vinagre y membrillo.",
  "gtitle":"La terminación que lo convierte en comida",
- "tip":[["pair",["behi","una vaca"],["behikia","carne de vacuno"]],["pair",["txerri","un cerdo"],["txerrikia","carne de cerdo"]],["note","La terminación -ki hace el alimento, y es la misma que en izozkia, helado, de izotz, hielo."],["note","Odolkia, morcilla, se forma con odol, sangre."],["note","Dos de estas palabras cambian según la zona."],["pair",["zitroina","limón, en el norte"],["almendra","almendra, como dicen muchos en el sur"]],["note","Ozpinetako describe algo encurtido en vinagre."]]
+ "tip":[["pair",["behi","una vaca"],["behikia","carne de vacuno"]],["pair",["txerri","un cerdo"],["txerrikia","carne de cerdo"]],["note","La terminación -ki hace el alimento. Es la misma que en izozkia (helado), de izotz (hielo)."],["note","Odolkia (morcilla) se forma con odol (sangre)."],["note","Dos de estas palabras cambian según la zona."],["pair",["zitroina","limón, en el norte"],["almendra","almendra, como dicen muchos en el sur"]],["note","Ozpinetako describe algo encurtido en vinagre."]]
 },
 "l34_land":{
  "h":"8ebc1c3a",
@@ -10980,20 +10980,20 @@ var LESSON_ES={
  "tip":[["note","Cuando itsasoa, el mar, se une a otra palabra se acorta a itsas-."],["build",[["itsas-","mar"],["ertz","borde"]],"itsasertza","costa"],["build",[["itsas-","mar"],["ontzi","recipiente"]],"itsasontzia","el barco que ya conoces"],["build",[["zeru","cielo"],["muga","frontera"]],"zerumuga","horizonte"],["pair",["haitzak","peñas o rocas"],["labarrak","acantilados marinos"]],["pair",["hegaztia","la palabra formal para un ave"],["txoria","la de todos los días"]],["note","Hegan egin, volar, es literalmente hacer vuelo."]]
 },
 "l35_feelings":{
- "h":"bdae45f3",
+ "h":"dade8c80",
  "title":"Más sentimientos",
  "blurb":"Preocupado, orgulloso, esperanzado y más sentimientos.",
  "intro":"Más sentimientos. Preocupado, orgulloso, angustiado y conmovido, con esperanza, valor, orgullo, soledad y amor. Con ellos llegan tres verbos, kezkatu, preocuparse, saiatu, intentar, y sentitu, sentir.",
  "gtitle":"Estados, cosas y un verbo con dos sentidos",
- "tip":[["note","Los estados llevan egon, como antes."],["pair",["harro nago","estoy orgulloso"],["kezkatuta nago","estoy preocupado"]],["say","Esperantza dut.","Tengo esperanza.","Las cosas van con el verbo tener."],["note","Itxaropena, de itxaron, aguardar, significa lo mismo."],["note","Harrotasuna, orgullo, y maitasuna, amor, llevan el -tasuna de askatasuna."],["warn","No confundas harrotasuna con harrokeria, que es arrogancia."],["say","Sentitzen dut.","Lo siento.","También sirve para decir que sientes algo cuando nombras el sentimiento, como en bakardadea sentitzen dut. Con una palabra que describe lleva naiz, como en pozik sentitzen naiz."]]
+ "tip":[["note","Los estados llevan egon, como antes."],["pair",["harro nago","estoy orgulloso"],["kezkatuta nago","estoy preocupado"]],["say","Esperantza dut.","Tengo esperanza.","Las cosas van con el verbo tener."],["note","Itxaropena significa lo mismo. Viene de itxaron, aguardar."],["note","Harrotasuna (orgullo) y maitasuna (amor) llevan el -tasuna de askatasuna."],["warn","No confundas harrotasuna con harrokeria, que es arrogancia."],["say","Sentitzen dut.","Lo siento.","También sirve para decir que sientes algo cuando nombras el sentimiento, como en bakardadea sentitzen dut. Con una palabra que describe lleva naiz, como en pozik sentitzen naiz."]]
 },
 "l45_motion":{
- "h":"5c50b6cd",
+ "h":"09015e9b",
  "title":"Ir y venir",
  "blurb":"Los verbos de movimiento y las palabras de los sitios a los que te llevan.",
  "intro":"Ya conoces joan, ir, y etorri, venir. Aquí se les suman otros tres verbos de movimiento, ibili, andar, eraman, llevar, y jarraitu, continuar. Con ellos llegan la ruta, el cruce, la meta, un refugio, la zona fronteriza, el seguro y el horario de apertura.",
  "gtitle":"Qué verbo acompaña a un verbo de movimiento",
- "tip":[["note","Ir, venir y andar no tienen nada que reciba la acción, así que llevan naiz."],["pair",["joango naiz","iré"],["etorri naiz","he venido"]],["say","Eramango dut.","Lo llevaré.","Eraman, llevar, tiene algo que se lleva, así que va con dut."],["note","Bide, el camino de autobidea, forma aquí dos palabras."],["pair",["ibilbidea","una ruta"],["bidegurutzea","un cruce"]],["build",[["heldu","llegar"],["muga","límite"]],"helmuga","la meta"],["note","Joan-etorri, ir-venir, es un viaje de ida y vuelta."]]
+ "tip":[["note","Ir, venir y andar no tienen nada que reciba la acción, así que llevan naiz."],["pair",["joango naiz","iré"],["etorri naiz","he venido"]],["say","Eramango dut.","Lo llevaré.","Eraman (llevar) tiene algo que se lleva, así que va con dut."],["note","Bide, el camino de autobidea, forma aquí dos palabras."],["pair",["ibilbidea","una ruta"],["bidegurutzea","un cruce"]],["build",[["heldu","llegar"],["muga","límite"]],"helmuga","la meta"],["note","Joan-etorri, ir-venir, es un viaje de ida y vuelta."]]
 },
 "l46_pastfuture":{
  "h":"7abcc21a",
@@ -11004,20 +11004,20 @@ var LESSON_ES={
  "tip":[["build",[["etorri","venir"],["-kizun",""]],"etorkizuna","el futuro"],["note","Literalmente lo que vendrá, como el español porvenir."],["build",[["egun","día"],["-tegi",""]],"egutegia","calendario"],["note","El mismo -tegi que en liburutegia. Egun pierde su n, y etorri conserva solo etor-."],["note","El -ko de buruko mina convierte iragana en iraganeko, del pasado."],["note","Detrás de una duración, barru significa una vez pasado ese tiempo. Vale con cualquier duración."],["pair",["hilabete bat barru","dentro de un mes"],["aste bat barru","dentro de una semana"]],["say","Nire aldia da.","Es mi turno.","Aldia es un período o un turno."]]
 },
 "l47_measuring":{
- "h":"46f9d982",
+ "h":"1731a0e8",
  "title":"Medidas y porcentajes",
  "blurb":"Fracciones, porcentajes y las cifras de las noticias.",
  "intro":"Las palabras para lo que la gente hace con los números, como mitades y tercios, porcentajes, cantidades y la manera de dar las cifras.",
  "gtitle":"Ehuneko, de cada cien",
- "tip":[["build",[["ehun","cien"],["-eko","de"]],"ehunekoa","porcentaje"],["note","Es el -ko de buruko mina, con una e detrás de consonante, así que significa de cien. El número va detrás."],["pair",["ehuneko berrogeita hamar","cincuenta por ciento"],["ehuneko hogei","veinte por ciento"]],["note","Laurdena, un cuarto, es la palabra que conoces del reloj, formada sobre cuatro. Herena es un tercio."],["build",[["bi","dos"],["-koitz","veces"]],"bikoitza","doble"]]
+ "tip":[["build",[["ehun","cien"],["-eko","de"]],"ehunekoa","porcentaje"],["note","Es el -ko de buruko mina, con una e detrás de consonante, así que significa de cien. El número va detrás."],["pair",["ehuneko berrogeita hamar","cincuenta por ciento"],["ehuneko hogei","veinte por ciento"]],["note","Laurdena (un cuarto) es la palabra que conoces del reloj. Se forma sobre cuatro. Herena es un tercio."],["build",[["bi","dos"],["-koitz","veces"]],"bikoitza","doble"]]
 },
 "l48_taste":{
- "h":"94d083b2",
+ "h":"12c247dc",
  "title":"Sabor y textura",
  "blurb":"Salado, duro, rígido y dos palabras para la complexión de una persona.",
  "intro":"A qué sabe una cosa o cómo es al tacto. Salado y bajo en sal, entero, fuerte, duro y rígido. Después, dos palabras para la complexión de una persona, gordo y delgado.",
  "gtitle":"La sal dentro de la palabra",
- "tip":[["note","Gazia, salado, se forma sobre gatz, sal, y gatz gutxiko, bajo en sal, añade gutxi, poco."],["build",[["indar","fuerza"],["-tsu",""]],"indartsua","fuerte"],["note","El mismo -tsu que en eguzkitsua."],["pair",["osoa","entero"],["oso","muy, la misma palabra"]],["pair",["gogorra","duro o resistente"],["zaila","difícil"]],["say","lan gogorra","trabajo duro"]]
+ "tip":[["note","Gazia (salado) se forma sobre gatz (sal). Gatz gutxiko (bajo en sal) añade gutxi (poco)."],["build",[["indar","fuerza"],["-tsu",""]],"indartsua","fuerte"],["note","El mismo -tsu que en eguzkitsua."],["pair",["osoa","entero"],["oso","muy, la misma palabra"]],["pair",["gogorra","duro o resistente"],["zaila","difícil"]],["say","lan gogorra","trabajo duro"]]
 },
 "l49_character":{
  "h":"31a2e6a7",
@@ -11036,36 +11036,36 @@ var LESSON_ES={
  "tip":[["note","Repetir un color lo hace absoluto."],["forms",[["gorri-gorria","rojo vivo"],["beltz-beltza","negro azabache"],["zuri-zuria","blanco puro"]]],["note","La terminación -xka hace lo contrario. Urdinxka es azulado, como berdexka era verdoso."],["note","Argia e iluna siguen haciendo su trabajo."],["pair",["hori argia","amarillo claro"],["more iluna","morado oscuro"]],["note","Para un color que lleva el nombre de una cosa, añade kolorea."],["pair",["zilar kolorea","color plata"],["krema kolorea","color crema"]]]
 },
 "l51_working":{
- "h":"74532ea3",
+ "h":"2dfeeedb",
  "title":"Trabajo y medio de vida",
  "blurb":"Sueldos, contratos, empresas y el papeleo que los rodea.",
  "intro":"Las palabras de la vida laboral, de la oferta de trabajo a la jubilación. Están profesión, sueldo, empresa, organización, industria, un negocio, el informe, el contrato, el currículum y el sindicato.",
  "gtitle":"Lanbidea, el camino del trabajo",
- "tip":[["build",[["lan","trabajo"],["bide","camino"]],"lanbidea","profesión"],["note","Literalmente el camino del trabajo. Bide es el camino de ibilbidea."],["say","Zein da zure lanbidea?","¿Cuál es tu profesión?","Para preguntar a qué se dedica alguien."],["build",[["lan","trabajo"],["eskaintza","oferta"]],"lan eskaintza","una oferta de trabajo"],["note","Erakundea, organización, se forma sobre eratu, formar u organizar."],["note","Negozioa y erretiroa se parecen al español negocio y retiro."]]
+ "tip":[["build",[["lan","trabajo"],["bide","camino"]],"lanbidea","profesión"],["note","Literalmente el camino del trabajo. Bide es el camino de ibilbidea."],["say","Zein da zure lanbidea?","¿Cuál es tu profesión?","Para preguntar a qué se dedica alguien."],["build",[["lan","trabajo"],["eskaintza","oferta"]],"lan eskaintza","una oferta de trabajo"],["note","Erakundea (organización) se forma sobre eratu, formar u organizar."],["note","Negozioa y erretiroa se parecen al español negocio y retiro."]]
 },
 "l52_insidebody":{
- "h":"5767a829",
+ "h":"4b341f98",
  "title":"Dentro del cuerpo",
  "blurb":"Órganos, músculos y las palabras para cuando algo va mal.",
  "intro":"Las primeras lecciones del cuerpo trataban de lo que puedes señalar. Esta va bajo la piel y añade las palabras que necesitarías en el médico.",
  "gtitle":"Fiebre, medicamento y el patrón del dolor",
- "tip":[["note","Sukarra es la fiebre."],["note","Sendagaia, medicamento, viene de sendatu, curar, igual que sendagilea, el médico."],["note","Giltzurrunak, riñones, y tripak, tripas, se dicen normalmente en plural."],["note","El patrón del dolor sigue funcionando."],["pair",["tripako mina dut","me duele la tripa"],["giltzadurako mina dut","me duele una articulación"]],["note","Gibela es el hígado, y en los dialectos orientales gibel significa también la parte de atrás de algo."]]
+ "tip":[["note","Sukarra es la fiebre."],["note","Sendagaia (medicamento) viene de sendatu (curar), igual que sendagilea, el médico."],["note","Giltzurrunak (riñones) y tripak (tripas) se dicen normalmente en plural."],["note","El patrón del dolor sigue funcionando."],["pair",["tripako mina dut","me duele la tripa"],["giltzadurako mina dut","me duele una articulación"]],["note","Gibela es el hígado, y en los dialectos orientales gibel significa también la parte de atrás de algo."]]
 },
 "l53_familychanges":{
- "h":"602d2fb0",
+ "h":"1c367db7",
  "title":"Cómo cambian las familias",
  "blurb":"Matrimonio, viudedad, divorcio, adopción y hacerse mayor.",
  "intro":"Las lecciones de familia anteriores decían qué es cada persona para las demás. Esta trata de lo que le pasa a una familia a lo largo de una vida, boda, divorcio, viudedad, adopción, progenitores solos, la familia extensa y la infancia.",
  "gtitle":"Gabe, la palabra para decir sin",
- "tip":[["build",[["ezkondu","casarse"],["gabe","sin"]],"ezkongabea","soltero"],["note","Literalmente sin casarse. Es el gabe que conociste entre las palabras pequeñas. Primero, ezkondu pierde su -du."],["note","Seme-alabak, hijos e hijas, une sin más seme y alaba, y es una palabra plural."],["pair",["familia zabala","familia extensa, literalmente familia ancha"],["guraso bakarra","un progenitor solo"]],["note","Alarguna es una sola palabra para viudo y viuda."],["build",[["haur","niño"],["-tzaro","la época de algo"]],"haurtzaroa","infancia"]]
+ "tip":[["build",[["ezkondu","casarse"],["gabe","sin"]],"ezkongabea","soltero"],["note","Literalmente sin casarse. Es el gabe que conociste entre las palabras pequeñas. Primero, ezkondu pierde su -du."],["note","Seme-alabak (hijos e hijas) une sin más seme y alaba. Es una palabra plural."],["pair",["familia zabala","familia extensa, literalmente familia ancha"],["guraso bakarra","un progenitor solo"]],["note","Alarguna es una sola palabra para viudo y viuda."],["build",[["haur","niño"],["-tzaro","la época de algo"]],"haurtzaroa","infancia"]]
 },
 "l54_tradition":{
- "h":"ec7b41d0",
+ "h":"e1de6c00",
  "title":"Cultura y tradición",
  "blurb":"Bertsolaris, la txalaparta, campeonatos y para qué sirven.",
  "intro":"Tres cosas propias de la cultura vasca, el bertsolari, la txalaparta y la txapela. Con ellas llegan la cocina, la costumbre, el rito y la escultura, un campeonato y el verbo ikasi, aprender.",
  "gtitle":"Txapela y las competiciones que llevan su nombre",
- "tip":[["build",[["txapel","la boina"],["-keta",""]],"txapelketa","campeonato"],["note","El ganador recibe una txapela."],["note","Un bertsolaria improvisa versos cantados con medida y rima estrictas sobre un tema dado, y el campeonato nacional se celebra cada cuatro años."],["note","Sukaldaritza, el arte de cocinar, se forma sobre sukaldea, la cocina."],["build",[["aberri","patria"],["eguna","día"]],"Aberri Eguna","Día de la Patria Vasca"],["note","Ikasi, aprender, es la palabra que da nombre a esta aplicación."]]
+ "tip":[["build",[["txapel","la boina"],["-keta",""]],"txapelketa","campeonato"],["note","El ganador recibe una txapela."],["note","Un bertsolaria improvisa versos cantados con medida y rima estrictas sobre un tema dado, y el campeonato nacional se celebra cada cuatro años."],["note","Sukaldaritza (el arte de cocinar) se forma sobre sukaldea (la cocina)."],["build",[["aberri","patria"],["eguna","día"]],"Aberri Eguna","Día de la Patria Vasca"],["note","Ikasi, aprender, es la palabra que da nombre a esta aplicación."]]
 },
 "l55_joygrief":{
  "h":"3c220480",
@@ -11076,20 +11076,20 @@ var LESSON_ES={
  "tip":[["note","Poz es alegría."],["build",[["poz","alegría"],["-garri",""]],"pozgarria","grato"],["note","Literalmente que causa alegría, con el -garri de nekagarria."],["say","pozez betea","rebosante de alegría","Literalmente lleno de alegría."],["build",[["nahi","querer"],["gabe","sin"]],"nahigabea","pesar"],["note","Atsekabea es casi un sinónimo, y se usa a menudo para el duelo."]]
 },
 "l56_democracy":{
- "h":"658e1479",
+ "h":"de916f7e",
  "title":"Democracia y derechos",
  "blurb":"Elecciones, ley, partidos y las palabras que hacen falta para votar.",
  "intro":"Palabras de la política, democracia, elecciones, igualdad, derechos, la ley y el partido. Con ellas llegan tres verbos, aukeratu, elegir, aldatu, cambiar, y lortu, lograr.",
  "gtitle":"Eskubideak, formado con esku y bide",
- "tip":[["build",[["esku",""],["bide","camino"]],"eskubideak","derechos"],["note","Es el bide de ibilbidea y lanbidea."],["note","Hauteskundeak, elecciones, se forma sobre hautatu, elegir. Las dos palabras se dicen en plural."],["build",[["berdin","igual"],["-tasuna",""]],"berdintasuna","igualdad"],["note","El mismo -tasuna que en askatasuna."],["say","Lortu dut!","¡Lo he conseguido!"]]
+ "tip":[["build",[["esku",""],["bide","camino"]],"eskubideak","derechos"],["note","Es el bide de ibilbidea y lanbidea."],["note","Hauteskundeak (elecciones) se forma sobre hautatu (elegir). Eskubideak y hauteskundeak se dicen en plural."],["build",[["berdin","igual"],["-tasuna",""]],"berdintasuna","igualdad"],["note","El mismo -tasuna que en askatasuna."],["say","Lortu dut!","¡Lo he conseguido!"]]
 },
 "l57_peoples":{
- "h":"d8ab3f58",
+ "h":"cc19f9f0",
  "title":"Una lengua y su pueblo",
  "blurb":"Política lingüística, normalización y las palabras para la gente en general.",
  "intro":"Palabras para una lengua y la gente que la habla, como política lingüística, normalización, un movimiento social, el ser humano, la humanidad, un habitante y la guerra.",
  "gtitle":"Giza, el prefijo de lo humano",
- "tip":[["note","Giza es la forma que toma gizon al unirse y significa humano."],["pair",["gizakia","un ser humano"],["gizadia","la humanidad"]],["build",[["giza","humano"],["arte","el espacio intermedio"]],"gizarte","sociedad"],["note","Es la misma palabra arte que en lagunartea."],["note","Normalizazioa es el proceso de hacer que el euskera sea normal en la vida diaria."],["note","Hizkuntza politika, política lingüística, abarca la oficialidad, la lengua de la enseñanza y los rótulos públicos."],["note","Biztanlea, habitante, viene de bizi, vivir."]]
+ "tip":[["note","Giza es la forma que toma gizon al unirse y significa humano."],["pair",["gizakia","un ser humano"],["gizadia","la humanidad"]],["build",[["giza","humano"],["arte","el espacio intermedio"]],"gizarte","sociedad"],["note","Es la misma palabra arte que en lagunartea."],["note","Normalizazioa es el proceso de hacer que el euskera sea normal en la vida diaria."],["note","Hizkuntza politika es política lingüística. Abarca la oficialidad, la lengua de la enseñanza y los rótulos públicos."],["note","Biztanlea (habitante) viene de bizi (vivir)."]]
 },
 "l76_streets":{
  "h":"6b70eae2",
