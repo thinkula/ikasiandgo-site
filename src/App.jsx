@@ -6414,10 +6414,13 @@ function OrduegiScreen(props){
     ["beti","sekula","inoiz","noizbehinka","gero"],
     ["iragana","etorkizuna","mendea","hamarkada","ordutegia"],
   ];
+  // Never offered against each other. Both are "never" with ez and "ever" in a
+  // question (Euskaltzaindia and Elhuyar), so either would be a right answer.
+  var TIME_APART={sekula:"inoiz",inoiz:"sekula"};
   function sameSet(id){
     for(var i=0;i<TIME_SETS.length;i++){
       if(TIME_SETS[i].indexOf(id)===-1)continue;
-      return TIME_SETS[i].filter(function(x){return x!==id;});
+      return TIME_SETS[i].filter(function(x){return x!==id&&x!==TIME_APART[id];});
     }
     return [];
   }
