@@ -7324,16 +7324,16 @@
     },
     {
       "id": "intxaursaltsa",
-      "basque": "Intxaursaltsa",
+      "basque": "Intxaur-saltsa",
       "english": "Walnut cream sauce",
       "spanish": "Crema de nueces",
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "een-chowr-SAL-tsah",
-      "notes": "Intxaursaltsa is a traditional walnut dessert, from intxaur, walnut, plus saltsa, sauce. It is made from walnuts, milk, sugar, and cinnamon, and eaten at Christmas Eve dinner.",
-      "notesEs": "Intxaursaltsa es un postre tradicional de nueces, de intxaur, nuez, más saltsa, salsa. Se hace con nueces, leche, azúcar y canela, y se come en la cena de Nochebuena.",
+      "notes": "Intxaur-saltsa is a traditional walnut dessert, from intxaur, walnut, plus saltsa, sauce. It is made from walnuts, milk, sugar, and cinnamon, and eaten at Christmas Eve dinner.",
+      "notesEs": "Intxaur-saltsa es un postre tradicional de nueces, de intxaur, nuez, más saltsa, salsa. Se hace con nueces, leche, azúcar y canela, y se come en la cena de Nochebuena.",
       "example": {
-        "basque": "Intxaursaltsa gozoa da.",
+        "basque": "Intxaur-saltsa gozoa da.",
         "english": "The walnut sauce is delicious.",
         "spanish": "La intxaursaltsa está rica."
       }
@@ -8706,8 +8706,8 @@
       "cefr": "A2",
       "topic": "food",
       "pronunciation": "een-CHOWR-rah",
-      "notes": "Intxaurra is a walnut, and intxaur is the root. Intxaursaltsa is walnut cream, a Christmas dessert. Intxaurrondoa is a walnut tree. Intxaurrak biltzea is gathering walnuts.",
-      "notesEs": "Intxaurra es una nuez e intxaur es la raíz. Intxaursaltsa es crema de nueces, un postre de Navidad. Intxaurrondoa es un nogal. Intxaurrak biltzea es recoger nueces.",
+      "notes": "Intxaurra is a walnut, and intxaur is the root. Intxaur-saltsa is walnut cream, a Christmas dessert. Intxaurrondoa is a walnut tree. Intxaurrak biltzea is gathering walnuts.",
+      "notesEs": "Intxaurra es una nuez e intxaur es la raíz. Intxaur-saltsa es crema de nueces, un postre de Navidad. Intxaurrondoa es un nogal. Intxaurrak biltzea es recoger nueces.",
       "example": {
         "basque": "Intxaurrak gustatzen zaizkit.",
         "english": "I like walnuts.",
