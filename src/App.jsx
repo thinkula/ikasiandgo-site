@@ -3037,7 +3037,7 @@ function QuizScreen(props){
   return(<div style={{maxWidth:"var(--shell)",margin:"0 auto",display:"flex",flexDirection:"column",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
 
     {/* ── Header ── */}
-    <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,paddingTop:"calc(56px + var(--winc))",paddingLeft:14,paddingRight:14,paddingBottom:12,backgroundColor:"#fff",flexShrink:0}}>
+    <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,paddingTop:"calc(56px + var(--winc))",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 14px)",paddingRight:"calc(var(--bleed-ofs) + 14px)",paddingBottom:12,backgroundColor:"#fff",flexShrink:0}}>
       <button className="hit44" style={{background:"#F2F2F7",border:"none",color:"#555",fontSize:15,cursor:"pointer",padding:0,fontFamily:"inherit",width:34,height:34,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}} onClick={function(){if(idx>0||latest.current.length>0)setConfirmExit(true);else onExit();}}>✕</button>
       <div style={{flex:1,display:"flex",flexDirection:"column",gap:4}}>
         <div role="progressbar" aria-label={TX("Quiz progress","Progreso del test")} aria-valuenow={idx+1} aria-valuemin={1} aria-valuemax={questions.length} aria-valuetext={TX("Question "+(idx+1)+" of "+questions.length,"Pregunta "+(idx+1)+" de "+questions.length)} style={{height:6,backgroundColor:"#E8E8E8",borderRadius:3,overflow:"hidden"}}>
@@ -3057,7 +3057,7 @@ function QuizScreen(props){
     </div>
 
     {snoozedNow&&(
-      <div style={{backgroundColor:"#FFF8F0",padding:"8px 16px",display:"flex",alignItems:"center",justifyContent:"space-between",flexShrink:0,borderBottom:"1px solid #FCD34D"}}>
+      <div style={{backgroundColor:"#FFF8F0",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",padding:"8px calc(var(--bleed-ofs) + 16px)",display:"flex",alignItems:"center",justifyContent:"space-between",flexShrink:0,borderBottom:"1px solid #FCD34D"}}>
         <span style={{fontSize:12,fontWeight:600,color:"#D97706"}}>{TX("⏱️ Typing snoozed ("+snoozeDisplay+" left)","⏱️ Escritura en pausa (quedan "+snoozeDisplay+")")}</span>
         <button onClick={function(){setSnoozeUntil(null);}} style={{background:"none",border:"none",color:"#D97706",fontSize:11,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{TX("Resume","Reanudar")}</button>
       </div>
@@ -3174,7 +3174,7 @@ function QuizScreen(props){
     )}
 
     {/* ── Bottom action bar ── */}
-    <div style={{position:"fixed",bottom:0,left:"50%",transform:"translateX(-50%)",width:"100%",maxWidth:"var(--shell)",backgroundColor:"#fff",borderTop:"1px solid #E8E8E8",padding:"12px 14px calc(20px + env(safe-area-inset-bottom, 0px))",boxShadow:"0 -4px 20px rgba(0,0,0,0.07)"}}>
+    <div style={{position:"fixed",bottom:0,left:0,right:0,backgroundColor:"#fff",borderTop:"1px solid #E8E8E8",padding:"12px calc(max(0px, (100vw - var(--shell)) / 2) + 14px) calc(20px + env(safe-area-inset-bottom, 0px))",boxShadow:"0 -4px 20px rgba(0,0,0,0.07)"}}>
       {!result?(
         isAnyMC?(
           <p style={{textAlign:"center",fontSize:12,color:"#C7C7CC",fontWeight:700,margin:0}}>
@@ -4197,11 +4197,11 @@ function PairsScreen(props){
 
       {/* ── Progress / Timer bar ── */}
       {isTimed&&started?(
-        <div style={{height:4,backgroundColor:"#E8E8E8"}}>
+        <div style={{height:4,backgroundColor:"#E8E8E8",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))"}}>
           <div style={{height:"100%",backgroundColor:timerColor,width:timerPct+"%",transition:"width 1s linear, background-color 0.3s",borderRadius:"0 2px 2px 0",boxShadow:timerDanger?"0 0 8px rgba(239,68,68,0.5)":"none"}}/>
         </div>
       ):(
-        <div style={{height:4,backgroundColor:"#E8E8E8"}}>
+        <div style={{height:4,backgroundColor:"#E8E8E8",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))"}}>
           <div style={{height:"100%",backgroundColor:"#19A85A",width:(matched.length/pairCount*100)+"%",transition:"width 0.5s cubic-bezier(0.34,1.56,0.64,1)",borderRadius:"0 2px 2px 0"}}/>
         </div>
       )}
@@ -4210,7 +4210,8 @@ function PairsScreen(props){
           off. It used to be removed on the first card turned, which slid
           the whole board up by a third of a card under the player's finger. */}
       {(
-        <div className="hscroll" ref={chipRowRef} aria-disabled={started} style={{display:"flex",gap:5,overflowX:"auto",padding:"8px 14px",WebkitOverflowScrolling:"touch",backgroundColor:"#fff",borderBottom:"1px solid #E8E8E8",opacity:started?0.4:1,pointerEvents:started?"none":"auto",transition:"opacity 0.2s"}}>
+        <div style={{backgroundColor:"#fff",borderBottom:"1px solid #E8E8E8",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",padding:"0 var(--bleed-ofs)",opacity:started?0.4:1,pointerEvents:started?"none":"auto",transition:"opacity 0.2s"}}>
+        <div className="hscroll" ref={chipRowRef} aria-disabled={started} style={{display:"flex",gap:5,overflowX:"auto",padding:"8px 14px",WebkitOverflowScrolling:"touch"}}>
           {(reviewOK?['review'].concat(TOPICS_LIST):TOPICS_LIST).map(function(t){
             var active=t===topic;var isFree=true;// depth-gate: games run on A1, all topics free
             return(
@@ -4220,6 +4221,7 @@ function PairsScreen(props){
               </button>
             );
           })}
+        </div>
         </div>
       )}
 
@@ -4828,7 +4830,7 @@ function TapScreen(props){
 
       {/* ── Topic + difficulty — hide during active play ── */}
       {!active&&(
-        <div style={{backgroundColor:"#fff",borderBottom:"1px solid #E8E8E8"}}>
+        <div style={{backgroundColor:"#fff",borderBottom:"1px solid #E8E8E8",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",padding:"0 var(--bleed-ofs)"}}>
           <div className="hscroll" style={{display:"flex",gap:5,overflowX:"auto",padding:"7px 14px 4px",WebkitOverflowScrolling:"touch"}}>
             {TOPICS_LIST.map(function(t){
               var act=t===topic;var free=true;// depth-gate: games run on A1, all topics free
@@ -6792,7 +6794,7 @@ function OrduegiScreen(props){
           kept it a second behind, so an eighth of the bar was still showing
           when the time ran out. */}
       <style>{"@keyframes ordDrain{from{width:100%}to{width:0%}}"}</style>
-      <div style={{height:5,backgroundColor:"rgba(0,0,0,0.08)"}}>
+      <div style={{height:5,backgroundColor:"rgba(0,0,0,0.08)",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))"}}>
         {untimed
           ?<div style={{height:"100%",backgroundColor:"#D1D1D6",width:"100%"}}/>
           :reduceMotion
