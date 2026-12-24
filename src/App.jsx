@@ -10006,9 +10006,9 @@ var LESSONS=[
     emoji:"🚦",
     blurb:"Crossing town on foot, by bike, or by car.",
     intro:"Kalea is any street. These are its parts and what is on it, the sidewalk, the road, the avenue, the bike path, the pedestrian, the traffic, and the garbage.",
-    grammar:{title:"Bide, the way inside three of these",body:"Bidea is a way or a path. Errepidea is a built road for vehicles. Etorbidea, avenue, is etorri, to come, plus bide, and etorri keeps only etor-, as in etorkizuna. Bidegorria, bike path, is bide plus gorri, red, for the red surface they are paved with. Oinezkoa, pedestrian, is from oin, foot. Trafikoa also means trade, and illegal trafficking, as in jendeen trafikoa."},
+    grammar:{title:"Bide, the way inside three of these",body:"Bidea is a way or a path. Errepidea is a built road for vehicles. Etorbidea, avenue, is etorri, to come, plus bide, and etorri keeps only etor-, as in etorkizuna. Bidegorria, bike path, is bide plus gorri, red, for the red surface they are paved with. Oinezkoa (pedestrian) is from oin (foot). Trafikoa also means trade, and illegal trafficking, as in jendeen trafikoa."},
     wordIds:["espaloia","errepidea","etorbidea","bidegorria","oinezkoa","trafikoa","zaborra"],
-    tip:[["pair",["bidea","a way or a path"],["errepidea","a built road for vehicles"]],["build",[["etorri","to come"],["bide","way"]],"etorbidea","avenue"],["note","Etorri keeps only etor-, as in etorkizuna."],["build",[["bide","way"],["gorri","red"]],"bidegorria","bike path"],["note","It is named for the red surface they are paved with."],["note","Oinezkoa, pedestrian, is from oin, foot."],["note","Trafikoa also means trade, and illegal trafficking, as in jendeen trafikoa."]],
+    tip:[["pair",["bidea","a way or a path"],["errepidea","a built road for vehicles"]],["build",[["etorri","to come"],["bide","way"]],"etorbidea","avenue"],["note","Etorri keeps only etor-, as in etorkizuna."],["build",[["bide","way"],["gorri","red"]],"bidegorria","bike path"],["note","It is named for the red surface they are paved with."],["note","Oinezkoa (pedestrian) is from oin (foot)."],["note","Trafikoa also means trade, and illegal trafficking, as in jendeen trafikoa."]],
   },
   {
     id:"l77_oldtown",
@@ -10073,7 +10073,7 @@ var LESSONS=[
     intro:"These are the animals outside the farmyard, the fox, the hare, the owl, the crow, the seagull, and the lizard. With them come the nest, the shepherd, and the flock.",
     grammar:{title:"Ardia is inside artaldea",body:"In compounds ardi shortens to ar- or art-. Artaldea, a flock of sheep, is ar- plus talde, group, and artzaina is art- plus zain, guard, the one who guards the sheep. Basque shepherds took their latxa sheep to the high pastures each summer, and many emigrated to herd in the American West. Untxia is the rabbit, and erbia is the hare, the bigger, wilder one. Azeria used as an adjective means sly. In literary Basque muskerra can also mean green."},
     wordIds:["azeria","erbia","hontza","belea","kaioa","muskerra","habia","artzaina","artaldea"],
-    tip:[["build",[["ardi","sheep"],["talde","group"]],"artaldea","a flock of sheep"],["note","In compounds ardi shortens to ar- or art-. Artaldea is ar- plus talde, group, and artzaina is art- plus zain, guard, the one who guards the sheep."],["note","Basque shepherds took their latxa sheep to the high pastures each summer, and many emigrated to herd in the American West."],["pair",["untxia","the rabbit"],["erbia","the hare, the bigger, wilder one"]],["note","Azeria used as an adjective means sly."],["note","In literary Basque muskerra can also mean green."]],
+    tip:[["build",[["ardi","sheep"],["talde","group"]],"artaldea","a flock of sheep"],["note","In compounds ardi shortens to ar- or art-. Artaldea joins ar- and talde (group). Artzaina joins art- and zain (guard). It is the one who guards the sheep."],["note","Basque shepherds took their latxa sheep to the high pastures each summer, and many emigrated to herd in the American West."],["pair",["untxia","the rabbit"],["erbia","the hare, the bigger, wilder one"]],["note","Azeria used as an adjective means sly."],["note","In literary Basque muskerra can also mean green."]],
   },
   {
     id:"l82_classes",
@@ -10084,9 +10084,9 @@ var LESSONS=[
     emoji:"🐾",
     blurb:"Mammal, reptile, amphibian, insect, and what eats what.",
     intro:"These words sort the animals you already know into groups, mammal, reptile, amphibian, and insect. With them come species, carnivore, herbivore, wild, and abeltzaintza, livestock farming.",
-    grammar:{title:"The ending that marks the eater",body:"The ending -jale, the eater, is jan plus the -le of irakurlea, and jan drops its n. Haragijalea eats meat, and belarjalea eats grass. Now sort the animals you have. Balea and izurdea are ugaztunak. Sugea and muskerra are narrastiak. Igela is an anfibioa. Eulia and erlea are intsektuak. Basatia, wild, has basoa, the forest, in its root. Its opposite is etxekoa, domestic."},
+    grammar:{title:"The ending that marks the eater",body:"The ending The ending -jale means the eater. It is jan plus the -le of irakurlea, and jan drops its n. Haragijalea eats meat, and belarjalea eats grass. Now sort the animals you have. Balea and izurdea are ugaztunak. Sugea and muskerra are narrastiak. Igela is an anfibioa. Eulia and erlea are intsektuak. Basatia (wild) has basoa (the forest) in its root. Its opposite is etxekoa, domestic."},
     wordIds:["ugaztuna","narrastia","anfibioa","intsektua","espeziea","haragijalea","belarjalea","abeltzaintza","basatia"],
-    tip:[["note","-jale, the eater, is jan plus the -le of irakurlea, and jan drops its n. Haragijalea eats meat, and belarjalea eats grass."],["pair",["haragijalea","the meat eater, from haragi, meat"],["belarjalea","the grass eater, from belar, grass"]],["note","Now sort the animals you have."],["forms",[["ugaztunak","balea and izurdea"],["narrastiak","sugea and muskerra"],["anfibioa","igela"],["intsektuak","eulia and erlea"]]],["note","Basatia, wild, has basoa, the forest, in its root. Its opposite is etxekoa, domestic."]],
+    tip:[["note","The ending -jale means the eater. It is jan plus the -le of irakurlea, and jan drops its n. Haragijalea eats meat, and belarjalea eats grass."],["pair",["haragijalea","the meat eater, from haragi, meat"],["belarjalea","the grass eater, from belar, grass"]],["note","Now sort the animals you have."],["forms",[["ugaztunak","balea and izurdea"],["narrastiak","sugea and muskerra"],["anfibioa","igela"],["intsektuak","eulia and erlea"]]],["note","Basatia (wild) has basoa (the forest) in its root. Its opposite is etxekoa, domestic."]],
   },
   {
     id:"l30_lineage",
@@ -10097,9 +10097,9 @@ var LESSONS=[
     emoji:"🧬",
     blurb:"Ancestors, descendants, and the house that holds them.",
     intro:"Ancestors and descendants, a generation, kinship, inheritance, the in-laws, and the house that holds them. In Basque culture the family home has its own name and is passed down, and many surnames are the names of farmhouses. Arbola, tree, is here for the Tree of Gernika.",
-    grammar:{title:"The line through the house",body:"Belaunaldia, generation, is belaun, knee, and in older use a generation, plus aldi, a period, the aldi of eguraldia. Belaunaldiz belaunaldi is from generation to generation. Ondorengoa, descendant, is built on ondoren, after. Ahaidetasuna, kinship, is ahaide, a relative, plus the -tasuna of askatasuna. Herentzia is the everyday southern word for inheritance. Euskaltzaindia, the Basque Language Academy, prefers oinordekotza, and jaraunspena is also used. In traditional Basque law the farmhouse went to one heir, to keep it whole."},
+    grammar:{title:"The line through the house",body:"Belaunaldia, generation, is belaun, knee, and in older use a generation, plus aldi, a period, the aldi of eguraldia. Belaunaldiz belaunaldi is from generation to generation. Ondorengoa (descendant) is built on ondoren (after). Ahaidetasuna, kinship, is ahaide, a relative, plus the -tasuna of askatasuna. Herentzia is the everyday southern word for inheritance. Euskaltzaindia, the Basque Language Academy, prefers oinordekotza. Jaraunspena is also used. In traditional Basque law the farmhouse went to one heir, to keep it whole."},
     wordIds:["arbasoak","ondorengoa","belaunaldia","etxea_ondarea","arbola","ahaidetasuna","heredentzia","senide_hurbilak","suhia","erraina"],
-    tip:[["build",[["belaun","knee, and in older use a generation"],["aldi","a period"]],"belaunaldia","generation"],["note","It is the aldi of eguraldia."],["say","belaunaldiz belaunaldi","from generation to generation"],["note","Ondorengoa, descendant, is built on ondoren, after."],["build",[["ahaide","a relative"],["-tasuna",""]],"ahaidetasuna","kinship"],["note","The same -tasuna as in askatasuna."],["note","Herentzia is the everyday southern word for inheritance. Euskaltzaindia, the Basque Language Academy, prefers oinordekotza, and jaraunspena is also used."],["note","In traditional Basque law the farmhouse went to one heir, to keep it whole."]],
+    tip:[["build",[["belaun","knee, and in older use a generation"],["aldi","a period"]],"belaunaldia","generation"],["note","It is the aldi of eguraldia."],["say","belaunaldiz belaunaldi","from generation to generation"],["note","Ondorengoa (descendant) is built on ondoren (after)."],["build",[["ahaide","a relative"],["-tasuna",""]],"ahaidetasuna","kinship"],["note","The same -tasuna as in askatasuna."],["note","Herentzia is the everyday southern word for inheritance. Euskaltzaindia, the Basque Language Academy, prefers oinordekotza. Jaraunspena is also used."],["note","In traditional Basque law the farmhouse went to one heir, to keep it whole."]],
   },
   {
     id:"l31_leaving",
@@ -10123,9 +10123,9 @@ var LESSONS=[
     emoji:"📖",
     blurb:"Standard Basque, the dialects, and what carries them.",
     intro:"Euskara is one language with many local forms. In 1968, at Arantzazu, Euskaltzaindia, the Basque language academy, laid the foundations of a single written standard. Around those two come heritage, identity, tradition, modernity, the lauburu, Basque literature, Basque cinema, and Bilbo's Great Week.",
-    grammar:{title:"Batua and euskalkia",body:"Euskara Batua is Unified Basque. Batua is from batu, to unite, the verb behind batuketa, and it is the Basque taught in schools. Euskalkia is a dialect, and Koldo Zuazo's 1998 classification names six. Lauburua, the Basque cross, is lau, four, plus buru, heads, and its original meaning is not known. The first book printed in Basque was by Bernat Etxepare, in 1545."},
+    grammar:{title:"Batua and euskalkia",body:"Euskara Batua is Unified Basque. Batua is from batu (to unite), the verb behind batuketa. Batua is the Basque taught in schools. Euskalkia is a dialect, and Koldo Zuazo's 1998 classification names six. Lauburua, the Basque cross, is lau, four, plus buru, heads, and its original meaning is not known. The first book printed in Basque was by Bernat Etxepare, in 1545."},
     wordIds:["euskara_batua","euskalkia","ondarea","identitatea","tradizioa","modernitatea","lauburu","euskal_literatura","euskal_zinema","aste_nagusia"],
-    tip:[["note","Euskara Batua is Unified Basque. Batua is from batu, to unite, the verb behind batuketa, and it is the Basque taught in schools."],["note","Euskalkia is a dialect, and Koldo Zuazo's 1998 classification names six."],["build",[["lau","four"],["buru","heads"]],"lauburua","the Basque cross"],["note","Its original meaning is not known."],["note","The first book printed in Basque was by Bernat Etxepare, in 1545."]],
+    tip:[["note","Euskara Batua is Unified Basque. Batua is from batu (to unite), the verb behind batuketa. Batua is the Basque taught in schools."],["note","Euskalkia is a dialect, and Koldo Zuazo's 1998 classification names six."],["build",[["lau","four"],["buru","heads"]],"lauburua","the Basque cross"],["note","Its original meaning is not known."],["note","The first book printed in Basque was by Bernat Etxepare, in 1545."]],
   },
   {
     id:"l36_society",
@@ -10136,9 +10136,9 @@ var LESSONS=[
     emoji:"⚖️",
     blurb:"The words for living together, such as rights, debate, and consequences.",
     intro:"The civic words, for how people live alongside each other. There are society, power, justice, citizenship, a minority, human rights, debate, a solution, a consequence, and an influence.",
-    grammar:{title:"Long words from parts you have",body:"Gizartea, society, is giza plus arte, as you saw. Giza eskubideak, human rights, joins giza to the eskubideak you know. Herritartasuna, citizenship, is herritar, citizen, plus -tasuna. Konponbidea, solution, is konpondu, to fix, plus bide, literally the fixing path. Konpondu drops its -du first, as ezkondu does in ezkongabea. Gutxiengoa, minority, is built on gutxien, fewest."},
+    grammar:{title:"Long words from parts you have",body:"Gizartea, society, is giza plus arte, as you saw. Giza eskubideak, human rights, joins giza to the eskubideak you know. Herritartasuna, citizenship, is herritar, citizen, plus -tasuna. Konponbidea, solution, is konpondu, to fix, plus bide, literally the fixing path. Konpondu drops its -du first, as ezkondu does in ezkongabea. Gutxiengoa (minority) is built on gutxien (fewest)."},
     wordIds:["gizartea","boterea","justizia","herritartasuna","gutxiengoa","giza_eskubideak","eztabaida","konponbidea","ondorioa","eragina"],
-    tip:[["build",[["giza","human"],["arte","the space between"]],"gizartea","society"],["note","You have seen both parts before."],["note","Giza eskubideak, human rights, joins giza to the eskubideak you know."],["build",[["herritar","citizen"],["-tasuna",""]],"herritartasuna","citizenship"],["build",[["konpondu","to fix"],["bide","path"]],"konponbidea","solution"],["note","Literally the fixing path. Konpondu drops its -du first, as ezkondu does in ezkongabea."],["note","Gutxiengoa, minority, is built on gutxien, fewest."]],
+    tip:[["build",[["giza","human"],["arte","the space between"]],"gizartea","society"],["note","You have seen both parts before."],["note","Giza eskubideak, human rights, joins giza to the eskubideak you know."],["build",[["herritar","citizen"],["-tasuna",""]],"herritartasuna","citizenship"],["build",[["konpondu","to fix"],["bide","path"]],"konponbidea","solution"],["note","Literally the fixing path. Konpondu drops its -du first, as ezkondu does in ezkongabea."],["note","Gutxiengoa (minority) is built on gutxien (fewest)."]],
   },
   {
     id:"l37_feelings2",
@@ -10149,9 +10149,9 @@ var LESSONS=[
     emoji:"🕊️",
     blurb:"Regret, longing, compassion, and the weight of missing something.",
     intro:"Words for the difficult feelings. Nostalgia and melancholy, heartache, regret, despair, compassion, fury, hatred, jealousy, and a fit of anger.",
-    grammar:{title:"Feelings you can take apart",body:"Bihozmina, heartache, is bihotz, heart, plus mina, pain, with the tz softening to z. Haserrealdia, a fit of anger, is haserre plus aldi, a period. Etsipena, despair, is the opposite of itxaropena, hope. Damu dut is I regret it, and it means real remorse, deeper than barkatu. Nostalgia is the same word as in English and Spanish, and melankolia and jelosia look like melancholy and French jalousie."},
+    grammar:{title:"Feelings you can take apart",body:"Bihozmina, heartache, is bihotz, heart, plus mina, pain, with the tz softening to z. Haserrealdia, a fit of anger, is haserre plus aldi, a period. Etsipena (despair) is the opposite of itxaropena (hope). Damu dut is I regret it, and it means real remorse, deeper than barkatu. Nostalgia is the same word as in English and Spanish, and melankolia and jelosia look like melancholy and French jalousie."},
     wordIds:["nostalgia","melankoliia","mina","damua","etsipena","errukia","sumindura","gorrotoa","jelosia","haserrealdi"],
-    tip:[["build",[["bihotz","heart"],["mina","pain"]],"bihozmina","heartache"],["note","The tz of bihotz softens to z."],["build",[["haserre","angry"],["aldi","a period"]],"haserrealdia","a fit of anger"],["note","Etsipena, despair, is the opposite of itxaropena, hope."],["say","Damu dut.","I regret it.","It means real remorse, deeper than barkatu."],["note","Nostalgia is the same word as in English and Spanish, and melankolia and jelosia look like melancholy and French jalousie."]],
+    tip:[["build",[["bihotz","heart"],["mina","pain"]],"bihozmina","heartache"],["note","The tz of bihotz softens to z."],["build",[["haserre","angry"],["aldi","a period"]],"haserrealdia","a fit of anger"],["note","Etsipena (despair) is the opposite of itxaropena (hope)."],["say","Damu dut.","I regret it.","It means real remorse, deeper than barkatu."],["note","Nostalgia is the same word as in English and Spanish, and melankolia and jelosia look like melancholy and French jalousie."]],
   },
   {
     id:"l38_world",
@@ -10162,9 +10162,9 @@ var LESSONS=[
     emoji:"🌍",
     blurb:"Climate, habitat, wildlife, and the words for when it goes wrong.",
     intro:"Climate change, biodiversity, and habitat. Wildlife and natural areas. Earthquake, floods, and drought. A temperate climate, and sea level.",
-    grammar:{title:"Two words side by side, and three joined",body:"Many of these are two words set side by side. Klima aldaketa, climate change, has the aldaketa of aldatu, and itsas maila, sea level, has the itsas- you know. Klima epela, a temperate climate, uses epela, lukewarm. Others are joined into one. Lurrikara, earthquake, is lur, earth, plus ikara, trembling, with the r written rr as in lurra. Basabizitza, wildlife, is basa, wild, plus bizitza, life. Lehortea, drought, is built on lehor, dry. The -te marks a stretch of time, as in gosete, famine, a time of hunger."},
+    grammar:{title:"Two words side by side, and three joined",body:"Many of these are two words set side by side. Klima aldaketa, climate change, has the aldaketa of aldatu, and itsas maila, sea level, has the itsas- you know. Klima epela, a temperate climate, uses epela, lukewarm. Others are joined into one. Lurrikara, earthquake, is lur, earth, plus ikara, trembling, with the r written rr as in lurra. Basabizitza, wildlife, is basa, wild, plus bizitza, life. Lehortea (drought) is built on lehor (dry). The -te marks a stretch of time, as in gosete. Gosete is famine, a time of hunger."},
     wordIds:["klima_aldaketa","biodibertsitatea","habitat","espazio_naturala","basabizitza","lurrikara","uholdeak","lehortea","klima_epela","itsas_maila"],
-    tip:[["note","Many of these are two words set side by side."],["say","klima aldaketa","climate change","It has the aldaketa of aldatu."],["say","itsas maila","sea level","It has the itsas- you know."],["say","klima epela","a temperate climate","It uses epela, lukewarm."],["note","Others are joined into one."],["build",[["lur","earth"],["ikara","trembling"]],"lurrikara","earthquake"],["note","The r of lur is written rr, as in lurra."],["build",[["basa","wild"],["bizitza","life"]],"basabizitza","wildlife"],["note","Lehortea, drought, is built on lehor, dry. The -te marks a stretch of time, as in gosete, famine, a time of hunger."]],
+    tip:[["note","Many of these are two words set side by side."],["say","klima aldaketa","climate change","It has the aldaketa of aldatu."],["say","itsas maila","sea level","It has the itsas- you know."],["say","klima epela","a temperate climate","It uses epela, lukewarm."],["note","Others are joined into one."],["build",[["lur","earth"],["ikara","trembling"]],"lurrikara","earthquake"],["note","The r of lur is written rr, as in lurra."],["build",[["basa","wild"],["bizitza","life"]],"basabizitza","wildlife"],["note","Lehortea (drought) is built on lehor (dry). The -te marks a stretch of time, as in gosete. Gosete is famine, a time of hunger."]],
   },
   {
     id:"l64_enterprise",
@@ -10175,9 +10175,9 @@ var LESSONS=[
     emoji:"\uD83D\uDCC8",
     blurb:"Goals, budgets, investment, and the words a plan is written in.",
     intro:"The language of running an organization. The business owner, a goal, an opportunity, a condition, the budget, an investment, a negotiation, and a strategy.",
-    grammar:{title:"Helburua, the end you reach",body:"Helburua, goal, is hel-, from heldu, to arrive, plus buru. Buru, head, also means the end of something, so a helburua is the end you are trying to reach. You met heldu inside helmuga, the finish line. Aukera is an opportunity, and aukeratu, to choose, is built on it. Enpresaria, business owner, adds -ari to enpresa, and the a at the end of enpresa drops before -ari. Negoziazioa, negotiation, comes from negoziatu, to negotiate. Baldintzarik gabe, without conditions, is unconditionally."},
+    grammar:{title:"Helburua, the end you reach",body:"Helburua, goal, is hel-, from heldu, to arrive, plus buru. Buru, head, also means the end of something, so a helburua is the end you are trying to reach. You met heldu inside helmuga, the finish line. Aukera is an opportunity, and aukeratu, to choose, is built on it. Enpresaria, business owner, adds -ari to enpresa, and the a at the end of enpresa drops before -ari. Negoziazioa (negotiation) comes from negoziatu (to negotiate). Baldintzarik gabe, without conditions, is unconditionally."},
     wordIds:["enpresaria","helburua","aukera","baldintza","aurrekontua","inbertsioa","negoziaketa","estrategia"],
-    tip:[["build",[["hel-","from heldu, to arrive"],["buru","head, and also end"]],"helburua","goal"],["note","Buru, head, also means the end of something. A helburua is the end you are trying to reach. You met heldu inside helmuga, the finish line."],["pair",["aukera","an opportunity"],["aukeratu","to choose, built on it"]],["note","Enpresaria, business owner, adds -ari to enpresa. The a at the end of enpresa drops before -ari."],["note","Negoziazioa, negotiation, comes from negoziatu, to negotiate."],["say","baldintzarik gabe","unconditionally","Literally without conditions."]],
+    tip:[["build",[["hel-","from heldu, to arrive"],["buru","head, and also end"]],"helburua","goal"],["note","Buru, head, also means the end of something. A helburua is the end you are trying to reach. You met heldu inside helmuga, the finish line."],["pair",["aukera","an opportunity"],["aukeratu","to choose, built on it"]],["note","Enpresaria, business owner, adds -ari to enpresa. The a at the end of enpresa drops before -ari."],["note","Negoziazioa (negotiation) comes from negoziatu (to negotiate)."],["say","baldintzarik gabe","unconditionally","Literally without conditions."]],
   },
   {
     id:"l65_labor",
@@ -10201,9 +10201,9 @@ var LESSONS=[
     emoji:"\uD83D\uDD22",
     blurb:"Averages, variables, proportions, and one false friend worth knowing.",
     intro:"The vocabulary of figures in reports. Number, zero, whole number, a calculation, a formula, proportion, data, an index, a variable, an average, and a standard deviation. One word here is a false friend, bilioia.",
-    grammar:{title:"Bilioia, and batez beste",body:"Bilioia is a million millions, as in Spanish, not the English billion. For that, Basque says mila milioi, a thousand million. Batez bestekoa, average, comes from the phrase batez beste, literally one with another. Gutxi gorabehera, approximately, is gutxi, little, plus gorabehera, which is gora, up, plus behera, down. Zenbakia, number, is from zenbat, how many, and zenbaki osoa, a whole number, uses the osoa you know."},
+    grammar:{title:"Bilioia, and batez beste",body:"Bilioia is a million millions, as in Spanish, not the English billion. For that, Basque says mila milioi, a thousand million. Batez bestekoa (average) comes from the phrase batez beste, literally one with another. Gutxi gorabehera, approximately, is gutxi, little, plus gorabehera, which is gora, up, plus behera, down. Zenbakia (number) is from zenbat (how many). Zenbaki osoa (a whole number) uses the osoa you know."},
     wordIds:["zenbakia","bilioia","zerozero","zenbaki_osoa","kalkulua","formula","proportzioa","gutxi_gora_behera","datuak","indizea","aldagai","batez_bestekoa","desbideratze_estandarra"],
-    tip:[["warn","Bilioia is a million millions, as in Spanish, not the English billion. For that, Basque says mila milioi, a thousand million."],["note","Batez bestekoa, average, comes from the phrase batez beste, literally one with another."],["build",[["gora","up"],["behera","down"]],"gorabehera","up and down"],["build",[["gutxi","little"],["gorabehera","up and down"]],"gutxi gorabehera","approximately"],["note","Zenbakia, number, is from zenbat, how many, and zenbaki osoa, a whole number, uses the osoa you know."]],
+    tip:[["warn","Bilioia is a million millions, as in Spanish, not the English billion. For that, Basque says mila milioi, a thousand million."],["note","Batez bestekoa (average) comes from the phrase batez beste, literally one with another."],["build",[["gora","up"],["behera","down"]],"gorabehera","up and down"],["build",[["gutxi","little"],["gorabehera","up and down"]],"gutxi gorabehera","approximately"],["note","Zenbakia (number) is from zenbat (how many). Zenbaki osoa (a whole number) uses the osoa you know."]],
   },
   {
     id:"l67_systems",
@@ -10214,9 +10214,9 @@ var LESSONS=[
     emoji:"\uD83E\uDE7B",
     blurb:"Breathing, digestion, surgery, and the words a diagnosis uses.",
     intro:"Medical vocabulary. Surgery, blood pressure, digestion, breathing, the immune system, the nervous system, cancer, diabetes, and physical activity. Some of these are international terms, and some are plain Basque compounds.",
-    grammar:{title:"A sharp pain, and the sick house",body:"Minbizia, cancer, is min, pain, plus bizi, sharp. Min bizi is a sharp pain. Erietxea, hospital, is eri, a sick person, plus etxea, house. Ospitalea is the more common word. The same eri is in hotzeria, a cold. Ebakuntza, surgery, is from ebaki, to cut. Arnasketa, breathing, is arnasa, breath, plus -keta, and the a of arnasa drops."},
+    grammar:{title:"A sharp pain, and the sick house",body:"Minbizia, cancer, is min, pain, plus bizi, sharp. Min bizi is a sharp pain. Erietxea, hospital, is eri, a sick person, plus etxea, house. Ospitalea is the more common word. The same eri is in hotzeria, a cold. Ebakuntza (surgery) is from ebaki (to cut). Arnasketa, breathing, is arnasa, breath, plus -keta, and the a of arnasa drops."},
     wordIds:["ebakuntza","immunitate_sistema","odol_presioa","digestioa","arnasaketa","nerbio_sistema","minbizia","diabetesa","erietxea","jarduera_fisikoa"],
-    tip:[["build",[["min","pain"],["bizi","sharp"]],"minbizia","cancer"],["note","Min bizi is a sharp pain."],["build",[["eri","a sick person"],["etxea","house"]],"erietxea","hospital"],["note","Ospitalea is the more common word. The same eri is in hotzeria, a cold."],["note","Ebakuntza, surgery, is from ebaki, to cut."],["build",[["arnas-","breath"],["-keta",""]],"arnasketa","breathing"],["note","The a of arnasa drops before -keta."]],
+    tip:[["build",[["min","pain"],["bizi","sharp"]],"minbizia","cancer"],["note","Min bizi is a sharp pain."],["build",[["eri","a sick person"],["etxea","house"]],"erietxea","hospital"],["note","Ospitalea is the more common word. The same eri is in hotzeria, a cold."],["note","Ebakuntza (surgery) is from ebaki (to cut)."],["build",[["arnas-","breath"],["-keta",""]],"arnasketa","breathing"],["note","The a of arnasa drops before -keta."]],
   },
   {
     id:"l68_gastronomy",
@@ -10227,9 +10227,9 @@ var LESSONS=[
     emoji:"\uD83C\uDF73",
     blurb:"Txokos, tasting menus, pil-pil, and where ingredients come from.",
     intro:"Food was an early lesson. This is the vocabulary of Basque gastronomy. There are the txoko, the recipe, the ingredient, pil-pil, a tasting, a cooking technique, local products, reserving a table, and the wine cellar.",
-    grammar:{title:"Where the wine is kept",body:"Ardandegia, wine cellar, is ardo, wine, plus -tegi, place. Ardo becomes ardan- here, and after n, -tegi is written -degi, as it is after the l of kiroldegia. Txokoa is a private gastronomic society where members cook and eat together. Pil-pil is named for the sound of its gentle bubbling. Salt cod is swirled slowly in olive oil and garlic until the sauce emulsifies. Dastaketa, a tasting, is dastatu, to taste, plus -keta, and the -tu of dastatu drops. Mahaia erreserbatu is to reserve a table."},
+    grammar:{title:"Where the wine is kept",body:"Ardandegia, wine cellar, is ardo, wine, plus -tegi, place. Ardo becomes ardan- here. After n, -tegi is written -degi, as it is after the l of kiroldegia. Txokoa is a private gastronomic society where members cook and eat together. Pil-pil is named for the sound of its gentle bubbling. Salt cod is swirled slowly in olive oil and garlic until the sauce emulsifies. Dastaketa, a tasting, is dastatu, to taste, plus -keta, and the -tu of dastatu drops. Mahaia erreserbatu is to reserve a table."},
     wordIds:["gastronomia","txoko","errezeta","pil_pil","mahaia_erreserbatu","dastaketa","osagai","sukalde_teknika","bertako_produktua","ardandegi"],
-    tip:[["build",[["ardo","wine"],["-tegi","place"]],"ardandegia","wine cellar"],["note","Ardo becomes ardan- here, and after n, -tegi is written -degi, as it is after the l of kiroldegia."],["note","Txokoa is a private gastronomic society where members cook and eat together."],["note","Pil-pil is named for the sound of its gentle bubbling. Salt cod is swirled slowly in olive oil and garlic until the sauce emulsifies."],["build",[["dasta-","from dastatu, to taste"],["-keta",""]],"dastaketa","a tasting"],["note","The -tu of dastatu drops before -keta."],["say","mahaia erreserbatu","to reserve a table"]],
+    tip:[["build",[["ardo","wine"],["-tegi","place"]],"ardandegia","wine cellar"],["note","Ardo becomes ardan- here. After n, -tegi is written -degi, as it is after the l of kiroldegia."],["note","Txokoa is a private gastronomic society where members cook and eat together."],["note","Pil-pil is named for the sound of its gentle bubbling. Salt cod is swirled slowly in olive oil and garlic until the sauce emulsifies."],["build",[["dasta-","from dastatu, to taste"],["-keta",""]],"dastaketa","a tasting"],["note","The -tu of dastatu drops before -keta."],["say","mahaia erreserbatu","to reserve a table"]],
   },
   {
     id:"l69_eras",
@@ -10240,9 +10240,9 @@ var LESSONS=[
     emoji:"\u23F3",
     blurb:"Centuries, decades, durations, and the edge of a deadline.",
     intro:"These are the words for long stretches of time and their limits. There are an era, a century, a decade, a period, a deadline, duration, expiration, a schedule, and a chronology.",
-    grammar:{title:"Epe and muga, a period and its limit",body:"Epea is a period and muga is a limit, so epemuga is a deadline. It is the same muga as in helmuga and zerumuga. Iraupena, duration, is iraun, to last, plus -pena, and the n of iraun drops before -pen. Iraungitzea, expiration, is from a different verb, iraungi, to expire. Hamarkada is hamar, ten, plus -kada. Ordutegia is ordu, hour, plus -tegi, as in egutegia. Garaian is at the time. For on time the word is garaiz."},
+    grammar:{title:"Epe and muga, a period and its limit",body:"Epea is a period and muga is a limit, so epemuga is a deadline. It is the same muga as in helmuga and zerumuga. Iraupena, duration, is iraun, to last, plus -pena, and the n of iraun drops before -pen. Iraungitzea (expiration) is from a different verb, iraungi, to expire. Hamarkada is hamar, ten, plus -kada. Ordutegia is ordu, hour, plus -tegi, as in egutegia. Garaian is at the time. For on time the word is garaiz."},
     wordIds:["epea","iraungitzea","garaian","iraupena","garaia","mendea","hamarkada","ordutegia","muga_epea","kronologia"],
-    tip:[["build",[["epe","a period"],["muga","a limit"]],"epemuga","a deadline"],["note","It is the same muga as in helmuga and zerumuga."],["build",[["iraun","to last"],["-pena",""]],"iraupena","duration"],["note","The n of iraun drops before -pen."],["warn","Iraungitzea, expiration, is from a different verb, iraungi, to expire."],["build",[["hamar","ten"],["-kada",""]],"hamarkada","decade"],["build",[["ordu","hour"],["-tegi",""]],"ordutegia","schedule"],["note","The same -tegi as in egutegia."],["pair",["garaian","at the time"],["garaiz","on time"]]],
+    tip:[["build",[["epe","a period"],["muga","a limit"]],"epemuga","a deadline"],["note","It is the same muga as in helmuga and zerumuga."],["build",[["iraun","to last"],["-pena",""]],"iraupena","duration"],["note","The n of iraun drops before -pen."],["warn","Iraungitzea (expiration) is from a different verb, iraungi, to expire."],["build",[["hamar","ten"],["-kada",""]],"hamarkada","decade"],["build",[["ordu","hour"],["-tegi",""]],"ordutegia","schedule"],["note","The same -tegi as in egutegia."],["pair",["garaian","at the time"],["garaiz","on time"]]],
   },
   {
     id:"l70_nuance",
@@ -10292,9 +10292,9 @@ var LESSONS=[
     emoji:"\uD83E\uDDE9",
     blurb:"Unbearable, essential, contradictory, and the word for cannot.",
     intro:"These are abstract adjectives, unbearable, essential, ancient, complex, controversial, sustainable, and contradictory. Two of them are built on ezin, cannot.",
-    grammar:{title:"Ezin, the word for cannot",body:"Ezin means cannot. Jasanezina is jasan, to endure, plus ezin, so it cannot be endured. Its opposite is jasangarria, bearable. Ezinbestekoa is ezin plus beste, other, so it cannot be otherwise. With -ko added, ezinbeste becomes an adjective. Eztabaidagarria is eztabaida, debate, plus -garri. You met -garri as causing, in nekagarria. Here it means can be, so eztabaidagarria is debatable. Kontraesankorra is kontraesan, contradiction, plus -korra, and iraunkorra, lasting or sustainable, has the same ending. The -kor marks a tendency, as in lehiakor. Antzinakoa, ancient, is from antzina, long ago. Antzinateko, from antzinate, antiquity, is the narrower word for of antiquity."},
+    grammar:{title:"Ezin, the word for cannot",body:"Ezin means cannot. Jasanezina is jasan, to endure, plus ezin, so it cannot be endured. Its opposite is jasangarria, bearable. Ezinbestekoa is ezin plus beste, other, so it cannot be otherwise. With -ko added, ezinbeste becomes an adjective. Eztabaidagarria is eztabaida, debate, plus -garri. You met -garri as causing, in nekagarria. Here it means can be, so eztabaidagarria is debatable. Kontraesankorra joins kontraesan (contradiction) and -korra. Iraunkorra (lasting or sustainable) has the same ending. The -kor marks a tendency, as in lehiakor. Antzinakoa (ancient) is from antzina (long ago). Antzinateko is the narrower word and means of antiquity. It comes from antzinate, antiquity."},
     wordIds:["jasanezina","ezinbestekoa","antzinatekoa","konplexua","eztabaidagarria","iraunkorra","kontraesankorra"],
-    tip:[["note","Ezin means cannot."],["build",[["jasan","to endure"],["ezin","cannot"]],"jasanezina","unbearable"],["note","Literally cannot be endured. Its opposite is jasangarria, bearable."],["build",[["ezin","cannot"],["beste","other"]],"ezinbestekoa","essential"],["note","Literally it cannot be otherwise. With -ko added, ezinbeste becomes an adjective."],["build",[["eztabaida","debate"],["-garri",""]],"eztabaidagarria","controversial"],["note","You met -garri as causing, in nekagarria. Here it means can be, so eztabaidagarria is debatable."],["note","Kontraesankorra is kontraesan, contradiction, plus -korra, and iraunkorra, lasting or sustainable, has the same ending. -kor marks a tendency, as in lehiakor."],["note","Antzinakoa, ancient, is from antzina, long ago. Antzinateko, from antzinate, antiquity, is the narrower word for of antiquity."]],
+    tip:[["note","Ezin means cannot."],["build",[["jasan","to endure"],["ezin","cannot"]],"jasanezina","unbearable"],["note","Literally cannot be endured. Its opposite is jasangarria, bearable."],["build",[["ezin","cannot"],["beste","other"]],"ezinbestekoa","essential"],["note","Literally it cannot be otherwise. With -ko added, ezinbeste becomes an adjective."],["build",[["eztabaida","debate"],["-garri",""]],"eztabaidagarria","controversial"],["note","You met -garri as causing, in nekagarria. Here it means can be, so eztabaidagarria is debatable."],["note","Kontraesankorra joins kontraesan (contradiction) and -korra. Iraunkorra (lasting or sustainable) has the same ending. -kor marks a tendency, as in lehiakor."],["note","Antzinakoa (ancient) is from antzina (long ago). Antzinateko is the narrower word and means of antiquity. It comes from antzinate, antiquity."]],
   },
   {
     id:"l74_nation",
@@ -11092,12 +11092,12 @@ var LESSON_ES={
  "tip":[["note","Giza es la forma que toma gizon al unirse y significa humano."],["pair",["gizakia","un ser humano"],["gizadia","la humanidad"]],["build",[["giza","humano"],["arte","el espacio intermedio"]],"gizarte","sociedad"],["note","Es la misma palabra arte que en lagunartea."],["note","Normalizazioa es el proceso de hacer que el euskera sea normal en la vida diaria."],["note","Hizkuntza politika es política lingüística. Abarca la oficialidad, la lengua de la enseñanza y los rótulos públicos."],["note","Biztanlea (habitante) viene de bizi (vivir)."]]
 },
 "l76_streets":{
- "h":"6b70eae2",
+ "h":"5ba9a007",
  "title":"Calles y tráfico",
  "blurb":"Cruzar la ciudad a pie, en bici o en coche.",
  "intro":"Kalea es cualquier calle. Estas son sus partes y lo que hay en ella, la acera, la carretera, la avenida, el carril bici, el peatón, el tráfico y la basura.",
  "gtitle":"Bide, el camino que hay dentro de tres de estas palabras",
- "tip":[["pair",["bidea","un camino o una vía"],["errepidea","una carretera construida para vehículos"]],["build",[["etorri","venir"],["bide","camino"]],"etorbidea","avenida"],["note","Etorri conserva solo etor-, como en etorkizuna."],["build",[["bide","camino"],["gorri","rojo"]],"bidegorria","carril bici"],["note","Se llama así por el pavimento rojo de estos carriles."],["note","Oinezkoa, peatón, viene de oin, pie."],["note","Igual que el español tráfico, trafikoa también significa comercio y tráfico ilegal, como en jendeen trafikoa."]]
+ "tip":[["pair",["bidea","un camino o una vía"],["errepidea","una carretera construida para vehículos"]],["build",[["etorri","venir"],["bide","camino"]],"etorbidea","avenida"],["note","Etorri conserva solo etor-, como en etorkizuna."],["build",[["bide","camino"],["gorri","rojo"]],"bidegorria","carril bici"],["note","Se llama así por el pavimento rojo de estos carriles."],["note","Oinezkoa (peatón) viene de oin (pie)."],["note","Igual que el español tráfico, trafikoa también significa comercio y tráfico ilegal, como en jendeen trafikoa."]]
 },
 "l77_oldtown":{
  "h":"880d4f09",
@@ -11132,28 +11132,28 @@ var LESSON_ES={
  "tip":[["build",[["hotz","frío"],["gailu","aparato"]],"hozkailua","frigorífico"],["note","Hotz pasa a ser hoz- y gailu pasa a ser -kailu."],["build",[["bero","caliente"],["gailu","aparato"]],"berogailua","calefactor"],["build",[["garbi","limpio"],["gailu","aparato"]],"garbigailua","lavadora"],["build",[["igo","subir"],["gailu","aparato"]],"igogailua","ascensor"],["build",[["bainu","baño"],["ontzi","recipiente"]],"bainuontzia","bañera"],["note","Es el bainu de bainugela."],["note","La giltza va en la sarraila."],["note","Mahaia, aulkia y ohea son todos altzariak."]]
 },
 "l81_wild":{
- "h":"a332271c",
+ "h":"1df0207a",
  "title":"Vecinos salvajes",
  "blurb":"El zorro, la liebre, el búho y el pastor con el rebaño.",
  "intro":"Estos son los animales de fuera del corral, el zorro, la liebre, el búho, el cuervo, la gaviota y el lagarto. Con ellos llegan el nido, el pastor y el rebaño.",
  "gtitle":"Ardia está dentro de artaldea",
- "tip":[["build",[["ardi","oveja"],["talde","grupo"]],"artaldea","un rebaño de ovejas"],["note","En los compuestos ardi se acorta en ar- o art-. Artaldea es ar- más talde, grupo, y artzaina es art- más zain, guarda, el que guarda las ovejas."],["note","Los pastores vascos subían cada verano sus ovejas de raza latxa a los pastos de altura, y muchos emigraron para trabajar de pastores en el oeste de Estados Unidos."],["pair",["untxia","el conejo"],["erbia","la liebre, más grande y más salvaje"]],["note","Azeria usado como adjetivo significa astuto."],["note","En euskera literario muskerra también puede significar verde."]]
+ "tip":[["build",[["ardi","oveja"],["talde","grupo"]],"artaldea","un rebaño de ovejas"],["note","En los compuestos ardi se acorta en ar- o art-. Artaldea une ar- y talde (grupo). Artzaina une art- y zain (guarda). Es el que guarda las ovejas."],["note","Los pastores vascos subían cada verano sus ovejas de raza latxa a los pastos de altura, y muchos emigraron para trabajar de pastores en el oeste de Estados Unidos."],["pair",["untxia","el conejo"],["erbia","la liebre, más grande y más salvaje"]],["note","Azeria usado como adjetivo significa astuto."],["note","En euskera literario muskerra también puede significar verde."]]
 },
 "l82_classes":{
- "h":"45e0c244",
+ "h":"ba63cf88",
  "title":"Clases de animales",
  "blurb":"Mamífero, reptil, anfibio, insecto y quién come qué.",
  "intro":"Estas palabras ordenan en grupos los animales que ya conoces, mamífero, reptil, anfibio e insecto. Con ellas llegan especie, carnívoro, herbívoro, salvaje y abeltzaintza, ganadería.",
  "gtitle":"La terminación que marca al que come",
- "tip":[["note","-jale, el que come, es jan más el -le de irakurlea, y jan pierde la n. Haragijalea come carne y belarjalea come hierba."],["pair",["haragijalea","el que come carne, de haragi, carne"],["belarjalea","el que come hierba, de belar, hierba"]],["note","Ahora ordena los animales que ya conoces."],["forms",[["ugaztunak","balea e izurdea"],["narrastiak","sugea y muskerra"],["anfibioa","igela"],["intsektuak","eulia y erlea"]]],["note","Basatia, salvaje, lleva basoa, el bosque, en su raíz. Su contrario es etxekoa, doméstico."]]
+ "tip":[["note","La terminación -jale significa el que come. Es jan más el -le de irakurlea, y jan pierde la n. Haragijalea come carne y belarjalea come hierba."],["pair",["haragijalea","el que come carne, de haragi, carne"],["belarjalea","el que come hierba, de belar, hierba"]],["note","Ahora ordena los animales que ya conoces."],["forms",[["ugaztunak","balea e izurdea"],["narrastiak","sugea y muskerra"],["anfibioa","igela"],["intsektuak","eulia y erlea"]]],["note","Basatia (salvaje) lleva basoa (el bosque) en su raíz. Su contrario es etxekoa, doméstico."]]
 },
 "l30_lineage":{
- "h":"7bc0b5d1",
+ "h":"b26f1faa",
  "title":"El linaje familiar",
  "blurb":"Antepasados, descendientes y la casa que los reúne.",
  "intro":"Antepasados y descendientes, una generación, el parentesco, la herencia, la familia política y la casa que los reúne. En la cultura vasca la casa familiar tiene nombre propio y se transmite, y muchos apellidos son nombres de caseríos. Arbola, árbol, está aquí por el Árbol de Gernika.",
  "gtitle":"La línea que pasa por la casa",
- "tip":[["build",[["belaun","rodilla, y en uso antiguo una generación"],["aldi","un período"]],"belaunaldia","generación"],["note","Es el aldi de eguraldia."],["say","belaunaldiz belaunaldi","de generación en generación"],["note","Ondorengoa, descendiente, se forma sobre ondoren, después."],["build",[["ahaide","un pariente"],["-tasuna",""]],"ahaidetasuna","parentesco"],["note","El mismo -tasuna que en askatasuna."],["note","Herentzia es la palabra de todos los días en el sur para herencia. Euskaltzaindia prefiere oinordekotza, y también se usa jaraunspena."],["note","En el derecho tradicional vasco el caserío pasaba a un solo heredero, para mantenerlo entero."]]
+ "tip":[["build",[["belaun","rodilla, y en uso antiguo una generación"],["aldi","un período"]],"belaunaldia","generación"],["note","Es el aldi de eguraldia."],["say","belaunaldiz belaunaldi","de generación en generación"],["note","Ondorengoa (descendiente) se forma sobre ondoren (después)."],["build",[["ahaide","un pariente"],["-tasuna",""]],"ahaidetasuna","parentesco"],["note","El mismo -tasuna que en askatasuna."],["note","Herentzia es la palabra de todos los días en el sur para herencia. Euskaltzaindia, la Academia de la Lengua Vasca, prefiere oinordekotza. También se usa jaraunspena."],["note","En el derecho tradicional vasco el caserío pasaba a un solo heredero, para mantenerlo entero."]]
 },
 "l31_leaving":{
  "h":"18d5583c",
@@ -11164,44 +11164,44 @@ var LESSON_ES={
  "tip":[["note","Una palabra larga se forma pieza a pieza. Aberri es patria."],["forms",[["aberri","patria"],["aberrira","a la patria, con -ra, que significa a"],["aberriratzea","el regreso a la patria, con -tze, que convierte una acción en sustantivo"]]],["note","Mugitzea, moverse, termina igual."],["say","mugarik gabe","sin fronteras","Muga, frontera, con el gabe que ya conoces."],["note","Bide aparece aquí dos veces más."],["pair",["bide luzea","un camino largo"],["bidezidorra","un sendero estrecho"]]]
 },
 "l32_language":{
- "h":"51368888",
+ "h":"2a7963f8",
  "title":"La propia lengua",
  "blurb":"El euskera estándar, los dialectos y lo que los sostiene.",
  "intro":"El euskera es una sola lengua con muchas formas locales. En 1968, en Arantzazu, Euskaltzaindia, la Academia de la Lengua Vasca, puso las bases de un único estándar escrito. Junto a esas dos ideas llegan patrimonio, identidad, tradición, modernidad, el lauburu, la literatura vasca, el cine vasco y la Semana Grande de Bilbao.",
  "gtitle":"Batua y euskalkia",
- "tip":[["note","Euskara Batua es el euskera unificado. Batua viene de batu, unir, el verbo que hay detrás de batuketa, y es el euskera que se enseña en las escuelas."],["note","Euskalkia es un dialecto, y la clasificación de Koldo Zuazo de 1998 distingue seis."],["build",[["lau","cuatro"],["buru","cabezas"]],"lauburua","la cruz vasca"],["note","No se conoce su significado original."],["note","El primer libro impreso en euskera fue de Bernat Etxepare, en 1545."]]
+ "tip":[["note","Euskara Batua es el euskera unificado. Batua viene de batu (unir), el verbo que hay detrás de batuketa. Batua es el euskera que se enseña en las escuelas."],["note","Euskalkia es un dialecto, y la clasificación de Koldo Zuazo de 1998 distingue seis."],["build",[["lau","cuatro"],["buru","cabezas"]],"lauburua","la cruz vasca"],["note","No se conoce su significado original."],["note","El primer libro impreso en euskera fue de Bernat Etxepare, en 1545."]]
 },
 "l36_society":{
- "h":"5e83a06d",
+ "h":"93254265",
  "title":"La sociedad y el bien común",
  "blurb":"Las palabras de la convivencia, como derechos, debate y consecuencias.",
  "intro":"Las palabras cívicas, para cómo convive la gente. Están sociedad, poder, justicia, ciudadanía, una minoría, derechos humanos, debate, una solución, una consecuencia y una influencia.",
  "gtitle":"Palabras largas hechas con piezas que ya conoces",
- "tip":[["build",[["giza","humano"],["arte","el espacio intermedio"]],"gizartea","sociedad"],["note","Ya has visto las dos piezas."],["note","Giza eskubideak, derechos humanos, une giza al eskubideak que ya conoces."],["build",[["herritar","ciudadano"],["-tasuna",""]],"herritartasuna","ciudadanía"],["build",[["konpondu","arreglar"],["bide","camino"]],"konponbidea","solución"],["note","Literalmente el camino del arreglo. Primero, konpondu pierde su -du, como ezkondu en ezkongabea."],["note","Gutxiengoa, minoría, se forma sobre gutxien, los menos."]]
+ "tip":[["build",[["giza","humano"],["arte","el espacio intermedio"]],"gizartea","sociedad"],["note","Ya has visto las dos piezas."],["note","Giza eskubideak, derechos humanos, une giza al eskubideak que ya conoces."],["build",[["herritar","ciudadano"],["-tasuna",""]],"herritartasuna","ciudadanía"],["build",[["konpondu","arreglar"],["bide","camino"]],"konponbidea","solución"],["note","Literalmente el camino del arreglo. Primero, konpondu pierde su -du, como ezkondu en ezkongabea."],["note","Gutxiengoa (minoría) se forma sobre gutxien (los menos)."]]
 },
 "l37_feelings2":{
- "h":"39959788",
+ "h":"3c9e8d6b",
  "title":"Los sentimientos más duros",
  "blurb":"Arrepentimiento, añoranza, compasión y el peso de echar algo de menos.",
  "intro":"Palabras para los sentimientos difíciles. Nostalgia y melancolía, congoja, arrepentimiento, desesperación, compasión, furia, odio, celos y un arrebato de ira.",
  "gtitle":"Sentimientos que puedes desmontar",
- "tip":[["build",[["bihotz","corazón"],["mina","dolor"]],"bihozmina","congoja"],["note","La tz de bihotz se suaviza en z."],["build",[["haserre","enfadado"],["aldi","un período"]],"haserrealdia","un arrebato de ira"],["note","Etsipena, desesperación, es lo contrario de itxaropena, esperanza."],["say","Damu dut.","Me arrepiento.","Expresa un remordimiento real, más profundo que barkatu."],["note","Nostalgia es la misma palabra que en español, y melankolia y jelosia se parecen a melancolía y al francés jalousie."]]
+ "tip":[["build",[["bihotz","corazón"],["mina","dolor"]],"bihozmina","congoja"],["note","La tz de bihotz se suaviza en z."],["build",[["haserre","enfadado"],["aldi","un período"]],"haserrealdia","un arrebato de ira"],["note","Etsipena (desesperación) es lo contrario de itxaropena (esperanza)."],["say","Damu dut.","Me arrepiento.","Expresa un remordimiento real, más profundo que barkatu."],["note","Nostalgia es la misma palabra que en español, y melankolia y jelosia se parecen a melancolía y al francés jalousie."]]
 },
 "l38_world":{
- "h":"187b07c7",
+ "h":"486f74e5",
  "title":"El mundo vivo",
  "blurb":"Clima, hábitat, fauna salvaje y las palabras para cuando algo va mal.",
  "intro":"Cambio climático, biodiversidad y hábitat. Fauna salvaje y espacios naturales. Terremoto, inundaciones y sequía. Un clima templado y el nivel del mar.",
  "gtitle":"Dos palabras una junto a otra y tres que van unidas",
- "tip":[["note","Muchas de estas son dos palabras puestas una junto a otra."],["say","klima aldaketa","cambio climático","Lleva el aldaketa de aldatu."],["say","itsas maila","nivel del mar","Lleva el itsas- que ya conoces."],["say","klima epela","un clima templado","Usa epela, tibio o templado."],["note","Otras se unen en una sola."],["build",[["lur","tierra"],["ikara","temblor"]],"lurrikara","terremoto"],["note","La r de lur se escribe rr, como en lurra."],["build",[["basa","salvaje"],["bizitza","vida"]],"basabizitza","fauna salvaje"],["note","Lehortea, sequía, se forma sobre lehor, seco. El -te marca un período de tiempo, como en gosete, hambruna, un tiempo de hambre."]]
+ "tip":[["note","Muchas de estas son dos palabras puestas una junto a otra."],["say","klima aldaketa","cambio climático","Lleva el aldaketa de aldatu."],["say","itsas maila","nivel del mar","Lleva el itsas- que ya conoces."],["say","klima epela","un clima templado","Usa epela, tibio o templado."],["note","Otras se unen en una sola."],["build",[["lur","tierra"],["ikara","temblor"]],"lurrikara","terremoto"],["note","La r de lur se escribe rr, como en lurra."],["build",[["basa","salvaje"],["bizitza","vida"]],"basabizitza","fauna salvaje"],["note","Lehortea (sequía) se forma sobre lehor (seco). El -te marca un período de tiempo, como en gosete. Gosete es hambruna, un tiempo de hambre."]]
 },
 "l64_enterprise":{
- "h":"053396c3",
+ "h":"1d691df1",
  "title":"Empresa y estrategia",
  "blurb":"Objetivos, presupuestos, inversión y las palabras con las que se escribe un plan.",
  "intro":"El lenguaje de dirigir una organización. El empresario, un objetivo, una oportunidad, una condición, el presupuesto, una inversión, una negociación y una estrategia.",
  "gtitle":"Helburua, el final que alcanzas",
- "tip":[["build",[["hel-","de heldu, llegar"],["buru","cabeza, y también final"]],"helburua","objetivo"],["note","Buru, cabeza, significa también el final de algo. Un helburua es el final que intentas alcanzar. Ya conociste heldu dentro de helmuga, la meta."],["pair",["aukera","una oportunidad"],["aukeratu","elegir, formado sobre ella"]],["note","Enpresaria, empresario, añade -ari a enpresa. La a final de enpresa cae delante de -ari."],["note","Negoziazioa, negociación, viene de negoziatu, negociar."],["say","baldintzarik gabe","incondicionalmente","Literalmente sin condiciones."]]
+ "tip":[["build",[["hel-","de heldu, llegar"],["buru","cabeza, y también final"]],"helburua","objetivo"],["note","Buru, cabeza, significa también el final de algo. Un helburua es el final que intentas alcanzar. Ya conociste heldu dentro de helmuga, la meta."],["pair",["aukera","una oportunidad"],["aukeratu","elegir, formado sobre ella"]],["note","Enpresaria, empresario, añade -ari a enpresa. La a final de enpresa cae delante de -ari."],["note","Negoziazioa (negociación) viene de negoziatu (negociar)."],["say","baldintzarik gabe","incondicionalmente","Literalmente sin condiciones."]]
 },
 "l65_labor":{
  "h":"8a536055",
@@ -11212,36 +11212,36 @@ var LESSON_ES={
  "tip":[["note","Mondragon, uno de los mayores grupos de cooperativas de trabajadores del mundo, nació en Euskal Herria en 1956."],["note","ELA y LAB son los mayores sindicatos nacidos en Euskal Herria."],["say","grebara joan","ir a la huelga"],["build",[["lehia","competencia"],["-kor","propenso a"]],"lehiakor","competitivo"],["note","-kor marca una tendencia."],["build",[["lehiakor","competitivo"],["-tasuna","-idad"]],"lehiakortasuna","competitividad"],["warn","Konpetentzia significa sobre todo competencia en el sentido de capacidad, una habilidad que alguien tiene. En el sur significa también competencia entre empresas, aunque la palabra estándar para eso es lehia."]]
 },
 "l66_data":{
- "h":"54eef939",
+ "h":"a17706b8",
  "title":"Números y datos",
  "blurb":"Medias, variables, proporciones y cuánto es un bilioi.",
  "intro":"El vocabulario de las cifras en los informes. Número, cero, número entero, un cálculo, una fórmula, proporción, datos, un índice, una variable, una media y una desviación estándar. Una palabra, bilioia, vale lo mismo que el billón español.",
  "gtitle":"Bilioia y batez beste",
- "tip":[["warn","Bilioia es un millón de millones, igual que el billón español y no como el billion inglés. Para ese, el euskera dice mila milioi, mil millones."],["note","Batez bestekoa, media, viene de la expresión batez beste, literalmente uno con otro."],["build",[["gora","arriba"],["behera","abajo"]],"gorabehera","arriba y abajo"],["build",[["gutxi","poco"],["gorabehera","arriba y abajo"]],"gutxi gorabehera","aproximadamente"],["note","Zenbakia, número, viene de zenbat, cuántos, y zenbaki osoa, un número entero, usa el osoa que ya conoces."]]
+ "tip":[["warn","Bilioia es un millón de millones, igual que el billón español y no como el billion inglés. Para ese, el euskera dice mila milioi, mil millones."],["note","Batez bestekoa (media) viene de la expresión batez beste, literalmente uno con otro."],["build",[["gora","arriba"],["behera","abajo"]],"gorabehera","arriba y abajo"],["build",[["gutxi","poco"],["gorabehera","arriba y abajo"]],"gutxi gorabehera","aproximadamente"],["note","Zenbakia (número) viene de zenbat (cuántos). Zenbaki osoa (un número entero) usa el osoa que ya conoces."]]
 },
 "l67_systems":{
- "h":"29c6d4e5",
+ "h":"0230ed6f",
  "title":"Los sistemas del cuerpo",
  "blurb":"Respiración, digestión, cirugía y las palabras de un diagnóstico.",
  "intro":"Vocabulario médico. Cirugía, tensión arterial, digestión, respiración, el sistema inmunitario, el sistema nervioso, cáncer, diabetes y actividad física. Algunos son términos internacionales y otros son compuestos vascos sencillos.",
  "gtitle":"Un dolor agudo y la casa de los enfermos",
- "tip":[["build",[["min","dolor"],["bizi","agudo"]],"minbizia","cáncer"],["note","Min bizi es un dolor agudo."],["build",[["eri","un enfermo"],["etxea","casa"]],"erietxea","hospital"],["note","Ospitalea es la palabra más frecuente. El mismo eri está en hotzeria, un resfriado."],["note","Ebakuntza, cirugía, viene de ebaki, cortar."],["build",[["arnas-","aliento"],["-keta",""]],"arnasketa","respiración"],["note","La a de arnasa cae delante de -keta."]]
+ "tip":[["build",[["min","dolor"],["bizi","agudo"]],"minbizia","cáncer"],["note","Min bizi es un dolor agudo."],["build",[["eri","un enfermo"],["etxea","casa"]],"erietxea","hospital"],["note","Ospitalea es la palabra más frecuente. El mismo eri está en hotzeria, un resfriado."],["note","Ebakuntza (cirugía) viene de ebaki (cortar)."],["build",[["arnas-","aliento"],["-keta",""]],"arnasketa","respiración"],["note","La a de arnasa cae delante de -keta."]]
 },
 "l68_gastronomy":{
- "h":"b0baaf7b",
+ "h":"766d35cf",
  "title":"Gastronomía",
  "blurb":"Txokos, menús degustación, pil-pil y de dónde vienen los ingredientes.",
  "intro":"La comida fue una de las primeras lecciones. Este es el vocabulario de la gastronomía vasca. Están el txoko, la receta, el ingrediente, el pil-pil, una degustación, una técnica culinaria, los productos locales, reservar mesa y la bodega.",
  "gtitle":"Donde se guarda el vino",
- "tip":[["build",[["ardo","vino"],["-tegi","lugar"]],"ardandegia","bodega"],["note","Aquí ardo pasa a ser ardan-, y detrás de n, -tegi se escribe -degi, igual que detrás de la l en kiroldegia."],["note","Txokoa es una sociedad gastronómica privada donde los socios cocinan y comen juntos."],["note","El pil-pil se llama así por el sonido de su suave borboteo. El bacalao salado se mueve despacio en aceite de oliva y ajo hasta que la salsa emulsiona."],["build",[["dasta-","de dastatu, degustar"],["-keta",""]],"dastaketa","una degustación"],["note","El -tu de dastatu cae delante de -keta."],["say","mahaia erreserbatu","reservar mesa"]]
+ "tip":[["build",[["ardo","vino"],["-tegi","lugar"]],"ardandegia","bodega"],["note","Aquí ardo pasa a ser ardan-. Detrás de n, -tegi se escribe -degi, igual que detrás de la l en kiroldegia."],["note","Txokoa es una sociedad gastronómica privada donde los socios cocinan y comen juntos."],["note","El pil-pil se llama así por el sonido de su suave borboteo. El bacalao salado se mueve despacio en aceite de oliva y ajo hasta que la salsa emulsiona."],["build",[["dasta-","de dastatu, degustar"],["-keta",""]],"dastaketa","una degustación"],["note","El -tu de dastatu cae delante de -keta."],["say","mahaia erreserbatu","reservar mesa"]]
 },
 "l69_eras":{
- "h":"5349abde",
+ "h":"490ad93d",
  "title":"Épocas y plazos",
  "blurb":"Siglos, décadas, duraciones y el límite de un plazo.",
  "intro":"Estas son las palabras para los períodos largos de tiempo y sus límites. Son una época, un siglo, una década, un plazo, una fecha límite, la duración, el vencimiento, un horario y una cronología.",
  "gtitle":"Epe y muga, un plazo y su límite",
- "tip":[["build",[["epe","un plazo"],["muga","un límite"]],"epemuga","una fecha límite"],["note","Es el mismo muga que en helmuga y zerumuga."],["build",[["iraun","durar"],["-pena",""]],"iraupena","duración"],["note","La n de iraun cae delante de -pen."],["warn","Iraungitzea, vencimiento, viene de otro verbo, iraungi, vencer o caducar."],["build",[["hamar","diez"],["-kada",""]],"hamarkada","década"],["build",[["ordu","hora"],["-tegi",""]],"ordutegia","horario"],["note","El mismo -tegi que en egutegia."],["pair",["garaian","en su momento"],["garaiz","a tiempo"]]]
+ "tip":[["build",[["epe","un plazo"],["muga","un límite"]],"epemuga","una fecha límite"],["note","Es el mismo muga que en helmuga y zerumuga."],["build",[["iraun","durar"],["-pena",""]],"iraupena","duración"],["note","La n de iraun cae delante de -pen."],["warn","Iraungitzea (vencimiento) viene de otro verbo, iraungi, vencer o caducar."],["build",[["hamar","diez"],["-kada",""]],"hamarkada","década"],["build",[["ordu","hora"],["-tegi",""]],"ordutegia","horario"],["note","El mismo -tegi que en egutegia."],["pair",["garaian","en su momento"],["garaiz","a tiempo"]]]
 },
 "l70_nuance":{
  "h":"0fcff49c",
@@ -11268,12 +11268,12 @@ var LESSON_ES={
  "tip":[["note","Apréndelas de dos en dos."],["forms",[["aberatsa","pobrea"],["ahula","sendoa"],["zuzena","okerra"]]],["note","Conociste zuzen como todo recto. Como adjetivo significa también correcto o justo, y zuzendu es corregir o dirigir."],["note","Okerra es tanto equivocado como torcido."],["note","Pobre es la misma palabra que en español. Txiroa significa lo mismo."],["note","Sendoa también significa sano o sólido."],["say","zehatz-mehatz","con precisión"]]
 },
 "l73_cannot":{
- "h":"e402a453",
+ "h":"abbe7105",
  "title":"Lo que no puede ser",
  "blurb":"Insoportable, imprescindible, contradictorio y la palabra para decir no poder.",
  "intro":"Estos son adjetivos abstractos, insoportable, imprescindible, antiguo, complejo, polémico, sostenible y contradictorio. Dos de ellos se forman sobre ezin, no poder.",
  "gtitle":"Ezin, la palabra para decir no poder",
- "tip":[["note","Ezin significa no poder."],["build",[["jasan","soportar"],["ezin","no poder"]],"jasanezina","insoportable"],["note","Literalmente que no se puede soportar. Su contrario es jasangarria, soportable."],["build",[["ezin","no poder"],["beste","otro"]],"ezinbestekoa","imprescindible"],["note","Literalmente no puede ser de otra manera. Con -ko, ezinbeste se convierte en adjetivo."],["build",[["eztabaida","debate"],["-garri",""]],"eztabaidagarria","polémico"],["note","Conociste -garri con el sentido de que causa algo, en nekagarria. Aquí tiene el sentido de que se puede, así que eztabaidagarria es discutible."],["note","Kontraesankorra es kontraesan, contradicción, más -korra, e iraunkorra, duradero o sostenible, tiene la misma terminación. -kor marca una tendencia, como en lehiakor."],["note","Antzinakoa, antiguo, viene de antzina, hace mucho tiempo. Antzinateko, de antzinate, la Antigüedad, es la palabra más específica y significa de la Antigüedad."]]
+ "tip":[["note","Ezin significa no poder."],["build",[["jasan","soportar"],["ezin","no poder"]],"jasanezina","insoportable"],["note","Literalmente que no se puede soportar. Su contrario es jasangarria, soportable."],["build",[["ezin","no poder"],["beste","otro"]],"ezinbestekoa","imprescindible"],["note","Literalmente no puede ser de otra manera. Con -ko, ezinbeste se convierte en adjetivo."],["build",[["eztabaida","debate"],["-garri",""]],"eztabaidagarria","polémico"],["note","Conociste -garri con el sentido de que causa algo, en nekagarria. Aquí tiene el sentido de que se puede, así que eztabaidagarria es discutible."],["note","Kontraesankorra une kontraesan (contradicción) y -korra. Iraunkorra (duradero o sostenible) tiene la misma terminación. -kor marca una tendencia, como en lehiakor."],["note","Antzinakoa (antiguo) viene de antzina (hace mucho tiempo). Antzinateko es la palabra más específica y significa de la Antigüedad. Viene de antzinate, la Antigüedad."]]
 },
 "l74_nation":{
  "h":"c3be97ad",
