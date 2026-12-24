@@ -5,7 +5,6 @@
 # with a short note so the gate stays green.
 
 # Solid-compound food names (Xuxen prefers the hyphenated form; we keep solid)
-esnegaina        # cream (Xuxen: esne-gaina)
 intxaursaltsa    # walnut cream sauce (Xuxen: intxaur-saltsa)
 
 # Informal words that dictionaries leave out
