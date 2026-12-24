@@ -9234,9 +9234,9 @@ var LESSONS=[
     emoji:"\uD83C\uDFE0",
     blurb:"The rooms you live in, and what is in them.",
     intro:"The rooms of a house and what is in them, the table, chair, sofa, bed, window, and door. Three of the rooms are built on gela, room, which you already have.",
-    grammar:{title:"Rooms are built from gela",body:"Basque puts the purpose in front of gela. Lo, sleep, plus gela is logela, the bedroom. Egon, to stay, plus gela is egongela, the living room. Bainu, bath, plus gela is bainugela. Sukaldea breaks the pattern. It is su, fire, plus alde, side, which becomes -kalde here. It is the fire side of the house. Sukaldaria, the cook, is built on it."},
+    grammar:{title:"Rooms are built from gela",body:"Basque puts the purpose in front of gela. Lo, sleep, plus gela is logela, the bedroom. Egon, to stay, plus gela is egongela, the living room. Bainu, bath, plus gela is bainugela. Sukaldea breaks the pattern. It joins su (fire) and alde (side), which becomes -kalde here. It is the fire side of the house. Sukaldaria, the cook, is built on it."},
     wordIds:["logela","sukaldea","egongela","bainugela","mahaia","aulkia","sofa","ohea","leihoa","atea"],
-    tip:[["note","Basque puts the purpose in front of gela."],["build",[["lo","sleep"],["gela","room"]],"logela","the bedroom"],["build",[["egon","to stay"],["gela","room"]],"egongela","the living room"],["build",[["bainu","bath"],["gela","room"]],"bainugela","bathroom"],["warn","Sukaldea breaks the pattern. It is su, fire, plus alde, side, which becomes -kalde here. It is the fire side of the house."],["note","Sukaldaria, the cook, is built on it."]],
+    tip:[["note","Basque puts the purpose in front of gela."],["build",[["lo","sleep"],["gela","room"]],"logela","the bedroom"],["build",[["egon","to stay"],["gela","room"]],"egongela","the living room"],["build",[["bainu","bath"],["gela","room"]],"bainugela","bathroom"],["warn","Sukaldea breaks the pattern. It joins su (fire) and alde (side), which becomes -kalde here. It is the fire side of the house."],["note","Sukaldaria, the cook, is built on it."]],
   },
   {
     id:"l21_animals",
@@ -9246,9 +9246,9 @@ var LESSONS=[
     emoji:"\uD83D\uDC15",
     blurb:"Dogs, horses, and the animals inside other Basque words.",
     intro:"The word for animal and six animals, the dog, the horse, the hen, the mouse, the fly, and the bee. Several of them sit inside other words.",
-    grammar:{title:"Animals inside other words",body:"Oiloa, hen, gives oilaskoa, the chicken on your plate. Saguzar, bat, is often explained as old mouse, from sagu. Kume is an animal's young, so txakurkumea is a puppy. Zaldiko-maldikoa, a merry-go-round, is built on zaldi, horse."},
+    grammar:{title:"Animals inside other words",body:"Oiloa, hen, gives oilaskoa, the chicken on your plate. Saguzar is a bat. It is often explained as old mouse, from sagu. Kume is an animal's young, so txakurkumea is a puppy. Zaldiko-maldikoa is a merry-go-round. It is built on zaldi, horse."},
     wordIds:["animalia","txakurra","zaldia","oiloa","sagua","eulia","erlea"],
-    tip:[["pair",["oiloa","hen"],["oilaskoa","the chicken on your plate"]],["note","Saguzar, bat, is often explained as old mouse, from sagu."],["build",[["txakur","dog"],["kume","an animal's young"]],"txakurkumea","a puppy"],["note","Zaldiko-maldikoa, a merry-go-round, is built on zaldi, horse."]],
+    tip:[["pair",["oiloa","hen"],["oilaskoa","the chicken on your plate"]],["note","Saguzar is a bat. It is often explained as old mouse, from sagu."],["build",[["txakur","dog"],["kume","an animal's young"]],"txakurkumea","a puppy"],["note","Zaldiko-maldikoa is a merry-go-round. It is built on zaldi, horse."]],
   },
   {
     id:"l26_market",
@@ -9270,9 +9270,9 @@ var LESSONS=[
     emoji:"\uD83C\uDF74",
     blurb:"What goes in the pan, and what you eat it with.",
     intro:"What goes in the pan and on the table. Salt, oil, pepper, sugar, and rice. Tea, vegetables, and chocolate. Then the plate, spoon, fork, and knife.",
-    grammar:{title:"A little pitchfork",body:"Sardexka, fork, is sarde, a pitchfork, plus -xka, which makes a thing small, so it is a little pitchfork. Many people say tenedorea, like Spanish tenedor. The same -xka appears later, where it softens colors. Gatza, salt, is behind gazia, salty. Gazta, cheese, may be related to it, though that is uncertain. Piperra is the pepper you cook, red or green. The spice is piperbeltza. Labana is knife, and aiztoa is another word for it."},
+    grammar:{title:"A little pitchfork",body:"Sardexka, fork, is sarde, a pitchfork, plus -xka, which makes a thing small, so it is a little pitchfork. Many people say tenedorea, like Spanish tenedor. The same -xka appears later, where it softens colors. Gatza, salt, is behind gazia, salty. Gazta is cheese. It may be related to it, though that is uncertain. Piperra is the pepper you cook, red or green. The spice is piperbeltza. Labana is knife, and aiztoa is another word for it."},
     wordIds:["gatz","olioa","piperra","azukrea","arroza","tea","barazkia","txokolatea","platera","koilara","sardexka","labana"],
-    tip:[["build",[["sarde","a pitchfork"],["-xka","makes a thing small"]],"sardexka","fork"],["note","Literally a little pitchfork. Many people say tenedorea, like Spanish tenedor."],["note","The same -xka appears later, where it softens colors."],["pair",["gatza","salt"],["gazia","salty"]],["note","Gazta, cheese, may be related to gatza, though that is uncertain."],["note","Piperra is the pepper you cook, red or green. The spice is piperbeltza."],["pair",["labana","knife"],["aiztoa","another word for knife"]]],
+    tip:[["build",[["sarde","a pitchfork"],["-xka","makes a thing small"]],"sardexka","fork"],["note","Literally a little pitchfork. Many people say tenedorea, like Spanish tenedor."],["note","The same -xka appears later, where it softens colors."],["pair",["gatza","salt"],["gazia","salty"]],["note","Gazta is cheese. It may be related to gatza, though that is uncertain."],["note","Piperra is the pepper you cook, red or green. The spice is piperbeltza."],["pair",["labana","knife"],["aiztoa","another word for knife"]]],
   },
   {
     id:"l28_family2",
@@ -9282,9 +9282,9 @@ var LESSONS=[
     emoji:"\uD83D\uDC68\u200D\uD83D\uDC69\u200D\uD83D\uDC67",
     blurb:"Aunts, uncles, parents, and the four words for siblings.",
     intro:"You already have anaia and ahizpa. Here are the other two sibling words, with uncle, aunt, parents, man, woman, boy, girl, kid, and person.",
-    grammar:{title:"Whose sister she is",body:"Basque picks the word for a sibling by whose sibling it is. A man's brother is anaia and his sister is arreba. A woman's sister is ahizpa and her brother is neba. So Xabierren arreba is Xabier's sister, whoever is talking. Neba is mainly Bizkaian, and many speakers say anaia instead. Umea is a kid or child, and haurra is another word for a child. Gizon, man, is the root of gizaki, a human being."},
+    grammar:{title:"Whose sister she is",body:"Basque picks the word for a sibling by whose sibling it is. A man's brother is anaia and his sister is arreba. A woman's sister is ahizpa and her brother is neba. So Xabierren arreba is Xabier's sister, whoever is talking. Neba is mainly Bizkaian, and many speakers say anaia instead. Umea is a kid or child, and haurra is another word for a child. Gizon (man) is the root of gizaki (a human being)."},
     wordIds:["arreba","neba","osaba","izeba","gurasoak","gizona","emakumea","mutila","neska","umea","pertsona"],
-    tip:[["note","Basque picks the word for a sibling by whose sibling it is."],["forms",[["A man's","anaia","brother"],["A man's","arreba","sister"],["A woman's","ahizpa","sister"],["A woman's","neba","brother"]]],["say","Xabierren arreba","Xabier's sister","Whoever is talking."],["note","Neba is mainly Bizkaian, and many speakers say anaia instead."],["pair",["umea","a kid or child"],["haurra","a child or baby"]],["note","Gizon, man, is the root of gizaki, a human being."]],
+    tip:[["note","Basque picks the word for a sibling by whose sibling it is."],["forms",[["A man's","anaia","brother"],["A man's","arreba","sister"],["A woman's","ahizpa","sister"],["A woman's","neba","brother"]]],["say","Xabierren arreba","Xabier's sister","Whoever is talking."],["note","Neba is mainly Bizkaian, and many speakers say anaia instead."],["pair",["umea","a kid or child"],["haurra","a child or baby"]],["note","Gizon (man) is the root of gizaki (a human being)."]],
   },
   {
     id:"l29_body2",
@@ -9331,9 +9331,9 @@ var LESSONS=[
     emoji:"🗣️",
     blurb:"Twelve verbs that carry most of a conversation.",
     intro:"Twelve verbs. To go, come, speak, understand, help, think, give, take, say, know, need, and see. Several are already inside phrases you use, such as ez dut ulertzen and ez dakit.",
-    grammar:{title:"The form you learn is the participle",body:"A verb is listed in one form. Ulertu is to understand, and also understood. For what you do now the ending changes and a helper verb you know follows, so ulertzen dut is I understand. That is the ulertzen in ez dut ulertzen. Two examples here look ahead with -ko. Lagunduko dizut is I will help you, and ikusiko dugu is we will see. Esan is to say a particular thing, and mintzatu is to speak in general. Hitz egin is the everyday word for to speak, and mintzatu means the same. Jakin, to know, is behind badakit and ez dakit. Joan, to go, is the verb behind noa and zoaz, and etorri, to come, is the etorri in ongi etorri."},
+    grammar:{title:"The form you learn is the participle",body:"A verb is listed in one form. Ulertu is to understand, and also understood. For what you do now the ending changes and a helper verb you know follows, so ulertzen dut is I understand. That is the ulertzen in ez dut ulertzen. Two examples here look ahead with -ko. Lagunduko dizut is I will help you, and ikusiko dugu is we will see. Esan is to say a particular thing, and mintzatu is to speak in general. Hitz egin is the everyday word for to speak, and mintzatu means the same. Jakin, to know, is behind badakit and ez dakit. Joan (to go) is the verb behind noa and zoaz. Etorri (to come) is the etorri in ongi etorri."},
     wordIds:["joan","etorri","mintzatu","ulertu","lagundu","pentsatu","eman","hartu","esan","jakin","behar","ikusi"],
-    tip:[["note","A verb is listed in one form. Ulertu is to understand, and also understood."],["say","Ulertzen dut.","I understand.","For what you do now the ending changes and a helper verb you know follows. That is the ulertzen in ez dut ulertzen."],["note","Two examples here look ahead with -ko."],["pair",["lagunduko dizut","I will help you"],["ikusiko dugu","we will see"]],["pair",["esan","to say a particular thing"],["mintzatu","to speak in general"]],["note","Hitz egin is the everyday word for to speak, and mintzatu means the same."],["note","Jakin, to know, is behind badakit and ez dakit."],["note","Joan, to go, is the verb behind noa and zoaz, and etorri, to come, is the etorri in ongi etorri."]],
+    tip:[["note","A verb is listed in one form. Ulertu is to understand, and also understood."],["say","Ulertzen dut.","I understand.","For what you do now the ending changes and a helper verb you know follows. That is the ulertzen in ez dut ulertzen."],["note","Two examples here look ahead with -ko."],["pair",["lagunduko dizut","I will help you"],["ikusiko dugu","we will see"]],["pair",["esan","to say a particular thing"],["mintzatu","to speak in general"]],["note","Hitz egin is the everyday word for to speak, and mintzatu means the same."],["note","Jakin, to know, is behind badakit and ez dakit."],["note","Joan (to go) is the verb behind noa and zoaz. Etorri (to come) is the etorri in ongi etorri."]],
   },
   {
     id:"l62_smallwords",
@@ -9370,9 +9370,9 @@ var LESSONS=[
     emoji:"\u26EA",
     blurb:"The square, the church, the fronton, the bridge.",
     intro:"The places a town is made of, the square, the church, the fronton, the bridge, the park, the shops, and the bank. The plaza is where festivals, markets, and dances happen, and villages often grew around the church.",
-    grammar:{title:"What stands where, and what people call it",body:"The frontoia usually stands on or beside the plaza. In many villages its wall was the side of the church. Zubi, bridge, is inside surnames such as Zubizarreta, place of the old bridges. Farmazia and botika both mean pharmacy, and botika is also the medicine itself. Bankua can mean a bench as well as a bank."},
+    grammar:{title:"What stands where, and what people call it",body:"The frontoia usually stands on or beside the plaza. In many villages its wall was the side of the church. Zubi (bridge) is inside surnames such as Zubizarreta, place of the old bridges. Farmazia and botika both mean pharmacy, and botika is also the medicine itself. Bankua can mean a bench as well as a bank."},
     wordIds:["plaza","denda","eliza","parkea","frontoia","zubia","eraikina","supermerkatua","farmazia","bankua","museoa"],
-    tip:[["note","The frontoia usually stands on or beside the plaza. In many villages its wall was the side of the church."],["note","Zubi, bridge, is inside surnames such as Zubizarreta, place of the old bridges."],["pair",["farmazia","pharmacy"],["botika","pharmacy, and also the medicine"]],["note","Bankua can mean a bench as well as a bank."]],
+    tip:[["note","The frontoia usually stands on or beside the plaza. In many villages its wall was the side of the church."],["note","Zubi (bridge) is inside surnames such as Zubizarreta, place of the old bridges."],["pair",["farmazia","pharmacy"],["botika","pharmacy, and also the medicine"]],["note","Bankua can mean a bench as well as a bank."]],
   },
   {
     id:"l23_numbers2",
@@ -9383,9 +9383,9 @@ var LESSONS=[
     emoji:"\uD83D\uDD22",
     blurb:"The teens and the tens up to eighty.",
     intro:"The numbers from thirteen to eighty. The teens are hamar plus a digit. Fifteen and twenty come back from the clock, and the tens are built on hogei, twenty.",
-    grammar:{title:"Ten plus a digit, then twenties",body:"A teen is hamar plus a digit, so hamahiru is thirteen, and hamasei is sixteen. Three do not follow it, hamaika, eleven, hemezortzi, eighteen, and hemeretzi, nineteen. Above twenty, Basque counts in twenties. Berrogei, 40, is two of them, hirurogei, 60, is three, and laurogei, 80, is four. For the tens in between it adds ten, so hogeita hamar, 30, is twenty and ten. French kept a trace in quatre-vingts, four twenties, for 80."},
+    grammar:{title:"Ten plus a digit, then twenties",body:"A teen is hamar plus a digit, so hamahiru is thirteen, and hamasei is sixteen. Three do not follow it. They are hamaika (eleven), hemezortzi (eighteen), and hemeretzi (nineteen). Above twenty, Basque counts in twenties. Berrogei, 40, is two of them, hirurogei, 60, is three, and laurogei, 80, is four. For the tens in between it adds ten, so hogeita hamar, 30, is twenty and ten. French kept a trace in quatre-vingts, four twenties, for 80."},
     wordIds:["hamahiru","hamalau","hamabost","hamasei","hamazazpi","hamazortzi","hemeretzi","hogei","hogeitahamar","berrogei","hirurogei","laurogei"],
-    tip:[["note","A teen is hamar plus a digit."],["pair",["hamahiru","thirteen"],["hamasei","sixteen"]],["warn","Three do not follow it, hamaika, eleven, hemezortzi, eighteen, and hemeretzi, nineteen."],["note","Above twenty, Basque counts in twenties."],["forms",[["40","berrogei","two twenties"],["60","hirurogei","three"],["80","laurogei","four"]]],["say","hogeita hamar","30, twenty and ten","For the tens in between it adds ten."],["note","French kept a trace in quatre-vingts, four twenties, for 80."]],
+    tip:[["note","A teen is hamar plus a digit."],["pair",["hamahiru","thirteen"],["hamasei","sixteen"]],["warn","Three do not follow it. They are hamaika (eleven), hemezortzi (eighteen), and hemeretzi (nineteen)."],["note","Above twenty, Basque counts in twenties."],["forms",[["40","berrogei","two twenties"],["60","hirurogei","three"],["80","laurogei","four"]]],["say","hogeita hamar","30, twenty and ten","For the tens in between it adds ten."],["note","French kept a trace in quatre-vingts, four twenties, for 80."]],
   },
   {
     id:"l51_twenties2",
@@ -9396,9 +9396,9 @@ var LESSONS=[
     emoji:"\u2797",
     blurb:"Fifty, seventy, ninety, and the four operations.",
     intro:"Counting Past Twenty gave you the rule and the round numbers. These are the numbers in between that the rule produces, half and twice, and the words for arithmetic.",
-    grammar:{title:"The twenties, completed",body:"Fifty is forty and ten, berrogeita hamar. Seventy is sixty and ten, hirurogeita hamar. Ninety is eighty and ten, laurogeita hamar. The operations add -keta to a short word. Ken, minus, gives kenketa, bider, times, gives biderketa, and zati, divided by, gives zatiketa. Addition is named another way. Batu, to join, gives batuketa, and the word in a sum is gehi, plus, as in bi gehi hiru. The short words do the sums, and berdin is equals. Bost ken hiru berdin bi is five minus three equals two. Bi bider hiru berdin sei is two times three equals six."},
+    grammar:{title:"The twenties, completed",body:"Fifty is forty and ten, berrogeita hamar. Seventy is sixty and ten, hirurogeita hamar. Ninety is eighty and ten, laurogeita hamar. The operations add -keta to a short word. Ken, minus, gives kenketa, bider, times, gives biderketa, and zati, divided by, gives zatiketa. Addition is named another way. Batu (to join) gives batuketa. The word in a sum is gehi, plus, as in bi gehi hiru. The short words do the sums, and berdin is equals. Bost ken hiru berdin bi is five minus three equals two. Bi bider hiru berdin sei is two times three equals six."},
     wordIds:["berrogeita_hamar","hirurogeita_hamar","laurogeita_hamar","erdia","birritan","batuketak","ken","biderketa","zatiketa"],
-    tip:[["forms",[["50","berrogeita hamar","forty and ten"],["70","hirurogeita hamar","sixty and ten"],["90","laurogeita hamar","eighty and ten"]]],["note","The operations add -keta to a short word."],["forms",[["minus","ken","gives kenketa"],["times","bider","gives biderketa"],["divided by","zati","gives zatiketa"]]],["note","Addition is named another way. Batu, to join, gives batuketa, and the word in a sum is gehi, plus, as in bi gehi hiru."],["note","The short words do the sums, and berdin is equals."],["say","Bost ken hiru berdin bi.","Five minus three equals two."],["say","Bi bider hiru berdin sei.","Two times three equals six."]],
+    tip:[["forms",[["50","berrogeita hamar","forty and ten"],["70","hirurogeita hamar","sixty and ten"],["90","laurogeita hamar","eighty and ten"]]],["note","The operations add -keta to a short word."],["forms",[["minus","ken","gives kenketa"],["times","bider","gives biderketa"],["divided by","zati","gives zatiketa"]]],["note","Addition is named another way. Batu (to join) gives batuketa. The word in a sum is gehi, plus, as in bi gehi hiru."],["note","The short words do the sums, and berdin is equals."],["say","Bost ken hiru berdin bi.","Five minus three equals two."],["say","Bi bider hiru berdin sei.","Two times three equals six."]],
   },
   {
     id:"l24_seasons",
@@ -9448,9 +9448,9 @@ var LESSONS=[
     emoji:"🍽️",
     blurb:"Cod, steak, hake, anchovy, and what comes with them.",
     intro:"Eleven words from a menu. There are cod, hake, albacore tuna, anchovy, steak, fillet, omelette, olive, sauce, txakoli wine, and the verb to prepare.",
-    grammar:{title:"How a dish is named",body:"A dish is the main thing, then what it comes in, ending in -an for in. Legatza saltsa berdean is hake in green sauce, and antxoa olioan is anchovy in oil. Txuleta is the thick rib steak grilled over charcoal. Xerra is a fillet or a slice of meat. Hegaluzea, albacore tuna, is hegal, fin, plus luze, long, the long-finned tuna. Six of these words end in an -a of their own, txuleta, tortilla, oliba, saltsa, antxoa, and xerra. That -a is not the article, so it stays, as in tortilla bat and saltsa berdea."},
+    grammar:{title:"How a dish is named",body:"A dish is the main thing, then what it comes in, ending in -an for in. Legatza saltsa berdean is hake in green sauce, and antxoa olioan is anchovy in oil. Txuleta is the thick rib steak grilled over charcoal. Xerra is a fillet or a slice of meat. Hegaluzea, albacore tuna, is hegal, fin, plus luze, long, the long-finned tuna. Six of these words end in an -a of their own. They are txuleta, tortilla, oliba, saltsa, antxoa, and xerra. That -a is not the article, so it stays, as in tortilla bat and saltsa berdea."},
     wordIds:["bacalaoa","txuleta","merluzea","hegaluzea","antxoa","xerra","tortilla","oliba","saltsa","txakolina","prestatu"],
-    tip:[["note","A dish is the main thing, then what it comes in, ending in -an for in."],["say","legatza saltsa berdean","hake in green sauce"],["say","antxoa olioan","anchovy in oil"],["pair",["txuleta","the thick rib steak grilled over charcoal"],["xerra","a fillet or a slice of meat"]],["build",[["hegal","fin"],["luze","long"]],"hegaluzea","albacore tuna"],["note","The long-finned tuna."],["note","Six of these words end in an -a of their own, txuleta, tortilla, oliba, saltsa, antxoa, and xerra. That -a is not the article, so it stays, as in tortilla bat and saltsa berdea."]],
+    tip:[["note","A dish is the main thing, then what it comes in, ending in -an for in."],["say","legatza saltsa berdean","hake in green sauce"],["say","antxoa olioan","anchovy in oil"],["pair",["txuleta","the thick rib steak grilled over charcoal"],["xerra","a fillet or a slice of meat"]],["build",[["hegal","fin"],["luze","long"]],"hegaluzea","albacore tuna"],["note","The long-finned tuna."],["note","Six of these words end in an -a of their own. They are txuleta, tortilla, oliba, saltsa, antxoa, and xerra. That -a is not the article, so it stays, as in tortilla bat and saltsa berdea."]],
   },
   {
     id:"l40_sweet",
@@ -9474,9 +9474,9 @@ var LESSONS=[
     emoji:"🫘",
     blurb:"The everyday food behind the famous dishes.",
     intro:"Ordinary cooking. Beans, mushrooms, pork, pasta, parsley, a glass, a cup, and the butter, flour, honey, and cinnamon of home baking.",
-    grammar:{title:"Plurals, meat, and vessels",body:"Babarrunak, beans, and onddoak, mushrooms, are usually said in the plural, with -ak. Txerrikia, pork, is txerri, pig, plus the -ki you met in izozkia. Edalontzia, a glass, is edari, a drink, plus ontzi, vessel, and edari takes the form edal- in this word. Itsasontzia, a ship, is a sea vessel. Use edalontzia for water and cold drinks, and katilua for coffee with milk or hot chocolate. Pasta and kanela end in an -a of their own. Perrexila, parsley, is what turns saltsa berdea, green sauce, green."},
+    grammar:{title:"Plurals, meat, and vessels",body:"Babarrunak (beans) and onddoak (mushrooms) are usually said in the plural, with -ak. Txerrikia, pork, is txerri, pig, plus the -ki you met in izozkia. Edalontzia, a glass, is edari, a drink, plus ontzi, vessel, and edari takes the form edal- in this word. Itsasontzia, a ship, is a sea vessel. Use edalontzia for water and cold drinks, and katilua for coffee with milk or hot chocolate. Pasta and kanela end in an -a of their own. Perrexila (parsley) is what turns saltsa berdea (green sauce) green."},
     wordIds:["babarrunak","onddo","txerria","txerrikia","pasta","perrexila","edalontzia","katilua","gurina","irina","eztia","kanela"],
-    tip:[["note","Babarrunak, beans, and onddoak, mushrooms, are usually said in the plural, with -ak."],["build",[["txerri","pig"],["-ki",""]],"txerrikia","pork"],["note","The same -ki you met in izozkia."],["build",[["edari","a drink"],["ontzi","vessel"]],"edalontzia","a glass"],["note","In this word edari takes the form edal-."],["note","Itsasontzia, a ship, is a sea vessel."],["pair",["edalontzia","for water and cold drinks"],["katilua","for coffee with milk or hot chocolate"]],["note","Pasta and kanela end in an -a of their own."],["note","Perrexila, parsley, is what turns saltsa berdea, green sauce, green."]],
+    tip:[["note","Babarrunak (beans) and onddoak (mushrooms) are usually said in the plural, with -ak."],["build",[["txerri","pig"],["-ki",""]],"txerrikia","pork"],["note","The same -ki you met in izozkia."],["build",[["edari","a drink"],["ontzi","vessel"]],"edalontzia","a glass"],["note","In this word edari takes the form edal-."],["note","Itsasontzia, a ship, is a sea vessel."],["pair",["edalontzia","for water and cold drinks"],["katilua","for coffee with milk or hot chocolate"]],["note","Pasta and kanela end in an -a of their own."],["note","Perrexila (parsley) is what turns saltsa berdea (green sauce) green."]],
   },
   {
     id:"l42_road",
@@ -9487,9 +9487,9 @@ var LESSONS=[
     emoji:"🚗",
     blurb:"Roads, stations, cars, and public transportation.",
     intro:"Road, map, and station. Car, truck, and highway. Public transportation, a journey, the traveler, and the word for an entrance or a ticket.",
-    grammar:{title:"Bide, the road inside the words",body:"Bidea is the road, and it runs through this lesson. Autobidea, highway, is auto plus bide, though many people say autopista. In writing, Euskaltzaindia, the Basque Language Academy, recommends autoa for car, the auto in autobidea. Kotxea is the everyday word. Bidaia, a separate word, is a journey, and bidaiaria, a traveler, adds the -ari of sukaldaria. Geltokia, station, comes from gelditu, to stop. It is the stopping place. Sarrera is an entrance and also a ticket, and its opposite is irteera, exit."},
+    grammar:{title:"Bide, the road inside the words",body:"Bidea is the road, and it runs through this lesson. Autobidea, highway, is auto plus bide, though many people say autopista. Euskaltzaindia, the Basque Language Academy, recommends writing autoa for car. It is the auto in autobidea. Kotxea is the everyday word. Bidaia, a separate word, is a journey, and bidaiaria, a traveler, adds the -ari of sukaldaria. Geltokia (station) comes from gelditu (to stop). It is the stopping place. Sarrera is an entrance and also a ticket, and its opposite is irteera, exit."},
     wordIds:["bidea","mapa","geltokia","kotxea","kamioia","autopista","garraio_publikoa","bidaia","bidaiari","sarrera"],
-    tip:[["note","Bidea is the road, and it runs through this lesson."],["build",[["auto","car"],["bide","road"]],"autobidea","highway"],["note","Many people say autopista."],["note","In writing, Euskaltzaindia, the Basque Language Academy, recommends autoa for car, the auto in autobidea. Kotxea is the everyday word."],["pair",["bidaia","a journey"],["bidaiaria","a traveler"]],["note","Bidaia is a separate word, not built on bide."],["note","Bidaiaria adds the -ari of sukaldaria."],["note","Geltokia, station, comes from gelditu, to stop. It is the stopping place."],["pair",["sarrera","an entrance, and also a ticket"],["irteera","exit"]]],
+    tip:[["note","Bidea is the road, and it runs through this lesson."],["build",[["auto","car"],["bide","road"]],"autobidea","highway"],["note","Many people say autopista."],["note","Euskaltzaindia, the Basque Language Academy, recommends writing autoa for car. It is the auto in autobidea. Kotxea is the everyday word."],["pair",["bidaia","a journey"],["bidaiaria","a traveler"]],["note","Bidaia is a separate word, not built on bide."],["note","Bidaiaria adds the -ari of sukaldaria."],["note","Geltokia (station) comes from gelditu (to stop). It is the stopping place."],["pair",["sarrera","an entrance, and also a ticket"],["irteera","exit"]]],
   },
   {
     id:"l43_papers",
@@ -9513,9 +9513,9 @@ var LESSONS=[
     emoji:"🦴",
     blurb:"The parts of the body you did not learn first.",
     intro:"You already know the head, hand, and eye. These are the rest, the joints, the skin, the blood, and the bone underneath.",
-    grammar:{title:"Words inside the body words",body:"Eskumuturra, wrist, is esku, hand, plus mutur, tip, literally the tip of the hand. The hurts pattern has a plural, so ukondoko mina dut is my elbow hurts, and belaunetako mina dut is my knees hurt. Belaun, knee, is also inside belaunaldi, generation. Odolkia, blood sausage, is odol, blood, plus the -ki of txerrikia. Azala is skin, and also a peel or the cover of a book."},
+    grammar:{title:"Words inside the body words",body:"Eskumuturra, wrist, is esku, hand, plus mutur, tip, literally the tip of the hand. The hurts pattern has a plural, so ukondoko mina dut is my elbow hurts, and belaunetako mina dut is my knees hurt. Belaun (knee) is also inside belaunaldi (generation). Odolkia, blood sausage, is odol, blood, plus the -ki of txerrikia. Azala is skin, and also a peel or the cover of a book."},
     wordIds:["sorbalda","belaunak","hatzak","ukondoa","eskumuturra","bularraldea","azala","odola","hezurra","arnasa"],
-    tip:[["build",[["esku","hand"],["mutur","tip"]],"eskumuturra","wrist"],["note","Literally the tip of the hand."],["note","The hurts pattern has a plural."],["pair",["ukondoko mina dut","my elbow hurts"],["belaunetako mina dut","my knees hurt"]],["note","Belaun, knee, is also inside belaunaldi, generation."],["build",[["odol","blood"],["-ki",""]],"odolkia","blood sausage"],["note","The same -ki as in txerrikia."],["note","Azala is skin, and also a peel or the cover of a book."]],
+    tip:[["build",[["esku","hand"],["mutur","tip"]],"eskumuturra","wrist"],["note","Literally the tip of the hand."],["note","The hurts pattern has a plural."],["pair",["ukondoko mina dut","my elbow hurts"],["belaunetako mina dut","my knees hurt"]],["note","Belaun (knee) is also inside belaunaldi (generation)."],["build",[["odol","blood"],["-ki",""]],"odolkia","blood sausage"],["note","The same -ki as in txerrikia."],["note","Azala is skin, and also a peel or the cover of a book."]],
   },
   {
     id:"l45_ill",
@@ -9526,9 +9526,9 @@ var LESSONS=[
     emoji:"🩺",
     blurb:"Doctors, hospitals, coughs, and headaches.",
     intro:"Health, the doctor, the hospital, and the health center. Pain, a headache, a cough, and a cold. And two words for being ill.",
-    grammar:{title:"What the doctor asks, and what you answer",body:"Non duzu mina? asks where it hurts, and you answer with the pattern you know, as in buruko mina, a headache, or sabeleko mina, stomach pain. Sendagilea, doctor, comes from sendatu, to heal. It is the one who heals. Hotzeria, a cold, is hotz, cold, plus eri, sick. Gaixorik nago is I am sick, but gaixoa! on its own means poor thing. Osasuna, health, is also the toast."},
+    grammar:{title:"What the doctor asks, and what you answer",body:"Non duzu mina? asks where it hurts, and you answer with the pattern you know, as in buruko mina, a headache, or sabeleko mina, stomach pain. Sendagilea (doctor) comes from sendatu (to heal). It is the one who heals. Hotzeria, a cold, is hotz, cold, plus eri, sick. Gaixorik nago is I am sick, but gaixoa! on its own means poor thing. Osasuna, health, is also the toast."},
     wordIds:["osasuna","sendagilea","ospitalea","osasun_zentroa","mina_a2","gaixotasuna","eztula","buruko_mina","hotzeria","gaixoa"],
-    tip:[["say","Non duzu mina?","Where does it hurt?","You answer with the pattern you know."],["pair",["buruko mina","a headache"],["sabeleko mina","stomach pain"]],["note","Sendagilea, doctor, comes from sendatu, to heal. It is the one who heals."],["build",[["hotz","cold"],["eri","sick"]],"hotzeria","a cold"],["pair",["Gaixorik nago.","I am sick."],["Gaixoa!","Poor thing!"]],["note","Osasuna, health, is also the toast."]],
+    tip:[["say","Non duzu mina?","Where does it hurt?","You answer with the pattern you know."],["pair",["buruko mina","a headache"],["sabeleko mina","stomach pain"]],["note","Sendagilea (doctor) comes from sendatu (to heal). It is the one who heals."],["build",[["hotz","cold"],["eri","sick"]],"hotzeria","a cold"],["pair",["Gaixorik nago.","I am sick."],["Gaixoa!","Poor thing!"]],["note","Osasuna, health, is also the toast."]],
   },
   {
     id:"l46_trees",
@@ -9539,9 +9539,9 @@ var LESSONS=[
     emoji:"🌳",
     blurb:"Beech, oak, meadow, lake, and the sand on the shore.",
     intro:"Two trees stand out here, the beech and the oak, the tree of Gernika. With them come the leaf, the meadow, the lake, the mountain range, and the beach with its sand and stone.",
-    grammar:{title:"Long words come apart",body:"Mendilerroa, mountain range, is mendi plus lerro, line, literally a line of mountains. Hondartza, beach, is hondar, sand, plus -tza, an ending of abundance, literally a place of plentiful sand. Harea is the other word for sand, from Latin arena. Larrea, meadow, is the larre in akelarre, a witches' gathering. Harritu, to be amazed, literally means turned to stone."},
+    grammar:{title:"Long words come apart",body:"Mendilerroa, mountain range, is mendi plus lerro, line, literally a line of mountains. Hondartza, beach, is hondar, sand, plus -tza, an ending of abundance, literally a place of plentiful sand. Harea is the other word for sand, from Latin arena. Larrea (meadow) is the larre in akelarre, a witches' gathering. Harritu, to be amazed, literally means turned to stone."},
     wordIds:["pagoa","haritza","hostoa","larrea","aintzira","mendilerroa","hondartza","harea","harria"],
-    tip:[["build",[["mendi","mountain"],["lerro","line"]],"mendilerroa","mountain range"],["note","Literally a line of mountains."],["build",[["hondar","sand"],["-tza","an ending of abundance"]],"hondartza","beach"],["note","Literally a place of plentiful sand. Harea is the other word for sand, from Latin arena."],["note","Larrea, meadow, is the larre in akelarre, a witches' gathering."],["note","Harritu, to be amazed, literally means turned to stone."]],
+    tip:[["build",[["mendi","mountain"],["lerro","line"]],"mendilerroa","mountain range"],["note","Literally a line of mountains."],["build",[["hondar","sand"],["-tza","an ending of abundance"]],"hondartza","beach"],["note","Literally a place of plentiful sand. Harea is the other word for sand, from Latin arena."],["note","Larrea (meadow) is the larre in akelarre, a witches' gathering."],["note","Harritu, to be amazed, literally means turned to stone."]],
   },
   {
     id:"l47_weather",
@@ -9552,9 +9552,9 @@ var LESSONS=[
     emoji:"⛈️",
     blurb:"Storms, lightning, the moon, and what lives in the woods.",
     intro:"Storm, lightning, and temperature, a sound, the moon, and a star. Then five animals of the hills and woods, the bear, bat, frog, snake, and wild boar.",
-    grammar:{title:"Parts you already know",body:"Several words here are built from ones you have. Saguzarra is a bat. It is often explained as old mouse, from sagu and a shortened zahar. Basurdea, wild boar, is basa, wild, plus urde, pig. The a of basa drops when the parts join. Sugegorria, viper, is literally red snake. Ilargia, moon, may be hil, month, plus argi, light, though that is debated. Keep hotsa, sound, apart from hotza, cold. Hotsa has ts, and hotza has tz."},
+    grammar:{title:"Parts you already know",body:"Several words here are built from ones you have. Saguzarra is a bat. It is often explained as old mouse, from sagu and a shortened zahar. Basurdea, wild boar, is basa, wild, plus urde, pig. The a of basa drops when the parts join. Sugegorria, viper, is literally red snake. Ilargia (moon) may come from hil (month) and argi (light), though that is debated. Do not confuse hotsa (sound) with hotza (cold). Hotsa has ts, and hotza has tz."},
     wordIds:["tenperatura","tximista","ekaitza","hotsa","ilargia","izarra","hartza","saguzarra","igela","sugea","txerri_basatia"],
-    tip:[["note","Several words here are built from ones you have."],["note","Saguzarra is a bat. It is often explained as old mouse, from sagu and a shortened zahar."],["build",[["basa","wild"],["urde","pig"]],"basurdea","wild boar"],["note","The a of basa drops when the parts join."],["note","Sugegorria, viper, is literally red snake."],["note","Ilargia, moon, may be hil, month, plus argi, light, though that is debated."],["warn","Keep hotsa, sound, apart from hotza, cold. Hotsa has ts, and hotza has tz."]],
+    tip:[["note","Several words here are built from ones you have."],["note","Saguzarra is a bat. It is often explained as old mouse, from sagu and a shortened zahar."],["build",[["basa","wild"],["urde","pig"]],"basurdea","wild boar"],["note","The a of basa drops when the parts join."],["note","Sugegorria, viper, is literally red snake."],["note","Ilargia (moon) may come from hil (month) and argi (light), though that is debated."],["warn","Do not confuse hotsa (sound) with hotza (cold). Hotsa has ts, and hotza has tz."]],
   },
   {
     id:"l48_house",
@@ -9565,9 +9565,9 @@ var LESSONS=[
     emoji:"🛏️",
     blurb:"Wardrobe, shelf, mirror, curtain, blanket.",
     intro:"You know the rooms. These are the things inside them, the wardrobe, ceiling, floor, shelf, lamp, mirror, curtain, rug, pillow, and blanket.",
-    grammar:{title:"No gender, and four words that keep their -a",body:"Basque nouns have no grammatical gender. Four words here already end in -a and never add another, lanpara, gortina, alfonbra, and manta. Gortina is the everyday word, and Euskaltzaindia, the Basque Language Academy, prefers errezela. Burkoa, pillow, comes from buru, head. It is the head thing, like lepokoa. Mind one vowel. Zorua is the floor, and zoroa is the crazy one."},
+    grammar:{title:"No gender, and four words that keep their -a",body:"Basque nouns have no grammatical gender. Four words here already end in -a and never add another. They are lanpara, gortina, alfonbra, and manta. Gortina is the everyday word, and Euskaltzaindia, the Basque Language Academy, prefers errezela. Burkoa, pillow, comes from buru, head. It is the head thing, like lepokoa. Mind one vowel. Zorua is the floor, and zoroa is the crazy one."},
     wordIds:["armairua","sabaia","zorua","apala","lanpara","ispilua","gortina","alfonbra","burkoa","manta"],
-    tip:[["note","Basque nouns have no grammatical gender."],["note","Four words here already end in -a and never add another, lanpara, gortina, alfonbra, and manta."],["note","Gortina is the everyday word. Euskaltzaindia, the Basque Language Academy, prefers errezela."],["note","Burkoa, pillow, comes from buru, head. It is the head thing, like lepokoa."],["warn","Mind one vowel. Zorua is the floor, and zoroa is the crazy one."]],
+    tip:[["note","Basque nouns have no grammatical gender."],["note","Four words here already end in -a and never add another. They are lanpara, gortina, alfonbra, and manta."],["note","Gortina is the everyday word. Euskaltzaindia, the Basque Language Academy, prefers errezela."],["note","Burkoa, pillow, comes from buru, head. It is the head thing, like lepokoa."],["warn","Mind one vowel. Zorua is the floor, and zoroa is the crazy one."]],
   },
   {
     id:"l49_family",
@@ -10612,20 +10612,20 @@ var LESSON_ES={
  "tip":[["note","Okindegia, harategia y gasolindegia llevan -tegi. Es el lugar de algo, como en liburutegia. Detrás de n se escribe -degi."],["build",[["okin","panadero"],["-tegi",""]],"okindegia","panadería"],["build",[["haragi","carne"],["-tegi",""]],"harategia","carnicería"],["note","Harategia se forma sobre harat-, una forma que suele tomar haragi en los compuestos."],["note","En euskera una taberna es un bar, y en Euskal Herria es también donde se comen pintxos."]]
 },
 "l20_home":{
- "h":"7cf88ce6",
+ "h":"15644dac",
  "title":"En casa",
  "blurb":"Las habitaciones de la casa y lo que hay en ellas.",
  "intro":"Las habitaciones de una casa y lo que hay en ellas, la mesa, la silla, el sofá, la cama, la ventana y la puerta. Tres de las habitaciones se forman con gela, habitación, que ya conoces.",
  "gtitle":"Las habitaciones se forman con gela",
- "tip":[["note","El euskera pone delante de gela el uso de la habitación."],["build",[["lo","sueño"],["gela","habitación"]],"logela","el dormitorio"],["build",[["egon","estar"],["gela","habitación"]],"egongela","la sala de estar"],["build",[["bainu","baño"],["gela","habitación"]],"bainugela","cuarto de baño"],["warn","Sukaldea rompe el patrón. Se forma con la palabra su, fuego, más alde, lado, que aquí pasa a -kalde. Es el lado del fuego de la casa."],["note","Sukaldaria, el cocinero, se forma sobre ella."]]
+ "tip":[["note","El euskera pone delante de gela el uso de la habitación."],["build",[["lo","sueño"],["gela","habitación"]],"logela","el dormitorio"],["build",[["egon","estar"],["gela","habitación"]],"egongela","la sala de estar"],["build",[["bainu","baño"],["gela","habitación"]],"bainugela","cuarto de baño"],["warn","Sukaldea rompe el patrón. Une la palabra su (fuego) y alde (lado), que aquí pasa a -kalde. Es el lado del fuego de la casa."],["note","Sukaldaria, el cocinero, se forma sobre ella."]]
 },
 "l21_animals":{
- "h":"5688307d",
+ "h":"6c2dddfa",
  "title":"Los animales",
  "blurb":"Perros, caballos y los animales que hay dentro de otras palabras vascas.",
  "intro":"La palabra para animal y seis animales, el perro, el caballo, la gallina, el ratón, la mosca y la abeja. Varios de ellos están dentro de otras palabras.",
  "gtitle":"Animales dentro de otras palabras",
- "tip":[["pair",["oiloa","gallina"],["oilaskoa","el pollo del plato"]],["note","Saguzar, murciélago, se explica a menudo como ratón viejo, de sagu."],["build",[["txakur","perro"],["kume","cría de un animal"]],"txakurkumea","un cachorro"],["note","Zaldiko-maldikoa, un tiovivo, se forma sobre zaldi, caballo."]]
+ "tip":[["pair",["oiloa","gallina"],["oilaskoa","el pollo del plato"]],["note","Saguzar es un murciélago. Se explica a menudo como ratón viejo, de sagu."],["build",[["txakur","perro"],["kume","cría de un animal"]],"txakurkumea","un cachorro"],["note","Zaldiko-maldikoa es un tiovivo. Se forma sobre zaldi, caballo."]]
 },
 "l26_market":{
  "h":"2e736cdc",
@@ -10636,20 +10636,20 @@ var LESSON_ES={
  "tip":[["note","Varios de estos nombres se parecen a los del español."],["forms",[["tomatea","como tomate"],["letxuga","como lechuga"],["azenarioa","como zanahoria"]]],["note","Patata es la misma palabra que en español."],["note","Sagarra, manzana, es el sagar que encontraste dentro de sagardoa."]]
 },
 "l27_table":{
- "h":"e57bb143",
+ "h":"fc5deeee",
  "title":"Sal, aceite y la mesa",
  "blurb":"Lo que va en la sartén y con qué te lo comes.",
  "intro":"Lo que va en la sartén y en la mesa. Sal, aceite, pimiento, azúcar y arroz. Té, verduras y chocolate. Después, el plato, la cuchara, el tenedor y el cuchillo.",
  "gtitle":"Una pequeña horca",
- "tip":[["build",[["sarde","una horca de labranza"],["-xka","forma un diminutivo"]],"sardexka","tenedor"],["note","Literalmente una pequeña horca. Mucha gente dice tenedorea, que se parece a la palabra española."],["note","El mismo -xka aparece más adelante, donde suaviza los colores."],["pair",["gatza","sal"],["gazia","salado"]],["note","Gazta, queso, puede estar relacionado con gatza, aunque no es seguro."],["note","Piperra es el pimiento que se cocina, rojo o verde. La especia, la pimienta, es piperbeltza."],["pair",["labana","cuchillo"],["aiztoa","otra palabra para cuchillo"]]]
+ "tip":[["build",[["sarde","una horca de labranza"],["-xka","forma un diminutivo"]],"sardexka","tenedor"],["note","Literalmente una pequeña horca. Mucha gente dice tenedorea, que se parece a la palabra española."],["note","El mismo -xka aparece más adelante, donde suaviza los colores."],["pair",["gatza","sal"],["gazia","salado"]],["note","Gazta es queso. Puede estar relacionado con gatza, aunque no es seguro."],["note","Piperra es el pimiento que se cocina, rojo o verde. La especia, la pimienta, es piperbeltza."],["pair",["labana","cuchillo"],["aiztoa","otra palabra para cuchillo"]]]
 },
 "l28_family2":{
- "h":"6ae5dca2",
+ "h":"8056e563",
  "title":"Más familia",
  "blurb":"Tíos, padres y las cuatro palabras para los hermanos.",
  "intro":"Ya conoces anaia y ahizpa. Aquí están las otras dos palabras para los hermanos, con tío, tía, padres, hombre, mujer, chico, chica, crío y persona.",
  "gtitle":"De quién es hermana",
- "tip":[["note","El euskera elige la palabra para un hermano según de quién sea hermano."],["forms",[["De un hombre","anaia","hermano"],["De un hombre","arreba","hermana"],["De una mujer","ahizpa","hermana"],["De una mujer","neba","hermano"]]],["say","Xabierren arreba","la hermana de Xabier","Hable quien hable."],["note","Neba es sobre todo vizcaíno, y muchos hablantes dicen anaia en su lugar."],["pair",["umea","crío o niño"],["haurra","niño o bebé"]],["note","Gizon, hombre, es la raíz de gizaki, ser humano."]]
+ "tip":[["note","El euskera elige la palabra para un hermano según de quién sea hermano."],["forms",[["De un hombre","anaia","hermano"],["De un hombre","arreba","hermana"],["De una mujer","ahizpa","hermana"],["De una mujer","neba","hermano"]]],["say","Xabierren arreba","la hermana de Xabier","Hable quien hable."],["note","Neba es sobre todo vizcaíno, y muchos hablantes dicen anaia en su lugar."],["pair",["umea","crío o niño"],["haurra","niño o bebé"]],["note","Gizon (hombre) es la raíz de gizaki (ser humano)."]]
 },
 "l29_body2":{
  "h":"ea1f091a",
@@ -10676,12 +10676,12 @@ var LESSON_ES={
  "tip":[["note","Olentzero es un carbonero que baja de las montañas en Nochebuena para dejar regalos."],["note","Gabonak, la Navidad, es plural. La misma palabra en singular es el saludo de la noche, y Gabon gaua es Nochebuena."],["say","herriko jaiak","las fiestas del pueblo","Jaia también se oye casi siempre en plural."],["say","Maite zaitut.","Te quiero."],["note","Nekea, cansancio, es el sustantivo que hay detrás de nekatuta nago."]]
 },
 "l28_verbs":{
- "h":"2eeeebce",
+ "h":"3a294271",
  "title":"Verbos que vas a usar",
  "blurb":"Doce verbos que sostienen casi toda una conversación.",
  "intro":"Doce verbos. Ir, venir, hablar, entender, ayudar, pensar, dar, tomar, decir, saber, necesitar y ver. Varios ya están dentro de frases que usas, como ez dut ulertzen y ez dakit.",
  "gtitle":"La forma que aprendes es el participio",
- "tip":[["note","Un verbo se da en una sola forma. Ulertu es entender y también entendido."],["say","Ulertzen dut.","Entiendo.","Para lo que haces ahora cambia la terminación y detrás va un verbo auxiliar que ya conoces. Ese es el ulertzen de ez dut ulertzen."],["note","Dos ejemplos de esta lección miran al futuro con -ko."],["pair",["lagunduko dizut","te ayudaré"],["ikusiko dugu","veremos"]],["pair",["esan","decir algo concreto"],["mintzatu","hablar en general"]],["note","Hitz egin es la manera corriente de decir hablar, y mintzatu significa lo mismo."],["note","Jakin, saber, está detrás de badakit y ez dakit."],["note","Joan, ir, es el verbo que hay detrás de noa y zoaz, y etorri, venir, es el etorri de ongi etorri."]]
+ "tip":[["note","Un verbo se da en una sola forma. Ulertu es entender y también entendido."],["say","Ulertzen dut.","Entiendo.","Para lo que haces ahora cambia la terminación y detrás va un verbo auxiliar que ya conoces. Ese es el ulertzen de ez dut ulertzen."],["note","Dos ejemplos de esta lección miran al futuro con -ko."],["pair",["lagunduko dizut","te ayudaré"],["ikusiko dugu","veremos"]],["pair",["esan","decir algo concreto"],["mintzatu","hablar en general"]],["note","Hitz egin es la manera corriente de decir hablar, y mintzatu significa lo mismo."],["note","Jakin, saber, está detrás de badakit y ez dakit."],["note","Joan (ir) es el verbo que hay detrás de noa y zoaz. Etorri (venir) es el etorri de ongi etorri."]]
 },
 "l62_smallwords":{
  "h":"5087294d",
@@ -10700,28 +10700,28 @@ var LESSON_ES={
  "tip":[["note","Toma la forma que aprendiste y añade -ko. Detrás de n es -go."],["forms",[["ikusi","ikusiko","futuro de ver"],["lagundu","lagunduko","futuro de ayudar"],["esan","esango","futuro de decir"],["egin","egingo","futuro de hacer"],["joan","joango","futuro de ir"]]],["note","El verbo auxiliar se queda igual que en presente."],["say","Ikusiko dut.","Lo veré."],["say","Bihar egingo dut.","Lo haré mañana."],["say","Joango naiz.","Iré."],["say","Ez naiz etorriko.","No vendré.","Ez y naiz se adelantan juntos, como antes."]]
 },
 "l22_town":{
- "h":"09da1231",
+ "h":"d3c6b294",
  "title":"Lugares del pueblo",
  "blurb":"La plaza, la iglesia, el frontón, el puente.",
  "intro":"Los lugares que forman un pueblo, la plaza, la iglesia, el frontón, el puente, el parque, las tiendas y el banco. En la plaza se hacen las fiestas, los mercados y los bailes, y los pueblos crecieron a menudo alrededor de la iglesia.",
  "gtitle":"Qué hay en cada sitio y cómo lo llama la gente",
- "tip":[["note","El frontoia suele estar en la plaza o junto a ella. En muchos pueblos su pared era el lateral de la iglesia."],["note","Zubi, puente, está dentro de apellidos como Zubizarreta, lugar de los puentes viejos."],["pair",["farmazia","farmacia"],["botika","farmacia, y también el medicamento"]],["note","Bankua puede ser tanto el banco del dinero como el banco para sentarse, igual que banco en español."]]
+ "tip":[["note","El frontoia suele estar en la plaza o junto a ella. En muchos pueblos su pared era el lateral de la iglesia."],["note","Zubi (puente) está dentro de apellidos como Zubizarreta, lugar de los puentes viejos."],["pair",["farmazia","farmacia"],["botika","farmacia, y también el medicamento"]],["note","Bankua puede ser tanto el banco del dinero como el banco para sentarse, igual que banco en español."]]
 },
 "l23_numbers2":{
- "h":"aacaf0c7",
+ "h":"c93e962f",
  "title":"Contar más allá de veinte",
  "blurb":"Del 13 al 19 y las decenas hasta ochenta.",
  "intro":"Los números del trece al ochenta. Los del 11 al 19 son hamar más una cifra. Quince y veinte vuelven de la lección del reloj, y las decenas se forman sobre hogei, veinte.",
  "gtitle":"Diez más una cifra, y después veintenas",
- "tip":[["note","Un número del 11 al 19 es hamar más una cifra."],["pair",["hamahiru","trece"],["hamasei","dieciséis"]],["warn","Tres no siguen la regla, hamaika, once, hemezortzi, dieciocho, y hemeretzi, diecinueve."],["note","Por encima de veinte, el euskera cuenta de veinte en veinte."],["forms",[["40","berrogei","dos veintes"],["60","hirurogei","tres"],["80","laurogei","cuatro"]]],["say","hogeita hamar","30, veinte y diez","Para las decenas intermedias añade diez."],["note","El francés conserva un rastro en quatre-vingts, cuatro veintes, para 80."]]
+ "tip":[["note","Un número del 11 al 19 es hamar más una cifra."],["pair",["hamahiru","trece"],["hamasei","dieciséis"]],["warn","Tres no siguen la regla. Son hamaika (once), hemezortzi (dieciocho) y hemeretzi (diecinueve)."],["note","Por encima de veinte, el euskera cuenta de veinte en veinte."],["forms",[["40","berrogei","dos veintes"],["60","hirurogei","tres"],["80","laurogei","cuatro"]]],["say","hogeita hamar","30, veinte y diez","Para las decenas intermedias añade diez."],["note","El francés conserva un rastro en quatre-vingts, cuatro veintes, para 80."]]
 },
 "l51_twenties2":{
- "h":"2ea5ef6a",
+ "h":"d782331f",
  "title":"Completar las veintenas",
  "blurb":"Cincuenta, setenta, noventa y las cuatro operaciones.",
  "intro":"La lección Contar más allá de veinte te dio la regla y los números redondos. Aquí están los números intermedios que da la regla, las palabras para mitad y dos veces y las de la aritmética.",
  "gtitle":"Las veintenas, completas",
- "tip":[["forms",[["50","berrogeita hamar","cuarenta y diez"],["70","hirurogeita hamar","sesenta y diez"],["90","laurogeita hamar","ochenta y diez"]]],["note","Las operaciones añaden -keta a una palabra corta."],["forms",[["menos","ken","forma kenketa"],["por","bider","forma biderketa"],["dividido entre","zati","forma zatiketa"]]],["note","La suma se nombra de otra manera. Batu, unir, forma batuketa, y la palabra que se usa al sumar es gehi, más, como en bi gehi hiru."],["note","Las palabras cortas hacen las cuentas y berdin significa igual a."],["say","Bost ken hiru berdin bi.","Cinco menos tres es igual a dos."],["say","Bi bider hiru berdin sei.","Dos por tres es igual a seis."]]
+ "tip":[["forms",[["50","berrogeita hamar","cuarenta y diez"],["70","hirurogeita hamar","sesenta y diez"],["90","laurogeita hamar","ochenta y diez"]]],["note","Las operaciones añaden -keta a una palabra corta."],["forms",[["menos","ken","forma kenketa"],["por","bider","forma biderketa"],["dividido entre","zati","forma zatiketa"]]],["note","La suma se nombra de otra manera. Batu (unir) forma batuketa. La palabra que se usa al sumar es gehi, más, como en bi gehi hiru."],["note","Las palabras cortas hacen las cuentas y berdin significa igual a."],["say","Bost ken hiru berdin bi.","Cinco menos tres es igual a dos."],["say","Bi bider hiru berdin sei.","Dos por tres es igual a seis."]]
 },
 "l24_seasons":{
  "h":"9539e6d6",
@@ -10748,12 +10748,12 @@ var LESSON_ES={
  "tip":[["note","Tres de estas palabras también describen a personas."],["forms",[["argia","luminoso, y también listo"],["azkarra","rápido, y también espabilado"],["motela","lento, y también soso"]]],["note","Quita la -a y varias dicen cómo se hace algo."],["forms",[["erraz","fácilmente"],["ozen","en voz alta"],["motel","despacio"]]]]
 },
 "l39_menu":{
- "h":"0cb837cd",
+ "h":"d20cbc7c",
  "title":"Leer un menú",
  "blurb":"Bacalao, chuleta, merluza, anchoa y lo que los acompaña.",
  "intro":"Once palabras de un menú. Están bacalao, merluza, bonito del norte, anchoa, chuleta, filete, tortilla, aceituna, salsa, el vino txakoli y el verbo preparar.",
  "gtitle":"Cómo se nombra un plato",
- "tip":[["note","Un plato es lo principal y después aquello en lo que viene, con la terminación -an, que equivale a la preposición en."],["say","legatza saltsa berdean","merluza en salsa verde"],["say","antxoa olioan","anchoa en aceite"],["pair",["txuleta","el chuletón grueso hecho a la brasa"],["xerra","un filete o una loncha de carne"]],["build",[["hegal","aleta"],["luze","largo"]],"hegaluzea","bonito del norte"],["note","El atún de aleta larga."],["note","Seis de estas palabras terminan en una -a propia, txuleta, tortilla, oliba, saltsa, antxoa y xerra. Esa -a no es el artículo, así que se queda, como en tortilla bat y saltsa berdea."]]
+ "tip":[["note","Un plato es lo principal y después aquello en lo que viene, con la terminación -an, que equivale a la preposición en."],["say","legatza saltsa berdean","merluza en salsa verde"],["say","antxoa olioan","anchoa en aceite"],["pair",["txuleta","el chuletón grueso hecho a la brasa"],["xerra","un filete o una loncha de carne"]],["build",[["hegal","aleta"],["luze","largo"]],"hegaluzea","bonito del norte"],["note","El atún de aleta larga."],["note","Seis de estas palabras terminan en una -a propia. Son txuleta, tortilla, oliba, saltsa, antxoa y xerra. Esa -a no es el artículo, así que se queda, como en tortilla bat y saltsa berdea."]]
 },
 "l40_sweet":{
  "h":"8d78dc81",
@@ -10764,20 +10764,20 @@ var LESSON_ES={
  "tip":[["pair",["goxoa","la forma cariñosa y de todos los días"],["gozoa","la palabra estándar"]],["note","Las dos significan dulce y rico, así que sirven para alabar tanto un pastel como un guiso. La x de goxoa suena como la sh de show."],["build",[["izotz","hielo"],["-ki","forma un alimento"]],"izozkia","helado"],["note","La tz de izotz se suaviza en z delante de -ki."],["build",[["esne","leche"],["gaina","parte de arriba"]],"esne-gaina","nata"],["note","Literalmente lo de encima de la leche."],["build",[["edan","beber"],["-ari",""]],"edaria","bebida"],["note","Aquí edan se acorta en ed-. Janaria es jan más el mismo -ari."]]
 },
 "l41_pantry":{
- "h":"497a3a0f",
+ "h":"46960324",
  "title":"Alubias, setas y cerdo",
  "blurb":"La comida de todos los días que hay detrás de los platos famosos.",
  "intro":"La cocina de diario. Alubias, setas, cerdo, pasta, perejil, un vaso y una taza, además de la mantequilla, la harina, la miel y la canela de la repostería casera.",
  "gtitle":"Plurales, carne y recipientes",
- "tip":[["note","Babarrunak, alubias, y onddoak, setas, se dicen normalmente en plural, con -ak."],["build",[["txerri","cerdo"],["-ki",""]],"txerrikia","carne de cerdo"],["note","El mismo -ki que encontraste en izozkia."],["build",[["edari","bebida"],["ontzi","recipiente"]],"edalontzia","un vaso"],["note","En esta palabra edari toma la forma edal-."],["note","Itsasontzia, un barco, es literalmente un recipiente de mar."],["pair",["edalontzia","para agua y bebidas frías"],["katilua","para café con leche o chocolate caliente"]],["note","Pasta y kanela terminan en una -a propia."],["note","Perrexila, perejil, es lo que da el color verde a la saltsa berdea, la salsa verde."]]
+ "tip":[["note","Babarrunak (alubias) y onddoak (setas) se dicen normalmente en plural, con -ak."],["build",[["txerri","cerdo"],["-ki",""]],"txerrikia","carne de cerdo"],["note","El mismo -ki que encontraste en izozkia."],["build",[["edari","bebida"],["ontzi","recipiente"]],"edalontzia","un vaso"],["note","En esta palabra edari toma la forma edal-."],["note","Itsasontzia, un barco, es literalmente un recipiente de mar."],["pair",["edalontzia","para agua y bebidas frías"],["katilua","para café con leche o chocolate caliente"]],["note","Pasta y kanela terminan en una -a propia."],["note","Perrexila (perejil) es lo que da el color verde a la saltsa berdea (la salsa verde)."]]
 },
 "l42_road":{
- "h":"9b6138f2",
+ "h":"8a2f6eef",
  "title":"En la carretera",
  "blurb":"Carreteras, estaciones, coches y transporte público.",
  "intro":"Camino, mapa y estación. Coche, camión y autopista. Transporte público, un viaje, el viajero y la palabra para una entrada, sea la puerta o la de un concierto.",
  "gtitle":"Bide, el camino que hay dentro de las palabras",
- "tip":[["note","Bidea es el camino y recorre toda esta lección."],["build",[["auto","coche"],["bide","camino"]],"autobidea","autopista"],["note","Mucha gente dice autopista también en euskera."],["note","Por escrito, Euskaltzaindia, la Academia de la Lengua Vasca, recomienda autoa para coche, el auto de autobidea. Kotxea es la palabra de todos los días."],["pair",["bidaia","un viaje"],["bidaiaria","un viajero"]],["note","Bidaia es una palabra aparte, no se forma sobre bide."],["note","Bidaiaria añade el -ari de sukaldaria."],["note","Geltokia, estación, viene de gelditu, parar. Es el lugar donde se para."],["pair",["sarrera","una entrada, la puerta y también la de un concierto"],["irteera","salida"]]]
+ "tip":[["note","Bidea es el camino y recorre toda esta lección."],["build",[["auto","coche"],["bide","camino"]],"autobidea","autopista"],["note","Mucha gente dice autopista también en euskera."],["note","Euskaltzaindia, la Academia de la Lengua Vasca, recomienda escribir autoa para coche. Es el auto de autobidea. Kotxea es la palabra de todos los días."],["pair",["bidaia","un viaje"],["bidaiaria","un viajero"]],["note","Bidaia es una palabra aparte, no se forma sobre bide."],["note","Bidaiaria añade el -ari de sukaldaria."],["note","Geltokia (estación) viene de gelditu (parar). Es el lugar donde se para."],["pair",["sarrera","una entrada, la puerta y también la de un concierto"],["irteera","salida"]]]
 },
 "l43_papers":{
  "h":"12f972a2",
@@ -10788,44 +10788,44 @@ var LESSON_ES={
  "tip":[["note","Galdu es perder, y vale tanto para un objeto como para un tren, igual que en español."],["pair",["Pasaportea galdu dut.","He perdido el pasaporte."],["Trena galdu dut.","He perdido el tren."]],["say","Galduta nago.","Estoy perdido.","Con la -ta de estado habla de ti."],["pair",["joaneko txartela","un billete de ida"],["joan-etorriko txartela","un billete de ida y vuelta"]],["note","Faktura es la factura de una empresa."],["say","Kontua, mesedez.","La cuenta, por favor.","En un restaurante, la cuenta se pide así."]]
 },
 "l44_body":{
- "h":"bbd5012e",
+ "h":"85d9666b",
  "title":"Hombros, rodillas y huesos",
  "blurb":"Las partes del cuerpo que no aprendiste al principio.",
  "intro":"Ya conoces la cabeza, la mano y el ojo. Aquí está el resto, las articulaciones, la piel, la sangre y el hueso que hay debajo.",
  "gtitle":"Palabras dentro de las palabras del cuerpo",
- "tip":[["build",[["esku","mano"],["mutur","punta"]],"eskumuturra","muñeca"],["note","Literalmente la punta de la mano."],["note","El patrón del dolor tiene plural."],["pair",["ukondoko mina dut","me duele el codo"],["belaunetako mina dut","me duelen las rodillas"]],["note","Belaun, rodilla, también está dentro de belaunaldi, generación."],["build",[["odol","sangre"],["-ki",""]],"odolkia","morcilla"],["note","El mismo -ki que en txerrikia."],["note","Azala es piel, y también una cáscara o la cubierta de un libro."]]
+ "tip":[["build",[["esku","mano"],["mutur","punta"]],"eskumuturra","muñeca"],["note","Literalmente la punta de la mano."],["note","El patrón del dolor tiene plural."],["pair",["ukondoko mina dut","me duele el codo"],["belaunetako mina dut","me duelen las rodillas"]],["note","Belaun (rodilla) también está dentro de belaunaldi (generación)."],["build",[["odol","sangre"],["-ki",""]],"odolkia","morcilla"],["note","El mismo -ki que en txerrikia."],["note","Azala es piel, y también una cáscara o la cubierta de un libro."]]
 },
 "l45_ill":{
- "h":"59307fca",
+ "h":"44f3fb6d",
  "title":"Cuando estás enfermo",
  "blurb":"Médicos, hospitales, tos y dolores de cabeza.",
  "intro":"La salud, el médico, el hospital y el centro de salud. Dolor, un dolor de cabeza, tos y un resfriado. Y dos palabras para estar enfermo.",
  "gtitle":"Lo que pregunta el médico y lo que respondes",
- "tip":[["say","Non duzu mina?","¿Dónde te duele?","Respondes con el patrón que ya conoces."],["pair",["buruko mina","un dolor de cabeza"],["sabeleko mina","dolor de barriga"]],["note","Sendagilea, médico, viene de sendatu, curar. Es el que cura."],["build",[["hotz","frío"],["eri","enfermo"]],"hotzeria","un resfriado"],["pair",["Gaixorik nago.","Estoy enfermo."],["Gaixoa!","¡Pobrecito!"]],["note","Osasuna, salud, es también el brindis, igual que en español."]]
+ "tip":[["say","Non duzu mina?","¿Dónde te duele?","Respondes con el patrón que ya conoces."],["pair",["buruko mina","un dolor de cabeza"],["sabeleko mina","dolor de barriga"]],["note","Sendagilea (médico) viene de sendatu (curar). Es el que cura."],["build",[["hotz","frío"],["eri","enfermo"]],"hotzeria","un resfriado"],["pair",["Gaixorik nago.","Estoy enfermo."],["Gaixoa!","¡Pobrecito!"]],["note","Osasuna, salud, es también el brindis, igual que en español."]]
 },
 "l46_trees":{
- "h":"c3f2dada",
+ "h":"479f9bb1",
  "title":"Árboles, tierra y costa",
  "blurb":"Haya, roble, prado, lago y la arena de la orilla.",
  "intro":"Dos árboles destacan aquí, el haya y el roble, el árbol de Gernika. Con ellos llegan la hoja, el prado, el lago, la cordillera y la playa con su arena y su piedra.",
  "gtitle":"Las palabras largas se desmontan",
- "tip":[["build",[["mendi","montaña"],["lerro","línea"]],"mendilerroa","cordillera"],["note","Literalmente una línea de montañas."],["build",[["hondar","arena"],["-tza","una terminación de abundancia"]],"hondartza","playa"],["note","Literalmente un lugar con mucha arena. Harea es la otra palabra para arena y viene del latín arena."],["note","Larrea, prado, es el larre de akelarre, aquelarre."],["note","Harritu, asombrarse, significa literalmente convertirse en piedra, como el español quedarse de piedra."]]
+ "tip":[["build",[["mendi","montaña"],["lerro","línea"]],"mendilerroa","cordillera"],["note","Literalmente una línea de montañas."],["build",[["hondar","arena"],["-tza","una terminación de abundancia"]],"hondartza","playa"],["note","Literalmente un lugar con mucha arena. Harea es la otra palabra para arena y viene del latín arena."],["note","Larrea (prado) es el larre de akelarre, aquelarre."],["note","Harritu, asombrarse, significa literalmente convertirse en piedra, como el español quedarse de piedra."]]
 },
 "l47_weather":{
- "h":"4227dfbb",
+ "h":"27d2681e",
  "title":"El tiempo y los animales salvajes",
  "blurb":"Tormentas, rayos, la luna y lo que vive en el bosque.",
  "intro":"Tormenta, rayo y temperatura, un sonido, la luna y una estrella. Después, cinco animales del monte y del bosque, el oso, el murciélago, la rana, la serpiente y el jabalí.",
  "gtitle":"Piezas que ya conoces",
- "tip":[["note","Varias palabras de esta lección se forman con otras que ya conoces."],["note","Saguzarra es un murciélago. A menudo se explica como ratón viejo, de sagu y un zahar acortado."],["build",[["basa","salvaje"],["urde","cerdo"]],"basurdea","jabalí"],["note","La a de basa cae cuando las piezas se unen."],["note","Sugegorria, víbora, es literalmente serpiente roja."],["note","Ilargia, luna, puede venir de hil, mes, y argi, luz, aunque se discute."],["warn","No confundas hotsa, sonido, con hotza, frío. Hotsa lleva ts y hotza lleva tz."]]
+ "tip":[["note","Varias palabras de esta lección se forman con otras que ya conoces."],["note","Saguzarra es un murciélago. A menudo se explica como ratón viejo, de sagu y un zahar acortado."],["build",[["basa","salvaje"],["urde","cerdo"]],"basurdea","jabalí"],["note","La a de basa cae cuando las piezas se unen."],["note","Sugegorria, víbora, es literalmente serpiente roja."],["note","Ilargia (luna) puede venir de hil (mes) y argi (luz), aunque se discute."],["warn","No confundas hotsa (sonido) con hotza (frío). Hotsa lleva ts y hotza lleva tz."]]
 },
 "l48_house":{
- "h":"ed88bf07",
+ "h":"ee106928",
  "title":"Por la casa",
  "blurb":"Armario, estante, espejo, cortina, manta.",
  "intro":"Ya conoces las habitaciones. Estas son las cosas que hay dentro, el armario, el techo, el suelo, el estante, la lámpara, el espejo, la cortina, la alfombra, la almohada y la manta.",
  "gtitle":"Sin género, y cuatro palabras que mantienen su -a",
- "tip":[["note","Los sustantivos del euskera no tienen género gramatical."],["note","Cuatro palabras de esta lección ya terminan en -a y nunca añaden otra, lanpara, gortina, alfonbra y manta."],["note","Gortina es la palabra de todos los días. Euskaltzaindia, la Academia de la Lengua Vasca, prefiere errezela."],["note","Burkoa, almohada, viene de buru, cabeza. Es lo de la cabeza, como lepokoa."],["warn","Cuidado con una vocal. Zorua es el suelo y zoroa es el loco."]]
+ "tip":[["note","Los sustantivos del euskera no tienen género gramatical."],["note","Cuatro palabras de esta lección ya terminan en -a y nunca añaden otra. Son lanpara, gortina, alfonbra y manta."],["note","Gortina es la palabra de todos los días. Euskaltzaindia, la Academia de la Lengua Vasca, prefiere errezela."],["note","Burkoa, almohada, viene de buru, cabeza. Es lo de la cabeza, como lepokoa."],["warn","Cuidado con una vocal. Zorua es el suelo y zoroa es el loco."]]
 },
 "l49_family":{
  "h":"d1d08a8b",
