@@ -11878,7 +11878,7 @@ function LearnScreen(props){
       React.createElement("div",{style:{padding:"18px 16px calc(40px + env(safe-area-inset-bottom,0px))"}},
         // Intro teaching
         React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:18,padding:"18px",marginBottom:14,boxShadow:"0 1px 3px rgba(0,0,0,0.06)"}},
-          React.createElement("p",{style:{margin:0,fontSize:15,color:"#1A1A1A",lineHeight:1.6,fontWeight:500}},mark?mark(lesson.intro):lesson.intro)
+          React.createElement("p",{style:{margin:0,fontSize:15,color:"#1A1A1A",lineHeight:1.6,fontWeight:500}},mark?mark(keepEnds(lesson.intro)):keepEnds(lesson.intro))
         ),
         // How to read Basque, in Spanish only (see LESSON_ES)
         lesson.sound?React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:18,padding:"16px 18px",marginBottom:14,border:"1.5px solid #D4EDE0"}},
@@ -11908,7 +11908,7 @@ function LearnScreen(props){
             isReview&&React.createElement("p",{style:{display:"inline-block",margin:"0 0 8px",padding:"3px 11px",borderRadius:20,backgroundColor:"#EDFAF3",color:"#0E7A40",fontSize:12,fontWeight:800,letterSpacing:0.2}},TX("From lesson ","De la lección ")+from.num),
             React.createElement("div",{style:{display:"flex",alignItems:"baseline",justifyContent:"space-between",gap:10}},
               React.createElement("p",{style:{margin:0,fontSize:20,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.3}},w.basque),
-              React.createElement("p",{style:{margin:0,fontSize:15,color:"#0E7A40",fontWeight:700,textAlign:"right",flexShrink:0}},w.english)
+              React.createElement("p",{style:{margin:0,fontSize:15,color:"#0E7A40",fontWeight:700,textAlign:"right"}},w.english)
             ),
             w.pronunciation&&React.createElement("p",{style:{margin:"3px 0 0",fontSize:12,color:"#8E8E93",fontStyle:"italic"}},w.pronunciation),
             w.example&&w.example.basque&&React.createElement("div",{style:{marginTop:9,paddingTop:9,borderTop:"1px solid #F0F0F2"}},
