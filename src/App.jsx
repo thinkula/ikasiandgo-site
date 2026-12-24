@@ -3017,7 +3017,7 @@ function QuizScreen(props){
                 {q.word.notes&&<button className="hit44" onClick={function(){setShowNote(function(n){return !n;});}} style={{background:showNote?"#EDFAF3":"#F2F2F7",border:"none",cursor:"pointer",fontSize:12,fontWeight:700,color:showNote?"#19A85A":"#8E8E93",padding:"4px 12px",borderRadius:20,fontFamily:"inherit"}}>{TX("ⓘ Note","ⓘ Nota")}</button>}
               </div>
               {showNote&&q.word.notes&&!q.word._nes&&<EsSoon/>}
-              {showNote&&q.word.notes&&<p ref={noteRef} style={{margin:"0 0 8px",fontSize:12,color:"#555",lineHeight:1.65,backgroundColor:"#F2F2F7",borderRadius:10,padding:"8px 12px"}}>{q.word.notes}</p>}
+              {showNote&&q.word.notes&&<p ref={noteRef} style={{margin:"0 0 8px",fontSize:12,color:"#555",lineHeight:1.65,backgroundColor:"#F2F2F7",borderRadius:10,padding:"8px 12px"}}>{keepEnds(q.word.notes)}</p>}
               {q.word.example&&q.word.example.basque&&(
                 <div style={{backgroundColor:"#F2F2F7",borderRadius:12,padding:"10px 12px",borderLeft:"3px solid "+lc}}>
                   <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{q.word.example.basque}</p>
@@ -3206,7 +3206,7 @@ function QuizScreen(props){
     )}
   </div>);}
 function Ring(props){var acc=props.acc||0;var _s0=useState(0);var d=_s0[0];var setD=_s0[1];useEffect(function(){if(acc===0){setD(0);return;}var st=null,fr=null;function step(ts){if(!st)st=ts;var p=Math.min((ts-st)/800,1);setD(Math.round(p*acc));if(p<1)fr=requestAnimationFrame(step);}fr=requestAnimationFrame(step);return function(){cancelAnimationFrame(fr);};},[acc]);var r=52,circ=2*Math.PI*r,off=circ-(d/100)*circ,rc=acc>=80?"#19A85A":acc>=50?"#F59E0B":"#FF7B89";return(<div style={{position:"relative",width:136,height:136,marginBottom:8}}><svg width="136" height="136" viewBox="-3 -3 116 116"><circle cx="55" cy="55" r={r} fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="9"/><circle cx="55" cy="55" r={r} fill="none" stroke={rc} strokeWidth="9" strokeDasharray={circ} strokeDashoffset={off} strokeLinecap="round" transform="rotate(-90 55 55)" style={{transition:"stroke-dashoffset 0.05s linear"}}/></svg><div style={{position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center"}}>{props.emoji&&<span style={{fontSize:18,lineHeight:1,marginBottom:1}}>{props.emoji}</span>}<span style={{fontSize:props.emoji?16:22,fontWeight:900,color:"#fff",lineHeight:1}}>{d}%</span><span style={{fontSize:11,color:"rgba(255,255,255,0.7)",textTransform:"uppercase",letterSpacing:0.8,fontWeight:600}}>{TX("score","aciertos")}</span></div></div>);}
-function MCard(props){var word=props.word,result=props.result;var _s0=useState(false);var open=_s0[0];var setOpen=_s0[1];return(<div style={{backgroundColor:"#fff",borderRadius:14,marginBottom:8,border:"1px solid #E8E8E8",overflow:"hidden"}}><div style={{display:"flex",alignItems:"center",gap:10,padding:"10px 14px"}}><div style={{flex:1,minWidth:0}}><p style={{margin:0,fontSize:15,fontWeight:800,color:"#1A1A1A"}}>{word.basque}</p><p style={{margin:"1px 0 0",fontSize:12,color:"#8E8E93"}}>{word.english}</p></div>{result&&result.userAnswer&&<span style={{fontSize:11,color:"#8E8E93",backgroundColor:"#F2F2F7",padding:"2px 8px",borderRadius:10,flexShrink:0,fontWeight:600}}>"{result.userAnswer}"</span>}{(word.notes||word.example)&&<button style={{padding:"9px 12px",borderRadius:8,backgroundColor:open?"#EDFAF3":"#F2F2F7",border:"none",color:open?"#19A85A":"#8E8E93",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",flexShrink:0}} onClick={function(){setOpen(function(o){return !o;});}}>{open?"▲":"▼"}</button>}</div>{open&&(<div style={{padding:"8px 14px 12px",borderTop:"1px solid #F2F2F7"}}>{word.example&&<div style={{backgroundColor:"#EDFAF3",borderRadius:8,padding:"8px 10px",marginBottom:6}}><p style={{margin:0,fontSize:13,fontWeight:700,color:"#1A1A1A"}}>{word.example.basque}</p><p style={{margin:"2px 0 0",fontSize:12,color:"#8E8E93",fontStyle:"italic"}}>{word.example.english}</p></div>}{word.notes&&<p style={{margin:0,fontSize:13,color:"#555",lineHeight:1.5}}>{word.notes}</p>}</div>)}</div>);}
+function MCard(props){var word=props.word,result=props.result;var _s0=useState(false);var open=_s0[0];var setOpen=_s0[1];return(<div style={{backgroundColor:"#fff",borderRadius:14,marginBottom:8,border:"1px solid #E8E8E8",overflow:"hidden"}}><div style={{display:"flex",alignItems:"center",gap:10,padding:"10px 14px"}}><div style={{flex:1,minWidth:0}}><p style={{margin:0,fontSize:15,fontWeight:800,color:"#1A1A1A"}}>{word.basque}</p><p style={{margin:"1px 0 0",fontSize:12,color:"#8E8E93"}}>{word.english}</p></div>{result&&result.userAnswer&&<span style={{fontSize:11,color:"#8E8E93",backgroundColor:"#F2F2F7",padding:"2px 8px",borderRadius:10,flexShrink:0,fontWeight:600}}>"{result.userAnswer}"</span>}{(word.notes||word.example)&&<button style={{padding:"9px 12px",borderRadius:8,backgroundColor:open?"#EDFAF3":"#F2F2F7",border:"none",color:open?"#19A85A":"#8E8E93",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",flexShrink:0}} onClick={function(){setOpen(function(o){return !o;});}}>{open?"▲":"▼"}</button>}</div>{open&&(<div style={{padding:"8px 14px 12px",borderTop:"1px solid #F2F2F7"}}>{word.example&&<div style={{backgroundColor:"#EDFAF3",borderRadius:8,padding:"8px 10px",marginBottom:6}}><p style={{margin:0,fontSize:13,fontWeight:700,color:"#1A1A1A"}}>{word.example.basque}</p><p style={{margin:"2px 0 0",fontSize:12,color:"#8E8E93",fontStyle:"italic"}}>{word.example.english}</p></div>}{word.notes&&<p style={{margin:0,fontSize:13,color:"#555",lineHeight:1.5}}>{keepEnds(word.notes)}</p>}</div>)}</div>);}
 function ResultsScreen(props){
   var VOCABULARY=_VOCAB;
   var WC=_WC;
@@ -3464,6 +3464,14 @@ function LockedNote(props){
       React.createElement("span",{style:{backgroundColor:"#19A85A",color:"#fff",borderRadius:20,padding:"7px 16px",fontSize:12,fontWeight:800,boxShadow:"0 2px 8px rgba(0,0,0,0.18)"}},TX("🔒 Unlock note with Pro","🔒 Desbloquea la nota con Pro")))
   );
 }
+// An ending such as -korra stays on one line. iOS breaks a line after any
+// hyphen, which left "and -" on one line and "korra" on the next. The word
+// joiner (U+2060) is invisible, takes no room, and forbids that break. It is
+// added only as the text is drawn, so the stored notes and lessons never hold
+// it. Compounds such as joan-etorri are left alone and can still break.
+var END_HYPHEN=/(^|[^\p{L}\p{N}])-(?=\p{L})/gu;
+function keepEnds(t){return typeof t==="string"?t.replace(END_HYPHEN,"$1-\u2060"):t;}
+function keepEndsIn(x){return Array.isArray(x)?x.map(keepEndsIn):keepEnds(x);}
 var _BROWSE_KEEP=null;
 // Search text with case and accents taken off, so "adios" finds Adiós and
 // "manana" finds Mañana. People often type without accents on a phone.
@@ -3602,7 +3610,7 @@ function BrowseScreen(props){
                     </div>
                   )}
                   {word.notes&&!word._nes&&<EsSoon/>}
-                  {word.notes&&<p style={{margin:0,fontSize:13,color:"#555",lineHeight:1.55,fontWeight:500}}>{word.notes}</p>}
+                  {word.notes&&<p style={{margin:0,fontSize:13,color:"#555",lineHeight:1.55,fontWeight:500}}>{keepEnds(word.notes)}</p>}
                   {srs&&srs.lastSeen&&(
                     <p style={{margin:"8px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600}}>{lastSeenText(srs.lastSeen)}</p>
                   )}
@@ -11513,7 +11521,7 @@ function markWords(text,words,extra){
 //   ["build", [[part, gloss]...], word, gloss]   a word made of parts
 //   ["forms", [[...2 or 3 cells]...]]   a small table
 function TipParts(props){
-  var E=React.createElement;var parts=props.parts||[];
+  var E=React.createElement;var parts=keepEndsIn(props.parts||[]);
   var mk=props.mark||function(t){return t;};
   var ink="#093D24",soft="#3D7A5A",dark="#1A1A1A";
   var chip={backgroundColor:"#D4EDE0",color:"#093D24",borderRadius:8,padding:"2px 8px",fontSize:14,fontWeight:800,whiteSpace:"nowrap"};
