@@ -5772,13 +5772,13 @@
     {
       "id": "lehengusua",
       "basque": "Lehengusua",
-      "english": "Cousin (male)",
+      "english": "Cousin",
       "spanish": "Primo",
       "cefr": "A2",
       "topic": "family",
       "pronunciation": "leh-en-GOO-soo-ah",
-      "notes": "Lehengusua is a male cousin. Lehen is first. The female cousin is lehengusina.",
-      "notesEs": "Lehengusua es un primo. Lehen es primero. La prima es lehengusina.",
+      "notes": "Lehengusua is a cousin, male or female. Lehen is first. Lehengusina is only a female cousin.",
+      "notesEs": "Lehengusua es un primo o una prima. Lehen es primero. Lehengusina es solo una prima.",
       "example": {
         "basque": "Nire lehengusua Bilbon bizi da.",
         "english": "My cousin lives in Bilbao.",
@@ -5793,8 +5793,8 @@
       "cefr": "A2",
       "topic": "family",
       "pronunciation": "leh-en-goo-SEE-nah",
-      "notes": "Lehengusina is a female cousin, and the male cousin is lehengusua. It is one of the few Basque words with a distinct masculine and feminine form, like errege and erregina, king and queen.",
-      "notesEs": "Lehengusina es una prima y el primo es lehengusua. Es una de las pocas palabras vascas con formas distintas de masculino y femenino, como errege y erregina, rey y reina.",
+      "notes": "Lehengusina is a female cousin. Lehengusua can be any cousin. It is one of the few Basque words with a distinct masculine and feminine form, like errege (king) and erregina (queen).",
+      "notesEs": "Lehengusina es una prima. Lehengusua puede ser un primo o una prima. Es una de las pocas palabras vascas con formas distintas de masculino y femenino, como errege (rey) y erregina (reina).",
       "example": {
         "basque": "Nire lehengusina Donostian bizi da.",
         "english": "My cousin lives in Donostia.",
