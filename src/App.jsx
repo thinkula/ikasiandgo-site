@@ -8820,7 +8820,7 @@ var LESSONS=[
     titleEu:"Ni, zu, gu",
     emoji:"\uD83E\uDDCD",
     blurb:"The pronouns, and why Basque so often leaves them out.",
-    intro:"These are the pronouns. Ni is I, zu is you, gu is we, zuek is you all, hura is he, she, or it, and haiek is they. Basque mostly leaves them out, because the verb already shows who is acting. You bring one in for emphasis or contrast.",
+    intro:"These are the words for who is doing something. Basque mostly leaves them out, because the verb already shows who is acting. You bring one in for emphasis or contrast.",
     grammar:{title:"Ni, zu, hi, and hura",body:"Naiz means I am on its own, so ni naiz stresses the I, as in I am, not someone else. Zu began as the plural you, just as English you did. It became the everyday singular, so Basque made a new plural, zuek. Hi is the intimate you, used between close friends and siblings in some regions and families. With anyone else it can sound too personal or even rude, so stay with zu. Hura is also that one over there, because Basque has no separate third person pronoun. Haiek is its plural."},
     wordIds:["ni","zu","hi","gu","zuek","hura","haiek"],
     tip:[["forms",[["ni","I"],["zu","you"],["hi","you, intimate"],["gu","we"],["zuek","you all"],["hura","he, she, it"],["haiek","they"]]],["say","Ni naiz.","I am, not someone else.","Naiz means I am on its own, so adding ni stresses the I."],["note","Zu began as the plural you, just as English you did. It became the everyday singular, so Basque made a new plural, zuek."],["warn","Hi is the intimate you, used between close friends and siblings in some regions and families. With anyone else it can sound too personal or even rude, so stay with zu."],["note","Hura is also that one over there, because Basque has no separate third person pronoun. Haiek is its plural."]],
@@ -8844,7 +8844,7 @@ var LESSONS=[
     titleEu:"Hemen eta han",
     emoji:"🧭",
     blurb:"Where, here, and there, and the question non dago.",
-    intro:"Here are five words for saying where something is. Non is where, hemen is here, hor is there by you, han is there, away from us both, and non dago asks where something is.",
+    intro:"Here you learn to ask where something is, and to answer. Basque has two words for there. One is for near the person you are talking to, and the other is for away from you both.",
     grammar:{title:"Where, here, and there",body:"Non asks where something is, so non dago Ane is where is Ane. Hemen is here, by me. Han is there, away from us both. Between them is hor, there by you. The answer keeps the same dago, so Ane hemen dago is Ane is here. Nora asks where to, and English uses where for both."},
     wordIds:["non","non_dago","hemen","hor","han"],
     tip:[["say","Non dago Ane?","Where is Ane?","Non asks where something is."],["forms",[["hemen","here, by me"],["hor","there, by you"],["han","there, away from us both"]]],["say","Ane hemen dago.","Ane is here.","The answer keeps the same dago."],["say","Hor dago.","It is there, by you."],["note","Nora asks where to, and English uses where for both."]],
@@ -8868,7 +8868,7 @@ var LESSONS=[
     titleEu:"Hau, hori, hura",
     emoji:"\uD83D\uDC49",
     blurb:"Pointing in three steps, and the small words that join a sentence.",
-    intro:"Basque points in three steps where English has two, near me, near you, and away from both of us. This lesson also has the small joining words and, or, and but.",
+    intro:"Basque points in three steps where English has two. Something can be near me, near you, or away from both of us. This lesson also has small words for joining things, offering a choice, and making a contrast.",
     grammar:{title:"Three steps, and two ways to say or",body:"Hau is this, near me. Hori is that, near you. Hura is that over there, away from both of us. These are the same three steps as hemen (here), hor (there by you), and han (over there). The pointing word comes after its noun, so etxe hau is this house. It also carries the plural, so the noun stays bare, and lagun hauek is these friends. Two words mean or. Edo is the everyday or. Ala offers a real choice in a question. Kafea ala tea? expects you to pick one. Eta is and, and baina is but."},
     wordIds:["hau","hori","hauek","horiek","eta","edo","ala","baina"],
     tip:[["forms",[["hau","this, near me"],["hori","that, near you"],["hura","that over there, away from both of us"]]],["note","These are the same three steps as hemen (here), hor (there by you), and han (over there)."],["say","etxe hau","this house","The pointing word comes after its noun."],["say","lagun hauek","these friends","It also carries the plural, so the noun stays bare."],["pair",["edo","the everyday or"],["ala","offers a real choice in a question"]],["say","Kafea ala tea?","Coffee or tea?","Ala expects you to pick one."],["note","Eta is and, and baina is but."]],
@@ -8880,7 +8880,7 @@ var LESSONS=[
     titleEu:"Gero arte",
     emoji:"🌇",
     blurb:"Goodbyes that name the next time, the rest of the day's greetings, and two casual hellos.",
-    intro:"You have egun on for the morning and gau on for the evening. Here are arratsalde on for the afternoon and gabon, which is what people say after dark in the south of the Basque Country. With them come ongi etorri, welcome, two goodbyes that say when you will meet again, a greeting for someone you have not seen in a long time, and two casual hellos, aupa and iepa.",
+    intro:"You already have a greeting for the morning and one for the night. With these words you can greet someone in the afternoon, welcome a guest, say a casual hello, and tell a friend when you will meet again. After dark, gabon is the usual greeting in the south of the Basque Country. Gau on is heard mostly in the north.",
     grammar:{title:"Until later, until tomorrow",body:"Gero arte and bihar arte are a time word plus arte, until, so they mean until later and until tomorrow. Through the day the greetings run egun on, arratsalde on, and gau on, or gabon in the south. Gabon joins gau and on into one word. The b comes from gab-, the form gau takes in much of the southwest. Ongi etorri, welcome, is ongi, well, plus etorri, to come. Aspaldiko is for someone you have not seen in ages, as in Kaixo, aspaldiko! Aupa and iepa are casual hellos, and aupa is also a cheer."},
     wordIds:["aspaldiko","aupa","iepa","gero_arte","bihar_arte","arratsalde_on","gabon","ongi_etorri"],
     tip:[["build",[["gero","later"],["arte","until"]],"gero arte","see you later"],["build",[["bihar","tomorrow"],["arte","until"]],"bihar arte","see you tomorrow"],["note","Through the day the greetings run egun on, arratsalde on, and gau on, or gabon in the south."],["build",[["gau","night"],["on","good"]],"gabon","good evening, good night"],["note","Gabon joins gau and on into one word. The b comes from gab-, the form gau takes in much of the southwest."],["build",[["ongi","well"],["etorri","to come"]],"ongi etorri","welcome"],["say","Kaixo, aspaldiko!","Hello, long time no see!","Aspaldiko is for someone you have not seen in ages."],["say","Aupa, zer moduz?","Hi, how are you?","Aupa is a casual hello between friends. It is also a cheer, as in Aupa neskak!, \"Come on, girls!\""],["say","Iepa, Maite!","Hey, Maite!","Iepa is another casual hi."]],
@@ -8892,7 +8892,7 @@ var LESSONS=[
     titleEu:"Bat, bi, hiru",
     emoji:"\uD83D\uDD22",
     blurb:"The numbers one through ten.",
-    intro:"The numbers one to ten, for prices, ages, times, and amounts. Count them out loud, bat, bi, hiru, lau, bost, sei, zazpi, zortzi, bederatzi, and hamar.",
+    intro:"You need these numbers for prices, ages, times, and amounts. Say them out loud as you learn them. Many larger numbers are built from them.",
     grammar:{title:"How they sound, and what else they do",body:"Lau rhymes with the English now, and sei sounds like say. The z in zazpi and zortzi sounds like the English s, and the h in hiru and hamar is silent. Bat is one and also a, so etxe bat is a house. Bat comes after its noun. Most other numbers come before it, and the noun takes no plural ending. Bi etxe is two houses. From hogei, twenty, Basque counts in twenties. Hogeita hamar, twenty and ten, is 30."},
     wordIds:["bat","bi","hiru","lau","bost","sei","zazpi","zortzi","bederatzi","hamar"],
     tip:[["pair",["lau","rhymes with the English now"],["sei","sounds like say"]],["note","The z in zazpi and zortzi sounds like the English s, and the h in hiru and hamar is silent."],["say","etxe bat","a house","Bat is one and also a."],["note","Bat comes after its noun. Most other numbers come before it, and the noun takes no plural ending. Bi etxe is two houses."],["note","From hogei, twenty, Basque counts in twenties. Hogeita hamar, twenty and ten, is 30."]],
@@ -8904,7 +8904,7 @@ var LESSONS=[
     titleEu:"Familia",
     emoji:"\uD83D\uDC6A",
     blurb:"The people closest to you.",
-    intro:"The household. Mother, father, grandmother, grandfather, a brother, a sister, a son, a daughter, and a child. One of the words depends on whose sister she is. Ahizpa is a woman's sister. A man's sister is arreba, which comes later.",
+    intro:"These are the people at home. One of the words depends on whose sister she is. Ahizpa is a woman's sister. A man's sister is arreba, which comes later.",
     grammar:{title:"The article on the end",body:"Basque has no separate word for the. It adds -a to the end of the noun, so seme is son, and semea is the son. In a sentence like hura haurra da, she is a child, Basque keeps the -a where English says a. Ama and aita already end in -a, so they look the same either way. Amona is ama plus ona, good, and aitona is aita plus ona, literally good mother and good father. The final a of ama and aita drops before ona."},
     wordIds:["ama","aita","anaia","ahizpa","semea","alaba","amona","aitona","familia","haurra"],
     tip:[["note","Basque has no separate word for the. It adds -a to the end of the noun."],["pair",["seme","son"],["semea","the son"]],["note","In a sentence like hura haurra da, she is a child, Basque keeps the -a where English says a."],["note","Ama and aita already end in -a, so they look the same either way."],["build",[["ama","mother"],["ona","good"]],"amona","grandmother"],["build",[["aita","father"],["ona","good"]],"aitona","grandfather"],["note","The final a of ama and aita drops before ona."]],
@@ -8916,7 +8916,7 @@ var LESSONS=[
     titleEu:"Plurala",
     emoji:"\uD83D\uDC65",
     blurb:"The plural ending -ak, and the verbs that go with it.",
-    intro:"One ending makes the plural. Semea is the son, and semeak is the sons. You have already met five plural words, hauek, horiek, haiek, dira, and daude. This lesson puts them to work.",
+    intro:"One ending makes the plural. Semea is the son, and semeak is the sons. The words in this lesson are plurals you have already met, and here you put them to work.",
     grammar:{title:"The -a becomes -ak",body:"For more than one, the article -a becomes -ak. Semea, the son, becomes semeak, the sons, and haurra, the child, becomes haurrak, the children. A word that already ends in -a just adds the k, so alaba gives alabak. The verb changes too. Da becomes dira, and dago becomes daude, so haurra hemen dago is the child is here, and haurrak hemen daude is the children are here. Hauek, horiek, and haiek go with dira and daude in the same way, so haiek anaiak dira is they are brothers. After a number the noun stays bare, as in bi seme, two sons. With -ak it means particular ones, so bi semeak is the two sons."},
     wordIds:["hauek","horiek","haiek","dira","daude"],
     tip:[["build",[["seme","son"],["-ak","the, for more than one"]],"semeak","the sons"],["pair",["haurra","the child"],["haurrak","the children"]],["note","A word that already ends in -a just adds the k, so alaba gives alabak."],["forms",[["one","da","becomes dira"],["one, in a place","dago","becomes daude"]]],["say","Haurrak hemen daude.","The children are here."],["say","Haiek anaiak dira.","They are brothers."],["note","After a number the noun stays bare, as in bi seme, two sons. With -ak it means particular ones, so bi semeak is the two sons."]],
@@ -8928,7 +8928,7 @@ var LESSONS=[
     titleEu:"Nirea eta zurea",
     emoji:"🏷️",
     blurb:"My, your, our, and the word for a name.",
-    intro:"These are the words for whose something is. Nire is my, zure is your, gure is our, and bere is his or her. With them comes izena, name, so you can say who you are.",
+    intro:"This lesson lets you say whose something is, and tell someone your name. The word for his is also the word for her.",
     grammar:{title:"They go in front",body:"Nire, zure, gure, and bere go before the noun and do not change for the plural, so nire ama is my mother, and nire lagunak is my friends. Add the -a and nire becomes nirea, mine. Bere is his, her, or its, because Basque does not mark he or she. In standard Basque bere means his or her own, pointing back to whoever the sentence is about. For someone else's, the standard word is haren, though in Gipuzkoa and Bizkaia many people say bere for both. Nire izena Ane da is my name is Ane. The Lord's Prayer opens with Gure Aita, Our Father."},
     wordIds:["nire","zure","gure","bere","izena"],
     tip:[["note","Nire, zure, gure, and bere go before the noun and do not change for the plural."],["pair",["nire ama","my mother"],["nire lagunak","my friends"]],["note","Add the -a and nire becomes nirea, mine."],["note","Bere is his, her, or its, because Basque does not mark he or she."],["note","In standard Basque bere means his or her own, pointing back to whoever the sentence is about. For someone else's, the standard word is haren, though in Gipuzkoa and Bizkaia many people say bere for both."],["say","Nire izena Ane da.","My name is Ane."],["note","The Lord's Prayer opens with Gure Aita, Our Father."]],
@@ -10340,10 +10340,10 @@ var LESSON_ES={
  "tip":[["note","On significa bueno y va en segundo lugar."],["build",[["egun","día"],["on","bueno"]],"egun on","buenos días"],["build",[["gau","noche"],["on","bueno"]],"gau on","buenas noches"],["note","Gau on se oye sobre todo en el norte de Euskal Herria. En el sur, cuando ya es de noche, el saludo habitual es gabon."]]
 },
 "l02_pronouns":{
- "h":"7147c7d9",
+ "h":"27ec1536",
  "title":"Yo, tú y nosotros",
  "blurb":"Los pronombres y por qué el euskera los omite tan a menudo.",
- "intro":"Estos son los pronombres. El pronombre ni es yo, zu es tú, gu es nosotros, zuek es vosotros, hura es él, ella o aquello y haiek es ellos. El euskera casi siempre los omite, igual que el español, porque el verbo ya indica quién actúa. Se usan para dar énfasis o marcar un contraste.",
+ "intro":"Estas son las palabras para decir quién hace algo. El euskera casi siempre las omite, igual que el español, porque el verbo ya indica quién actúa. Se usan para dar énfasis o marcar un contraste.",
  "gtitle":"Ni, zu, hi y hura",
  "tip":[["forms",[["ni","yo"],["zu","tú"],["hi","tú, de mucha confianza"],["gu","nosotros"],["zuek","vosotros"],["hura","él, ella, aquello"],["haiek","ellos"]]],["say","Ni naiz.","Soy yo, no otra persona.","Naiz ya significa soy por sí solo, así que, si añades el pronombre ni, recalcas el yo."],["note","Zu era en origen el plural, igual que el vos del español, que también empezó como plural. Pasó a ser el singular de todos los días, así que el euskera creó un plural nuevo, zuek."],["warn","Hi es el tú de mucha confianza, que se usa entre amigos íntimos y hermanos en algunas zonas y familias. Con cualquier otra persona puede sonar demasiado personal o incluso grosero, así que quédate con zu."],["note","Hura también es aquel de allí, porque el euskera no tiene un pronombre de tercera persona aparte. Haiek es su plural."]]
 },
@@ -10356,10 +10356,10 @@ var LESSON_ES={
  "tip":[["note","Izan es ser, para decir quién eres y qué eres."],["forms",[["ni","naiz","soy"],["zu","zara","eres"],["hura","da","es"],["gu","gara","somos"],["zuek","zarete","sois"],["haiek","dira","son"]]],["note","Cada forma ya indica su sujeto, así que naiz por sí solo es una frase completa."],["say","Hau ura da.","Esto es agua."]]
 },
 "l84_herethere":{
- "h":"cbbca951",
+ "h":"0c9a92f2",
  "title":"Aquí y allí",
  "blurb":"Dónde, aquí y allí, y la pregunta non dago.",
- "intro":"Estas son cinco palabras para decir dónde está algo. Non es dónde y hemen es aquí. Hor es ahí, cerca de ti. La palabra han es allí, lejos de los dos. Non dago pregunta dónde está algo.",
+ "intro":"Aquí aprendes a preguntar dónde está algo, y a responder. El euskera distingue ahí y allí, igual que el español. Uno es para lo que está cerca de la persona con quien hablas, y el otro para lo que está lejos de los dos.",
  "gtitle":"Dónde, aquí y allí",
  "tip":[["say","Non dago Ane?","¿Dónde está Ane?","Non pregunta dónde está algo."],["forms",[["hemen","aquí, cerca de mí"],["hor","ahí, cerca de ti"],["han","allí, lejos de los dos"]]],["say","Ane hemen dago.","Ane está aquí.","La respuesta mantiene el mismo dago."],["say","Hor dago.","Está ahí, cerca de ti."],["note","Nora pregunta adónde."]]
 },
@@ -10372,50 +10372,50 @@ var LESSON_ES={
  "tip":[["note","Egon es estar, para decir dónde está algo y cómo está alguien. Un lugar normalmente lleva egon, incluso uno que nunca cambia. Un ejemplo es Bilbo Bizkaian dago, \"Bilbao está en Bizkaia\"."],["forms",[["ni","nago","estoy"],["zu","zaude","estás"],["hura","dago","está"],["gu","gaude","estamos"],["zuek","zaudete","estáis"],["haiek","daude","están"]]],["say","Nongoa zara?","¿De dónde eres?","De dónde eres forma parte de quién eres, así que lleva izan."],["say","Non zaude?","¿Dónde estás?","Dónde estás lleva egon."],["note","Ya has usado dago, en non dago. Egon también significa quedarse."]]
 },
 "l03_pointing":{
- "h":"31280106",
+ "h":"a27fe8ce",
  "title":"Este, ese, y, pero",
  "blurb":"Señalar en tres pasos y las palabras pequeñas que unen una frase.",
- "intro":"El euskera señala en tres pasos, igual que el español, cerca de mí, cerca de ti y lejos de los dos. Esta lección trae también las palabras pequeñas para decir y, o y pero.",
+ "intro":"El euskera señala en tres pasos, igual que el español. Algo puede estar cerca de mí, cerca de ti o lejos de los dos. Esta lección trae también palabras pequeñas para unir cosas, dar a elegir y marcar un contraste.",
  "gtitle":"Tres pasos y dos maneras de decir o",
  "tip":[["forms",[["hau","este, cerca de mí"],["hori","ese, cerca de ti"],["hura","aquel, lejos de los dos"]]],["note","Son los mismos tres pasos que hemen (aquí), hor (ahí) y han (allí)."],["say","etxe hau","esta casa","La palabra que señala va detrás de su sustantivo."],["say","lagun hauek","estos amigos","También lleva el plural, así que el sustantivo queda sin terminación."],["pair",["edo","el o de todos los días"],["ala","ofrece una elección real en una pregunta"]],["say","Kafea ala tea?","¿Café o té?","Ala espera que elijas uno."],["note","Eta significa y. Baina significa pero."]]
 },
 "l85_seeyou":{
- "h":"1cd77c8b",
+ "h":"2b1a53e3",
  "title":"Hasta luego",
  "blurb":"Despedidas que dicen cuándo os veréis, el resto de los saludos del día y dos saludos informales.",
- "intro":"Ya tienes egun on para la mañana y gau on para la noche. Ahora llegan arratsalde on para la tarde y gabon, que es lo que se dice de noche en el sur de Euskal Herria. Con ellos vienen ongi etorri, bienvenido, dos despedidas que dicen cuándo os volveréis a ver, un saludo para alguien a quien no ves desde hace mucho y dos saludos informales, aupa y iepa.",
+ "intro":"Ya tienes un saludo para la mañana y otro para la noche. Con estas palabras puedes saludar por la tarde, dar la bienvenida, saludar de manera informal y decirle a un amigo cuándo os volveréis a ver. De noche, gabon es el saludo habitual en el sur de Euskal Herria. Gau on se oye sobre todo en el norte.",
  "gtitle":"Hasta luego, hasta mañana",
  "tip":[["build",[["gero","luego"],["arte","hasta"]],"gero arte","hasta luego"],["build",[["bihar","mañana"],["arte","hasta"]],"bihar arte","hasta mañana"],["note","A lo largo del día los saludos son egun on, arratsalde on y gau on, o gabon en el sur."],["build",[["gau","noche"],["on","bueno"]],"gabon","buenas noches"],["note","Gabon une gau y on en una sola palabra. La b viene de gab-, la forma que toma gau en buena parte del suroeste."],["build",[["ongi","bien"],["etorri","venir"]],"ongi etorri","bienvenido"],["say","Kaixo, aspaldiko!","¡Hola, cuánto tiempo!","Aspaldiko se dice a alguien a quien no ves desde hace siglos."],["say","Aupa, zer moduz?","Hola, ¿qué tal?","Aupa es un hola informal entre amigos. También sirve para animar, como en Aupa neskak!, \"¡Ánimo, chicas!\"."],["say","Iepa, Maite!","¡Hola, Maite!","Iepa es otro saludo informal."]]
 },
 "l2_numbers":{
- "h":"4a91d832",
+ "h":"d104ba3f",
  "title":"Contar hasta diez",
  "blurb":"Los números del uno al diez.",
- "intro":"Los números del uno al diez, para precios, edades, horas y cantidades. Cuéntalos en voz alta, bat, bi, hiru, lau, bost, sei, zazpi, zortzi, bederatzi y hamar.",
+ "intro":"Necesitas estos números para precios, edades, horas y cantidades. Dilos en voz alta mientras los aprendes. Muchos números mayores se forman con ellos.",
  "gtitle":"Cómo suenan y qué más hacen",
  "tip":[["pair",["lau","suena como la primera sílaba de laurel"],["sei","suena como seis sin la s final"]],["note","La z de zazpi y zortzi suena parecida a una s, no como la z del español, y la h de hiru y hamar es muda."],["say","etxe bat","una casa","Bat es uno y también un o una."],["note","Bat va detrás de su sustantivo. La mayoría de los demás números van delante y el sustantivo no lleva terminación de plural. Bi etxe es dos casas."],["note","A partir de hogei, veinte, el euskera cuenta de veinte en veinte. Hogeita hamar, veinte y diez, es 30."]]
 },
 "l3_family":{
- "h":"c0072e92",
+ "h":"9c5b5dff",
  "title":"La familia",
  "blurb":"Las personas más cercanas a ti.",
- "intro":"La gente de casa. Madre, padre, abuela, abuelo, un hermano, una hermana, un hijo, una hija y un niño. Una de las palabras cambia según de quién sea la hermana. Ahizpa es la hermana de una mujer. La hermana de un hombre es arreba, que llega más adelante.",
+ "intro":"Esta es la gente de casa. Una de las palabras cambia según de quién sea la hermana. Ahizpa es la hermana de una mujer. La hermana de un hombre es arreba, que llega más adelante.",
  "gtitle":"El artículo al final",
  "tip":[["note","El euskera no tiene una palabra aparte para el o la. Añade -a al final del sustantivo."],["pair",["seme","hijo"],["semea","el hijo"]],["note","En una frase como hura haurra da, \"Es una niña\", el euskera mantiene la -a donde el español dice un o una."],["note","Ama y aita ya terminan en -a, así que quedan igual de las dos maneras."],["build",[["ama","madre"],["ona","buena"]],"amona","abuela"],["build",[["aita","padre"],["ona","bueno"]],"aitona","abuelo"],["note","La a final de ama y aita cae delante de ona."]]
 },
 "l89_plural":{
- "h":"e8b9c38c",
+ "h":"e13a3180",
  "title":"Más de uno",
  "blurb":"La terminación de plural -ak y los verbos que la acompañan.",
- "intro":"Una sola terminación hace el plural. Semea es el hijo y semeak es los hijos. Ya conoces cinco palabras en plural, hauek, horiek, haiek, dira y daude. Esta lección las pone a trabajar.",
+ "intro":"Una sola terminación hace el plural. Semea es el hijo y semeak es los hijos. Las palabras de esta lección son plurales que ya conoces, y aquí las pones a trabajar.",
  "gtitle":"La -a se convierte en -ak",
  "tip":[["build",[["seme","hijo"],["-ak","los o las, para más de uno"]],"semeak","los hijos"],["pair",["haurra","el niño"],["haurrak","los niños"]],["note","Una palabra que ya termina en -a solo añade la k, así que alaba pasa a ser alabak."],["forms",[["uno","da","pasa a ser dira"],["uno, en un lugar","dago","pasa a ser daude"]]],["say","Haurrak hemen daude.","Los niños están aquí."],["say","Haiek anaiak dira.","Ellos son hermanos."],["note","Detrás de un número el sustantivo va sin terminación, como en bi seme, dos hijos. Con -ak se refiere a unos en concreto, así que bi semeak es los dos hijos."]]
 },
 "l86_mine":{
- "h":"9602f0cd",
+ "h":"6cdd7f42",
  "title":"Mío y tuyo",
  "blurb":"Mi, tu, nuestro y la palabra para nombre.",
- "intro":"Estas son las palabras para decir de quién es algo. Nire es mi, zure es tu, gure es nuestro y bere es su, de él o de ella. Con ellas llega izena, nombre, para que puedas decir quién eres.",
+ "intro":"Esta lección te permite decir de quién es algo, y cómo te llamas. La palabra para de él sirve también para de ella, igual que su en español.",
  "gtitle":"Van delante",
  "tip":[["note","Nire, zure, gure y bere van delante del sustantivo y no cambian en plural."],["pair",["nire ama","mi madre"],["nire lagunak","mis amigos"]],["note","Añade la -a y nire se convierte en nirea, el mío."],["note","Bere es su, de él, de ella o de una cosa. El euskera no distingue entre él y ella."],["note","En euskera estándar bere significa su propio, y remite a la persona de la que habla la frase. Para lo que es de otra persona, la palabra estándar es haren, aunque en Gipuzkoa y Bizkaia mucha gente dice bere para las dos cosas."],["say","Nire izena Ane da.","Mi nombre es Ane."],["note","El padrenuestro empieza con Gure Aita, Padre nuestro."]]
 },
@@ -11490,7 +11490,19 @@ function skipTestWords(lessons){
 // read for false matches, since some Basque words are also English or
 // Spanish words (on, hi, ni, su, da, lo, ama). Its list names any Basque
 // word the text uses that is not one of the lesson's own cards.
-var MARK_WORDS_LESSONS={l1_greetings:["gabon","on"]};
+var MARK_WORDS_LESSONS={
+  l1_greetings:["gabon","on"],
+  l02_pronouns:["naiz"],
+  l75_izan:["egon"],
+  l84_herethere:["dago","nora"],
+  l76_egon:["izan","non dago","Bilbo Bizkaian dago"],
+  l03_pointing:["hemen","hor","han","hura"],
+  l85_seeyou:["egun on","gau on","gau","on","gab-","Aupa neskak"],
+  l2_numbers:["hogei","hogeita hamar","bi etxe"],
+  l3_family:["arreba","ona","hura haurra da"],
+  l89_plural:["semea","semeak","alaba","alabak","bi seme","bi semeak"],
+  l86_mine:["nirea","haren","Gure Aita"]
+};
 var WORD_MARK={color:"#0E7A40",fontWeight:800};
 function markWords(text,words,extra){
   var heads=[];
