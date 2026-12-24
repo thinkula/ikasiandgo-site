@@ -6797,7 +6797,7 @@ function OrduegiScreen(props){
             <div key={i} style={{flex:1,height:4,borderRadius:2,backgroundColor:i<stage?"rgba(255,255,255,0.9)":i===stage?"#fff":"rgba(255,255,255,0.22)",transition:"background-color 0.4s ease"}}/>
           );})}
         </div>
-        <p style={{margin:"6px 0 0",fontSize:11,color:"rgba(255,255,255,0.5)",fontWeight:700,position:"relative"}}>{TX("STEP ","PASO ")}{stage+1}{TX(" OF "," DE ")}{scenario.stages.length}</p>
+        <p style={{margin:"6px 0 0",fontSize:11,color:"#fff",fontWeight:700,position:"relative"}}>{TX("STEP ","PASO ")}{stage+1}{TX(" OF "," DE ")}{scenario.stages.length}</p>
       </div>
 
       {/* Timer bar */}
@@ -8644,7 +8644,7 @@ function ArbolaScreen(props){
             <div key={i} style={{flex:1,height:4,borderRadius:2,backgroundColor:i<step?"rgba(255,255,255,0.9)":i===step?"#fff":"rgba(255,255,255,0.22)",transition:"background-color 0.4s ease"}}/>
           );})}
         </div>
-        <p style={{margin:"6px 0 0",fontSize:11,color:"rgba(255,255,255,0.5)",fontWeight:700,position:"relative"}}>{TX("MEMBER ","MIEMBRO ")}{step+1}{TX(" OF "," DE ")}{family.members.length}</p>
+        <p style={{margin:"6px 0 0",fontSize:11,color:"#fff",fontWeight:700,position:"relative"}}>{TX("MEMBER ","MIEMBRO ")}{step+1}{TX(" OF "," DE ")}{family.members.length}</p>
       </div>
 
       <div style={{padding:"12px 14px",display:"flex",flexDirection:"column",gap:10}}>
