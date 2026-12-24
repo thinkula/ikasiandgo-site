@@ -8941,7 +8941,7 @@ var LESSONS=[
     titleEu:"Koloreak",
     emoji:"\uD83C\uDFA8",
     blurb:"Nine colors, and the word for color.",
-    intro:"Nine colors and the word for color itself. The Basque flag, the ikurrina, is red, green, and white, and all three are here, as gorria, berdea, and zuria.",
+    intro:"These words let you say what color something is. The Basque flag, the ikurrina, is red, green, and white. Those are gorria, berdea, and zuria.",
     grammar:{title:"Where the -a goes",body:"The color comes after the thing it describes, so etxe gorria is the red house, literally house red. The -a has moved. Etxea drops its article and gorria carries it, because the article sits at the end of the whole phrase. Do not confuse horia (yellow) with hori (that). Liburu horia is the yellow book, and liburu hori is that book."},
     wordIds:["gorria","urdina","berdea","zuria","beltza","horia","laranja","morea","arrosa","kolore"],
     tip:[["say","etxe gorria","the red house","The color comes after the thing it describes, so it is literally house red."],["note","The -a has moved. Etxea drops its article and gorria carries it, because the article sits at the end of the whole phrase."],["warn","Do not confuse horia (yellow) with hori (that)."],["pair",["liburu horia","the yellow book"],["liburu hori","that book"]]],
@@ -8953,7 +8953,7 @@ var LESSONS=[
     titleEu:"Janaria eta edaria",
     emoji:"\uD83C\uDF7D\uFE0F",
     blurb:"What is on the table, and the verbs for eating and drinking.",
-    intro:"The food on the table. Water, bread, coffee, fish, meat, fruit, and cheese, with the verbs for eating and drinking. Ogia eta gazta, bread and cheese, is a classic pair.",
+    intro:"These are everyday things to eat and drink, with the verbs that go with them. Join two of them with eta, as in ogia eta gazta (bread and cheese).",
     grammar:{title:"Eating and drinking",body:"Jan is to eat, and janaria is food. Edan is to drink, and edaria is a drink. Jan eta edan is eat and drink. Ura shows the article plainly, since ur is water and ura is the water."},
     wordIds:["ura","ogia","kafea","janaria","arraina","haragia","fruta","gazta","jan","edan"],
     tip:[["pair",["jan","to eat"],["janaria","food"]],["pair",["edan","to drink"],["edaria","a drink"]],["say","Jan eta edan.","Eat and drink."],["pair",["ur","water"],["ura","the water"]]],
@@ -8965,7 +8965,7 @@ var LESSONS=[
     titleEu:"Egunak eta asteak",
     emoji:"\uD83D\uDD53",
     blurb:"Today, tomorrow, yesterday, and the word for when.",
-    intro:"Start with three. Gaur is today, bihar is tomorrow, and atzo is yesterday. Around them are now, later, day, night, the week, the weekend, and noiz, the word for when.",
+    intro:"Noiz asks when something happens. With these words you can talk about the past, the present, and the days ahead.",
     grammar:{title:"The week, and how often",body:"Asteburua, the weekend, is aste, week, plus buru, which means head and also end. Literally week-end. Add -ero for how often, so egunero is every day, and astero is every week. After a final e the two e's merge, so aste gives astero. Do not mix up bihar (tomorrow) with behar (need). They are one vowel apart."},
     wordIds:["gaur","bihar","atzo","orain","gero","eguna","gaua","astea","asteburua","noiz"],
     tip:[["build",[["aste","week"],["buru","head, and also end"]],"asteburua","the weekend"],["note","Literally week-end."],["note","Add -ero for how often."],["pair",["egunero","every day"],["astero","every week"]],["note","After a final e the two e's merge, so aste gives astero."],["warn","Do not mix up bihar (tomorrow) with behar (need). They are one vowel apart."]],
@@ -8977,7 +8977,7 @@ var LESSONS=[
     titleEu:"Hara eta hona",
     emoji:"\uD83D\uDDFA\uFE0F",
     blurb:"The house, the street, the train, the bus, left, and right.",
-    intro:"Words for finding your way in a town. The house, the street, the city, the train, the bus, a restaurant, left, and right. You can already ask where each one is with non dago.",
+    intro:"These words help you find your way in a town. You can already ask where something is with non dago. Now you have places to ask about, and left and right for the answer.",
     grammar:{title:"Left, right, and the eating house",body:"Ezkerra is left and eskuina is right. To the left is ezkerrera, and to the right is eskuinera. Jatetxea, restaurant, is jate, eating, plus etxe, house, so it is an eating house. Jate comes from jan, to eat. With non dago you can ask for any of them, so non dago trena is where is the train."},
     wordIds:["etxea","kalea","hiria","trena","autobusa","jatetxea","ezkerra","eskuina"],
     tip:[["pair",["ezkerra","left"],["eskuina","right"]],["pair",["ezkerrera","to the left"],["eskuinera","to the right"]],["build",[["jate","eating"],["etxe","house"]],"jatetxea","restaurant"],["note","Literally an eating house. Jate (eating) comes from jan (to eat)."],["say","Non dago trena?","Where is the train?","With non dago you can ask for any of them."]],
@@ -8989,7 +8989,7 @@ var LESSONS=[
     titleEu:"Noa, zoaz, doa",
     emoji:"🚶",
     blurb:"I am going, you are going, and where to.",
-    intro:"Joan is to go. Here are four of its forms. Noa is I am going, zoaz is you are going, doa is he, she, or it is going, and goaz is we are going. They are for going now. For a habit, like I go every Sunday, Basque uses another form you will meet later.",
+    intro:"Joan is to go. Its forms already say who is going, so noa on its own is I am going. They are for going now. For a habit, like I go every Sunday, Basque uses another form you will meet later.",
     grammar:{title:"The person is inside the verb",body:"Joan is to go. It carries the person inside itself, the way naiz and nago do, in noa, zoaz, doa, and goaz. The place you are going to takes -ra on the end, so etxera noa is I am going home, and jatetxera goaz is we are going to the restaurant. Nora zoaz asks where are you going."},
     wordIds:["noa","zoaz","doa","goaz"],
     tip:[["note","Joan is to go. It carries the person inside itself, the way naiz and nago do."],["forms",[["ni","noa","I am going"],["zu","zoaz","you are going"],["hura","doa","he, she, or it is going"],["gu","goaz","we are going"]]],["say","Etxera noa.","I am going home.","The place you are going to takes -ra on the end."],["say","Jatetxera goaz.","We are going to the restaurant."],["say","Nora zoaz?","Where are you going?"]],
@@ -9037,7 +9037,7 @@ var LESSONS=[
     titleEu:"Nahi dut",
     emoji:"👍",
     blurb:"I want it, I like it, and how each is built.",
-    intro:"Nahi dut is I want, and gustatzen zait is I like it. Atsegin dut is another way to say I like it, built with dut like nahi dut.",
+    intro:"Here you learn to say what you want and what you like. Nahi dut (I want) is built with the dut you know. Gustatzen zait (I like it) works the other way round, with the thing you like as the subject.",
     grammar:{title:"Want takes dut, like does not",body:"Nahi dut is nahi, want, plus the dut you know, so kafe bat nahi dut is I want a coffee. For you it is nahi duzu. Gustatzen zait works the other way round. It is literally it is pleasing to me, so the thing you like is the subject, and kafea gustatzen zait is I like coffee. So it is never nik. If you add a pronoun, it is niri, to me. An example is niri kafea gustatzen zait. For you it is gustatzen zaizu, and gustatzen zaizu? asks do you like it. For more than one thing the verb becomes zaizkit, so sagarrak gustatzen zaizkit is I like apples. Atsegin dut says the same with dut."},
     wordIds:["nahi","gustatzen_zait","atsegin"],
     tip:[["say","Kafe bat nahi dut.","I want a coffee.","Nahi dut is nahi, want, plus the dut you know. For you it is nahi duzu."],["say","Kafea gustatzen zait.","I like coffee.","Gustatzen zait works the other way round. It is literally it is pleasing to me, so the thing you like is the subject."],["note","So it is never nik. If you add a pronoun, it is niri, to me. An example is niri kafea gustatzen zait."],["note","For you it is gustatzen zaizu. Gustatzen zaizu? asks do you like it."],["say","Sagarrak gustatzen zaizkit.","I like apples.","For more than one thing the verb becomes zaizkit."],["note","Atsegin dut says the same with dut."]],
@@ -9049,7 +9049,7 @@ var LESSONS=[
     titleEu:"Solasean",
     emoji:"\uD83D\uDCAC",
     blurb:"Question words and useful phrases.",
-    intro:"Four question words. Zer is what, nor is who, nola is how, and zenbat is how many or how much. With them come zer moduz, how are you, and its answer ondo. Then three things to say when you are lost, I do not understand, slowly, and help.",
+    intro:"With these words you can ask how someone is, who they are, and what something costs. You can also say that you do not understand, ask someone to speak slowly, or call for help.",
     grammar:{title:"The question words",body:"The question word sits right before the verb, so nor da hori is who is that, and zer nahi duzu is what do you want. Nola duzu izena asks your name, literally how do you have the name. Zenbat da asks the price. When it goes too fast, say ez dut ulertzen, I do not understand, and poliki hitz egin, mesedez, please speak slowly."},
     wordIds:["zer_moduz","ondo","nola","zer","nor","zenbat","hitz_egin","ez_dut_ulertzen","poliki","laguntza"],
     tip:[["note","The question word sits right before the verb."],["pair",["Nor da hori?","Who is that?"],["Zer nahi duzu?","What do you want?"]],["say","Nola duzu izena?","What is your name?","Literally how do you have the name."],["say","Zenbat da?","How much is it?","Zenbat da asks the price."],["say","Ez dut ulertzen.","I do not understand.","Say it when it goes too fast."],["say","Poliki hitz egin, mesedez.","Please speak slowly."]],
@@ -10421,42 +10421,42 @@ var LESSON_ES={
  "tip":[["note","Nire, zure, gure y bere van delante del sustantivo y no cambian en plural."],["pair",["nire ama","mi madre"],["nire lagunak","mis amigos"]],["note","Añade la -a y nire se convierte en nirea, el mío."],["note","Bere es su, de él, de ella o de una cosa. El euskera no distingue entre él y ella."],["note","En euskera estándar bere significa su propio, y remite a la persona de la que habla la frase. Para lo que es de otra persona, la palabra estándar es haren, aunque en Gipuzkoa y Bizkaia mucha gente dice bere para las dos cosas."],["say","Nire izena Ane da.","Mi nombre es Ane."],["note","El padrenuestro empieza con Gure Aita, Padre nuestro."]]
 },
 "l4_colors":{
- "h":"6dc99231",
+ "h":"72107fab",
  "title":"Los colores",
  "blurb":"Nueve colores y la palabra para color.",
- "intro":"Nueve colores y la propia palabra color. La bandera vasca, la ikurrina, es roja, verde y blanca, y los tres colores están aquí, gorria, berdea y zuria.",
+ "intro":"Estas palabras te permiten decir de qué color es algo. La bandera vasca, la ikurrina, es roja, verde y blanca. Esos colores son gorria, berdea y zuria.",
  "gtitle":"Dónde va la -a",
  "tip":[["say","etxe gorria","la casa roja","El color va detrás de lo que describe, igual que en español."],["note","La -a se ha movido. Etxea pierde su artículo y lo lleva gorria, porque el artículo va al final de todo el grupo."],["warn","No confundas horia (amarillo) con hori (ese)."],["pair",["liburu horia","el libro amarillo"],["liburu hori","ese libro"]]]
 },
 "l5_food":{
- "h":"99211eaf",
+ "h":"e8c9ebc8",
  "title":"Comida y bebida",
  "blurb":"Lo que hay en la mesa y los verbos comer y beber.",
- "intro":"La comida de la mesa. Agua, pan, café, pescado, carne, fruta y queso, con los verbos comer y beber. Ogia eta gazta, pan y queso, es una pareja clásica.",
+ "intro":"Estas son cosas de todos los días para comer y beber, con los verbos que las acompañan. Une dos de ellas con eta, como en ogia eta gazta (pan y queso).",
  "gtitle":"Comer y beber",
  "tip":[["pair",["jan","comer"],["janaria","comida"]],["pair",["edan","beber"],["edaria","una bebida"]],["say","Jan eta edan.","Come y bebe."],["pair",["ur","agua"],["ura","el agua"]]]
 },
 "l6_time":{
- "h":"68b6e0b9",
+ "h":"30046727",
  "title":"Días y semanas",
  "blurb":"Hoy, mañana, ayer y la palabra para cuándo.",
- "intro":"Empieza por tres. Gaur es hoy, bihar es mañana y atzo es ayer. A su alrededor están las palabras para ahora, luego, día, noche, semana y fin de semana, además de noiz, la palabra para cuándo.",
+ "intro":"Noiz pregunta cuándo pasa algo. Con estas palabras puedes hablar del pasado, del presente y de los días que vienen.",
  "gtitle":"La semana y cada cuánto",
  "tip":[["build",[["aste","semana"],["buru","cabeza, y también fin"]],"asteburua","el fin de semana"],["note","Se forma igual que el español fin de semana."],["note","Añade -ero para decir cada cuánto."],["pair",["egunero","todos los días"],["astero","todas las semanas"]],["note","Detrás de una e final las dos e se funden, así que aste pasa a ser astero."],["warn","No confundas bihar (mañana) con behar (necesitar). Solo las separa una vocal."]]
 },
 "l7_travel":{
- "h":"558cc76d",
+ "h":"c87050ac",
  "title":"De aquí para allá",
  "blurb":"La casa, la calle, el tren, el autobús, izquierda y derecha.",
- "intro":"Palabras para orientarte en un pueblo o una ciudad. La casa, la calle, la ciudad, el tren, el autobús, un restaurante, izquierda y derecha. Ya puedes preguntar dónde está cada uno con non dago.",
+ "intro":"Estas palabras te ayudan a orientarte en un pueblo o una ciudad. Ya puedes preguntar dónde está algo con non dago. Ahora tienes lugares por los que preguntar, e izquierda y derecha para la respuesta.",
  "gtitle":"Izquierda, derecha y la casa de comer",
  "tip":[["pair",["ezkerra","izquierda"],["eskuina","derecha"]],["pair",["ezkerrera","a la izquierda"],["eskuinera","a la derecha"]],["build",[["jate","el comer"],["etxe","casa"]],"jatetxea","restaurante"],["note","Literalmente una casa de comer. Jate (la acción de comer) viene de jan (comer)."],["say","Non dago trena?","¿Dónde está el tren?","Con non dago puedes preguntar por cualquiera de ellos."]]
 },
 "l88_going":{
- "h":"45851850",
+ "h":"3b061c00",
  "title":"Voy, vas, va",
  "blurb":"Voy, vas y adónde.",
- "intro":"Joan es ir. Estas son cuatro de sus formas. Noa es voy, zoaz es vas, doa es va y goaz es vamos. Se usan para decir que vas ahora mismo. Para una costumbre, como voy todos los domingos, el euskera usa otra forma que verás más adelante.",
+ "intro":"Joan es ir. Sus formas ya dicen quién va, así que noa por sí sola es voy. Se usan para decir que vas ahora mismo. Para una costumbre, como voy todos los domingos, el euskera usa otra forma que verás más adelante.",
  "gtitle":"La persona va dentro del verbo",
  "tip":[["note","Joan es ir. Lleva la persona dentro, igual que naiz y nago."],["forms",[["ni","noa","voy"],["zu","zoaz","vas"],["hura","doa","va"],["gu","goaz","vamos"]]],["say","Etxera noa.","Voy a casa.","El lugar al que vas lleva -ra al final."],["say","Jatetxera goaz.","Vamos al restaurante."],["say","Nora zoaz?","¿Adónde vas?"]]
 },
@@ -10485,18 +10485,18 @@ var LESSON_ES={
  "tip":[["note","Las seis empiezan por du."],["forms",[["nik","dut","lo tengo"],["zuk","duzu","lo tienes"],["hark","du","lo tiene"],["guk","dugu","lo tenemos"],["zuek","duzue","lo tenéis"],["haiek","dute","lo tienen"]]],["note","Dut es du más -t y duzu es du más -zu. Du no lleva terminación."],["note","Pon las terminaciones al lado de los pronombres y verás que coinciden. La -zu viene de zu, la -gu de gu y la -zue de zuek."],["note","Las seis son para una sola cosa. Varias cosas llevan otra serie, como dituzu. Dituzu es los tienes y llega con la pregunta sobre tu edad."]]
 },
 "l87_want":{
- "h":"96fd897e",
+ "h":"fb96edb7",
  "title":"Quiero, me gusta",
  "blurb":"Lo quiero, me gusta y cómo se construye cada uno.",
- "intro":"Nahi dut es quiero y gustatzen zait es me gusta. Atsegin dut es otra manera de decir me gusta, y se construye con dut, como nahi dut.",
+ "intro":"Aquí aprendes a decir lo que quieres y lo que te gusta. Nahi dut (quiero) se construye con el dut que ya conoces. Gustatzen zait (me gusta) funciona al revés, igual que en español, con lo que te gusta como sujeto.",
  "gtitle":"Querer lleva dut, gustar no",
  "tip":[["say","Kafe bat nahi dut.","Quiero un café.","Nahi dut es nahi, querer, más el dut que ya conoces. Para decir quieres se usa nahi duzu."],["say","Kafea gustatzen zait.","Me gusta el café.","Gustatzen zait funciona al revés, igual que el español me gusta. Lo que te gusta es el sujeto."],["note","Por eso nunca es nik. Si añades un pronombre, es niri, a mí. Un ejemplo es niri kafea gustatzen zait."],["note","Para decir te gusta se usa gustatzen zaizu. Gustatzen zaizu? pregunta \"¿Te gusta?\"."],["say","Sagarrak gustatzen zaizkit.","Me gustan las manzanas.","Para más de una cosa el verbo pasa a ser zaizkit."],["note","Atsegin dut dice lo mismo con dut."]]
 },
 "l16_conversation":{
- "h":"95426d91",
+ "h":"f41daca2",
  "title":"Para conversar",
  "blurb":"Palabras para preguntar y frases útiles.",
- "intro":"Cuatro palabras para preguntar. Zer es qué, nor es quién, nola es cómo y zenbat es cuánto o cuántos. Con ellas llegan zer moduz, qué tal, y su respuesta ondo. Después, tres cosas que decir cuando te pierdes, no entiendo, despacio y ayuda.",
+ "intro":"Con estas palabras puedes preguntar cómo está alguien, quién es y cuánto cuesta algo. También puedes decir que no entiendes, pedir que te hablen despacio o pedir ayuda.",
  "gtitle":"Las palabras para preguntar",
  "tip":[["note","La palabra para preguntar va justo delante del verbo."],["pair",["Nor da hori?","¿Quién es ese?"],["Zer nahi duzu?","¿Qué quieres?"]],["say","Nola duzu izena?","¿Cómo te llamas?","Literalmente cómo tienes el nombre."],["say","Zenbat da?","¿Cuánto es?","Zenbat da pregunta el precio."],["say","Ez dut ulertzen.","No entiendo.","Dilo cuando vayan demasiado rápido."],["say","Poliki hitz egin, mesedez.","Habla despacio, por favor."]]
 },
@@ -11502,7 +11502,17 @@ var MARK_WORDS_LESSONS={
   l2_numbers:["hogei","hogeita hamar","bi etxe"],
   l3_family:["arreba","ona","hura haurra da"],
   l89_plural:["semea","semeak","alaba","alabak","bi seme","bi semeak"],
-  l86_mine:["nirea","haren","Gure Aita"]
+  l86_mine:["nirea","haren","Gure Aita"],
+  l4_colors:["ikurrina","etxea","hori"],
+  l5_food:["eta","ogia eta gazta"],
+  l6_time:["aste","astero","behar"],
+  l7_travel:["jate","jan","non dago"],
+  l88_going:["joan","naiz","nago"],
+  l80_cases:["non dago","hemen","hemenera","Bilbon","Bilbora","Bilbotik","Gasteizen","Gasteizera","Gasteiztik"],
+  l77_ergative:["ni","zuek","haiek","Anek ogia jan du","Mikelek","izan","egon","Ni etxera noa","ogia"],
+  l78_ukan:["dut","dituzu"],
+  l87_want:["nahi dut","dut","nik","niri","niri kafea gustatzen zait","gustatzen zaizu","atsegin dut"],
+  l16_conversation:[]
 };
 var WORD_MARK={color:"#0E7A40",fontWeight:800};
 function markWords(text,words,extra){
