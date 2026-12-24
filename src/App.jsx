@@ -5946,7 +5946,7 @@ function BasqueKitchenScreen(props){
             </div>
           );})}
         </div>
-        <p style={{margin:"8px 0 0",fontSize:11,color:"rgba(255,255,255,0.55)",fontWeight:700,position:"relative"}}>{TX("STEP ","PASO ")}{stage+1}{TX(" OF "," DE ")}{dish.stages.length}</p>
+        <p style={{margin:"8px 0 0",fontSize:11,color:"#fff",fontWeight:700,position:"relative"}}>{TX("STEP ","PASO ")}{stage+1}{TX(" OF "," DE ")}{dish.stages.length}</p>
       </div>
 
       <div style={{padding:"12px 14px",display:"flex",flexDirection:"column",gap:10}}>
