@@ -1610,6 +1610,10 @@ function noMeaningClash(pool,word){
     return true;
   });
 }
+// Never offered against each other. Sekula and inoiz are both "never" with ez
+// and "ever" in a question (Euskaltzaindia and Elhuyar), so either would be a
+// right answer. Their glosses differ, so noMeaningClash cannot see it.
+var BOTH_RIGHT={sekula:"inoiz",inoiz:"sekula"};
 // The three wrong answers for a word. There were three copies of this, in the
 // session builder, the snoozed-typing options and the lesson and retry quizzes,
 // and only the first left out the word's antonym.
@@ -1619,7 +1623,7 @@ function noMeaningClash(pool,word){
 // three cards end in one, so when there are too few like-shaped words to fill
 // the slots, the ones that exist are used first and the answer is never alone.
 function pickDistractors(vocab,word,field){
-  var dp=vocab.filter(function(w2){return w2.id!==word.id&&w2.id!==ANT[word.id];});
+  var dp=vocab.filter(function(w2){return w2.id!==word.id&&w2.id!==ANT[word.id]&&w2.id!==BOTH_RIGHT[word.id];});
   dp=noMeaningClash(dp,word);
   var same=sameShape(dp,word,field),forced=[];
   if(same.length>=3)dp=same;
@@ -6414,13 +6418,10 @@ function OrduegiScreen(props){
     ["beti","sekula","inoiz","noizbehinka","gero"],
     ["iragana","etorkizuna","mendea","hamarkada","ordutegia"],
   ];
-  // Never offered against each other. Both are "never" with ez and "ever" in a
-  // question (Euskaltzaindia and Elhuyar), so either would be a right answer.
-  var TIME_APART={sekula:"inoiz",inoiz:"sekula"};
   function sameSet(id){
     for(var i=0;i<TIME_SETS.length;i++){
       if(TIME_SETS[i].indexOf(id)===-1)continue;
-      return TIME_SETS[i].filter(function(x){return x!==id&&x!==TIME_APART[id];});
+      return TIME_SETS[i].filter(function(x){return x!==id&&x!==BOTH_RIGHT[id];});
     }
     return [];
   }
