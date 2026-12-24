@@ -6524,11 +6524,20 @@ function OrduegiScreen(props){
     },1000);
   }
 
-  // The retry after a miss or a timeout: same step, hint showing, no clock.
+  // The step without a clock, with the hint showing: after a miss, a timeout,
+  // or a tap on Hint.
   function waitForPick(){
     clearInterval(timerRef.current);
     secsRef.current=MAX_SECS;lockRef.current=false;
     setTimerSecs(MAX_SECS);setUntimed(true);
+  }
+
+  // Asking for the hint costs the point, so it stops the clock rather than
+  // costing a life as well while the hint is being read. Not once an answer or
+  // a timeout is in: waitForPick would unlock the cards during the reveal.
+  function askHint(){
+    helpedRef.current=true;setShowHint(true);
+    if(!lockRef.current)waitForPick();
   }
 
   // Time is up: lose a life, show the hint, let them retry the same step
@@ -6846,7 +6855,7 @@ function OrduegiScreen(props){
               <p style={{margin:0,fontSize:12,color:DARK,fontWeight:700}}>💡 {currentStage&&currentStage.hint}</p>
             </div>
           ):(
-            <button className="hit44" onClick={function(){helpedRef.current=true;setShowHint(true);}} style={{background:"none",border:"1.5px solid #E8E8E8",borderRadius:20,padding:"4px 14px",fontSize:11,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>{TX("💡 Hint · no point for this one","💡 Pista · sin punto esta vez")}</button>
+            <button className="hit44" onClick={askHint} style={{background:"none",border:"1.5px solid #E8E8E8",borderRadius:20,padding:"4px 14px",fontSize:11,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>{TX("💡 Hint · no point for this one","💡 Pista · sin punto esta vez")}</button>
           )}
         </div>
 
