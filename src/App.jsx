@@ -11487,7 +11487,7 @@ function skipTestWords(lessons){
 // Basque words in a lesson paragraph, picked out so the reader can see which
 // words are the ones to learn. It matches the lesson's own card headwords,
 // longest first, as whole words, in any case, in the intro and in the tip
-// box's plain lines. A lesson goes in this list only after its text has been
+// box's plain lines and cautions. A lesson goes in this list only after its text has been
 // read for false matches, since some Basque words are also English or
 // Spanish words (on, hi, ni, su, da, lo, ama). Its list names any Basque
 // word the text uses that is not one of the lesson's own cards. Endings go in
@@ -11567,7 +11567,7 @@ function TipParts(props){
     if(kind==="note")return row(i,E("p",{style:{margin:0,fontSize:14,color:ink,lineHeight:1.55,fontWeight:500}},mk(p[1])));
     if(kind==="warn")return row(i,E("div",{style:{display:"flex",gap:8,alignItems:"flex-start",backgroundColor:"#FEF3C7",borderRadius:12,padding:"9px 11px"}},
       E("span",{style:{fontSize:13,fontWeight:900,color:"#92400E",flexShrink:0,lineHeight:1.5}},"!"),
-      E("p",{style:{margin:0,fontSize:13.5,color:"#92400E",lineHeight:1.5,fontWeight:600}},p[1])));
+      E("p",{style:{margin:0,fontSize:13.5,color:"#92400E",lineHeight:1.5,fontWeight:600}},mk(p[1]))));
     if(kind==="say")return row(i,[
       E("p",{key:"b",style:{margin:0,fontSize:15.5,color:dark,fontWeight:900,lineHeight:1.35}},p[1]),
       E("p",{key:"e",style:{margin:"1px 0 0",fontSize:13,color:soft,fontStyle:"italic",fontWeight:600}},p[2]),
