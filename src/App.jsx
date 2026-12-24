@@ -3544,7 +3544,7 @@ function BrowseScreen(props){
           {query.length>0&&<button aria-label={TX("Clear search","Borrar la búsqueda")} onMouseDown={function(e){e.preventDefault();}} onClick={function(){setQuery("");if(searchRef.current)searchRef.current.focus();}} style={{position:"absolute",right:0,top:"50%",marginTop:-22,background:"none",border:"none",color:"#AEAEB2",fontSize:15,cursor:"pointer",width:44,height:44,padding:0,fontFamily:"inherit"}}>✕</button>}
         </div>
       </div>
-      <div style={{backgroundColor:"#fff",borderBottom:"1px solid #E8E8E8",padding:"10px 16px",flexShrink:0}}>
+      <div style={{backgroundColor:"#fff",borderBottom:"1px solid #E8E8E8",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",padding:"10px calc(var(--bleed-ofs) + 16px)",flexShrink:0}}>
         <div className="hscroll" style={{display:"flex",alignItems:"center",gap:8,marginBottom:8,overflowX:"auto",WebkitMaskImage:"linear-gradient(to right,black 0,black calc(100% - 20px),transparent 100%)"}}>
           <span style={{fontSize:11,fontWeight:800,color:"#AEAEB2",textTransform:"uppercase",flexShrink:0}}>{TX("Level","Nivel")}</span>
           {["all","A1","A2","B1","B2"].map(function(lv){var active=filterLvl===lv;var lk=lv;return(
