@@ -11490,7 +11490,9 @@ function skipTestWords(lessons){
 // box's plain lines. A lesson goes in this list only after its text has been
 // read for false matches, since some Basque words are also English or
 // Spanish words (on, hi, ni, su, da, lo, ama). Its list names any Basque
-// word the text uses that is not one of the lesson's own cards.
+// word the text uses that is not one of the lesson's own cards. Endings go in
+// with their hyphen, so -zu is marked whole and not only its zu. The
+// match allows for the joiner that keepEnds puts after that hyphen.
 var MARK_WORDS_LESSONS={
   l1_greetings:["gabon","on"],
   l02_pronouns:["naiz"],
@@ -11500,17 +11502,17 @@ var MARK_WORDS_LESSONS={
   l03_pointing:["hemen","hor","han","hura"],
   l85_seeyou:["egun on","gau on","gau","on","gab-","Aupa neskak"],
   l2_numbers:["hogei","hogeita hamar","bi etxe"],
-  l3_family:["arreba","ona","hura haurra da"],
-  l89_plural:["semea","semeak","alaba","alabak","bi seme","bi semeak"],
-  l86_mine:["nirea","haren","Gure Aita"],
-  l4_colors:["ikurrina","etxea","hori"],
+  l3_family:["arreba","ona","hura haurra da","-a"],
+  l89_plural:["semea","semeak","alaba","alabak","bi seme","bi semeak","-a","-ak"],
+  l86_mine:["nirea","haren","Gure Aita","-a"],
+  l4_colors:["ikurrina","etxea","hori","-a"],
   l5_food:["eta","ogia eta gazta"],
-  l6_time:["aste","astero","behar"],
+  l6_time:["aste","astero","behar","-ero"],
   l7_travel:["jate","jan","non dago"],
   l88_going:["joan","naiz","nago"],
-  l80_cases:["non dago","hemen","hemenera","Bilbon","Bilbora","Bilbotik","Gasteizen","Gasteizera","Gasteiztik"],
-  l77_ergative:["ni","zuek","haiek","Anek ogia jan du","Mikelek","izan","egon","Ni etxera noa","ogia"],
-  l78_ukan:["dut","dituzu"],
+  l80_cases:["non dago","hemen","hemenera","Bilbon","Bilbora","Bilbotik","Gasteizen","Gasteizera","Gasteiztik","-tik","-dik","-en","-era"],
+  l77_ergative:["ni","zuek","haiek","Anek ogia jan du","Mikelek","izan","egon","Ni etxera noa","ogia","-k","-ek"],
+  l78_ukan:["dut","zu","gu","zuek","dituzu","-t","-zu","-gu","-zue"],
   l87_want:["nahi dut","dut","nik","niri","niri kafea gustatzen zait","gustatzen zaizu","atsegin dut"],
   l16_conversation:[]
 };
@@ -11520,7 +11522,7 @@ function markWords(text,words,extra){
   (words||[]).map(function(w){return w.basque;}).concat(extra||[]).forEach(function(x){var b=String(x||"").replace(/[!?\u00A1\u00BF.,]/g,"").trim().toLowerCase();if(b&&heads.indexOf(b)<0)heads.push(b);});
   if(!text||!heads.length)return text;
   heads.sort(function(a,b){return b.length-a.length;});
-  var alt=heads.map(function(h){return h.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ +/g,"\\s+");}).join("|");
+  var alt=heads.map(function(h){return h.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ +/g,"\\s+").replace(/-/g,"-\\u2060?");}).join("|");
   var re;try{re=new RegExp("(^|[^\\p{L}])("+alt+")(?![\\p{L}])","giu");}catch(e){return text;}
   var out=[],last=0,m,k=0;
   while((m=re.exec(text))){
