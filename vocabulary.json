@@ -2331,8 +2331,8 @@
       "cefr": "A2",
       "topic": "body",
       "pronunciation": "oh-sah-SOO-nah",
-      "notes": "Osasuna is health. It is also the name of the soccer club of Iruñea (Pamplona). Osasun ona is good health, and osasuntsu is healthy. Osasuna! is also the toast, like cheers.",
-      "notesEs": "Osasuna es salud. Es también el nombre del club de fútbol de Iruñea (Pamplona). Osasun ona es buena salud y osasuntsu es sano. Osasuna! es también el brindis, igual que ¡salud! en español.",
+      "notes": "Osasuna is health. It is also the name of the soccer club of Iruñea (Pamplona). Osasun ona is good health, and osasuntsu is healthy. Osasuna! can also be a toast, like cheers.",
+      "notesEs": "Osasuna es salud. Es también el nombre del club de fútbol de Iruñea (Pamplona). Osasun ona es buena salud y osasuntsu es sano. Osasuna! también puede ser un brindis, igual que ¡salud! en español.",
       "mcOnly": true,
       "example": {
         "basque": "Osasuna zaindu behar duzu.",
@@ -11379,8 +11379,8 @@
       "cefr": "B2",
       "topic": "greetings",
       "pronunciation": "oh-sah-SOO-nah",
-      "notes": "Osasuna! is cheers or to your health, the Basque toast. Osasuna is health. It is said when raising a glass. Topa! is the other common toast. Osasunaren alde is for health.",
-      "notesEs": "Osasuna! es ¡salud!, el brindis vasco. Osasuna es salud. Se dice al levantar la copa. Topa! es el otro brindis habitual. Osasunaren alde es por la salud.",
+      "notes": "Osasuna! can be a toast, like cheers. Osasuna is health. The dictionary word for cheers is topa! Zure osasunera! is \"To your health!\"",
+      "notesEs": "Osasuna! puede ser un brindis, como ¡salud! en español. Osasuna es salud. La palabra del diccionario para brindar es topa! Zure osasunera! es \"¡A tu salud!\".",
       "example": {
         "basque": "Osasuna! Topa egin dezagun.",
         "english": "Cheers! Let us make a toast.",
