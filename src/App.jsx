@@ -6693,7 +6693,7 @@ function OrduegiScreen(props){
           </div>
         </div>
         {/* Under the title, not under the back button, so the header lines up. */}
-        <p style={{margin:"6px 0 0 44px",fontSize:12,color:"rgba(255,255,255,0.7)",fontWeight:500}}>{TX("5 steps per scenario · "+LIVES+" lives · "+MAX_SECS+" seconds a step. If you miss or run out of time, the step waits for you. A point for each step done without a hint, a miss, or a timeout.","5 pasos por situación · "+LIVES+" vidas · "+MAX_SECS+" segundos por paso. Si fallas o se acaba el tiempo, el paso te espera. Un punto por cada paso hecho sin pista, sin fallo y sin que se acabe el tiempo.")}</p>
+        <p style={{margin:"6px 0 0 44px",fontSize:12,color:"rgba(255,255,255,0.7)",fontWeight:500}}>{TX("5 steps per scenario · "+LIVES+" lives · "+MAX_SECS+" seconds a step. The step waits for you if you miss, run out of time, or open a hint. A point for each step done without a hint, a miss, or a timeout.","5 pasos por situación · "+LIVES+" vidas · "+MAX_SECS+" segundos por paso. El paso te espera si fallas, se acaba el tiempo o abres una pista. Un punto por cada paso hecho sin pista, sin fallo y sin que se acabe el tiempo.")}</p>
         {/* The rules line stays up whatever the progress. It used to be
             replaced by the progress strip the moment the first scenario was
             finished, so the one thing a returning player might have forgotten
