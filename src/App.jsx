@@ -9302,7 +9302,7 @@ var LESSONS=[
     titleEu:"Gorputza osorik",
     emoji:"\uD83E\uDDB6",
     blurb:"Back, stomach, neck, hair, and the parts the first lesson skipped.",
-    intro:"More of the body. Back, stomach, teeth, neck, hair, and finger, the body itself, and a shoe. The pattern for saying where it hurts still works, so bizkarreko mina dut is my back hurts.",
+    intro:"With these words you can name more of the body and say where it hurts. The pattern you know still works, so bizkarreko mina dut is my back hurts.",
     grammar:{title:"A word from Latin and plain names",body:"Gorputza, body, comes from Latin corpus. Some words here are built from plain parts. Lepokoa, a necklace, is the neck-thing, and the thumb is hatz lodia, the thick finger. Zapata is like Spanish zapato, and its final -a belongs to the word, so it never takes a second one. Hortzak is plural, so for a toothache the pattern gives hortzetako mina dut."},
     wordIds:["bizkarra","sabela","hortzak","lepoa","zapata","gorputza","ilea","hatza"],
     tip:[["note","Gorputza, body, comes from Latin corpus."],["note","Some words here are built from plain parts."],["pair",["lepokoa","a necklace, the neck-thing"],["hatz lodia","the thumb, the thick finger"]],["note","Zapata is like Spanish zapato, and its final -a belongs to the word, so it never takes a second one."],["say","Hortzetako mina dut.","I have a toothache.","Hortzak is plural, so the ending is -etako."]],
@@ -9314,7 +9314,7 @@ var LESSONS=[
     titleEu:"Basoa eta zerua",
     emoji:"\uD83D\uDC11",
     blurb:"Forest, earth, sheep, cows, and the weather.",
-    intro:"Forest, earth, sheep, and cow. Weather, and the word for sunny. Then three measures of time, the second, the month, and the year.",
+    intro:"This lesson takes you out to the woods and fields and lets you talk about the weather. It also has words for measuring time, from a second to a year.",
     grammar:{title:"Words you can take apart",body:"Eguraldia, weather, is egun, day, plus aldi, a period, and the n of egun turns to r. Hilabetea, month, is hil, month, plus bete, full, with hil becoming hila-, literally a full month. Eguzkitsua, sunny, is eguzki, sun, plus -tsu, full of. Urtebete, one full year, uses the same bete. Basoa is forest, and basa- is one of its combining forms. Basajaun, a figure of Basque mythology, is the lord of the forest."},
     wordIds:["basoa","lurra","ardia","behia","eguraldi","eguzkitsua","hilabetea","urtea","segundoa"],
     tip:[["build",[["egun","day"],["aldi","a period"]],"eguraldia","weather"],["note","The n of egun turns to r."],["build",[["hil","month"],["bete","full"]],"hilabetea","month"],["note","Hil becomes hila- before bete. Literally a full month. Urtebete, one full year, uses the same bete."],["build",[["eguzki","sun"],["-tsu","full of"]],"eguzkitsua","sunny"],["note","Basoa is forest, and basa- is one of its combining forms. Basajaun, a figure of Basque mythology, is the lord of the forest."]],
@@ -9326,7 +9326,7 @@ var LESSONS=[
     titleEu:"Jaia eta sentimendua",
     emoji:"\uD83C\uDF84",
     blurb:"Festivals, Olentzero, Christmas, love, and tiredness.",
-    intro:"A short lesson about celebration. It has the festival, Olentzero, and Christmas, with the words for love and tiredness.",
+    intro:"This lesson is about celebrations, from the town festival to Christmas. On Christmas Eve, Olentzero brings the gifts. You also learn how to say \"I love you.\"",
     grammar:{title:"Olentzero comes down from the hills",body:"Olentzero is a charcoal burner who comes down from the mountains on Christmas Eve to leave gifts. Gabonak, Christmas, is plural. The same word in the singular is the evening greeting, and Gabon gaua is Christmas Eve. Jaia is mostly heard in the plural too, as in herriko jaiak, the town festivals. Maite zaitut is I love you. Nekea, tiredness, is the noun behind nekatuta nago."},
     wordIds:["jaia","olentzero","gabonak","maite_izatea","nekea"],
     tip:[["note","Olentzero is a charcoal burner who comes down from the mountains on Christmas Eve to leave gifts."],["note","Gabonak, Christmas, is plural. The same word in the singular is the evening greeting, and Gabon gaua is Christmas Eve."],["say","herriko jaiak","the town festivals","Jaia is mostly heard in the plural too."],["say","Maite zaitut.","I love you."],["note","Nekea, tiredness, is the noun behind nekatuta nago."]],
@@ -9339,7 +9339,7 @@ var LESSONS=[
     titleEu:"Aditz nagusiak",
     emoji:"🗣️",
     blurb:"Twelve verbs that carry most of a conversation.",
-    intro:"Twelve verbs. To go, come, speak, understand, help, think, give, take, say, know, need, and see. Several are already inside phrases you use, such as ez dut ulertzen and ez dakit.",
+    intro:"These are verbs for everyday conversation. Several are already inside phrases you use, such as ez dut ulertzen and ez dakit.",
     grammar:{title:"The form you learn is the participle",body:"A verb is listed in one form. Ulertu is to understand, and also understood. For what you do now the ending changes and a helper verb you know follows, so ulertzen dut is I understand. That is the ulertzen in ez dut ulertzen. Two examples here look ahead with -ko. Lagunduko dizut is I will help you, and ikusiko dugu is we will see. Esan is to say a particular thing, and mintzatu is to speak in general. Hitz egin is the everyday word for to speak, and mintzatu means the same. Jakin, to know, is behind badakit and ez dakit. Joan (to go) is the verb behind noa and zoaz. Etorri (to come) is the etorri in ongi etorri."},
     wordIds:["joan","etorri","mintzatu","ulertu","lagundu","pentsatu","eman","hartu","esan","jakin","behar","ikusi"],
     tip:[["note","A verb is listed in one form. Ulertu is to understand, and also understood."],["say","Ulertzen dut.","I understand.","For what you do now the ending changes and a helper verb you know follows. That is the ulertzen in ez dut ulertzen."],["note","Two examples here look ahead with -ko."],["pair",["lagunduko dizut","I will help you"],["ikusiko dugu","we will see"]],["pair",["esan","to say a particular thing"],["mintzatu","to speak in general"]],["note","Hitz egin is the everyday word for to speak, and mintzatu means the same."],["note","Jakin, to know, is behind badakit and ez dakit."],["note","Joan (to go) is the verb behind noa and zoaz. Etorri (to come) is the etorri in ongi etorri."]],
@@ -9352,7 +9352,7 @@ var LESSONS=[
     titleEu:"Hitz txikiak",
     emoji:"\uD83D\uDCA1",
     blurb:"Agreeing, hedging, thanking, and two words for days.",
-    intro:"Small words that make a conversation sound like one. There are without, that's it, a mistake, I am not sure, always, ever, and never. With them come egin, to do or make, and three ways to place a thing in time. They are at one o'clock, etzi, the day after tomorrow, and herenegun, the day before yesterday.",
+    intro:"These small words make a conversation sound like one. With them you can agree, say you are not sure, and place things in time. One of them is egin (to do or make), which turns nouns into verbs.",
     grammar:{title:"Egin, the verb that helps the others",body:"Egin means to do or make, and it builds verbs out of nouns. You have seen lan egin, to work, and hitz egin, to speak. Barre egin is to laugh, and negar egin is to cry. Gabe, without, comes after its word, so zu gabe is without you. Beti is always. Inoiz is ever, and with ez it is never. Sekula is never, and in a question it is ever."},
     wordIds:["egin","gabe","hori_da","akatsa","ziur_ez_nago","mila_esker_denagatik","beti","inoiz","sekula","ordu_batean","etzi","herenegun"],
     tip:[["note","Egin means to do or make, and it builds verbs out of nouns."],["forms",[["lan egin","to work"],["hitz egin","to speak"],["barre egin","to laugh"],["negar egin","to cry"]]],["say","zu gabe","without you","Gabe, without, comes after its word."],["say","Beti pozik dago.","He is always happy.","Beti is always."],["pair",["inoiz","ever, and with ez it is never"],["sekula","never, and in a question it is ever"]]],
@@ -9365,7 +9365,7 @@ var LESSONS=[
     titleEu:"Geroaldia",
     emoji:"\uD83D\uDD2E",
     blurb:"The ending that puts a verb in the future.",
-    intro:"You have already said two things about the future, lagunduko dizut, I will help you, and ikusiko dugu, we will see. This lesson shows how they are built, so you can do the same with other verbs. With it come three time words you know, bihar, gero, and etzi.",
+    intro:"You have already said two things about the future, lagunduko dizut (I will help you) and ikusiko dugu (we will see). This lesson shows how they are built, so you can do the same with other verbs.",
     grammar:{title:"-ko, and -go after n",body:"Take the form you learned and add -ko. Ikusi gives ikusiko, and lagundu gives lagunduko. After n the ending is -go, so esan gives esango, egin gives egingo, and joan gives joango. The helper verb does not change. It is the same dut or naiz as in the present, so ikusiko dut is I will see it, egingo dut is I will do it, and joango naiz is I will go. Add a time word to say when, as in bihar egingo dut, I will do it tomorrow. For not, ez and the helper verb move up together as before, so ez naiz etorriko is I will not come."},
     wordIds:["bihar","gero","etzi","egin","ikusi","esan"],
     tip:[["note","Take the form you learned and add -ko. After n it is -go."],["forms",[["ikusi","ikusiko","will see"],["lagundu","lagunduko","will help"],["esan","esango","will say"],["egin","egingo","will do"],["joan","joango","will go"]]],["note","The helper verb stays as it is in the present."],["say","Ikusiko dut.","I will see it."],["say","Bihar egingo dut.","I will do it tomorrow."],["say","Joango naiz.","I will go."],["say","Ez naiz etorriko.","I will not come.","Ez and naiz move up together, as before."]],
@@ -9378,7 +9378,7 @@ var LESSONS=[
     titleEu:"Herriko lekuak",
     emoji:"\u26EA",
     blurb:"The square, the church, the fronton, the bridge.",
-    intro:"The places a town is made of, the square, the church, the fronton, the bridge, the park, the shops, and the bank. The plaza is where festivals, markets, and dances happen, and villages often grew around the church.",
+    intro:"This lesson takes you around the center of town. The plaza is where festivals, markets, and dances happen, and villages often grew around the church.",
     grammar:{title:"What stands where, and what people call it",body:"The frontoia usually stands on or beside the plaza. In many villages its wall was the side of the church. Zubi (bridge) is inside surnames such as Zubizarreta, place of the old bridges. Farmazia and botika both mean pharmacy, and botika is also the medicine itself. Bankua can mean a bench as well as a bank."},
     wordIds:["plaza","denda","eliza","parkea","frontoia","zubia","eraikina","supermerkatua","farmazia","bankua","museoa"],
     tip:[["note","The frontoia usually stands on or beside the plaza. In many villages its wall was the side of the church."],["note","Zubi (bridge) is inside surnames such as Zubizarreta, place of the old bridges."],["pair",["farmazia","pharmacy"],["botika","pharmacy, and also the medicine"]],["note","Bankua can mean a bench as well as a bank."]],
@@ -9391,7 +9391,7 @@ var LESSONS=[
     titleEu:"Hogeitik gora",
     emoji:"\uD83D\uDD22",
     blurb:"The teens and the tens up to eighty.",
-    intro:"The numbers from thirteen to eighty. The teens are hamar plus a digit. Fifteen and twenty come back from the clock, and the tens are built on hogei, twenty.",
+    intro:"This lesson takes you from thirteen to eighty. Basque counts in twenties, so the bigger round numbers are built on hogei (twenty). You already have that one from the clock.",
     grammar:{title:"Ten plus a digit, then twenties",body:"A teen is hamar plus a digit, so hamahiru is thirteen, and hamasei is sixteen. Three do not follow it. They are hamaika (eleven), hemezortzi (eighteen), and hemeretzi (nineteen). Above twenty, Basque counts in twenties. Berrogei, 40, is two of them, hirurogei, 60, is three, and laurogei, 80, is four. For the tens in between it adds ten, so hogeita hamar, 30, is twenty and ten. French kept a trace in quatre-vingts, four twenties, for 80."},
     wordIds:["hamahiru","hamalau","hamabost","hamasei","hamazazpi","hamazortzi","hemeretzi","hogei","hogeitahamar","berrogei","hirurogei","laurogei"],
     tip:[["note","A teen is hamar plus a digit."],["pair",["hamahiru","thirteen"],["hamasei","sixteen"]],["warn","Three do not follow it. They are hamaika (eleven), hemezortzi (eighteen), and hemeretzi (nineteen)."],["note","Above twenty, Basque counts in twenties."],["forms",[["40","berrogei","two twenties"],["60","hirurogei","three"],["80","laurogei","four"]]],["say","hogeita hamar","30, twenty and ten","For the tens in between it adds ten."],["note","French kept a trace in quatre-vingts, four twenties, for 80."]],
@@ -9417,7 +9417,7 @@ var LESSONS=[
     titleEu:"Urtaroak",
     emoji:"\uD83C\uDF42",
     blurb:"Spring, summer, autumn, winter, the weather between them, and the time of day.",
-    intro:"The four seasons, with cloud, fog, cold, and hot, and two times of day, the morning and the afternoon. Basque names the year from summer outward. Spring is the new summer, and autumn is the end of summer.",
+    intro:"Basque names the year from summer outward. Spring is the new summer, and autumn is the end of summer. With these words you can also talk about the weather and the parts of the day.",
     grammar:{title:"Summer in the middle, and the weather",body:"Uda is summer. Udaberria, spring, is uda plus berri, new. Udazkena, autumn, is uda plus azken, last or end. Only negua, winter, stands on its own. Cold uses the pattern you know from rain, so hotz egiten du is it is cold, and bero egiten du is it is hot. Hodeitsua, cloudy, is hodei, cloud, plus the -tsu of eguzkitsua. Hodeia is the cloud in the sky, and lainoa is the low one that sits in the valleys. A time of day or year takes -an, as in udan, in summer, goizean, in the morning, and arratsaldean, in the afternoon."},
     wordIds:["urtaroak","udaberria","uda","udazkena","negua","hodeia","hodeitsu","lainoa","hotza","beroa","goizean","arratsaldean"],
     tip:[["note","Uda is summer."],["build",[["uda","summer"],["berri","new"]],"udaberria","spring"],["build",[["uda","summer"],["azken","last or end"]],"udazkena","autumn"],["note","Only negua, winter, stands on its own."],["say","Hotz egiten du.","It is cold.","Cold uses the pattern you know from rain."],["say","Bero egiten du.","It is hot."],["build",[["hodei","cloud"],["-tsu",""]],"hodeitsua","cloudy"],["note","The same -tsu as in eguzkitsua."],["pair",["hodeia","the cloud in the sky"],["lainoa","the low one that sits in the valleys"]],["note","A time of day or year takes -an."],["forms",[["udan","in summer"],["goizean","in the morning"],["arratsaldean","in the afternoon"]]]],
@@ -10661,66 +10661,66 @@ var LESSON_ES={
  "tip":[["note","El euskera elige la palabra para un hermano según de quién sea hermano."],["forms",[["De un hombre","anaia","hermano"],["De un hombre","arreba","hermana"],["De una mujer","ahizpa","hermana"],["De una mujer","neba","hermano"]]],["say","Xabierren arreba","la hermana de Xabier","Hable quien hable."],["note","Neba es sobre todo vizcaíno, y muchos hablantes dicen anaia en su lugar."],["pair",["umea","crío o niño"],["haurra","niño o bebé"]],["note","Gizon (hombre) es la raíz de gizaki (ser humano)."]]
 },
 "l29_body2":{
- "h":"ea1f091a",
+ "h":"7c6979ed",
  "title":"Más partes del cuerpo",
  "blurb":"Espalda, vientre, cuello, pelo y las partes que la primera lección se saltó.",
- "intro":"Más partes del cuerpo. Espalda, vientre, dientes, cuello, pelo y dedo, el propio cuerpo y un zapato. El patrón para decir dónde duele sigue funcionando, así que bizkarreko mina dut es \"Me duele la espalda\".",
+ "intro":"Con estas palabras puedes nombrar más partes del cuerpo y decir dónde te duele. El patrón que conoces sigue funcionando, así que bizkarreko mina dut es \"Me duele la espalda\".",
  "gtitle":"Una palabra del latín y nombres sencillos",
  "tip":[["note","Gorputza, cuerpo, viene del latín corpus."],["note","Algunas palabras de esta lección se forman con piezas sencillas."],["pair",["lepokoa","un collar, lo del cuello"],["hatz lodia","el pulgar, el dedo gordo"]],["note","Zapata se parece al español zapato y su -a final pertenece a la palabra, así que nunca lleva una segunda."],["say","Hortzetako mina dut.","Me duelen los dientes.","Hortzak es plural, así que la terminación es -etako."]]
 },
 "l30_outdoors":{
- "h":"b474cc6b",
+ "h":"615705ba",
  "title":"Bosques, campos y tiempo",
  "blurb":"Bosque, tierra, ovejas, vacas y el tiempo.",
- "intro":"Bosque, tierra, oveja y vaca. El tiempo que hace y la palabra para soleado. Después, tres medidas de tiempo, el segundo, el mes y el año.",
+ "intro":"Esta lección te lleva a los bosques y los campos y te permite hablar del tiempo que hace. También tiene palabras para medir el tiempo, de un segundo a un año.",
  "gtitle":"Palabras que se pueden desmontar",
  "tip":[["build",[["egun","día"],["aldi","un período"]],"eguraldia","el tiempo que hace"],["note","La n de egun se convierte en r."],["build",[["hil","mes"],["bete","lleno"]],"hilabetea","mes"],["note","Hil pasa a hila- delante de bete. Literalmente un mes entero. Urtebete, un año entero, usa el mismo bete."],["build",[["eguzki","sol"],["-tsu","lleno de"]],"eguzkitsua","soleado"],["note","Basoa es bosque y basa- es una de sus formas combinatorias. Basajaun, una figura de la mitología vasca, es el señor del bosque."]]
 },
 "l31_feast":{
- "h":"a626e82b",
+ "h":"1794029f",
  "title":"Fiesta y sentimiento",
  "blurb":"Fiestas, Olentzero, la Navidad, el amor y el cansancio.",
- "intro":"Una lección corta sobre la celebración. Trae la fiesta, Olentzero y la Navidad, con las palabras para el amor y el cansancio.",
+ "intro":"Esta lección trata de las celebraciones, desde la fiesta del pueblo hasta la Navidad. En Nochebuena, Olentzero trae los regalos. También aprendes a decir \"Te quiero\".",
  "gtitle":"Olentzero baja del monte",
  "tip":[["note","Olentzero es un carbonero que baja de las montañas en Nochebuena para dejar regalos."],["note","Gabonak, la Navidad, es plural. La misma palabra en singular es el saludo de la noche, y Gabon gaua es Nochebuena."],["say","herriko jaiak","las fiestas del pueblo","Jaia también se oye casi siempre en plural."],["say","Maite zaitut.","Te quiero."],["note","Nekea, cansancio, es el sustantivo que hay detrás de nekatuta nago."]]
 },
 "l28_verbs":{
- "h":"3a294271",
+ "h":"62192daf",
  "title":"Verbos que vas a usar",
  "blurb":"Doce verbos que sostienen casi toda una conversación.",
- "intro":"Doce verbos. Ir, venir, hablar, entender, ayudar, pensar, dar, tomar, decir, saber, necesitar y ver. Varios ya están dentro de frases que usas, como ez dut ulertzen y ez dakit.",
+ "intro":"Estos son verbos para las conversaciones de todos los días. Varios ya están dentro de frases que usas, como ez dut ulertzen y ez dakit.",
  "gtitle":"La forma que aprendes es el participio",
  "tip":[["note","Un verbo se da en una sola forma. Ulertu es entender y también entendido."],["say","Ulertzen dut.","Entiendo.","Para lo que haces ahora cambia la terminación y detrás va un verbo auxiliar que ya conoces. Ese es el ulertzen de ez dut ulertzen."],["note","Dos ejemplos de esta lección miran al futuro con -ko."],["pair",["lagunduko dizut","te ayudaré"],["ikusiko dugu","veremos"]],["pair",["esan","decir algo concreto"],["mintzatu","hablar en general"]],["note","Hitz egin es la manera corriente de decir hablar, y mintzatu significa lo mismo."],["note","Jakin, saber, está detrás de badakit y ez dakit."],["note","Joan (ir) es el verbo que hay detrás de noa y zoaz. Etorri (venir) es el etorri de ongi etorri."]]
 },
 "l62_smallwords":{
- "h":"f9899e98",
+ "h":"8c3e86fa",
  "title":"Palabras pequeñas",
  "blurb":"Dar la razón, dudar, dar las gracias y dos palabras para días.",
- "intro":"Palabras pequeñas que hacen que una conversación suene como tal. Están las expresiones para decir \"eso es\" y \"no estoy seguro\". Las demás palabras significan sin, error, siempre, alguna vez y nunca. Con ellas llegan egin, hacer, y tres maneras de situar algo en el tiempo. Son la forma de decir a la una, la palabra etzi, que es pasado mañana, y herenegun, que es anteayer.",
+ "intro":"Estas palabras pequeñas hacen que una conversación suene como tal. Con ellas puedes mostrar que estás de acuerdo, decir que no estás seguro y situar las cosas en el tiempo. Una de ellas es egin (hacer), que convierte sustantivos en verbos.",
  "gtitle":"Egin, el verbo que ayuda a los demás",
  "tip":[["note","Egin significa hacer y forma verbos a partir de sustantivos."],["forms",[["lan egin","trabajar"],["hitz egin","hablar"],["barre egin","reír"],["negar egin","llorar"]]],["say","zu gabe","sin ti","Gabe significa sin y va detrás de su palabra."],["say","Beti pozik dago.","Siempre está contento.","Beti significa siempre."],["pair",["inoiz","alguna vez, y con ez es nunca"],["sekula","nunca, y en una pregunta es alguna vez"]]]
 },
 "l90_future":{
- "h":"ff9be1be",
+ "h":"0c01ab5b",
  "title":"Pasará",
  "blurb":"La terminación que pone un verbo en futuro.",
- "intro":"Ya has dicho dos cosas sobre el futuro, lagunduko dizut, \"Te ayudaré\", e ikusiko dugu, \"Veremos\". Esta lección enseña cómo se construyen, para que puedas hacer lo mismo con otros verbos. Con ella vuelven tres palabras de tiempo que ya conoces, bihar, gero y etzi.",
+ "intro":"Ya has dicho dos cosas sobre el futuro, lagunduko dizut (te ayudaré) e ikusiko dugu (veremos). Esta lección enseña cómo se construyen, para que puedas hacer lo mismo con otros verbos.",
  "gtitle":"-ko, y -go detrás de n",
  "tip":[["note","Toma la forma que aprendiste y añade -ko. Detrás de n es -go."],["forms",[["ikusi","ikusiko","futuro de ver"],["lagundu","lagunduko","futuro de ayudar"],["esan","esango","futuro de decir"],["egin","egingo","futuro de hacer"],["joan","joango","futuro de ir"]]],["note","El verbo auxiliar se queda igual que en presente."],["say","Ikusiko dut.","Lo veré."],["say","Bihar egingo dut.","Lo haré mañana."],["say","Joango naiz.","Iré."],["say","Ez naiz etorriko.","No vendré.","Ez y naiz se adelantan juntos, como antes."]]
 },
 "l22_town":{
- "h":"d3c6b294",
+ "h":"b6527247",
  "title":"Lugares del pueblo",
  "blurb":"La plaza, la iglesia, el frontón, el puente.",
- "intro":"Los lugares que forman un pueblo, la plaza, la iglesia, el frontón, el puente, el parque, las tiendas y el banco. En la plaza se hacen las fiestas, los mercados y los bailes, y los pueblos crecieron a menudo alrededor de la iglesia.",
+ "intro":"Esta lección te lleva por el centro del pueblo. En la plaza se hacen las fiestas, los mercados y los bailes, y los pueblos crecieron a menudo alrededor de la iglesia.",
  "gtitle":"Qué hay en cada sitio y cómo lo llama la gente",
  "tip":[["note","El frontoia suele estar en la plaza o junto a ella. En muchos pueblos su pared era el lateral de la iglesia."],["note","Zubi (puente) está dentro de apellidos como Zubizarreta, lugar de los puentes viejos."],["pair",["farmazia","farmacia"],["botika","farmacia, y también el medicamento"]],["note","Bankua puede ser tanto el banco del dinero como el banco para sentarse, igual que banco en español."]]
 },
 "l23_numbers2":{
- "h":"c93e962f",
+ "h":"f0fb4275",
  "title":"Contar más allá de veinte",
  "blurb":"Del 13 al 19 y las decenas hasta ochenta.",
- "intro":"Los números del trece al ochenta. Los del 11 al 19 son hamar más una cifra. Quince y veinte vuelven de la lección del reloj, y las decenas se forman sobre hogei, veinte.",
+ "intro":"Esta lección te lleva del trece al ochenta. El euskera cuenta de veinte en veinte, así que los números redondos más grandes se forman sobre hogei (veinte). Ese ya lo conoces del reloj.",
  "gtitle":"Diez más una cifra, y después veintenas",
  "tip":[["note","Un número del 11 al 19 es hamar más una cifra."],["pair",["hamahiru","trece"],["hamasei","dieciséis"]],["warn","Tres no siguen la regla. Son hamaika (once), hemezortzi (dieciocho) y hemeretzi (diecinueve)."],["note","Por encima de veinte, el euskera cuenta de veinte en veinte."],["forms",[["40","berrogei","dos veintes"],["60","hirurogei","tres"],["80","laurogei","cuatro"]]],["say","hogeita hamar","30, veinte y diez","Para las decenas intermedias añade diez."],["note","El francés conserva un rastro en quatre-vingts, cuatro veintes, para 80."]]
 },
@@ -10733,10 +10733,10 @@ var LESSON_ES={
  "tip":[["forms",[["50","berrogeita hamar","cuarenta y diez"],["70","hirurogeita hamar","sesenta y diez"],["90","laurogeita hamar","ochenta y diez"]]],["note","Las operaciones añaden -keta a una palabra corta."],["forms",[["menos","ken","forma kenketa"],["por","bider","forma biderketa"],["dividido entre","zati","forma zatiketa"]]],["note","La suma se nombra de otra manera. Batu (unir) forma batuketa. La palabra que se usa al sumar es gehi, más, como en bi gehi hiru."],["note","Las palabras cortas hacen las cuentas y berdin significa igual a."],["say","Bost ken hiru berdin bi.","Cinco menos tres es igual a dos."],["say","Bi bider hiru berdin sei.","Dos por tres es igual a seis."]]
 },
 "l24_seasons":{
- "h":"9539e6d6",
+ "h":"098da3d9",
  "title":"Las cuatro estaciones",
  "blurb":"Primavera, verano, otoño, invierno, el tiempo que hace entre ellas y el momento del día.",
- "intro":"Las cuatro estaciones, con nube, niebla, frío y calor, y dos momentos del día, la mañana y la tarde. El euskera nombra el año a partir del verano. La primavera es el verano nuevo y el otoño es el final del verano.",
+ "intro":"El euskera nombra el año a partir del verano. La primavera es el verano nuevo y el otoño es el final del verano. Con estas palabras también puedes hablar del tiempo y de las partes del día.",
  "gtitle":"El verano en el centro, y el tiempo",
  "tip":[["note","Uda es verano."],["build",[["uda","verano"],["berri","nuevo"]],"udaberria","primavera"],["build",[["uda","verano"],["azken","último o final"]],"udazkena","otoño"],["note","Solo negua, invierno, va por su cuenta."],["say","Hotz egiten du.","Hace frío.","El frío usa el patrón que conoces de la lluvia, igual que en español se dice hace frío."],["say","Bero egiten du.","Hace calor."],["build",[["hodei","nube"],["-tsu",""]],"hodeitsua","nublado"],["note","El mismo -tsu que en eguzkitsua."],["pair",["hodeia","la nube del cielo"],["lainoa","la baja, la que se queda en los valles"]],["note","Un momento del día o del año lleva -an."],["forms",[["udan","en verano"],["goizean","por la mañana"],["arratsaldean","por la tarde"]]]]
 },
@@ -11534,12 +11534,25 @@ var MARK_WORDS_LESSONS={
   l21_animals:["saguzar","sagu","zaldiko-maldikoa","zaldi"],
   l26_market:["sagar","sagardoa"],
   l27_table:["tenedorea","gazia","gazta","piperbeltza","-xka"],
-  l28_family2:["anaia","ahizpa","gizon","gizaki"]
+  l28_family2:["anaia","ahizpa","gizon","gizaki"],
+  l29_body2:["bizkarreko mina dut","lepokoa","hatz lodia","-a","-etako"],
+  l30_outdoors:["egun","hil","hila-","bete","urtebete","basa-","Basajaun"],
+  l31_feast:["Gabon gaua","nekatuta nago"],
+  l28_verbs:["hitz egin","ez dut ulertzen","ulertzen","ez dakit","badakit","noa","zoaz","ongi etorri","-ko"],
+  l62_smallwords:[],
+  l90_future:["lagunduko dizut","ikusiko dugu","-ko","-go"],
+  l22_town:["zubi","Zubizarreta","botika","!plaza"],
+  l23_numbers2:["hamar","hamaika"],
+  l51_twenties2:["ken","bider","zati","batu","gehi","bi gehi hiru","berdin","-keta"],
+  l24_seasons:["eguzkitsua","-tsu","-an"]
 };
 var WORD_MARK={color:"#0E7A40",fontWeight:800};
 function markWords(text,words,extra){
+  // "!plaza" in a list leaves that card's word plain in its lesson, because
+  // it is also an ordinary English or Spanish word there.
+  var plain=(extra||[]).filter(function(x){return x.charAt(0)==="!";}).map(function(x){return x.slice(1).toLowerCase();});
   var heads=[];
-  (words||[]).map(function(w){return w.basque;}).concat(extra||[]).forEach(function(x){var b=String(x||"").replace(/[!?\u00A1\u00BF.,]/g,"").trim().toLowerCase();if(b&&heads.indexOf(b)<0)heads.push(b);});
+  (words||[]).map(function(w){return w.basque;}).concat(extra||[]).forEach(function(x){var b=String(x||"").replace(/[!?\u00A1\u00BF.,]/g,"").trim().toLowerCase();if(b&&heads.indexOf(b)<0&&plain.indexOf(b)<0)heads.push(b);});
   if(!text||!heads.length)return text;
   heads.sort(function(a,b){return b.length-a.length;});
   var alt=heads.map(function(h){return h.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ +/g,"\\s+").replace(/-/g,"-\\u2060?");}).join("|");
