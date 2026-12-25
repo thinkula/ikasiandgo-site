@@ -6360,8 +6360,8 @@ function EguraldiaPractice(props){
 
       <div style={{padding:"14px 14px calc(20px + env(safe-area-inset-bottom))"}}>
         {!over&&(
-          <div role="progressbar" aria-valuemin={0} aria-valuemax={deal.length} aria-valuenow={idx} aria-label={TX("Progress","Progreso")} style={{height:6,borderRadius:3,backgroundColor:"#DDE3E6",overflow:"hidden",marginBottom:12}}>
-            <div style={{height:"100%",width:(idx/deal.length*100)+"%",backgroundColor:C}}/>
+          <div role="progressbar" aria-valuemin={0} aria-valuemax={deal.length} aria-valuenow={idx+(res?1:0)} aria-label={TX("Progress","Progreso")} style={{height:6,borderRadius:3,backgroundColor:"#DDE3E6",overflow:"hidden",marginBottom:12}}>
+            <div style={{height:"100%",width:((idx+(res?1:0))/deal.length*100)+"%",backgroundColor:C,transition:"width .25s"}}/>
           </div>
         )}
 
@@ -6396,7 +6396,8 @@ function EguraldiaPractice(props){
               <p style={{margin:"6px 0 0",fontSize:19,fontWeight:900,color:D,lineHeight:1.3,textWrap:"balance"}}>{said.meaning}</p>
               <p style={{margin:"8px 0 0",fontSize:14,color:"#6B6B70",fontWeight:600,lineHeight:1.35,textWrap:"balance"}}>{how}</p>
             </div>
-            <div role="group" aria-label={TX("Your sentence","Tu frase")} style={{display:"flex",flexWrap:"wrap",gap:8,alignContent:"flex-start",minHeight:68,padding:10,marginBottom:12,borderRadius:18,border:"2px dashed "+(res==="right"?"#19A85A":res?"#EF4444":"#B4BEC3"),backgroundColor:"#fff"}}>
+            <div role="group" aria-label={TX("Your sentence","Tu frase")} style={{display:"flex",flexWrap:"wrap",gap:8,alignContent:put.length?"flex-start":"center",minHeight:kit.words.length>3?120:68,boxSizing:"border-box",padding:10,marginBottom:12,borderRadius:18,border:"2px dashed "+(res==="right"?"#19A85A":res?"#EF4444":"#B4BEC3"),backgroundColor:"#fff"}}>
+              {!put.length&&<p style={{margin:"auto",fontSize:13,fontWeight:700,color:"#6B6B70",textAlign:"center",lineHeight:1.35,textWrap:"balance"}}>{TX("Tap a word to add it. Tap it again to take it out.","Toca una palabra para añadirla. Tócala otra vez para quitarla.")}</p>}
               {put.map(function(n){return <button key={n} disabled={!!res} onClick={function(){tap(n);}} style={Object.assign({},tile,{border:"none",backgroundColor:"#CFFAFE",color:D,cursor:res?"default":"pointer"})}>{kit.tiles[n]}</button>;})}
             </div>
             {!res&&(
@@ -6405,7 +6406,7 @@ function EguraldiaPractice(props){
                   {kit.tiles.map(function(w,n){var used=put.indexOf(n)>=0;return <button key={n} disabled={used} aria-hidden={used||undefined} onClick={function(){tap(n);}} style={Object.assign({},tile,{border:"1.5px solid "+(used?"transparent":C),backgroundColor:used?"#E4E9EB":"#fff",color:used?"transparent":C,cursor:used?"default":"pointer"})}>{w}</button>;})}
                 </div>
                 <p role="status" style={{margin:nudged===put.join()?"0 0 12px":0,fontSize:14,fontWeight:800,color:"#92400E",textAlign:"center"}}>{nudged===put.join()?TX("Those are the right words. Try another order.","Esas son las palabras. Prueba otro orden."):""}</p>
-                <button onClick={check} disabled={!put.length} style={Object.assign({},big,put.length?{}:{backgroundColor:"#D5DBDE",color:"#6B6B70",boxShadow:"none",cursor:"default"})}>{TX("Check","Comprobar")}</button>
+                <button onClick={check} disabled={put.length<kit.words.length} style={Object.assign({},big,put.length>=kit.words.length?{}:{backgroundColor:"#D5DBDE",color:"#6B6B70",boxShadow:"none",cursor:"default"})}>{TX("Check","Comprobar")}</button>
               </>
             )}
           </>
@@ -6457,16 +6458,23 @@ function EguraldiaScreen(props){
   var _a=useState({});var amts=_a[0];var setAmts=_a[1];
   var es=LANG==="es",C="#0E7490",D="#164E63";
   var _pr=useState(false);var play=_pr[0];var setPlay=_pr[1];
+  // What a tap switched off, said where the instruction was.
+  var _o=useState("");var swap=_o[0];var setSwap=_o[1];
   var said=weatherSay(keys,when,es,amts);
   function tapKind(k){
     var next=weatherPick(keys,k),keep={};
     next.forEach(function(x){if(keys.indexOf(x)>=0&&amts[x])keep[x]=amts[x];});
+    function name(x){return wxKind(x).l[es?1:0];}
+    var gone=keys.filter(function(x){return x!==k&&next.indexOf(x)<0;}).map(name).join(TX(" and "," y "));
+    setSwap(next===keys?TX("Keep at least one on","Deja al menos uno"):gone?name(k)+TX(" replaced "," en lugar de ")+gone:"");
     haptic("light");setKeys(next);setAmts(keep);
   }
-  function tapAmt(k,v){haptic("light");setAmts(Object.assign({},amts,{[k]:v}));}
+  function tapAmt(k,v){haptic("light");setSwap("");setAmts(Object.assign({},amts,{[k]:v}));}
   if(play)return <EguraldiaPractice onBack={function(){setPlay(false);try{window.scrollTo(0,0);}catch(e){}}}/>;
   var card={backgroundColor:"#fff",borderRadius:22,padding:"16px",boxShadow:"0 2px 12px rgba(0,0,0,0.08)",marginBottom:12};
-  var label={margin:"0 0 8px",fontSize:11,fontWeight:900,color:"#8E8E93",letterSpacing:1.2};
+  var label={margin:"0 0 8px",fontSize:11,fontWeight:900,color:"#6B6B70",letterSpacing:1.2};
+  // One look for everything that is on: the emoji stay easy to see on it.
+  function pick(on){return {backgroundColor:on?"#CFFAFE":"#fff",border:"1.5px solid "+(on?C:"#D1D1D6"),boxShadow:on?"inset 0 0 0 1px "+C:"none",color:on?D:"#3A3A3C",fontWeight:on?900:800,cursor:"pointer",fontFamily:"inherit"};}
   return(
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
       <div data-hdr="1" style={{background:"linear-gradient(160deg,"+D+","+C+")",paddingTop:"calc(56px + var(--winc))",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
@@ -6476,23 +6484,31 @@ function EguraldiaScreen(props){
             <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Eguraldia</p>
             <p style={{margin:0,fontSize:12,color:"rgba(255,255,255,0.85)",fontWeight:600}}>{TX("The weather, in Basque","El tiempo, en euskera")}</p>
           </div>
+          <button className="hit44" onClick={function(){haptic("light");setPlay(true);}} style={{backgroundColor:"#fff",color:D,border:"none",borderRadius:20,padding:"9px 16px",fontSize:14,fontWeight:900,cursor:"pointer",fontFamily:"inherit",flexShrink:0}}>{TX("Practice","Practicar")}</button>
         </div>
       </div>
 
-      <div style={{padding:14}}>
+      <div style={{padding:"14px 14px calc(14px + env(safe-area-inset-bottom))"}}>
+        {/* The sentence comes first and keeps its height, so nothing moves under a finger. */}
+        <div aria-live="polite" style={Object.assign({},card,{textAlign:"center",padding:"14px 12px",minHeight:"max(134px, calc(474px - 100vw))",boxSizing:"border-box",display:"flex",flexDirection:"column",justifyContent:"center"})}>
+          <p style={{margin:0,fontSize:said.text.length>54?20:said.text.length>46?22:24,fontWeight:900,color:D,letterSpacing:-0.3,lineHeight:1.25,textWrap:"balance"}}>{said.text}</p>
+          <p style={{margin:"6px 0 0",fontSize:14,color:"#6B6B70",fontWeight:600,lineHeight:1.35,textWrap:"balance"}}>{said.meaning}</p>
+        </div>
+
         <div style={card}>
-          <p style={label}>{TX("LOOK OUTSIDE AND TAP ONE OR TWO","MIRA FUERA Y TOCA UNO O DOS")}</p>
+          <p role="status" style={Object.assign({},label,swap?{color:"#92400E"}:{})}>{(swap||TX("Look outside and tap one or two","Mira fuera y toca uno o dos")).toUpperCase()}</p>
           <div style={{display:"grid",gridTemplateColumns:"repeat(4,minmax(0,1fr))",gap:7}}>
             {WEATHER.map(function(w){var on=keys.indexOf(w.k)>=0;return(
-              <button key={w.k} aria-pressed={on} onClick={function(){tapKind(w.k);}} style={{backgroundColor:on?C:"#fff",border:"1.5px solid "+(on?C:"#D1D1D6"),borderRadius:14,padding:"8px 0 6px",minWidth:0,cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
+              <button key={w.k} aria-pressed={on} onClick={function(){tapKind(w.k);}} style={Object.assign({position:"relative",borderRadius:14,padding:"8px 0 6px",minWidth:0,textAlign:"center"},pick(on))}>
+                {on&&<span aria-hidden="true" style={{position:"absolute",top:2,right:5,fontSize:11,fontWeight:900,color:C}}>✓</span>}
                 <span aria-hidden="true" style={{display:"block",fontSize:24,lineHeight:1.1}}>{w.e}</span>
-                <span style={{display:"block",marginTop:3,fontSize:"clamp(10px, 3.2vw, 12px)",fontWeight:800,color:on?"#fff":"#3A3A3C",letterSpacing:-0.2}}>{w.l[es?1:0]}</span>
+                <span style={{display:"block",marginTop:3,fontSize:"clamp(10px, 3.2vw, 12px)",letterSpacing:-0.2}}>{w.l[es?1:0]}</span>
               </button>
             );})}
           </div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:7,marginTop:12}}>
             {[["past",TX("Yesterday","Ayer")],["now",TX("Now","Ahora")],["fut",TX("Tomorrow","Mañana")]].map(function(t){var on=when===t[0];return(
-              <button key={t[0]} aria-pressed={on} onClick={function(){haptic("light");setWhen(t[0]);}} style={{backgroundColor:on?C:"#fff",border:"1.5px solid "+C,color:on?"#fff":C,borderRadius:20,padding:"10px 0",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"}}>{t[1]}</button>
+              <button key={t[0]} aria-pressed={on} onClick={function(){haptic("light");setSwap("");setWhen(t[0]);}} style={Object.assign({borderRadius:22,padding:"12px 0",fontSize:"clamp(12px, 3.7vw, 14px)",whiteSpace:"nowrap"},pick(on))}>{t[1]}</button>
             );})}
           </div>
           {/* One row of how much for each lit kind that has it. */}
@@ -6500,18 +6516,11 @@ function EguraldiaScreen(props){
             <div key={k} role="group" aria-label={w.l[es?1:0]} style={{display:"flex",alignItems:"center",gap:7,marginTop:10}}>
               <span aria-hidden="true" style={{fontSize:20,lineHeight:1,width:26,textAlign:"center",flexShrink:0}}>{w.e}</span>
               {[["little",a.little&&a.little.l[es?1:0]],["",TX("Normal","Normal")],["lot",a.lot.l[es?1:0]]].map(function(v){if(!v[1])return null;var on=(amts[k]||"")===v[0];return(
-                <button key={v[0]} aria-pressed={on} onClick={function(){tapAmt(k,v[0]);}} style={{flex:1,minWidth:0,backgroundColor:on?"#CFFAFE":"#fff",border:"1.5px solid "+(on?C:"#D1D1D6"),color:on?D:"#3A3A3C",borderRadius:20,padding:"9px 0",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"}}>{v[1]}</button>
+                <button key={v[0]} aria-pressed={on} onClick={function(){tapAmt(k,v[0]);}} style={Object.assign({flex:1,minWidth:0,borderRadius:22,padding:"12px 0",fontSize:13,whiteSpace:"nowrap"},pick(on))}>{v[1]}</button>
               );})}
             </div>
           );})}
         </div>
-
-        <div aria-live="polite" style={Object.assign({},card,{textAlign:"center",padding:"18px 16px"})}>
-          <p style={{margin:0,fontSize:24,fontWeight:900,color:D,letterSpacing:-0.3,lineHeight:1.25,minHeight:60,display:"flex",alignItems:"center",justifyContent:"center",textWrap:"balance"}}>{said.text}</p>
-          <p style={{margin:"6px 0 0",fontSize:14,color:"#6B6B70",fontWeight:600,lineHeight:1.35,textWrap:"balance"}}>{said.meaning}</p>
-        </div>
-
-        <button onClick={function(){haptic("light");setPlay(true);}} style={{width:"100%",marginBottom:16,padding:"14px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+D}}>{TX("Practice","Practicar")}</button>
 
         <div style={card}>
           <p style={label}>{TX("WORD BY WORD","PALABRA POR PALABRA")}</p>
@@ -6519,7 +6528,7 @@ function EguraldiaScreen(props){
             {said.parts.map(function(p,i){return(
               <div key={i} style={{backgroundColor:"#ECFEFF",borderRadius:12,padding:"7px 11px"}}>
                 <p style={{margin:0,fontSize:15,fontWeight:900,color:C}}>{p[0]}</p>
-                <p style={{margin:"1px 0 0",fontSize:11,fontWeight:600,color:"#6B6B70"}}>{p[es?2:1]}</p>
+                <p style={{margin:"1px 0 0",fontSize:12,fontWeight:600,color:"#5A5A5F"}}>{p[es?2:1]}</p>
               </div>
             );})}
           </div>
