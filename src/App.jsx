@@ -1877,7 +1877,8 @@ var EGG_SAYS={
   newyear:{id:"urtea",basque:"Urte berri on",gloss:TX("Happy New Year","Feliz Año Nuevo")},
   christmas:{id:"gabonak",basque:"Eguberri on",gloss:TX("Merry Christmas","Feliz Navidad")},
   streak100:{id:"zorionak",basque:"Zorionak",gloss:TX("Congratulations","Enhorabuena")},
-  euskara:{id:"euskara",basque:"Kaixo",gloss:TX("Hello","Hola")}
+  euskara:{id:"euskara",basque:"Kaixo",gloss:TX("Hello","Hola")},
+  asleep:{id:"nekatuta",basque:"Nekatuta nago.",gloss:TX("I'm tired.","Estoy cansado."),whole:true}
 };
 EGG_SAYS.streak365=EGG_SAYS.streak100;
 // Snow and confetti sit in fixed places, so nothing jumps when Home redraws.
@@ -2020,7 +2021,7 @@ function HomeTop(props){
         <div style={{position:"absolute",left:"clamp(0px, 10vw - 26px, 24px)",top:0,bottom:0,right:0}}>
           <svg aria-hidden="true" viewBox="-82 -70 152 138" width="109" height="99" style={{position:"absolute",left:0,bottom:5,overflow:"visible",transformOrigin:"50% 92%",animation:mood==="happy"?"txikiDance 760ms ease-in-out 200ms 8":undefined}}>
             <Txiki mood={mood} hat={EGG_HAT[egg]}/>
-            {asleep&&<g fill="#fff" stroke="none" fontWeight="900" fontFamily="inherit"><text x="-2" y="-40" fontSize="17">z</text><text x="13" y="-52" fontSize="22">z</text><text x="31" y="-64" fontSize="28">Z</text></g>}
+            {asleep&&<g fill="#fff" stroke="none" fontWeight="900" fontFamily="inherit"><text x="-17" y="-41" fontSize="15">z</text><text x="-9" y="-53" fontSize="19">z</text><text x="1" y="-67" fontSize="24">Z</text></g>}
           </svg>
           {mood==="happy"&&<svg aria-hidden="true" viewBox="0 0 44 50" width="37" height="42" style={{position:"absolute",left:106,bottom:16}}><g fill="#fff" stroke="none"><ellipse cx="7" cy="22" rx="5" ry="4"/><ellipse cx="29" cy="42" rx="5" ry="4"/></g><path d="M11 22 V4 L20 8 M33 42 V24 L42 28" stroke="#fff" strokeWidth="2.8" fill="none" strokeLinecap="round"/></svg>}
           {props.bubble&&<div style={{position:"absolute",left:86,top:0}}>{props.bubble}</div>}
