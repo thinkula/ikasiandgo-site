@@ -1936,13 +1936,13 @@ function HomeTop(props){
             <rect x="29" y="38" width="14" height="18" rx="6" fill="#6B2F1A"/>
             <rect x="5" y="39" width="9" height="9" fill={c.win}/><rect x="59" y="39" width="9" height="9" fill={c.win}/><circle cx="36" cy="14" r="4" fill={c.win}/>
           </svg>
+          {snow&&<div style={{position:"absolute",left:"calc(-1 * var(--bleed-ofs) - 16px)",width:"calc(100% + 2 * var(--bleed-ofs) + 32px)",top:"30%",bottom:0}}><Flakes/></div>}
           {snow&&<svg viewBox="-35 -22 88 104" preserveAspectRatio="xMaxYMax meet" style={{position:"absolute",right:86,bottom:3,height:"51%",width:72}}>
             <path d="M-11 66 V76 M11 66 V76" stroke="#3A2A1E" strokeWidth="10" strokeLinecap="round"/><ellipse cx="0" cy="44" rx="25" ry="27" fill="#2B4C7E"/><path d="M-24 40 H24" stroke="#1B1B1D" strokeWidth="6"/>
             <path d="M-22 32 C-34 38 -34 50 -28 56 M22 32 C32 38 32 48 27 54" stroke="#2B4C7E" strokeWidth="9" fill="none" strokeLinecap="round"/>
             <circle cx="0" cy="6" r="17" fill="#EDB98F"/><path d="M-17 7 C-18 28 18 28 17 7 C9 14 -9 14 -17 7 Z" fill="#5A3A22"/><circle cx="-6" cy="3" r="2" fill="#1B1B1D"/><circle cx="6" cy="3" r="2" fill="#1B1B1D"/><circle cx="0" cy="8" r="3.4" fill="#D9825B"/>
             <path d="M-19 -3 C-24 -18 -6 -21 2 -20 C20 -19 24 -8 18 -2 C8 -8 -8 -8 -19 -3 Z" fill="#1E1E22"/><path d="M30 34 C44 30 52 46 48 60 C44 72 26 72 24 58 C23 48 24 38 30 34 Z" fill="#8A6A44"/>
           </svg>}
-          {snow&&<div style={{position:"absolute",left:"calc(-1 * var(--bleed-ofs) - 16px)",width:"calc(100% + 2 * var(--bleed-ofs) + 32px)",top:"30%",bottom:0}}><Flakes/></div>}
           {egg==="sanjoan"&&<div style={{position:"absolute",right:44,bottom:"-34%",width:172,height:172,borderRadius:86,background:"radial-gradient(circle,rgba(249,160,60,0.5) 0%,rgba(249,160,60,0) 70%)"}}/>}
           {egg==="sanjoan"&&<svg viewBox="-37 -58 74 110" preserveAspectRatio="xMidYMax meet" style={{position:"absolute",right:98,bottom:6,height:"60%",width:64}}>
             <path d="M-30 46 L30 34 M-30 34 L30 46" stroke="#5B3A22" strokeWidth="9" strokeLinecap="round"/>
@@ -1960,11 +1960,11 @@ function HomeTop(props){
                 <path d="M-19 -16 C-22 14 -8 32 4 32 C16 32 28 14 25 -16 C14 -26 -8 -26 -19 -16 Z" fill="#3B4247"/>
                 <g fill="#fff"><circle cx="-7" cy="-3" r="6"/><circle cx="13" cy="-3" r="6"/></g><g fill="#14181A"><circle cx="-5" cy="-3" r="3"/><circle cx="15" cy="-3" r="3"/></g>
                 <path d="M-4 17 Q4 24 12 17" fill="none" stroke="#fff" strokeWidth="3.5"/>
+                {props.beret?<g><path d="M-24 -20 C-34 -42 -10 -52 6 -50 C32 -48 42 -34 30 -18 C14 -27 -8 -28 -24 -20 Z" fill="#1E1E22"/><path d="M6 -50 L8 -57" stroke="#1E1E22" strokeWidth="5"/></g>
+                  :<g fill="#fff"><circle cx="-10" cy="-24" r="12"/><circle cx="4" cy="-29" r="13"/><circle cx="18" cy="-24" r="11"/></g>}
                 {/* The txapela is the day's prize, so it takes the place of the
                     New Year hat once the goal is met. */}
                 {!props.beret&&egg==="newyear"&&<g><path d="M-14 -30 L6 -66 L24 -30 Q5 -22 -14 -30 Z" fill="#F9C93C"/><path d="M-8 -42 L18 -38 M-1 -54 L12 -51" stroke="#DA291C" strokeWidth="5"/><circle cx="6" cy="-66" r="6" fill="#fff"/></g>}
-                {props.beret?<g><path d="M-24 -20 C-34 -42 -10 -52 6 -50 C32 -48 42 -34 30 -18 C14 -27 -8 -28 -24 -20 Z" fill="#1E1E22"/><path d="M6 -50 L8 -57" stroke="#1E1E22" strokeWidth="5"/></g>
-                  :<g fill="#fff"><circle cx="-10" cy="-24" r="12"/><circle cx="4" cy="-29" r="13"/><circle cx="18" cy="-24" r="11"/></g>}
               </g>
             </g>
           </svg>
