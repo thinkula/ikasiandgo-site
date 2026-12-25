@@ -2360,8 +2360,9 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
     freeCount={VOCABULARY.filter(isFreeWord).length}
     onStart={function(){return doPurchase(function(){if(paywallQuiz.current&&cfg){var qs=buildSession(VOCABULARY,cfg.cefr,cfg.topic,cfg.cumulative,20,[],srsData,true);if(qs.length){beginQuiz();setMistakesRound(false);setQuizOrigin(null);setCustomQuizWords(null);setQs(qs);setResults([]);setScreen("quiz");return;}}leavePaywall();});}}
   />}
-    {screen==="games"&&<GamesScreen onEguraldia={function(){setScreen("eguraldia");}} onBack={function(){setScreen("home");}} onUpgrade={openPro} onPairs={function(){setScreen("pairs");}} onTap={function(){setScreen("tap");}} onTxoko={function(){setScreen("txoko");}} onOrdutegi={function(){setScreen("ordutegi");}} onKoloreak={function(){setScreen("koloreak");}} onArbola={function(){setScreen("arbola");}} onKalkulua={function(){setScreen("kalkulua");}} isPro={isProOrTrial}/>}
+    {screen==="games"&&<GamesScreen onEguraldia={function(){setScreen("eguraldia");}} onErlojua={function(){setScreen("erlojua");}} onBack={function(){setScreen("home");}} onUpgrade={openPro} onPairs={function(){setScreen("pairs");}} onTap={function(){setScreen("tap");}} onTxoko={function(){setScreen("txoko");}} onOrdutegi={function(){setScreen("ordutegi");}} onKoloreak={function(){setScreen("koloreak");}} onArbola={function(){setScreen("arbola");}} onKalkulua={function(){setScreen("kalkulua");}} isPro={isProOrTrial}/>}
     {screen==="eguraldia"&&<EguraldiaScreen onBack={function(){setScreen("games");}}/>}
+    {screen==="erlojua"&&<ErlojuaScreen onBack={function(){setScreen("games");}}/>}
     {screen==="kalkulua"&&<KalkulagailuaScreen trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={openPro}/>}
     {screen==="pairs"&&<PairsScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} srsData={srsData} isPro={isProOrTrial} onUpgrade={openPro}/>}
     {screen==="tap"&&<TapScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={openPro}/>}
@@ -4437,7 +4438,7 @@ function PairsScreen(props){
 // progress on their Games cards. check-games holds these to the real counts.
 var GAME_TOTALS={txoko:31,ordutegi:23,arbola:10};
 function GamesScreen(props){
-  var onBack=props.onBack,onPairs=props.onPairs,onTap=props.onTap,onTxoko=props.onTxoko,onOrdutegi=props.onOrdutegi,onKoloreak=props.onKoloreak,onArbola=props.onArbola,onKalkulua=props.onKalkulua,onEguraldia=props.onEguraldia,isPro=props.isPro,onUpgrade=props.onUpgrade;
+  var onBack=props.onBack,onPairs=props.onPairs,onTap=props.onTap,onTxoko=props.onTxoko,onOrdutegi=props.onOrdutegi,onKoloreak=props.onKoloreak,onArbola=props.onArbola,onKalkulua=props.onKalkulua,onEguraldia=props.onEguraldia,onErlojua=props.onErlojua,isPro=props.isPro,onUpgrade=props.onUpgrade;
   // pro:true locks a game behind the purchase. All six games that shipped
   // before this flag existed were kept free, since taking a game back
   // punishes the people who already have it. Kalkulagailua (1.10) was the
@@ -4515,6 +4516,19 @@ function GamesScreen(props){
     {id:"pairs",emoji:"🃏",title:TX("Memory Pairs","Parejas"),desc:TX("Match Basque words to their English meanings, face up or from memory","Empareja las palabras en euskera con su significado en español, boca arriba o de memoria"),tag:TX("Memory","Memoria"),color:"#19A85A",dark:"#0E7A40",fn:onPairs,best:pairsBest,bestLabel:TX("Cleared","Completados"),stats:[TX("4-8 pairs","4-8 parejas"),TX("Three modes","Tres modos"),TX("Word Memory review","Repaso de Memoria")],pro:true},
   ];
 
+  // ask is the emoji the purchase screen shows when a free player taps the tool.
+  var tools=[
+    {id:"eguraldia",emoji:"🌦️",ask:"🌦️",title:"Eguraldia",desc:TX("Tap the weather outside and see how to say it in Basque","Toca el tiempo que hace fuera y mira cómo se dice en euskera"),color:"#0E7490",dark:"#164E63",fn:onEguraldia},
+    {id:"erlojua",emoji:"🕰️",ask:"🕐",title:"Erlojua",desc:TX("The time right now in Basque, word by word","La hora de ahora en euskera, palabra por palabra"),color:"#0369A1",dark:"#0C4A6E",fn:onErlojua}
+  ];
+  function divider(name,top){return(
+    <div style={{margin:top+"px 2px 10px",display:"flex",alignItems:"center",gap:10}}>
+      <div style={{flex:1,height:1,backgroundColor:"#D8D8DE"}}/>
+      <p style={{margin:0,fontSize:11,fontWeight:900,color:"#8E8E93",letterSpacing:1.2}}>{name}</p>
+      <div style={{flex:1,height:1,backgroundColor:"#D8D8DE"}}/>
+    </div>
+  );}
+
   return(
     <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
 
@@ -4557,6 +4571,22 @@ function GamesScreen(props){
       </div>
 
       <div style={{padding:"14px"}}>
+        {/* Tools come first, since below seven games they were easy to miss. They
+            have no score and are not counted among the games. */}
+        {divider(TX("TOOLS","HERRAMIENTAS"),2)}
+        {tools.map(function(t){return(
+          <button key={t.id} onClick={isPro?t.fn:function(){onUpgrade(askRow(t.id,t.ask));}} style={{width:"100%",marginBottom:10,borderRadius:20,border:"none",cursor:"pointer",fontFamily:"inherit",textAlign:"left",padding:0,overflow:"hidden",boxShadow:"0 2px 12px rgba(0,0,0,0.09)",display:"block"}}>
+            <div style={{background:"linear-gradient(135deg,"+t.dark+","+t.color+")",padding:"15px 16px",display:"flex",alignItems:"center",gap:12}}>
+              <div style={{width:50,height:50,borderRadius:14,backgroundColor:"rgba(255,255,255,0.2)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:26,flexShrink:0}}>{t.emoji}</div>
+              <div style={{flex:1}}>
+                <p style={{margin:0,fontSize:16,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>{t.title}</p>
+                <p style={{margin:"1px 0 0",fontSize:12,color:"rgba(255,255,255,0.85)",fontWeight:500,lineHeight:1.35,textWrap:"balance"}}>{t.desc}</p>
+              </div>
+              {!isPro?<span style={{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"3px 9px",borderRadius:20,letterSpacing:0.4,flexShrink:0}}>PRO</span>:<span style={{fontSize:15,color:"#fff",fontWeight:700}}>{"›"}</span>}
+            </div>
+          </button>
+        );})}
+        {divider(TX("GAMES","JUEGOS"),14)}
         {games.map(function(g){
           var gLocked=!isPro&&!!g.pro;
           return(
@@ -4600,24 +4630,6 @@ function GamesScreen(props){
             )}
           </button>
         );})}
-
-        {/* Tools have no score and are not counted among the games. */}
-        <div style={{margin:"14px 2px 10px",display:"flex",alignItems:"center",gap:10}}>
-          <div style={{flex:1,height:1,backgroundColor:"#D8D8DE"}}/>
-          <p style={{margin:0,fontSize:11,fontWeight:900,color:"#8E8E93",letterSpacing:1.2}}>{TX("TOOLS","HERRAMIENTAS")}</p>
-          <div style={{flex:1,height:1,backgroundColor:"#D8D8DE"}}/>
-        </div>
-        <button onClick={isPro?onEguraldia:function(){onUpgrade(askRow("eguraldia","🌦️"));}} style={{width:"100%",marginBottom:10,borderRadius:20,border:"none",cursor:"pointer",fontFamily:"inherit",textAlign:"left",padding:0,overflow:"hidden",boxShadow:"0 2px 12px rgba(0,0,0,0.09)",display:"block"}}>
-          <div style={{background:"linear-gradient(135deg,#164E63,#0E7490)",padding:"15px 16px",display:"flex",alignItems:"center",gap:12}}>
-            <div style={{width:50,height:50,borderRadius:14,backgroundColor:"rgba(255,255,255,0.2)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:26,flexShrink:0}}>🌦️</div>
-            <div style={{flex:1}}>
-              <p style={{margin:0,fontSize:16,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>Eguraldia</p>
-              <p style={{margin:"1px 0 0",fontSize:12,color:"rgba(255,255,255,0.85)",fontWeight:500,lineHeight:1.35}}>{TX("Tap the weather outside and see how to say it in Basque","Toca el tiempo que hace fuera y mira cómo se dice en euskera")}</p>
-            </div>
-            {!isPro?<span style={{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"3px 9px",borderRadius:20,letterSpacing:0.4,flexShrink:0}}>PRO</span>:<span style={{fontSize:15,color:"#fff",fontWeight:700}}>{"›"}</span>}
-          </div>
-        </button>
-
       </div>
     </div>
   );
@@ -6353,7 +6365,7 @@ function EguraldiaPractice(props){
           <>
             <div style={Object.assign({},card,{textAlign:"center",padding:"18px 16px"})}>
               <p style={label}>{TX("READ THE SKY","LEE EL CIELO")}</p>
-              <p style={{margin:0,fontSize:24,fontWeight:900,color:D,letterSpacing:-0.3,lineHeight:1.25}}>{said.text}</p>
+              <p style={{margin:0,fontSize:24,fontWeight:900,color:D,letterSpacing:-0.3,lineHeight:1.25,textWrap:"balance"}}>{said.text}</p>
               <p style={{margin:"8px 0 0",fontSize:14,color:"#6B6B70",fontWeight:600}}>{TX("Which weather is it?","¿Qué tiempo es?")}</p>
             </div>
             <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:10,marginBottom:12}}>
@@ -6377,8 +6389,8 @@ function EguraldiaPractice(props){
             <div style={Object.assign({},card,{textAlign:"center",padding:"18px 16px"})}>
               <p style={label}>{TX("YOUR TURN","TU TURNO")}</p>
               <p aria-hidden="true" style={{margin:0,fontSize:36,lineHeight:1.15}}>{lines(q).map(function(l){return l.e;}).join(" ")}</p>
-              <p style={{margin:"6px 0 0",fontSize:19,fontWeight:900,color:D,lineHeight:1.3}}>{said.meaning}</p>
-              <p style={{margin:"8px 0 0",fontSize:14,color:"#6B6B70",fontWeight:600,lineHeight:1.35}}>{how}</p>
+              <p style={{margin:"6px 0 0",fontSize:19,fontWeight:900,color:D,lineHeight:1.3,textWrap:"balance"}}>{said.meaning}</p>
+              <p style={{margin:"8px 0 0",fontSize:14,color:"#6B6B70",fontWeight:600,lineHeight:1.35,textWrap:"balance"}}>{how}</p>
             </div>
             <div role="group" aria-label={TX("Your sentence","Tu frase")} style={{display:"flex",flexWrap:"wrap",gap:8,alignContent:"flex-start",minHeight:68,padding:10,marginBottom:12,borderRadius:18,border:"2px dashed "+(res==="right"?"#19A85A":res?"#EF4444":"#B4BEC3"),backgroundColor:"#fff"}}>
               {put.map(function(n){return <button key={n} disabled={!!res} onClick={function(){tap(n);}} style={Object.assign({},tile,{border:"none",backgroundColor:"#CFFAFE",color:D,cursor:res?"default":"pointer"})}>{kit.tiles[n]}</button>;})}
@@ -6400,7 +6412,7 @@ function EguraldiaPractice(props){
             {res&&(
               <div style={Object.assign({},card,{padding:"14px 16px"})}>
                 <p style={{margin:0,fontSize:16,fontWeight:900,color:res==="right"?"#137A41":"#C81E1E"}}>{res==="right"?CORRECT_MSGS[idx%CORRECT_MSGS.length]:TX("Not quite","No del todo")}</p>
-                {!(read||res==="right")&&<p style={{margin:"4px 0 0",fontSize:18,fontWeight:900,color:D,lineHeight:1.3}}>{said.text}</p>}
+                {!(read||res==="right")&&<p style={{margin:"4px 0 0",fontSize:18,fontWeight:900,color:D,lineHeight:1.3,textWrap:"balance"}}>{said.text}</p>}
                 {read&&<p style={{margin:"4px 0 0",fontSize:15,fontWeight:700,color:"#3A3A3C",lineHeight:1.35}}>{said.meaning}</p>}
                 {res!=="right"&&said.notes.map(function(n){return <p key={n} style={{margin:"8px 0 0",fontSize:13,color:"#3A3A3C",fontWeight:600,lineHeight:1.45}}>{n}</p>;})}
               </div>
@@ -6491,8 +6503,8 @@ function EguraldiaScreen(props){
         </div>
 
         <div aria-live="polite" style={Object.assign({},card,{textAlign:"center",padding:"18px 16px"})}>
-          <p style={{margin:0,fontSize:24,fontWeight:900,color:D,letterSpacing:-0.3,lineHeight:1.25,minHeight:60,display:"flex",alignItems:"center",justifyContent:"center"}}>{said.text}</p>
-          <p style={{margin:"6px 0 0",fontSize:14,color:"#6B6B70",fontWeight:600,lineHeight:1.35}}>{said.meaning}</p>
+          <p style={{margin:0,fontSize:24,fontWeight:900,color:D,letterSpacing:-0.3,lineHeight:1.25,minHeight:60,display:"flex",alignItems:"center",justifyContent:"center",textWrap:"balance"}}>{said.text}</p>
+          <p style={{margin:"6px 0 0",fontSize:14,color:"#6B6B70",fontWeight:600,lineHeight:1.35,textWrap:"balance"}}>{said.meaning}</p>
         </div>
 
         <button onClick={function(){haptic("light");setPlay(true);}} style={{width:"100%",marginBottom:16,padding:"14px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+D}}>{TX("Practice","Practicar")}</button>
@@ -6519,7 +6531,7 @@ function EguraldiaScreen(props){
     </div>
   );
 }
-// Erlojua, the clock in Ordutegi (Pro). The time now in digits, on a face,
+// Erlojua, the clock (Pro). It opens from Ordutegi and from Tools. The time now in digits, on a face,
 // and in Basque from euTime, with what each piece means and the rule behind
 // it. The arrows step five minutes to look at other times; Now goes back.
 function ErlojuaScreen(props){
