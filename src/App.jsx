@@ -1867,18 +1867,63 @@ var HOME_SKY={
   late:{sky:"linear-gradient(180deg,#2B5A85 0%,#436F97 36%,#E8B48F 66%,#FBD9A6 100%)",far:"#7FA88C",mid:"#3D9560",near:"#0E7A40",win:"#FBD66B"},
   night:{sky:"linear-gradient(180deg,#121D40 0%,#1F2F5C 46%,#3C5A8C 100%)",far:"#24485A",mid:"#1C5B45",near:"#0F4631",win:"#FBD66B"}
 };
+// Four surprise scenes, never announced. Each shows by itself on its day and
+// is gone the next. New Year is December 31 and January 1, Christmas is
+// December 24 and 25, and San Joan is the night of June 23, when the bonfires
+// are lit, until five the next morning. The fourth is the day a streak
+// reaches 100, which HomeScreen passes in. The dates are the phone's own.
+function homeEgg(){
+  var d=new Date(),m=d.getMonth()+1,n=d.getDate(),h=d.getHours();
+  if((m===12&&n===31)||(m===1&&n===1))return "newyear";
+  if(m===12&&(n===24||n===25))return "christmas";
+  if(m===6&&((n===23&&h>=20)||(n===24&&h<5)))return "sanjoan";
+  return null;
+}
+// What the sheep says in place of the hour's greeting, and the card a tap
+// opens. The Academy's dictionary has urte berri on and Eguberri on as
+// greetings. Neither has a card, so the tap opens the year and Christmas. San
+// Joan keeps gau on.
+var EGG_SAYS={
+  newyear:{id:"urtea",basque:"Urte berri on",gloss:TX("Happy New Year","Feliz Año Nuevo")},
+  christmas:{id:"gabonak",basque:"Eguberri on",gloss:TX("Merry Christmas","Feliz Navidad")},
+  streak100:{id:"zorionak",basque:"Zorionak",gloss:TX("Congratulations","Enhorabuena")}
+};
+// Snow and confetti sit in fixed places, so nothing jumps when Home redraws.
+// Each is left %, top %, and a size step.
+var FLAKES=(function(){var a=[],v=7;function nx(){v=(v*1103515245+12345)%2147483648;return v/2147483648;}for(var i=0;i<56;i++)a.push([nx()*100,nx()*100,nx()]);return a;})();
+var PAPER=["#DA291C","#F9C93C","#FFFFFF","#22C070","#F472B6"];
+// clear leaves out the pieces that would land behind the name or the buttons.
+function Flakes(props){
+  return FLAKES.map(function(f,i){
+    if(props.clear&&f[1]>18&&f[1]<46&&(f[0]<50||f[0]>66))return null;
+    var z=props.paper?{width:7,height:4,borderRadius:1,backgroundColor:PAPER[i%PAPER.length],transform:"rotate("+Math.round(f[2]*180)+"deg)"}:{width:3+f[2]*3,height:3+f[2]*3,borderRadius:4,backgroundColor:"#fff",opacity:0.9};
+    return <span key={i} style={Object.assign({position:"absolute",left:f[0]+"%",top:f[1]+"%"},z)}/>;
+  });
+}
+function Firework(props){
+  var rays=[];for(var i=0;i<14;i++){var a=2*Math.PI*i/14,x=Math.cos(a),y=Math.sin(a);rays.push(<g key={i}><path d={"M"+(x*17).toFixed(1)+" "+(y*17).toFixed(1)+" L"+(x*37).toFixed(1)+" "+(y*37).toFixed(1)} stroke={props.color} strokeWidth="3" strokeLinecap="round"/><circle cx={(x*46).toFixed(1)} cy={(y*46).toFixed(1)} r="3" fill={props.color}/></g>);}
+  return <svg viewBox="-50 -50 100 100" width={props.size} height={props.size} style={Object.assign({position:"absolute"},props.at)}>{rays}</svg>;
+}
 function HomeTop(props){
   var k=homeSky(),c=HOME_SKY[k];
+  var egg=props.streak100?"streak100":homeEgg(),snow=egg==="christmas";
+  if(egg==="sanjoan")c=Object.assign({},c,{sky:"linear-gradient(180deg,#1A1F47 0%,#3A2F63 50%,#B25A5A 100%)"});
+  if(snow)c=Object.assign({},c,{far:"#7E97B4",mid:"#C4D5E6",near:"#F1F6FB"});
+  var paper=egg==="streak100"||(egg==="newyear"&&k!=="night");
   return(
     <div data-hdr="1" style={{background:c.sky,paddingTop:"calc(56px + var(--winc))",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:0,flexShrink:0,position:"relative",overflow:"hidden"}}>
+      {(snow||paper)&&<div aria-hidden="true" style={{position:"absolute",inset:0,pointerEvents:"none"}}><Flakes paper={paper} clear={true}/></div>}
       {props.children}
       <div style={{position:"relative",height:"clamp(112px, 17vh, 146px)"}}>
         <div aria-hidden="true" style={{position:"absolute",inset:0,lineHeight:0,pointerEvents:"none"}}>
           {k==="night"&&[[2,20],[13,4],[36,-4],[52,2],[60,30],[68,8],[78,22],[97,40]].map(function(a,i){return <span key={i} style={{position:"absolute",left:a[0]+"%",top:a[1],width:3,height:3,borderRadius:2,backgroundColor:"#FFF1C2"}}/>;})}
-          {k==="night"&&<svg viewBox="0 0 36 36" width="34" height="34" style={{position:"absolute",right:0,top:2}}><path d="M22 3 A15 15 0 1 0 33 24 A13 13 0 0 1 22 3 Z" fill="#FBE7A6"/></svg>}
+          {k==="night"&&egg!=="newyear"&&<svg viewBox="0 0 36 36" width="34" height="34" style={{position:"absolute",right:0,top:2}}><path d="M22 3 A15 15 0 1 0 33 24 A13 13 0 0 1 22 3 Z" fill="#FBE7A6"/></svg>}
           {k==="day"&&<span style={{position:"absolute",right:2,top:4,width:36,height:36,borderRadius:18,backgroundColor:"#F9C93C"}}/>}
           {k==="late"&&<span style={{position:"absolute",right:0,top:22,width:40,height:40,borderRadius:20,backgroundColor:"#FFE3A1"}}/>}
           {k==="day"&&<svg viewBox="0 0 54 27" width="46" height="23" style={{position:"absolute",left:-4,top:0}}><path d="M13 26 C-2 26 -2 9 13 9 C17 -3 38 -2 41 9 C56 8 57 26 42 26 Z" fill="#fff"/></svg>}
+          {egg==="newyear"&&k==="night"&&<Firework color="#7DD3FC" size={58} at={{left:-12,top:-6}}/>}
+          {egg==="newyear"&&k==="night"&&<Firework color="#F9C93C" size={72} at={{right:58,top:-9}}/>}
+          {egg==="newyear"&&k==="night"&&<Firework color="#F472B6" size={56} at={{right:4,top:4}}/>}
           <svg viewBox="0 0 400 130" preserveAspectRatio="none" style={{position:"absolute",left:"calc(-1 * var(--bleed-ofs) - 16px)",width:"calc(100% + 2 * var(--bleed-ofs) + 32px)",bottom:0,height:"100%"}}>
             <path d="M0 74 L60 28 L112 62 L184 14 L250 64 L318 30 L400 74 V130 H0 Z" fill={c.far}/>
             <path d="M0 88 C90 58 180 82 260 71 C320 63 370 67 400 77 V130 H0 Z" fill={c.mid}/>
@@ -1886,13 +1931,27 @@ function HomeTop(props){
           </svg>
           <svg viewBox="-9 -3 90 60" width="81" height="54" style={{position:"absolute",right:0,bottom:"17%"}}>
             <path d="M0 22 H72 V56 H0 Z" fill="#FFFDF7"/><path d="M-8 24 L36 -2 L80 24 Z" fill="#C9261B"/>
+            {snow&&<path d="M-8 24 L36 -2 L80 24 L70 24 L36 5 L2 24 Z" fill="#fff"/>}
             <path d="M0 34 H72 M18 22 V56 M54 22 V56" stroke="#8E1A12" strokeWidth="3"/>
             <rect x="29" y="38" width="14" height="18" rx="6" fill="#6B2F1A"/>
             <rect x="5" y="39" width="9" height="9" fill={c.win}/><rect x="59" y="39" width="9" height="9" fill={c.win}/><circle cx="36" cy="14" r="4" fill={c.win}/>
           </svg>
+          {snow&&<svg viewBox="-35 -22 88 104" preserveAspectRatio="xMaxYMax meet" style={{position:"absolute",right:86,bottom:3,height:"51%",width:72}}>
+            <path d="M-11 66 V76 M11 66 V76" stroke="#3A2A1E" strokeWidth="10" strokeLinecap="round"/><ellipse cx="0" cy="44" rx="25" ry="27" fill="#2B4C7E"/><path d="M-24 40 H24" stroke="#1B1B1D" strokeWidth="6"/>
+            <path d="M-22 32 C-34 38 -34 50 -28 56 M22 32 C32 38 32 48 27 54" stroke="#2B4C7E" strokeWidth="9" fill="none" strokeLinecap="round"/>
+            <circle cx="0" cy="6" r="17" fill="#EDB98F"/><path d="M-17 7 C-18 28 18 28 17 7 C9 14 -9 14 -17 7 Z" fill="#5A3A22"/><circle cx="-6" cy="3" r="2" fill="#1B1B1D"/><circle cx="6" cy="3" r="2" fill="#1B1B1D"/><circle cx="0" cy="8" r="3.4" fill="#D9825B"/>
+            <path d="M-19 -3 C-24 -18 -6 -21 2 -20 C20 -19 24 -8 18 -2 C8 -8 -8 -8 -19 -3 Z" fill="#1E1E22"/><path d="M30 34 C44 30 52 46 48 60 C44 72 26 72 24 58 C23 48 24 38 30 34 Z" fill="#8A6A44"/>
+          </svg>}
+          {snow&&<div style={{position:"absolute",left:"calc(-1 * var(--bleed-ofs) - 16px)",width:"calc(100% + 2 * var(--bleed-ofs) + 32px)",top:"30%",bottom:0}}><Flakes/></div>}
+          {egg==="sanjoan"&&<div style={{position:"absolute",right:44,bottom:"-34%",width:172,height:172,borderRadius:86,background:"radial-gradient(circle,rgba(249,160,60,0.5) 0%,rgba(249,160,60,0) 70%)"}}/>}
+          {egg==="sanjoan"&&<svg viewBox="-37 -58 74 110" preserveAspectRatio="xMidYMax meet" style={{position:"absolute",right:98,bottom:6,height:"60%",width:64}}>
+            <path d="M-30 46 L30 34 M-30 34 L30 46" stroke="#5B3A22" strokeWidth="9" strokeLinecap="round"/>
+            <path d="M0 -34 C10 -14 30 -4 26 20 C24 38 -24 38 -26 20 C-28 4 -10 -2 -12 -18 C-4 -14 0 -22 0 -34 Z" fill="#F2701D"/><path d="M2 -10 C8 4 18 8 15 24 C12 36 -13 36 -15 24 C-16 12 -4 8 2 -10 Z" fill="#FBC53A"/>
+            <g fill="#FBC53A"><circle cx="-18" cy="-38" r="2.4"/><circle cx="16" cy="-46" r="2.4"/><circle cx="27" cy="-26" r="2.4"/></g>
+          </svg>}
         </div>
         <div style={{position:"absolute",left:"clamp(0px, 10vw - 26px, 24px)",top:0,bottom:0,right:0}}>
-          <svg aria-hidden="true" viewBox="-82 -70 152 138" width="109" height="99" style={{position:"absolute",left:0,bottom:5}}>
+          <svg aria-hidden="true" viewBox="-82 -70 152 138" width="109" height="99" style={{position:"absolute",left:0,bottom:5,overflow:"visible"}}>
             <g strokeLinecap="round">
               <path d="M-30 34 V60 M-12 38 V62 M22 38 V62 M40 34 V60" stroke="#2F373B" strokeWidth="9"/>
               <g fill="#fff"><circle cx="-32" cy="14" r="24"/><circle cx="-10" cy="-6" r="27"/><circle cx="20" cy="-8" r="27"/><circle cx="42" cy="12" r="24"/><circle cx="6" cy="22" r="32"/><circle cx="-20" cy="28" r="20"/><circle cx="32" cy="28" r="20"/></g>
@@ -1901,6 +1960,9 @@ function HomeTop(props){
                 <path d="M-19 -16 C-22 14 -8 32 4 32 C16 32 28 14 25 -16 C14 -26 -8 -26 -19 -16 Z" fill="#3B4247"/>
                 <g fill="#fff"><circle cx="-7" cy="-3" r="6"/><circle cx="13" cy="-3" r="6"/></g><g fill="#14181A"><circle cx="-5" cy="-3" r="3"/><circle cx="15" cy="-3" r="3"/></g>
                 <path d="M-4 17 Q4 24 12 17" fill="none" stroke="#fff" strokeWidth="3.5"/>
+                {/* The txapela is the day's prize, so it takes the place of the
+                    New Year hat once the goal is met. */}
+                {!props.beret&&egg==="newyear"&&<g><path d="M-14 -30 L6 -66 L24 -30 Q5 -22 -14 -30 Z" fill="#F9C93C"/><path d="M-8 -42 L18 -38 M-1 -54 L12 -51" stroke="#DA291C" strokeWidth="5"/><circle cx="6" cy="-66" r="6" fill="#fff"/></g>}
                 {props.beret?<g><path d="M-24 -20 C-34 -42 -10 -52 6 -50 C32 -48 42 -34 30 -18 C14 -27 -8 -28 -24 -20 Z" fill="#1E1E22"/><path d="M6 -50 L8 -57" stroke="#1E1E22" strokeWidth="5"/></g>
                   :<g fill="#fff"><circle cx="-10" cy="-24" r="12"/><circle cx="4" cy="-29" r="13"/><circle cx="18" cy="-24" r="11"/></g>}
               </g>
@@ -2031,6 +2093,9 @@ function App(){
   var _s5=useState(false);var showOnb=_s5[0];var setShowOnb=_s5[1];
   var _s5h=useState(false);var showHeard=_s5h[0];var setShowHeard=_s5h[1];
   var _s6=useState(0);var streak=_s6[0];var setStreak=_s6[1];
+  // True once a session today has counted toward the streak. Home shows the
+  // 100-day scene on that day only.
+  var _s6b=useState(false);var streakToday=_s6b[0];var setStreakToday=_s6b[1];
   var _s7=useState(0);var longest=_s7[0];var setLongest=_s7[1];
   var _s8=useState(0);var totalSess=_s8[0];var setTotalSess=_s8[1];
   var _s9=useState(false);var streakLoaded=_s9[0];var setStreakLoaded=_s9[1];
@@ -2116,7 +2181,7 @@ function App(){
     });
   },[srsData,isProOrTrial,vocabVersion,trialUntil,dayTick]);
   var srsStats=useMemo(function(){var words=isProOrTrial?VOCABULARY:VOCABULARY.filter(isFreeWord);var now=new Date();var due=0,mastered=0,learning=0,unseen=0,learned=0;for(var i=0;i<words.length;i++){var d=srsData[words[i].id];if(!d){unseen++;continue;}if((d.score||0)>=1)learned++;var nr=new Date(d.nextReview);if(nr<=new Date(now.getTime()+SRS_SOON)){due++;continue;}if((d.score||0)>=4)mastered++;else learning++;}return{due:due,mastered:mastered,learning:learning,unseen:unseen,learned:learned,total:words.length};},[srsData,isPro,isProOrTrial,vocabVersion,trialUntil,dayTick]);
-  useEffect(function(){async function load(){try{var rs=await Promise.all([STORE.get("streak_data"),STORE.get("srs_data"),STORE.get("streak_freeze")]);var fz=readFreeze(rs[2]&&rs[2].value);setFreezeUntil(fz);if(!fz&&rs[2]&&rs[2].value)STORE.set("streak_freeze","").catch(function(){});if(rs[0]&&rs[0].value){var d=JSON.parse(rs[0].value);setStreak(streakAlive(d.lastDay,fz)?(d.streak||0):0);setLongest(d.longest||0);setTotalSess(d.totalSessions||0);}if(rs[1]&&rs[1].value){try{var parsed=JSON.parse(rs[1].value);if(typeof parsed==="object"&&parsed!==null)setSrsData(parsed);}catch(e){console.warn("SRS data corrupted, resetting");}}
+  useEffect(function(){async function load(){try{var rs=await Promise.all([STORE.get("streak_data"),STORE.get("srs_data"),STORE.get("streak_freeze")]);var fz=readFreeze(rs[2]&&rs[2].value);setFreezeUntil(fz);if(!fz&&rs[2]&&rs[2].value)STORE.set("streak_freeze","").catch(function(){});if(rs[0]&&rs[0].value){var d=JSON.parse(rs[0].value);setStreak(streakAlive(d.lastDay,fz)?(d.streak||0):0);setStreakToday(d.lastDay===dayAgo(0));setLongest(d.longest||0);setTotalSess(d.totalSessions||0);}if(rs[1]&&rs[1].value){try{var parsed=JSON.parse(rs[1].value);if(typeof parsed==="object"&&parsed!==null)setSrsData(parsed);}catch(e){console.warn("SRS data corrupted, resetting");}}
         try{var ph=await STORE.get("session_history");if(ph&&ph.value){var hist=JSON.parse(ph.value);setSessionHistory(hist);}}catch(e){}
         try{var pr=await STORE.get("pro_status");if(pr&&pr.value==="1")setIsPro(true);}catch(e){}
         var storedKind="";try{var pk=await STORE.get("pro_kind");if(pk&&pk.value){storedKind=pk.value;setProKind(pk.value);}}catch(e){}
@@ -2185,7 +2250,7 @@ function App(){
       STORE.get("today_count_"+day).then(function(tc){if(countDay.current===day&&tc&&tc.value)setTodayCount(parseInt(tc.value)||0);}).catch(function(){});
       Promise.all([STORE.get("streak_data"),STORE.get("streak_freeze")]).then(function(rs){
         var fz=readFreeze(rs[1]&&rs[1].value);setFreezeUntil(fz);
-        if(rs[0]&&rs[0].value){var d=JSON.parse(rs[0].value);setStreak(streakAlive(d.lastDay,fz)?(d.streak||0):0);}
+        if(rs[0]&&rs[0].value){var d=JSON.parse(rs[0].value);setStreak(streakAlive(d.lastDay,fz)?(d.streak||0):0);setStreakToday(d.lastDay===dayAgo(0));}
       }).catch(function(){});
       setDayTick(function(v){return v+1;});
     }
@@ -2284,7 +2349,7 @@ async function recordSession(){var today=dayAgo(0),yest=dayAgo(1),ns=streak;try{
   // One armed earlier today is the exception: it is for tomorrow, and a
   // second session today must not throw it away.
   if(spent){setFreezeUntil(null);STORE.set("streak_freeze","").catch(function(){});}
-  var nl=Math.max(ns,d.longest||0);var newTotal=(d.totalSessions||0)+1;await STORE.set("streak_data",JSON.stringify({streak:ns,longest:nl,lastDay:today,totalSessions:newTotal})).catch(function(){});setStreak(ns);setLongest(nl);setTotalSess(newTotal);}catch(e){setStreak(streak+1);}return ns;}
+  var nl=Math.max(ns,d.longest||0);var newTotal=(d.totalSessions||0)+1;await STORE.set("streak_data",JSON.stringify({streak:ns,longest:nl,lastDay:today,totalSessions:newTotal})).catch(function(){});setStreak(ns);setStreakToday(true);setLongest(nl);setTotalSess(newTotal);}catch(e){setStreak(streak+1);}return ns;}
   // max: how many questions at most. 20 unless a caller needs every word asked,
   // as a test to skip ahead does.
   // taught: for lesson practice, the words of this lesson and the ones before
@@ -2405,7 +2470,7 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
         </div>
       </div>
     )}
-  {!isBooting&&screen==="home"&&<HomeScreen proPrice={rcPrice} onStart={startQuiz} isPro={isProOrTrial} isTrialActive={isTrialActive} trialUntil={trialUntil} trialEnded={trialUsed&&!isTrialActive&&!isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} streak={streak} longest={longest} streakLoaded={streakLoaded} dailyGoal={dailyGoal} todayCount={todayCount} streakFrozen={streakFrozen} lastOpened={lastOpened} onSetDailyGoal={function(g){setDailyGoal(g);STORE.set("daily_goal",String(g)).catch(function(){});STORE.set("today_goal_"+localDay(),String(g)).catch(function(){});}} onUseStreakFreeze={armStreakFreeze} srsStats={srsStats} srsLoaded={srsLoaded} dueWords={dueWords} onReview={function(){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");}} onBrowse={function(wordId){_BROWSE_KEEP=null;setBrowseWord(typeof wordId==="string"?wordId:null);setScreen("browse");}} onGames={function(){setScreen("games");}} onStories={function(){setScreen("story");}} onProgress={function(){setScreen("progress");}} onLearn={function(){setScreen("learn");}} onUpgrade={openPro} onReplayIntro={function(){setShowOnb(true);}} onFeedback={function(){setScreen("feedback");}} onMenu={function(){setScreen("menu");}} totalSessions={totalSess} srsData={srsData} vocabVersion={vocabVersion} offline={vocabNet==="offline"}/>}
+  {!isBooting&&screen==="home"&&<HomeScreen proPrice={rcPrice} onStart={startQuiz} isPro={isProOrTrial} isTrialActive={isTrialActive} trialUntil={trialUntil} trialEnded={trialUsed&&!isTrialActive&&!isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} streak={streak} longest={longest} streakLoaded={streakLoaded} dailyGoal={dailyGoal} todayCount={todayCount} streakToday={streakToday} streakFrozen={streakFrozen} lastOpened={lastOpened} onSetDailyGoal={function(g){setDailyGoal(g);STORE.set("daily_goal",String(g)).catch(function(){});STORE.set("today_goal_"+localDay(),String(g)).catch(function(){});}} onUseStreakFreeze={armStreakFreeze} srsStats={srsStats} srsLoaded={srsLoaded} dueWords={dueWords} onReview={function(){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");}} onBrowse={function(wordId){_BROWSE_KEEP=null;setBrowseWord(typeof wordId==="string"?wordId:null);setScreen("browse");}} onGames={function(){setScreen("games");}} onStories={function(){setScreen("story");}} onProgress={function(){setScreen("progress");}} onLearn={function(){setScreen("learn");}} onUpgrade={openPro} onReplayIntro={function(){setShowOnb(true);}} onFeedback={function(){setScreen("feedback");}} onMenu={function(){setScreen("menu");}} totalSessions={totalSess} srsData={srsData} vocabVersion={vocabVersion} offline={vocabNet==="offline"}/>}
     {screen==="quiz"&&<QuizScreen questions={questions} onFinish={finishQuiz} onExit={leaveQuiz} srsData={srsData} quizTopic={cfg?cfg.topic:"all"} quizLevel={cfg?cfg.cefr:null} quizLabel={mistakesRound?TX("Practice mistakes","Practicar errores"):quizOrigin==="skip"&&skipPending.current?TX("Skip to Chapter "+skipPending.current.chapter,"Saltar al capítulo "+skipPending.current.chapter):quizOrigin==="learn"?TX("Lesson practice","Práctica de la lección"):quizOrigin==="review"?TX("Review","Repaso"):cfg?null:TX("Practice","Práctica")} onAutoSave={function(res){updateSRS(res).catch(function(){});}}/>}
     {screen==="results"&&<ResultsScreen trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} results={results} streak={streak} longest={longest} totalSessions={totalSess} srsStats={srsStats} isPro={isProOrTrial} sessionHistory={sessionHistory} isLesson={quizOrigin==="learn"||quizOrigin==="skip"} lessonDone={lessonJustDone} skip={skipResult} masteredBefore={masteredBefore.current} milestoneSeen={milestoneSeen.current} onMilestone={function(m){milestoneSeen.current=m;STORE.set("milestone_seen",String(m)).catch(function(){});}} memoryChanged={srsChanges.current>0} planned={partialRun} nextLabel={quizOrigin==="browse"?TX("Practice again \u2192","Practicar otra vez \u2192"):quizOrigin==="review"?(dueWords.length?TX("Review "+Math.min(dueWords.length,20)+" more \u2192","Repasar "+Math.min(dueWords.length,20)+" más \u2192"):TX("Done \u2192","Listo \u2192")):null} onRetry={function(ids){if(ids&&ids.length){if(cfg){startQuiz(cfg,ids,true);}else if(customQuizWords&&customQuizWords.length){var filt=customQuizWords.filter(function(w){return ids.indexOf(w.id)!==-1;});if(filt.length)startCustomQuiz(filt,quizOrigin,true);else startCustomQuiz(customQuizWords,quizOrigin);}else if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}else{if(quizOrigin==="review"){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");else{setQuizOrigin(null);setScreen("home");}}else if(cfg)startQuiz(cfg,[]);else if(customBase.current&&customBase.current.length)startCustomQuiz(customBase.current,quizOrigin);else if(customQuizWords&&customQuizWords.length)startCustomQuiz(customQuizWords,quizOrigin);else if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}}} onHome={function(){var toBrowse=quizOrigin==="browse";setQuizOrigin(null);setScreen(toBrowse?"browse":"home");}} homeLabel={quizOrigin==="browse"?TX("Back to words","Volver a las palabras"):null} onBackToLessons={function(){setQuizOrigin(null);setScreen("learn");}} onUpgrade={openPro} streakFrozen={streakFrozen} onUseStreakFreeze={armStreakFreeze}/>}
     {screen==="paywall"&&<PaywallScreen
@@ -2616,6 +2681,16 @@ function HomeScreen(props){
   var hr=new Date().getHours();
   var greetId=lastOpened===null?"ongi_etorri":(hr>=5&&hr<13?"egun_on":(hr>=13&&hr<20?"arratsalde_on":"gau_on"));
   var greet=null;for(var gi=0;gi<VOCABULARY.length;gi++){if(VOCABULARY[gi].id===greetId){greet=VOCABULARY[gi];break;}}
+  // On a surprise day the sheep says that day's greeting. The very first
+  // launch still gets ongi etorri.
+  var streak100=streakLoaded&&streak===100&&!!props.streakToday;
+  var eggSays=lastOpened===null?null:EGG_SAYS[streak100?"streak100":homeEgg()];
+  var sayId=eggSays?eggSays.id:(greet?greet.id:null);
+  // Zorionak is an A2 card. A free learner on day 100 goes to their progress,
+  // where the streak can be shared, and not to a locked card.
+  var sayLocked=!!eggSays&&!isPro&&!VOCABULARY.some(function(w){return w.id===sayId&&isFreeWord(w);});
+  var sayBasque=eggSays?eggSays.basque:(greet?greet.basque:"");
+  var sayGloss=eggSays?eggSays.gloss:(greet?gl(greet).replace(/\s*\([^)]*\)\s*$/,""):"");
   var _ml=modal&&CL[modal]?CL[modal]:null;
   // Days of trial left, rounded up so the last day reads "1 day left", not 0.
   var trialDaysLeft=trialUntil?Math.max(0,Math.ceil((new Date(trialUntil)-new Date())/86400000)):0;
@@ -2624,13 +2699,13 @@ function HomeScreen(props){
   return(<div style={{maxWidth:"var(--shell)",margin:"0 auto",display:"flex",flexDirection:"column",minHeight:"100vh",backgroundColor:PAGE_BG}}>
 
     {/* ── Header ── */}
-    <HomeTop beret={streakLoaded&&goalDone} bubble={greet?(
+    <HomeTop beret={streakLoaded&&goalDone} streak100={streak100} bubble={sayId?(
       /* The sheep says the greeting. A tap opens its card, as before. The red
          is the app icon's, a shade deeper. */
-      <button onClick={function(){onBrowse(greet.id);}} style={{position:"relative",background:"#fff",border:"none",borderRadius:17,padding:"7px 14px 8px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",display:"block",lineHeight:1.2,boxShadow:"0 2px 8px rgba(0,0,0,0.14)"}}>
+      <button onClick={function(){if(sayLocked)onProgress();else onBrowse(sayId);}} style={{position:"relative",background:"#fff",border:"none",borderRadius:17,padding:"7px 14px 8px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",display:"block",lineHeight:1.2,boxShadow:"0 2px 8px rgba(0,0,0,0.14)"}}>
         <span aria-hidden="true" style={{position:"absolute",left:-8,bottom:12,width:0,height:0,borderTop:"7px solid transparent",borderBottom:"7px solid transparent",borderRight:"10px solid #fff"}}/>
-        <span style={{display:"block",fontSize:18,fontWeight:900,color:"#C42418",letterSpacing:-0.3,whiteSpace:"nowrap"}}>{greet.basque}!</span>
-        <span style={{display:"block",fontSize:12,fontWeight:700,color:"#5A5A5F",whiteSpace:"nowrap"}}>{gl(greet).replace(/\s*\([^)]*\)\s*$/,"")}</span>
+        <span style={{display:"block",fontSize:18,fontWeight:900,color:"#C42418",letterSpacing:-0.3,whiteSpace:"nowrap"}}>{sayBasque}!</span>
+        <span style={{display:"block",fontSize:12,fontWeight:700,color:"#5A5A5F",whiteSpace:"nowrap"}}>{sayGloss}</span>
       </button>):null}>
       {/* The line under the name used to be a tagline ("Learn Basque ·
           Euskara"). It now carries the streak, which was a grey line inside
