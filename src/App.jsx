@@ -2351,11 +2351,11 @@ function App(){
   // session. It is marked as asked the moment it shows, so closing the app
   // with it open still counts and it cannot come back.
   useEffect(function(){
-    if(screen!=="home"||!streakLoaded||showOnb||showHeard)return;
+    if(screen!=="home"||!streakLoaded||showOnb||meetTxiki||showHeard)return;
     var live=true;
     var t=setTimeout(function(){heardShouldAsk().then(function(yes){if(!yes||!live)return;STORE.set(HEARD_ASKED,new Date().toISOString()).catch(function(){});setShowHeard(true);});},900);
     return function(){live=false;clearTimeout(t);};
-  },[screen,streakLoaded,showOnb]);
+  },[screen,streakLoaded,showOnb,meetTxiki]);
   var _s10=useState({});var srsData=_s10[0];var setSrsData=_s10[1];
   var _s11=useState(false);var srsLoaded=_s11[0];var setSrsLoaded=_s11[1];
   var _s12=useState([]);var sessionHistory=_s12[0];var setSessionHistory=_s12[1];
@@ -2396,7 +2396,10 @@ function App(){
     STORE.set("trip",JSON.stringify(tripNow.current)).catch(function(){});
   }
   // Txiki says his name once to people who had the app before he had one.
-  // New people meet him on the welcome page.
+  // New people meet him on his own page, right after the about pages. It waits
+  // for the home screen, so someone who goes to Pro from the last about page
+  // meets him when they come back.
+  var _sMe=useState(false);var meetTxiki=_sMe[0];var setMeetTxiki=_sMe[1];
   var _sHi=useState(false);var txikiHello=_sHi[0];var setTxikiHello=_sHi[1];
   // Where the back button in Browse goes: home, or the trip page whose card
   // was opened.
@@ -2789,7 +2792,8 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
     }}/>}
     <StatusBarGuard watch={screen}/>
     {showHeard&&!showOnb&&<HeardSheet onPick={function(key){setShowHeard(false);haptic("success");STORE.set(HEARD_PENDING,key).then(function(){return heardSend(key);}).catch(function(){});setToast("thanks");setTimeout(function(){setToast(null);},2500);}} onSkip={function(){setShowHeard(false);}}/>}
-    {showOnb&&<OnboardingScreen isPro={isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} onDone={function(){STORE.set("onboarding_done","1").catch(function(){});STORE.set("txiki_met","1").catch(function(){});setShowOnb(false);}} onUpgrade={function(){STORE.set("onboarding_done","1").catch(function(){});STORE.set("txiki_met","1").catch(function(){});setShowOnb(false);openPaywall();}}/>}
+    {meetTxiki&&!showOnb&&screen==="home"&&<MeetTxikiSheet onDone={function(){STORE.set("txiki_met","1").catch(function(){});setMeetTxiki(false);}}/>}
+    {showOnb&&<OnboardingScreen isPro={isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} onDone={function(){STORE.set("onboarding_done","1").catch(function(){});setMeetTxiki(true);setShowOnb(false);}} onUpgrade={function(){STORE.set("onboarding_done","1").catch(function(){});setMeetTxiki(true);setShowOnb(false);openPaywall();}}/>}
   </div>);}
 function HomeScreen(props){
   var VOCABULARY=_VOCAB;
@@ -3795,6 +3799,20 @@ function MeetTxiki(){
     </div>
   );
 }
+// Txiki introduces himself once the about pages are over, whether they were
+// read to the end or skipped.
+function MeetTxikiSheet(props){
+  return(
+    <div style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.65)",zIndex:500,display:"flex",alignItems:"flex-end",justifyContent:"center"}}>
+      <div role="dialog" aria-modal="true" aria-labelledby="meet-txiki" style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",padding:"24px 24px 48px",boxSizing:"border-box",maxHeight:"100%",overflowY:"auto",boxShadow:"0 -8px 40px rgba(0,0,0,0.25)",textAlign:"center"}}>
+        <MeetTxiki/>
+        <h2 id="meet-txiki" style={{margin:"0 0 14px",fontSize:22,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5,lineHeight:1.25}}>{TX("Meet Txiki","Te presentamos a Txiki")}</h2>
+        <p style={{margin:"0 0 28px",fontSize:15,color:"#555",lineHeight:1.7,fontWeight:500}}>{TX("Txiki means small. Reach your daily goal and he goes on to the next stop of his trip around the Basque Country.","Txiki significa pequeño. Cumple tu objetivo diario y llegará a la siguiente parada de su viaje por Euskal Herria.")}</p>
+        <button lang="eu" style={{width:"100%",border:"none",borderRadius:18,padding:"18px",fontSize:16,fontWeight:900,color:"#fff",cursor:"pointer",backgroundColor:"#19A85A",boxShadow:"0 5px 0 #0E7A40",fontFamily:"inherit",letterSpacing:-0.2}} onClick={props.onDone}>Kaixo, Txiki! →</button>
+      </div>
+    </div>
+  );
+}
 function OnboardingScreen(props){
   var VOCABULARY=_VOCAB;
   var WC=_WC;
@@ -3805,12 +3823,6 @@ function OnboardingScreen(props){
   var _s0=useState(0);var slide=_s0[0];var setSlide=_s0[1];
   var a1=VOCABULARY.filter(isFreeWord).length;
   var slides=[
-    {
-      meet:true,
-      title:TX("Meet Txiki","Te presentamos a Txiki"),
-      body:TX("Txiki means small. Reach your daily goal and he goes on to the next stop of his trip around the Basque Country.","Txiki significa pequeño. Cumple tu objetivo diario y llegará a la siguiente parada de su viaje por Euskal Herria."),
-      cta:"Kaixo, Txiki! →"
-    },
     {
       emoji:"🌍",
       title:TX("A language with no known relatives","Una lengua sin parientes conocidos"),
@@ -3824,7 +3836,7 @@ function OnboardingScreen(props){
       cta:TX("Got it →","Entendido →")
     },
     {
-      txiki:true,
+      emoji:"🎉",
       title:TX("You are ready to start","Ya puedes empezar"),
       body:TX("Every topic is free at the beginner level. That is "+a1+" words to start with. Pro unlocks all "+numFmt(_VOCAB.length)+" words, every level up to B2.","Todos los temas son gratis en el nivel principiante. Son "+a1+" palabras para empezar. Pro desbloquea las "+numFmt(_VOCAB.length)+" palabras y todos los niveles hasta el B2."),
       cta:TX("Start learning Basque","Empezar a aprender euskera")
@@ -3834,13 +3846,12 @@ function OnboardingScreen(props){
   var isLast=slide===slides.length-1;
   return(
     <div style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.65)",zIndex:500,display:"flex",alignItems:"flex-end",justifyContent:"center"}} onClick={function(e){if(e.target===e.currentTarget&&!isLast)setSlide(function(s){return s+1;});}}>
-      <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",padding:s.meet?"24px 24px 36px":"32px 24px 48px",boxSizing:"border-box",maxHeight:"100%",overflowY:"auto",boxShadow:"0 -8px 40px rgba(0,0,0,0.25)"}}>
-        <div style={{display:"flex",justifyContent:"center",gap:8,marginBottom:s.meet?18:28}}>
+      <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",padding:"32px 24px 48px",boxSizing:"border-box",maxHeight:"100%",overflowY:"auto",boxShadow:"0 -8px 40px rgba(0,0,0,0.25)"}}>
+        <div style={{display:"flex",justifyContent:"center",gap:8,marginBottom:28}}>
           {slides.map(function(_,i){return(<div key={i} style={{width:i===slide?32:8,height:8,borderRadius:4,backgroundColor:i===slide?"#19A85A":"#E8E8E8",transition:"all 0.3s ease"}}/>);})}
         </div>
         <div style={{textAlign:"center",marginBottom:28}}>
-          {s.meet?<MeetTxiki/>:s.txiki?<div style={{width:104,height:104,borderRadius:"50%",backgroundColor:"#EDFAF3",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 16px"}}><svg viewBox="-84 -58 160 126" width="84" height="66" aria-hidden="true"><Txiki mood="happy"/></svg></div>:
-          <div style={{fontSize:48,lineHeight:1,width:80,height:80,borderRadius:"50%",backgroundColor:"#EDFAF3",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 16px"}}>{s.emoji}</div>}
+          <div style={{fontSize:48,lineHeight:1,width:80,height:80,borderRadius:"50%",backgroundColor:"#EDFAF3",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 16px"}}>{s.emoji}</div>
           <h2 style={{margin:"0 0 14px",fontSize:22,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5,lineHeight:1.25}}>{s.title}</h2>
           <p style={{margin:0,fontSize:15,color:"#555",lineHeight:1.7,fontWeight:500}}>{s.body}</p>
         </div>
