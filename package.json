@@ -15,6 +15,7 @@
     "check-numbers": "node tools/check-numbers.js",
     "check-time": "node tools/check-time.js",
     "check-weather": "node tools/check-weather.js",
+    "check-trip": "node tools/check-trip.js",
     "check-games": "node tools/check-games.js",
     "check-notes": "node tools/check-notes.js",
     "check-reviewed": "node tools/check-reviewed.js",

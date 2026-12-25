@@ -98,6 +98,14 @@ the point.
 Entries marked `baseline 1.13` are the text as it shipped in 1.13. They were
 recorded when the gate was added and were not re-read for it.
 
+## check-trip.js: Txiki's trip
+
+The daily goal is free, so every stop it leads to must open a free (A1) card.
+This fails if a stop's card is retagged or removed, if a stop lacks a language,
+or if a stop falls off the map.
+
+    node tools/check-trip.js        (or: npm run check-trip)
+
 ## check-time.js — the clock's Basque times
 
 The clock writes every minute of the day in code (`euTime` in src/App.jsx), so
