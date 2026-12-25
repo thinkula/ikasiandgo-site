@@ -1904,6 +1904,34 @@ function Firework(props){
   var rays=[];for(var i=0;i<14;i++){var a=2*Math.PI*i/14,x=Math.cos(a),y=Math.sin(a);rays.push(<g key={i}><path d={"M"+(x*17).toFixed(1)+" "+(y*17).toFixed(1)+" L"+(x*37).toFixed(1)+" "+(y*37).toFixed(1)} stroke={props.color} strokeWidth="3" strokeLinecap="round"/><circle cx={(x*46).toFixed(1)} cy={(y*46).toFixed(1)} r="3" fill={props.color}/></g>);}
   return <svg viewBox="-50 -50 100 100" width={props.size} height={props.size} style={Object.assign({position:"absolute"},props.at)}>{rays}</svg>;
 }
+// Olentzero, the charcoal burner who brings the presents. Beret, soot on his
+// face, blue smock, red sash, and a sack. The legs are short and the head is
+// big so that he can still be made out at the size of a thumbnail.
+function Olentzero(props){
+  return(
+    <svg viewBox="8 16 356 502" style={props.style} strokeLinecap="round" strokeLinejoin="round">
+      <g transform="rotate(10 300 214)"><rect x="272" y="170" width="60" height="68" rx="5" fill="#DA291C"/><path d="M301 172 V238 M301 170 C282 146 270 164 301 170 C332 164 320 146 301 170 Z" stroke="#FBE3A3" strokeWidth="11" fill="#FBE3A3"/></g>
+      <g transform="rotate(-12 256 210)"><rect x="234" y="180" width="44" height="56" rx="5" fill="#2F9E5E"/><path d="M256 180 V236" stroke="#fff" strokeWidth="10"/></g>
+      <path d="M232 240 C214 300 226 408 286 412 C350 412 364 318 330 240 C310 226 252 226 232 240 Z" fill="#B58A55"/><path d="M232 240 C252 256 312 256 330 240 C310 226 252 226 232 240 Z" fill="#8F6A3C"/>
+      <path d="M110 410 L108 462 H170 L176 440 L184 462 H246 L244 410 Z" fill="#6B4A2E"/>
+      <path d="M113 456 H167 V496 H113 Z M187 456 H241 V496 H187 Z" fill="#F5F1E6"/><path d="M115 462 L165 486 M165 462 L115 486 M189 462 L239 486 M239 462 L189 486" stroke="#3A2A1C" strokeWidth="5"/>
+      <path d="M90 516 C88 488 118 482 168 488 L170 516 Z M184 516 L186 488 C236 482 266 488 264 516 Z" fill="#4A3220"/>
+      <path d="M96 262 C60 320 66 420 104 446 C150 464 206 464 250 446 C288 420 294 320 258 262 C220 236 134 236 96 262 Z" fill="#2D4C75"/>
+      <path d="M74 376 C120 402 234 402 280 376 C279 396 277 408 273 418 C226 440 128 440 81 418 C77 408 75 396 74 376 Z" fill="#DA291C"/><path d="M100 412 L88 470 L108 462 L120 474 L126 420 Z" fill="#B01F15"/>
+      <path d="M246 280 C280 300 286 330 262 346" fill="none" stroke="#223B5C" strokeWidth="42"/><path d="M286 262 C276 290 262 316 246 344" fill="none" stroke="#7A5A33" strokeWidth="9"/><circle cx="250" cy="342" r="23" fill="#EFAE8C"/>
+      <path d="M108 284 C70 290 44 258 40 214" fill="none" stroke="#2D4C75" strokeWidth="42"/><path d="M20 206 L62 200" stroke="#E9DDBF" strokeWidth="12"/>
+      <g fill="#EFAE8C" stroke="#EFAE8C" strokeWidth="14"><circle cx="38" cy="174" r="15"/><path d="M26 164 L17 142 M37 158 L34 132 M48 160 L54 136 M55 172 L68 158"/></g>
+      <path d="M112 250 C150 280 206 280 242 250 L236 280 C204 302 150 302 118 280 Z M160 286 L146 332 L176 312 L204 332 L194 286 Z" fill="#fff"/><path d="M124 270 C156 292 200 292 232 270" fill="none" stroke="#2F6FB5" strokeWidth="11"/>
+      <circle cx="97" cy="180" r="17" fill="#E09C7A"/><circle cx="257" cy="180" r="17" fill="#E09C7A"/><ellipse cx="177" cy="174" rx="82" ry="84" fill="#F4BD9D"/>
+      <path d="M94 176 C90 262 134 292 177 292 C220 292 264 262 260 176 C250 212 226 214 206 206 C190 200 164 200 148 206 C128 214 104 212 94 176 Z" fill="#3B302B"/>
+      <path d="M144 226 C158 254 196 254 210 226 C192 233 162 233 144 226 Z" fill="#fff"/><path d="M177 208 C160 194 134 202 124 221 C146 228 166 227 177 215 C188 227 208 228 230 221 C220 202 194 194 177 208 Z" fill="#231A16"/>
+      <circle cx="120" cy="190" r="17" fill="#E5786A" opacity="0.6"/><circle cx="234" cy="190" r="17" fill="#E5786A" opacity="0.6"/><ellipse cx="177" cy="186" rx="21" ry="18" fill="#DD8465"/>
+      <ellipse cx="145" cy="157" rx="10" ry="12" fill="#231C19"/><ellipse cx="209" cy="157" rx="10" ry="12" fill="#231C19"/><circle cx="149" cy="152" r="4" fill="#fff"/><circle cx="213" cy="152" r="4" fill="#fff"/>
+      <path d="M228 168 L250 160 M232 182 L246 177 M108 172 L124 178" stroke="#3F3936" strokeWidth="8" opacity="0.5"/>
+      <path d="M84 126 C56 70 118 34 186 36 C262 38 304 78 272 122 C226 106 134 108 84 126 Z" fill="#1E1E22"/><path d="M184 40 L188 22" stroke="#1E1E22" strokeWidth="10"/><path d="M112 80 C130 60 158 54 182 54" fill="none" stroke="#55555E" strokeWidth="8"/>
+    </svg>
+  );
+}
 function HomeTop(props){
   var k=homeSky(),c=HOME_SKY[k];
   var egg=props.streak100?"streak100":homeEgg(),snow=egg==="christmas";
@@ -1937,12 +1965,7 @@ function HomeTop(props){
             <rect x="5" y="39" width="9" height="9" fill={c.win}/><rect x="59" y="39" width="9" height="9" fill={c.win}/><circle cx="36" cy="14" r="4" fill={c.win}/>
           </svg>
           {snow&&<div style={{position:"absolute",left:"calc(-1 * var(--bleed-ofs) - 16px)",width:"calc(100% + 2 * var(--bleed-ofs) + 32px)",top:"30%",bottom:0}}><Flakes/></div>}
-          {snow&&<svg viewBox="-35 -22 88 104" preserveAspectRatio="xMaxYMax meet" style={{position:"absolute",right:86,bottom:3,height:"51%",width:72}}>
-            <path d="M-11 66 V76 M11 66 V76" stroke="#3A2A1E" strokeWidth="10" strokeLinecap="round"/><ellipse cx="0" cy="44" rx="25" ry="27" fill="#2B4C7E"/><path d="M-24 40 H24" stroke="#1B1B1D" strokeWidth="6"/>
-            <path d="M-22 32 C-34 38 -34 50 -28 56 M22 32 C32 38 32 48 27 54" stroke="#2B4C7E" strokeWidth="9" fill="none" strokeLinecap="round"/>
-            <circle cx="0" cy="6" r="17" fill="#EDB98F"/><path d="M-17 7 C-18 28 18 28 17 7 C9 14 -9 14 -17 7 Z" fill="#5A3A22"/><circle cx="-6" cy="3" r="2" fill="#1B1B1D"/><circle cx="6" cy="3" r="2" fill="#1B1B1D"/><circle cx="0" cy="8" r="3.4" fill="#D9825B"/>
-            <path d="M-19 -3 C-24 -18 -6 -21 2 -20 C20 -19 24 -8 18 -2 C8 -8 -8 -8 -19 -3 Z" fill="#1E1E22"/><path d="M30 34 C44 30 52 46 48 60 C44 72 26 72 24 58 C23 48 24 38 30 34 Z" fill="#8A6A44"/>
-          </svg>}
+          {snow&&<Olentzero style={{position:"absolute",right:80,bottom:3,height:"calc(100% - 54px)",width:"auto"}}/>}
           {egg==="sanjoan"&&<div style={{position:"absolute",right:44,bottom:"-34%",width:172,height:172,borderRadius:86,background:"radial-gradient(circle,rgba(249,160,60,0.5) 0%,rgba(249,160,60,0) 70%)"}}/>}
           {egg==="sanjoan"&&<svg viewBox="-37 -58 74 110" preserveAspectRatio="xMidYMax meet" style={{position:"absolute",right:98,bottom:6,height:"60%",width:64}}>
             <path d="M-30 46 L30 34 M-30 34 L30 46" stroke="#5B3A22" strokeWidth="9" strokeLinecap="round"/>
