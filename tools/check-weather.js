@@ -5,7 +5,8 @@
  * Checks the Basque sentences in Eguraldia, the weather tool in src/App.jsx.
  * They live in code, so check-vocab never sees them.
  *
- *   1. All 30 single sentences match the list below, each with its source.
+ *   1. All 36 plain sentences and all 42 with an amount (a little, a lot) match
+ *      the lists below, each with its source.
  *   2. Every allowed pair joins the two halves with eta, the time word said once.
  *   3. Every piece has an English and a Spanish meaning.
  *   4. Clashes go both ways, and tapping never leaves none, three, or a clash.
@@ -27,19 +28,40 @@ function bad(m) { failures++; console.error("check-weather: " + m); }
 const src = fs.readFileSync(path.join(__dirname, "../src/App.jsx"), "utf8");
 const from = src.indexOf("var WX_MAKES="), to = src.indexOf("function EguraldiaScreen(");
 if (from < 0 || to < from) { console.error("check-weather: could not find WEATHER in src/App.jsx"); process.exit(1); }
-const api = new Function(src.slice(from, to) + "\nreturn {W:WEATHER,say:weatherSay,pick:weatherPick};")();
+const api = new Function(src.slice(from, to) + "\nreturn {W:WEATHER,A:WX_AMT,say:weatherSay,pick:weatherPick};")();
 
 const confirmed = {
   sun: ["Eguzkitsu dago.", "Atzo eguzkitsu zegoen.", "Bihar eguzkia aterako da.", "eguzkitsu card, ETC 10; ETC 3; EH eguzkia atera, ETC 3 with bihar"],
   cloud: ["Hodeitsu dago.", "Atzo hodeitsu zegoen.", "Bihar hodeitsu egongo da.", "hodeitsu card, ETC 3; ETC 2; ETC 39"],
   rain: ["Euria ari du.", "Atzo euria egin zuen.", "Bihar euria egingo du.", "EH euria ari du mendian; EH iaz euri asko egin zuen, ETC 5 with atzo; ETC 4 with bihar"],
+  drizzle: ["Zirimiria ari du.", "Atzo zirimiria egin zuen.", "Bihar zirimiria egingo du.", "ETC 5; ETC 3; ETC 1"],
   snow: ["Elurra ari du.", "Atzo elurra egin zuen.", "Bihar elurra egingo du.", "EH elurra ari izan; ELH atzo elurra mara-mara egin zuen, ETC 7; ETC 2 with bihar"],
+  hail: ["Txingorra ari du.", "Atzo txingorra egin zuen.", "Bihar txingorra egingo du.", "EH and ELH txingorra ari du; EH txingorra egin du, ETC 2; ETC 2"],
   wind: ["Haizea dabil.", "Atzo haizea zebilen.", "Bihar haizea ibiliko da.", "EH kanpoan haizea dabil; ETC 57; ETC 26"],
   fog: ["Lainoa dago.", "Atzo lainoa zegoen.", "Bihar lainoa egongo da.", "ELH ibai aldera lainoa dago; ETC 20; ETC 8"],
   cold: ["Hotz egiten du.", "Atzo hotz egin zuen.", "Bihar hotz egingo du.", "EH hotz egin; ETC 13; EH astelehen goizean hotz egingo du"],
   hot: ["Bero egiten du.", "Atzo bero egin zuen.", "Bihar bero egingo du.", "EH bero egin; ETC 13; EH hego-haizea badabil, bero egingo du"],
   good: ["Eguraldi ona egiten du.", "Atzo eguraldi ona egin zuen.", "Bihar eguraldi ona egingo du.", "ETC 19; ETC 1 with atzo; ETC 1 with bihar"],
   bad: ["Eguraldi txarra egiten du.", "Atzo eguraldi txarra egin zuen.", "Bihar eguraldi txarra egingo du.", "txarra card, ETC 6; ETC 29; ETC 4"],
+};
+// How much. ETC hits run now, past, future without the time word. A 0 means the
+// words are printed at another time and only the verb was changed, using a verb
+// form confirmed above. Teacher question 16 asks about those.
+const amounts = {
+  "rain little": ["Euri pixka bat ari du.", "Atzo euri pixka bat egin zuen.", "Bihar euri pixka bat egingo du.", "ETC 1, 5, 2"],
+  "rain lot": ["Euri asko ari du.", "Atzo euri asko egin zuen.", "Bihar euri asko egingo du.", "EH iaz euri asko egin zuen; ETC 1, 36, 2"],
+  "snow little": ["Elur pixka bat ari du.", "Atzo elur pixka bat egin zuen.", "Bihar elur pixka bat egingo du.", "ETC 0, 1, 0"],
+  "snow lot": ["Elur asko ari du.", "Atzo elur asko egin zuen.", "Bihar elur asko egingo du.", "ETC 1, 15, 0"],
+  "wind little": ["Haize pixka bat dabil.", "Atzo haize pixka bat zebilen.", "Bihar haize pixka bat ibiliko da.", "ETC 3, 3, 1"],
+  "wind lot": ["Haize handia dabil.", "Atzo haize handia zebilen.", "Bihar haize handia ibiliko da.", "ELH haize handia dabil; ETC 7, 18, 0"],
+  "cold little": ["Hotz pixka bat egiten du.", "Atzo hotz pixka bat egin zuen.", "Bihar hotz pixka bat egingo du.", "ETC 2, 0, 0"],
+  "cold lot": ["Hotz handia egiten du.", "Atzo hotz handia egin zuen.", "Bihar hotz handia egingo du.", "ETC 83, 17, 17"],
+  "hot little": ["Bero pixka bat egiten du.", "Atzo bero pixka bat egin zuen.", "Bihar bero pixka bat egingo du.", "ETC 1, 0, 0"],
+  "hot lot": ["Bero handia egiten du.", "Atzo bero handia egin zuen.", "Bihar bero handia egingo du.", "EH and ELH bero handia egiten; ETC 45, 38, 8"],
+  "cloud lot": ["Oso hodeitsu dago.", "Atzo oso hodeitsu zegoen.", "Bihar oso hodeitsu egongo da.", "ETC 0, 0, 12"],
+  "fog lot": ["Laino itxia dago.", "Atzo laino itxia zegoen.", "Bihar laino itxia egongo da.", "ETC 0, 3, 0; laino itxia 47"],
+  "good lot": ["Oso eguraldi ona egiten du.", "Atzo oso eguraldi ona egin zuen.", "Bihar oso eguraldi ona egingo du.", "ETC 1, 5, 0"],
+  "bad lot": ["Oso eguraldi txarra egiten du.", "Atzo oso eguraldi txarra egin zuen.", "Bihar oso eguraldi txarra egingo du.", "ETC 1, 13, 0"],
 };
 const also = { cold: "Hotz dago.", hot: "Bero dago.", good: "Eguraldi ona dago." }; // EH hotz egon, EH bero egon, ETC 33
 const TIMES = ["now", "past", "fut"], words = new Set(), keys = api.W.map(function (w) { return w.k; });
@@ -71,6 +93,31 @@ api.W.forEach(function (w) {
   });
 });
 words.add("eta");
+let withAmount = 0;
+const have = [];
+Object.keys(api.A).forEach(function (k) { Object.keys(api.A[k]).forEach(function (v) { have.push(k + " " + v); }); });
+if (have.slice().sort().join() !== Object.keys(amounts).sort().join()) bad("the amounts are not the confirmed ones: " + have.join());
+have.forEach(function (id) {
+  const k = id.split(" ")[0], v = id.split(" ")[1], a = {}; a[k] = v;
+  const w = api.W.find(function (x) { return x.k === k; });
+  TIMES.forEach(function (t, i) {
+    withAmount++;
+    const want = (amounts[id] || [])[i], r = api.say([k], t, false, a), e = api.say([k], t, true, a);
+    if (r.text !== want) bad(id + " " + t + " says \"" + r.text + "\", not the confirmed sentence");
+    if (r.also) bad(id + " still shows the other way of saying the plain sentence");
+    if (r.meaning === api.say([k], t, false).meaning || e.meaning === api.say([k], t, true).meaning) bad(id + " " + t + " means the same as the plain sentence");
+    [r.meaning, e.meaning].concat(r.notes, e.notes).forEach(function (x) { if (!/^[A-ZÁÉÍÓÚ].*\.$/.test(x) || /undefined/.test(x)) bad("not a sentence: " + x); });
+    r.parts.forEach(function (p) { if (p.length !== 3 || !p[0] || !p[1] || !p[2]) bad(id + " has a piece without a meaning"); });
+    r.text.replace(/\./g, "").split(/\s+/).forEach(function (x) { words.add(x.toLowerCase()); });
+    api.W.forEach(function (o) {
+      if (o === w || w.clash.indexOf(o.k) >= 0) return;
+      const b = low(confirmed[o.k][i]).replace(/^(atzo|bihar) /, "");
+      const got = api.say([k, o.k], t, false, a).text;
+      if (got !== want.replace(/\.$/, "") + " eta " + b + ".") bad("pair with an amount says \"" + got + "\"");
+      if (/ y h?i/.test(api.say([o.k, k], t, true, a).meaning)) bad("Spanish needs e, not y: " + api.say([o.k, k], t, true, a).meaning);
+    });
+  });
+});
 let state = ["rain"];
 for (let i = 0; i < 20000; i++) {
   state = api.pick(state, keys[(i * 7 + (i >> 3) * 3 + (i >> 7)) % keys.length]);
@@ -84,4 +131,4 @@ else {
   (res.stdout || "").split("\n").filter(Boolean).forEach(function (w) { bad("Xuxen rejects \"" + w + "\""); });
 }
 if (failures) { console.error("check-weather: " + failures + " problem(s)."); process.exit(1); }
-console.log("check-weather: clean. " + singles + " sentences match their sources, " + pairs + " pairs join right, " + words.size + " distinct words accepted by Xuxen.");
+console.log("check-weather: clean. " + singles + " plain sentences and " + withAmount + " with an amount match their lists, " + pairs + " pairs join right, " + words.size + " distinct words accepted by Xuxen.");

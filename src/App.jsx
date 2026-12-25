@@ -6074,7 +6074,7 @@ function BasqueKitchenScreen(props){
 // turned up nowhere.
 var WX_MAKES=["egiten du","makes","hace"],WX_MADE=["egin zuen","made","hizo"],WX_WILLMAKE=["egingo du","will make","hará"];
 var WEATHER=[
-  {k:"sun",e:"☀️",l:["Sun","Sol"],clash:["cloud","rain","snow","fog","bad"],
+  {k:"sun",e:"☀️",l:["Sun","Sol"],clash:["cloud","rain","drizzle","snow","hail","fog","bad"],
     now:{p:[["eguzkitsu","sunny","soleado"],["dago","is","está"]],en:"it is sunny",es:"está soleado",n:["Eguzkitsu joins eguzki (sun) and -tsu (full of). Dago comes from egon, to be.","Eguzkitsu une eguzki (sol) y -tsu (lleno de). Dago viene de egon, estar."]},
     past:{p:[["eguzkitsu","sunny","soleado"],["zegoen","was","estaba"]],en:"it was sunny",es:"estaba soleado",n:["Zegoen is the past of dago. Both come from egon, to be.","Zegoen es el pasado de dago. Los dos vienen de egon, estar."]},
     fut:{p:[["eguzkia","the sun","el sol"],["aterako da","will come out","saldrá"]],en:"the sun will come out",es:"saldrá el sol",n:["Aterako da comes from atera, to come out.","Aterako da viene de atera, salir."]}},
@@ -6082,14 +6082,22 @@ var WEATHER=[
     now:{p:[["hodeitsu","cloudy","nublado"],["dago","is","está"]],en:"it is cloudy",es:"está nublado",n:["Hodeitsu joins hodei (cloud) and -tsu (full of). Dago comes from egon, to be.","Hodeitsu une hodei (nube) y -tsu (lleno de). Dago viene de egon, estar."]},
     past:{p:[["hodeitsu","cloudy","nublado"],["zegoen","was","estaba"]],en:"it was cloudy",es:"estaba nublado",n:["Zegoen is the past of dago. Both come from egon, to be.","Zegoen es el pasado de dago. Los dos vienen de egon, estar."]},
     fut:{p:[["hodeitsu","cloudy","nublado"],["egongo da","will be","estará"]],en:"it will be cloudy",es:"estará nublado",n:["Egongo da is the future of egon, to be.","Egongo da es el futuro de egon, estar."]}},
-  {k:"rain",e:"🌧️",l:["Rain","Lluvia"],clash:["sun","good"],
+  {k:"rain",e:"🌧️",l:["Rain","Lluvia"],clash:["sun","good","drizzle"],
     now:{p:[["euria","rain","lluvia"],["ari du","is falling now","está cayendo ahora"]],en:"it is raining",es:"está lloviendo",n:["Euria ari du is for rain falling right now. For rain in general, say euria egiten du.","Euria ari du se dice de la lluvia que cae ahora mismo. Para la lluvia en general se dice euria egiten du."]},
     past:{p:[["euria","rain","lluvia"],WX_MADE],en:"it rained",es:"llovió",n:["Euria egin zuen is literally it made rain.","Euria egin zuen es literalmente hizo lluvia."]},
     fut:{p:[["euria","rain","lluvia"],WX_WILLMAKE],en:"it will rain",es:"lloverá",n:["Euria egingo du is literally it will make rain.","Euria egingo du es literalmente hará lluvia."]}},
-  {k:"snow",e:"🌨️",l:["Snow","Nieve"],clash:["sun","good","hot"],
+  {k:"drizzle",e:"🌦️",l:["Drizzle","Llovizna"],clash:["sun","rain","snow","hail","good"],
+    now:{p:[["zirimiria","drizzle","llovizna"],["ari du","is falling now","está cayendo ahora"]],en:"it is drizzling",es:"está lloviznando",n:["Zirimiria is rain that falls in very fine drops. Zirimiria ari du is for drizzle falling right now.","Zirimiria es lluvia que cae en gotas muy finas. Zirimiria ari du se dice de la llovizna que cae ahora mismo."]},
+    past:{p:[["zirimiria","drizzle","llovizna"],WX_MADE],en:"it drizzled",es:"lloviznó",n:["Zirimiria egin zuen is literally it made drizzle.","Zirimiria egin zuen es literalmente hizo llovizna."]},
+    fut:{p:[["zirimiria","drizzle","llovizna"],WX_WILLMAKE],en:"it will drizzle",es:"lloviznará",n:["Zirimiria egingo du is literally it will make drizzle.","Zirimiria egingo du es literalmente hará llovizna."]}},
+  {k:"snow",e:"🌨️",l:["Snow","Nieve"],clash:["sun","good","hot","drizzle"],
     now:{p:[["elurra","snow","nieve"],["ari du","is falling now","está cayendo ahora"]],en:"it is snowing",es:"está nevando",n:["Elurra ari du is for snow falling right now. For snow in general, say elurra egiten du.","Elurra ari du se dice de la nieve que cae ahora mismo. Para la nieve en general se dice elurra egiten du."]},
     past:{p:[["elurra","snow","nieve"],WX_MADE],en:"it snowed",es:"nevó",n:["Elurra egin zuen is literally it made snow.","Elurra egin zuen es literalmente hizo nieve."]},
     fut:{p:[["elurra","snow","nieve"],WX_WILLMAKE],en:"it will snow",es:"nevará",n:["Elurra egingo du is literally it will make snow.","Elurra egingo du es literalmente hará nieve."]}},
+  {k:"hail",e:"🧊",l:["Hail","Granizo"],clash:["sun","drizzle","hot","good"],
+    now:{p:[["txingorra","hail","granizo"],["ari du","is falling now","está cayendo ahora"]],en:"it is hailing",es:"está granizando",n:["Txingorra ari du is for hail falling right now.","Txingorra ari du se dice del granizo que cae ahora mismo."]},
+    past:{p:[["txingorra","hail","granizo"],WX_MADE],en:"it hailed",es:"granizó",n:["Txingorra egin zuen is literally it made hail.","Txingorra egin zuen es literalmente hizo granizo."]},
+    fut:{p:[["txingorra","hail","granizo"],WX_WILLMAKE],en:"it will hail",es:"granizará",n:["Txingorra egingo du is literally it will make hail.","Txingorra egingo du es literalmente hará granizo."]}},
   {k:"wind",e:"💨",l:["Wind","Viento"],clash:[],
     now:{p:[["haizea","the wind","el viento"],["dabil","goes around","anda"]],en:"it is windy",es:"hace viento",n:["Dabil comes from ibili, to walk or go around. In Basque the wind goes around.","Dabil viene de ibili, andar. En euskera el viento anda."]},
     past:{p:[["haizea","the wind","el viento"],["zebilen","was going around","andaba"]],en:"it was windy",es:"hacía viento",n:["Zebilen is the past of dabil. Both come from ibili, to walk or go around.","Zebilen es el pasado de dabil. Los dos vienen de ibili, andar."]},
@@ -6102,11 +6110,11 @@ var WEATHER=[
     now:{p:[["hotz","cold","frío"],WX_MAKES],also:"hotz dago",en:"it is cold",es:"hace frío",n:["Hotz egiten du is literally it makes cold. Spanish says it the same way, with hace frío.","Hotz egiten du es literalmente hace frío, igual que en español."]},
     past:{p:[["hotz","cold","frío"],WX_MADE],en:"it was cold",es:"hizo frío",n:["Hotz egin zuen is literally it made cold.","Hotz egin zuen es literalmente hizo frío, igual que en español."]},
     fut:{p:[["hotz","cold","frío"],WX_WILLMAKE],en:"it will be cold",es:"hará frío",n:["Hotz egingo du is literally it will make cold.","Hotz egingo du es literalmente hará frío, igual que en español."]}},
-  {k:"hot",e:"🥵",l:["Heat","Calor"],clash:["cold","snow"],
+  {k:"hot",e:"🥵",l:["Heat","Calor"],clash:["cold","snow","hail"],
     now:{p:[["bero","heat","calor"],WX_MAKES],also:"bero dago",en:"it is hot",es:"hace calor",n:["Bero egiten du is literally it makes heat. Spanish says it the same way, with hace calor.","Bero egiten du es literalmente hace calor, igual que en español."]},
     past:{p:[["bero","heat","calor"],WX_MADE],en:"it was hot",es:"hizo calor",n:["Bero egin zuen is literally it made heat.","Bero egin zuen es literalmente hizo calor, igual que en español."]},
     fut:{p:[["bero","heat","calor"],WX_WILLMAKE],en:"it will be hot",es:"hará calor",n:["Bero egingo du is literally it will make heat.","Bero egingo du es literalmente hará calor, igual que en español."]}},
-  {k:"good",e:"👍",l:["Good","Bueno"],clash:["bad","rain","snow","fog"],
+  {k:"good",e:"👍",l:["Good","Bueno"],clash:["bad","rain","drizzle","snow","hail","fog"],
     now:{p:[["eguraldi","weather","tiempo"],["ona","good","bueno"],WX_MAKES],also:"eguraldi ona dago",en:"the weather is good",es:"hace buen tiempo",n:["Eguraldi ona is good weather. The describing word comes after the noun.","Eguraldi ona es buen tiempo. El adjetivo va detrás del nombre."]},
     past:{p:[["eguraldi","weather","tiempo"],["ona","good","bueno"],WX_MADE],en:"the weather was good",es:"hizo buen tiempo",n:["Eguraldi ona is good weather. The describing word comes after the noun.","Eguraldi ona es buen tiempo. El adjetivo va detrás del nombre."]},
     fut:{p:[["eguraldi","weather","tiempo"],["ona","good","bueno"],WX_WILLMAKE],en:"the weather will be good",es:"hará buen tiempo",n:["Eguraldi ona is good weather. The describing word comes after the noun.","Eguraldi ona es buen tiempo. El adjetivo va detrás del nombre."]}},
@@ -6115,11 +6123,46 @@ var WEATHER=[
     past:{p:[["eguraldi","weather","tiempo"],["txarra","bad","malo"],WX_MADE],en:"the weather was bad",es:"hizo mal tiempo",n:["Eguraldi txarra is bad weather. The describing word comes after the noun.","Eguraldi txarra es mal tiempo. El adjetivo va detrás del nombre."]},
     fut:{p:[["eguraldi","weather","tiempo"],["txarra","bad","malo"],WX_WILLMAKE],en:"the weather will be bad",es:"hará mal tiempo",n:["Eguraldi txarra is bad weather. The describing word comes after the noun.","Eguraldi txarra es mal tiempo. El adjetivo va detrás del nombre."]}}
 ];
+// How much, for the kinds that have a printed form for it. The pieces in p take
+// the place of everything before the verb, and en and es run now, past, future.
+// Sun, drizzle, and hail have none: nothing solid turned up for them.
+var WX_LITTLE=["pixka bat","a little","un poco"],WX_LOT=["asko","a lot","mucho"],WX_BIG=["handia","big","grande"],WX_VERY=["oso","very","muy"];
+var WX_AMT={
+  rain:{
+    little:{l:["A little","Poco"],p:[["euri","rain","lluvia"],WX_LITTLE],en:["it is raining a little","it rained a little","it will rain a little"],es:["está lloviendo un poco","llovió un poco","lloverá un poco"],n:["Pixka bat is a little, and it comes after the noun. Euria loses its -a, so it is euri pixka bat.","Pixka bat es un poco y va detrás del nombre. Euria pierde la -a, así que se dice euri pixka bat."]},
+    lot:{l:["A lot","Mucho"],p:[["euri","rain","lluvia"],WX_LOT],en:["it is raining a lot","it rained a lot","it will rain a lot"],es:["está lloviendo mucho","llovió mucho","lloverá mucho"],n:["Asko is a lot, and it comes after the noun. Euria loses its -a, so it is euri asko.","Asko es mucho y va detrás del nombre. Euria pierde la -a, así que se dice euri asko."]}},
+  snow:{
+    little:{l:["A little","Poco"],p:[["elur","snow","nieve"],WX_LITTLE],en:["it is snowing a little","it snowed a little","it will snow a little"],es:["está nevando un poco","nevó un poco","nevará un poco"],n:["Pixka bat is a little, and it comes after the noun. Elurra becomes elur, so it is elur pixka bat.","Pixka bat es un poco y va detrás del nombre. Elurra pasa a elur, así que se dice elur pixka bat."]},
+    lot:{l:["A lot","Mucho"],p:[["elur","snow","nieve"],WX_LOT],en:["it is snowing a lot","it snowed a lot","it will snow a lot"],es:["está nevando mucho","nevó mucho","nevará mucho"],n:["Asko is a lot, and it comes after the noun. Elurra becomes elur, so it is elur asko.","Asko es mucho y va detrás del nombre. Elurra pasa a elur, así que se dice elur asko."]}},
+  wind:{
+    little:{l:["A little","Poco"],p:[["haize","wind","viento"],WX_LITTLE],en:["it is a little windy","it was a little windy","it will be a little windy"],es:["hace un poco de viento","hacía un poco de viento","hará un poco de viento"],n:["Pixka bat is a little, and it comes after the noun. Haizea loses its -a, so it is haize pixka bat.","Pixka bat es un poco y va detrás del nombre. Haizea pierde la -a, así que se dice haize pixka bat."]},
+    lot:{l:["A lot","Mucho"],p:[["haize","wind","viento"],WX_BIG],en:["it is very windy","it was very windy","it will be very windy"],es:["hace mucho viento","hacía mucho viento","hará mucho viento"],n:["Haize handia is literally big wind.","Haize handia es literalmente viento grande."]}},
+  cold:{
+    little:{l:["A little","Poco"],p:[["hotz","cold","frío"],WX_LITTLE],en:["it is a little cold","it was a little cold","it will be a little cold"],es:["hace un poco de frío","hizo un poco de frío","hará un poco de frío"],n:["Pixka bat is a little, and it comes after hotz.","Pixka bat es un poco y va detrás de hotz."]},
+    lot:{l:["Very","Mucho"],p:[["hotz","cold","frío"],WX_BIG],en:["it is very cold","it was very cold","it will be very cold"],es:["hace mucho frío","hizo mucho frío","hará mucho frío"],n:["Hotz handia is literally big cold.","Hotz handia es literalmente frío grande."]}},
+  hot:{
+    little:{l:["A little","Poco"],p:[["bero","heat","calor"],WX_LITTLE],en:["it is a little hot","it was a little hot","it will be a little hot"],es:["hace un poco de calor","hizo un poco de calor","hará un poco de calor"],n:["Pixka bat is a little, and it comes after bero.","Pixka bat es un poco y va detrás de bero."]},
+    lot:{l:["Very","Mucho"],p:[["bero","heat","calor"],WX_BIG],en:["it is very hot","it was very hot","it will be very hot"],es:["hace mucho calor","hizo mucho calor","hará mucho calor"],n:["Bero handia is literally big heat.","Bero handia es literalmente calor grande."]}},
+  cloud:{
+    lot:{l:["Very","Muy"],p:[WX_VERY,["hodeitsu","cloudy","nublado"]],en:["it is very cloudy","it was very cloudy","it will be very cloudy"],es:["está muy nublado","estaba muy nublado","estará muy nublado"],n:["Oso is very. It goes in front, as in English.","En euskera, la palabra oso significa muy. Va delante, igual que en español."]}},
+  fog:{
+    lot:{l:["Thick","Cerrada"],p:[["laino","fog","niebla"],["itxia","closed","cerrada"]],en:["there is thick fog","there was thick fog","there will be thick fog"],es:["hay niebla cerrada","había niebla cerrada","habrá niebla cerrada"],n:["Laino itxia is literally closed fog. Spanish says it the same way, with niebla cerrada.","Laino itxia es literalmente niebla cerrada, igual que en español."]}},
+  good:{
+    lot:{l:["Very","Muy"],p:[WX_VERY,["eguraldi","weather","tiempo"],["ona","good","bueno"]],en:["the weather is very good","the weather was very good","the weather will be very good"],es:["hace muy buen tiempo","hizo muy buen tiempo","hará muy buen tiempo"],n:["Oso is very. Here it goes first, before eguraldi.","En euskera, la palabra oso significa muy. Aquí va delante de todo, antes de eguraldi."]}},
+  bad:{
+    lot:{l:["Very","Muy"],p:[WX_VERY,["eguraldi","weather","tiempo"],["txarra","bad","malo"]],en:["the weather is very bad","the weather was very bad","the weather will be very bad"],es:["hace muy mal tiempo","hizo muy mal tiempo","hará muy mal tiempo"],n:["Oso is very. Here it goes first, before eguraldi.","En euskera, la palabra oso significa muy. Aquí va delante de todo, antes de eguraldi."]}}
+};
 var WX_TIME={now:null,past:["atzo","yesterday","ayer"],fut:["bihar","tomorrow","mañana"]};
-// weatherSay(["rain","wind"], "past") -> {text, meaning, parts, notes, also}.
-// The time word is said once, at the front, and eta joins the two halves.
-function weatherSay(keys,when,es){
-  var hits=keys.map(function(k){return WEATHER.find(function(w){return w.k===k;})[when];});
+// weatherSay(["rain","wind"], "past", false, {rain:"lot"}) -> {text, meaning,
+// parts, notes, also}. The time word is said once, at the front, and eta joins
+// the two halves. The last argument is how much, and may be left out.
+function weatherSay(keys,when,es,amts){
+  var hits=keys.map(function(k){
+    var h=WEATHER.find(function(w){return w.k===k;})[when],a=amts&&amts[k]&&WX_AMT[k]&&WX_AMT[k][amts[k]];
+    if(!a)return h;
+    var i=["now","past","fut"].indexOf(when);
+    return {p:a.p.concat(h.p.slice(-1)),en:a.en[i],es:a.es[i],n:a.n};
+  });
   var parts=[],t=WX_TIME[when];
   if(t)parts.push(t);
   hits.forEach(function(h,i){if(i)parts.push(["eta","and","y"]);parts=parts.concat(h.p);});
@@ -6142,8 +6185,15 @@ function EguraldiaScreen(props){
   var onBack=props.onBack;
   var _k=useState(["rain"]);var keys=_k[0];var setKeys=_k[1];
   var _w=useState("now");var when=_w[0];var setWhen=_w[1];
+  var _a=useState({});var amts=_a[0];var setAmts=_a[1];
   var es=LANG==="es",C="#0E7490",D="#164E63";
-  var said=weatherSay(keys,when,es);
+  var said=weatherSay(keys,when,es,amts);
+  function tapKind(k){
+    var next=weatherPick(keys,k),keep={};
+    next.forEach(function(x){if(keys.indexOf(x)>=0&&amts[x])keep[x]=amts[x];});
+    haptic("light");setKeys(next);setAmts(keep);
+  }
+  function tapAmt(k,v){haptic("light");setAmts(Object.assign({},amts,{[k]:v}));}
   var card={backgroundColor:"#fff",borderRadius:22,padding:"16px",boxShadow:"0 2px 12px rgba(0,0,0,0.08)",marginBottom:12};
   var label={margin:"0 0 8px",fontSize:11,fontWeight:900,color:"#8E8E93",letterSpacing:1.2};
   return(
@@ -6161,9 +6211,9 @@ function EguraldiaScreen(props){
       <div style={{padding:14}}>
         <div style={card}>
           <p style={label}>{TX("LOOK OUTSIDE AND TAP ONE OR TWO","MIRA FUERA Y TOCA UNO O DOS")}</p>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(5,minmax(0,1fr))",gap:"clamp(4px, 1.8vw, 7px)"}}>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(4,minmax(0,1fr))",gap:7}}>
             {WEATHER.map(function(w){var on=keys.indexOf(w.k)>=0;return(
-              <button key={w.k} aria-pressed={on} onClick={function(){haptic("light");setKeys(weatherPick(keys,w.k));}} style={{backgroundColor:on?C:"#fff",border:"1.5px solid "+(on?C:"#D1D1D6"),borderRadius:14,padding:"9px 0 7px",minWidth:0,cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
+              <button key={w.k} aria-pressed={on} onClick={function(){tapKind(w.k);}} style={{backgroundColor:on?C:"#fff",border:"1.5px solid "+(on?C:"#D1D1D6"),borderRadius:14,padding:"8px 0 6px",minWidth:0,cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
                 <span aria-hidden="true" style={{display:"block",fontSize:24,lineHeight:1.1}}>{w.e}</span>
                 <span style={{display:"block",marginTop:3,fontSize:"clamp(10px, 3.2vw, 12px)",fontWeight:800,color:on?"#fff":"#3A3A3C",letterSpacing:-0.2}}>{w.l[es?1:0]}</span>
               </button>
@@ -6174,6 +6224,15 @@ function EguraldiaScreen(props){
               <button key={t[0]} aria-pressed={on} onClick={function(){haptic("light");setWhen(t[0]);}} style={{backgroundColor:on?C:"#fff",border:"1.5px solid "+C,color:on?"#fff":C,borderRadius:20,padding:"10px 0",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"}}>{t[1]}</button>
             );})}
           </div>
+          {/* One row of how much for each lit kind that has it. */}
+          {keys.filter(function(k){return WX_AMT[k];}).map(function(k){var w=WEATHER.find(function(x){return x.k===k;}),a=WX_AMT[k];return(
+            <div key={k} role="group" aria-label={w.l[es?1:0]} style={{display:"flex",alignItems:"center",gap:7,marginTop:10}}>
+              <span aria-hidden="true" style={{fontSize:20,lineHeight:1,width:26,textAlign:"center",flexShrink:0}}>{w.e}</span>
+              {[["little",a.little&&a.little.l[es?1:0]],["",TX("Normal","Normal")],["lot",a.lot.l[es?1:0]]].map(function(v){if(!v[1])return null;var on=(amts[k]||"")===v[0];return(
+                <button key={v[0]} aria-pressed={on} onClick={function(){tapAmt(k,v[0]);}} style={{flex:1,minWidth:0,backgroundColor:on?"#CFFAFE":"#fff",border:"1.5px solid "+(on?C:"#D1D1D6"),color:on?D:"#3A3A3C",borderRadius:20,padding:"9px 0",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"}}>{v[1]}</button>
+              );})}
+            </div>
+          );})}
         </div>
 
         <div aria-live="polite" style={Object.assign({},card,{textAlign:"center",padding:"18px 16px"})}>
