@@ -4518,7 +4518,7 @@ function GamesScreen(props){
 
   // ask is the emoji the purchase screen shows when a free player taps the tool.
   var tools=[
-    {id:"eguraldia",emoji:"🌦️",ask:"🌦️",title:"Eguraldia",desc:TX("Tap the weather outside and see how to say it in Basque","Toca el tiempo que hace fuera y mira cómo se dice en euskera"),color:"#0E7490",dark:"#164E63",fn:onEguraldia},
+    {id:"eguraldia",emoji:"🌦️",ask:"🌦️",title:"Eguraldia",badge:TX("NEW","NUEVO"),desc:TX("Tap the weather outside and see how to say it in Basque","Toca el tiempo que hace fuera y mira cómo se dice en euskera"),color:"#0E7490",dark:"#164E63",fn:onEguraldia},
     {id:"erlojua",emoji:"🕰️",ask:"🕐",title:"Erlojua",desc:TX("The time right now in Basque, word by word","La hora de ahora en euskera, palabra por palabra"),color:"#0369A1",dark:"#0C4A6E",fn:onErlojua}
   ];
   function divider(name,top){return(
@@ -4579,7 +4579,11 @@ function GamesScreen(props){
             <div style={{background:"linear-gradient(135deg,"+t.dark+","+t.color+")",padding:"15px 16px",display:"flex",alignItems:"center",gap:12}}>
               <div style={{width:50,height:50,borderRadius:14,backgroundColor:"rgba(255,255,255,0.2)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:26,flexShrink:0}}>{t.emoji}</div>
               <div style={{flex:1}}>
-                <p style={{margin:0,fontSize:16,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>{t.title}</p>
+                <p style={{margin:0,fontSize:16,fontWeight:900,color:"#fff",letterSpacing:-0.3,display:"flex",alignItems:"center",flexWrap:"wrap",gap:"2px 8px"}}>
+                  {t.title}
+                  {/* Comes off once the tool is no longer new, as on the game cards. */}
+                  {t.badge&&<span style={{fontSize:11,fontWeight:900,color:"#412402",backgroundColor:"#FAC775",padding:"2px 9px",borderRadius:20,letterSpacing:0.4,whiteSpace:"nowrap"}}>{t.badge}</span>}
+                </p>
                 <p style={{margin:"1px 0 0",fontSize:12,color:"rgba(255,255,255,0.85)",fontWeight:500,lineHeight:1.35,textWrap:"balance"}}>{t.desc}</p>
               </div>
               {!isPro?<span style={{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"3px 9px",borderRadius:20,letterSpacing:0.4,flexShrink:0}}>PRO</span>:<span style={{fontSize:15,color:"#fff",fontWeight:700}}>{"›"}</span>}
