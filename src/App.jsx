@@ -1838,7 +1838,7 @@ function Lauburu(props){
 }
 // The txapela, the Basque beret, with the short stalk on its crown. The
 // txapela card says a championship is named after the txapela the winner
-// receives, so the home screen puts one beside the count of mastered words.
+// receives. The home screen offers one for meeting the day's goal.
 // Side view, tilted a little: the wide flat crown overhangs a narrower
 // headband, and the stalk stands up from the middle.
 function Txapela(props){
@@ -1851,6 +1851,65 @@ function Txapela(props){
         <path d="M17,3.6 L17.6,0.8" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round"/>
       </g>
     </svg>
+  );
+}
+// The top of the home screen: a green hill, a sheep, and a farmhouse under a
+// sky that follows the greeting. Egun on is a day sky, arratsalde on a warm
+// one, and gau on a night one, with the same cut points as the greeting. The
+// sheep wears a txapela once the day's goal is met; the count starts again at
+// midnight, so the beret comes off then. The top of each sky is dark enough
+// for the white name and the clock over it. The loading screen draws the same
+// scene, so nothing flashes green on the way in. children is the row with the
+// app icon, the name, and the buttons.
+function homeSky(){var h=new Date().getHours();return h>=5&&h<13?"day":h>=13&&h<20?"late":"night";}
+var HOME_SKY={
+  day:{sky:"linear-gradient(180deg,#1F6B9C 0%,#2A78AA 36%,#8FD0EC 62%,#DDF1EE 100%)",far:"#8CC4A2",mid:"#3FA765",near:"#0E8747",win:"#7FB3CF"},
+  late:{sky:"linear-gradient(180deg,#2B5A85 0%,#436F97 36%,#E8B48F 66%,#FBD9A6 100%)",far:"#7FA88C",mid:"#3D9560",near:"#0E7A40",win:"#FBD66B"},
+  night:{sky:"linear-gradient(180deg,#121D40 0%,#1F2F5C 46%,#3C5A8C 100%)",far:"#24485A",mid:"#1C5B45",near:"#0F4631",win:"#FBD66B"}
+};
+function HomeTop(props){
+  var k=homeSky(),c=HOME_SKY[k];
+  return(
+    <div data-hdr="1" style={{background:c.sky,paddingTop:"calc(56px + var(--winc))",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:0,flexShrink:0,position:"relative",overflow:"hidden"}}>
+      {props.children}
+      <div style={{position:"relative",height:"clamp(112px, 17vh, 146px)"}}>
+        <div aria-hidden="true" style={{position:"absolute",inset:0,lineHeight:0,pointerEvents:"none"}}>
+          {k==="night"&&[[2,20],[13,4],[36,-4],[52,2],[60,30],[68,8],[78,22],[97,40]].map(function(a,i){return <span key={i} style={{position:"absolute",left:a[0]+"%",top:a[1],width:3,height:3,borderRadius:2,backgroundColor:"#FFF1C2"}}/>;})}
+          {k==="night"&&<svg viewBox="0 0 36 36" width="34" height="34" style={{position:"absolute",right:0,top:2}}><path d="M22 3 A15 15 0 1 0 33 24 A13 13 0 0 1 22 3 Z" fill="#FBE7A6"/></svg>}
+          {k==="day"&&<span style={{position:"absolute",right:2,top:4,width:36,height:36,borderRadius:18,backgroundColor:"#F9C93C"}}/>}
+          {k==="late"&&<span style={{position:"absolute",right:0,top:22,width:40,height:40,borderRadius:20,backgroundColor:"#FFE3A1"}}/>}
+          {k==="day"&&<svg viewBox="0 0 54 27" width="46" height="23" style={{position:"absolute",left:-4,top:0}}><path d="M13 26 C-2 26 -2 9 13 9 C17 -3 38 -2 41 9 C56 8 57 26 42 26 Z" fill="#fff"/></svg>}
+          <svg viewBox="0 0 400 130" preserveAspectRatio="none" style={{position:"absolute",left:"calc(-1 * var(--bleed-ofs) - 16px)",width:"calc(100% + 2 * var(--bleed-ofs) + 32px)",bottom:0,height:"100%"}}>
+            <path d="M0 74 L60 28 L112 62 L184 14 L250 64 L318 30 L400 74 V130 H0 Z" fill={c.far}/>
+            <path d="M0 88 C90 58 180 82 260 71 C320 63 370 67 400 77 V130 H0 Z" fill={c.mid}/>
+            <path d="M0 112 C80 84 200 90 290 101 C340 107 380 105 400 98 V131 H0 Z" fill={c.near}/>
+          </svg>
+          <svg viewBox="-9 -3 90 60" width="81" height="54" style={{position:"absolute",right:0,bottom:"17%"}}>
+            <path d="M0 22 H72 V56 H0 Z" fill="#FFFDF7"/><path d="M-8 24 L36 -2 L80 24 Z" fill="#C9261B"/>
+            <path d="M0 34 H72 M18 22 V56 M54 22 V56" stroke="#8E1A12" strokeWidth="3"/>
+            <rect x="29" y="38" width="14" height="18" rx="6" fill="#6B2F1A"/>
+            <rect x="5" y="39" width="9" height="9" fill={c.win}/><rect x="59" y="39" width="9" height="9" fill={c.win}/><circle cx="36" cy="14" r="4" fill={c.win}/>
+          </svg>
+        </div>
+        <div style={{position:"absolute",left:"clamp(0px, 10vw - 26px, 24px)",top:0,bottom:0,right:0}}>
+          <svg aria-hidden="true" viewBox="-82 -70 152 138" width="109" height="99" style={{position:"absolute",left:0,bottom:5}}>
+            <g strokeLinecap="round">
+              <path d="M-30 34 V60 M-12 38 V62 M22 38 V62 M40 34 V60" stroke="#2F373B" strokeWidth="9"/>
+              <g fill="#fff"><circle cx="-32" cy="14" r="24"/><circle cx="-10" cy="-6" r="27"/><circle cx="20" cy="-8" r="27"/><circle cx="42" cy="12" r="24"/><circle cx="6" cy="22" r="32"/><circle cx="-20" cy="28" r="20"/><circle cx="32" cy="28" r="20"/></g>
+              <g transform="translate(-44 -10)">
+                <ellipse cx="-22" cy="-4" rx="13" ry="7" fill="#3B4247" transform="rotate(-24 -22 -4)"/><ellipse cx="28" cy="-4" rx="13" ry="7" fill="#3B4247" transform="rotate(24 28 -4)"/>
+                <path d="M-19 -16 C-22 14 -8 32 4 32 C16 32 28 14 25 -16 C14 -26 -8 -26 -19 -16 Z" fill="#3B4247"/>
+                <g fill="#fff"><circle cx="-7" cy="-3" r="6"/><circle cx="13" cy="-3" r="6"/></g><g fill="#14181A"><circle cx="-5" cy="-3" r="3"/><circle cx="15" cy="-3" r="3"/></g>
+                <path d="M-4 17 Q4 24 12 17" fill="none" stroke="#fff" strokeWidth="3.5"/>
+                {props.beret?<g><path d="M-24 -20 C-34 -42 -10 -52 6 -50 C32 -48 42 -34 30 -18 C14 -27 -8 -28 -24 -20 Z" fill="#1E1E22"/><path d="M6 -50 L8 -57" stroke="#1E1E22" strokeWidth="5"/></g>
+                  :<g fill="#fff"><circle cx="-10" cy="-24" r="12"/><circle cx="4" cy="-29" r="13"/><circle cx="18" cy="-24" r="11"/></g>}
+              </g>
+            </g>
+          </svg>
+          {props.bubble&&<div style={{position:"absolute",left:86,top:0}}>{props.bubble}</div>}
+        </div>
+      </div>
+    </div>
   );
 }
 // The eguzkilore, the dried thistle flower (Carlina acaulis) hung on front
@@ -2314,23 +2373,23 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
     {toast&&<div style={{position:"fixed",top:"calc(env(safe-area-inset-top) + 12px)",left:"50%",transform:"translateX(-50%)",zIndex:9999,backgroundColor:toast==="offline"?"#555":toast==="loading"?"#8E8E93":"#19A85A",color:"#fff",fontSize:13,fontWeight:700,padding:"10px 20px",borderRadius:24,boxShadow:"0 4px 16px rgba(0,0,0,0.2)",whiteSpace:"nowrap",pointerEvents:"none"}}>{toast==="offline"?TX("Offline. Showing saved words.","Sin conexión. Mostrando las palabras guardadas."):toast==="loading"?TX("Loading...","Cargando..."):toast==="restored"?TX("Purchase restored. Pro is unlocked.","Compra restaurada. Pro está desbloqueado."):toast==="thanks"?TX("Thank you. That helps.","Gracias. Es de gran ayuda."):TX("Vocabulary updated!","¡Vocabulario actualizado!")}</div>}
     {isBooting&&(
       <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG}}>
-        {/* The placeholder follows the home screen it gives way to: a flat
-            header, the greeting line, the lesson card, four tiles, today's
+        {/* The placeholder follows the home screen it gives way to: the
+            scene, the goal line, the lesson card, four tiles, today's
             word, and the word memory card. When the home screen changes
             shape, this must change with it, or the screen visibly
             rearranges on every launch. */}
-        <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(56px + var(--winc))",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:0}}>
-          <div style={{display:"flex",alignItems:"center",gap:8,paddingBottom:12}}>
-            <Logo size={28}/>
+        <HomeTop>
+          <div style={{display:"flex",alignItems:"center",gap:8,paddingBottom:12,position:"relative"}}>
+            <Logo size={34}/>
             <div style={{flex:1}}>
               <div style={{height:18,width:104,backgroundColor:"rgba(255,255,255,0.2)",borderRadius:7,marginBottom:6,animation:"pulse 1.4s ease-in-out infinite"}}/>
               <div style={{height:11,width:136,backgroundColor:"rgba(255,255,255,0.12)",borderRadius:6,animation:"pulse 1.4s ease-in-out infinite"}}/>
             </div>
             <div style={{width:34,height:34,backgroundColor:"rgba(255,255,255,0.15)",borderRadius:17,animation:"pulse 1.4s ease-in-out infinite"}}/>
           </div>
-        </div>
-        <div style={{padding:"18px 18px 0"}}>
-          <div style={{height:14,width:150,backgroundColor:"#E3E3E8",borderRadius:6,animation:"pulse 1.4s ease-in-out infinite"}}/>
+        </HomeTop>
+        <div style={{padding:"14px 18px 0"}}>
+          <div style={{height:28,backgroundColor:"#E3E3E8",borderRadius:6,animation:"pulse 1.4s ease-in-out infinite"}}/>
         </div>
         <div style={{padding:"14px 14px 0"}}>
           <div style={{height:92,backgroundColor:"#fff",borderRadius:16,border:"2px solid #CFE9DB",animation:"pulse 1.4s ease-in-out infinite"}}/>
@@ -2437,6 +2496,10 @@ function HomeScreen(props){
   // the practice sheet from the Practice tile.
   var _sg=useState(false);var showToday=_sg[0];var setShowToday=_sg[1];
   var _sp=useState(false);var showPractice=_sp[0];var setShowPractice=_sp[1];
+  // Today's word hides its meaning until a tap. The day it was shown is kept,
+  // so it stays shown until the next day's word.
+  var _ws=useState("");var wotdShown=_ws[0];var setWotdShown=_ws[1];
+  useEffect(function(){STORE.get("wotd_shown").then(function(r){if(r&&r.value)setWotdShown(r.value);}).catch(function(){});},[]);
   // Lesson progress, read the same way the Learn screen reads it, so the hero
   // card below can name the lesson you are actually on rather than the path
   // in the abstract.
@@ -2505,7 +2568,7 @@ function HomeScreen(props){
     // tracker", which explain nothing.
     srsCard=React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:16,padding:"14px 16px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}},
       React.createElement("p",{style:{margin:"0 0 4px",fontSize:13,fontWeight:800,color:"#1A1A1A"}},TX("Word Memory","Memoria de palabras")),
-      React.createElement("p",{style:{margin:0,fontSize:12,color:"#8E8E93",lineHeight:1.45}},TX("Nothing here yet. Words you practice come back for review.","Aún no hay nada aquí. Las palabras que practiques volverán para que las repases."))
+      React.createElement("p",{style:{margin:0,fontSize:12,color:"#6B6B70",lineHeight:1.45}},TX("Nothing here yet. Words you practice come back for review.","Aún no hay nada aquí. Las palabras que practiques volverán para que las repases."))
     );
   } else if(srsLoaded){
     // The bar counts words learned: answered right at least once. Mastered
@@ -2518,13 +2581,13 @@ function HomeScreen(props){
     // due count now lives on the Review button under the lesson card.
     var pct=srsStats.total>0?Math.round(srsStats.learned/srsStats.total*100):0;
     srsCard=React.createElement("div",{style:{backgroundColor:"#fff",borderRadius:16,padding:"14px 16px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}},
-      React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}},React.createElement("p",{style:{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}},TX("Word Memory","Memoria de palabras")),React.createElement("button",{onClick:onProgress,style:{background:"none",border:"none",padding:"14px 8px",margin:"-14px -8px",cursor:"pointer",fontFamily:"inherit",fontSize:12,fontWeight:800,color:"#19A85A"}},TX("Full progress →","Todo el progreso →"))),
+      React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}},React.createElement("p",{style:{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}},TX("Word Memory","Memoria de palabras")),React.createElement("button",{onClick:onProgress,style:{background:"none",border:"none",padding:"14px 8px",margin:"-14px -8px",cursor:"pointer",fontFamily:"inherit",fontSize:12,fontWeight:800,color:"#0E7A40"}},TX("Full progress →","Todo el progreso →"))),
       React.createElement("div",{style:{height:8,backgroundColor:"#F2F2F7",borderRadius:4,overflow:"hidden",marginBottom:8}},React.createElement("div",{style:{height:"100%",backgroundColor:"#19A85A",borderRadius:3,width:(srsStats.learned>0?Math.max(pct,3):0)+"%"}})),
       React.createElement("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:8}},
-        React.createElement("p",{style:{margin:0,fontSize:11,color:"#8E8E93",fontWeight:500}},numFmt(srsStats.learned)+TX(" of "," de ")+numFmt(isPro?VOCABULARY.length:VOCABULARY.filter(isFreeWord).length)+TX(" words learned"," palabras aprendidas")),
-        // Mastered shows from the first one. A gray beret at "0 mastered"
+        React.createElement("p",{style:{margin:0,fontSize:11,color:"#6B6B70",fontWeight:500}},numFmt(srsStats.learned)+TX(" of "," de ")+numFmt(isPro?VOCABULARY.length:VOCABULARY.filter(isFreeWord).length)+TX(" words learned"," palabras aprendidas")),
+        // Mastered shows from the first one. A gray picture at "0 mastered"
         // was one more thing telling a new learner how little they had done.
-        srsStats.mastered>0?React.createElement("p",{style:{margin:0,fontSize:11,color:"#19A85A",fontWeight:700,whiteSpace:"nowrap",display:"flex",alignItems:"center",gap:5}},React.createElement(Txapela,{size:22,color:"#2C2C2E"}),numFmt(srsStats.mastered)+TX(" mastered"," dominadas")):null),
+        srsStats.mastered>0?React.createElement("p",{style:{margin:0,fontSize:11,color:"#0E7A40",fontWeight:700,whiteSpace:"nowrap",display:"flex",alignItems:"center",gap:5}},React.createElement("span",{"aria-hidden":true,style:{fontSize:13,lineHeight:1}},"⭐"),numFmt(srsStats.mastered)+TX(" mastered"," dominadas")):null),
       (!isPro&&srsStats.learned>0&&srsStats.learned===srsStats.total)?React.createElement("div",{style:{marginTop:10,backgroundColor:"#FFF8F0",border:"1.5px solid #F59E0B",borderRadius:12,padding:"10px 12px"}},React.createElement("p",{style:{margin:0,fontSize:12,fontWeight:800,color:"#D97706"}},TX("A1 complete! Unlock A2, B1, and B2 to keep going.","¡A1 completado! Desbloquea A2, B1 y B2 para seguir.")),React.createElement("button",{onClick:onUpgrade,style:{marginTop:8,backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"6px 12px",fontSize:11,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}},tryPro(props,TX("Get Pro","Hazte Pro")))):null
     );
   }
@@ -2542,7 +2605,7 @@ function HomeScreen(props){
   var _dn=new Date();var dayNum=Math.floor(Date.UTC(_dn.getFullYear(),_dn.getMonth(),_dn.getDate())/86400000);
   var freeWords=VOCABULARY.filter(isFreeWord);
   var wotd=freeWords.length>0?freeWords[dayNum%freeWords.length]:null;
-  // A Basque greeting above the path, taken from the cards the app teaches,
+  // The Basque greeting the sheep says, taken from the cards the app teaches,
   // so a tap opens the card. The hours follow the card notes. Egun on is used
   // until around noon, arratsalde on from around midday until dark, and gau on
   // after dark. Gau on is the word Lesson 1 teaches and the one the Academy
@@ -2557,43 +2620,42 @@ function HomeScreen(props){
   // Days of trial left, rounded up so the last day reads "1 day left", not 0.
   var trialDaysLeft=trialUntil?Math.max(0,Math.ceil((new Date(trialUntil)-new Date())/86400000)):0;
   function onClose(){setModal(null);}
-  var modalJSX=_ml?(<div style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.55)",zIndex:200,display:"flex",alignItems:"flex-end"}} onClick={function(){onClose();}}><div style={{backgroundColor:"#fff",borderTopLeftRadius:28,borderTopRightRadius:28,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",overflow:"hidden"}} onClick={function(e){e.stopPropagation();}}><div style={{backgroundColor:_ml.color,padding:"20px 20px 16px"}}><div style={{display:"flex",alignItems:"center",gap:12}}><span style={{fontSize:28,fontWeight:900,color:"rgba(255,255,255,0.9)"}}>{modal}</span><div style={{flex:1}}><p style={{margin:0,fontSize:18,fontWeight:900,color:"#fff"}}>{_ml.title}</p><p style={{margin:"2px 0 0",fontSize:12,color:"rgba(255,255,255,0.8)"}}>{_ml.tagline}</p></div><button className="hit44" aria-label={TX("Close","Cerrar")} style={{background:"rgba(255,255,255,0.2)",border:"none",color:"#fff",width:30,height:30,borderRadius:"50%",cursor:"pointer",fontSize:14,fontFamily:"inherit"}} onClick={function(){onClose();}}>✕</button></div></div><div style={{padding:"16px 20px 32px",maxHeight:"70vh",overflowY:"auto"}}><p style={{margin:"0 0 10px",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.8}}>{TX("At this level you can...","En este nivel puedes...")}</p>{_ml.canDo.map(function(c,i){return(<div key={i} style={{display:"flex",gap:10,marginBottom:8}}><span style={{fontSize:12,fontWeight:800,color:"#fff",backgroundColor:_ml.color,width:18,height:18,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,marginTop:1}}>✓</span><p style={{margin:0,fontSize:13,color:"#1A1A1A",fontWeight:500,lineHeight:1.4}}>{c}</p></div>);})}<div style={{backgroundColor:_ml.bg,borderRadius:12,padding:"12px 14px",marginTop:12,border:"1.5px solid rgba(0,0,0,0.1)"}}><p style={{margin:0,fontSize:13,color:"#555",lineHeight:1.55,fontWeight:500}}>{TX("Tip: ","Consejo: ")}{_ml.tip}</p></div><div style={{display:"flex",gap:8,marginTop:12}}><div style={{flex:1,backgroundColor:"#F2F2F7",borderRadius:12,padding:"10px",textAlign:"center"}}><p style={{margin:0,fontSize:16,fontWeight:900,color:_ml.color}}>{WC[modal]}</p><p style={{margin:0,fontSize:11,color:"#8E8E93",fontWeight:600}}>{TX("WORDS","PALABRAS")}</p></div><div style={{flex:1,backgroundColor:"#F2F2F7",borderRadius:12,padding:"10px",textAlign:"center"}}><p style={{margin:0,fontSize:12,fontWeight:800,color:"#1A1A1A"}}>{_ml.studyHours}</p><p style={{margin:0,fontSize:11,color:"#8E8E93",fontWeight:600}}>{TX("GUIDED STUDY","ESTUDIO GUIADO")}</p></div></div><button style={{width:"100%",marginTop:14,border:"none",borderRadius:12,padding:"14px",fontSize:15,fontWeight:800,color:"#fff",cursor:"pointer",backgroundColor:_ml.color,boxShadow:"0 1px 3px rgba(0,0,0,0.10)",fontFamily:"inherit"}} onClick={function(){if(!isPro&&modal!=="A1"){onClose();onUpgrade(askLevel(modal));return;}setLvl(modal);onClose();}}>{!isPro&&modal!=="A1"?tryPro(props,TX("Unlock "+modal+" words","Desbloquear las palabras de "+modal)):TX("Study "+modal+" words","Estudiar las palabras de "+modal)}</button></div></div></div>):null;
+  var modalJSX=_ml?(<div style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.55)",zIndex:200,display:"flex",alignItems:"flex-end"}} onClick={function(){onClose();}}><div style={{backgroundColor:"#fff",borderTopLeftRadius:28,borderTopRightRadius:28,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",overflow:"hidden"}} onClick={function(e){e.stopPropagation();}}><div style={{backgroundColor:_ml.color,padding:"20px 20px 16px"}}><div style={{display:"flex",alignItems:"center",gap:12}}><span style={{fontSize:28,fontWeight:900,color:"rgba(255,255,255,0.9)"}}>{modal}</span><div style={{flex:1}}><p style={{margin:0,fontSize:18,fontWeight:900,color:"#fff"}}>{_ml.title}</p><p style={{margin:"2px 0 0",fontSize:12,color:"rgba(255,255,255,0.8)"}}>{_ml.tagline}</p></div><button className="hit44" aria-label={TX("Close","Cerrar")} style={{background:"rgba(255,255,255,0.2)",border:"none",color:"#fff",width:30,height:30,borderRadius:"50%",cursor:"pointer",fontSize:14,fontFamily:"inherit"}} onClick={function(){onClose();}}>✕</button></div></div><div style={{padding:"16px 20px 32px",maxHeight:"70vh",overflowY:"auto"}}><p style={{margin:"0 0 10px",fontSize:11,fontWeight:800,color:"#6B6B70",textTransform:"uppercase",letterSpacing:0.8}}>{TX("At this level you can...","En este nivel puedes...")}</p>{_ml.canDo.map(function(c,i){return(<div key={i} style={{display:"flex",gap:10,marginBottom:8}}><span style={{fontSize:12,fontWeight:800,color:"#fff",backgroundColor:_ml.color,width:18,height:18,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,marginTop:1}}>✓</span><p style={{margin:0,fontSize:13,color:"#1A1A1A",fontWeight:500,lineHeight:1.4}}>{c}</p></div>);})}<div style={{backgroundColor:_ml.bg,borderRadius:12,padding:"12px 14px",marginTop:12,border:"1.5px solid rgba(0,0,0,0.1)"}}><p style={{margin:0,fontSize:13,color:"#555",lineHeight:1.55,fontWeight:500}}>{TX("Tip: ","Consejo: ")}{_ml.tip}</p></div><div style={{display:"flex",gap:8,marginTop:12}}><div style={{flex:1,backgroundColor:"#F2F2F7",borderRadius:12,padding:"10px",textAlign:"center"}}><p style={{margin:0,fontSize:16,fontWeight:900,color:_ml.color}}>{WC[modal]}</p><p style={{margin:0,fontSize:11,color:"#6B6B70",fontWeight:600}}>{TX("WORDS","PALABRAS")}</p></div><div style={{flex:1,backgroundColor:"#F2F2F7",borderRadius:12,padding:"10px",textAlign:"center"}}><p style={{margin:0,fontSize:12,fontWeight:800,color:"#1A1A1A"}}>{_ml.studyHours}</p><p style={{margin:0,fontSize:11,color:"#6B6B70",fontWeight:600}}>{TX("GUIDED STUDY","ESTUDIO GUIADO")}</p></div></div><button style={{width:"100%",marginTop:14,border:"none",borderRadius:12,padding:"14px",fontSize:15,fontWeight:800,color:"#fff",cursor:"pointer",backgroundColor:_ml.color,boxShadow:"0 1px 3px rgba(0,0,0,0.10)",fontFamily:"inherit"}} onClick={function(){if(!isPro&&modal!=="A1"){onClose();onUpgrade(askLevel(modal));return;}setLvl(modal);onClose();}}>{!isPro&&modal!=="A1"?tryPro(props,TX("Unlock "+modal+" words","Desbloquear las palabras de "+modal)):TX("Study "+modal+" words","Estudiar las palabras de "+modal)}</button></div></div></div>):null;
   return(<div style={{maxWidth:"var(--shell)",margin:"0 auto",display:"flex",flexDirection:"column",minHeight:"100vh",backgroundColor:PAGE_BG}}>
 
     {/* ── Header ── */}
-    <div data-hdr="1" style={{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(56px + var(--winc))",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:0,flexShrink:0,position:"relative",overflow:"hidden"}}>
-      {/* A faint lauburu on the right of the header, cut off by its bottom
-          edge. It sits on the right because the app icon on the left already
-          carries one. */}
-      <div aria-hidden="true" style={{position:"absolute",right:"calc(var(--bleed-ofs) - 16px)",top:4,lineHeight:0,opacity:0.08,pointerEvents:"none"}}><Lauburu size={124} color="#fff" still/></div>
+    <HomeTop beret={streakLoaded&&goalDone} bubble={greet?(
+      /* The sheep says the greeting. A tap opens its card, as before. The red
+         is the app icon's, a shade deeper. */
+      <button onClick={function(){onBrowse(greet.id);}} style={{position:"relative",background:"#fff",border:"none",borderRadius:17,padding:"7px 14px 8px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",display:"block",lineHeight:1.2,boxShadow:"0 2px 8px rgba(0,0,0,0.14)"}}>
+        <span aria-hidden="true" style={{position:"absolute",left:-8,bottom:12,width:0,height:0,borderTop:"7px solid transparent",borderBottom:"7px solid transparent",borderRight:"10px solid #fff"}}/>
+        <span style={{display:"block",fontSize:18,fontWeight:900,color:"#C42418",letterSpacing:-0.3,whiteSpace:"nowrap"}}>{greet.basque}!</span>
+        <span style={{display:"block",fontSize:12,fontWeight:700,color:"#5A5A5F",whiteSpace:"nowrap"}}>{gl(greet).replace(/\s*\([^)]*\)\s*$/,"")}</span>
+      </button>):null}>
       {/* The line under the name used to be a tagline ("Learn Basque ·
-          Euskara"). It now carries the streak and the day's count, which were
-          a grey line inside the Today card a screen down, and opens the Today
-          panel. A pill on the right was tried first: during a trial the
+          Euskara"). It now carries the streak, which was a grey line inside
+          the Today card a screen down, and opens the Today panel. A pill on the right was tried first: during a trial the
           days-left badge is wide, and on a 375pt iPhone the pill ran over the
           name, so the right side is left as it was. */}
       {/* No ™ on the in-app name: the header had six things in it, and the
           mark adds nothing inside the app (the store listing and site keep it).
-          Once the goal is met the count reads "✓ 25 today"; "25/10" read like
-          a mistake. */}
+          The day's count is on the goal line under the scene. */}
       <div style={{display:"flex",alignItems:"center",gap:8,paddingBottom:12,position:"relative"}}>
-        <Logo size={28}/>
+        <Logo size={34}/>
         <div style={{flex:1,minWidth:0}}>
           <h1 style={{margin:0,fontSize:18,fontWeight:900,color:"#fff",letterSpacing:-0.5,lineHeight:1,whiteSpace:"nowrap"}}>Ikasi & Go</h1>
           {streakLoaded&&(
             <button className="hit44" onClick={function(){setShowToday(function(v){return !v;});}} aria-expanded={showToday} aria-label={(streak>0?TX(streak+" day streak","Racha de "+streak+(streak===1?" día":" días")):TX("No streak yet","Aún sin racha"))+", "+(goalDone?TX("daily goal met","objetivo diario cumplido"):TX(todayCount+" of "+dailyGoal+" words today",todayCount+" de "+dailyGoal+" palabras hoy"))} style={{background:"none",border:"none",padding:"8px 0",margin:"-5px 0 -8px",cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",gap:4,whiteSpace:"nowrap",maxWidth:"100%"}}>
               <span aria-hidden="true" style={{fontSize:11,lineHeight:1}}>{streak>0?"🔥":"🌱"}</span>
               <span aria-hidden="true" style={{fontSize:11,fontWeight:800,color:"rgba(255,255,255,0.92)",lineHeight:1.1}}>{streak>0?TX(streak+" day"+(streak===1?"":"s"),streak+(streak===1?" día":" días")):TX("No streak yet","Aún sin racha")}</span>
-              <span aria-hidden="true" style={{fontSize:11,color:"rgba(255,255,255,0.5)",lineHeight:1.1}}>·</span>
-              <span aria-hidden="true" style={{fontSize:11,fontWeight:800,color:goalDone?"#B7F5CF":"rgba(255,255,255,0.92)",lineHeight:1.1}}>{goalDone?"✓ "+todayCount:todayCount+"/"+dailyGoal}{TX(" today"," hoy")}</span>
-              <span aria-hidden="true" style={{fontSize:9,color:"rgba(255,255,255,0.6)",lineHeight:1}}>{showToday?"▲":"▼"}</span>
+              <span aria-hidden="true" style={{fontSize:9,color:"rgba(255,255,255,0.85)",lineHeight:1}}>{showToday?"▲":"▼"}</span>
             </button>
           )}
           {props.offline&&<p style={{margin:"5px 0 0",lineHeight:1}}><span style={{fontSize:11,fontWeight:700,color:"rgba(255,255,255,0.75)",backgroundColor:"rgba(0,0,0,0.2)",padding:"1px 5px",borderRadius:6}}>{TX("OFFLINE","SIN CONEXIÓN")}</span></p>}
         </div>
         <div style={{display:"flex",gap:5,alignItems:"center"}}>
           {!isPro&&!isTrialActive&&(
-            <button className="hit44" onClick={onUpgrade} style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:20,padding:"6px 11px",border:"1px solid rgba(255,255,255,0.2)",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
+            <button className="hit44" onClick={onUpgrade} style={{backgroundColor:"rgba(9,38,62,0.42)",borderRadius:20,padding:"6px 11px",border:"1px solid rgba(255,255,255,0.2)",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
               <p style={{margin:0,fontSize:11,fontWeight:900,color:"#fff",lineHeight:1.1}}>{trialAvailable?TX("Try Pro","Prueba Pro"):TX("Get Pro","Hazte Pro")}</p>
             </button>
           )}
@@ -2602,20 +2664,20 @@ function HomeScreen(props){
               whole trial the header read PRO ✓, as if it had been bought,
               with no days left and no way through to the purchase. */}
           {isTrialActive&&(
-            <button onClick={onUpgrade} style={{backgroundColor:"rgba(255,200,0,0.15)",borderRadius:20,padding:"6px 11px",border:"1px solid rgba(255,200,0,0.3)",textAlign:"center",cursor:"pointer",fontFamily:"inherit"}}>
+            <button onClick={onUpgrade} style={{backgroundColor:"rgba(9,38,62,0.5)",borderRadius:20,padding:"6px 11px",border:"1px solid rgba(255,200,0,0.3)",textAlign:"center",cursor:"pointer",fontFamily:"inherit"}}>
               <p style={{margin:0,fontSize:11,fontWeight:900,color:"#FFE066",lineHeight:1.1}}>{TX(trialDaysLeft===1?"1 day left":trialDaysLeft+" days left",trialDaysLeft===1?"Queda 1 día":"Quedan "+trialDaysLeft+" días")}</p>
-              <p style={{margin:"1px 0 0",fontSize:11,fontWeight:700,color:"rgba(255,220,0,0.85)"}}>{TX("Get Pro →","Hazte Pro →")}</p>
+              <p style={{margin:"1px 0 0",fontSize:11,fontWeight:700,color:"#FFE066"}}>{TX("Get Pro →","Hazte Pro →")}</p>
             </button>
           )}
           {isPro&&!isTrialActive&&(
-            <div style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:20,padding:"6px 11px",border:"1px solid rgba(255,255,255,0.25)",textAlign:"center"}}>
+            <div style={{backgroundColor:"rgba(9,38,62,0.42)",borderRadius:20,padding:"6px 11px",border:"1px solid rgba(255,255,255,0.25)",textAlign:"center"}}>
               <p style={{margin:0,fontSize:11,fontWeight:900,color:"#fff",lineHeight:1.1}}>PRO ✓</p>
             </div>
           )}
           {/* The 32px circle sits inside a 44px button, so the tap area is
               Apple's minimum while the header looks the same. */}
           <button onClick={onMenu} aria-label={TX("Menu","Menú")} style={{background:"none",border:"none",width:44,height:44,margin:-6,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",padding:0,flexShrink:0}}>
-            <span style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:20,width:32,height:32,boxSizing:"border-box",border:"1px solid rgba(255,255,255,0.2)",display:"flex",alignItems:"center",justifyContent:"center"}}>
+            <span style={{backgroundColor:"rgba(9,38,62,0.42)",borderRadius:20,width:32,height:32,boxSizing:"border-box",border:"1px solid rgba(255,255,255,0.2)",display:"flex",alignItems:"center",justifyContent:"center"}}>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                 <path d="M4 7h16M4 12h16M4 17h16"/>
               </svg>
@@ -2623,31 +2685,41 @@ function HomeScreen(props){
           </button>
         </div>
       </div>
-    </div>
+    </HomeTop>
 
-    {/* ── Today, opened from the streak pill in the header: the day's count
-           against the goal, the streak, and the goal buttons. It used to be a
+    {/* ── The day's goal, right under the sheep that wears the prize. A tap
+           opens the Today panel, where the goal can be changed. ── */}
+    {streakLoaded&&(
+      <div style={{padding:"11px 18px 0"}}>
+        <button onClick={function(){setShowToday(function(v){return !v;});}} aria-expanded={showToday} style={{width:"100%",background:"none",border:"none",padding:"8px 0",margin:"-8px 0",cursor:"pointer",fontFamily:"inherit",textAlign:"left",display:"block"}}>
+          <span style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,fontSize:12,fontWeight:800,lineHeight:1.2}}>
+            <span style={{color:"#1A1A1A"}}>{goalDone?"✓ "+TX(todayCount+" words today",todayCount+" palabras hoy"):TX(todayCount+" of "+dailyGoal+" words today",todayCount+" de "+dailyGoal+" palabras hoy")}</span>
+            <span style={{color:"#0E7A40",display:"flex",alignItems:"center",gap:5,whiteSpace:"nowrap"}}>{goalDone?TX("The txapela is yours!","¡La txapela es tuya!"):TX("Win the txapela","Gana la txapela")}<Txapela size={22} color="#2C2C2E"/></span>
+          </span>
+          <span aria-hidden="true" style={{display:"block",marginTop:6,height:7,backgroundColor:"#DDE3D8",borderRadius:4,overflow:"hidden"}}>
+            <span style={{display:"block",height:"100%",backgroundColor:"#19A85A",borderRadius:4,width:goalPct+"%",transition:"width 0.5s ease"}}/>
+          </span>
+        </button>
+      </div>
+    )}
+
+    {/* ── Today, opened from the streak or the goal line: the streak and
+           the goal buttons. The count and its bar are on the goal line. It used to be a
            card of its own below the fold, which is where the streak got lost. ── */}
     {showToday&&streakLoaded&&(
       <div style={{padding:"12px 14px 0"}}>
         <div style={{backgroundColor:"#fff",borderRadius:16,padding:"13px 14px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}}>
-          <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:6}}>
-            <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{TX("Today","Hoy")}</p>
-            <p style={{margin:0,fontSize:11,color:goalDone?"#19A85A":"#8E8E93",fontWeight:700}}>{goalDone?<span><span style={{color:"#0E7A40",fontWeight:900}}>Zorionak!</span> {TX("Goal met ✓","Objetivo cumplido ✓")}</span>:todayCount+TX(" of "," de ")+dailyGoal+TX(" words"," palabras")}</p>
-          </div>
-          <div style={{height:5,backgroundColor:"#F2F2F7",borderRadius:3,overflow:"hidden",marginBottom:9}}>
-            <div style={{height:"100%",backgroundColor:"#19A85A",borderRadius:3,width:goalPct+"%",transition:"width 0.5s ease"}}/>
-          </div>
+          {goalDone&&<p style={{margin:"0 0 8px",fontSize:12,fontWeight:700,color:"#0E7A40"}}><span style={{fontWeight:900}}>Zorionak!</span> {TX("Goal met ✓","Objetivo cumplido ✓")}</p>}
           <div style={{display:"flex",alignItems:"center",gap:6}}>
             <span style={{fontSize:13}}>{streak>0?"🔥":"🌱"}</span>
-            <span style={{fontSize:12,fontWeight:700,color:streak>0?"#1A1A1A":"#8E8E93"}}>{streak>0?TX(streak+" day streak","Racha de "+streak+(streak===1?" día":" días")):TX("Start a streak today","Empieza una racha hoy")}</span>
+            <span style={{fontSize:12,fontWeight:700,color:streak>0?"#1A1A1A":"#6B6B70"}}>{streak>0?TX(streak+" day streak","Racha de "+streak+(streak===1?" día":" días")):TX("Start a streak today","Empieza una racha hoy")}</span>
             {streak>1&&streak===longest&&<span style={{fontSize:11,fontWeight:800,color:"#F59E0B"}}>{TX("BEST","RÉCORD")}</span>}
           </div>
           <div style={{marginTop:10,paddingTop:9,borderTop:"1px solid #F2F2F7",display:"flex",alignItems:"center",gap:8}}>
-            <span style={{fontSize:11,color:"#8E8E93",fontWeight:700,flexShrink:0}}>{TX("Daily goal","Objetivo diario")}</span>
+            <span style={{fontSize:11,color:"#6B6B70",fontWeight:700,flexShrink:0}}>{TX("Daily goal","Objetivo diario")}</span>
             <div style={{display:"flex",gap:4,flex:1}}>
               {[5,10,20].map(function(g){return(
-                <button key={g} className="hit44" aria-pressed={dailyGoal===g} onClick={function(){onSetDailyGoal(g);}} style={{flex:1,padding:"7px 0",borderRadius:12,border:"1px solid "+(dailyGoal===g?"#19A85A":"#E8E8E8"),backgroundColor:dailyGoal===g?"#EDFAF3":"#F2F2F7",color:dailyGoal===g?"#19A85A":"#8E8E93",fontSize:11,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>{g}</button>
+                <button key={g} className="hit44" aria-pressed={dailyGoal===g} onClick={function(){onSetDailyGoal(g);}} style={{flex:1,padding:"7px 0",borderRadius:12,border:"1px solid "+(dailyGoal===g?"#19A85A":"#E8E8E8"),backgroundColor:dailyGoal===g?"#EDFAF3":"#F2F2F7",color:dailyGoal===g?"#0E7A40":"#6B6B70",fontSize:11,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>{g}</button>
               );})}
             </div>
           </div>
@@ -2655,28 +2727,12 @@ function HomeScreen(props){
       </div>
     )}
 
-    {/* ── The greeting, with its meaning beside it. "Back after N days" goes
-           on a line under it; on the same line the Spanish wrapped and left
-           "días" alone. Without the card (never expected), the old plain line
-           stands in. ── */}
-    {greet?(
-      <div style={{padding:"12px 18px 0"}}>
-        <button onClick={function(){onBrowse(greet.id);}} style={{background:"none",border:"none",padding:"6px 0",margin:"-6px 0",cursor:"pointer",fontFamily:"inherit",textAlign:"left",display:"block",maxWidth:"100%",lineHeight:1.35}}>
-          {/* The one touch of red on the screen is the greeting itself. The
-              app icon's lauburu is #DA291C; that is 4.4:1 on this grey, just
-              under the 4.5 text needs, so this is the same red a shade deeper
-              (5.2:1). A red lauburu was tried here first, but with the icon
-              and the header that made too many lauburus. */}
-          <span style={{fontSize:16,fontWeight:900,color:"#C42418",letterSpacing:-0.3}}>{greet.basque}!</span>
-          <span style={{fontSize:12,fontWeight:600,color:"#8E8E93",marginLeft:7}}>{gl(greet).replace(/\s*\([^)]*\)\s*$/,"")}</span>
-          {daysSinceOpened>=2&&<span style={{display:"block",fontSize:12,fontWeight:600,color:"#8E8E93"}}>{TX("Back after "+daysSinceOpened+" days!","¡De vuelta después de "+daysSinceOpened+" días!")}</span>}
-        </button>
-      </div>
-    ):(daysSinceOpened>=2&&<p style={{margin:"12px 18px -4px",fontSize:12,color:"#8E8E93",fontWeight:600}}>{TX("Back after "+daysSinceOpened+" days!","¡De vuelta después de "+daysSinceOpened+" días!")}</p>)}
+    {/* ── After two days or more away. ── */}
+    {daysSinceOpened>=2&&<p style={{margin:"12px 18px -2px",fontSize:12,color:"#6B6B70",fontWeight:700}}>{TX("Back after "+daysSinceOpened+" days!","¡De vuelta después de "+daysSinceOpened+" días!")}</p>}
 
     {/* ── The path comes first. It is what the App Store listing leads with,
            and at this length it is the product; the quiz is the side door. ── */}
-    <div style={{padding:greet?"10px 14px 0":"14px 14px 0"}}>
+    <div style={{padding:"13px 14px 0"}}>
       <button onClick={onLearn} style={{width:"100%",border:"2px solid #19A85A",borderRadius:16,padding:"16px 18px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",backgroundColor:"#fff",boxShadow:"0 4px 16px rgba(14,122,64,0.12)",position:"relative",overflow:"hidden",display:"flex",alignItems:"center",gap:14}}>
         <div style={{fontSize:38,flexShrink:0,position:"relative"}}>🎓</div>
         <div style={{flex:1,position:"relative"}}>
@@ -2689,13 +2745,13 @@ function HomeScreen(props){
               <div style={{margin:"9px 0 0",height:5,backgroundColor:"#E8E8E8",borderRadius:3,overflow:"hidden"}}>
                 <div style={{height:"100%",backgroundColor:"#19A85A",borderRadius:3,width:Math.round(doneLessons.length/LESSONS.length*100)+"%",transition:"width 0.5s ease"}}/>
               </div>
-              <p style={{margin:"6px 0 0",fontSize:12,color:"#8E8E93",fontWeight:600}}>{TX(doneLessons.length+" of "+LESSONS.length+" lessons done",doneLessons.length+" de "+LESSONS.length+" lecciones hechas")}</p>
+              <p style={{margin:"6px 0 0",fontSize:12,color:"#6B6B70",fontWeight:600}}>{TX(doneLessons.length+" of "+LESSONS.length+" lessons done",doneLessons.length+" de "+LESSONS.length+" lecciones hechas")}</p>
             </div>
           ):(
-            <p style={{margin:"2px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600}}>{heroSub}</p>
+            <p style={{margin:"2px 0 0",fontSize:13,color:"#6B6B70",fontWeight:600}}>{heroSub}</p>
           )}
         </div>
-        <span style={{fontSize:20,color:"#19A85A",position:"relative",flexShrink:0}}>→</span>
+        <span style={{fontSize:20,color:"#0E7A40",position:"relative",flexShrink:0}}>→</span>
       </button>
     </div>
 
@@ -2719,9 +2775,9 @@ function HomeScreen(props){
       {props.trialEnded&&!isPro&&!trialCardHidden&&(
         <div style={{backgroundColor:"#fff",border:"1.5px solid #F59E0B",borderRadius:16,padding:"13px 14px"}}>
           <p style={{margin:"0 0 4px",fontSize:13,fontWeight:800,color:"#D97706"}}>{TX("Your free trial has ended","Tu prueba gratuita ha terminado")}</p>
-          <p style={{margin:"0 0 8px",fontSize:12,color:"#8E8E93"}}>{TX("Get Pro to keep every level, or keep learning with the free A1 words.","Hazte Pro para conservar todos los niveles o sigue aprendiendo con las palabras gratuitas de A1.")}</p>
+          <p style={{margin:"0 0 8px",fontSize:12,color:"#6B6B70"}}>{TX("Get Pro to keep every level, or keep learning with the free A1 words.","Hazte Pro para conservar todos los niveles o sigue aprendiendo con las palabras gratuitas de A1.")}</p>
           <button onClick={onUpgrade} style={{width:"100%",backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"10px",fontSize:13,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit",boxShadow:"0 1px 3px rgba(0,0,0,0.12)"}}>{TX("Get Pro","Hazte Pro")}</button>
-          <button onClick={function(){setTrialCardHidden(true);try{STORE.set("trial_card_hidden","1").catch(function(){});}catch(e){}}} style={{width:"100%",marginTop:2,background:"none",border:"none",padding:"12px 6px",fontSize:12,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>{TX("Not now","Ahora no")}</button>
+          <button onClick={function(){setTrialCardHidden(true);try{STORE.set("trial_card_hidden","1").catch(function(){});}catch(e){}}} style={{width:"100%",marginTop:2,background:"none",border:"none",padding:"12px 6px",fontSize:12,fontWeight:700,color:"#6B6B70",cursor:"pointer",fontFamily:"inherit"}}>{TX("Not now","Ahora no")}</button>
         </div>
       )}
 
@@ -2732,13 +2788,13 @@ function HomeScreen(props){
           {k:"practice",icon:"🎯",t:TX("Practice","Practicar"),s:lvl+" · "+topicLabel,go:function(){setShowPractice(true);}},
           {k:"browse",icon:"📖",t:TX("Browse","Explorar"),s:isPro?numFmt(browseCount)+TX(" words"," palabras"):numFmt(browseCount)+TX(" of "," de ")+numFmt(VOCABULARY.length),go:onBrowse},
           {k:"read",icon:"📚",t:TX("Read","Leer"),s:storyCount+TX(" stories"," historias"),go:onStories},
-          {k:"games",icon:"🎮",t:TX("Games","Juegos"),s:TX("7 games","7 juegos"),go:onGames}
+          {k:"games",icon:"🎮",t:TX("Games","Juegos"),s:TX("7 games, 2 tools","7 juegos, 2 herramientas"),go:onGames}
         ].map(function(q){return(
           <button key={q.k} onClick={q.go} style={{backgroundColor:"#fff",border:"none",borderRadius:16,padding:"12px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",display:"flex",alignItems:"center",gap:10,minWidth:0}}>
             <span aria-hidden="true" style={{fontSize:22,flexShrink:0}}>{q.icon}</span>
             <span style={{minWidth:0}}>
               <span style={{display:"block",fontSize:14,fontWeight:800,color:"#1A1A1A"}}>{q.t}</span>
-              <span style={{display:"block",fontSize:11,color:"#8E8E93",fontWeight:500,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{q.s}</span>
+              <span style={{display:"block",fontSize:11,color:"#6B6B70",fontWeight:500,lineHeight:1.3}}>{q.s}</span>
             </span>
           </button>
         );})}
@@ -2747,15 +2803,15 @@ function HomeScreen(props){
       {/* ── Word of the day, full width now that the Today card is the panel
              under the streak pill. ── */}
       {wotd&&(
-        <button onClick={function(){onBrowse(wotd.id);}} style={{backgroundColor:"#fff",border:"none",borderRadius:16,padding:"13px 14px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",cursor:"pointer",fontFamily:"inherit",textAlign:"left",width:"100%",position:"relative",overflow:"hidden"}}>
+        <button onClick={function(){if(wotdShown===today4){onBrowse(wotd.id);return;}haptic("light");setWotdShown(today4);STORE.set("wotd_shown",today4).catch(function(){});}} style={{backgroundColor:"#fff",border:"none",borderRadius:16,padding:"13px 14px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",cursor:"pointer",fontFamily:"inherit",textAlign:"left",width:"100%",position:"relative",overflow:"hidden"}}>
           {/* A pale eguzkilore low in the right corner, cut off by the edge. */}
           <div aria-hidden="true" style={{position:"absolute",right:-30,bottom:-46,lineHeight:0}}><Eguzkilore size={120}/></div>
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:6,position:"relative"}}>
             <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{TX("Today's word","Palabra del día")}</p>
-            <p style={{margin:0,fontSize:12,color:"#19A85A",fontWeight:800,whiteSpace:"nowrap"}}>{TX("See the word card →","Ver la ficha →")}</p>
+            <p style={{margin:0,fontSize:12,color:"#0E7A40",fontWeight:800,whiteSpace:"nowrap"}}>{wotdShown===today4?TX("See the word card →","Ver la ficha →"):""}</p>
           </div>
-          <p style={{margin:0,fontSize:18,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.3,lineHeight:1.2,position:"relative"}}>{wotd.basque}<span style={{fontSize:13,fontWeight:600,color:"#555",letterSpacing:0,marginLeft:8}}>{gl(wotd)}</span></p>
-          {wotd.pronunciation&&<p style={{margin:"3px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600,position:"relative"}}>{wotd.pronunciation}</p>}
+          <p style={{margin:0,fontSize:18,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.3,lineHeight:1.2,position:"relative"}}>{wotd.basque}<span style={{fontSize:13,fontWeight:600,color:"#555",letterSpacing:0,marginLeft:8}}>{wotdShown===today4?gl(wotd):<span style={{display:"inline-block",backgroundColor:"#E3F3E9",color:"#0E7A40",fontWeight:800,borderRadius:12,padding:"1px 12px",whiteSpace:"nowrap"}}>{TX("What does it mean?","¿Qué significa?")}</span>}</span></p>
+          {wotd.pronunciation&&<p style={{margin:"3px 0 0",fontSize:11,color:"#6B6B70",fontWeight:600,position:"relative"}}>{wotd.pronunciation}</p>}
         </button>
       )}
 
@@ -2778,22 +2834,22 @@ function HomeScreen(props){
           <div style={{backgroundColor:"#fff",borderRadius:16,padding:"14px 16px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}}>
             <div style={{display:"flex",alignItems:"baseline",justifyContent:"space-between"}}>
               <p style={{margin:0,fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{TX("Last 7 days","Últimos 7 días")}</p>
-              <p style={{margin:0,fontSize:12,fontWeight:800,color:total>0?"#19A85A":"#8E8E93"}}>{numFmt(total)+TX(total===1?" word":" words",total===1?" palabra":" palabras")}</p>
+              <p style={{margin:0,fontSize:12,fontWeight:800,color:total>0?"#0E7A40":"#6B6B70"}}>{numFmt(total)+TX(total===1?" word":" words",total===1?" palabra":" palabras")}</p>
             </div>
             <div role="img" aria-label={spoken} style={{display:"flex",justifyContent:"space-between",margin:"12px 0 10px"}}>
               {counts.map(function(c,k){var isToday=k===6;var state=c>=goals[k]?"met":c>0?"some":"none";return (
                 <div key={k} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:5,minWidth:34}}>
                   <div style={{width:32,height:32,borderRadius:16,boxSizing:"border-box",display:"flex",alignItems:"center",justifyContent:"center",fontSize:11,fontWeight:900,backgroundColor:state==="met"?"#19A85A":state==="some"?"#E8F7EE":"transparent",color:state==="met"?"#fff":"#0E7A40",border:isToday?"2px solid #19A85A":state==="none"?"1.5px solid #E6E2DB":"none"}}>{state==="met"?"✓":state==="some"?c:""}</div>
-                  <span style={{fontSize:10,fontWeight:800,color:isToday?"#0E7A40":"#8E8E93"}}>{labels[k]}</span>
+                  <span style={{fontSize:10,fontWeight:800,color:isToday?"#0E7A40":"#6B6B70"}}>{labels[k]}</span>
                 </div>);})}
             </div>
             {total>0?(
-              <div style={{display:"flex",justifyContent:"space-between",gap:8,fontSize:11,fontWeight:600,color:"#8E8E93"}}>
+              <div style={{display:"flex",justifyContent:"space-between",gap:8,fontSize:11,fontWeight:600,color:"#6B6B70"}}>
                 <span>{TX("Practiced "+practiced+" of 7 days","Practicaste "+practiced+" de 7 días")}</span>
-                {met>0&&<span style={{color:"#19A85A",fontWeight:800}}>{TX(met===1?"Goal met once":"Goal met "+met+" times",met===1?"Objetivo cumplido 1 vez":"Objetivo cumplido "+met+" veces")}</span>}
+                {met>0&&<span style={{color:"#0E7A40",fontWeight:800}}>{TX(met===1?"Goal met once":"Goal met "+met+" times",met===1?"Objetivo cumplido 1 vez":"Objetivo cumplido "+met+" veces")}</span>}
               </div>
             ):(
-              <p style={{margin:0,fontSize:11,fontWeight:600,color:"#8E8E93"}}>{TX("The days you practice are marked here.","Cada día que practiques se marca aquí.")}</p>
+              <p style={{margin:0,fontSize:11,fontWeight:600,color:"#6B6B70"}}>{TX("The days you practice are marked here.","Cada día que practiques se marca aquí.")}</p>
             )}
           </div>
         );
@@ -2807,12 +2863,12 @@ function HomeScreen(props){
       {!isPro&&!(props.trialEnded&&!trialCardHidden)&&(
         <div style={{backgroundColor:"#fff",borderRadius:16,padding:"14px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}}>
           <p style={{margin:"0 0 4px",fontSize:13,fontWeight:800,color:"#1A1A1A"}}>Ikasi Pro</p>
-          <p style={{margin:"0 0 10px",fontSize:12,color:"#8E8E93",lineHeight:1.45}}>{TX(proWords+" more words at A2, B1, and B2, "+proLessons+" more lessons, and "+proStories+" more stories.",proWords+" palabras más en A2, B1 y B2, "+proLessons+" lecciones más y "+proStories+" historias más.")}</p>
+          <p style={{margin:"0 0 10px",fontSize:12,color:"#6B6B70",lineHeight:1.45}}>{TX(proWords+" more words at A2, B1, and B2, "+proLessons+" more lessons, and "+proStories+" more stories.",proWords+" palabras más en A2, B1 y B2, "+proLessons+" lecciones más y "+proStories+" historias más.")}</p>
           <button onClick={onUpgrade} style={{display:"block",width:"100%",backgroundColor:"#FFF8F0",border:"1.5px solid #FED7AA",borderRadius:12,padding:"10px",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
             <p style={{margin:0,fontSize:12,fontWeight:800,color:"#D97706"}}>✦ {tryPro(props,TX("Unlock everything","Desbloquéalo todo"))}</p>
           </button>
           {trialAvailable&&(
-            <p style={{margin:"5px 0 0",fontSize:11,color:"#8E8E93",fontWeight:600,textAlign:"center"}}>{props.proPrice?TX("Then "+props.proPrice+" a year. Cancel anytime.","Después, "+props.proPrice+" al año. Cancela cuando quieras."):TX("Cancel anytime.","Cancela cuando quieras.")}</p>
+            <p style={{margin:"5px 0 0",fontSize:11,color:"#6B6B70",fontWeight:600,textAlign:"center"}}>{props.proPrice?TX("Then "+props.proPrice+" a year. Cancel anytime.","Después, "+props.proPrice+" al año. Cancela cuando quieras."):TX("Cancel anytime.","Cancela cuando quieras.")}</p>
           )}
         </div>
       )}
@@ -2830,7 +2886,7 @@ function HomeScreen(props){
             <p style={{margin:0,flex:1,fontSize:18,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.3}}>{TX("Practice words","Practicar palabras")}</p>
             <button className="hit44" aria-label={TX("Close","Cerrar")} onClick={function(){setShowPractice(false);}} style={{background:"#E5E5EA",border:"none",color:"#555",width:30,height:30,borderRadius:"50%",cursor:"pointer",fontSize:14,fontFamily:"inherit"}}>✕</button>
           </div>
-          <p style={{margin:"0 16px 12px",fontSize:12,color:"#8E8E93",fontWeight:600}}>{TX("A quick quiz on the level and topic you pick.","Un test rápido del nivel y el tema que elijas.")}</p>
+          <p style={{margin:"0 16px 12px",fontSize:12,color:"#6B6B70",fontWeight:600}}>{TX("A quick quiz on the level and topic you pick.","Un test rápido del nivel y el tema que elijas.")}</p>
           <div style={{backgroundColor:"#fff",margin:"0 14px",borderRadius:16,overflow:"hidden",boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}}>
             {/* Level selector */}
             <div style={{display:"flex",borderBottom:"1px solid #F2F2F7"}}>
@@ -2839,7 +2895,7 @@ function HomeScreen(props){
                 return(
                   <button key={key} aria-label={locked?key+", Pro":key} onClick={function(){if(locked){setModal(key);return;}setLvl(key);}}
                     style={{flex:1,padding:"12px 4px",border:"none",borderBottom:active?"3px solid "+L2.color:"3px solid transparent",backgroundColor:active?L2.bg+"80":"#fff",cursor:"pointer",fontFamily:"inherit",textAlign:"center",transition:"all 0.15s"}}>
-                    <p style={{margin:0,fontSize:14,fontWeight:900,color:active?L2.color:locked?"#C7C7CC":"#8E8E93",lineHeight:1}}>{key}</p>
+                    <p style={{margin:0,fontSize:14,fontWeight:900,color:active?L2.color:locked?"#C7C7CC":"#6B6B70",lineHeight:1}}>{key}</p>
                     {/* Amber "Pro" says why the tab is grey; the 8px lock emoji was hard to see. */}
                     {locked&&<p style={{margin:"3px 0 0",fontSize:11,color:"#D97706",fontWeight:800,lineHeight:1}}>Pro</p>}
                   </button>
@@ -2876,26 +2932,26 @@ function HomeScreen(props){
               {poolSize>0&&(
                 <div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:12,margin:"7px 0 0"}}>
                   <button onClick={function(){setShowOpts(function(v){return !v;});}} style={{background:"none",border:"none",padding:"12px 6px",margin:"-10px -6px",cursor:"pointer",fontFamily:"inherit"}}>
-                    <span style={{fontSize:11,color:"#8E8E93",fontWeight:600}}>{lvl} · {topicLabel}</span>
-                    <span style={{fontSize:11,color:"#19A85A",fontWeight:800,marginLeft:6}}>{showOpts?TX("close","cerrar"):TX("options","opciones")}</span>
+                    <span style={{fontSize:11,color:"#6B6B70",fontWeight:600}}>{lvl} · {topicLabel}</span>
+                    <span style={{fontSize:11,color:"#0E7A40",fontWeight:800,marginLeft:6}}>{showOpts?TX("close","cerrar"):TX("options","opciones")}</span>
                   </button>
                   {/* The level cards that opened this sheet were taken off the
                       home screen in 1.10, since the tabs above already pick the
                       level. Locked tabs still open it; this opens it for the
                       current one. */}
-                  <button onClick={function(){setModal(lvl);}} style={{background:"none",border:"none",padding:"12px 6px",margin:"-10px -6px",cursor:"pointer",fontFamily:"inherit",fontSize:11,color:"#19A85A",fontWeight:800}}>{TX("About ","Sobre ")}{lvl}</button>
+                  <button onClick={function(){setModal(lvl);}} style={{background:"none",border:"none",padding:"12px 6px",margin:"-10px -6px",cursor:"pointer",fontFamily:"inherit",fontSize:11,color:"#0E7A40",fontWeight:800}}>{TX("About ","Sobre ")}{lvl}</button>
                 </div>
               )}
               {showOpts&&<div style={{display:"flex",alignItems:"center",gap:6,marginTop:10}}>
                 <div style={{display:"flex",gap:4,flex:1}}>
                   {[10,20,30].map(function(n){var tooMany=n>poolSize;var validOpts=[10,20,30].filter(function(x){return x<=poolSize;});var effSel=sessionLen<=poolSize?sessionLen:(validOpts.length?validOpts[validOpts.length-1]:10);var active=effSel===n;var nn=n;return(
-                    <button key={n} disabled={tooMany} onClick={function(){if(!tooMany)setSessionLen(nn);}} style={{flex:1,padding:"7px 4px",borderRadius:12,border:"1.5px solid "+(active?L.dark:"#E8E8E8"),backgroundColor:active?L.color:"#F2F2F7",color:active?"#fff":"#8E8E93",fontSize:12,fontWeight:active?800:500,cursor:tooMany?"not-allowed":"pointer",fontFamily:"inherit",transition:"all 0.12s",opacity:tooMany?0.35:1}}>
+                    <button key={n} disabled={tooMany} onClick={function(){if(!tooMany)setSessionLen(nn);}} style={{flex:1,padding:"7px 4px",borderRadius:12,border:"1.5px solid "+(active?L.dark:"#E8E8E8"),backgroundColor:active?L.color:"#F2F2F7",color:active?"#fff":"#6B6B70",fontSize:12,fontWeight:active?800:500,cursor:tooMany?"not-allowed":"pointer",fontFamily:"inherit",transition:"all 0.12s",opacity:tooMany?0.35:1}}>
                       {n}<span style={{fontSize:11,opacity:0.6}}>{TX(" q"," preg.")}</span>
                     </button>
                   );})}
                 </div>
                 {lvl!=="A1"&&(
-                  <button onClick={function(){setCumul(function(c){return !c;});}} style={{padding:"7px 10px",borderRadius:12,border:"1.5px solid "+(cumul?L.dark:"#E8E8E8"),backgroundColor:cumul?L.bg:"#F2F2F7",color:cumul?L.color:"#8E8E93",fontSize:11,fontWeight:700,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"}}>
+                  <button onClick={function(){setCumul(function(c){return !c;});}} style={{padding:"7px 10px",borderRadius:12,border:"1.5px solid "+(cumul?L.dark:"#E8E8E8"),backgroundColor:cumul?L.bg:"#F2F2F7",color:cumul?L.color:"#6B6B70",fontSize:11,fontWeight:700,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"}}>
                     {cumul?"✓":"+"}{TX(" all levels"," todos los niveles")}
                   </button>
                 )}
