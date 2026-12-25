@@ -1867,27 +1867,35 @@ var HOME_SKY={
   late:{sky:"linear-gradient(180deg,#2B5A85 0%,#436F97 36%,#E8B48F 66%,#FBD9A6 100%)",far:"#7FA88C",mid:"#3D9560",near:"#0E7A40",win:"#FBD66B"},
   night:{sky:"linear-gradient(180deg,#121D40 0%,#1F2F5C 46%,#3C5A8C 100%)",far:"#24485A",mid:"#1C5B45",near:"#0F4631",win:"#FBD66B"}
 };
-// Four surprise scenes, never announced. Each shows by itself on its day and
-// is gone the next. New Year is December 31 and January 1, Christmas is
-// December 24 and 25, and San Joan is the night of June 23, when the bonfires
-// are lit, until five the next morning. The fourth is the day a streak
-// reaches 100, which HomeScreen passes in. The dates are the phone's own.
+// Eight surprise scenes, never announced. Each shows by itself on its day and
+// is gone the next. New Year is December 31 and January 1, and Christmas is
+// December 24 and 25. San Joan is the night of June 23, when the bonfires are
+// lit, until five the next morning. January 20 is the Danborrada in Donostia,
+// where the barrel players dress as cooks. December 3 is the International
+// Day of the Basque Language. On any other night the sheep is asleep from
+// midnight to five. The last two are the days a streak reaches 100 and 365,
+// which HomeScreen passes in as streakEgg. The dates are the phone's own.
 function homeEgg(){
   var d=new Date(),m=d.getMonth()+1,n=d.getDate(),h=d.getHours();
   if((m===12&&n===31)||(m===1&&n===1))return "newyear";
   if(m===12&&(n===24||n===25))return "christmas";
   if(m===6&&((n===23&&h>=20)||(n===24&&h<5)))return "sanjoan";
+  if(m===1&&n===20)return "danborrada";
+  if(m===12&&n===3)return "euskara";
+  if(h<5)return "asleep";
   return null;
 }
 // What the sheep says in place of the hour's greeting, and the card a tap
 // opens. The Academy's dictionary has urte berri on and Eguberri on as
 // greetings. Neither has a card, so the tap opens the year and Christmas. San
-// Joan keeps gau on.
+// Joan and the Danborrada keep the hour's greeting. Asleep, it says nothing.
 var EGG_SAYS={
   newyear:{id:"urtea",basque:"Urte berri on",gloss:TX("Happy New Year","Feliz Año Nuevo")},
   christmas:{id:"gabonak",basque:"Eguberri on",gloss:TX("Merry Christmas","Feliz Navidad")},
-  streak100:{id:"zorionak",basque:"Zorionak",gloss:TX("Congratulations","Enhorabuena")}
+  streak100:{id:"zorionak",basque:"Zorionak",gloss:TX("Congratulations","Enhorabuena")},
+  euskara:{id:"euskara",basque:"Kaixo",gloss:TX("Hello","Hola")}
 };
+EGG_SAYS.streak365=EGG_SAYS.streak100;
 // Snow and confetti sit in fixed places, so nothing jumps when Home redraws.
 // Each is left %, top %, and a size step.
 var FLAKES=(function(){var a=[],v=7;function nx(){v=(v*1103515245+12345)%2147483648;return v/2147483648;}for(var i=0;i<56;i++)a.push([nx()*100,nx()*100,nx()]);return a;})();
@@ -1934,10 +1942,14 @@ function Olentzero(props){
 }
 function HomeTop(props){
   var k=homeSky(),c=HOME_SKY[k];
-  var egg=props.streak100?"streak100":homeEgg(),snow=egg==="christmas";
+  var egg=props.streakEgg||homeEgg(),snow=egg==="christmas";
+  // The first launch is a welcome, so the sheep is up whatever the hour.
+  if(egg==="asleep"&&props.awake)egg=null;
+  var asleep=egg==="asleep",sparks=k==="night"&&(egg==="newyear"||egg==="streak365");
+  if(asleep)c=Object.assign({},c,{win:"#24485A"});
   if(egg==="sanjoan")c=Object.assign({},c,{sky:"linear-gradient(180deg,#1A1F47 0%,#3A2F63 50%,#B25A5A 100%)"});
   if(snow)c=Object.assign({},c,{far:"#7E97B4",mid:"#C4D5E6",near:"#F1F6FB"});
-  var paper=egg==="streak100"||(egg==="newyear"&&k!=="night");
+  var paper=egg==="streak100"||egg==="streak365"||(egg==="newyear"&&k!=="night");
   return(
     <div data-hdr="1" style={{background:c.sky,paddingTop:"calc(56px + var(--winc))",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:0,flexShrink:0,position:"relative",overflow:"hidden"}}>
       {(snow||paper)&&<div aria-hidden="true" style={{position:"absolute",inset:0,pointerEvents:"none"}}><Flakes paper={paper} clear={true}/></div>}
@@ -1945,13 +1957,19 @@ function HomeTop(props){
       <div style={{position:"relative",height:"clamp(112px, 17vh, 146px)"}}>
         <div aria-hidden="true" style={{position:"absolute",inset:0,lineHeight:0,pointerEvents:"none"}}>
           {k==="night"&&[[2,20],[13,4],[36,-4],[52,2],[60,30],[68,8],[78,22],[97,40]].map(function(a,i){return <span key={i} style={{position:"absolute",left:a[0]+"%",top:a[1],width:3,height:3,borderRadius:2,backgroundColor:"#FFF1C2"}}/>;})}
-          {k==="night"&&egg!=="newyear"&&<svg viewBox="0 0 36 36" width="34" height="34" style={{position:"absolute",right:0,top:2}}><path d="M22 3 A15 15 0 1 0 33 24 A13 13 0 0 1 22 3 Z" fill="#FBE7A6"/></svg>}
+          {k==="night"&&!sparks&&<svg viewBox="0 0 36 36" width="34" height="34" style={{position:"absolute",right:0,top:2}}><path d="M22 3 A15 15 0 1 0 33 24 A13 13 0 0 1 22 3 Z" fill="#FBE7A6"/></svg>}
           {k==="day"&&<span style={{position:"absolute",right:2,top:4,width:36,height:36,borderRadius:18,backgroundColor:"#F9C93C"}}/>}
           {k==="late"&&<span style={{position:"absolute",right:0,top:22,width:40,height:40,borderRadius:20,backgroundColor:"#FFE3A1"}}/>}
           {k==="day"&&<svg viewBox="0 0 54 27" width="46" height="23" style={{position:"absolute",left:-4,top:0}}><path d="M13 26 C-2 26 -2 9 13 9 C17 -3 38 -2 41 9 C56 8 57 26 42 26 Z" fill="#fff"/></svg>}
-          {egg==="newyear"&&k==="night"&&<Firework color="#7DD3FC" size={58} at={{left:-12,top:-6}}/>}
-          {egg==="newyear"&&k==="night"&&<Firework color="#F9C93C" size={72} at={{right:58,top:-9}}/>}
-          {egg==="newyear"&&k==="night"&&<Firework color="#F472B6" size={56} at={{right:4,top:4}}/>}
+          {egg==="euskara"&&<svg width="100%" height="40" style={{position:"absolute",left:"calc(-1 * var(--bleed-ofs) - 16px)",width:"calc(100% + 2 * var(--bleed-ofs) + 32px)",top:-6}}>
+            <defs><pattern id="eggFlags" width="150" height="40" patternUnits="userSpaceOnUse">
+              <path d="M0 2 Q75 34 150 2" fill="none" stroke="#fff" strokeWidth="2"/>
+              <path d="M8 6 L24 11 L13 23 Z M126 11 L142 6 L137 23 Z" fill="#DA291C"/><path d="M37 14 L54 17 L44 30 Z M96 17 L113 14 L106 30 Z" fill="#fff"/><path d="M66 18 H84 L75 33 Z" fill="#22C070"/>
+            </pattern></defs><rect width="100%" height="40" fill="url(#eggFlags)"/>
+          </svg>}
+          {sparks&&<Firework color="#7DD3FC" size={58} at={{left:-12,top:-6}}/>}
+          {sparks&&<Firework color="#F9C93C" size={72} at={{right:58,top:-9}}/>}
+          {sparks&&<Firework color="#F472B6" size={56} at={{right:4,top:4}}/>}
           <svg viewBox="0 0 400 130" preserveAspectRatio="none" style={{position:"absolute",left:"calc(-1 * var(--bleed-ofs) - 16px)",width:"calc(100% + 2 * var(--bleed-ofs) + 32px)",bottom:0,height:"100%"}}>
             <path d="M0 74 L60 28 L112 62 L184 14 L250 64 L318 30 L400 74 V130 H0 Z" fill={c.far}/>
             <path d="M0 88 C90 58 180 82 260 71 C320 63 370 67 400 77 V130 H0 Z" fill={c.mid}/>
@@ -1966,6 +1984,12 @@ function HomeTop(props){
           </svg>
           {snow&&<div style={{position:"absolute",left:"calc(-1 * var(--bleed-ofs) - 16px)",width:"calc(100% + 2 * var(--bleed-ofs) + 32px)",top:"30%",bottom:0}}><Flakes/></div>}
           {snow&&<Olentzero style={{position:"absolute",right:80,bottom:3,height:"calc(100% - 54px)",width:"auto"}}/>}
+          {egg==="danborrada"&&<svg viewBox="-44 -62 104 100" style={{position:"absolute",right:92,bottom:6,height:"calc(100% - 64px)",width:"auto"}}>
+            <path d="M-26 -22 C-36 -4 -36 14 -26 32 H26 C36 14 36 -4 26 -22 Z" fill="#B9773A"/><path d="M-11 -22 C-15 -4 -15 14 -11 32 M11 -22 C15 -4 15 14 11 32" stroke="#8A5426" strokeWidth="2.5" fill="none"/>
+            <path d="M-32 -8 H32 M-32 18 H32" stroke="#4B5358" strokeWidth="6"/><ellipse cx="0" cy="-22" rx="26" ry="8" fill="#E2B27C" stroke="#8A5426" strokeWidth="3"/>
+            <path d="M-34 -50 L-7 -23 M34 -50 L9 -23" stroke="#6B3F1D" strokeWidth="5" strokeLinecap="round"/>
+            <g fill="#fff" stroke="#fff"><ellipse cx="43" cy="-36" rx="5" ry="4"/><path d="M47 -36 V-56 L56 -52" strokeWidth="3" fill="none"/></g>
+          </svg>}
           {egg==="sanjoan"&&<div style={{position:"absolute",right:44,bottom:"-34%",width:172,height:172,borderRadius:86,background:"radial-gradient(circle,rgba(249,160,60,0.5) 0%,rgba(249,160,60,0) 70%)"}}/>}
           {egg==="sanjoan"&&<svg viewBox="-37 -58 74 110" preserveAspectRatio="xMidYMax meet" style={{position:"absolute",right:98,bottom:6,height:"60%",width:64}}>
             <path d="M-30 46 L30 34 M-30 34 L30 46" stroke="#5B3A22" strokeWidth="9" strokeLinecap="round"/>
@@ -1981,14 +2005,19 @@ function HomeTop(props){
               <g transform="translate(-44 -10)">
                 <ellipse cx="-22" cy="-4" rx="13" ry="7" fill="#3B4247" transform="rotate(-24 -22 -4)"/><ellipse cx="28" cy="-4" rx="13" ry="7" fill="#3B4247" transform="rotate(24 28 -4)"/>
                 <path d="M-19 -16 C-22 14 -8 32 4 32 C16 32 28 14 25 -16 C14 -26 -8 -26 -19 -16 Z" fill="#3B4247"/>
-                <g fill="#fff"><circle cx="-7" cy="-3" r="6"/><circle cx="13" cy="-3" r="6"/></g><g fill="#14181A"><circle cx="-5" cy="-3" r="3"/><circle cx="15" cy="-3" r="3"/></g>
+                {asleep?<path d="M-13 -4 Q-7 3 -1 -4 M7 -4 Q13 3 19 -4" fill="none" stroke="#fff" strokeWidth="3.5"/>
+                  :<g><g fill="#fff"><circle cx="-7" cy="-3" r="6"/><circle cx="13" cy="-3" r="6"/></g><g fill="#14181A"><circle cx="-5" cy="-3" r="3"/><circle cx="15" cy="-3" r="3"/></g></g>}
                 <path d="M-4 17 Q4 24 12 17" fill="none" stroke="#fff" strokeWidth="3.5"/>
-                {props.beret?<g><path d="M-24 -20 C-34 -42 -10 -52 6 -50 C32 -48 42 -34 30 -18 C14 -27 -8 -28 -24 -20 Z" fill="#1E1E22"/><path d="M6 -50 L8 -57" stroke="#1E1E22" strokeWidth="5"/></g>
+                {props.beret&&egg!=="streak365"?<g><path d="M-24 -20 C-34 -42 -10 -52 6 -50 C32 -48 42 -34 30 -18 C14 -27 -8 -28 -24 -20 Z" fill="#1E1E22"/><path d="M6 -50 L8 -57" stroke="#1E1E22" strokeWidth="5"/></g>
                   :<g fill="#fff"><circle cx="-10" cy="-24" r="12"/><circle cx="4" cy="-29" r="13"/><circle cx="18" cy="-24" r="11"/></g>}
                 {/* The txapela is the day's prize, so it takes the place of the
                     New Year hat once the goal is met. */}
+                {!props.beret&&egg==="danborrada"&&<g><path d="M-18 -28 C-36 -40 -22 -60 -8 -54 C-4 -68 18 -68 20 -54 C34 -58 44 -40 26 -28 Z" fill="#fff" stroke="#AEB8BE" strokeWidth="2.5"/><path d="M-18 -33 H27 V-19 Q4 -27 -18 -19 Z" fill="#E4E9EC" stroke="#AEB8BE" strokeWidth="2.5"/></g>}
+                {/* A whole year outranks the day's txapela. */}
+                {egg==="streak365"&&<path d="M-20 -22 L-25 -50 L-8 -38 L4 -60 L16 -38 L33 -50 L28 -22 Q4 -31 -20 -22 Z" fill="#F9C93C" stroke="#B97F0E" strokeWidth="2.5"/>}
                 {!props.beret&&egg==="newyear"&&<g><path d="M-14 -30 L6 -66 L24 -30 Q5 -22 -14 -30 Z" fill="#F9C93C"/><path d="M-8 -42 L18 -38 M-1 -54 L12 -51" stroke="#DA291C" strokeWidth="5"/><circle cx="6" cy="-66" r="6" fill="#fff"/></g>}
               </g>
+              {asleep&&<g fill="#fff" stroke="none" fontWeight="900" fontFamily="inherit"><text x="-2" y="-40" fontSize="17">z</text><text x="13" y="-52" fontSize="22">z</text><text x="31" y="-64" fontSize="28">Z</text></g>}
             </g>
           </svg>
           {props.bubble&&<div style={{position:"absolute",left:86,top:0}}>{props.bubble}</div>}
@@ -2117,7 +2146,7 @@ function App(){
   var _s5h=useState(false);var showHeard=_s5h[0];var setShowHeard=_s5h[1];
   var _s6=useState(0);var streak=_s6[0];var setStreak=_s6[1];
   // True once a session today has counted toward the streak. Home shows the
-  // 100-day scene on that day only.
+  // 100-day and 365-day scenes on that day only.
   var _s6b=useState(false);var streakToday=_s6b[0];var setStreakToday=_s6b[1];
   var _s7=useState(0);var longest=_s7[0];var setLongest=_s7[1];
   var _s8=useState(0);var totalSess=_s8[0];var setTotalSess=_s8[1];
@@ -2706,10 +2735,11 @@ function HomeScreen(props){
   var greet=null;for(var gi=0;gi<VOCABULARY.length;gi++){if(VOCABULARY[gi].id===greetId){greet=VOCABULARY[gi];break;}}
   // On a surprise day the sheep says that day's greeting. The very first
   // launch still gets ongi etorri.
-  var streak100=streakLoaded&&streak===100&&!!props.streakToday;
-  var eggSays=lastOpened===null?null:EGG_SAYS[streak100?"streak100":homeEgg()];
-  var sayId=eggSays?eggSays.id:(greet?greet.id:null);
-  // Zorionak is an A2 card. A free learner on day 100 goes to their progress,
+  var streakEgg=streakLoaded&&props.streakToday&&(streak===100||streak===365)?"streak"+streak:null;
+  var egg=streakEgg||homeEgg();
+  var eggSays=lastOpened===null?null:EGG_SAYS[egg];
+  var sayId=eggSays?eggSays.id:(greet&&!(egg==="asleep"&&lastOpened!==null)?greet.id:null);
+  // Zorionak is an A2 card. A free learner on day 100 or 365 goes to their progress,
   // where the streak can be shared, and not to a locked card.
   var sayLocked=!!eggSays&&!isPro&&!VOCABULARY.some(function(w){return w.id===sayId&&isFreeWord(w);});
   var sayBasque=eggSays?eggSays.basque:(greet?greet.basque:"");
@@ -2722,7 +2752,7 @@ function HomeScreen(props){
   return(<div style={{maxWidth:"var(--shell)",margin:"0 auto",display:"flex",flexDirection:"column",minHeight:"100vh",backgroundColor:PAGE_BG}}>
 
     {/* ── Header ── */}
-    <HomeTop beret={streakLoaded&&goalDone} streak100={streak100} bubble={sayId?(
+    <HomeTop beret={streakLoaded&&goalDone} streakEgg={streakEgg} awake={lastOpened===null} bubble={sayId?(
       /* The sheep says the greeting. A tap opens its card, as before. The red
          is the app icon's, a shade deeper. */
       <button onClick={function(){if(sayLocked)onProgress();else onBrowse(sayId);}} style={{position:"relative",background:"#fff",border:"none",borderRadius:17,padding:"7px 14px 8px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",display:"block",lineHeight:1.2,boxShadow:"0 2px 8px rgba(0,0,0,0.14)"}}>
