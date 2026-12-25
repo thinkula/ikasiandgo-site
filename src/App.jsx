@@ -6181,12 +6181,266 @@ function weatherPick(keys,k){
   var w=WEATHER.find(function(x){return x.k===k;});
   return keys.filter(function(x){return w.clash.indexOf(x)<0;}).slice(-1).concat([k]);
 }
+// Practice deals ten questions from the sentences above: five to read (Read the
+// sky), then five to put together (Your turn). Anything still waiting on a Basque
+// speaker stays out. WX_HELD lists what no source prints at that time, and pairs
+// that say the same verb twice are skipped. check-weather.js holds both to that.
+var WX_TIMES=["now","past","fut"];
+var WX_HELD={sun:["fut"],"snow little":["now","fut"],"snow lot":["fut"],"wind lot":["fut"],"cold little":["past","fut"],"hot little":["past","fut"],"cloud lot":["now","past"],"fog lot":["now","fut"],"good lot":["fut"],"bad lot":["fut"]};
+// What the pictures in Read the sky are called, where the button names are too short.
+var WX_NAME={good:["Good weather","Buen tiempo"],bad:["Bad weather","Mal tiempo"],
+  "rain little":["A little rain","Un poco de lluvia"],"rain lot":["A lot of rain","Mucha lluvia"],
+  "snow little":["A little snow","Un poco de nieve"],"snow lot":["A lot of snow","Mucha nieve"],
+  "wind little":["A little wind","Un poco de viento"],"wind lot":["A lot of wind","Mucho viento"],
+  "cold little":["A little cold","Un poco de frío"],"cold lot":["Very cold","Mucho frío"],
+  "hot little":["A little hot","Un poco de calor"],"hot lot":["Very hot","Mucho calor"],
+  "cloud lot":["Very cloudy","Muy nublado"],"fog lot":["Thick fog","Niebla cerrada"],
+  "good lot":["Very good weather","Muy buen tiempo"],"bad lot":["Very bad weather","Muy mal tiempo"]};
+function wxName(k,v){return WX_NAME[k+(v?" "+v:"")]||wxKind(k).l;}
+function wxKind(k){return WEATHER.find(function(w){return w.k===k;});}
+function wxVerb(k,when){return wxKind(k)[when].p.slice(-1)[0][0];}
+function wxPool(){
+  var out=[];
+  WX_TIMES.forEach(function(t){
+    function ok(id){return (WX_HELD[id]||[]).indexOf(t)<0;}
+    WEATHER.forEach(function(w,i){
+      if(ok(w.k))out.push({type:"plain",keys:[w.k],when:t,amts:{}});
+      Object.keys(WX_AMT[w.k]||{}).forEach(function(v){
+        if(ok(w.k+" "+v))out.push({type:"amt",keys:[w.k],when:t,amts:{[w.k]:v}});
+      });
+      WEATHER.slice(i+1).forEach(function(o){
+        if(w.clash.indexOf(o.k)<0&&ok(w.k)&&ok(o.k)&&wxVerb(w.k,t)!==wxVerb(o.k,t))out.push({type:"pair",keys:[w.k,o.k],when:t,amts:{}});
+      });
+    });
+  });
+  return out;
+}
+// Your turn leaves out what could be put together another way that is also good
+// Basque: oso eguraldi ona is eguraldi oso ona too, and hotz dago lets one dago
+// serve both halves of a pair.
+function wxCanBuild(q){
+  if(q.type==="amt")return q.keys[0]!=="good"&&q.keys[0]!=="bad";
+  if(q.type!=="pair")return true;
+  var feel=["cold","hot","good","bad"],stay=["sun","cloud","fog"];
+  return !(q.keys.some(function(k){return feel.indexOf(k)>=0;})&&q.keys.some(function(k){return stay.indexOf(k)>=0;}));
+}
+function wxId(q){return q.keys.slice().sort().join("+")+" "+q.when+" "+(q.amts[q.keys[0]]||"");}
+function wxDeal(){
+  var pool=shuffled(wxPool()),out=[];
+  ["read","build"].forEach(function(mode){
+    var kinds=[],times=shuffled(["now","past","fut",shuffled(WX_TIMES)[0],shuffled(WX_TIMES)[0]]);
+    ["plain","plain","amt","amt","pair"].forEach(function(type,i){
+      var can=pool.filter(function(q){return q.type===type&&(mode==="read"||wxCanBuild(q))&&!out.some(function(o){return wxId(o)===wxId(q);});});
+      var fresh=can.filter(function(q){return !q.keys.some(function(k){return kinds.indexOf(k)>=0;});});
+      var q=fresh.find(function(x){return x.when===times[i];})||fresh[0]||can[0];
+      kinds=kinds.concat(q.keys);
+      out.push(Object.assign({},q,{mode:mode,keys:shuffled(q.keys)}));
+    });
+  });
+  return out;
+}
+// Four pictures for Read the sky: the right one, the same weather on another
+// day, and two that change the weather or how much of it there is.
+function wxOptions(q){
+  var out=[],seen=[];
+  function add(keys,when,amts){
+    var o={keys:keys,when:when,amts:amts};
+    if(out.length<4&&seen.indexOf(wxId(o))<0){seen.push(wxId(o));out.push(o);}
+  }
+  function others(k,keep){return shuffled(WEATHER.filter(function(w){return w.k!==k&&w.k!==keep&&(!keep||wxKind(keep).clash.indexOf(w.k)<0);})).map(function(w){return w.k;});}
+  var days=shuffled(WX_TIMES.filter(function(t){return t!==q.when;})),a=q.keys[0],b=q.keys[1],v=q.amts[a];
+  add(q.keys,q.when,q.amts);
+  add(q.keys,days[0],q.amts);
+  if(b){add([others(a,b)[0],b],q.when,{});add([a,others(b,a)[0]],q.when,{});}
+  else if(v){
+    add([a],q.when,WX_AMT[a].little?{[a]:v==="lot"?"little":"lot"}:{});
+    var o=others(a).filter(function(k){return WX_AMT[k]&&WX_AMT[k][v];})[0];
+    add([o],q.when,{[o]:v});
+  }else{var n=others(a);add([n[0]],q.when,{});add([n[1]],days[1],{});}
+  return shuffled(out);
+}
+// Your turn: the words of the sentence plus one or two that do not belong, the
+// verb of another day and, with one kind of weather, a word for something else.
+function wxTiles(q){
+  var words=weatherSay(q.keys,q.when,false,q.amts).parts.map(function(x){return x[0];}),extra=[],a=q.keys[0],v=q.amts[a];
+  function add(x){if(words.indexOf(x)<0&&extra.indexOf(x)<0)extra.push(x);}
+  add(wxVerb(a,q.when==="past"?"fut":q.when==="fut"?"past":shuffled(["past","fut"])[0]));
+  if(q.keys[1])return {words:words,extra:extra,tiles:shuffled(words.concat(extra))};
+  if(a==="good"||a==="bad")add(a==="good"?"txarra":"ona");
+  else{
+    // Close in meaning, so neither is dealt as the wrong word for the other.
+    var near={rain:"drizzle",drizzle:"rain",cloud:"fog",fog:"cloud"}[a];
+    var o=shuffled(WEATHER.filter(function(w){return w.k!==a&&w.k!==near&&w.k!=="good"&&w.k!=="bad"&&(!v||(WX_AMT[w.k]&&WX_AMT[w.k][v]));}))[0];
+    var from=v?WX_AMT[o.k][v].p:o[q.when].p;
+    add((from[0]===WX_VERY?from[1]:from[0])[0]);
+  }
+  return {words:words,extra:extra,tiles:shuffled(words.concat(extra))};
+}
+// "right", "order" for the right words in another order, or "wrong". The two
+// halves of a pair may come in either order.
+function wxJudge(q,said){
+  function line(keys){return weatherSay(keys,q.when,false,q.amts).parts.map(function(x){return x[0];});}
+  var a=line(q.keys),mine=said.join("|");
+  if(mine===a.join("|")||mine===line(q.keys.slice().reverse()).join("|"))return "right";
+  return said.slice().sort().join("|")===a.slice().sort().join("|")?"order":"wrong";
+}
+// Practice inside Eguraldia. No points, record, or lives are kept: ten questions,
+// then the ones to look at again.
+function EguraldiaPractice(props){
+  var onBack=props.onBack;
+  var es=LANG==="es",i18=es?1:0,C="#0E7490",D="#164E63";
+  var _d=useState(wxDeal);var deal=_d[0];var setDeal=_d[1];
+  var _i=useState(0);var idx=_i[0];var setIdx=_i[1];
+  var _s=useState(null);var sel=_s[0];var setSel=_s[1];
+  var _p=useState([]);var put=_p[0];var setPut=_p[1];
+  var _r=useState(null);var res=_r[0];var setRes=_r[1];
+  var _n=useState(null);var nudged=_n[0];var setNudged=_n[1];
+  var _m=useState([]);var misses=_m[0];var setMisses=_m[1];
+  var nextRef=useRef(null);
+  var q=deal[idx],over=!q;
+  var opts=useMemo(function(){return q&&q.mode==="read"?wxOptions(q):[];},[q]);
+  var kit=useMemo(function(){return q&&q.mode==="build"?wxTiles(q):{words:[],extra:[],tiles:[]};},[q]);
+  var said=q?weatherSay(q.keys,q.when,es,q.amts):null;
+  useEffect(function(){try{window.scrollTo(0,0);}catch(e){}},[idx,deal]);
+  useEffect(function(){if(res&&nextRef.current)try{nextRef.current.scrollIntoView({block:"nearest"});}catch(e){}},[res]);
+  function finish(ok){
+    haptic(ok?"success":"error");sfx(ok?"correct":"wrong");
+    setRes(ok?"right":"wrong");
+    if(!ok)setMisses(misses.concat([said]));
+  }
+  function choose(n){if(res)return;setSel(n);finish(wxId(opts[n])===wxId(q));}
+  function tap(n){
+    if(res)return;
+    haptic("light");setPut(function(was){return was.indexOf(n)>=0?was.filter(function(x){return x!==n;}):was.concat([n]);});
+  }
+  function check(){
+    var r=wxJudge(q,put.map(function(n){return kit.tiles[n];}));
+    // Basque order can move, so the right words get one more go before it counts.
+    if(r==="order"&&nudged===null){haptic("light");setNudged(put.join());return;}
+    finish(r==="right");
+  }
+  function clear(){setSel(null);setPut([]);setRes(null);setNudged(null);}
+  function next(){if(idx===deal.length-1)sfx("complete");clear();setIdx(idx+1);}
+  function again(){clear();setMisses([]);setIdx(0);setDeal(wxDeal());}
+  var DAY={now:TX("Now","Ahora"),past:TX("Yesterday","Ayer"),fut:TX("Tomorrow","Mañana")};
+  function lines(o){return o.keys.map(function(k){return {k:k,e:wxKind(k).e,t:wxName(k,o.amts[k])[i18]};});}
+  var card={backgroundColor:"#fff",borderRadius:22,padding:"16px",boxShadow:"0 2px 12px rgba(0,0,0,0.08)",marginBottom:12};
+  var label={margin:"0 0 8px",fontSize:11,fontWeight:900,color:"#6B6B70",letterSpacing:1.2};
+  var big={width:"100%",padding:"15px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+D};
+  var tile={borderRadius:14,padding:"11px 14px",fontSize:16,fontWeight:900,fontFamily:"inherit",minHeight:44};
+  var read=!over&&q.mode==="read";
+  var how=over||read?"":TX("Put the words in order.","Pon las palabras en orden.")+(q.when!=="now"?TX(" The day goes first."," El día va primero."):"")+(kit.extra.length>1?TX(" Two are extra."," Sobran dos."):TX(" One is extra."," Sobra una."));
+  return(
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
+      <div data-hdr="1" style={{background:"linear-gradient(160deg,"+D+","+C+")",paddingTop:"calc(56px + var(--winc))",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
+        <div style={{display:"flex",alignItems:"center",gap:10}}>
+          <button className="hit44" aria-label={TX("Back","Atrás")} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
+          <div style={{flex:1}}>
+            <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Eguraldia</p>
+            <p style={{margin:0,fontSize:12,color:"rgba(255,255,255,0.85)",fontWeight:600}}>{over?TX("Practice","Práctica"):TX("Practice "+(idx+1)+" of "+deal.length,"Práctica "+(idx+1)+" de "+deal.length)}</p>
+          </div>
+        </div>
+      </div>
+
+      <div style={{padding:"14px 14px calc(20px + env(safe-area-inset-bottom))"}}>
+        {!over&&(
+          <div role="progressbar" aria-valuemin={0} aria-valuemax={deal.length} aria-valuenow={idx} aria-label={TX("Progress","Progreso")} style={{height:6,borderRadius:3,backgroundColor:"#DDE3E6",overflow:"hidden",marginBottom:12}}>
+            <div style={{height:"100%",width:(idx/deal.length*100)+"%",backgroundColor:C}}/>
+          </div>
+        )}
+
+        {read&&(
+          <>
+            <div style={Object.assign({},card,{textAlign:"center",padding:"18px 16px"})}>
+              <p style={label}>{TX("READ THE SKY","LEE EL CIELO")}</p>
+              <p style={{margin:0,fontSize:24,fontWeight:900,color:D,letterSpacing:-0.3,lineHeight:1.25}}>{said.text}</p>
+              <p style={{margin:"8px 0 0",fontSize:14,color:"#6B6B70",fontWeight:600}}>{TX("Which weather is it?","¿Qué tiempo es?")}</p>
+            </div>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:10,marginBottom:12}}>
+              {opts.map(function(o,n){
+                var ok=res&&wxId(o)===wxId(q),no=res&&sel===n&&!ok;
+                return(
+                  <button key={n} disabled={!!res} onClick={function(){choose(n);}} style={{position:"relative",backgroundColor:ok?"#E8F8EE":no?"#FEECEC":"#fff",border:"2px solid "+(ok?"#19A85A":no?"#EF4444":"#D1D1D6"),borderRadius:18,padding:"12px 8px",minWidth:0,minHeight:112,cursor:res?"default":"pointer",fontFamily:"inherit",textAlign:"center",opacity:res&&!ok&&!no?0.55:1,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center"}}>
+                    <span aria-hidden="true" style={{display:"block",fontSize:32,lineHeight:1.15,color:"#1A1A1A"}}>{lines(o).map(function(l){return l.e;}).join(" ")}</span>
+                    {lines(o).map(function(l){return <span key={l.k} style={{display:"block",marginTop:3,fontSize:14,fontWeight:800,color:"#3A3A3C"}}>{l.t}</span>;})}
+                    <span style={{display:"block",marginTop:3,fontSize:13,fontWeight:800,color:C}}>{DAY[o.when]}</span>
+                    {(ok||no)&&<span aria-label={ok?TX("Right answer","Respuesta correcta"):TX("Your answer","Tu respuesta")} role="img" style={{position:"absolute",top:6,right:10,fontSize:16,fontWeight:900,color:ok?"#137A41":"#C81E1E"}}>{ok?"✓":"✕"}</span>}
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        )}
+
+        {!over&&!read&&(
+          <>
+            <div style={Object.assign({},card,{textAlign:"center",padding:"18px 16px"})}>
+              <p style={label}>{TX("YOUR TURN","TU TURNO")}</p>
+              <p aria-hidden="true" style={{margin:0,fontSize:36,lineHeight:1.15}}>{lines(q).map(function(l){return l.e;}).join(" ")}</p>
+              <p style={{margin:"6px 0 0",fontSize:19,fontWeight:900,color:D,lineHeight:1.3}}>{said.meaning}</p>
+              <p style={{margin:"8px 0 0",fontSize:14,color:"#6B6B70",fontWeight:600,lineHeight:1.35}}>{how}</p>
+            </div>
+            <div role="group" aria-label={TX("Your sentence","Tu frase")} style={{display:"flex",flexWrap:"wrap",gap:8,alignContent:"flex-start",minHeight:68,padding:10,marginBottom:12,borderRadius:18,border:"2px dashed "+(res==="right"?"#19A85A":res?"#EF4444":"#B4BEC3"),backgroundColor:"#fff"}}>
+              {put.map(function(n){return <button key={n} disabled={!!res} onClick={function(){tap(n);}} style={Object.assign({},tile,{border:"none",backgroundColor:"#CFFAFE",color:D,cursor:res?"default":"pointer"})}>{kit.tiles[n]}</button>;})}
+            </div>
+            {!res&&(
+              <>
+                <div role="group" aria-label={TX("Words to use","Palabras para usar")} style={{display:"flex",flexWrap:"wrap",gap:8,justifyContent:"center",marginBottom:16}}>
+                  {kit.tiles.map(function(w,n){var used=put.indexOf(n)>=0;return <button key={n} disabled={used} aria-hidden={used||undefined} onClick={function(){tap(n);}} style={Object.assign({},tile,{border:"1.5px solid "+(used?"transparent":C),backgroundColor:used?"#E4E9EB":"#fff",color:used?"transparent":C,cursor:used?"default":"pointer"})}>{w}</button>;})}
+                </div>
+                <p role="status" style={{margin:nudged===put.join()?"0 0 12px":0,fontSize:14,fontWeight:800,color:"#92400E",textAlign:"center"}}>{nudged===put.join()?TX("Those are the right words. Try another order.","Esas son las palabras. Prueba otro orden."):""}</p>
+                <button onClick={check} disabled={!put.length} style={Object.assign({},big,put.length?{}:{backgroundColor:"#D5DBDE",color:"#6B6B70",boxShadow:"none",cursor:"default"})}>{TX("Check","Comprobar")}</button>
+              </>
+            )}
+          </>
+        )}
+
+        {!over&&(
+          <div aria-live="polite">
+            {res&&(
+              <div style={Object.assign({},card,{padding:"14px 16px"})}>
+                <p style={{margin:0,fontSize:16,fontWeight:900,color:res==="right"?"#137A41":"#C81E1E"}}>{res==="right"?CORRECT_MSGS[idx%CORRECT_MSGS.length]:TX("Not quite","No del todo")}</p>
+                {!(read||res==="right")&&<p style={{margin:"4px 0 0",fontSize:18,fontWeight:900,color:D,lineHeight:1.3}}>{said.text}</p>}
+                {read&&<p style={{margin:"4px 0 0",fontSize:15,fontWeight:700,color:"#3A3A3C",lineHeight:1.35}}>{said.meaning}</p>}
+                {res!=="right"&&said.notes.map(function(n){return <p key={n} style={{margin:"8px 0 0",fontSize:13,color:"#3A3A3C",fontWeight:600,lineHeight:1.45}}>{n}</p>;})}
+              </div>
+            )}
+          </div>
+        )}
+        {!over&&res&&<button ref={nextRef} onClick={next} style={Object.assign({},big,{scrollMarginBottom:20})}>{idx===deal.length-1?TX("See results","Ver resultados"):TX("Next","Siguiente")}</button>}
+
+        {over&&(
+          <>
+            <div style={Object.assign({},card,{textAlign:"center",padding:"22px 16px"})}>
+              <p aria-hidden="true" style={{margin:0,fontSize:40,lineHeight:1.2}}>🌦️</p>
+              <p style={{margin:"6px 0 0",fontSize:24,fontWeight:900,color:D}}>{TX((deal.length-misses.length)+" of "+deal.length+" right",(deal.length-misses.length)+" de "+deal.length+" bien")}</p>
+            </div>
+            {misses.length>0&&(
+              <div style={card}>
+                <p style={label}>{TX("TO LOOK AT AGAIN","PARA REPASAR")}</p>
+                {misses.map(function(m,i){return(
+                  <div key={i} style={{padding:"9px 0",borderTop:i?"1px solid #EFEFF4":"none"}}>
+                    <p style={{margin:0,fontSize:16,fontWeight:900,color:D,lineHeight:1.3}}>{m.text}</p>
+                    <p style={{margin:"2px 0 0",fontSize:13,color:"#6B6B70",fontWeight:600,lineHeight:1.35}}>{m.meaning}</p>
+                  </div>
+                );})}
+              </div>
+            )}
+            <button onClick={again} style={big}>{TX("Practice again","Practicar otra vez")}</button>
+            <button onClick={onBack} style={Object.assign({},big,{marginTop:14,backgroundColor:"#fff",color:C,border:"2px solid "+C,boxShadow:"none"})}>{TX("Back to the weather","Volver al tiempo")}</button>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
 function EguraldiaScreen(props){
   var onBack=props.onBack;
   var _k=useState(["rain"]);var keys=_k[0];var setKeys=_k[1];
   var _w=useState("now");var when=_w[0];var setWhen=_w[1];
   var _a=useState({});var amts=_a[0];var setAmts=_a[1];
   var es=LANG==="es",C="#0E7490",D="#164E63";
+  var _pr=useState(false);var play=_pr[0];var setPlay=_pr[1];
   var said=weatherSay(keys,when,es,amts);
   function tapKind(k){
     var next=weatherPick(keys,k),keep={};
@@ -6194,6 +6448,7 @@ function EguraldiaScreen(props){
     haptic("light");setKeys(next);setAmts(keep);
   }
   function tapAmt(k,v){haptic("light");setAmts(Object.assign({},amts,{[k]:v}));}
+  if(play)return <EguraldiaPractice onBack={function(){setPlay(false);try{window.scrollTo(0,0);}catch(e){}}}/>;
   var card={backgroundColor:"#fff",borderRadius:22,padding:"16px",boxShadow:"0 2px 12px rgba(0,0,0,0.08)",marginBottom:12};
   var label={margin:"0 0 8px",fontSize:11,fontWeight:900,color:"#8E8E93",letterSpacing:1.2};
   return(
@@ -6239,6 +6494,8 @@ function EguraldiaScreen(props){
           <p style={{margin:0,fontSize:24,fontWeight:900,color:D,letterSpacing:-0.3,lineHeight:1.25,minHeight:60,display:"flex",alignItems:"center",justifyContent:"center"}}>{said.text}</p>
           <p style={{margin:"6px 0 0",fontSize:14,color:"#6B6B70",fontWeight:600,lineHeight:1.35}}>{said.meaning}</p>
         </div>
+
+        <button onClick={function(){haptic("light");setPlay(true);}} style={{width:"100%",marginBottom:16,padding:"14px",borderRadius:18,border:"none",backgroundColor:C,color:"#fff",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+D}}>{TX("Practice","Practicar")}</button>
 
         <div style={card}>
           <p style={label}>{TX("WORD BY WORD","PALABRA POR PALABRA")}</p>

@@ -10,7 +10,10 @@
  *   2. Every allowed pair joins the two halves with eta, the time word said once.
  *   3. Every piece has an English and a Spanish meaning.
  *   4. Clashes go both ways, and tapping never leaves none, three, or a clash.
- *   5. Every word passes Xuxen (hunspell).
+ *   5. Practice deals ten good questions: nothing a Basque speaker still has to
+ *      confirm, four different pictures with one right, and extra words that
+ *      belong to no answer.
+ *   6. Every word passes Xuxen (hunspell).
  *
  *   node tools/check-weather.js        (or: npm run check-weather)
  *
@@ -26,9 +29,10 @@ let failures = 0;
 function bad(m) { failures++; console.error("check-weather: " + m); }
 
 const src = fs.readFileSync(path.join(__dirname, "../src/App.jsx"), "utf8");
-const from = src.indexOf("var WX_MAKES="), to = src.indexOf("function EguraldiaScreen(");
+const from = src.indexOf("var WX_MAKES="), to = src.indexOf("function EguraldiaPractice(");
 if (from < 0 || to < from) { console.error("check-weather: could not find WEATHER in src/App.jsx"); process.exit(1); }
-const api = new Function(src.slice(from, to) + "\nreturn {W:WEATHER,A:WX_AMT,say:weatherSay,pick:weatherPick};")();
+const mix = (src.match(/^function shuffled\(.*$/m) || [""])[0];
+const api = new Function(mix + "\n" + src.slice(from, to) + "\nreturn {W:WEATHER,A:WX_AMT,say:weatherSay,pick:weatherPick,held:WX_HELD,pool:wxPool,deal:wxDeal,options:wxOptions,tiles:wxTiles,judge:wxJudge,id:wxId,name:WX_NAME};")();
 
 const confirmed = {
   sun: ["Eguzkitsu dago.", "Atzo eguzkitsu zegoen.", "Bihar eguzkia aterako da.", "eguzkitsu card, ETC 10; ETC 3; EH eguzkia atera, ETC 3 with bihar"],
@@ -124,6 +128,51 @@ for (let i = 0; i < 20000; i++) {
   if (state.length < 1 || state.length > 2) { bad("picking left " + state.length + " lit"); break; }
   if (state.length === 2 && api.W.find(function (x) { return x.k === state[0]; }).clash.indexOf(state[1]) >= 0) { bad("picking left a clash: " + state); break; }
 }
+// Practice. What is held back must be exactly the sentences with a 0 above, plus
+// sun tomorrow (teacher question 15). Repeated verbs are teacher question 14.
+const heldWant = { sun: ["fut"] };
+Object.keys(amounts).forEach(function (id) {
+  const n = amounts[id][3].match(/ETC (\d+), (\d+), (\d+)/).slice(1).map(Number);
+  TIMES.forEach(function (t, i) { if (n[i] === 0) (heldWant[id] = heldWant[id] || []).push(t); });
+});
+function flat(o) { return Object.keys(o).sort().map(function (k) { return k + ":" + o[k].slice().sort().join("/"); }).join(" "); }
+if (flat(api.held) !== flat(heldWant)) bad("practice holds back " + flat(api.held) + ", expected " + flat(heldWant));
+const lastOf = function (k, t) { return api.W.find(function (w) { return w.k === k; })[t].p.slice(-1)[0][0]; };
+function heldBack(q) {
+  if (q.keys.length > 1 && lastOf(q.keys[0], q.when) === lastOf(q.keys[1], q.when)) return true;
+  return q.keys.some(function (k) { return (heldWant[k + (q.amts[k] ? " " + q.amts[k] : "")] || []).indexOf(q.when) >= 0; });
+}
+const pool = api.pool(), dealt = {};
+pool.forEach(function (q) { if (heldBack(q)) bad("practice can deal " + api.id(q)); });
+if (Object.keys(api.name).sort().join() !== ["good", "bad"].concat(Object.keys(amounts)).sort().join()) bad("the picture names are not good, bad, and the 14 amounts");
+let deals = 0;
+for (; deals < 3000 && failures < 20; deals++) {
+  const d = api.deal();
+  if (d.length !== 10 || d.map(function (q) { return q.mode; }).join() !== "read,read,read,read,read,build,build,build,build,build") bad("a round is not five to read and five to build");
+  if (new Set(d.map(api.id)).size !== 10) bad("a round asks the same thing twice");
+  d.forEach(function (q) {
+    dealt[q.mode + " " + api.id(q)] = 1;
+    if (heldBack(q)) bad("practice dealt " + api.id(q));
+    if (q.mode === "read") {
+      const o = api.options(q), ids = o.map(api.id);
+      if (o.length !== 4 || new Set(ids).size !== 4) bad(api.id(q) + " does not get four different pictures: " + ids.join(", "));
+      if (ids.filter(function (x) { return x === api.id(q); }).length !== 1) bad(api.id(q) + " does not get one right picture");
+      if (new Set(o.map(function (x) { return api.say(x.keys, x.when, false, x.amts).meaning; })).size !== 4) bad(api.id(q) + " has two pictures that mean the same");
+      o.forEach(function (x) { if (x.keys.length > 1 && api.W.find(function (w) { return w.k === x.keys[0]; }).clash.indexOf(x.keys[1]) >= 0) bad("a picture clashes: " + api.id(x)); });
+    } else {
+      const k = api.tiles(q), text = api.say(q.keys, q.when, false, q.amts).text;
+      if (k.extra.length !== (q.keys.length > 1 ? 1 : 2)) bad(text + " gets " + k.extra.length + " extra words");
+      if (new Set(k.tiles).size !== k.tiles.length) bad(text + " has the same word on two tiles");
+      if (api.judge(q, k.words) !== "right") bad(text + " is not accepted");
+      if (k.words.length > 1 && q.keys.length === 1 && api.judge(q, k.words.slice().reverse()) !== "order") bad(text + " backwards is not caught as an order slip");
+      if (api.judge(q, k.words.slice(0, -1).concat(k.extra[0])) !== "wrong") bad(text + " accepts " + k.extra[0]);
+      if (q.keys.length > 1) {
+        const other = api.say(q.keys.slice().reverse(), q.when, false, q.amts).parts.map(function (p) { return p[0]; });
+        if (api.judge(q, other) !== "right") bad(text + " does not accept the halves the other way round");
+      }
+    }
+  });
+}
 if (!fs.existsSync(DICT + ".dic")) bad("tools/.eu-dict/ is missing. Run npm run check-vocab once to download it.");
 else {
   const res = spawnSync("hunspell", ["-d", DICT, "-l"], { input: Array.from(words).join("\n"), encoding: "utf8" });
@@ -131,4 +180,4 @@ else {
   (res.stdout || "").split("\n").filter(Boolean).forEach(function (w) { bad("Xuxen rejects \"" + w + "\""); });
 }
 if (failures) { console.error("check-weather: " + failures + " problem(s)."); process.exit(1); }
-console.log("check-weather: clean. " + singles + " plain sentences and " + withAmount + " with an amount match their lists, " + pairs + " pairs join right, " + words.size + " distinct words accepted by Xuxen.");
+console.log("check-weather: clean. " + singles + " plain sentences and " + withAmount + " with an amount match their lists, " + pairs + " pairs join right, " + Object.keys(dealt).length + " practice questions seen in " + deals + " rounds, " + words.size + " distinct words accepted by Xuxen.");
