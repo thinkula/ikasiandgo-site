@@ -378,9 +378,9 @@ async function heardShouldAsk(){
 function HeardSheet(props){
   var onPick=props.onPick,onSkip=props.onSkip;
   return(
-    <div role="dialog" aria-label={TX("Where did you first hear about Ikasi & Go?","¿Dónde oíste hablar de Ikasi & Go por primera vez?")} style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.65)",zIndex:480,display:"flex",alignItems:"flex-end",justifyContent:"center"}} onClick={function(e){if(e.target===e.currentTarget)onSkip();}}>
+    <div role="dialog" aria-label={TX("Where did you first hear about Ikasi & Go™?","¿Dónde oíste hablar de Ikasi & Go™ por primera vez?")} style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.65)",zIndex:480,display:"flex",alignItems:"flex-end",justifyContent:"center"}} onClick={function(e){if(e.target===e.currentTarget)onSkip();}}>
       <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",padding:"28px 24px calc(28px + env(safe-area-inset-bottom, 0px))",boxShadow:"0 -8px 40px rgba(0,0,0,0.25)",maxHeight:"90vh",overflowY:"auto"}}>
-        <h2 style={{margin:"0 0 6px",fontSize:20,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.4,lineHeight:1.25,textAlign:"center"}}>{TX("Where did you first hear about Ikasi & Go?","¿Dónde oíste hablar de Ikasi & Go por primera vez?")}</h2>
+        <h2 style={{margin:"0 0 6px",fontSize:20,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.4,lineHeight:1.25,textAlign:"center"}}>{TX("Where did you first hear about Ikasi & Go™?","¿Dónde oíste hablar de Ikasi & Go™ por primera vez?")}</h2>
         <p style={{margin:"0 0 18px",fontSize:13,color:"#6B6B70",lineHeight:1.5,fontWeight:500,textAlign:"center"}}>{TX("One question, asked once. Your answer is not linked to your name or email.","Una sola pregunta, una sola vez. Tu respuesta no se vincula a tu nombre ni a tu correo.")}</p>
         {HEARD_OPTIONS.map(function(o){return(
           <button key={o.key} onClick={function(){onPick(o.key);}} style={{display:"block",width:"100%",textAlign:"left",backgroundColor:"#F7F7FA",border:"1.5px solid #E8E8ED",borderRadius:16,padding:"15px 18px",marginBottom:10,fontSize:15,fontWeight:700,color:"#1A1A1A",cursor:"pointer",fontFamily:"inherit"}}>{o.label}</button>
@@ -2637,13 +2637,13 @@ function HomeScreen(props){
           the Today card a screen down, and opens the Today panel. A pill on the right was tried first: during a trial the
           days-left badge is wide, and on a 375pt iPhone the pill ran over the
           name, so the right side is left as it was. */}
-      {/* No ™ on the in-app name: the header had six things in it, and the
-          mark adds nothing inside the app (the store listing and site keep it).
+      {/* The name carries its ™ everywhere it appears, here included. It was
+          left off this header once to save room.
           The day's count is on the goal line under the scene. */}
       <div style={{display:"flex",alignItems:"center",gap:8,paddingBottom:12,position:"relative"}}>
         <Logo size={34}/>
         <div style={{flex:1,minWidth:0}}>
-          <h1 style={{margin:0,fontSize:18,fontWeight:900,color:"#fff",letterSpacing:-0.5,lineHeight:1,whiteSpace:"nowrap"}}>Ikasi & Go</h1>
+          <h1 style={{margin:0,fontSize:18,fontWeight:900,color:"#fff",letterSpacing:-0.5,lineHeight:1,whiteSpace:"nowrap"}}>Ikasi & Go™</h1>
           {streakLoaded&&(
             <button className="hit44" onClick={function(){setShowToday(function(v){return !v;});}} aria-expanded={showToday} aria-label={(streak>0?TX(streak+" day streak","Racha de "+streak+(streak===1?" día":" días")):TX("No streak yet","Aún sin racha"))+", "+(goalDone?TX("daily goal met","objetivo diario cumplido"):TX(todayCount+" of "+dailyGoal+" words today",todayCount+" de "+dailyGoal+" palabras hoy"))} style={{background:"none",border:"none",padding:"8px 0",margin:"-5px 0 -8px",cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",gap:4,whiteSpace:"nowrap",maxWidth:"100%"}}>
               <span aria-hidden="true" style={{fontSize:11,lineHeight:1}}>{streak>0?"🔥":"🌱"}</span>
@@ -3330,7 +3330,7 @@ function ResultsScreen(props){
       <span style={{fontSize:streak>=7?36:28,filter:streak>=7?"drop-shadow(0 0 8px rgba(255,140,0,0.6))":"none",transition:"all 0.3s"}}>{streak>=7?"🔥":streak>=3?"⚡":streak>=1?"⭐":"😴"}</span>
       <div style={{flex:1}}>
         <p style={{margin:0,fontSize:14,fontWeight:800,color:"#1A1A1A"}}>{TX(streak+" day streak ","Racha de "+streak+(streak===1?" día ":" días "))}{streak===longest&&streak>1?TX(" ⭐ best!"," ⭐ ¡récord!"):""}</p>
-        <p style={{margin:0,fontSize:12,color:"#8E8E93"}}>{totalSessions===1?TX("Welcome to Ikasi & Go! Your first session is done.","¡Te damos la bienvenida a Ikasi & Go! Tu primera sesión está hecha."):smsg}</p>
+        <p style={{margin:0,fontSize:12,color:"#8E8E93"}}>{totalSessions===1?TX("Welcome to Ikasi & Go™! Your first session is done.","¡Te damos la bienvenida a Ikasi & Go™! Tu primera sesión está hecha."):smsg}</p>
         {milestoneEl}
         {isPro&&streak>=3&&!props.streakFrozen&&(
           <button onClick={function(){if(props.onUseStreakFreeze)props.onUseStreakFreeze();}} style={{marginTop:6,background:"none",border:"1px solid #E8E8E8",borderRadius:20,padding:"4px 12px",fontSize:11,fontWeight:700,color:"#8E8E93",cursor:"pointer",fontFamily:"inherit"}}>{TX("❄️ Use streak freeze","❄️ Usar protector de racha")}</button>
@@ -3442,7 +3442,7 @@ function OnboardingScreen(props){
     {
       emoji:"🧠",
       title:TX("Learning that sticks","Aprender para no olvidar"),
-      body:TX("Ikasi & Go uses spaced repetition. Answer a word correctly and it comes back after a longer gap. The better you know it, the less often you see it. Words you struggle with come back sooner, until they stick.","Ikasi & Go usa la repetición espaciada. Si aciertas una palabra, tarda más en volver a aparecer. Cuanto mejor la sabes, menos la ves. Las palabras que te cuestan vuelven antes, hasta que se te quedan."),
+      body:TX("Ikasi & Go™ uses spaced repetition. Answer a word correctly and it comes back after a longer gap. The better you know it, the less often you see it. Words you struggle with come back sooner, until they stick.","Ikasi & Go™ usa la repetición espaciada. Si aciertas una palabra, tarda más en volver a aparecer. Cuanto mejor la sabes, menos la ves. Las palabras que te cuestan vuelven antes, hasta que se te quedan."),
       cta:TX("Got it →","Entendido →")
     },
     {
@@ -12579,7 +12579,7 @@ function MenuScreen(props){
   var _cp=useState(false);var copied=_cp[0];var setCopied=_cp[1];
   function tellAFriend(){
     var url=LANG==="es"?SHARE_URL_ES:SHARE_URL_EN;
-    var text=TX("I'm learning Basque with Ikasi & Go.","Estoy aprendiendo euskera con Ikasi & Go.");
+    var text=TX("I'm learning Basque with Ikasi & Go™.","Estoy aprendiendo euskera con Ikasi & Go™.");
     function copy(){
       try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text+" "+url).then(function(){setCopied(true);}).catch(function(){});}}catch(e){}
     }
@@ -12632,7 +12632,7 @@ function MenuScreen(props){
       {/* Credit for the sources the notes are checked against. Euskaltzaindia's
           legal notice asks that credit not imply endorsement, hence the last
           sentence. */}
-      <p style={{margin:"6px 4px 0",fontSize:11,lineHeight:1.5,color:"#8E8E93"}}><strong style={{fontWeight:800}}>{TX("Sources.","Fuentes.")}</strong> {TX("We check card notes and lessons against the dictionaries of Euskaltzaindia, the Basque Language Academy, and the Elhuyar dictionaries. Words and examples are spellchecked with Xuxen. Ikasi & Go is independent and not endorsed by them.","Comprobamos las notas y las lecciones con los diccionarios de Euskaltzaindia, la Academia de la Lengua Vasca, y los diccionarios Elhuyar. Las palabras y los ejemplos se revisan con el corrector Xuxen. Ikasi & Go es independiente y no cuenta con su respaldo.")}</p>
+      <p style={{margin:"6px 4px 0",fontSize:11,lineHeight:1.5,color:"#8E8E93"}}><strong style={{fontWeight:800}}>{TX("Sources.","Fuentes.")}</strong> {TX("We check card notes and lessons against the dictionaries of Euskaltzaindia, the Basque Language Academy, and the Elhuyar dictionaries. Words and examples are spellchecked with Xuxen. Ikasi & Go™ is independent and not endorsed by them.","Comprobamos las notas y las lecciones con los diccionarios de Euskaltzaindia, la Academia de la Lengua Vasca, y los diccionarios Elhuyar. Las palabras y los ejemplos se revisan con el corrector Xuxen. Ikasi & Go™ es independiente y no cuenta con su respaldo.")}</p>
 
       <div style={{display:"flex",justifyContent:"center",gap:16,marginTop:10}}>
         <button className="hit44" onClick={function(){openUrl(TX("https://ikasiandgo.com/privacy","https://ikasiandgo.com/es/privacidad"));}} style={{background:"none",border:"none",fontSize:11,color:"#A1A1AA",cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>{TX("Privacy Policy","Política de privacidad")}</button>
@@ -12646,8 +12646,8 @@ function MenuScreen(props){
 // A correction for one word. Nothing is sent from the app: this opens a draft
 // in the mail app with the word already named.
 function reportMistake(word){
-  var subject=TX("Ikasi & Go: a correction","Ikasi & Go: una corrección");
-  var body=TX("Word: ","Palabra: ")+(word&&word.basque||"")+" ("+gl(word)+")\n\n"+TX("What I think is wrong, and what it should be:","Lo que creo que está mal y cómo debería ser:")+"\n\n\n---\nIkasi & Go "+VERSION+" ("+LANG+")";
+  var subject=TX("Ikasi & Go™: a correction","Ikasi & Go™: una corrección");
+  var body=TX("Word: ","Palabra: ")+(word&&word.basque||"")+" ("+gl(word)+")\n\n"+TX("What I think is wrong, and what it should be:","Lo que creo que está mal y cómo debería ser:")+"\n\n\n---\nIkasi & Go™ "+VERSION+" ("+LANG+")";
   try{window.location.href="mailto:hello@ikasiandgo.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);}catch(e){}
 }
 
@@ -12655,21 +12655,21 @@ function FeedbackScreen(props){
   var onBack=props.onBack;
   function mail(subject,body){
     var url="mailto:hello@ikasiandgo.com?subject="+encodeURIComponent(subject)+
-            "&body="+encodeURIComponent(body+"\n\n\n---\nIkasi & Go "+VERSION+" ("+LANG+")");
+            "&body="+encodeURIComponent(body+"\n\n\n---\nIkasi & Go™ "+VERSION+" ("+LANG+")");
     try{window.location.href=url;}catch(e){}
   }
   var options=[
     {emoji:"\uD83D\uDCA1",title:TX("Suggest a word or topic","Sugerir una palabra o un tema"),
      sub:TX("Something missing you would use","Algo que echas en falta y usarías"),
-     subject:TX("Ikasi & Go: a word or topic to add","Ikasi & Go: una palabra o un tema que añadir"),
+     subject:TX("Ikasi & Go™: a word or topic to add","Ikasi & Go™: una palabra o un tema que añadir"),
      body:TX("A word, phrase, or topic I would like to see:","Una palabra, una frase o un tema que me gustaría ver:")},
     {emoji:"\u270F\uFE0F",title:TX("Report a mistake","Avisar de un error"),
      sub:TX("A wrong gloss, a typo, an example that reads oddly","Una traducción incorrecta, una errata, un ejemplo que suena raro"),
-     subject:TX("Ikasi & Go: a correction","Ikasi & Go: una corrección"),
+     subject:TX("Ikasi & Go™: a correction","Ikasi & Go™: una corrección"),
      body:TX("What I think is wrong, and what it should be:","Lo que creo que está mal y cómo debería ser:")},
     {emoji:"\uD83D\uDCAC",title:TX("Anything else","Cualquier otra cosa"),
      sub:TX("An idea, a question, or just to say hello","Una idea, una pregunta o solo para saludar"),
-     subject:TX("Ikasi & Go: feedback","Ikasi & Go: comentarios"),
+     subject:TX("Ikasi & Go™: feedback","Ikasi & Go™: comentarios"),
      body:""}
   ];
   return(
@@ -12770,7 +12770,7 @@ function ProgressScreen(props){
 
   // Build the share text (used for native share + clipboard fallback)
   function shareText(){
-    var lines=[TX("I'm learning Basque (Euskara) with Ikasi & Go! 🇪🇺","¡Estoy aprendiendo euskera con Ikasi & Go! 🇪🇺")];
+    var lines=[TX("I'm learning Basque (Euskara) with Ikasi & Go™! 🇪🇺","¡Estoy aprendiendo euskera con Ikasi & Go™! 🇪🇺")];
     if(streak>0)lines.push(TX("🔥 "+streak+" day streak","🔥 Racha de "+streak+(streak===1?" día":" días")));
     lines.push("📚 "+(srsStats.learned||0)+TX(" words learned ("," palabras aprendidas (")+pct+"%)");
     if(storiesDone.length>0)lines.push(TX("📖 "+storiesDone.length+" "+(storiesDone.length===1?"story":"stories")+" read","📖 "+storiesDone.length+(storiesDone.length===1?" historia leída":" historias leídas")));
@@ -12797,7 +12797,7 @@ function ProgressScreen(props){
     // Title
     x.fillStyle="#0E7A40";x.textAlign="center";
     x.font="900 64px Nunito, sans-serif";
-    x.fillText("Ikasi & Go",W/2,290);
+    x.fillText("Ikasi & Go™",W/2,290);
     x.fillStyle="#8E8E93";x.font="700 30px Nunito, sans-serif";
     x.fillText(TX("My Basque learning progress","Mi progreso aprendiendo euskera"),W/2,345);
     // Big streak number
@@ -12877,7 +12877,7 @@ function ProgressScreen(props){
       // Visual preview of the card (DOM version, mirrors the canvas)
       React.createElement("div",{style:{background:"linear-gradient(135deg,#0E7A40,#19A85A)",borderRadius:24,padding:"22px",marginBottom:14,boxShadow:"0 16px 50px rgba(0,0,0,0.4)"}},
         React.createElement("div",{style:{backgroundColor:"rgba(255,255,255,0.97)",borderRadius:18,padding:"24px 20px",textAlign:"center"}},
-          React.createElement("p",{style:{margin:0,fontSize:24,fontWeight:900,color:"#0E7A40",letterSpacing:-0.5}},"Ikasi & Go"),
+          React.createElement("p",{style:{margin:0,fontSize:24,fontWeight:900,color:"#0E7A40",letterSpacing:-0.5}},"Ikasi & Go™"),
           React.createElement("p",{style:{margin:"2px 0 16px",fontSize:12,fontWeight:700,color:"#8E8E93"}},TX("My Basque learning progress","Mi progreso aprendiendo euskera")),
           React.createElement("p",{style:{margin:0,fontSize:64,fontWeight:900,color:"#F97316",letterSpacing:-2,lineHeight:1}},String(streak)),
           React.createElement("p",{style:{margin:"2px 0 14px",fontSize:15,fontWeight:800,color:"#1A1A1A"}},TX("day streak \uD83D\uDD25",streak===1?"día de racha \uD83D\uDD25":"días de racha \uD83D\uDD25")),
