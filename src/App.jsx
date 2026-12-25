@@ -2360,7 +2360,8 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
     freeCount={VOCABULARY.filter(isFreeWord).length}
     onStart={function(){return doPurchase(function(){if(paywallQuiz.current&&cfg){var qs=buildSession(VOCABULARY,cfg.cefr,cfg.topic,cfg.cumulative,20,[],srsData,true);if(qs.length){beginQuiz();setMistakesRound(false);setQuizOrigin(null);setCustomQuizWords(null);setQs(qs);setResults([]);setScreen("quiz");return;}}leavePaywall();});}}
   />}
-    {screen==="games"&&<GamesScreen onBack={function(){setScreen("home");}} onUpgrade={openPro} onPairs={function(){setScreen("pairs");}} onTap={function(){setScreen("tap");}} onTxoko={function(){setScreen("txoko");}} onOrdutegi={function(){setScreen("ordutegi");}} onKoloreak={function(){setScreen("koloreak");}} onArbola={function(){setScreen("arbola");}} onKalkulua={function(){setScreen("kalkulua");}} isPro={isProOrTrial}/>}
+    {screen==="games"&&<GamesScreen onEguraldia={function(){setScreen("eguraldia");}} onBack={function(){setScreen("home");}} onUpgrade={openPro} onPairs={function(){setScreen("pairs");}} onTap={function(){setScreen("tap");}} onTxoko={function(){setScreen("txoko");}} onOrdutegi={function(){setScreen("ordutegi");}} onKoloreak={function(){setScreen("koloreak");}} onArbola={function(){setScreen("arbola");}} onKalkulua={function(){setScreen("kalkulua");}} isPro={isProOrTrial}/>}
+    {screen==="eguraldia"&&<EguraldiaScreen onBack={function(){setScreen("games");}}/>}
     {screen==="kalkulua"&&<KalkulagailuaScreen trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={openPro}/>}
     {screen==="pairs"&&<PairsScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} srsData={srsData} isPro={isProOrTrial} onUpgrade={openPro}/>}
     {screen==="tap"&&<TapScreen onBack={function(){setScreen("games");}} onAnswer={onGameAnswer} isPro={isProOrTrial} onUpgrade={openPro}/>}
@@ -3700,6 +3701,7 @@ function PaywallScreen(props){
     {label:TX("Tap the Word, unlocked","Toca la palabra, desbloqueado"),sub:TX("Free plays it with A1 words. Pro plays all "+numFmt(vocabCount)+".","Gratis se juega con las palabras de A1. Con Pro, con las "+numFmt(vocabCount)+".")},
     {id:"kalkulua",label:"Kalkulagailua",sub:TX("A math game for Basque numbers, from zero to a thousand","Un juego de cálculo con los números en euskera, del cero al mil")},
     {id:"erlojua",label:"Erlojua",sub:TX("A clock in Ordutegi that tells the time in Basque, word by word","Un reloj en Ordutegi que dice la hora en euskera, palabra por palabra")},
+    {id:"eguraldia",label:"Eguraldia",sub:TX("A weather tool that says it in Basque for now, yesterday, and tomorrow","Una herramienta que dice el tiempo en euskera, para ahora, ayer y mañana")},
     {label:TX("Cumulative mode","Modo acumulativo"),sub:TX("Mix lower levels into any session","Mezcla niveles anteriores en cualquier sesión")},
     {label:TX("Word Memory at every level","Memoria de palabras en todos los niveles"),sub:TX("Spaced review for A2, B1, and B2 words too","Repaso espaciado también para las palabras de A2, B1 y B2")},
   ];
@@ -4435,7 +4437,7 @@ function PairsScreen(props){
 // progress on their Games cards. check-games holds these to the real counts.
 var GAME_TOTALS={txoko:31,ordutegi:23,arbola:10};
 function GamesScreen(props){
-  var onBack=props.onBack,onPairs=props.onPairs,onTap=props.onTap,onTxoko=props.onTxoko,onOrdutegi=props.onOrdutegi,onKoloreak=props.onKoloreak,onArbola=props.onArbola,onKalkulua=props.onKalkulua,isPro=props.isPro,onUpgrade=props.onUpgrade;
+  var onBack=props.onBack,onPairs=props.onPairs,onTap=props.onTap,onTxoko=props.onTxoko,onOrdutegi=props.onOrdutegi,onKoloreak=props.onKoloreak,onArbola=props.onArbola,onKalkulua=props.onKalkulua,onEguraldia=props.onEguraldia,isPro=props.isPro,onUpgrade=props.onUpgrade;
   // pro:true locks a game behind the purchase. All six games that shipped
   // before this flag existed were kept free, since taking a game back
   // punishes the people who already have it. Kalkulagailua (1.10) was the
@@ -4598,6 +4600,23 @@ function GamesScreen(props){
             )}
           </button>
         );})}
+
+        {/* Tools have no score and are not counted among the games. */}
+        <div style={{margin:"14px 2px 10px",display:"flex",alignItems:"center",gap:10}}>
+          <div style={{flex:1,height:1,backgroundColor:"#D8D8DE"}}/>
+          <p style={{margin:0,fontSize:11,fontWeight:900,color:"#8E8E93",letterSpacing:1.2}}>{TX("TOOLS","HERRAMIENTAS")}</p>
+          <div style={{flex:1,height:1,backgroundColor:"#D8D8DE"}}/>
+        </div>
+        <button onClick={isPro?onEguraldia:function(){onUpgrade(askRow("eguraldia","🌦️"));}} style={{width:"100%",marginBottom:10,borderRadius:20,border:"none",cursor:"pointer",fontFamily:"inherit",textAlign:"left",padding:0,overflow:"hidden",boxShadow:"0 2px 12px rgba(0,0,0,0.09)",display:"block"}}>
+          <div style={{background:"linear-gradient(135deg,#164E63,#0E7490)",padding:"15px 16px",display:"flex",alignItems:"center",gap:12}}>
+            <div style={{width:50,height:50,borderRadius:14,backgroundColor:"rgba(255,255,255,0.2)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:26,flexShrink:0}}>🌦️</div>
+            <div style={{flex:1}}>
+              <p style={{margin:0,fontSize:16,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>Eguraldia</p>
+              <p style={{margin:"1px 0 0",fontSize:12,color:"rgba(255,255,255,0.85)",fontWeight:500,lineHeight:1.35}}>{TX("Tap the weather outside and see how to say it in Basque","Toca el tiempo que hace fuera y mira cómo se dice en euskera")}</p>
+            </div>
+            {!isPro?<span style={{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"3px 9px",borderRadius:20,letterSpacing:0.4,flexShrink:0}}>PRO</span>:<span style={{fontSize:15,color:"#fff",fontWeight:700}}>{"›"}</span>}
+          </div>
+        </button>
 
       </div>
     </div>
@@ -6040,6 +6059,146 @@ function BasqueKitchenScreen(props){
           })}
         </div>
 
+      </div>
+    </div>
+  );
+}
+// Eguraldia, the weather tool (Pro, on the Games screen under Tools). Tap one
+// or two kinds of weather and a time, and it writes the sentence.
+// Every sentence is written out here, never built from rules, and
+// tools/check-weather.js holds each one to the source it came from. Each piece
+// is [Basque, English, Spanish]; en and es are the whole meaning without the
+// time word. Rain and snow falling now take ari, and egin is for rain over a
+// stretch of time (Euskaltzaindia, note under euri). Sun tomorrow is "the sun
+// will come out": eguzkia egin is a northern form, and eguzkitsu egongo da
+// turned up nowhere.
+var WX_MAKES=["egiten du","makes","hace"],WX_MADE=["egin zuen","made","hizo"],WX_WILLMAKE=["egingo du","will make","hará"];
+var WEATHER=[
+  {k:"sun",e:"☀️",l:["Sun","Sol"],clash:["cloud","rain","snow","fog","bad"],
+    now:{p:[["eguzkitsu","sunny","soleado"],["dago","is","está"]],en:"it is sunny",es:"está soleado",n:["Eguzkitsu joins eguzki (sun) and -tsu (full of). Dago comes from egon, to be.","Eguzkitsu une eguzki (sol) y -tsu (lleno de). Dago viene de egon, estar."]},
+    past:{p:[["eguzkitsu","sunny","soleado"],["zegoen","was","estaba"]],en:"it was sunny",es:"estaba soleado",n:["Zegoen is the past of dago. Both come from egon, to be.","Zegoen es el pasado de dago. Los dos vienen de egon, estar."]},
+    fut:{p:[["eguzkia","the sun","el sol"],["aterako da","will come out","saldrá"]],en:"the sun will come out",es:"saldrá el sol",n:["Aterako da comes from atera, to come out.","Aterako da viene de atera, salir."]}},
+  {k:"cloud",e:"☁️",l:["Clouds","Nubes"],clash:["sun"],
+    now:{p:[["hodeitsu","cloudy","nublado"],["dago","is","está"]],en:"it is cloudy",es:"está nublado",n:["Hodeitsu joins hodei (cloud) and -tsu (full of). Dago comes from egon, to be.","Hodeitsu une hodei (nube) y -tsu (lleno de). Dago viene de egon, estar."]},
+    past:{p:[["hodeitsu","cloudy","nublado"],["zegoen","was","estaba"]],en:"it was cloudy",es:"estaba nublado",n:["Zegoen is the past of dago. Both come from egon, to be.","Zegoen es el pasado de dago. Los dos vienen de egon, estar."]},
+    fut:{p:[["hodeitsu","cloudy","nublado"],["egongo da","will be","estará"]],en:"it will be cloudy",es:"estará nublado",n:["Egongo da is the future of egon, to be.","Egongo da es el futuro de egon, estar."]}},
+  {k:"rain",e:"🌧️",l:["Rain","Lluvia"],clash:["sun","good"],
+    now:{p:[["euria","rain","lluvia"],["ari du","is falling now","está cayendo ahora"]],en:"it is raining",es:"está lloviendo",n:["Euria ari du is for rain falling right now. For rain in general, say euria egiten du.","Euria ari du se dice de la lluvia que cae ahora mismo. Para la lluvia en general se dice euria egiten du."]},
+    past:{p:[["euria","rain","lluvia"],WX_MADE],en:"it rained",es:"llovió",n:["Euria egin zuen is literally it made rain.","Euria egin zuen es literalmente hizo lluvia."]},
+    fut:{p:[["euria","rain","lluvia"],WX_WILLMAKE],en:"it will rain",es:"lloverá",n:["Euria egingo du is literally it will make rain.","Euria egingo du es literalmente hará lluvia."]}},
+  {k:"snow",e:"🌨️",l:["Snow","Nieve"],clash:["sun","good","hot"],
+    now:{p:[["elurra","snow","nieve"],["ari du","is falling now","está cayendo ahora"]],en:"it is snowing",es:"está nevando",n:["Elurra ari du is for snow falling right now. For snow in general, say elurra egiten du.","Elurra ari du se dice de la nieve que cae ahora mismo. Para la nieve en general se dice elurra egiten du."]},
+    past:{p:[["elurra","snow","nieve"],WX_MADE],en:"it snowed",es:"nevó",n:["Elurra egin zuen is literally it made snow.","Elurra egin zuen es literalmente hizo nieve."]},
+    fut:{p:[["elurra","snow","nieve"],WX_WILLMAKE],en:"it will snow",es:"nevará",n:["Elurra egingo du is literally it will make snow.","Elurra egingo du es literalmente hará nieve."]}},
+  {k:"wind",e:"💨",l:["Wind","Viento"],clash:[],
+    now:{p:[["haizea","the wind","el viento"],["dabil","goes around","anda"]],en:"it is windy",es:"hace viento",n:["Dabil comes from ibili, to walk or go around. In Basque the wind goes around.","Dabil viene de ibili, andar. En euskera el viento anda."]},
+    past:{p:[["haizea","the wind","el viento"],["zebilen","was going around","andaba"]],en:"it was windy",es:"hacía viento",n:["Zebilen is the past of dabil. Both come from ibili, to walk or go around.","Zebilen es el pasado de dabil. Los dos vienen de ibili, andar."]},
+    fut:{p:[["haizea","the wind","el viento"],["ibiliko da","will go around","andará"]],en:"it will be windy",es:"hará viento",n:["Ibiliko da is the future of ibili, to walk or go around.","Ibiliko da es el futuro de ibili, andar."]}},
+  {k:"fog",e:"🌫️",l:["Fog","Niebla"],clash:["sun","good"],
+    now:{p:[["lainoa","fog","niebla"],["dago","there is","hay"]],en:"it is foggy",es:"hay niebla",n:["Lainoa dago is literally there is fog. Dago comes from egon, to be.","Lainoa dago es literalmente hay niebla. Dago viene de egon, estar."]},
+    past:{p:[["lainoa","fog","niebla"],["zegoen","there was","había"]],en:"it was foggy",es:"había niebla",n:["Zegoen is the past of dago. Both come from egon, to be.","Zegoen es el pasado de dago. Los dos vienen de egon, estar."]},
+    fut:{p:[["lainoa","fog","niebla"],["egongo da","there will be","habrá"]],en:"it will be foggy",es:"habrá niebla",n:["Egongo da is the future of egon, to be.","Egongo da es el futuro de egon, estar."]}},
+  {k:"cold",e:"🥶",l:["Cold","Frío"],clash:["hot"],
+    now:{p:[["hotz","cold","frío"],WX_MAKES],also:"hotz dago",en:"it is cold",es:"hace frío",n:["Hotz egiten du is literally it makes cold. Spanish says it the same way, with hace frío.","Hotz egiten du es literalmente hace frío, igual que en español."]},
+    past:{p:[["hotz","cold","frío"],WX_MADE],en:"it was cold",es:"hizo frío",n:["Hotz egin zuen is literally it made cold.","Hotz egin zuen es literalmente hizo frío, igual que en español."]},
+    fut:{p:[["hotz","cold","frío"],WX_WILLMAKE],en:"it will be cold",es:"hará frío",n:["Hotz egingo du is literally it will make cold.","Hotz egingo du es literalmente hará frío, igual que en español."]}},
+  {k:"hot",e:"🥵",l:["Heat","Calor"],clash:["cold","snow"],
+    now:{p:[["bero","heat","calor"],WX_MAKES],also:"bero dago",en:"it is hot",es:"hace calor",n:["Bero egiten du is literally it makes heat. Spanish says it the same way, with hace calor.","Bero egiten du es literalmente hace calor, igual que en español."]},
+    past:{p:[["bero","heat","calor"],WX_MADE],en:"it was hot",es:"hizo calor",n:["Bero egin zuen is literally it made heat.","Bero egin zuen es literalmente hizo calor, igual que en español."]},
+    fut:{p:[["bero","heat","calor"],WX_WILLMAKE],en:"it will be hot",es:"hará calor",n:["Bero egingo du is literally it will make heat.","Bero egingo du es literalmente hará calor, igual que en español."]}},
+  {k:"good",e:"👍",l:["Good","Bueno"],clash:["bad","rain","snow","fog"],
+    now:{p:[["eguraldi","weather","tiempo"],["ona","good","bueno"],WX_MAKES],also:"eguraldi ona dago",en:"the weather is good",es:"hace buen tiempo",n:["Eguraldi ona is good weather. The describing word comes after the noun.","Eguraldi ona es buen tiempo. El adjetivo va detrás del nombre."]},
+    past:{p:[["eguraldi","weather","tiempo"],["ona","good","bueno"],WX_MADE],en:"the weather was good",es:"hizo buen tiempo",n:["Eguraldi ona is good weather. The describing word comes after the noun.","Eguraldi ona es buen tiempo. El adjetivo va detrás del nombre."]},
+    fut:{p:[["eguraldi","weather","tiempo"],["ona","good","bueno"],WX_WILLMAKE],en:"the weather will be good",es:"hará buen tiempo",n:["Eguraldi ona is good weather. The describing word comes after the noun.","Eguraldi ona es buen tiempo. El adjetivo va detrás del nombre."]}},
+  {k:"bad",e:"👎",l:["Bad","Malo"],clash:["good","sun"],
+    now:{p:[["eguraldi","weather","tiempo"],["txarra","bad","malo"],WX_MAKES],en:"the weather is bad",es:"hace mal tiempo",n:["Eguraldi txarra is bad weather. The describing word comes after the noun.","Eguraldi txarra es mal tiempo. El adjetivo va detrás del nombre."]},
+    past:{p:[["eguraldi","weather","tiempo"],["txarra","bad","malo"],WX_MADE],en:"the weather was bad",es:"hizo mal tiempo",n:["Eguraldi txarra is bad weather. The describing word comes after the noun.","Eguraldi txarra es mal tiempo. El adjetivo va detrás del nombre."]},
+    fut:{p:[["eguraldi","weather","tiempo"],["txarra","bad","malo"],WX_WILLMAKE],en:"the weather will be bad",es:"hará mal tiempo",n:["Eguraldi txarra is bad weather. The describing word comes after the noun.","Eguraldi txarra es mal tiempo. El adjetivo va detrás del nombre."]}}
+];
+var WX_TIME={now:null,past:["atzo","yesterday","ayer"],fut:["bihar","tomorrow","mañana"]};
+// weatherSay(["rain","wind"], "past") -> {text, meaning, parts, notes, also}.
+// The time word is said once, at the front, and eta joins the two halves.
+function weatherSay(keys,when,es){
+  var hits=keys.map(function(k){return WEATHER.find(function(w){return w.k===k;})[when];});
+  var parts=[],t=WX_TIME[when];
+  if(t)parts.push(t);
+  hits.forEach(function(h,i){if(i)parts.push(["eta","and","y"]);parts=parts.concat(h.p);});
+  function cap(x){return x.charAt(0).toUpperCase()+x.slice(1);}
+  var mean=(t?t[es?2:1]+" ":"")+hits[0][es?"es":"en"];
+  // Spanish y turns to e before an i sound, as in llovió e hizo frío.
+  if(hits[1])mean+=(es?(/^h?i/.test(hits[1].es)?" e ":" y "):" and ")+hits[1][es?"es":"en"];
+  var notes=[];hits.forEach(function(h){var n=h.n[es?1:0];if(notes.indexOf(n)<0)notes.push(n);});
+  return {text:cap(parts.map(function(x){return x[0];}).join(" "))+".",meaning:cap(mean)+".",parts:parts,notes:notes,
+    also:hits.length===1&&hits[0].also?cap(hits[0].also)+".":null};
+}
+// Tapping a kind of weather: at most two stay lit, one that cannot go with the
+// new one drops out, and the last one lit cannot be switched off.
+function weatherPick(keys,k){
+  if(keys.indexOf(k)>=0)return keys.length>1?keys.filter(function(x){return x!==k;}):keys;
+  var w=WEATHER.find(function(x){return x.k===k;});
+  return keys.filter(function(x){return w.clash.indexOf(x)<0;}).slice(-1).concat([k]);
+}
+function EguraldiaScreen(props){
+  var onBack=props.onBack;
+  var _k=useState(["rain"]);var keys=_k[0];var setKeys=_k[1];
+  var _w=useState("now");var when=_w[0];var setWhen=_w[1];
+  var es=LANG==="es",C="#0E7490",D="#164E63";
+  var said=weatherSay(keys,when,es);
+  var card={backgroundColor:"#fff",borderRadius:22,padding:"16px",boxShadow:"0 2px 12px rgba(0,0,0,0.08)",marginBottom:12};
+  var label={margin:"0 0 8px",fontSize:11,fontWeight:900,color:"#8E8E93",letterSpacing:1.2};
+  return(
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
+      <div data-hdr="1" style={{background:"linear-gradient(160deg,"+D+","+C+")",paddingTop:"calc(56px + var(--winc))",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:20}}>
+        <div style={{display:"flex",alignItems:"center",gap:10}}>
+          <button className="hit44" aria-label={TX("Back","Atrás")} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>←</button>
+          <div style={{flex:1}}>
+            <p style={{margin:0,fontSize:20,fontWeight:900,color:"#fff",letterSpacing:-0.5}}>Eguraldia</p>
+            <p style={{margin:0,fontSize:12,color:"rgba(255,255,255,0.85)",fontWeight:600}}>{TX("The weather, in Basque","El tiempo, en euskera")}</p>
+          </div>
+        </div>
+      </div>
+
+      <div style={{padding:14}}>
+        <div style={card}>
+          <p style={label}>{TX("LOOK OUTSIDE AND TAP ONE OR TWO","MIRA FUERA Y TOCA UNO O DOS")}</p>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(5,minmax(0,1fr))",gap:"clamp(4px, 1.8vw, 7px)"}}>
+            {WEATHER.map(function(w){var on=keys.indexOf(w.k)>=0;return(
+              <button key={w.k} aria-pressed={on} onClick={function(){haptic("light");setKeys(weatherPick(keys,w.k));}} style={{backgroundColor:on?C:"#fff",border:"1.5px solid "+(on?C:"#D1D1D6"),borderRadius:14,padding:"9px 0 7px",minWidth:0,cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
+                <span aria-hidden="true" style={{display:"block",fontSize:24,lineHeight:1.1}}>{w.e}</span>
+                <span style={{display:"block",marginTop:3,fontSize:"clamp(10px, 3.2vw, 12px)",fontWeight:800,color:on?"#fff":"#3A3A3C",letterSpacing:-0.2}}>{w.l[es?1:0]}</span>
+              </button>
+            );})}
+          </div>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:7,marginTop:12}}>
+            {[["past",TX("Yesterday","Ayer")],["now",TX("Now","Ahora")],["fut",TX("Tomorrow","Mañana")]].map(function(t){var on=when===t[0];return(
+              <button key={t[0]} aria-pressed={on} onClick={function(){haptic("light");setWhen(t[0]);}} style={{backgroundColor:on?C:"#fff",border:"1.5px solid "+C,color:on?"#fff":C,borderRadius:20,padding:"10px 0",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"}}>{t[1]}</button>
+            );})}
+          </div>
+        </div>
+
+        <div aria-live="polite" style={Object.assign({},card,{textAlign:"center",padding:"18px 16px"})}>
+          <p style={{margin:0,fontSize:24,fontWeight:900,color:D,letterSpacing:-0.3,lineHeight:1.25,minHeight:60,display:"flex",alignItems:"center",justifyContent:"center"}}>{said.text}</p>
+          <p style={{margin:"6px 0 0",fontSize:14,color:"#6B6B70",fontWeight:600,lineHeight:1.35}}>{said.meaning}</p>
+        </div>
+
+        <div style={card}>
+          <p style={label}>{TX("WORD BY WORD","PALABRA POR PALABRA")}</p>
+          <div style={{display:"flex",flexWrap:"wrap",gap:8}}>
+            {said.parts.map(function(p,i){return(
+              <div key={i} style={{backgroundColor:"#ECFEFF",borderRadius:12,padding:"7px 11px"}}>
+                <p style={{margin:0,fontSize:15,fontWeight:900,color:C}}>{p[0]}</p>
+                <p style={{margin:"1px 0 0",fontSize:11,fontWeight:600,color:"#6B6B70"}}>{p[es?2:1]}</p>
+              </div>
+            );})}
+          </div>
+          {said.notes.map(function(n){return <p key={n} style={{margin:"14px 0 0",fontSize:13,color:"#3A3A3C",fontWeight:600,lineHeight:1.45}}>{n}</p>;})}
+          {said.also&&(
+            <div style={{marginTop:14}}>
+              <p style={label}>{TX("ALSO SAID","TAMBIÉN SE DICE")}</p>
+              <p style={{margin:0,fontSize:15,fontWeight:800,color:D}}>{said.also}</p>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
