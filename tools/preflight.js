@@ -494,7 +494,7 @@ if (QUICK) {
       /*
        * Has it drawn anything?
        *
-       * Two numbers come out of each screenshot. The one that decides is how
+       * Three numbers come out of each screenshot. The one that decides is how
        * much of the lower half is dark. The loading screen has the whole scene
        * at the top, sheep and all, but only blank white and gray cards below
        * it. Once the app has loaded, that half has words and buttons in it,
@@ -511,7 +511,12 @@ if (QUICK) {
        * at the bottom is left out, because the home indicator is black there
        * on every screen.
        *
-       * The second number, how much of the whole screen is far from cream,
+       * The iPhone's own home screen has to be ruled out too. While a slow
+       * launch is still opening, that is what the picture shows, and its icons
+       * score like words. The app's lower half is mostly white or cream, and
+       * the iPhone's wallpaper is not, so that share has a floor.
+       *
+       * The last number, how much of the whole screen is far from cream,
        * only picks the message when a launch fails. It tells a bare cream
        * screen, which is a webview that never loaded, from a loading screen
        * that never finished.
@@ -526,6 +531,8 @@ if (QUICK) {
       const DARK = 140;       // brightness, 0 to 255, under which a pixel is dark
       const DRAWN_PCT = 0.5;  // share of the lower half that has to be dark
       const DRAWN_MAX = 85;   // above this it is one flat color, not the app
+      const PAPER = 40;       // per channel, how near cream counts as the app's page
+      const PAPER_PCT = 40;   // share of the lower half that has to be the page
       const OFF_CREAM = 80;   // per channel, how far from cream counts as covered
       const BLANK_PCT = 10;   // whole screen covered less than this is a bare page
       const SETTLE = 4;       // seconds before the first look
@@ -540,7 +547,7 @@ if (QUICK) {
       const START_BUDGET = 60;
       const bmpPath = path.join(os.tmpdir(), "ikasi-preflight-probe.bmp");
 
-      // The two numbers above, as percents, or null if the image could not be
+      // The three numbers above, as percents, or null if the image could not be
       // measured at all.
       function measure(png) {
         fs.rmSync(bmpPath, { force: true });
@@ -556,7 +563,7 @@ if (QUICK) {
         const bpp = b.readUInt16LE(28);
         if (!w || !h || (bpp !== 24 && bpp !== 32)) return null;
         const stride = Math.floor((bpp * w + 31) / 32) * 4;
-        let covered = 0, total = 0, dark = 0, low = 0;
+        let covered = 0, total = 0, dark = 0, low = 0, paper = 0;
         for (let y = 0; y < h; y++) {
           const at = (rows > 0 ? h - 1 - y : y) / h;   // 0 is the top of the screen
           const lower = at >= LOW_FROM && at < LOW_TO;
@@ -566,15 +573,18 @@ if (QUICK) {
             // BMP rows are BGR, not RGB.
             const R = b[i + 2], G = b[i + 1], B = b[i];
             total++;
-            if (Math.max(Math.abs(R - CREAM[0]), Math.abs(G - CREAM[1]),
-                         Math.abs(B - CREAM[2])) > OFF_CREAM) covered++;
+            const far = Math.max(Math.abs(R - CREAM[0]), Math.abs(G - CREAM[1]),
+                                 Math.abs(B - CREAM[2]));
+            if (far > OFF_CREAM) covered++;
             if (!lower) continue;
             low++;
+            if (far <= PAPER) paper++;
             if (0.299 * R + 0.587 * G + 0.114 * B < DARK) dark++;
           }
         }
         if (!total || !low) return null;
         return { dark: Math.round((dark * 1000) / low) / 10,
+                 paper: Math.round((paper * 100) / low),
                  covered: Math.round((covered * 100) / total) };
       }
 
@@ -585,7 +595,9 @@ if (QUICK) {
        * simulator too, and a normal first launch 14.8. So the bar is 0.5. If
        * the loading screen ever gets words in it, this has to change.
        */
-      function isDrawn(d) { return d !== null && d.dark >= DRAWN_PCT && d.dark <= DRAWN_MAX; }
+      function isDrawn(d) {
+        return d !== null && d.dark >= DRAWN_PCT && d.dark <= DRAWN_MAX && d.paper >= PAPER_PCT;
+      }
 
       console.log("\npreflight: launch matrix");
       for (const rt of runtimes) {
@@ -698,6 +710,11 @@ if (QUICK) {
               "% of the lower half, expected at most " + DRAWN_MAX + "%)");
             console.log("      The process is alive and the screen is a single dark color.");
             console.log("      That is the launch placeholder: no first frame ever arrived.");
+          } else if (drawn.dark >= DRAWN_PCT && drawn.paper < PAPER_PCT) {
+            fail(label, "the app's page never came up in " + total + "s" + after + "  (" + drawn.paper +
+              "% of the lower half, needs " + PAPER_PCT + "%)");
+            console.log("      The process is alive, but the picture is not the app. Open the shot");
+            console.log("      below: it is most likely the iPhone's own home screen.");
           } else if (drawn.covered < BLANK_PCT) {
             fail(label, "still blank after " + total + "s" + after + "  (" + drawn.dark +
               "% of the lower half, needs " + DRAWN_PCT + "%)");
