@@ -494,35 +494,40 @@ if (QUICK) {
       /*
        * Has it drawn anything?
        *
-       * The app paints a cream page, #F8F7F5, under a dark green header, and a
-       * clean install covers most of that page with an onboarding sheet. So a
-       * screen the app has drawn puts a large share of its pixels a long way
-       * from cream, while a blank launch leaves cream and the status bar. The
-       * status bar is far too small to reach the threshold, which is the point:
-       * the blank 1.6 shot scored 0.
+       * Two numbers come out of each screenshot. The one that decides is how
+       * much of the lower half is dark. The loading screen has the whole scene
+       * at the top, sheep and all, but only blank white and gray cards below
+       * it. Once the app has loaded, that half has words and buttons in it,
+       * on the home screen and on the sheets that cover it on a first launch.
        *
-       * Far from cream is not the same as drawn, though, so the share is held
-       * between two bounds rather than above one. Black is as far from cream as
-       * a pixel can get, so a flat black frame scores 100 and a lower bound on
-       * its own would wave it through. That is not hypothetical here: the app
-       * shows nothing but black for its first seconds while it waits on its
-       * first frame, so an early look can land inside that gap and grade the
-       * launch placeholder as a perfect render. A real screen is a mixture of
-       * cream page, white sheet and dark green header, and lands between the
-       * bounds. A screen of any one flat color lands at 0 or at 100.
+       * It used to be the share of the whole screen that was far from cream.
+       * That stopped working in 1.17, when the scene arrived. It is on both
+       * screens and fills most of the score, so on the same phone the loading
+       * screen scored 29 and the loaded app 28.
+       *
+       * Black is the other thing to rule out. The app shows nothing but black
+       * for its first seconds while it waits on its first frame, and that is
+       * 100 percent dark. So the share is held between two bounds. The strip
+       * at the bottom is left out, because the home indicator is black there
+       * on every screen.
+       *
+       * The second number, how much of the whole screen is far from cream,
+       * only picks the message when a launch fails. It tells a bare cream
+       * screen, which is a webview that never loaded, from a loading screen
+       * that never finished.
        *
        * No image library, because the gate should not grow dependencies to
        * check a PNG. sips ships with macOS and writes BMP, which is a header
-       * followed by raw rows, and plain Node can read that. Downsampling to a
-       * small grid first does the averaging for us and keeps the arithmetic to
-       * a few hundred pixels.
+       * followed by raw rows, and plain Node can read that.
        */
       const CREAM = [0xF8, 0xF7, 0xF5];
-      const GRID = 16;        // downsample to GRID x GRID before measuring
-      const OFF_CREAM = 80;   // per channel, how far from cream reads as drawn
-      const DRAWN_PCT = 30;   // share of the grid that has to be that far off
+      const PROBE_W = 240, PROBE_H = 480;  // small, but text still reads as dark
+      const LOW_FROM = 0.5, LOW_TO = 0.94; // the lower half, without the home indicator
+      const DARK = 140;       // brightness, 0 to 255, under which a pixel is dark
+      const DRAWN_PCT = 0.5;  // share of the lower half that has to be dark
       const DRAWN_MAX = 85;   // above this it is one flat color, not the app
-      const BLANK_PCT = 10;   // below this nothing was drawn at all
+      const OFF_CREAM = 80;   // per channel, how far from cream counts as covered
+      const BLANK_PCT = 10;   // whole screen covered less than this is a bare page
       const SETTLE = 4;       // seconds before the first look
       const POLL = 2;         // seconds between looks after that
       const BUDGET = 30;      // seconds before a screen is called blank
@@ -535,55 +540,52 @@ if (QUICK) {
       const START_BUDGET = 60;
       const bmpPath = path.join(os.tmpdir(), "ikasi-preflight-probe.bmp");
 
-      // Percent of the shot that is substantially off cream, or null if the
-      // image could not be measured at all.
-      function drawnPercent(png) {
+      // The two numbers above, as percents, or null if the image could not be
+      // measured at all.
+      function measure(png) {
         fs.rmSync(bmpPath, { force: true });
-        const r = sh("sips", ["-z", String(GRID), String(GRID),
+        const r = sh("sips", ["-z", String(PROBE_H), String(PROBE_W),
           "--setProperty", "format", "bmp", png, "--out", bmpPath]);
         if (!r.ok || !fs.existsSync(bmpPath)) return null;
         const b = fs.readFileSync(bmpPath);
         if (b.length < 54) return null;
         const off = b.readUInt32LE(10);
         const w = b.readInt32LE(18);
-        const h = Math.abs(b.readInt32LE(22));
+        const rows = b.readInt32LE(22);   // negative when the top row comes first
+        const h = Math.abs(rows);
         const bpp = b.readUInt16LE(28);
         if (!w || !h || (bpp !== 24 && bpp !== 32)) return null;
         const stride = Math.floor((bpp * w + 31) / 32) * 4;
-        let drawn = 0, total = 0;
+        let covered = 0, total = 0, dark = 0, low = 0;
         for (let y = 0; y < h; y++) {
+          const at = (rows > 0 ? h - 1 - y : y) / h;   // 0 is the top of the screen
+          const lower = at >= LOW_FROM && at < LOW_TO;
           for (let x = 0; x < w; x++) {
             const i = off + y * stride + x * (bpp / 8);
             if (i + 2 >= b.length) continue;
-            total++;
             // BMP rows are BGR, not RGB.
-            if (Math.max(Math.abs(b[i + 2] - CREAM[0]),
-                         Math.abs(b[i + 1] - CREAM[1]),
-                         Math.abs(b[i] - CREAM[2])) > OFF_CREAM) drawn++;
+            const R = b[i + 2], G = b[i + 1], B = b[i];
+            total++;
+            if (Math.max(Math.abs(R - CREAM[0]), Math.abs(G - CREAM[1]),
+                         Math.abs(B - CREAM[2])) > OFF_CREAM) covered++;
+            if (!lower) continue;
+            low++;
+            if (0.299 * R + 0.587 * G + 0.114 * B < DARK) dark++;
           }
         }
-        return total ? Math.round((drawn * 100) / total) : null;
+        if (!total || !low) return null;
+        return { dark: Math.round((dark * 1000) / low) / 10,
+                 covered: Math.round((covered * 100) / total) };
       }
 
       /*
-       * Measured over three full matrix runs, eighteen shots, a drawn screen
-       * scores 38, 43 or 61 and nothing else. Cream and white score 0, black
-       * scores 100.
-       *
-       * The lower bound sat at 15 and let something through. The home screen
-       * paints its skeleton first, a green header over empty placeholder
-       * cards with no text in them, and that scores 19. It is a real screen,
-       * so the gate called it drawn and stopped looking, which meant a pass
-       * that only proved the webview had mounted. On iOS 27 the 17e did that
-       * on two runs out of three.
-       *
-       * So the bar is 30, in the clear gap between the skeleton at 19 and the
-       * lowest real screen at 38. Anything below it is still on its way, and
-       * the poll keeps looking until the content lands or the budget runs
-       * out. If a future device draws a genuine screen under 30, widen the
-       * gap rather than lowering the bar back onto the skeleton.
+       * Measured 2026-12-26 on 1.17, at three phone sizes in five scenes. The
+       * loading screen scored 0 all fifteen times, and the loaded home screen
+       * 1.4 to 3.3. A copy of the app frozen while loading scored 0 on a
+       * simulator too, and a normal first launch 14.8. So the bar is 0.5. If
+       * the loading screen ever gets words in it, this has to change.
        */
-      function isDrawn(d) { return d !== null && d >= DRAWN_PCT && d <= DRAWN_MAX; }
+      function isDrawn(d) { return d !== null && d.dark >= DRAWN_PCT && d.dark <= DRAWN_MAX; }
 
       console.log("\npreflight: launch matrix");
       for (const rt of runtimes) {
@@ -625,7 +627,7 @@ if (QUICK) {
               live = running();
               if (!live) break;
               sh("xcrun", ["simctl", "io", d.udid, "screenshot", "--type=png", shot]);
-              drawn = drawnPercent(shot);
+              drawn = measure(shot);
               // Keep looking while the score is outside the bounds at either
               // end. Both blankness and the black placeholder are states the app
               // is expected to pass through, so neither one ends the wait early.
@@ -674,7 +676,7 @@ if (QUICK) {
           } else if (drawn === null) {
             warn(label, "running after " + total + "s, but the screenshot could not be measured");
           } else if (isDrawn(drawn)) {
-            pass(label, "drew in " + total + "s" + after + "  (" + drawn + "% of the screen)");
+            pass(label, "drew in " + total + "s" + after + "  (" + drawn.dark + "% of the lower half)");
             // Neither is a failure, but both are the 1.6 bug in slow motion,
             // and the next device or the next runtime may be the one that
             // runs out. A device that only drew the second time is the louder
@@ -691,22 +693,22 @@ if (QUICK) {
             if (started > SETTLE + POLL * 2) {
               warn(label, "the simulator took " + started + "s just to start the process");
             }
-          } else if (drawn > DRAWN_MAX) {
-            fail(label, "still one flat dark screen after " + total + "s" + after + "  (" + drawn +
-              "% of the screen, expected at most " + DRAWN_MAX + "%)");
+          } else if (drawn.dark > DRAWN_MAX) {
+            fail(label, "still one flat dark screen after " + total + "s" + after + "  (" + drawn.dark +
+              "% of the lower half, expected at most " + DRAWN_MAX + "%)");
             console.log("      The process is alive and the screen is a single dark color.");
             console.log("      That is the launch placeholder: no first frame ever arrived.");
-          } else if (drawn < BLANK_PCT) {
-            fail(label, "still blank after " + total + "s" + after + "  (" + drawn +
-              "% of the screen, needs " + DRAWN_PCT + "%)");
+          } else if (drawn.covered < BLANK_PCT) {
+            fail(label, "still blank after " + total + "s" + after + "  (" + drawn.dark +
+              "% of the lower half, needs " + DRAWN_PCT + "%)");
             console.log("      The process is alive and drawing nothing. Open the shot below:");
             console.log("      a bare cream screen is a webview that never loaded.");
           } else {
             // Raising the bar past the skeleton made this its own outcome. It
             // is not the blank screen above: something drew, it just never
             // became a screen with any content on it.
-            fail(label, "stopped part drawn after " + total + "s" + after + "  (" + drawn +
-              "% of the screen, needs " + DRAWN_PCT + "%)");
+            fail(label, "stopped part drawn after " + total + "s" + after + "  (" + drawn.dark +
+              "% of the lower half, needs " + DRAWN_PCT + "%)");
             console.log("      The process is alive and the frame is stuck partway. Open the shot");
             console.log("      below: placeholder cards with no text are vocabulary that never came.");
           }
