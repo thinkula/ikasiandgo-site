@@ -2219,8 +2219,8 @@
       "cefr": "B1",
       "topic": "culture",
       "pronunciation": "er-ree-AL-deh-ah (h is silent)",
-      "notes": "Herrialdea is a territory or region. Euskal Herria has seven territories, herrialdeak, four in Spain and three in France. The same word also means a country.",
-      "notesEs": "Herrialdea es territorio o región. Euskal Herria tiene siete territorios, herrialdeak, cuatro en España y tres en Francia. La misma palabra también significa país.",
+      "notes": "Herrialdea is a territory or region. Euskal Herria has seven territories (herrialdeak). Four are in Spain and three are in France. The same word also means a country.",
+      "notesEs": "Herrialdea es territorio o región. Euskal Herria tiene siete territorios (herrialdeak). Cuatro están en España y tres en Francia. La misma palabra también significa país.",
       "example": {
         "basque": "Herrialdea ederra da.",
         "english": "The region is beautiful.",
@@ -2973,8 +2973,8 @@
       "cefr": "B1",
       "topic": "time",
       "pronunciation": "eh-tor-kee-SOO-nah",
-      "notes": "Etorkizuna is the future. Etorkizuneko is the adjective, future, and etorkizunean is in the future. It comes from etorri, to come, plus -kizun, that which will.",
-      "notesEs": "Etorkizuna es el futuro. Etorkizuneko es el adjetivo, futuro, y etorkizunean es en el futuro. Viene de etorri, venir, más -kizun, que indica lo que está por ocurrir.",
+      "notes": "Etorkizuna is the future. Etorkizuneko is the adjective (future), and etorkizunean is in the future. It joins etorri (to come) and -kizun (that which will).",
+      "notesEs": "Etorkizuna es el futuro. Etorkizuneko es el adjetivo (futuro) y etorkizunean es en el futuro. Une etorri (venir) y -kizun (lo que está por ocurrir).",
       "example": {
         "basque": "Etorkizuna argitsua da.",
         "english": "The future is bright.",
@@ -3000,13 +3000,13 @@
     {
       "id": "ezkontza",
       "basque": "Ezkontza",
-      "english": "Wedding",
-      "spanish": "Boda",
+      "english": "Wedding / Marriage",
+      "spanish": "Boda / Matrimonio",
       "cefr": "B1",
       "topic": "family",
       "pronunciation": "es-KON-tsah",
-      "notes": "Ezkontza is a wedding. Ezkondu is to marry, ezkontide is a spouse, and ezkongai is an engaged person.",
-      "notesEs": "Ezkontza es boda. Ezkondu es casarse, ezkontide es cónyuge y ezkongai es prometido.",
+      "notes": "Ezkontza is a wedding or a marriage. Ezkondu is to marry, and ezkontide is a spouse.",
+      "notesEs": "Ezkontza es boda o matrimonio. Ezkondu es casarse y ezkontide es cónyuge.",
       "example": {
         "basque": "Ezkontza ederra zen.",
         "english": "The wedding was beautiful.",
@@ -3214,8 +3214,8 @@
       "cefr": "B1",
       "topic": "culture",
       "pronunciation": "er-REE-too-ah",
-      "notes": "Erritu is ritual. Errituzko is ritual or ceremonial.",
-      "notesEs": "Erritu es rito. Errituzko es ritual o ceremonial.",
+      "notes": "Erritua is a ritual or ceremony, and erritual is the adjective.",
+      "notesEs": "Erritua es un rito o una ceremonia y erritual es el adjetivo.",
       "example": {
         "basque": "Ehorzte errituak.",
         "english": "Funeral rites.",
@@ -3374,8 +3374,8 @@
       "cefr": "B1",
       "topic": "adjectives",
       "pronunciation": "GAH-see-ah",
-      "notes": "Gazia is salty, and gatz, salt, is the root. Gatzontzi is a saltshaker. Gazta, cheese, is popularly linked to gatz, though the etymology is debated. Itsasoa gazia da means \"The sea is salty.\"",
-      "notesEs": "Gazia es salado y gatz, sal, es la raíz. Gatzontzi es salero. Gazta, queso, se relaciona popularmente con gatz, aunque la etimología es discutida. Itsasoa gazia da significa \"El mar es salado\".",
+      "notes": "Gazia is salty. The root is gatz (salt). Gatzontzi is a saltshaker. Itsasoa gazia da means \"The sea is salty.\"",
+      "notesEs": "Gazia es salado. La raíz es gatz (sal). Gatzontzi es salero. Itsasoa gazia da significa \"El mar es salado\".",
       "example": {
         "basque": "Itsasoa gazia da.",
         "english": "The sea is salty.",
@@ -6114,8 +6114,8 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "es-koo-BEE-deh-ak",
-      "notes": "Eskubideak are rights, esku, hand, plus bide, path. Oinarrizko eskubideak are fundamental rights, and hizkuntza eskubideak are language rights.",
-      "notesEs": "Eskubideak son los derechos, de esku, mano, más bide, camino. Oinarrizko eskubideak son los derechos fundamentales e hizkuntza eskubideak son los derechos lingüísticos.",
+      "notes": "Eskubideak are rights. The word joins esku (hand) and bide (path). Oinarrizko eskubideak are fundamental rights, and hizkuntza eskubideak are language rights.",
+      "notesEs": "Eskubideak son los derechos. La palabra une esku (mano) y bide (camino). Oinarrizko eskubideak son los derechos fundamentales e hizkuntza eskubideak son los derechos lingüísticos.",
       "example": {
         "basque": "Eskubideak babestu behar dira.",
         "english": "Rights must be protected.",
@@ -6818,12 +6818,12 @@
       "cefr": "B1",
       "topic": "body",
       "pronunciation": "ghee-BEH-lah",
-      "notes": "Gibela is the liver. In eastern dialects gibel also means back or rear, as in gibelean, behind. Ahate-gibela is duck liver.",
-      "notesEs": "Gibela es el hígado. En los dialectos orientales gibel también significa parte de atrás, como en gibelean, detrás. Ahate-gibela es hígado de pato.",
+      "notes": "Gibela is the liver. In eastern dialects gibel also means back or rear, as in gibelean (behind). Ahate-gibela is duck liver.",
+      "notesEs": "Gibela es el hígado. En los dialectos orientales gibel también significa parte de atrás, como en gibelean (detrás). Ahate-gibela es hígado de pato.",
       "example": {
         "basque": "Gibela aztertu behar dut.",
-        "english": "I need to get my liver checked.",
-        "spanish": "Tengo que revisarme el hígado."
+        "english": "I have to examine the liver.",
+        "spanish": "Tengo que examinar el hígado."
       }
     },
     {
@@ -7203,7 +7203,7 @@
       "topic": "food",
       "pronunciation": "ER-reh",
       "notes": "Erre is to grill or roast. Txuleta errea is grilled steak, and erretegia is a grill restaurant. Erre also means to burn or to smoke cigarettes. Egurra erre is to burn wood. The rr is a rolled r.",
-      "notesEs": "Erre es asar, a la parrilla o al horno. Txuleta errea es chuletón a la brasa y erretegia es asador. Erre también significa quemar o fumar cigarrillos. Egurra erre es quemar leña. La rr es vibrante, como en español.",
+      "notesEs": "Erre es asar, a la parrilla o al horno. Txuleta errea es chuleta asada y erretegia es asador. Erre también significa quemar o fumar cigarrillos. Egurra erre es quemar leña. La rr es vibrante, como en español.",
       "example": {
         "basque": "Haragia erretzen dut.",
         "english": "I grill the meat.",
@@ -8802,8 +8802,8 @@
       "cefr": "B1",
       "topic": "greetings",
       "pronunciation": "gai-NEH-rah",
-      "notes": "Gainera is moreover, besides, or in addition. It is gain, top or above, plus -era. Gainera, merkeagoa da means \"Moreover, it is cheaper.\"",
-      "notesEs": "Gainera es además. Es gain, parte de arriba o encima, más -era. Gainera, merkeagoa da significa \"Además, es más barato\".",
+      "notes": "Gainera is moreover, besides, or in addition. It is built on gain (top or above). Gainera, merkeagoa da means \"Moreover, it is cheaper.\"",
+      "notesEs": "Gainera es además. Se forma sobre gain (parte de arriba o encima). Gainera, merkeagoa da significa \"Además, es más barato\".",
       "example": {
         "basque": "Gainera, oso polita da.",
         "english": "Moreover, it is very nice.",
@@ -9507,12 +9507,12 @@
       "cefr": "B1",
       "topic": "greetings",
       "pronunciation": "EH-san NAH-ee doot",
-      "notes": "Esan nahi dut is I mean, or what I mean is. It is esan, to say, plus nahi, want, plus dut, I have or do, so it is literally \"I want to say.\" Zer esan nahi duzu? means \"What do you mean?\" Hori esan nahi dut means \"That is what I mean.\"",
-      "notesEs": "Esan nahi dut es \"Quiero decir\". Es esan, decir, más nahi, querer, más dut, la forma de yo del auxiliar, así que se forma igual que en español. Zer esan nahi duzu? significa \"¿Qué quieres decir?\". Hori esan nahi dut significa \"Eso es lo que quiero decir\".",
+      "notes": "Esan nahi dut is \"I mean\" or \"what I mean is.\" It joins esan (to say), nahi (want), and dut (I have or do), so it is literally \"I want to say.\" Zer esan nahi duzu? means \"What do you mean?\"",
+      "notesEs": "Esan nahi dut es \"Quiero decir\". Une esan (decir), nahi (querer) y dut (la forma de yo del auxiliar), así que se forma igual que en español. Zer esan nahi duzu? significa \"¿Qué quieres decir?\".",
       "example": {
-        "basque": "Esan nahi dut, ez dakit ziur.",
-        "english": "What I mean is I am not sure.",
-        "spanish": "Quiero decir, no lo sé seguro."
+        "basque": "Hori esan nahi dut.",
+        "english": "That is what I mean.",
+        "spanish": "Eso es lo que quiero decir."
       }
     },
     {
@@ -9539,8 +9539,8 @@
       "cefr": "B1",
       "topic": "greetings",
       "pronunciation": "eh-SAL-dee-ah",
-      "notes": "Esaldia is a phrase or sentence, usually explained as esan, to say, plus -aldi, an instance. Esaldi laburra is a short phrase, and esamoldea is a set phrase. Hitzaldia, a speech, is built the same way.",
-      "notesEs": "Esaldia es una frase u oración, que suele explicarse como esan, decir, más -aldi, una ocasión. Esaldi laburra es una frase corta y esamoldea es una frase hecha. Hitzaldia, un discurso, se forma igual.",
+      "notes": "Esaldia is a phrase or sentence. Esaldi laburra is a short phrase, and esamoldea is a set phrase.",
+      "notesEs": "Esaldia es una frase u oración. Esaldi laburra es una frase corta y esamoldea es una frase hecha.",
       "example": {
         "basque": "Esaldi hori ikasi dut.",
         "english": "I have learned that phrase.",
@@ -10371,8 +10371,8 @@
       "cefr": "B1",
       "topic": "family",
       "pronunciation": "es-kon-GAH-beh-ah",
-      "notes": "Ezkongabea is single, ezkondu, to marry, plus gabea, without, so literally without marrying. Ezkongabe bizi is to live single.",
-      "notesEs": "Ezkongabea es soltero, de ezkondu, casarse, más gabea, sin, así que literalmente sin casarse. Ezkongabe bizi es vivir soltero.",
+      "notes": "Ezkongabea is single. It joins ezkondu (to marry) and gabea (without), so it is literally without marrying. Ezkongabe bizi is to live single.",
+      "notesEs": "Ezkongabea es soltero. Une ezkondu (casarse) y gabea (sin), así que es literalmente sin casarse. Ezkongabe bizi es vivir soltero.",
       "example": {
         "basque": "Oraindik ezkongabea naiz.",
         "english": "I am still single.",
@@ -10403,8 +10403,8 @@
       "cefr": "B1",
       "topic": "family",
       "pronunciation": "fah-MEE-lee-ah sah-BAH-lah",
-      "notes": "Familia zabala is extended family. It is familia, family, plus zabala, wide or broad.",
-      "notesEs": "Familia zabala es familia extensa. Es familia, familia, más zabala, ancho o amplio.",
+      "notes": "Familia zabala is extended family. It joins familia (family) and zabala (wide or broad).",
+      "notesEs": "Familia zabala es familia extensa. Une la palabra familia y zabala (ancho o amplio).",
       "example": {
         "basque": "Familia zabalarekin biltzen gara Gabonetan.",
         "english": "We gather with the extended family at Christmas.",
@@ -12147,8 +12147,8 @@
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "GATS GOO-chee-koh",
-      "notes": "Gatz gutxiko is low-salt or low-sodium. It is gatz, salt, plus gutxi, little, plus -ko. Gatz gutxiko dieta is a low-salt diet.",
-      "notesEs": "Gatz gutxiko es bajo en sal o bajo en sodio. Es gatz, sal, más gutxi, poco, más -ko. Gatz gutxiko dieta es dieta baja en sal.",
+      "notes": "Gatz gutxiko is low-salt or low-sodium. It joins gatz (salt), gutxi (little), and -ko. Gatz gutxiko dieta is a low-salt diet.",
+      "notesEs": "Gatz gutxiko es bajo en sal o bajo en sodio. Une gatz (sal), gutxi (poco) y -ko. Gatz gutxiko dieta es dieta baja en sal.",
       "example": {
         "basque": "Gatz gutxiko elikadura gomendatzen dut.",
         "english": "I recommend a low-salt diet.",
@@ -16173,8 +16173,8 @@
       "cefr": "B1",
       "topic": "city",
       "pronunciation": "eh-tor-BEE-deh-ah",
-      "notes": "Etorbidea is an avenue. It is etorri, to come, plus bide, way.",
-      "notesEs": "Etorbidea es avenida. Es etorri, venir, más bide, camino.",
+      "notes": "Etorbidea is an avenue. It joins etorri (to come) and bide (way).",
+      "notesEs": "Etorbidea es avenida. Une etorri (venir) y bide (camino).",
       "example": {
         "basque": "Etorbidea luzea eta zabala da.",
         "english": "The avenue is long and wide.",
@@ -16574,7 +16574,7 @@
       "topic": "home",
       "pronunciation": "GHEEL-tsah",
       "notes": "Giltza is key. The same word is a wrench, and in music a clef.",
-      "notesEs": "Giltza es llave. La misma palabra es una llave inglesa y, en música, una clave.",
+      "notesEs": "Giltza es llave. La misma palabra es una llave de tuercas y, en música, una clave.",
       "example": {
         "basque": "Etxeko giltza.",
         "english": "The house key.",
