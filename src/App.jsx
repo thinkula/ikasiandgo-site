@@ -5076,7 +5076,8 @@ function PairsScreen(props){
                 {show?(
                   <div style={{textAlign:"center",width:"100%",padding:sizeCfg.pairs<=6?"0 4px":"0 1px"}}>
                     <FitText text={card.text} max={fzMax} min={FZ_MIN} color={isMatched?"#19A85A":isMismatched?"#EF4444":"#1A1A1A"}/>
-                    <div style={{marginTop:3,fontSize:11,fontWeight:900,letterSpacing:0.5,color:isMatched?"#19A85A":isMismatched?"#EF4444":card.type==='basque'?"#19A85A":"#8E8E93",backgroundColor:isMatched?"rgba(25,168,90,0.12)":isMismatched?"rgba(239,68,68,0.1)":card.type==='basque'?"#EDFAF3":"#E8E8E8",borderRadius:5,padding:"2px 5px",display:"inline-block"}}>{card.type==='basque'?TX('BASQUE','EUSKERA'):TX('ENGLISH','ESPAÑOL')}</div>
+                    {/* In Match each language has its own column, so the label is only for mixed boards. */}
+                    {!isMatch&&<div style={{marginTop:3,fontSize:11,fontWeight:900,letterSpacing:0.5,color:isMatched?"#19A85A":isMismatched?"#EF4444":card.type==='basque'?"#19A85A":"#8E8E93",backgroundColor:isMatched?"rgba(25,168,90,0.12)":isMismatched?"rgba(239,68,68,0.1)":card.type==='basque'?"#EDFAF3":"#E8E8E8",borderRadius:5,padding:"2px 5px",display:"inline-block"}}>{card.type==='basque'?TX('BASQUE','EUSKERA'):TX('ENGLISH','ESPAÑOL')}</div>}
                   </div>
                 ):(
                   <p style={{margin:0,fontSize:sizeCfg.pairs<=4?36:sizeCfg.pairs<=6?28:22,fontWeight:900,color:"rgba(255,255,255,0.4)",position:"relative",zIndex:1}}>?</p>
@@ -6886,13 +6887,15 @@ function BasqueKitchenScreen(props){
 // stretch of time (Euskaltzaindia, note under euri). Sun tomorrow is "the sun
 // will come out": eguzkia egin is a northern form, and eguzkitsu egongo da
 // turned up nowhere.
+// clash is what a kind cannot be paired with, because the two do not happen
+// together or say opposite things. Good weather goes only with sun or heat.
 var WX_MAKES=["egiten du","makes","hace"],WX_MADE=["egin zuen","made","hizo"],WX_WILLMAKE=["egingo du","will make","hará"];
 var WEATHER=[
   {k:"sun",e:"☀️",l:["Sun","Sol"],clash:["cloud","rain","drizzle","snow","hail","fog","bad"],
     now:{p:[["eguzkitsu","sunny","soleado"],["dago","is","está"]],en:"it is sunny",es:"está soleado",n:["Eguzkitsu joins eguzki (sun) and -tsu (full of). Dago comes from egon, to be.","Eguzkitsu une eguzki (sol) y -tsu (lleno de). Dago viene de egon, estar."]},
     past:{p:[["eguzkitsu","sunny","soleado"],["zegoen","was","estaba"]],en:"it was sunny",es:"estaba soleado",n:["Zegoen is the past of dago. Both come from egon, to be.","Zegoen es el pasado de dago. Los dos vienen de egon, estar."]},
     fut:{p:[["eguzkia","the sun","el sol"],["aterako da","will come out","saldrá"]],en:"the sun will come out",es:"saldrá el sol",n:["Aterako da comes from atera, to come out.","Aterako da viene de atera, salir."]}},
-  {k:"cloud",e:"☁️",l:["Clouds","Nubes"],clash:["sun"],
+  {k:"cloud",e:"☁️",l:["Clouds","Nubes"],clash:["sun","fog","good"],
     now:{p:[["hodeitsu","cloudy","nublado"],["dago","is","está"]],en:"it is cloudy",es:"está nublado",n:["Hodeitsu joins hodei (cloud) and -tsu (full of). Dago comes from egon, to be.","Hodeitsu une hodei (nube) y -tsu (lleno de). Dago viene de egon, estar."]},
     past:{p:[["hodeitsu","cloudy","nublado"],["zegoen","was","estaba"]],en:"it was cloudy",es:"estaba nublado",n:["Zegoen is the past of dago. Both come from egon, to be.","Zegoen es el pasado de dago. Los dos vienen de egon, estar."]},
     fut:{p:[["hodeitsu","cloudy","nublado"],["egongo da","will be","estará"]],en:"it will be cloudy",es:"estará nublado",n:["Egongo da is the future of egon, to be.","Egongo da es el futuro de egon, estar."]}},
@@ -6900,39 +6903,39 @@ var WEATHER=[
     now:{p:[["euria","rain","lluvia"],["ari du","is falling now","está cayendo ahora"]],en:"it is raining",es:"está lloviendo",n:["Euria ari du is for rain falling right now. For rain in general, say euria egiten du.","Euria ari du se dice de la lluvia que cae ahora mismo. Para la lluvia en general se dice euria egiten du."]},
     past:{p:[["euria","rain","lluvia"],WX_MADE],en:"it rained",es:"llovió",n:["Euria egin zuen is literally it made rain.","Euria egin zuen es literalmente hizo lluvia."]},
     fut:{p:[["euria","rain","lluvia"],WX_WILLMAKE],en:"it will rain",es:"lloverá",n:["Euria egingo du is literally it will make rain.","Euria egingo du es literalmente hará lluvia."]}},
-  {k:"drizzle",e:"🌦️",l:["Drizzle","Llovizna"],clash:["sun","rain","snow","hail","good"],
+  {k:"drizzle",e:"🌦️",l:["Drizzle","Llovizna"],clash:["sun","rain","snow","hail","good","hot"],
     now:{p:[["zirimiria","drizzle","llovizna"],["ari du","is falling now","está cayendo ahora"]],en:"it is drizzling",es:"está lloviznando",n:["Zirimiria is rain that falls in very fine drops. Zirimiria ari du is for drizzle falling right now.","Zirimiria es lluvia que cae en gotas muy finas. Zirimiria ari du se dice de la llovizna que cae ahora mismo."]},
     past:{p:[["zirimiria","drizzle","llovizna"],WX_MADE],en:"it drizzled",es:"lloviznó",n:["Zirimiria egin zuen is literally it made drizzle.","Zirimiria egin zuen es literalmente hizo llovizna."]},
     fut:{p:[["zirimiria","drizzle","llovizna"],WX_WILLMAKE],en:"it will drizzle",es:"lloviznará",n:["Zirimiria egingo du is literally it will make drizzle.","Zirimiria egingo du es literalmente hará llovizna."]}},
-  {k:"snow",e:"🌨️",l:["Snow","Nieve"],clash:["sun","good","hot","drizzle"],
+  {k:"snow",e:"🌨️",l:["Snow","Nieve"],clash:["sun","good","hot","drizzle","hail"],
     now:{p:[["elurra","snow","nieve"],["ari du","is falling now","está cayendo ahora"]],en:"it is snowing",es:"está nevando",n:["Elurra ari du is for snow falling right now. For snow in general, say elurra egiten du.","Elurra ari du se dice de la nieve que cae ahora mismo. Para la nieve en general se dice elurra egiten du."]},
     past:{p:[["elurra","snow","nieve"],WX_MADE],en:"it snowed",es:"nevó",n:["Elurra egin zuen is literally it made snow.","Elurra egin zuen es literalmente hizo nieve."]},
     fut:{p:[["elurra","snow","nieve"],WX_WILLMAKE],en:"it will snow",es:"nevará",n:["Elurra egingo du is literally it will make snow.","Elurra egingo du es literalmente hará nieve."]}},
-  {k:"hail",e:"🧊",l:["Hail","Granizo"],clash:["sun","drizzle","hot","good"],
+  {k:"hail",e:"🧊",l:["Hail","Granizo"],clash:["sun","drizzle","hot","good","snow","fog"],
     now:{p:[["txingorra","hail","granizo"],["ari du","is falling now","está cayendo ahora"]],en:"it is hailing",es:"está granizando",n:["Txingorra ari du is for hail falling right now.","Txingorra ari du se dice del granizo que cae ahora mismo."]},
     past:{p:[["txingorra","hail","granizo"],WX_MADE],en:"it hailed",es:"granizó",n:["Txingorra egin zuen is literally it made hail.","Txingorra egin zuen es literalmente hizo granizo."]},
     fut:{p:[["txingorra","hail","granizo"],WX_WILLMAKE],en:"it will hail",es:"granizará",n:["Txingorra egingo du is literally it will make hail.","Txingorra egingo du es literalmente hará granizo."]}},
-  {k:"wind",e:"💨",l:["Wind","Viento"],clash:[],
+  {k:"wind",e:"💨",l:["Wind","Viento"],clash:["fog","good"],
     now:{p:[["haizea","the wind","el viento"],["dabil","goes around","anda"]],en:"it is windy",es:"hace viento",n:["Dabil comes from ibili, to walk or go around. In Basque the wind goes around.","Dabil viene de ibili, andar. En euskera el viento anda."]},
     past:{p:[["haizea","the wind","el viento"],["zebilen","was going around","andaba"]],en:"it was windy",es:"hacía viento",n:["Zebilen is the past of dabil. Both come from ibili, to walk or go around.","Zebilen es el pasado de dabil. Los dos vienen de ibili, andar."]},
     fut:{p:[["haizea","the wind","el viento"],["ibiliko da","will go around","andará"]],en:"it will be windy",es:"hará viento",n:["Ibiliko da is the future of ibili, to walk or go around.","Ibiliko da es el futuro de ibili, andar."]}},
-  {k:"fog",e:"🌫️",l:["Fog","Niebla"],clash:["sun","good"],
+  {k:"fog",e:"🌫️",l:["Fog","Niebla"],clash:["sun","good","cloud","wind","hail","hot"],
     now:{p:[["lainoa","fog","niebla"],["dago","there is","hay"]],en:"it is foggy",es:"hay niebla",n:["Lainoa dago is literally there is fog. Dago comes from egon, to be.","Lainoa dago es literalmente hay niebla. Dago viene de egon, estar."]},
     past:{p:[["lainoa","fog","niebla"],["zegoen","there was","había"]],en:"it was foggy",es:"había niebla",n:["Zegoen is the past of dago. Both come from egon, to be.","Zegoen es el pasado de dago. Los dos vienen de egon, estar."]},
     fut:{p:[["lainoa","fog","niebla"],["egongo da","there will be","habrá"]],en:"it will be foggy",es:"habrá niebla",n:["Egongo da is the future of egon, to be.","Egongo da es el futuro de egon, estar."]}},
-  {k:"cold",e:"🥶",l:["Cold","Frío"],clash:["hot"],
+  {k:"cold",e:"🥶",l:["Cold","Frío"],clash:["hot","good"],
     now:{p:[["hotz","cold","frío"],WX_MAKES],also:"hotz dago",en:"it is cold",es:"hace frío",n:["Hotz egiten du is literally it makes cold. Spanish says it the same way, with hace frío.","Hotz egiten du es literalmente hace frío, igual que en español."]},
     past:{p:[["hotz","cold","frío"],WX_MADE],en:"it was cold",es:"hizo frío",n:["Hotz egin zuen is literally it made cold.","Hotz egin zuen es literalmente hizo frío, igual que en español."]},
     fut:{p:[["hotz","cold","frío"],WX_WILLMAKE],en:"it will be cold",es:"hará frío",n:["Hotz egingo du is literally it will make cold.","Hotz egingo du es literalmente hará frío, igual que en español."]}},
-  {k:"hot",e:"🥵",l:["Heat","Calor"],clash:["cold","snow","hail"],
+  {k:"hot",e:"🥵",l:["Heat","Calor"],clash:["cold","snow","hail","drizzle","fog","bad"],
     now:{p:[["bero","heat","calor"],WX_MAKES],also:"bero dago",en:"it is hot",es:"hace calor",n:["Bero egiten du is literally it makes heat. Spanish says it the same way, with hace calor.","Bero egiten du es literalmente hace calor, igual que en español."]},
     past:{p:[["bero","heat","calor"],WX_MADE],en:"it was hot",es:"hizo calor",n:["Bero egin zuen is literally it made heat.","Bero egin zuen es literalmente hizo calor, igual que en español."]},
     fut:{p:[["bero","heat","calor"],WX_WILLMAKE],en:"it will be hot",es:"hará calor",n:["Bero egingo du is literally it will make heat.","Bero egingo du es literalmente hará calor, igual que en español."]}},
-  {k:"good",e:"👍",l:["Good","Bueno"],clash:["bad","rain","drizzle","snow","hail","fog"],
+  {k:"good",e:"👍",l:["Good","Bueno"],clash:["bad","rain","drizzle","snow","hail","fog","cloud","wind","cold"],
     now:{p:[["eguraldi","weather","tiempo"],["ona","good","bueno"],WX_MAKES],also:"eguraldi ona dago",en:"the weather is good",es:"hace buen tiempo",n:["Eguraldi ona is good weather. The describing word comes after the noun.","Eguraldi ona es buen tiempo. El adjetivo va detrás del nombre."]},
     past:{p:[["eguraldi","weather","tiempo"],["ona","good","bueno"],WX_MADE],en:"the weather was good",es:"hizo buen tiempo",n:["Eguraldi ona is good weather. The describing word comes after the noun.","Eguraldi ona es buen tiempo. El adjetivo va detrás del nombre."]},
     fut:{p:[["eguraldi","weather","tiempo"],["ona","good","bueno"],WX_WILLMAKE],en:"the weather will be good",es:"hará buen tiempo",n:["Eguraldi ona is good weather. The describing word comes after the noun.","Eguraldi ona es buen tiempo. El adjetivo va detrás del nombre."]}},
-  {k:"bad",e:"👎",l:["Bad","Malo"],clash:["good","sun"],
+  {k:"bad",e:"👎",l:["Bad","Malo"],clash:["good","sun","hot"],
     now:{p:[["eguraldi","weather","tiempo"],["txarra","bad","malo"],WX_MAKES],en:"the weather is bad",es:"hace mal tiempo",n:["Eguraldi txarra is bad weather. The describing word comes after the noun.","Eguraldi txarra es mal tiempo. El adjetivo va detrás del nombre."]},
     past:{p:[["eguraldi","weather","tiempo"],["txarra","bad","malo"],WX_MADE],en:"the weather was bad",es:"hizo mal tiempo",n:["Eguraldi txarra is bad weather. The describing word comes after the noun.","Eguraldi txarra es mal tiempo. El adjetivo va detrás del nombre."]},
     fut:{p:[["eguraldi","weather","tiempo"],["txarra","bad","malo"],WX_WILLMAKE],en:"the weather will be bad",es:"hará mal tiempo",n:["Eguraldi txarra is bad weather. The describing word comes after the noun.","Eguraldi txarra es mal tiempo. El adjetivo va detrás del nombre."]}}
@@ -8964,6 +8967,8 @@ function KoloreakScreen(props){
   // never showed others, and a missed color was gone for good.
   var deckRef=React.useRef([]);
   var retryRef=React.useRef([]);
+  // True while the question on screen is a missed color come back.
+  var backRef=React.useRef(false);
   // The run's counts live in refs. The game moves on from two places, the
   // timer after a right answer and the Next button after a miss, and neither
   // may read a count from the render it was made in.
@@ -9017,7 +9022,9 @@ function KoloreakScreen(props){
   // The next color to ask about, for question number idx (counted from 0).
   // A missed color comes back once two other questions have gone by, or
   // sooner when the rounds left are about to run out, and never straight
-  // after itself. Otherwise the palette is dealt like a deck: every color
+  // after itself. It comes back one time, and a color from the deck goes
+  // between two that come back: with no such limit, a player who missed
+  // everything was asked the same three colors all game. Otherwise the palette is dealt like a deck: every color
   // once, in a shuffled order, before any comes round again. Ids are looked
   // up in the pool each time, since the vocabulary can be refreshed mid-run.
   function draw(pool,idx){
@@ -9026,15 +9033,17 @@ function KoloreakScreen(props){
     var rq=retryRef.current.filter(function(r){return byId[r.id];});
     var left=rounds-idx;
     for(var i=0;i<rq.length;i++){
-      if(rq[i].id!==last&&(rq[i].due<=idx||left<=rq.length)){
-        var r=rq.splice(i,1)[0];retryRef.current=rq;return byId[r.id];
+      if(!backRef.current&&rq[i].id!==last&&(rq[i].due<=idx||left<=rq.length)){
+        var r=rq.splice(i,1)[0];retryRef.current=rq;backRef.current=true;return byId[r.id];
       }
     }
     retryRef.current=rq;
     var deck=deckRef.current.filter(function(id){return byId[id];});
     if(!deck.length)deck=shuffled(pool.map(function(w){return w.id;}));
     if(deck[0]===last&&deck.length>1){var t=deck[0];deck[0]=deck[1];deck[1]=t;}
-    var id=deck.shift();deckRef.current=deck;
+    var id=deck.shift();deckRef.current=deck;backRef.current=false;
+    // Dealt again before its turn to come back: that was its turn.
+    retryRef.current=rq.filter(function(r){return r.id!==id;});
     return byId[id];
   }
 
@@ -9071,7 +9080,7 @@ function KoloreakScreen(props){
     runRef.current=runRef.current+1;
     scoreRef.current=0;
     lastQuestionId.current=null;
-    deckRef.current=[];retryRef.current=[];
+    deckRef.current=[];retryRef.current=[];backRef.current=false;
     totalRef.current=0;rightRef.current=0;missesRef.current=[];lockRef.current=false;
     setScore(0);setTotal(0);setRight(0);setMisses([]);setStreak(0);setWon(false);setActive(true);setSel(null);setShowResult(false);
     var pool=getPool();
@@ -9109,7 +9118,7 @@ function KoloreakScreen(props){
     }else{
       haptic("error");sfx("wrong");
       setStreak(0);
-      retryRef.current=retryRef.current.concat([{id:question.id,due:totalRef.current+3}]);
+      if(!backRef.current)retryRef.current=retryRef.current.concat([{id:question.id,due:totalRef.current+3}]);
       // One line per color on the results screen, with the latest wrong pick.
       var ms=missesRef.current.filter(function(m){return m.q.id!==question.id;});
       ms.push({q:question,p:word});
