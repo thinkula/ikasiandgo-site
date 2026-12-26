@@ -3,6 +3,7 @@ import { Purchases } from "@revenuecat/purchases-capacitor";
 import { InAppReview } from "@capacitor-community/in-app-review";
 // Haptics helper
 function haptic(type){
+  if(!SWITCHES.vibration)return;
   try{
     if(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Haptics){
       var H=window.Capacitor.Plugins.Haptics;
@@ -73,9 +74,15 @@ function sfx(name){
 }
 function setSfxOn(on){_SFX_ON=!!on;try{STORE.set("sfx_on",on?"1":"0").catch(function(){});}catch(e){}}
 function getSfxOn(){return _SFX_ON;}
-// Txiki beside each answer in a quiz. The Menu can turn him off there.
-var _TXIKI_QUIZ=true;
-function setTxikiQuiz(on){_TXIKI_QUIZ=!!on;try{STORE.set("txiki_quiz",on?"1":"0").catch(function(){});}catch(e){}}
+// The other switches in the Menu, by the key each is saved under. All start on.
+//   vibration    the small buzz on a tap or an answer
+//   time_limits  the clocks in Tap the Word and Ordutegi. Memory Pairs has a
+//                clock only in its Timed mode, which is picked on purpose
+//   typing_quiz  quiz questions that ask for the Basque word to be typed. When
+//                off they show choices, as "Show choices instead" does
+//   txiki_quiz   Txiki beside each answer in a quiz
+var SWITCHES={vibration:true,time_limits:true,typing_quiz:true,txiki_quiz:true};
+function setSwitch(k,on){SWITCHES[k]=!!on;try{STORE.set(k,on?"1":"0").catch(function(){});}catch(e){}}
 // Storage: always use localStorage as the reliable backing store. Some native
 // bridges inject a window.storage that fails to persist across app restarts, so
 // we install our own localStorage-backed implementation unconditionally.
@@ -178,7 +185,7 @@ var STORE=(function(){
 })();
 // Load mute preference at startup (after storage polyfill is guaranteed)
 try{STORE.get("sfx_on").then(function(r){if(r&&r.value==="0")_SFX_ON=false;}).catch(function(){});}catch(e){}
-try{STORE.get("txiki_quiz").then(function(r){if(r&&r.value==="0")_TXIKI_QUIZ=false;}).catch(function(){});}catch(e){}
+Object.keys(SWITCHES).forEach(function(k){try{STORE.get(k).then(function(r){if(r&&r.value==="0")SWITCHES[k]=false;}).catch(function(){});}catch(e){}});
 // The page background behind the cards: a light warm stone. It was iOS system
 // gray (#F2F2F7), which read cool and clinical. Chips, empty dots, and tracks
 // inside white cards keep #F2F2F7; only full-screen backgrounds use this.
@@ -3827,7 +3834,7 @@ function QuizScreen(props){
   // tapping Resume used to redraw it as a typed one, with the choice shown as
   // "You typed".
   var snoozedNow=snoozeUntil&&new Date()<snoozeUntil;
-  var isSnoozed=result?!!result.snoozed:snoozedNow;
+  var isSnoozed=result?!!result.snoozed:snoozedNow||!SWITCHES.typing_quiz;
   var origType=q.mode;
   var effectiveType=isSnoozed&&origType==="typing"?"multipleChoice":origType;
   var isMC=effectiveType==="multipleChoice",isFB=effectiveType==="fillBlank",isType=effectiveType==="typing",isAnyMC=isMC||isFB;
@@ -3868,7 +3875,7 @@ function QuizScreen(props){
                 <div style={{width:38,height:38,borderRadius:"50%",backgroundColor:result.correct?"#19A85A":result.wasClose?"#F59E0B":"#EF4444",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,animation:"badgeBounce 0.4s cubic-bezier(0.34,1.56,0.64,1) 0.05s both"}}>
                   <span style={{fontSize:20,fontWeight:900,color:"#fff",lineHeight:1}}>{result.correct?"✓":result.wasClose?"≈":"✕"}</span>
                 </div>
-                <div style={{flex:1,minWidth:0,marginRight:_TXIKI_QUIZ?76:0}}>
+                <div style={{flex:1,minWidth:0,marginRight:SWITCHES.txiki_quiz?76:0}}>
                   <p style={{margin:0,fontSize:16,fontWeight:900,color:result.correct?"#19A85A":result.wasClose?"#D97706":"#EF4444",letterSpacing:-0.2}}>{resLabel}</p>
                   {!result.correct&&!isType&&snoozeCorrect&&<p style={{margin:"2px 0 0",fontSize:13,color:"#1A1A1A",fontWeight:700}}>{TX("The answer is ","La respuesta es ")}<span style={{color:result.wasClose?"#D97706":"#EF4444",fontWeight:900}}>{snoozeCorrect}</span></p>}
                   {isType&&!result.correct&&result.userAnswer&&<p style={{margin:"2px 0 0",fontSize:12,color:"#8E8E93"}}>{TX("You typed","Has escrito")} "{result.userAnswer}"</p>}
@@ -3877,7 +3884,7 @@ function QuizScreen(props){
                     count is still at the top of the screen. His words hang from
                     the top edge, so the answer keeps its whole line. The Menu can
                     turn him off. */}
-                {_TXIKI_QUIZ&&<TxikiStrip key={idx} right={result.correct} five={fiveRow}/>}
+                {SWITCHES.txiki_quiz&&<TxikiStrip key={idx} right={result.correct} five={fiveRow}/>}
               </div>
               {/* Pronunciation. A multiple-choice card already shows it under the
                   word once answered, so the pill here is left empty for those. */}
@@ -3925,7 +3932,7 @@ function QuizScreen(props){
       )}
     </div>
 
-    {snoozedNow&&(
+    {snoozedNow&&SWITCHES.typing_quiz&&(
       <div style={{backgroundColor:"#FFF8F0",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",padding:"8px calc(var(--bleed-ofs) + 16px)",display:"flex",alignItems:"center",justifyContent:"space-between",flexShrink:0,borderBottom:"1px solid #FCD34D"}}>
         <span style={{fontSize:12,fontWeight:600,color:"#D97706"}}>{TX("⏱️ Typing snoozed ("+snoozeDisplay+" left)","⏱️ Escritura en pausa (quedan "+snoozeDisplay+")")}</span>
         <button onClick={function(){setSnoozeUntil(null);}} style={{background:"none",border:"none",color:"#D97706",fontSize:11,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{TX("Resume","Reanudar")}</button>
@@ -5385,7 +5392,8 @@ function GamesScreen(props){
     // card used to read one hardcoded key, so a player whose best was on Food
     // or on Hard saw no best at all. Take the highest of whatever is stored.
     try{STORE.list('tap_best_').then(function(r){
-      var keys=(r&&r.keys)||[];
+      // With time limits off, the card shows the records set without a clock.
+      var keys=((r&&r.keys)||[]).filter(function(k){return /_slow$/.test(k)!==SWITCHES.time_limits;});
       if(!keys.length)return;
       return Promise.all(keys.map(function(k){return STORE.get(k).catch(function(){return null;});})).then(function(rows){
         var top=0;
@@ -5419,7 +5427,7 @@ function GamesScreen(props){
     {id:"koloreak",emoji:"🎨",title:"Koloreak",desc:TX("Match Basque color words to real color swatches, and guess the color from the word","Relaciona los colores en euskera con muestras de color reales y adivina el color a partir de la palabra"),tag:TX("Colors","Colores"),color:"#7C3AED",dark:"#4C1D95",fn:onKoloreak,best:kolBest,stats:[TX("32 colors","32 colores"),"A1-B2",TX("Two modes","Dos modos")],pro:false},
     {id:"txoko",emoji:"👨‍🍳",title:TX("Basque Kitchen","Cocina vasca"),desc:TX("Cook 31 Basque dishes and meals by choosing the right Basque ingredients","Cocina 31 platos y comidas de la cocina vasca eligiendo los ingredientes correctos en euskera"),tag:TX("Cooking","Cocina"),color:"#C2510E",dark:"#92400E",fn:onTxoko,best:txokoBest,bestLabel:TX("Served","Servidos"),stats:[TX("31 dishes","31 platos"),TX("5 steps each","5 pasos cada uno"),"A1-B2"],pro:false},
     {id:"arbola",emoji:"🌳",title:"Arbola Familiarra",desc:TX("Build ten Basque family portraits by adding the right family members one by one","Completa diez retratos de familia vascos añadiendo uno a uno a los familiares correctos"),tag:TX("Family","Familia"),color:"#0D9488",dark:"#134E4A",fn:onArbola,best:arbolaBest,bestLabel:TX("Completed","Completadas"),stats:[TX("10 families","10 familias"),TX("5 or 6 members","5 o 6 miembros"),"A1-B2"],pro:false},
-    {id:"tap",emoji:"⚡",title:TX("Tap the Word","Toca la palabra"),desc:TX("Tap the right translation before the timer runs out. Speed increases every 3 rounds","Toca la traducción correcta antes de que se acabe el tiempo. La velocidad aumenta cada 3 rondas"),tag:TX("Speed","Velocidad"),color:"#F97316",dark:"#C2510E",fn:onTap,best:tapBest,stats:[TX("10 rounds","10 rondas"),TX("Gets faster","Cada vez más rápido"),TX("Combo points","Puntos por racha")],pro:false},
+    {id:"tap",emoji:"⚡",title:TX("Tap the Word","Toca la palabra"),desc:!SWITCHES.time_limits?TX("Tap the right translation, with no time limit","Toca la traducción correcta, sin límite de tiempo"):TX("Tap the right translation before the timer runs out. Speed increases every 3 rounds","Toca la traducción correcta antes de que se acabe el tiempo. La velocidad aumenta cada 3 rondas"),tag:SWITCHES.time_limits?TX("Speed","Velocidad"):TX("Words","Palabras"),color:"#F97316",dark:"#C2510E",fn:onTap,best:tapBest,stats:[TX("10 rounds","10 rondas"),SWITCHES.time_limits?TX("Gets faster","Cada vez más rápido"):TX("No time limit","Sin límite de tiempo"),TX("Combo points","Puntos por racha")],pro:false},
     {id:"ordutegi",emoji:"🕐",title:"Ordutegi",desc:TX("Plan your day in Basque, using numbers and times in real-life scenarios","Organiza tu día en euskera usando números y horas en situaciones reales"),tag:TX("Numbers","Números"),badge:TX("NEW · ERLOJUA","NUEVO · ERLOJUA"),color:"#0369A1",dark:"#0C4A6E",fn:onOrdutegi,best:ordBest,bestLabel:TX("Completed","Completadas"),stats:[TX("25 scenarios","25 situaciones"),TX("Numbers & time","Números y horas"),"A1-B2"],pro:false},
     {id:"kalkulua",emoji:"🧮",title:"Kalkulagailua",desc:TX("Work out the sum, then pick the answer written as a Basque number, from zero to a thousand","Haz la operación y elige la respuesta escrita como número en euskera, del cero al mil"),tag:TX("Math","Cálculo"),color:"#4F46E5",dark:"#312E81",fn:onKalkulua,best:kalkBest,bestLabel:TX("Highest level","Nivel más alto"),stats:[TX("4 levels","4 niveles"),"+ − × ÷",TX("0 to 1,000","Del 0 al 1000")],pro:true},
     {id:"pairs",emoji:"🃏",title:TX("Memory Pairs","Parejas"),desc:TX("Match Basque words to their English meanings, face up or from memory","Empareja las palabras en euskera con su significado en español, boca arriba o de memoria"),tag:TX("Memory","Memoria"),color:"#19A85A",dark:"#0E7A40",fn:onPairs,best:pairsBest,bestLabel:TX("Cleared","Completados"),stats:[TX("4-8 pairs","4-8 parejas"),TX("Three modes","Tres modos"),TX("Word Memory review","Repaso de Memoria")],pro:true},
@@ -5591,7 +5599,9 @@ function TapScreen(props){
   var diffCfg=DIFFICULTIES.find(function(d){return d.key===diff;})||DIFFICULTIES[0];
   // The two directions are different games, so each keeps its own record.
   // English to Basque keeps the key both used to share, so no record is lost.
-  function bestKey(){return 'tap_best_'+topic+'_'+diff+(dir==='eu'?'_eu':'');}
+  // A round without the clock keeps its own record.
+  var clocked=SWITCHES.time_limits;
+  function bestKey(){return 'tap_best_'+topic+'_'+diff+(dir==='eu'?'_eu':'')+(clocked?'':'_slow');}
   // Words already asked this round, and whether the screen is still open.
   var askedRef=React.useRef([]);
   // The words missed this round, wrong or out of time, for the results sheet.
@@ -5612,6 +5622,9 @@ function TapScreen(props){
       if(r&&r.value){var n=parseInt(r.value)||0;bestRef.current=n;setBest(n);setPrevBest(n);}
     }).catch(function(){});}catch(e){}
   },[topic,diff,dir]);
+
+  // Set after a miss without the clock. It holds what Next does.
+  var _go=useState(null);var goOn=_go[0];var setGoOn=_go[1];
 
   function getPool(){
     var pool=VOCABULARY.filter(function(w){
@@ -5678,6 +5691,7 @@ function TapScreen(props){
     // inside itself; React is free to re-run an updater, and a second run
     // would queue a second nextQuestion and skip a round.
     answeredRef.current=false;
+    if(!clocked)return;
     timerRef.current=setInterval(function(){
       var s=secsRef.current-1;
       secsRef.current=s;
@@ -5699,7 +5713,7 @@ function TapScreen(props){
     clearInterval(timerRef.current);
     totalRef.current=0;askedRef.current=[];setMissed([]);
     setScore(0);setTotal(0);setStreak(0);setCorrect(0);setWon(false);setActive(true);
-    setQuestion(null);setCombo(null);setShake(false);
+    setQuestion(null);setCombo(null);setShake(false);setGoOn(null);
     setTimeout(function(){nextQuestion(0,0,0,0);},50);
   }
 
@@ -5726,6 +5740,9 @@ function TapScreen(props){
       haptic("error");sfx("wrong");noteMiss(question);
       setStreak(0);setShake(true);setTimeout(function(){setShake(false);},500);
       var nw=totalRef.current+1;totalRef.current=nw;setTotal(nw);
+      // Without the clock, a miss stays up until the learner moves on, so
+      // there is time to read the right answer.
+      if(!clocked){setGoOn(function(){return function(){setGoOn(null);nextQuestion(nw,currentScore,0,currentCorrect);};});return;}
       setTimeout(function(){nextQuestion(nw,currentScore,0,currentCorrect);},900);
     }
   }
@@ -5739,7 +5756,7 @@ function TapScreen(props){
   // it can only say the timer sped up when the timer actually did. On Hard it
   // used to announce "Getting faster" through three rounds at a flat 3s.
   var curSecs=getTimerSecs(total),openSecs=getTimerSecs(0),fastSecs=getTimerSecs(ROUNDS-1);
-  var speedNote=fastSecs<openSecs&&curSecs<=fastSecs?TX("⚡ Max speed!","⚡ ¡Velocidad máxima!"):curSecs<openSecs?TX("Getting faster…","Cada vez más rápido…"):"";
+  var speedNote=!clocked?"":fastSecs<openSecs&&curSecs<=fastSecs?TX("⚡ Max speed!","⚡ ¡Velocidad máxima!"):curSecs<openSecs?TX("Getting faster…","Cada vez más rápido…"):"";
   // Measured against the record the run started with. Against `best` this is
   // always false, because beating the record is what raised `best`, so the
   // "New best!" line and the star it goes with had never once appeared.
@@ -5793,11 +5810,11 @@ function TapScreen(props){
               var act=d.key===diff;
               return(<button key={d.key} onClick={function(){setDiff(d.key);setWon(false);clearInterval(timerRef.current);}}
                 style={{fontSize:12,padding:"9px 13px",borderRadius:20,border:"1.5px solid "+(act?d.color:"#E8E8E8"),backgroundColor:act?d.color:"#F2F2F7",color:act?"#fff":"#8E8E93",cursor:"pointer",fontWeight:800,fontFamily:"inherit",transition:"all 0.15s"}}>
-                {d.label} {d.secs}{TX("s"," s")}
+                {d.label}{clocked&&(" "+d.secs+TX("s"," s"))}
               </button>);
             })}
           </div>
-          {!isPro&&<p style={{margin:0,padding:"0 14px 7px",fontSize:11,color:"#8E8E93",fontWeight:600}}>{TX("All three speeds use beginner words. Medium and Hard add harder words with Pro.","Las tres velocidades usan palabras de principiante. Medio y Difícil añaden palabras más difíciles con Pro.")}</p>}
+          {!isPro&&<p style={{margin:0,padding:"0 14px 7px",fontSize:11,color:"#8E8E93",fontWeight:600}}>{!clocked?TX("All three levels use beginner words. Medium and Hard add harder words with Pro.","Los tres niveles usan palabras de principiante. Medio y Difícil añaden palabras más difíciles con Pro."):TX("All three speeds use beginner words. Medium and Hard add harder words with Pro.","Las tres velocidades usan palabras de principiante. Medio y Difícil añaden palabras más difíciles con Pro.")}</p>}
         </div>
       )}
 
@@ -5808,11 +5825,11 @@ function TapScreen(props){
           <div style={{textAlign:"center",paddingTop:24}}>
             <div style={{width:80,height:80,borderRadius:"50%",background:"linear-gradient(135deg,#C2510E,#F97316)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 16px",fontSize:36,boxShadow:"0 8px 24px rgba(249,115,22,0.35)"}}>⚡</div>
             <p style={{fontSize:22,fontWeight:900,color:"#1A1A1A",margin:"0 0 6px",letterSpacing:-0.5}}>{TX("Tap the Word","Toca la palabra")}</p>
-            <p style={{fontSize:13,color:"#8E8E93",margin:"0 0 28px",lineHeight:1.6}}>{TX("Tap the correct translation","Toca la traducción correcta")}<br/>{TX("before the timer runs out.","antes de que se acabe el tiempo.")}</p>
+            <p style={{fontSize:13,color:"#8E8E93",margin:"0 0 28px",lineHeight:1.6}}>{clocked?TX("Tap the correct translation","Toca la traducción correcta"):TX("Tap the correct translation.","Toca la traducción correcta.")}<br/>{clocked?TX("before the timer runs out.","antes de que se acabe el tiempo."):TX("Take as long as you like.","Tómate el tiempo que quieras.")}</p>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:28,maxWidth:280,margin:"0 auto 28px"}}>
               {/* "to start", not "per round": the clock drops twice on the way
                   through, and on every difficulty it ends faster than this. */}
-              {[{l:"10",s:TX("rounds","rondas")},{l:diffCfg.secs+TX("s"," s"),s:TX("to start","al empezar")},{l:"+3",s:TX("combo bonus","extra por racha")},{l:"↔",s:TX("both directions","los dos sentidos")}].map(function(p){return(
+              {[{l:"10",s:TX("rounds","rondas")},clocked?{l:diffCfg.secs+TX("s"," s"),s:TX("to start","al empezar")}:{l:TX("No","Sin"),s:TX("time limit","límite de tiempo")},{l:"+3",s:TX("combo bonus","extra por racha")},{l:"↔",s:TX("both directions","los dos sentidos")}].map(function(p){return(
                 <div key={p.l} style={{backgroundColor:"#fff",borderRadius:14,padding:"12px 8px",boxShadow:"0 1px 4px rgba(0,0,0,0.07)",textAlign:"center"}}>
                   <p style={{margin:0,fontSize:20,fontWeight:900,color:"#F97316"}}>{p.l}</p>
                   <p style={{margin:0,fontSize:11,color:"#8E8E93",fontWeight:700}}>{p.s}</p>
@@ -5833,11 +5850,11 @@ function TapScreen(props){
                 once a second with a one-second ease, which kept it a second
                 behind: on Hard, time ran out with half the bar still showing. */}
             <style>{"@keyframes tapDrain{from{width:100%}to{width:0%}}"}</style>
-            <div style={{height:8,backgroundColor:"#E8E8E8",borderRadius:4,marginBottom:20,overflow:"hidden"}}>
+            {clocked&&<div style={{height:8,backgroundColor:"#E8E8E8",borderRadius:4,marginBottom:20,overflow:"hidden"}}>
               {reduceMotion
                 ?<div style={{height:"100%",backgroundColor:timerColor,width:timerPct+"%",borderRadius:4}}/>
                 :<div key={"bar-"+question.id} style={{height:"100%",backgroundColor:timerColor,width:"100%",animation:"tapDrain "+maxSecs+"s linear forwards",animationPlayState:sel?"paused":"running",transition:"background-color 0.3s",borderRadius:4,boxShadow:"0 0 8px "+timerColor+"88"}}/>}
-            </div>
+            </div>}
 
             {/* Combo badge */}
             {combo&&(
@@ -5887,6 +5904,8 @@ function TapScreen(props){
                 );
               })}
             </div>
+
+            {goOn&&<button onClick={goOn} style={{width:"100%",marginTop:12,padding:"14px",borderRadius:16,border:"none",backgroundColor:"#F97316",color:"#fff",fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 #C2510E"}}>{TX("Next","Siguiente")}</button>}
 
             {/* Progress + speed indicator */}
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginTop:18}}>
@@ -7810,6 +7829,8 @@ function OrduegiScreen(props){
   var _ut=useState(false);var untimed=_ut[0];var setUntimed=_ut[1];
   var reduceMotion=useMemo(function(){try{return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){return false;}},[]);
   var MAX_SECS=8;
+  // Without the clock the records are kept apart. What is finished is shared.
+  var clocked=SWITCHES.time_limits,bestsKey=clocked?'ordutegi_bests':'ordutegi_bests_slow';
   var LIVES=3;
 
   // Map keyword → display numeral for big visual
@@ -7894,7 +7915,7 @@ function OrduegiScreen(props){
   }
 
   React.useEffect(function(){
-    try{STORE.get('ordutegi_bests').then(function(r){
+    try{STORE.get(bestsKey).then(function(r){
       if(!r||!r.value)return;var d;try{d=JSON.parse(r.value);}catch(e){return;}
       if(!d||typeof d!=="object")return;
       var nb=Object.assign({},bestsRef.current);
@@ -7955,7 +7976,8 @@ function OrduegiScreen(props){
   function startTimer(){
     clearInterval(timerRef.current);
     secsRef.current=MAX_SECS;
-    lockRef.current=false;setUntimed(false);
+    lockRef.current=false;setUntimed(!clocked);
+    if(!clocked){setTimerSecs(MAX_SECS);return;}
     setTimerSecs(MAX_SECS);setTimerKey(function(k){return k+1;});
     // The countdown runs off a ref. It used to call handleTimeout from inside
     // the setTimerSecs updater, which is not somewhere a state updater may
@@ -8018,7 +8040,7 @@ function OrduegiScreen(props){
     var k=scenKeyRef.current,v=scoreRef.current;
     if(!k||v<=(bestsRef.current[k]||0))return;
     var nb=Object.assign({},bestsRef.current);nb[k]=v;bestsRef.current=nb;setBests(nb);
-    try{STORE.set('ordutegi_bests',JSON.stringify(nb)).catch(function(){});}catch(e){}
+    try{STORE.set(bestsKey,JSON.stringify(nb)).catch(function(){});}catch(e){}
   }
 
   // Back to the menu. The close button used to clear the scenario and nothing
@@ -8137,7 +8159,7 @@ function OrduegiScreen(props){
           </div>
         </div>
         {/* Under the title, not under the back button, so the header lines up. */}
-        <p style={{margin:"6px 0 0 44px",fontSize:12,color:"rgba(255,255,255,0.7)",fontWeight:500}}>{TX("5 steps per scenario · "+LIVES+" lives · "+MAX_SECS+" seconds a step. The step waits for you if you miss, run out of time, or open a hint. A point for each step done without a hint, a miss, or a timeout.","5 pasos por situación · "+LIVES+" vidas · "+MAX_SECS+" segundos por paso. El paso te espera si fallas, se acaba el tiempo o abres una pista. Un punto por cada paso hecho sin pista, sin fallo y sin que se acabe el tiempo.")}</p>
+        <p style={{margin:"6px 0 0 44px",fontSize:12,color:"rgba(255,255,255,0.7)",fontWeight:500}}>{!clocked?TX("5 steps per scenario · "+LIVES+" lives · no time limit. The step waits for you if you miss or open a hint. A point for each step done without a hint or a miss.","5 pasos por situación · "+LIVES+" vidas · sin límite de tiempo. El paso te espera si fallas o abres una pista. Un punto por cada paso hecho sin pista y sin fallo."):TX("5 steps per scenario · "+LIVES+" lives · "+MAX_SECS+" seconds a step. The step waits for you if you miss, run out of time, or open a hint. A point for each step done without a hint, a miss, or a timeout.","5 pasos por situación · "+LIVES+" vidas · "+MAX_SECS+" segundos por paso. El paso te espera si fallas, se acaba el tiempo o abres una pista. Un punto por cada paso hecho sin pista, sin fallo y sin que se acabe el tiempo.")}</p>
         {/* The rules line stays up whatever the progress. It used to be
             replaced by the progress strip the moment the first scenario was
             finished, so the one thing a returning player might have forgotten
@@ -8252,7 +8274,7 @@ function OrduegiScreen(props){
           when the time ran out. */}
       <style>{"@keyframes ordDrain{from{width:100%}to{width:0%}}"}</style>
       <div style={{height:5,backgroundColor:"rgba(0,0,0,0.08)",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))"}}>
-        {untimed
+        {!clocked?null:untimed
           ?<div style={{height:"100%",backgroundColor:"#D1D1D6",width:"100%"}}/>
           :reduceMotion
           ?<div style={{height:"100%",backgroundColor:timerColor,width:timerPct+"%",borderRadius:"0 3px 3px 0"}}/>
@@ -13494,7 +13516,7 @@ function MenuScreen(props){
   var onBack=props.onBack,onFeedback=props.onFeedback,onReplayIntro=props.onReplayIntro;
   var proKind=props.proKind;
   var _sfx=useState(getSfxOn());var sfxOn=_sfx[0];var setSfxOnState=_sfx[1];
-  var _tq=useState(_TXIKI_QUIZ);var txikiOn=_tq[0];var setTxikiOn=_tq[1];
+  var _sw=useState(function(){return Object.assign({},SWITCHES);});var switches=_sw[0];var setSwitches=_sw[1];
   useEffect(function(){try{STORE.get("sfx_on").then(function(r){setSfxOnState(!(r&&r.value==="0"));}).catch(function(){});}catch(e){}},[]);
   function openUrl(u){try{window.open(u,"_blank");}catch(e){}}
   // Tell a friend opens the share sheet with a link to the app, in the app's
@@ -13540,9 +13562,18 @@ function MenuScreen(props){
       <Row emoji={sfxOn?"\uD83D\uDD0A":"\uD83D\uDD07"} title={TX("Sound","Sonido")} sub={TX("Effects while you answer","Efectos mientras respondes")}
            badge={sfxOn?TX("On","Sí"):TX("Off","No")}
            onClick={function(){var nv=!sfxOn;setSfxOnState(nv);setSfxOn(nv);if(nv)sfx("correct");}}/>
-      <Row emoji={"\uD83D\uDC11"} title={TX("Txiki in quizzes","Txiki en los tests")} sub={TX("He reacts to each answer","Reacciona a cada respuesta")}
-           badge={txikiOn?TX("On","Sí"):TX("Off","No")}
-           onClick={function(){var nv=!txikiOn;setTxikiOn(nv);setTxikiQuiz(nv);}}/>
+      {[
+        {k:"vibration",e:"\uD83D\uDCF3",t:TX("Vibration","Vibración"),s:TX("A small buzz when you tap or answer","Un toque suave al pulsar o responder")},
+        {k:"time_limits",e:"\u23F1\uFE0F",t:TX("Time limits","Límites de tiempo"),s:TX("The clocks in Tap the Word and Ordutegi","Los relojes de Toca la palabra y Ordutegi")},
+        {k:"typing_quiz",e:"\u2328\uFE0F",t:TX("Typing in quizzes","Escribir en los tests"),s:TX("Some questions ask you to type the Basque word","Algunas preguntas piden escribir la palabra en euskera")},
+        {k:"txiki_quiz",e:"\uD83D\uDC11",t:TX("Txiki in quizzes","Txiki en los tests"),s:TX("He reacts to each answer","Reacciona a cada respuesta")}
+      ].filter(function(x){
+        // An iPad has nothing to buzz with.
+        return x.k!=="vibration"||Math.min(window.screen.width,window.screen.height)<700;
+      }).map(function(x){return(
+        <Row key={x.k} emoji={x.e} title={x.t} sub={x.s} badge={switches[x.k]?TX("On","Sí"):TX("Off","No")}
+             onClick={function(){var nv=!switches[x.k],ns=Object.assign({},switches);ns[x.k]=nv;setSwitches(ns);setSwitch(x.k,nv);if(nv&&x.k==="vibration")haptic("medium");}}/>
+      );})}
       {/* The other language is named in its own language, so someone who
           landed in the wrong one can still find the way out. */}
       <Row emoji={"\uD83C\uDF10"} title={TX("Language","Idioma")} sub={TX("Cambiar a español","Switch to English")}
