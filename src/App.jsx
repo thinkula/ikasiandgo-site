@@ -2321,7 +2321,8 @@ var TXIKI_TAPS=[
 var TXIKI_TAP_ASLEEP=[{id:"ohea",mood:"sleepy"},{id:"gero",mood:"sleepy"}];
 // Where he is in the list. It starts in a different place each day and carries
 // on from there when the learner comes back to Home.
-// busy is a day with people beside him, where two lambs would not fit.
+// busy is a day with people or a barrel beside him, where two lambs would
+// not fit.
 var txikiTap=null,txikiNap=0;
 function nextTxikiTap(asleep,snow,busy){
   if(asleep)return TXIKI_TAP_ASLEEP[txikiNap++%TXIKI_TAP_ASLEEP.length];
@@ -3284,7 +3285,7 @@ function HomeScreen(props){
   var effectiveCount=Math.min(poolSize,sessionLen);// No totalSessions guard: a new user is on A1, so this is already false for
   // them. All the guard did was tell someone whose trial lapsed on a higher
   // level that no words matched their filter, when the words were simply locked.
-  var isLockedLevel=!isPro&&lvl!=="A1";var pw=poolSize===0?(isLockedLevel?{msg:TX(lvl+" words are part of Pro.","Las palabras de "+lvl+" forman parte de Pro."),c:"#D97706",bg:"#FFF8F0",b:"#F59E0B",cta:true}:{msg:TX("No words match. Try a different filter.","Ninguna palabra coincide. Prueba con otro filtro."),c:"#C85070",bg:"#FFFAFA",b:"#FF7B89"}):effectiveCount<5?{msg:TX("Only "+effectiveCount+" words, so questions will repeat.","Solo hay "+effectiveCount+" palabras, así que las preguntas se repetirán."),c:"#D97706",bg:"#FFF8F0",b:"#F59E0B"}:null;
+  var isLockedLevel=!isPro&&lvl!=="A1";var pw=poolSize===0?(isLockedLevel?{msg:TX(lvl+" words are part of Pro.","Las palabras de "+lvl+" forman parte de Pro."),c:"#B45309",bg:"#FFF8F0",b:"#F59E0B",cta:true}:{msg:TX("No words match. Try a different filter.","Ninguna palabra coincide. Prueba con otro filtro."),c:"#C85070",bg:"#FFFAFA",b:"#FF7B89"}):effectiveCount<5?{msg:TX("Only "+effectiveCount+" words, so questions will repeat.","Solo hay "+effectiveCount+" palabras, así que las preguntas se repetirán."),c:"#B45309",bg:"#FFF8F0",b:"#F59E0B"}:null;
   var browseCount=useMemo(function(){return VOCABULARY.filter(function(w){return isPro||isFreeWord(w);}).length;},[isPro,_VOCAB.length,vocabVersion]);
   var storyCount=(_STORIES&&_STORIES.length)||0;
   // The hero card names the next lesson instead of describing the path, the
@@ -3334,7 +3335,7 @@ function HomeScreen(props){
         // Mastered shows from the first one. A gray picture at "0 mastered"
         // was one more thing telling a new learner how little they had done.
         srsStats.mastered>0?React.createElement("p",{style:{margin:0,fontSize:11,color:"#0E7A40",fontWeight:700,whiteSpace:"nowrap",display:"flex",alignItems:"center",gap:5}},React.createElement("span",{"aria-hidden":true,style:{fontSize:13,lineHeight:1}},"⭐"),numFmt(srsStats.mastered)+TX(" mastered"," dominadas")):null),
-      (!isPro&&srsStats.learned>0&&srsStats.learned===srsStats.total)?React.createElement("div",{style:{marginTop:10,backgroundColor:"#FFF8F0",border:"1.5px solid #F59E0B",borderRadius:12,padding:"10px 12px"}},React.createElement("p",{style:{margin:0,fontSize:12,fontWeight:800,color:"#D97706"}},TX("A1 complete! Unlock A2, B1, and B2 to keep going.","¡A1 completado! Desbloquea A2, B1 y B2 para seguir.")),React.createElement("button",{onClick:onUpgrade,style:{marginTop:8,backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"6px 12px",fontSize:11,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}},tryPro(props,TX("Get Pro","Hazte Pro")))):null
+      (!isPro&&srsStats.learned>0&&srsStats.learned===srsStats.total)?React.createElement("div",{style:{marginTop:10,backgroundColor:"#FFF8F0",border:"1.5px solid #F59E0B",borderRadius:12,padding:"10px 12px"}},React.createElement("p",{style:{margin:0,fontSize:12,fontWeight:800,color:"#B45309"}},TX("A1 complete! Unlock A2, B1, and B2 to keep going.","¡A1 completado! Desbloquea A2, B1 y B2 para seguir.")),React.createElement("button",{onClick:onUpgrade,style:{marginTop:8,backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"6px 12px",fontSize:11,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}},tryPro(props,TX("Get Pro","Hazte Pro")))):null
     );
   }
   // Words due for review, shown as a button right under the lesson card.
@@ -3388,7 +3389,7 @@ function HomeScreen(props){
     var t=setTimeout(function(){setTap(null);},tap.ms||4200);
     return function(){clearTimeout(t);};
   },[tap]);
-  function onTxiki(){haptic("light");tapN.current++;setTap(Object.assign({n:tapN.current},nextTxikiTap(egg==="asleep",egg==="christmas",egg==="joaldunak"||egg==="ageda")));}
+  function onTxiki(){haptic("light");tapN.current++;setTap(Object.assign({n:tapN.current},nextTxikiTap(egg==="asleep",egg==="christmas",egg==="joaldunak"||egg==="ageda"||egg==="danborrada")));}
   var tapCard=null;if(tap)tapCard=VOCABULARY.filter(function(w){return w.id===tap.id;})[0]||null;
   if(tapCard){
     sayId=tapCard.id;sayLocked=false;eggSays={whole:true};
@@ -3492,7 +3493,7 @@ function HomeScreen(props){
           <div style={{display:"flex",alignItems:"center",gap:6}}>
             <span style={{fontSize:13}}>{streak>0?"🔥":"🌱"}</span>
             <span style={{fontSize:12,fontWeight:700,color:streak>0?"#1A1A1A":"#6B6B70"}}>{streak>0?TX(streak+" day streak","Racha de "+streak+(streak===1?" día":" días")):TX("Start a streak today","Empieza una racha hoy")}</span>
-            {streak>1&&streak===longest&&<span style={{fontSize:11,fontWeight:800,color:"#F59E0B"}}>{TX("BEST","RÉCORD")}</span>}
+            {streak>1&&streak===longest&&<span style={{fontSize:11,fontWeight:800,color:"#B45309"}}>{TX("BEST","RÉCORD")}</span>}
           </div>
           <div style={{marginTop:10,paddingTop:9,borderTop:"1px solid #F2F2F7",display:"flex",alignItems:"center",gap:8}}>
             <span style={{fontSize:11,color:"#6B6B70",fontWeight:700,flexShrink:0}}>{TX("Daily goal","Objetivo diario")}</span>
@@ -3553,7 +3554,7 @@ function HomeScreen(props){
       {/* ── Expired trial ── */}
       {props.trialEnded&&!isPro&&!trialCardHidden&&(
         <div style={{backgroundColor:"#fff",border:"1.5px solid #F59E0B",borderRadius:16,padding:"13px 14px"}}>
-          <p style={{margin:"0 0 4px",fontSize:13,fontWeight:800,color:"#D97706"}}>{TX("Your free trial has ended","Tu prueba gratuita ha terminado")}</p>
+          <p style={{margin:"0 0 4px",fontSize:13,fontWeight:800,color:"#B45309"}}>{TX("Your free trial has ended","Tu prueba gratuita ha terminado")}</p>
           <p style={{margin:"0 0 8px",fontSize:12,color:"#6B6B70"}}>{TX("Get Pro to keep every level, or keep learning with the free A1 words.","Hazte Pro para conservar todos los niveles o sigue aprendiendo con las palabras gratuitas de A1.")}</p>
           <button onClick={onUpgrade} style={{width:"100%",backgroundColor:"#D97706",border:"none",borderRadius:12,padding:"10px",fontSize:13,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit",boxShadow:"0 1px 3px rgba(0,0,0,0.12)"}}>{TX("Get Pro","Hazte Pro")}</button>
           <button onClick={function(){setTrialCardHidden(true);try{STORE.set("trial_card_hidden","1").catch(function(){});}catch(e){}}} style={{width:"100%",marginTop:2,background:"none",border:"none",padding:"12px 6px",fontSize:12,fontWeight:700,color:"#6B6B70",cursor:"pointer",fontFamily:"inherit"}}>{TX("Not now","Ahora no")}</button>
@@ -3644,7 +3645,7 @@ function HomeScreen(props){
           <p style={{margin:"0 0 4px",fontSize:13,fontWeight:800,color:"#1A1A1A"}}>Ikasi Pro</p>
           <p style={{margin:"0 0 10px",fontSize:12,color:"#6B6B70",lineHeight:1.45}}>{TX(proWords+" more words at A2, B1, and B2, "+proLessons+" more lessons, and "+proStories+" more stories.",proWords+" palabras más en A2, B1 y B2, "+proLessons+" lecciones más y "+proStories+" historias más.")}</p>
           <button onClick={onUpgrade} style={{display:"block",width:"100%",backgroundColor:"#FFF8F0",border:"1.5px solid #FED7AA",borderRadius:12,padding:"10px",cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>
-            <p style={{margin:0,fontSize:12,fontWeight:800,color:"#D97706"}}>✦ {tryPro(props,TX("Unlock everything","Desbloquéalo todo"))}</p>
+            <p style={{margin:0,fontSize:12,fontWeight:800,color:"#B45309"}}>✦ {tryPro(props,TX("Unlock everything","Desbloquéalo todo"))}</p>
           </button>
           {trialAvailable&&(
             <p style={{margin:"5px 0 0",fontSize:11,color:"#6B6B70",fontWeight:600,textAlign:"center"}}>{props.proPrice?TX("Then "+props.proPrice+" a year. Cancel anytime.","Después, "+props.proPrice+" al año. Cancela cuando quieras."):TX("Cancel anytime.","Cancela cuando quieras.")}</p>
@@ -3676,7 +3677,7 @@ function HomeScreen(props){
                     style={{flex:1,padding:"12px 4px",border:"none",borderBottom:active?"3px solid "+L2.color:"3px solid transparent",backgroundColor:active?L2.bg+"80":"#fff",cursor:"pointer",fontFamily:"inherit",textAlign:"center",transition:"all 0.15s"}}>
                     <p style={{margin:0,fontSize:14,fontWeight:900,color:active?L2.color:locked?"#C7C7CC":"#6B6B70",lineHeight:1}}>{key}</p>
                     {/* Amber "Pro" says why the tab is grey; the 8px lock emoji was hard to see. */}
-                    {locked&&<p style={{margin:"3px 0 0",fontSize:11,color:"#D97706",fontWeight:800,lineHeight:1}}>Pro</p>}
+                    {locked&&<p style={{margin:"3px 0 0",fontSize:11,color:"#B45309",fontWeight:800,lineHeight:1}}>Pro</p>}
                   </button>
                 );
               })}
@@ -4852,9 +4853,11 @@ function PairsScreen(props){
     // evening / Good night", and Gau on, "Good evening", could be dealt
     // together, and picking the other Good evening counted as a miss. The
     // second pass only runs if a topic cannot fill the board without one.
+    // Sekula and inoiz are never dealt together, in either pass (BOTH_RIGHT).
     if(!order)order=shuffled(pool);var chosen=[];
-    order.forEach(function(w){if(chosen.length<n&&noMeaningClash(chosen,w).length===chosen.length)chosen.push(w);});
-    order.forEach(function(w){if(chosen.length<n&&chosen.indexOf(w)===-1)chosen.push(w);});
+    var free=function(w){return !chosen.some(function(c){return c.id===w.id||BOTH_RIGHT[c.id]===w.id;});};
+    order.forEach(function(w){if(chosen.length<n&&free(w)&&noMeaningClash(chosen,w).length===chosen.length)chosen.push(w);});
+    order.forEach(function(w){if(chosen.length<n&&free(w))chosen.push(w);});
     var pc=chosen.length;
     var bq=chosen.map(function(w,i){return{uid:i,type:'basque',text:w.basque,pair:i,wordId:w.id};});
     var mn=chosen.map(function(w,i){return{uid:i+pc,type:'english',text:w.english,pair:i,wordId:w.id};});
@@ -5881,7 +5884,7 @@ function TapScreen(props){
       {/* ── Win overlay (bottom sheet) ── */}
       {won&&(
         <div style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.7)",zIndex:200,display:"flex",alignItems:"flex-end"}}>
-          <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",paddingBottom:40}}>
+          <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",paddingBottom:40,maxHeight:"100%",overflowY:"auto"}}>
             <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"12px auto 0"}}/>
             <div style={{padding:"20px 24px 0",textAlign:"center"}}>
               {/* Seven right out of ten is a good score, as in Koloreak. */}
@@ -5899,7 +5902,7 @@ function TapScreen(props){
               {missed.length>0&&(
                 <div style={{textAlign:"left",marginBottom:16}}>
                   <p style={{margin:"0 0 6px",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.8}}>{TX("Missed this round","Falladas en esta ronda")}</p>
-                  <div style={{maxHeight:"max(150px,calc(100vh - 500px))",overflowY:"auto",borderRadius:14,border:"1px solid #E8E8E8"}}>
+                  <div style={{maxHeight:"max(92px,calc(100vh - 500px))",overflowY:"auto",borderRadius:14,border:"1px solid #E8E8E8"}}>
                     {missed.map(function(w,i){return(
                       <div key={w.id} style={{display:"flex",justifyContent:"space-between",gap:10,padding:"8px 12px",borderTop:i?"1px solid #F2F2F7":"none"}}>
                         <span style={{fontSize:13,fontWeight:800,color:"#1A1A1A"}}>{w.basque}</span>
@@ -8926,6 +8929,8 @@ function KalkulagailuaScreen(props){
             {misses.length>0&&(
               <div style={{textAlign:"left",backgroundColor:"#F9F9FB",borderRadius:16,padding:"10px 14px",marginBottom:16}}>
                 <p style={{margin:"0 0 6px",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>{TX("To look at again","Para repasar")}</p>
+                {/* On a short phone the sums scroll, so the buttons stay on the screen. */}
+                <div style={{maxHeight:"max(110px,calc(100vh - 452px))",overflowY:"auto"}}>
                 {misses.map(function(m,i){return(
                   <div key={i} style={{padding:"7px 0",borderTop:i?"1px solid #EFEFF4":"none"}}>
                     <p style={{margin:0,fontSize:14,fontWeight:900,color:"#1A1A1A",fontVariantNumeric:"tabular-nums"}}>{numFmt(m.a)} {m.op} {numFmt(m.b)} = {numFmt(m.c)}</p>
@@ -8933,6 +8938,7 @@ function KalkulagailuaScreen(props){
                     <p style={{margin:"2px 0 0",fontSize:12,color:"#8E8E93",fontWeight:600}}>{TX("You picked ","Has elegido ")+(mode==="read"?numFmt(m.p):euNumber(m.p))+TX(", which is ",", que es ")+(mode==="read"?euNumber(m.p):numFmt(m.p))}</p>
                   </div>
                 );})}
+                </div>
               </div>
             )}
             <div style={{display:"flex",gap:10}}>
