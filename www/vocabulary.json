@@ -3037,8 +3037,8 @@
       "cefr": "B1",
       "topic": "travel",
       "pronunciation": "ee-beel-BEE-deh-ah",
-      "notes": "Ibilbidea is a route or itinerary, ibil, walk, plus bidea, path. The main Camino de Santiago, Done Jakue bidea, enters at Orreaga (Roncesvalles), and the coastal route passes through Donostia. The GR 10 and GR 11 trails cross the Pyrenees.",
-      "notesEs": "Ibilbidea es una ruta o un itinerario, de ibil, andar, más bidea, camino. El principal Camino de Santiago, Done Jakue bidea, entra por Orreaga (Roncesvalles), y la ruta de la costa pasa por Donostia. Los senderos GR 10 y GR 11 cruzan los Pirineos.",
+      "notes": "Ibilbidea is a route or itinerary. It joins ibil (walk) and bidea (path). Donejakue bidea is the Camino de Santiago. Its main route passes through Orreaga (Roncesvalles), and the coastal route passes through Donostia. The GR 10 and GR 11 trails cross the Pyrenees.",
+      "notesEs": "Ibilbidea es una ruta o un itinerario. Une ibil (andar) y bidea (camino). Donejakue bidea es el Camino de Santiago. Su ruta principal pasa por Orreaga (Roncesvalles) y la ruta de la costa pasa por Donostia. Los senderos GR 10 y GR 11 cruzan los Pirineos.",
       "example": {
         "basque": "Ibilbidea luzea da.",
         "english": "The route is long.",
@@ -3069,8 +3069,8 @@
       "cefr": "B1",
       "topic": "nature",
       "pronunciation": "in-goo-ROO-meh-nah",
-      "notes": "Ingurumena is the environment, from inguru, surroundings. Ingurumen politika is environmental policy. Euskaltzaindia, the Basque Language Academy, recommends ingurumena over ingurugiroa.",
-      "notesEs": "Ingurumena es el medio ambiente, de inguru, entorno. Ingurumen politika es política ambiental. Euskaltzaindia, la Academia de la Lengua Vasca, recomienda ingurumena antes que ingurugiroa.",
+      "notes": "Ingurumena is the environment. It comes from inguru (surroundings). Ingurumen politika is environmental policy. Euskaltzaindia, the Basque Language Academy, recommends ingurumena over ingurugiroa.",
+      "notesEs": "Ingurumena es el medio ambiente. Viene de inguru (entorno). Ingurumen politika es política ambiental. Euskaltzaindia, la Academia de la Lengua Vasca, recomienda ingurumena antes que ingurugiroa.",
       "mcOnly": true,
       "example": {
         "basque": "Ingurumena babestu behar dugu.",
@@ -3422,8 +3422,8 @@
       "cefr": "B1",
       "topic": "adjectives",
       "pronunciation": "in-DAR-tsoo-ah",
-      "notes": "Indartsu is strong, and indar, strength or force, is the root. Indarra is the force. Indartu is to strengthen, and indar handia is great strength.",
-      "notesEs": "Indartsu es fuerte e indar, fuerza, es la raíz. Indarra es la fuerza. Indartu es fortalecer e indar handia es gran fuerza.",
+      "notes": "Indartsu is strong, and indar (strength or force) is the root. Indarra is the force. Indartu is to strengthen, and indar handia is great strength.",
+      "notesEs": "Indartsu es fuerte e indar (fuerza) es la raíz. Indarra es la fuerza. Indartu es fortalecer e indar handia es gran fuerza.",
       "example": {
         "basque": "Gizona indartsua da.",
         "english": "The man is strong.",
@@ -3438,8 +3438,8 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "ees-KOON-tsah poh-LEE-tee-kah (h is silent)",
-      "notes": "Hizkuntza politika is language policy, which covers official status, the language of schooling, and public signage.",
-      "notesEs": "Hizkuntza politika es la política lingüística, que abarca la oficialidad, la lengua de la enseñanza y la rotulación pública.",
+      "notes": "Hizkuntza politika is language policy. It covers official status, the language of schooling, and public signage.",
+      "notesEs": "Hizkuntza politika es la política lingüística. Abarca la oficialidad, la lengua de la enseñanza y la rotulación pública.",
       "mcOnly": true,
       "example": {
         "basque": "Euskal Herriko eta Kataluniako hizkuntza-politikak aztertuko dira tesian.",
@@ -7325,17 +7325,17 @@
     {
       "id": "intxaursaltsa",
       "basque": "Intxaur-saltsa",
-      "english": "Walnut cream sauce",
+      "english": "Walnut cream (dessert)",
       "spanish": "Crema de nueces",
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "een-chowr-SAL-tsah",
-      "notes": "Intxaur-saltsa is a traditional walnut dessert, from intxaur, walnut, plus saltsa, sauce. It is made from walnuts, milk, sugar, and cinnamon, and eaten at Christmas Eve dinner.",
-      "notesEs": "Intxaur-saltsa es un postre tradicional de nueces, de intxaur, nuez, más saltsa, salsa. Se hace con nueces, leche, azúcar y canela, y se come en la cena de Nochebuena.",
+      "notes": "Intxaur-saltsa is a traditional walnut dessert. It joins intxaur (walnut) and saltsa (sauce). It is made from walnuts, milk, and sugar, often with cinnamon. It is eaten at Christmas.",
+      "notesEs": "Intxaur-saltsa es un postre tradicional de nueces. Une intxaur (nuez) y saltsa (salsa). Se hace con nueces, leche y azúcar, a menudo con canela. Se come en Navidad.",
       "example": {
         "basque": "Intxaur-saltsa gozoa da.",
-        "english": "The walnut sauce is delicious.",
-        "spanish": "La intxaursaltsa está rica."
+        "english": "The walnut cream is delicious.",
+        "spanish": "La intxaur-saltsa está rica."
       }
     },
     {
@@ -7650,8 +7650,8 @@
       "cefr": "B1",
       "topic": "nature",
       "pronunciation": "ee-tsah-SER-tsah",
-      "notes": "Itsasertza is the coastline. It is itsas, sea, plus ertz, edge. The Basque coastline has rocky cliffs, labarrak, sandy beaches, hondartzak, and fishing harbors, portuak. Itsasertzeko is coastal.",
-      "notesEs": "Itsasertza es costa o litoral. Es itsas, mar, más ertz, borde. La costa vasca tiene acantilados rocosos (labarrak), playas de arena (hondartzak) y puertos pesqueros (portuak). Itsasertzeko es costero.",
+      "notes": "Itsasertza is the coastline. It joins itsas (sea) and ertz (edge). The Basque coastline has rocky cliffs (labarrak), sandy beaches (hondartzak), and fishing harbors (portuak). Itsasertzeko is coastal.",
+      "notesEs": "Itsasertza es costa o litoral. Une itsas (mar) y ertz (borde). La costa vasca tiene acantilados rocosos (labarrak), playas de arena (hondartzak) y puertos pesqueros (portuak). Itsasertzeko es costero.",
       "example": {
         "basque": "Itsasertza ederra da.",
         "english": "The coastline is beautiful.",
@@ -8770,8 +8770,8 @@
       "cefr": "B1",
       "topic": "greetings",
       "pronunciation": "OR-tas (h is silent)",
-      "notes": "Hortaz is therefore, so, or thus, as in hortaz, joan behar dut, \"So I have to go.\" Beraz means the same.",
-      "notesEs": "Hortaz es por lo tanto o así que, como en hortaz, joan behar dut, \"Así que tengo que irme\". Beraz significa lo mismo.",
+      "notes": "Hortaz is therefore, so, or thus. Hortaz, joan behar dut is \"So I have to go.\" Beraz means the same.",
+      "notesEs": "Hortaz es por lo tanto o así que. Hortaz, joan behar dut es \"Así que tengo que irme\". Beraz significa lo mismo.",
       "example": {
         "basque": "Hortaz, etxera joango naiz.",
         "english": "Therefore I will go home.",
@@ -10467,8 +10467,8 @@
       "cefr": "B1",
       "topic": "time",
       "pronunciation": "ee-rah-GAH-neh-koh",
-      "notes": "Iraganeko is past, as an adjective. Iragana is the past, the noun. Iraganeko gertaerak is past events. The -ko ending turns a noun into a modifier, the same pattern as etxeko, of the house, and gaurko, of today.",
-      "notesEs": "Iraganeko es pasado, como adjetivo. Iragana es el pasado, el sustantivo. Iraganeko gertaerak es hechos pasados. La terminación -ko convierte un sustantivo en modificador, el mismo patrón que etxeko, de casa, y gaurko, de hoy.",
+      "notes": "Iraganeko is past (adjective). Iragana is the past (noun). Iraganeko gertaerak is past events. The -ko ending turns a word into a modifier, as in etxeko (of the house) and gaurko (of today).",
+      "notesEs": "Iraganeko es pasado (adjetivo). Iragana es el pasado (sustantivo). Iraganeko gertaerak es hechos pasados. La terminación -ko convierte una palabra en modificador, como en etxeko (de casa) y gaurko (de hoy).",
       "example": {
         "basque": "Iraganeko akatsak ez ditut ahaztu.",
         "english": "I have not forgotten the mistakes of the past.",
@@ -11875,8 +11875,8 @@
       "cefr": "B1",
       "topic": "colors",
       "pronunciation": "OH-ree AR-ghee-ah (h is silent)",
-      "notes": "Hori argia is light yellow or pale yellow. It is hori, yellow, plus argia, light or bright. Adding argia, light, or iluna, dark, to a color makes a new shade.",
-      "notesEs": "Hori argia es amarillo claro o amarillo pálido. Es hori, amarillo, más argia, claro. Añadir argia, claro, o iluna, oscuro, a un color da un tono nuevo.",
+      "notes": "Hori argia is light yellow or pale yellow. It joins hori (yellow) and argia (light or bright). Adding argia (light) or iluna (dark) to a color makes a new shade.",
+      "notesEs": "Hori argia es amarillo claro o amarillo pálido. Une hori (amarillo) y argia (claro). Añadir argia (claro) o iluna (oscuro) a un color da un tono nuevo.",
       "example": {
         "basque": "Hori argia gustuko dut.",
         "english": "I like light yellow.",
@@ -12291,8 +12291,8 @@
       "cefr": "B1",
       "topic": "time",
       "pronunciation": "ee-lah-BEH-teh bat BAR-roo (h is silent)",
-      "notes": "Hilabete bat barru is in one month, once a month has passed. It is hilabete, month, plus bat, one, plus barru, inside, which after a span of time means once that time has passed. This pattern works with any span of time. Aste bat barru is in a week, and urte bat barru is in a year.",
-      "notesEs": "Hilabete bat barru es dentro de un mes, cuando haya pasado un mes. Es hilabete, mes, más bat, uno, más barru, dentro, que después de un período de tiempo significa cuando ese tiempo haya pasado. Este patrón funciona con cualquier período de tiempo. Aste bat barru es dentro de una semana y urte bat barru es dentro de un año.",
+      "notes": "Hilabete bat barru is in one month, once a month has passed. It joins hilabete (month), bat (one), and barru (inside). After a span of time, barru means once that time has passed. This pattern works with any span of time. Aste bat barru is in a week, and urte bat barru is in a year.",
+      "notesEs": "Hilabete bat barru es dentro de un mes, cuando haya pasado un mes. Une hilabete (mes), bat (uno) y barru (dentro). Después de un período de tiempo, barru significa cuando ese tiempo haya pasado. Este patrón funciona con cualquier período de tiempo. Aste bat barru es dentro de una semana y urte bat barru es dentro de un año.",
       "example": {
         "basque": "Hilabete bat barru itzuliko naiz.",
         "english": "I will return in a month.",
@@ -12643,8 +12643,8 @@
       "cefr": "B1",
       "topic": "numbers",
       "pronunciation": "eh-REH-nah (h is silent)",
-      "notes": "Herena is one third. Heren is third, as a fraction. Bi heren is two thirds, and hiru heren is three thirds, a whole. With erdia, half, and laurdena, quarter, it completes the basic fractions.",
-      "notesEs": "Herena es un tercio. Heren es tercio, como fracción. Bi heren es dos tercios e hiru heren es tres tercios, un entero. Con erdia, mitad, y laurdena, cuarto, completa las fracciones básicas.",
+      "notes": "Herena is one third. Heren is third, as a fraction. Bi heren is two thirds, and hiru heren is three thirds (a whole). With erdia (half) and laurdena (quarter), it completes the basic fractions.",
+      "notesEs": "Herena es un tercio. Heren es tercio, como fracción. Bi heren es dos tercios e hiru heren es tres tercios (un entero). Con erdia (mitad) y laurdena (cuarto), completa las fracciones básicas.",
       "example": {
         "basque": "Lurraren herena oihanez estalita dago.",
         "english": "A third of the land is covered by forest.",
@@ -16829,8 +16829,8 @@
       "cefr": "B1",
       "topic": "animals",
       "pronunciation": "ON-tsah (h is silent)",
-      "notes": "Hontza is owl. It hunts at night, like the saguzarra.",
-      "notesEs": "Hontza es búho o lechuza. Caza de noche, como el saguzarra.",
+      "notes": "Hontza is owl. It hunts at night, like the saguzarra (bat).",
+      "notesEs": "Hontza es búho o lechuza. Caza de noche, como el saguzarra (murciélago).",
       "example": {
         "basque": "Hontzaren ulua aditu zenuen.",
         "english": "You heard the owl's hoot.",
@@ -17357,8 +17357,8 @@
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "ee-RAH-sah-gar-rah",
-      "notes": "Irasagarra is quince. It is mostly made into irasagar-gozokia, quince paste, which a cider house serves with cheese and walnuts.",
-      "notesEs": "Irasagarra es membrillo. Con él se hace sobre todo irasagar-gozokia, dulce de membrillo, que en una sidrería se sirve con queso y nueces.",
+      "notes": "Irasagarra is quince. It is often made into irasagar-gozokia (quince paste). Cider houses serve it with cheese and walnuts.",
+      "notesEs": "Irasagarra es membrillo. Con él se suele hacer irasagar-gozokia (dulce de membrillo). En las sidrerías se sirve con queso y nueces.",
       "example": {
         "basque": "Irasagarra horia da.",
         "english": "The quince is yellow.",
