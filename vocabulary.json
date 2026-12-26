@@ -3246,8 +3246,8 @@
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "AR-roh (h is silent)",
-      "notes": "Harro is proud. Harrotasun is pride, harrotu is to become proud, and harro egon is to be proud of. Oso harro nago means \"I am very proud.\"",
-      "notesEs": "Harro es orgulloso. Harrotasun es orgullo, harrotu es enorgullecerse y harro egon es estar orgulloso. Oso harro nago significa \"Estoy muy orgulloso\".",
+      "notes": "Harro is proud. Harrotasun is pride, harrotu is to become proud, and harro egon is to be proud. Harro can also mean arrogant. Oso harro nago means \"I am very proud.\"",
+      "notesEs": "Harro es orgulloso. Harrotasun es orgullo, harrotu es enorgullecerse y harro egon es estar orgulloso. Harro también puede significar arrogante. Oso harro nago significa \"Estoy muy orgulloso\".",
       "example": {
         "basque": "Harro nago.",
         "english": "I am proud.",
@@ -3472,8 +3472,8 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "ghee-SAR-teh moo-ghee-MEN-doo-ah",
-      "notes": "Gizarte mugimendua is a social movement, gizarte, society, plus mugimendua, movement. One example is the cooperative movement that began in Arrasate (Mondragon) in the 1950s.",
-      "notesEs": "Gizarte mugimendua es un movimiento social, de gizarte, sociedad, más mugimendua, movimiento. Un ejemplo es el movimiento cooperativo que empezó en Arrasate (Mondragón) en los años cincuenta.",
+      "notes": "Gizarte mugimendua is a social movement. It joins gizarte (society) and mugimendua (movement). One example is the cooperative movement that began in Arrasate (Mondragon) in the 1950s.",
+      "notesEs": "Gizarte mugimendua es un movimiento social. Une gizarte (sociedad) y mugimendua (movimiento). Un ejemplo es el movimiento cooperativo que empezó en Arrasate (Mondragón) en los años cincuenta.",
       "mcOnly": true,
       "example": {
         "basque": "Gizarte mugimenduetan parte hartzen hasi ziren.",
@@ -4684,8 +4684,8 @@
       "cefr": "B1",
       "topic": "adjectives",
       "pronunciation": "ar-ree-GAR-ree-ah (h is silent)",
-      "notes": "Harrigarria is amazing or astonishing. It is harri, stone, plus -garri, as if turned to stone with amazement. Zer harrigarria! means \"How amazing!\"",
-      "notesEs": "Harrigarria es asombroso o sorprendente. Es harri, piedra, más -garri, como quien se queda de piedra del asombro. Zer harrigarria! significa \"¡Qué asombroso!\".",
+      "notes": "Harrigarria is amazing or astonishing. It is built on harritu (to surprise). Harri is stone, and harritu can also mean to turn to stone. Zer harrigarria! means \"How amazing!\"",
+      "notesEs": "Harrigarria es asombroso o sorprendente. Se forma sobre harritu (sorprender). Harri es piedra y harritu también puede significar convertirse en piedra. Zer harrigarria! significa \"¡Qué asombroso!\".",
       "example": {
         "basque": "Harrigarria da!",
         "english": "It is amazing!",
@@ -6002,8 +6002,8 @@
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "ar-roh-tah-SOO-nah (h is silent)",
-      "notes": "Harrotasuna is pride, the noun. Harro is proud, the adjective. Harrotasunez is with pride. Do not confuse it with harrokeria, arrogance or vanity, which is negative.",
-      "notesEs": "Harrotasuna es orgullo, el sustantivo. Harro es orgulloso, el adjetivo. Harrotasunez es con orgullo. No lo confundas con harrokeria, arrogancia o vanidad, que tiene un sentido negativo.",
+      "notes": "Harrotasuna is pride, the noun. Harro is proud, the adjective. Harrotasunez is with pride. Harrotasuna can be good or bad pride. Harrokeria (arrogance or vanity) is always negative.",
+      "notesEs": "Harrotasuna es orgullo, el sustantivo. Harro es orgulloso, el adjetivo. Harrotasunez es con orgullo. Harrotasuna puede ser orgullo bueno o malo. Harrokeria (arrogancia o vanidad) siempre es negativo.",
       "example": {
         "basque": "Harrotasunez bizi gara.",
         "english": "We live with pride.",
@@ -6082,8 +6082,8 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "ow-tes-KOON-deh-ak (h is silent)",
-      "notes": "Hauteskundeak are elections, from hautatu, to choose. Hauteskunde orokorrak are general elections. The Basque Autonomous Community elects the Basque Parliament, and Navarre elects its own.",
-      "notesEs": "Hauteskundeak son las elecciones, de hautatu, elegir. Hauteskunde orokorrak son las elecciones generales. La Comunidad Autónoma Vasca elige el Parlamento Vasco y Navarra elige el suyo.",
+      "notes": "Hauteskundeak are elections. The word is built on hautetsi (to choose). Hauteskunde orokorrak are general elections. The Basque Autonomous Community elects the Basque Parliament, and Navarre elects its own.",
+      "notesEs": "Hauteskundeak son las elecciones. La palabra se forma sobre hautetsi (elegir). Hauteskunde orokorrak son las elecciones generales. La Comunidad Autónoma Vasca elige el Parlamento Vasco y Navarra elige el suyo.",
       "example": {
         "basque": "Hauteskundeak hurbil daude.",
         "english": "The elections are approaching.",
@@ -7442,8 +7442,8 @@
       "cefr": "B1",
       "topic": "body",
       "pronunciation": "gheel-tsoor-ROON-ak",
-      "notes": "Giltzurrunak is kidneys, the plural, and giltzurrun is a kidney, the singular. Giltzurruneko harriak is kidney stones. Gernubideak is the urinary tract.",
-      "notesEs": "Giltzurrunak es riñones, el plural, y giltzurrun es riñón, el singular. Giltzurruneko harriak es piedras en el riñón. Gernubideak es vías urinarias.",
+      "notes": "Giltzurrunak is kidneys (plural), and giltzurrun is a kidney (singular). Giltzurruneko harriak is kidney stones.",
+      "notesEs": "Giltzurrunak es riñones (plural) y giltzurrun es riñón (singular). Giltzurruneko harriak es piedras en el riñón.",
       "example": {
         "basque": "Giltzurrunak ondo daude.",
         "english": "The kidneys are fine.",
@@ -7618,8 +7618,8 @@
       "cefr": "B1",
       "topic": "colors",
       "pronunciation": "gor-ree-GOR-ree-ah",
-      "notes": "Gorri-gorria is bright red, gorri said twice. Saying a color twice makes it stronger, as in zuri-zuria, pure white, and beltz-beltza, jet black.",
-      "notesEs": "Gorri-gorria es rojo vivo, gorri dicho dos veces. Repetir un color lo intensifica, como en zuri-zuria, blanco puro, y beltz-beltza, negro azabache.",
+      "notes": "Gorri-gorria is bright red. It is gorri said twice. Saying a color twice makes it stronger, as in zuri-zuria (pure white) and beltz-beltza (jet black).",
+      "notesEs": "Gorri-gorria es rojo vivo. Es gorri dicho dos veces. Repetir un color lo intensifica, como en zuri-zuria (blanco puro) y beltz-beltza (negro azabache).",
       "example": {
         "basque": "Aurpegia gorri-gorri jarri zitzaion.",
         "english": "His face turned bright red.",
@@ -7730,8 +7730,8 @@
       "cefr": "B1",
       "topic": "greetings",
       "pronunciation": "AH-lah EH-reh (h is silent)",
-      "notes": "Hala ere is nevertheless or even so, hala, so, plus ere, even. Zaila da, hala ere, saiatuko naiz is \"It is hard, but I will try anyway.\"",
-      "notesEs": "Hala ere significa sin embargo o aun así. Se forma con hala, así, y ere, incluso. Zaila da, hala ere, saiatuko naiz es \"Es difícil, pero lo intentaré de todos modos\".",
+      "notes": "Hala ere is nevertheless or even so. It joins hala (so) and ere (even). Zaila da, hala ere, saiatuko naiz is \"It is hard, but I will try anyway.\"",
+      "notesEs": "Hala ere significa sin embargo o aun así. Une hala (así) y ere (incluso). Zaila da, hala ere, saiatuko naiz es \"Es difícil, pero lo intentaré de todos modos\".",
       "example": {
         "basque": "Hala ere, joango naiz.",
         "english": "Even so, I will go.",
@@ -8082,8 +8082,8 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "ghee-SAH-kee-ah",
-      "notes": "Gizakia is a human being, and gizaki is the root. It is giza-, human, the combining form of gizon, plus -ki. Giza is the prefix, human. Gizakiak is humans, giza eskubideak is human rights, and gizatasuna is humanity or humanness.",
-      "notesEs": "Gizakia es ser humano y gizaki es la raíz. Es giza-, humano, la forma de composición de gizon, más -ki. Giza es el prefijo, humano. Gizakiak es humanos, giza eskubideak es derechos humanos y gizatasuna es humanidad.",
+      "notes": "Gizakia is a human being, and gizaki is the root. It joins giza and -ki. Giza is the joining form of gizon and means human. Gizakiak is humans, giza eskubideak is human rights, and gizatasuna is humanity or humanness.",
+      "notesEs": "Gizakia es ser humano y gizaki es la raíz. Une giza y -ki. Giza es la forma que toma gizon al unirse y significa humano. Gizakiak es humanos, giza eskubideak es derechos humanos y gizatasuna es humanidad.",
       "example": {
         "basque": "Gizaki guztiak berdinak dira.",
         "english": "All human beings are equal.",
@@ -8306,8 +8306,8 @@
       "cefr": "B1",
       "topic": "travel",
       "pronunciation": "el-MOO-gah (h is silent)",
-      "notes": "Helmuga is heldu, to arrive, plus muga, limit. It is the finish line of a race, and it also means a goal or aim. Helmugara iritsi is to reach the finish line.",
-      "notesEs": "Helmuga es heldu, llegar, más muga, límite. Es la línea de meta de una carrera, y también significa objetivo o fin. Helmugara iritsi es llegar a la meta.",
+      "notes": "Helmuga joins heldu (to arrive) and muga (limit). It is the finish line of a race, and it also means a goal or aim. Helmugara iritsi is to reach the finish line.",
+      "notesEs": "Helmuga une heldu (llegar) y muga (límite). Es la línea de meta de una carrera, y también significa objetivo o fin. Helmugara iritsi es llegar a la meta.",
       "example": {
         "basque": "Helmugara iritsi gara.",
         "english": "We have reached the finish line.",
@@ -8525,13 +8525,13 @@
     {
       "id": "hegaztia",
       "basque": "Hegaztia",
-      "english": "Bird (formal)",
+      "english": "Bird (any kind)",
       "spanish": "Ave",
       "cefr": "B1",
       "topic": "animals",
       "pronunciation": "eh-GAHS-tee-ah (h is silent)",
-      "notes": "Hegaztia is bird, the more formal or scientific term. Hegan egin is to fly, literally to do flying. Hegazkin is aircraft, a flying machine. Txoria is the everyday word for bird. Hegaztia appears in nature writing, biology, and formal contexts.",
-      "notesEs": "Hegaztia es ave, el término más formal o científico. Hegan egin es volar, literalmente hacer vuelo. Hegazkin es avión, una máquina que vuela. Txoria es la palabra de todos los días para pájaro. Hegaztia aparece en textos sobre naturaleza, en biología y en contextos formales.",
+      "notes": "Hegaztia is any kind of bird. Txoria is usually a small bird. Hegan egin is to fly, literally to do flying. Hegazkin is an airplane.",
+      "notesEs": "Hegaztia es cualquier tipo de ave. Txoria suele ser un pájaro pequeño. Hegan egin es volar, literalmente hacer vuelo. Hegazkin es avión.",
       "example": {
         "basque": "Hegaztiek hegan egiten dute.",
         "english": "Birds fly.",
@@ -9267,12 +9267,12 @@
       "cefr": "B1",
       "topic": "body",
       "pronunciation": "gheel-tsah-DOO-rah",
-      "notes": "Giltzadura is a joint, in the body. Giltzadurak zaintzea is to care for joints. Giltza is a key. Giltzadurako mina is joint pain.",
-      "notesEs": "Giltzadura es articulación, la del cuerpo. Giltzadurak zaintzea es cuidar las articulaciones. Giltza es llave. Giltzadurako mina es dolor articular.",
+      "notes": "Giltzadura is a joint, in the body. Giltzadurak zaintzea is to care for joints. Giltza is a key. Giltzadurako mina is pain in a joint.",
+      "notesEs": "Giltzadura es articulación, la del cuerpo. Giltzadurak zaintzea es cuidar las articulaciones. Giltza es llave. Giltzadurako mina es dolor en una articulación.",
       "example": {
         "basque": "Giltzadurako mina dut.",
-        "english": "I have joint pain.",
-        "spanish": "Tengo dolor en la articulación."
+        "english": "I have pain in a joint.",
+        "spanish": "Tengo dolor en una articulación."
       }
     },
     {
@@ -10419,8 +10419,8 @@
       "cefr": "B1",
       "topic": "family",
       "pronunciation": "owr-TSAH-roh-ah (h is silent)",
-      "notes": "Haurtzaroa is childhood. It is haur, child, plus -tzaroa, period of. Haurtzaroko oroimenak is childhood memories, and haurtzaro zoriontsu is a happy childhood.",
-      "notesEs": "Haurtzaroa es infancia o niñez. Es haur, niño, más -tzaroa, época de. Haurtzaroko oroimenak es recuerdos de la infancia y haurtzaro zoriontsu es infancia feliz.",
+      "notes": "Haurtzaroa is childhood. It joins haur (child) and -tzaroa (period of). Haurtzaroko oroitzapenak is childhood memories, and haurtzaro zoriontsu is a happy childhood.",
+      "notesEs": "Haurtzaroa es infancia o niñez. Une haur (niño) y -tzaroa (época de). Haurtzaroko oroitzapenak es recuerdos de la infancia y haurtzaro zoriontsu es infancia feliz.",
       "example": {
         "basque": "Haurtzaroan mendian jolasten nintzen.",
         "english": "In childhood I played in the mountains.",
@@ -12003,8 +12003,8 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "ghee-SAH-dee-ah",
-      "notes": "Gizadia is humanity or mankind. It is giza, human, plus the collective suffix -di. Gizadiaren historia is the history of humanity, and gizadiari lagundu is to help humanity.",
-      "notesEs": "Gizadia es la humanidad. Es giza, humano, más el sufijo colectivo -di. Gizadiaren historia es la historia de la humanidad y gizadiari lagundu es ayudar a la humanidad.",
+      "notes": "Gizadia is humanity or mankind. It joins giza (human) and the collective suffix -di. Gizadiaren historia is the history of humanity, and gizadiari lagundu is to help humanity.",
+      "notesEs": "Gizadia es la humanidad. Une giza (humano) y el sufijo colectivo -di. Gizadiaren historia es la historia de la humanidad y gizadiari lagundu es ayudar a la humanidad.",
       "example": {
         "basque": "Gizadia planeta honetan bizi da.",
         "english": "Humanity lives on this planet.",
@@ -12195,8 +12195,8 @@
       "cefr": "B1",
       "topic": "family",
       "pronunciation": "goo-RAH-soh bah-KAR-rah",
-      "notes": "Guraso bakarra is a single parent. It is guraso, parent, plus bakarra, alone or single. Guraso bakarreko familia is a single-parent family.",
-      "notesEs": "Guraso bakarra es progenitor único. Es guraso, padre o madre, más bakarra, solo o único. Guraso bakarreko familia es familia monoparental.",
+      "notes": "Guraso bakarra is a single parent. It joins guraso (parent) and bakarra (alone or single). Guraso bakarreko familia is a single-parent family.",
+      "notesEs": "Guraso bakarra es progenitor único. Une guraso (padre o madre) y bakarra (solo o único). Guraso bakarreko familia es familia monoparental.",
       "example": {
         "basque": "Guraso bakarreko familia asko daude.",
         "english": "There are many single-parent families.",
@@ -13829,8 +13829,8 @@
       "cefr": "B1",
       "topic": "greetings",
       "pronunciation": "ghee-NEN",
-      "notes": "Ginen is the past of gara. The g of gu runs through all of these, gara, ginen, dugu, and genuen.",
-      "notesEs": "Ginen es el pasado de gara. La g de gu recorre todas estas formas, gara, ginen, dugu y genuen.",
+      "notes": "Ginen is the past of gara. The g of gu runs through gara, ginen, dugu, and genuen.",
+      "notesEs": "Ginen es el pasado de gara. La g de gu recorre gara, ginen, dugu y genuen.",
       "example": {
         "basque": "Lagunak ginen.",
         "english": "We were friends.",
@@ -16909,8 +16909,8 @@
       "cefr": "B1",
       "topic": "animals",
       "pronunciation": "AH-bee-ah (h is silent)",
-      "notes": "Habia is a bird's nest.",
-      "notesEs": "Habia es un nido de pájaro.",
+      "notes": "Habia is a nest, usually a bird's.",
+      "notesEs": "Habia es un nido, normalmente de pájaro.",
       "example": {
         "basque": "Udaberrian habia bila joaten ginen.",
         "english": "In spring we used to go looking for nests.",
