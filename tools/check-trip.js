@@ -56,12 +56,13 @@ else {
     if (t.prop && !src.includes('k==="' + t.prop + '"')) bad(who, "no drawing of " + t.prop);
     if (t.wear && !src.includes('wear==="' + t.wear + '"')) bad(who, "no drawing of " + t.wear);
     if (t.hat && !src.includes('hat==="' + t.hat + '"')) bad(who, "no drawing of " + t.hat);
-    if (w.cefr !== "A1") bad(who, "card is " + w.cefr + ", so a free learner would meet a lock");
-    const say = t.word ? [w.basque + (t.mark || ""), w.english, w.spanish] : [w.example.basque, w.example.english, w.example.spanish];
+    if (t.say && w.cefr === "A1") bad(who, "a free card should speak for itself, without say");
+    if (w.cefr !== "A1" && !t.say) bad(who, "card is " + w.cefr + ", so a free learner would meet a lock");
+    const say = t.say ? [t.say.basque, t.say.english, t.say.spanish] : t.word ? [w.basque + (t.mark || ""), w.english, w.spanish] : [w.example.basque, w.example.english, w.example.spanish];
     if (say[0].length > 20) bad(who, "\"" + say[0] + "\" is too long for his bubble");
     if (say[1].length > 34 || say[2].length > 34) bad(who, "the meaning is too long for his bubble");
   }
 }
 problems.forEach(p => console.log("  " + p));
-console.log(problems.length ? "check-trip: " + problems.length + " problems" : "check-trip: clean. " + TRIP.length + " stops and " + (box.TXIKI_TAPS || []).length + " taps, all with free cards.");
+console.log(problems.length ? "check-trip: " + problems.length + " problems" : "check-trip: clean. " + TRIP.length + " stops and " + (box.TXIKI_TAPS || []).length + " taps, with free cards except where a tap has its own line.");
 process.exit(problems.length ? 1 : 0);
