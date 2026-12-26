@@ -3916,8 +3916,8 @@
       "cefr": "B1",
       "topic": "society",
       "pronunciation": "ow-keh-RAH-too",
-      "notes": "Aukeratu is to choose, and aukera, option or opportunity, is the root. Aukeratze is choosing. Zein aukeratzen duzu? means \"Which do you choose?\"",
-      "notesEs": "Aukeratu es elegir y aukera, opción u oportunidad, es la raíz. Aukeratze es el acto de elegir. Zein aukeratzen duzu? significa \"¿Cuál eliges?\".",
+      "notes": "Aukeratu is to choose. The root is aukera (option or opportunity). Aukeratze is choosing. Zein aukeratzen duzu? means \"Which do you choose?\"",
+      "notesEs": "Aukeratu es elegir. La raíz es aukera (opción u oportunidad). Aukeratze es el acto de elegir. Zein aukeratzen duzu? significa \"¿Cuál eliges?\".",
       "example": {
         "basque": "Aukeratu ezazu.",
         "english": "Choose it.",
@@ -6018,8 +6018,8 @@
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "bah-kar-DAH-deh-ah",
-      "notes": "Bakardadea is loneliness or solitude, and bakar, alone, is the root. Bakardadean is in solitude.",
-      "notesEs": "Bakardadea es soledad y bakar, solo, es la raíz. Bakardadean es en soledad.",
+      "notes": "Bakardadea is loneliness or solitude. The word is used in the south of the Basque Country. The root is bakar (alone). Bakardadean is in solitude.",
+      "notesEs": "Bakardadea es soledad. La palabra se usa en el sur de Euskal Herria. La raíz es bakar (solo). Bakardadean es en soledad.",
       "example": {
         "basque": "Bakardadea sentitzen dut batzuetan.",
         "english": "I sometimes feel loneliness.",
@@ -6402,8 +6402,8 @@
       "cefr": "B1",
       "topic": "travel",
       "pronunciation": "ah-TER-peh-ah",
-      "notes": "Aterpea is a shelter or refuge. Mendiko aterpea is a mountain hut.",
-      "notesEs": "Aterpea es refugio o albergue. Mendiko aterpea es refugio de montaña.",
+      "notes": "Aterpea is a shelter or refuge. Mendi-aterpea is a mountain hut.",
+      "notesEs": "Aterpea es refugio o albergue. Mendi-aterpea es refugio de montaña.",
       "example": {
         "basque": "Aterpea bilatzen ari naiz.",
         "english": "I am looking for shelter.",
@@ -7842,8 +7842,8 @@
       "cefr": "B1",
       "topic": "adjectives",
       "pronunciation": "bee-os-BEH-rah",
-      "notes": "Bihozbera is kind-hearted or tender-hearted. It is bihotz, heart, plus bera, soft or tender, with the tz softening to z in the compound, so it is literally soft-hearted. The variant bihotzbera is also seen, but bihozbera is the standard form.",
-      "notesEs": "Bihozbera es bondadoso o tierno de corazón. Es bihotz, corazón, más bera, blando o tierno, con la tz que se suaviza en z en el compuesto, así que es literalmente de corazón blando. También se ve la variante bihotzbera, pero bihozbera es la forma estándar.",
+      "notes": "Bihozbera is kind-hearted or tender-hearted. It joins bihotz (heart) and bera (soft or tender), so it is literally soft-hearted. In the compound the tz softens to z. The variant bihotzbera is also seen, but bihozbera is the standard form.",
+      "notesEs": "Bihozbera es bondadoso o tierno de corazón. Une bihotz (corazón) y bera (blando o tierno), así que es literalmente de corazón blando. En el compuesto la tz se suaviza en z. También se ve la variante bihotzbera, pero bihozbera es la forma estándar.",
       "example": {
         "basque": "Oso bihozbera da.",
         "english": "She is very kind-hearted.",
@@ -7906,8 +7906,8 @@
       "cefr": "B1",
       "topic": "numbers",
       "pronunciation": "bee-KOI-tsah",
-      "notes": "Bikoitza is double. It is bi, two, plus -koitz, fold. Hirukoitza is triple. Bikoiztu is to double, and bikoitza ordaindu is to pay double. The suffix -koitz gives bikoitz, double, hirukoitz, triple, and laukoitz, quadruple.",
-      "notesEs": "Bikoitza es doble. Es bi, dos, más -koitz, el sufijo de los múltiplos. Hirukoitza es triple. Bikoiztu es duplicar y bikoitza ordaindu es pagar el doble. El sufijo -koitz da bikoitz (doble), hirukoitz (triple) y laukoitz (cuádruple).",
+      "notes": "Bikoitza is double. It joins bi (two) and -koitz (fold). Hirukoitza is triple, and laukoitza is quadruple. Bikoiztu is to double, and bikoitza ordaindu is to pay double.",
+      "notesEs": "Bikoitza es doble. Une bi (dos) y -koitz (el sufijo de los múltiplos). Hirukoitza es triple y laukoitza es cuádruple. Bikoiztu es duplicar y bikoitza ordaindu es pagar el doble.",
       "example": {
         "basque": "Prezioa bikoitza da.",
         "english": "The price is double.",
@@ -8274,8 +8274,8 @@
       "cefr": "B1",
       "topic": "travel",
       "pronunciation": "bee-deh-goo-ROO-tseh-ah",
-      "notes": "Bidegurutzea is a crossroads, bide, road, plus gurutzea, cross. Bidegurutzean is at the crossroads, and bizitzaren bidegurutzean is at a crossroads in life.",
-      "notesEs": "Bidegurutzea es un cruce, de bide, camino, más gurutzea, cruz. Bidegurutzean es en el cruce y bizitzaren bidegurutzean es en una encrucijada de la vida.",
+      "notes": "Bidegurutzea is a crossroads. It joins bide (road) and gurutzea (cross). Bidegurutzean is at the crossroads, and bizitzaren bidegurutzean is at a crossroads in life.",
+      "notesEs": "Bidegurutzea es un cruce. Une bide (camino) y gurutzea (cruz). Bidegurutzean es en el cruce y bizitzaren bidegurutzean es en una encrucijada de la vida.",
       "example": {
         "basque": "Bidegurutzean ezkerrera joan.",
         "english": "At the crossroads go left.",
@@ -11886,13 +11886,13 @@
     {
       "id": "berde_iluna",
       "basque": "Berde iluna",
-      "english": "Dark green / Forest green",
-      "spanish": "Verde oscuro / Verde bosque",
+      "english": "Dark green",
+      "spanish": "Verde oscuro",
       "cefr": "B1",
       "topic": "colors",
       "pronunciation": "BER-deh ee-LOO-nah",
-      "notes": "Berde iluna is dark green or forest green. It is berde, green, plus iluna, dark. Berde ilun kolorea is dark green color. Pinua berde iluna da means \"The pine is dark green.\"",
-      "notesEs": "Berde iluna es verde oscuro o verde bosque. Es berde, verde, más iluna, oscuro. Berde ilun kolorea es color verde oscuro. Pinua berde iluna da significa \"El pino es verde oscuro\".",
+      "notes": "Berde iluna is dark green. It joins berde (green) and iluna (dark). Berde ilun kolorea is dark green color. Pinua berde iluna da means \"The pine is dark green.\"",
+      "notesEs": "Berde iluna es verde oscuro. Une berde (verde) e iluna (oscuro). Berde ilun kolorea es color verde oscuro. Pinua berde iluna da significa \"El pino es verde oscuro\".",
       "example": {
         "basque": "Basoa berde iluna da udazken hasieran.",
         "english": "The forest is dark green at the start of autumn.",
@@ -12675,8 +12675,8 @@
       "cefr": "B1",
       "topic": "numbers",
       "pronunciation": "AS-ken OOR-teh-an",
-      "notes": "Azken urtean is in the last year. It is azken, last or final, plus urtean, in the year. Azken urtean igoera is increase in the last year.",
-      "notesEs": "Azken urtean es en el último año. Es azken, último o final, más urtean, en el año. Azken urtean igoera es subida en el último año.",
+      "notes": "Azken urtean is in the last year. It joins azken (last or final) and urtean (in the year).",
+      "notesEs": "Azken urtean es en el último año. Une azken (último o final) y urtean (en el año).",
       "example": {
         "basque": "Azken urtean prezioek gora egin dute.",
         "english": "Prices have risen in the last year.",
@@ -12819,12 +12819,12 @@
       "cefr": "B1",
       "topic": "body",
       "pronunciation": "as-KOO-rah",
-      "notes": "Azkura is an itch. Azkura dut is \"I have an itch,\" and azalak azkura ematen dit is \"My skin itches.\"",
-      "notesEs": "Azkura es picor. Azkura dut es \"Tengo picor\" y azalak azkura ematen dit es \"Me pica la piel\".",
+      "notes": "Azkura is an itch. Azkura dut is \"I have an itch.\"",
+      "notesEs": "Azkura es picor. Azkura dut es \"Tengo picor\".",
       "example": {
-        "basque": "Azalak azkura ematen dit.",
-        "english": "My skin itches.",
-        "spanish": "Me pica la piel."
+        "basque": "Bizkarrean azkura du.",
+        "english": "His back itches.",
+        "spanish": "Le pica la espalda."
       }
     },
     {
@@ -12979,8 +12979,8 @@
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "ah-tseh-KAH-beh-ah",
-      "notes": "Atsekabea is grief or deep sorrow, for loss and mourning. Atsekabetu is to grieve. It is stronger than tristura, sadness, and nahigabea is close in meaning.",
-      "notesEs": "Atsekabea es aflicción o pena profunda, por una pérdida o un duelo. Atsekabetu es afligirse. Es más fuerte que tristura, tristeza, y nahigabea tiene un sentido cercano.",
+      "notes": "Atsekabea is grief or sorrow, the pain that a misfortune or something unwelcome causes. Atsekabetu is to grieve. Nahigabea is close in meaning.",
+      "notesEs": "Atsekabea es aflicción o pena, el dolor que causa una desgracia o algo no deseado. Atsekabetu es afligirse. Nahigabea tiene un sentido cercano.",
       "example": {
         "basque": "Atsekabe handia sentitzen dut zure galera jakitean.",
         "english": "I feel great grief on hearing of your loss.",
@@ -16189,8 +16189,8 @@
       "cefr": "B1",
       "topic": "city",
       "pronunciation": "bee-deh-GOR-ree-ah",
-      "notes": "Bidegorria is a bike path. It is bide, way, plus gorri, red, for the red surface they are paved with.",
-      "notesEs": "Bidegorria es carril bici. Es bide, camino, más gorri, rojo, por el firme rojo con el que se pavimenta.",
+      "notes": "Bidegorria is a bike path. It joins bide (way) and gorri (red), for the red surface many of them have.",
+      "notesEs": "Bidegorria es carril bici. Une bide (camino) y gorri (rojo), por el firme rojo que tienen muchos.",
       "example": {
         "basque": "Bidegorria hiriaz haratago luzatzeko asmoa dute.",
         "english": "They plan to extend the bike path beyond the city.",
@@ -16609,8 +16609,8 @@
       "notesEs": "Baserria es el caserío vasco, casa y explotación agraria juntas. Muchos apellidos vascos son el nombre de un baserri.",
       "example": {
         "basque": "Baserriko bizimodua gustatzen zaigu.",
-        "english": "We like life on the farm.",
-        "spanish": "Nos gusta la vida del caserío."
+        "english": "We like country life.",
+        "spanish": "Nos gusta la vida del campo."
       }
     },
     {
@@ -16841,12 +16841,12 @@
       "id": "belea",
       "basque": "Belea",
       "english": "Crow",
-      "spanish": "Cuervo",
+      "spanish": "Cuervo / Corneja",
       "cefr": "B1",
       "topic": "animals",
       "pronunciation": "BEH-leh-ah",
-      "notes": "Belea is the crow. The example is a proverb. The blackbird, zozoa, calls the crow ipurbeltz, black-bottomed, though the male blackbird is black itself. English says the pot calling the kettle black. Ipurbeltz joins ipurdi, bottom, and beltz, black.",
-      "notesEs": "Belea es el cuervo. El ejemplo es un refrán. El mirlo, zozoa, llama al cuervo ipurbeltz, culinegro, aunque el mirlo macho también es negro. El español dice \"Le dijo la sartén al cazo\". Ipurbeltz une ipurdi, culo, y beltz, negro.",
+      "notes": "Belea is the crow. The example is a proverb. The blackbird (zozoa) calls the crow ipurbeltz (black-bottomed), though the male blackbird is black itself. English says the pot calling the kettle black. Ipurbeltz joins ipurdi (bottom) and beltz (black).",
+      "notesEs": "Belea es el cuervo o la corneja. El ejemplo es un refrán. El mirlo (zozoa) llama al cuervo ipurbeltz (culinegro), aunque el mirlo macho también es negro. El español dice \"Le dijo la sartén al cazo\". Ipurbeltz une ipurdi (culo) y beltz (negro).",
       "example": {
         "basque": "Zozoak beleari, ipurbeltz.",
         "english": "The blackbird calls the crow black-bottomed.",
