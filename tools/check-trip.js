@@ -1,7 +1,8 @@
 /*
  * Txiki's trip. The daily goal is free, so the page it leads to must be free
  * too: retagging a stop's card out of A1 would put a lock behind a met goal.
- * This also holds the shape the map and the pages rely on.
+ * This also holds the shape the map and the pages rely on, and the lines Txiki
+ * says when he is tapped on Home: a free card each, and short enough to fit.
  *
  *   node tools/check-trip.js
  */
@@ -41,6 +42,22 @@ for (const t of TRIP) {
   if (/<script|on\w+=|https?:|href/i.test(t.art)) bad(t.name, "art holds more than shapes");
   if ((t.art.match(/<g\b/g) || []).length !== (t.art.match(/<\/g>/g) || []).length) bad(t.name, "art has an unclosed group");
 }
+const c = src.indexOf("\nvar TXIKI_TAPS=["), d = src.indexOf("\n", src.indexOf("\nvar TXIKI_TAP_ASLEEP=", c) + 1);
+if (c < 0 || d < 0) bad("taps", "could not find TXIKI_TAPS in src/App.jsx");
+else {
+  vm.runInNewContext(src.slice(c, d), box);
+  const once = {};
+  for (const t of box.TXIKI_TAPS.concat([box.TXIKI_TAP_ASLEEP])) {
+    const w = byId.get(t.id), who = "tap " + t.id;
+    if (once[t.id]) bad(who, "listed twice");
+    once[t.id] = 1;
+    if (!w) { bad(who, "no such card"); continue; }
+    if (w.cefr !== "A1") bad(who, "card is " + w.cefr + ", so a free learner would meet a lock");
+    const say = t.word ? [w.basque + (t.mark || ""), w.english, w.spanish] : [w.example.basque, w.example.english, w.example.spanish];
+    if (say[0].length > 20) bad(who, "\"" + say[0] + "\" is too long for his bubble");
+    if (say[1].length > 34 || say[2].length > 34) bad(who, "the meaning is too long for his bubble");
+  }
+}
 problems.forEach(p => console.log("  " + p));
-console.log(problems.length ? "check-trip: " + problems.length + " problems" : "check-trip: clean. " + TRIP.length + " stops, all with free cards.");
+console.log(problems.length ? "check-trip: " + problems.length + " problems" : "check-trip: clean. " + TRIP.length + " stops and " + (box.TXIKI_TAPS || []).length + " taps, all with free cards.");
 process.exit(problems.length ? 1 : 0);

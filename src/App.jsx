@@ -179,7 +179,7 @@ try{STORE.get("sfx_on").then(function(r){if(r&&r.value==="0")_SFX_ON=false;}).ca
 // gray (#F2F2F7), which read cool and clinical. Chips, empty dots, and tracks
 // inside white cards keep #F2F2F7; only full-screen backgrounds use this.
 const PAGE_BG="#F6F3EE";
-const STYLE=document.createElement("style");STYLE.textContent=":root{--sat:env(safe-area-inset-top,44px);--winc:0px;--shell:440px;--shell-wide:480px;--bleed-ofs:0px;}@media (min-width:441px){:root{--bleed-ofs:calc(50vw - 50%);}}@media (min-width:700px){:root{--shell:620px;--shell-wide:620px;--bleed-ofs:calc(50vw - 50%);}}.resPage{display:flex;flex-direction:column;justify-content:flex-end;min-height:100vh;}.resSheet{background-color:#fff;border-radius:32px 32px 0 0;padding-bottom:40px;box-shadow:0 -4px 32px rgba(0,0,0,0.1);}@media (min-width:700px){.resPage{justify-content:center;padding:24px 0;}.resSheet{border-radius:32px;padding-bottom:28px;box-shadow:0 8px 32px rgba(0,0,0,0.1);}.resGrip{display:none;}}html,body{overflow-x:hidden;}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url('fonts/Nunito.woff2') format('woff2');}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}button[aria-label='Back'],button[aria-label='Atrás'],button[aria-label='Close'],button[aria-label='Cerrar']{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}body{margin:0;background:#F6F3EE;font-family:Nunito,-apple-system,BlinkMacSystemFont,'SF Pro Rounded',sans-serif;}input,textarea{font-size:16px!important;}@keyframes txikiGraze{0%,100%{transform:none}12%,40%{transform:translate(-9px,27px) rotate(-9deg)}19%,33%{transform:translate(-11px,23px) rotate(-12deg)}26%{transform:translate(-6px,28px) rotate(-6deg)}52%,88%{transform:none}70%{transform:translate(0,2px) rotate(3deg)}}@keyframes txikiChew{from{transform:scaleY(0.45)}to{transform:translateX(3px) scaleY(1)}}@keyframes txikiHop{0%,55%,100%{transform:translateY(0)}28%{transform:translateY(-10px) rotate(-5deg)}76%{transform:translateY(-4px)}}.txStrip{container:txstrip/inline-size;}.txSay{display:none;}@container txstrip (min-width:296px){.txSay{display:block;}}.txRoom{container:txroom/size;min-height:0;position:relative;}.txRoom>*{display:none;}@container txroom (min-height:78px){.txRoom>*{display:flex;}}@container txroom (max-height:149px){.txRoom>.txWait{display:none;}}@container txroom (max-height:139px){.txRoom>.txMarks{display:none;}}.txEnd{flex:1 1 0;margin-top:var(--sat);}@media (min-width:700px){.txEnd{flex:0 1 170px;margin-top:0;}}@keyframes txikiDance{0%,100%{transform:rotate(-7deg) translateY(0)}25%{transform:rotate(0deg) translateY(-7px)}50%{transform:rotate(7deg) translateY(0)}75%{transform:rotate(0deg) translateY(-7px)}}@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}@keyframes popIn{0%{transform:scale(0.5);opacity:0;}70%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}@keyframes slideUp{0%{transform:translateY(12px);opacity:0;}100%{transform:translateY(0);opacity:1;}}@keyframes fadeIn{0%{opacity:0;transform:translateY(6px);}100%{opacity:1;transform:translateY(0);}}button:active{transform:scale(0.97)!important;opacity:0.9!important;}@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}@keyframes cardIn{from{opacity:0;transform:scale(0.85) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes waitingPulse{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,0.4)}50%{box-shadow:0 0 0 6px rgba(249,115,22,0)}}@keyframes waitingDot{0%,100%{opacity:1}50%{opacity:0.3}}@keyframes correctPop{0%{transform:scale(0.7);opacity:0}50%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}@keyframes badgeBounce{0%{transform:scale(0) rotate(-12deg);opacity:0}60%{transform:scale(1.2) rotate(4deg)}100%{transform:scale(1) rotate(0);opacity:1}}@keyframes correctGlow{0%{box-shadow:0 0 0 0 rgba(25,168,90,0)}40%{box-shadow:0 0 0 5px rgba(25,168,90,0.18)}100%{box-shadow:0 0 0 0 rgba(25,168,90,0)}}@keyframes wrongGlow{0%{box-shadow:0 0 0 0 rgba(239,68,68,0)}40%{box-shadow:0 0 0 5px rgba(239,68,68,0.18)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}@keyframes streakPop{0%{transform:scale(0) translateY(8px);opacity:0}55%{transform:scale(1.25) translateY(0)}100%{transform:scale(1);opacity:1}}.hit44::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);}.hit44{position:relative;}.hscroll{scrollbar-width:none;-ms-overflow-style:none;}.hscroll::-webkit-scrollbar{display:none;height:0;width:0;}@keyframes riseSoft{0%{transform:translateY(8px);opacity:0}100%{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}}@keyframes risePop{0%{transform:translateY(14px) scale(0.9);opacity:0}60%{transform:translateY(-3px) scale(1.04)}100%{transform:translateY(0) scale(1);opacity:1}}@keyframes sparkle{0%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1.3) rotate(180deg);opacity:1}100%{transform:scale(0) rotate(360deg);opacity:0}}@keyframes lauburuArm{0%{opacity:0;transform:rotate(-115deg) scale(0.28)}55%{opacity:1}100%{opacity:1;transform:rotate(0deg) scale(1)}}";var VP=document.querySelector('meta[name=viewport]');if(VP)VP.content="width=device-width,initial-scale=1,viewport-fit=cover";else{var VM=document.createElement("meta");VM.name="viewport";VM.content="width=device-width,initial-scale=1,viewport-fit=cover";document.head.appendChild(VM);};document.head.appendChild(STYLE);
+const STYLE=document.createElement("style");STYLE.textContent=":root{--sat:env(safe-area-inset-top,44px);--winc:0px;--shell:440px;--shell-wide:480px;--bleed-ofs:0px;}@media (min-width:441px){:root{--bleed-ofs:calc(50vw - 50%);}}@media (min-width:700px){:root{--shell:620px;--shell-wide:620px;--bleed-ofs:calc(50vw - 50%);}}.resPage{display:flex;flex-direction:column;justify-content:flex-end;min-height:100vh;}.resSheet{background-color:#fff;border-radius:32px 32px 0 0;padding-bottom:40px;box-shadow:0 -4px 32px rgba(0,0,0,0.1);}@media (min-width:700px){.resPage{justify-content:center;padding:24px 0;}.resSheet{border-radius:32px;padding-bottom:28px;box-shadow:0 8px 32px rgba(0,0,0,0.1);}.resGrip{display:none;}}html,body{overflow-x:hidden;}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url('fonts/Nunito.woff2') format('woff2');}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}button[aria-label='Back'],button[aria-label='Atrás'],button[aria-label='Close'],button[aria-label='Cerrar']{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}body{margin:0;background:#F6F3EE;font-family:Nunito,-apple-system,BlinkMacSystemFont,'SF Pro Rounded',sans-serif;}input,textarea{font-size:16px!important;}@keyframes txikiGraze{0%,100%{transform:none}12%,40%{transform:translate(-9px,27px) rotate(-9deg)}19%,33%{transform:translate(-11px,23px) rotate(-12deg)}26%{transform:translate(-6px,28px) rotate(-6deg)}52%,88%{transform:none}70%{transform:translate(0,2px) rotate(3deg)}}@keyframes txikiChew{from{transform:scaleY(0.45)}to{transform:translateX(3px) scaleY(1)}}@keyframes txikiFlip{0%{transform:none}14%{transform:translateY(5px) scaleY(0.93)}55%{transform:translateY(-26px) rotate(-200deg)}88%{transform:translateY(3px) rotate(-360deg) scaleY(0.95)}100%{transform:rotate(-360deg)}}@keyframes txikiHide{0%{transform:none}20%,58%{transform:translateY(125px)}72%{transform:translateY(-9px)}84%{transform:translateY(2px)}100%{transform:none}}@keyframes txikiHop{0%,55%,100%{transform:translateY(0)}28%{transform:translateY(-10px) rotate(-5deg)}76%{transform:translateY(-4px)}}.txStrip{container:txstrip/inline-size;}.txSay{display:none;}@container txstrip (min-width:296px){.txSay{display:block;}}.txRoom{container:txroom/size;min-height:0;position:relative;}.txRoom>*{display:none;}@container txroom (min-height:78px){.txRoom>*{display:flex;}}@container txroom (max-height:149px){.txRoom>.txWait{display:none;}}@container txroom (max-height:139px){.txRoom>.txMarks{display:none;}}.txEnd{flex:1 1 0;margin-top:var(--sat);}@media (min-width:700px){.txEnd{flex:0 1 170px;margin-top:0;}}@keyframes txikiDance{0%,100%{transform:rotate(-7deg) translateY(0)}25%{transform:rotate(0deg) translateY(-7px)}50%{transform:rotate(7deg) translateY(0)}75%{transform:rotate(0deg) translateY(-7px)}}@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}@keyframes popIn{0%{transform:scale(0.5);opacity:0;}70%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}@keyframes slideUp{0%{transform:translateY(12px);opacity:0;}100%{transform:translateY(0);opacity:1;}}@keyframes fadeIn{0%{opacity:0;transform:translateY(6px);}100%{opacity:1;transform:translateY(0);}}button:active{transform:scale(0.97)!important;opacity:0.9!important;}@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}@keyframes cardIn{from{opacity:0;transform:scale(0.85) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes waitingPulse{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,0.4)}50%{box-shadow:0 0 0 6px rgba(249,115,22,0)}}@keyframes waitingDot{0%,100%{opacity:1}50%{opacity:0.3}}@keyframes correctPop{0%{transform:scale(0.7);opacity:0}50%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}@keyframes badgeBounce{0%{transform:scale(0) rotate(-12deg);opacity:0}60%{transform:scale(1.2) rotate(4deg)}100%{transform:scale(1) rotate(0);opacity:1}}@keyframes correctGlow{0%{box-shadow:0 0 0 0 rgba(25,168,90,0)}40%{box-shadow:0 0 0 5px rgba(25,168,90,0.18)}100%{box-shadow:0 0 0 0 rgba(25,168,90,0)}}@keyframes wrongGlow{0%{box-shadow:0 0 0 0 rgba(239,68,68,0)}40%{box-shadow:0 0 0 5px rgba(239,68,68,0.18)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}@keyframes streakPop{0%{transform:scale(0) translateY(8px);opacity:0}55%{transform:scale(1.25) translateY(0)}100%{transform:scale(1);opacity:1}}.hit44::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);}.hit44{position:relative;}.hscroll{scrollbar-width:none;-ms-overflow-style:none;}.hscroll::-webkit-scrollbar{display:none;height:0;width:0;}@keyframes riseSoft{0%{transform:translateY(8px);opacity:0}100%{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}}@keyframes risePop{0%{transform:translateY(14px) scale(0.9);opacity:0}60%{transform:translateY(-3px) scale(1.04)}100%{transform:translateY(0) scale(1);opacity:1}}@keyframes sparkle{0%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1.3) rotate(180deg);opacity:1}100%{transform:scale(0) rotate(360deg);opacity:0}}@keyframes lauburuArm{0%{opacity:0;transform:rotate(-115deg) scale(0.28)}55%{opacity:1}100%{opacity:1;transform:rotate(0deg) scale(1)}}";var VP=document.querySelector('meta[name=viewport]');if(VP)VP.content="width=device-width,initial-scale=1,viewport-fit=cover";else{var VM=document.createElement("meta");VM.name="viewport";VM.content="width=device-width,initial-scale=1,viewport-fit=cover";document.head.appendChild(VM);};document.head.appendChild(STYLE);
 const VERSION="1.16.0";
 // Language. Spanish when the phone is set to Spanish, Basque, Galician, or
 // Catalan, unless the person chose one in the Menu. It is read once at launch
@@ -1932,16 +1932,18 @@ function Olentzero(props){
 //         (raised brows and a small smile, after a miss), or "graze"
 //         (head down in a patch of grass, then up again to chew)
 //   line  a thin gray outline, for a pale background
+//   grass its color, lighter on the green hill of Home
 //   hat   "beret", "cook", "party", "crown", or "scarf"
 //   shell the scallop shell pilgrims carry
 function Txiki(props){
+  var grass=props.grass||"#2E9E52";
   var mood=props.mood||"up",hat=props.hat;
   return(
     <g strokeLinecap="round">
       <path d="M-30 34 V60 M-12 38 V62 M22 38 V62 M40 34 V60" stroke="#2F373B" strokeWidth="9"/>
       {props.line&&<g stroke="#CDD4D8" strokeWidth="5"><circle cx="-32" cy="14" r="24"/><circle cx="-10" cy="-6" r="27"/><circle cx="20" cy="-8" r="27"/><circle cx="42" cy="12" r="24"/><circle cx="6" cy="22" r="32"/><circle cx="-20" cy="28" r="20"/><circle cx="32" cy="28" r="20"/></g>}
       <g fill="#fff"><circle cx="-32" cy="14" r="24"/><circle cx="-10" cy="-6" r="27"/><circle cx="20" cy="-8" r="27"/><circle cx="42" cy="12" r="24"/><circle cx="6" cy="22" r="32"/><circle cx="-20" cy="28" r="20"/><circle cx="32" cy="28" r="20"/></g>
-      {mood==="graze"&&<g fill="none" stroke="#2E9E52" strokeWidth="4.5"><path d="M-82 63 Q-82 54 -88 48 M-77 63 V45 M-72 63 Q-71 53 -65 47 M-58 63 Q-59 55 -63 50 M-53 63 V48 M-48 63 Q-47 55 -42 50 M-34 63 Q-35 56 -39 52 M-29 63 V51 M-24 63 Q-23 56 -19 52"/></g>}
+      {mood==="graze"&&<g fill="none" stroke={grass} strokeWidth="4.5"><path d="M-82 63 Q-82 54 -88 48 M-77 63 V45 M-72 63 Q-71 53 -65 47 M-58 63 Q-59 55 -63 50 M-53 63 V48 M-48 63 Q-47 55 -42 50 M-34 63 Q-35 56 -39 52 M-29 63 V51 M-24 63 Q-23 56 -19 52"/></g>}
       <g transform="translate(-44 -10)">
         <g style={mood==="graze"?{animation:"txikiGraze 5200ms ease-in-out 9 both"}:undefined}>
         <ellipse cx="-22" cy="-4" rx="13" ry="7" fill="#3B4247" transform="rotate(-24 -22 -4)"/><ellipse cx="28" cy="-4" rx="13" ry="7" fill="#3B4247" transform="rotate(24 28 -4)"/>
@@ -1954,7 +1956,7 @@ function Txiki(props){
         {mood==="sleepy"&&<path d="M-14 -2 A7 7 0 0 1 0 -2 Z M6 -2 A7 7 0 0 1 20 -2 Z" fill="#2A3034"/>}
         {mood==="sleepy"?<ellipse cx="4" cy="19" rx="5" ry="6.5" fill="#14181A" stroke="#fff" strokeWidth="2.5"/>
           :mood==="happy"?<path d="M-5 14 Q4 30 13 14 Z" fill="#fff"/>
-          :mood==="graze"?<g><path d="M-3 21 Q-12 24 -17 33 M3 22 Q0 30 2 38 M9 21 Q18 25 21 34" fill="none" stroke="#2E9E52" strokeWidth="4"/><ellipse cx="4" cy="19" rx="9" ry="4" fill="#14181A" stroke="#fff" strokeWidth="2.5" style={{transformBox:"fill-box",transformOrigin:"50% 50%",animation:"txikiChew 420ms ease-in-out infinite alternate"}}/></g>
+          :mood==="graze"?<g><path d="M-3 21 Q-12 24 -17 33 M3 22 Q0 30 2 38 M9 21 Q18 25 21 34" fill="none" stroke={grass} strokeWidth="4"/><ellipse cx="4" cy="19" rx="9" ry="4" fill="#14181A" stroke="#fff" strokeWidth="2.5" style={{transformBox:"fill-box",transformOrigin:"50% 50%",animation:"txikiChew 420ms ease-in-out infinite alternate"}}/></g>
           :<path d="M-4 17 Q4 24 12 17" fill="none" stroke="#fff" strokeWidth="3.5"/>}
         {hat==="beret"?<g><path d="M-24 -20 C-34 -42 -10 -52 6 -50 C32 -48 42 -34 30 -18 C14 -27 -8 -28 -24 -20 Z" fill="#1E1E22"/><path d="M6 -50 L8 -57" stroke="#1E1E22" strokeWidth="5"/></g>
           :<g fill="#fff"><circle cx="-10" cy="-24" r="12"/><circle cx="4" cy="-29" r="13"/><circle cx="18" cy="-24" r="11"/></g>}
@@ -2049,6 +2051,43 @@ function TxikiEnd(props){
     </div>
   );
 }
+// A tap on Txiki on Home. He does something and says a short line, and the next
+// tap brings the next one. The lines are never written here. Each is a card's
+// own example sentence, or the headword where word is set, so he only says what
+// the app teaches, and a tap on his bubble opens that card. Every card is A1,
+// so nobody meets a lock, and tools/check-trip.js holds both.
+//   move  "hop", "dance", "flip", "hide", or nothing
+//   ms    how long before he goes back to the day's greeting
+var TXIKI_TAPS=[
+  {id:"kaixo",word:true,mark:"!",move:"hop",mood:"happy"},
+  {id:"gosea",mood:"graze",ms:5200},
+  {id:"gehiago",mood:"graze",ms:5200},
+  {id:"pozik",move:"dance",mood:"happy"},
+  {id:"egon",move:"hide",mood:"up",ms:5200},
+  {id:"zer_moduz",word:true,move:"hop",mood:"up"},
+  {id:"poza",move:"flip",mood:"happy"},
+  {id:"euskalduna",move:"hop",mood:"happy",hat:"beret"},
+  {id:"nahi",mood:"sleepy"},
+  {id:"gara",move:"dance",mood:"happy"},
+  {id:"zer",mood:"kind"},
+  {id:"nago",mood:"asleep",ms:5200}
+];
+// From midnight to five a tap only half wakes him.
+var TXIKI_TAP_ASLEEP={id:"ohea",mood:"sleepy"};
+// Where he is in the list. It starts in a different place each day and carries
+// on from there when the learner comes back to Home.
+var txikiTap=null;
+function nextTxikiTap(asleep){
+  if(asleep)return TXIKI_TAP_ASLEEP;
+  if(txikiTap===null)txikiTap=new Date().getDate()*5;
+  return TXIKI_TAPS[txikiTap++%TXIKI_TAPS.length];
+}
+var TAP_MOVE={
+  hop:"txikiHop 560ms ease-out",
+  dance:"txikiDance 760ms ease-in-out 4",
+  flip:"txikiFlip 900ms ease-in-out",
+  hide:"txikiHide 1900ms ease-in-out"
+};
 // What Txiki wears on Home, by the day's scene.
 var EGG_HAT={newyear:"party",danborrada:"cook",streak365:"crown",euskara:"beret",sanjoan:"beret",christmas:"beret"};
 function HomeTop(props){
@@ -2057,6 +2096,7 @@ function HomeTop(props){
   // neither yet, so it shows a sleepy Txiki, who then wakes up.
   var egg=props.egg===undefined?homeEgg():props.egg,snow=egg==="christmas";
   var mood=props.mood||(egg==="asleep"?"asleep":egg?"up":"sleepy");
+  var tap=props.tap,look=tap?tap.mood:mood;
   var asleep=egg==="asleep",sparks=k==="night"&&(egg==="newyear"||egg==="streak365");
   if(asleep)c=Object.assign({},c,{win:"#24485A"});
   if(egg==="sanjoan")c=Object.assign({},c,{sky:"linear-gradient(180deg,#1A1F47 0%,#3A2F63 50%,#B25A5A 100%)"});
@@ -2110,12 +2150,13 @@ function HomeTop(props){
           </svg>}
         </div>
         <div style={{position:"absolute",left:"clamp(0px, 10vw - 26px, 24px)",top:0,bottom:0,right:0}}>
-          <svg aria-hidden="true" viewBox="-82 -70 152 138" width="109" height="99" style={{position:"absolute",left:0,bottom:5,overflow:"visible",transformOrigin:"50% 92%",animation:mood==="happy"?"txikiDance 760ms ease-in-out 200ms 8":undefined}}>
-            <Txiki mood={mood} hat={EGG_HAT[egg]}/>
-            {asleep&&<g fill="#fff" stroke="none" fontWeight="900" fontFamily="inherit"><text x="-17" y="-41" fontSize="15">z</text><text x="-9" y="-53" fontSize="19">z</text><text x="1" y="-67" fontSize="24">Z</text></g>}
+          <svg key={"txiki"+(tap?tap.n:"")} aria-hidden="true" viewBox="-82 -70 152 138" width="109" height="99" style={{position:"absolute",left:0,bottom:5,overflow:"visible",transformOrigin:tap&&tap.move==="flip"?"50% 58%":"50% 92%",animation:tap?TAP_MOVE[tap.move]:mood==="happy"?"txikiDance 760ms ease-in-out 200ms 8":undefined}}>
+            <Txiki mood={look} grass="#8BE09C" hat={(tap&&tap.hat)||EGG_HAT[egg]}/>
+            {look==="asleep"&&<g fill="#fff" stroke="none" fontWeight="900" fontFamily="inherit"><text x="-17" y="-41" fontSize="15">z</text><text x="-9" y="-53" fontSize="19">z</text><text x="1" y="-67" fontSize="24">Z</text></g>}
           </svg>
-          {mood==="happy"&&<svg aria-hidden="true" viewBox="0 0 44 50" width="37" height="42" style={{position:"absolute",left:106,bottom:16}}><g fill="#fff" stroke="none"><ellipse cx="7" cy="22" rx="5" ry="4"/><ellipse cx="29" cy="42" rx="5" ry="4"/></g><path d="M11 22 V4 L20 8 M33 42 V24 L42 28" stroke="#fff" strokeWidth="2.8" fill="none" strokeLinecap="round"/></svg>}
-          {props.bubble&&<div style={{position:"absolute",left:86,top:0}}>{props.bubble}</div>}
+          {(tap?tap.move==="dance":mood==="happy")&&<svg aria-hidden="true" viewBox="0 0 44 50" width="37" height="42" style={{position:"absolute",left:106,bottom:16}}><g fill="#fff" stroke="none"><ellipse cx="7" cy="22" rx="5" ry="4"/><ellipse cx="29" cy="42" rx="5" ry="4"/></g><path d="M11 22 V4 L20 8 M33 42 V24 L42 28" stroke="#fff" strokeWidth="2.8" fill="none" strokeLinecap="round"/></svg>}
+          {props.onTxiki&&<button aria-label={TX("Tap Txiki","Toca a Txiki")} onClick={props.onTxiki} style={{position:"absolute",left:0,bottom:0,width:112,height:106,background:"none",border:"none",padding:0,cursor:"pointer",WebkitTapHighlightColor:"transparent"}}/>}
+          {props.bubble&&<div key={"says"+(tap?tap.n:"")} aria-live="polite" style={{position:"absolute",left:86,top:0,animation:tap?"popIn 0.25s ease-out "+(tap.move==="hide"?"1.25s":"0.05s")+" both":undefined}}>{props.bubble}</div>}
         </div>
       </div>
     </div>
@@ -3062,6 +3103,21 @@ function HomeScreen(props){
   var sayLocked=!!eggSays&&!isPro&&!VOCABULARY.some(function(w){return w.id===sayId&&isFreeWord(w);});
   var sayBasque=eggSays?eggSays.basque:(greet?greet.basque:"");
   var sayGloss=eggSays?eggSays.gloss:(greet?gl(greet).replace(/\s*\([^)]*\)\s*$/,""):"");
+  // A tap on Txiki takes over the bubble for a few seconds.
+  var _tap=useState(null);var tap=_tap[0];var setTap=_tap[1];
+  var tapN=React.useRef(0);
+  React.useEffect(function(){
+    if(!tap)return;
+    var t=setTimeout(function(){setTap(null);},tap.ms||4200);
+    return function(){clearTimeout(t);};
+  },[tap]);
+  function onTxiki(){haptic("light");tapN.current++;setTap(Object.assign({n:tapN.current},nextTxikiTap(egg==="asleep")));}
+  var tapCard=null;if(tap)tapCard=VOCABULARY.filter(function(w){return w.id===tap.id;})[0]||null;
+  if(tapCard){
+    sayId=tapCard.id;sayLocked=false;eggSays={whole:true};
+    sayBasque=tap.word?tapCard.basque+(tap.mark||""):tapCard.example.basque;
+    sayGloss=tap.word?gl(tapCard):TX(tapCard.example.english,tapCard.example.spanish);
+  }
   var _ml=modal&&CL[modal]?CL[modal]:null;
   // Days of trial left, rounded up so the last day reads "1 day left", not 0.
   var trialDaysLeft=trialUntil?Math.max(0,Math.ceil((new Date(trialUntil)-new Date())/86400000)):0;
@@ -3070,7 +3126,7 @@ function HomeScreen(props){
   return(<div style={{maxWidth:"var(--shell)",margin:"0 auto",display:"flex",flexDirection:"column",minHeight:"100vh",backgroundColor:PAGE_BG}}>
 
     {/* ── Header ── */}
-    <HomeTop egg={egg} mood={mood} bubble={sayId?(
+    <HomeTop egg={egg} mood={mood} tap={tapCard?tap:null} onTxiki={onTxiki} bubble={sayId?(
       /* The sheep says the greeting. A tap opens its card, as before. The red
          is the app icon's, a shade deeper. */
       <button onClick={function(){if(sayLocked)onProgress();else onBrowse(sayId);}} style={{position:"relative",background:"#fff",border:"none",borderRadius:17,padding:"7px 14px 8px",cursor:"pointer",fontFamily:"inherit",textAlign:"left",display:"block",lineHeight:1.2,boxShadow:"0 2px 8px rgba(0,0,0,0.14)"}}>
