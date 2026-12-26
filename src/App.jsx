@@ -179,7 +179,7 @@ try{STORE.get("sfx_on").then(function(r){if(r&&r.value==="0")_SFX_ON=false;}).ca
 // gray (#F2F2F7), which read cool and clinical. Chips, empty dots, and tracks
 // inside white cards keep #F2F2F7; only full-screen backgrounds use this.
 const PAGE_BG="#F6F3EE";
-const STYLE=document.createElement("style");STYLE.textContent=":root{--sat:env(safe-area-inset-top,44px);--winc:0px;--shell:440px;--shell-wide:480px;--bleed-ofs:0px;}@media (min-width:441px){:root{--bleed-ofs:calc(50vw - 50%);}}@media (min-width:700px){:root{--shell:620px;--shell-wide:620px;--bleed-ofs:calc(50vw - 50%);}}.resPage{display:flex;flex-direction:column;justify-content:flex-end;min-height:100vh;}.resSheet{background-color:#fff;border-radius:32px 32px 0 0;padding-bottom:40px;box-shadow:0 -4px 32px rgba(0,0,0,0.1);}@media (min-width:700px){.resPage{justify-content:center;padding:24px 0;}.resSheet{border-radius:32px;padding-bottom:28px;box-shadow:0 8px 32px rgba(0,0,0,0.1);}.resGrip{display:none;}}html,body{overflow-x:hidden;}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url('fonts/Nunito.woff2') format('woff2');}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}button[aria-label='Back'],button[aria-label='Atrás'],button[aria-label='Close'],button[aria-label='Cerrar']{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}body{margin:0;background:#F6F3EE;font-family:Nunito,-apple-system,BlinkMacSystemFont,'SF Pro Rounded',sans-serif;}input,textarea{font-size:16px!important;}@keyframes txikiHop{0%,55%,100%{transform:translateY(0)}28%{transform:translateY(-10px) rotate(-5deg)}76%{transform:translateY(-4px)}}.txStrip{container:txstrip/inline-size;}.txSay{display:none;}@container txstrip (min-width:296px){.txSay{display:block;}}.txRoom{container:txroom/size;min-height:0;position:relative;}.txRoom>*{display:none;}@container txroom (min-height:78px){.txRoom>*{display:flex;}}@container txroom (max-height:149px){.txRoom>.txWait{display:none;}}.txEnd{flex:1 1 0;margin-top:var(--sat);}@media (min-width:700px){.txEnd{flex:0 1 170px;margin-top:0;}}@keyframes txikiDance{0%,100%{transform:rotate(-7deg) translateY(0)}25%{transform:rotate(0deg) translateY(-7px)}50%{transform:rotate(7deg) translateY(0)}75%{transform:rotate(0deg) translateY(-7px)}}@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}@keyframes popIn{0%{transform:scale(0.5);opacity:0;}70%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}@keyframes slideUp{0%{transform:translateY(12px);opacity:0;}100%{transform:translateY(0);opacity:1;}}@keyframes fadeIn{0%{opacity:0;transform:translateY(6px);}100%{opacity:1;transform:translateY(0);}}button:active{transform:scale(0.97)!important;opacity:0.9!important;}@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}@keyframes cardIn{from{opacity:0;transform:scale(0.85) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes waitingPulse{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,0.4)}50%{box-shadow:0 0 0 6px rgba(249,115,22,0)}}@keyframes waitingDot{0%,100%{opacity:1}50%{opacity:0.3}}@keyframes correctPop{0%{transform:scale(0.7);opacity:0}50%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}@keyframes badgeBounce{0%{transform:scale(0) rotate(-12deg);opacity:0}60%{transform:scale(1.2) rotate(4deg)}100%{transform:scale(1) rotate(0);opacity:1}}@keyframes correctGlow{0%{box-shadow:0 0 0 0 rgba(25,168,90,0)}40%{box-shadow:0 0 0 5px rgba(25,168,90,0.18)}100%{box-shadow:0 0 0 0 rgba(25,168,90,0)}}@keyframes wrongGlow{0%{box-shadow:0 0 0 0 rgba(239,68,68,0)}40%{box-shadow:0 0 0 5px rgba(239,68,68,0.18)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}@keyframes streakPop{0%{transform:scale(0) translateY(8px);opacity:0}55%{transform:scale(1.25) translateY(0)}100%{transform:scale(1);opacity:1}}.hit44::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);}.hit44{position:relative;}.hscroll{scrollbar-width:none;-ms-overflow-style:none;}.hscroll::-webkit-scrollbar{display:none;height:0;width:0;}@keyframes riseSoft{0%{transform:translateY(8px);opacity:0}100%{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}}@keyframes risePop{0%{transform:translateY(14px) scale(0.9);opacity:0}60%{transform:translateY(-3px) scale(1.04)}100%{transform:translateY(0) scale(1);opacity:1}}@keyframes sparkle{0%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1.3) rotate(180deg);opacity:1}100%{transform:scale(0) rotate(360deg);opacity:0}}@keyframes lauburuArm{0%{opacity:0;transform:rotate(-115deg) scale(0.28)}55%{opacity:1}100%{opacity:1;transform:rotate(0deg) scale(1)}}";var VP=document.querySelector('meta[name=viewport]');if(VP)VP.content="width=device-width,initial-scale=1,viewport-fit=cover";else{var VM=document.createElement("meta");VM.name="viewport";VM.content="width=device-width,initial-scale=1,viewport-fit=cover";document.head.appendChild(VM);};document.head.appendChild(STYLE);
+const STYLE=document.createElement("style");STYLE.textContent=":root{--sat:env(safe-area-inset-top,44px);--winc:0px;--shell:440px;--shell-wide:480px;--bleed-ofs:0px;}@media (min-width:441px){:root{--bleed-ofs:calc(50vw - 50%);}}@media (min-width:700px){:root{--shell:620px;--shell-wide:620px;--bleed-ofs:calc(50vw - 50%);}}.resPage{display:flex;flex-direction:column;justify-content:flex-end;min-height:100vh;}.resSheet{background-color:#fff;border-radius:32px 32px 0 0;padding-bottom:40px;box-shadow:0 -4px 32px rgba(0,0,0,0.1);}@media (min-width:700px){.resPage{justify-content:center;padding:24px 0;}.resSheet{border-radius:32px;padding-bottom:28px;box-shadow:0 8px 32px rgba(0,0,0,0.1);}.resGrip{display:none;}}html,body{overflow-x:hidden;}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url('fonts/Nunito.woff2') format('woff2');}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}button[aria-label='Back'],button[aria-label='Atrás'],button[aria-label='Close'],button[aria-label='Cerrar']{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}body{margin:0;background:#F6F3EE;font-family:Nunito,-apple-system,BlinkMacSystemFont,'SF Pro Rounded',sans-serif;}input,textarea{font-size:16px!important;}@keyframes txikiHop{0%,55%,100%{transform:translateY(0)}28%{transform:translateY(-10px) rotate(-5deg)}76%{transform:translateY(-4px)}}.txStrip{container:txstrip/inline-size;}.txSay{display:none;}@container txstrip (min-width:296px){.txSay{display:block;}}.txRoom{container:txroom/size;min-height:0;position:relative;}.txRoom>*{display:none;}@container txroom (min-height:78px){.txRoom>*{display:flex;}}@container txroom (max-height:149px){.txRoom>.txWait{display:none;}}@container txroom (max-height:139px){.txRoom>.txMarks{display:none;}}.txEnd{flex:1 1 0;margin-top:var(--sat);}@media (min-width:700px){.txEnd{flex:0 1 170px;margin-top:0;}}@keyframes txikiDance{0%,100%{transform:rotate(-7deg) translateY(0)}25%{transform:rotate(0deg) translateY(-7px)}50%{transform:rotate(7deg) translateY(0)}75%{transform:rotate(0deg) translateY(-7px)}}@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}@keyframes popIn{0%{transform:scale(0.5);opacity:0;}70%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}@keyframes slideUp{0%{transform:translateY(12px);opacity:0;}100%{transform:translateY(0);opacity:1;}}@keyframes fadeIn{0%{opacity:0;transform:translateY(6px);}100%{opacity:1;transform:translateY(0);}}button:active{transform:scale(0.97)!important;opacity:0.9!important;}@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}@keyframes cardIn{from{opacity:0;transform:scale(0.85) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes waitingPulse{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,0.4)}50%{box-shadow:0 0 0 6px rgba(249,115,22,0)}}@keyframes waitingDot{0%,100%{opacity:1}50%{opacity:0.3}}@keyframes correctPop{0%{transform:scale(0.7);opacity:0}50%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}@keyframes badgeBounce{0%{transform:scale(0) rotate(-12deg);opacity:0}60%{transform:scale(1.2) rotate(4deg)}100%{transform:scale(1) rotate(0);opacity:1}}@keyframes correctGlow{0%{box-shadow:0 0 0 0 rgba(25,168,90,0)}40%{box-shadow:0 0 0 5px rgba(25,168,90,0.18)}100%{box-shadow:0 0 0 0 rgba(25,168,90,0)}}@keyframes wrongGlow{0%{box-shadow:0 0 0 0 rgba(239,68,68,0)}40%{box-shadow:0 0 0 5px rgba(239,68,68,0.18)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}@keyframes streakPop{0%{transform:scale(0) translateY(8px);opacity:0}55%{transform:scale(1.25) translateY(0)}100%{transform:scale(1);opacity:1}}.hit44::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);}.hit44{position:relative;}.hscroll{scrollbar-width:none;-ms-overflow-style:none;}.hscroll::-webkit-scrollbar{display:none;height:0;width:0;}@keyframes riseSoft{0%{transform:translateY(8px);opacity:0}100%{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}}@keyframes risePop{0%{transform:translateY(14px) scale(0.9);opacity:0}60%{transform:translateY(-3px) scale(1.04)}100%{transform:translateY(0) scale(1);opacity:1}}@keyframes sparkle{0%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1.3) rotate(180deg);opacity:1}100%{transform:scale(0) rotate(360deg);opacity:0}}@keyframes lauburuArm{0%{opacity:0;transform:rotate(-115deg) scale(0.28)}55%{opacity:1}100%{opacity:1;transform:rotate(0deg) scale(1)}}";var VP=document.querySelector('meta[name=viewport]');if(VP)VP.content="width=device-width,initial-scale=1,viewport-fit=cover";else{var VM=document.createElement("meta");VM.name="viewport";VM.content="width=device-width,initial-scale=1,viewport-fit=cover";document.head.appendChild(VM);};document.head.appendChild(STYLE);
 const VERSION="1.16.0";
 // Language. Spanish when the phone is set to Spanish, Basque, Galician, or
 // Catalan, unless the person chose one in the Menu. It is read once at launch
@@ -1981,27 +1981,39 @@ function TxikiSays(props){
 }
 //   move   "hop" or "dance"
 //   turns  how many steps the dance has, and wait, when it starts
+//   now    the hop starts at once, for games that move on by themselves
 function TxikiFigure(props){
   var dance=props.move==="dance";
   return(
     <svg aria-hidden="true" viewBox="-86 -72 162 142" style={Object.assign({display:"block",overflow:"visible",flexShrink:0},props.style)}>
       <ellipse cx="4" cy="64" rx="42" ry="5" fill="#000" opacity="0.1"/>
       {dance&&<g fill="#0E7A40"><ellipse cx="86" cy="-26" rx="5" ry="4"/><ellipse cx="97" cy="10" rx="5" ry="4"/><path d="M90 -26 V-44 L99 -40 M101 10 V-8 L110 -4" fill="none" stroke="#0E7A40" strokeWidth="3" strokeLinecap="round"/></g>}
-      <g style={{transformBox:"fill-box",transformOrigin:"50% 100%",animation:dance?"txikiDance 760ms ease-in-out "+(props.wait||200)+"ms "+(props.turns||8):props.move==="hop"?"txikiHop 560ms ease-out 220ms":undefined}}><Txiki mood={props.mood} line={true}/></g>
+      <g style={{transformBox:"fill-box",transformOrigin:"50% 100%",animation:dance?"txikiDance 760ms ease-in-out "+(props.wait||200)+"ms "+(props.turns||8):props.move==="hop"?"txikiHop 560ms ease-out "+(props.now?"0ms":"220ms"):undefined}}><Txiki mood={props.mood} hat={props.hat} line={true}/></g>
     </svg>
   );
 }
 // Txiki in the space a game leaves free. The space gives him his size. With
 // before, he only shows if there would still be room for him under the Next
 // button, so on a short phone he does not vanish at the moment of a miss.
+// "marks" asks for less, for games with no button, where only the cards grow.
 // He is pinned to the edges because height:100% does not fill it on iPhone.
 function TxikiRoom(props){
   return(
     <div className={"txRoom "+(props.className||"")} style={props.style}>
-      <div key={props.k} className={props.before?"txWait":undefined} style={{position:"absolute",inset:0,alignItems:"center",justifyContent:"center",gap:14}}>
+      <div key={props.k} className={props.before==="marks"?"txMarks":props.before?"txWait":undefined} style={{position:"absolute",inset:0,alignItems:"center",justifyContent:"center",gap:14}}>
         {props.say&&<TxikiSays say={props.say} style={{animation:"popIn 0.25s ease-out"}}/>}
-        <TxikiFigure mood={props.mood} move={props.move} style={{height:"min(100cqh - 14px, 118px)",width:"auto",aspectRatio:"162 / 142"}}/>
+        <TxikiFigure mood={props.mood} move={props.move} hat={props.hat} now={props.now} style={{height:"min(100cqh - 14px, 118px)",width:"auto",aspectRatio:"162 / 142"}}/>
       </div>
+    </div>
+  );
+}
+// Txiki at the top of a results sheet. He dances and says Oso ondo! after a
+// good round, and says Animo! after a hard one.
+function TxikiEnd(props){
+  return(
+    <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:14,margin:"0 auto 14px"}}>
+      <TxikiSays say={props.good?"ondo":"animo"} style={{animation:"popIn 0.25s ease-out"}}/>
+      <TxikiFigure mood={props.good?"happy":"kind"} move={props.good?"dance":null} hat={props.hat} style={{height:88,width:100}}/>
     </div>
   );
 }
@@ -4384,6 +4396,9 @@ function PairsScreen(props){
   var _finalSecs=useState(0);var finalSecs=_finalSecs[0];var setFinalSecs=_finalSecs[1];
   var _bestMoves=useState(0);var bestMoves=_bestMoves[0];var setBestMoves=_bestMoves[1];
   var _bestTime=useState(0);var bestTime=_bestTime[0];var setBestTime=_bestTime[1];
+  // How Txiki looks: "w" waiting, "r" after a pair, "m" after a miss. It lasts
+  // until the next card is turned.
+  var _tx=useState("w");var txMood=_tx[0];var setTxMood=_tx[1];
   var _mismatch=useState(false);var mismatch=_mismatch[0];var setMismatch=_mismatch[1];
   // Which of the two records this run beat, if either: "moves", "time",
   // "both", or null. It used to be a single boolean set when either improved,
@@ -4487,7 +4502,7 @@ function PairsScreen(props){
     setCards(pairs);setFlipped([]);setMatched([]);setMoves(0);setLocked(false);
     setWon(false);setFailed(false);setSecs(initSecs);setFinalSecs(0);setStarted(false);
     movesRef.current=0;
-    setPairCount(pc);setMismatch(false);setNewBest(null);setPenalty(false);setShowWords(false);
+    setPairCount(pc);setTxMood("w");setMismatch(false);setNewBest(null);setPenalty(false);setShowWords(false);
     boardKey.current=boardKey.current+1;
   }
 
@@ -4551,6 +4566,7 @@ function PairsScreen(props){
     // In Match, a second tap in the same column changes the pick instead of
     // counting as a try.
     if(isMatch&&flipped.length===1&&cards[flipped[0]].type===card.type){setFlipped([idx]);sfx("flip");return;}
+    if(!flipped.length)setTxMood("w");
     var newFlipped=flipped.concat([idx]);
     setFlipped(newFlipped);
     sfx("flip");
@@ -4563,7 +4579,7 @@ function PairsScreen(props){
       setLocked(true);
       if(a.pair===b.pair&&a.type!==b.type){
         if(props.onAnswer)props.onAnswer(a.wordId,true);
-        haptic("success");sfx("correct");
+        haptic("success");sfx("correct");setTxMood("r");
         // The board is won the moment its last pair is turned, so the clock
         // stops here. It used to run on through the 0.4s the cards take to
         // settle: turn the last pair in the final second and the time ran
@@ -4592,7 +4608,7 @@ function PairsScreen(props){
         },400);
       }else{
         haptic("error");sfx("wrong");
-        setMismatch(true);
+        setMismatch(true);setTxMood("m");
         // Timed mode penalty: -5 seconds
         if(isTimed){
           // The clock never goes below 1s on a miss, so near the end fewer
@@ -4671,10 +4687,9 @@ function PairsScreen(props){
   var timerDanger=isTimed&&secs<=10&&started;
   var timerColor=timerDanger?"#EF4444":"#19A85A";
   var timerPct=isTimed?(secs/sizeCfg.timedSecs*100):100;
-  var starred=!!newBest&&newBest!=="first";
 
   return(
-    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",display:"flex",flexDirection:"column",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
 
       {/* ── Header ── */}
       <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,background:"linear-gradient(160deg,#0E7A40,#19A85A)",paddingTop:"calc(56px + var(--winc))",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:14}}>
@@ -4816,13 +4831,17 @@ function PairsScreen(props){
         </div>
       </div>
 
+      {/* Txiki watches, and says nothing: a miss is over in half a second. */}
+      <TxikiRoom now={true} k={moves+txMood} mood={txMood==="m"?"kind":txMood==="r"?"happy":"up"} move={txMood==="r"?"hop":null}
+        style={{flex:"1 1 0",maxHeight:230,marginBottom:"env(safe-area-inset-bottom, 0px)"}}/>
+
       {/* ── Failed overlay (timed mode) ── */}
       {failed&&(
         <div style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.6)",zIndex:200,display:"flex",alignItems:"flex-end"}}>
           <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",paddingBottom:40,maxHeight:"100%",overflowY:"auto"}}>
             <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"12px auto 0"}}/>
             <div style={{padding:"20px 24px 0",textAlign:"center"}}>
-              <div style={{width:72,height:72,borderRadius:"50%",background:"linear-gradient(135deg,#991B1B,#EF4444)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:34,boxShadow:"0 8px 24px rgba(239,68,68,0.3)"}}>⏰</div>
+              <TxikiEnd good={false}/>
               <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{TX("Time's up!","¡Se acabó el tiempo!")}</p>
               <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93"}}>{TX(matched.length+" of "+pairCount+" pairs matched","Has emparejado "+matched.length+" de "+pairCount+" parejas")} · {sizeCfg.label}</p>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:16}}>
@@ -4852,7 +4871,7 @@ function PairsScreen(props){
             {/* Drag handle */}
             <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"12px auto 0"}}/>
             <div style={{padding:"20px 24px 0",textAlign:"center"}}>
-              <div style={{width:72,height:72,borderRadius:"50%",background:starred?"linear-gradient(135deg,#F97316,#FBBF24)":"linear-gradient(135deg,#0E7A40,#19A85A)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:34,boxShadow:starred?"0 8px 24px rgba(249,115,22,0.35)":"0 8px 24px rgba(25,168,90,0.3)"}}>{starred?"⭐":"🎉"}</div>
+              <TxikiEnd good={true}/>
               <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{newBest==="both"?TX("Best on both counts!","¡Récord en las dos cosas!"):newBest==="moves"?TX("Fewest moves yet!","¡Tu menor número de jugadas!"):newBest==="time"?TX("Fastest yet!","¡Tu mejor tiempo!"):TX("All matched!","¡Todas emparejadas!")}</p>
               <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93",fontWeight:600}}>{topicName(topic)} · {sizeCfg.label}{isTimed?TX(" · ⏱️ Timed"," · ⏱️ Con tiempo"):isMatch?TX(" · Match"," · Relacionar"):""}</p>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:10,marginBottom:16}}>
@@ -5335,7 +5354,7 @@ function TapScreen(props){
   
 
   return(
-    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",display:"flex",flexDirection:"column",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}}>
 
       {/* ── Header ── */}
       <div data-hdr="1" style={{display:"flex",alignItems:"center",gap:10,background:"linear-gradient(160deg,#C2510E,#F97316)",paddingTop:"calc(56px + var(--winc))",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 16px)",paddingRight:"calc(var(--bleed-ofs) + 16px)",paddingBottom:14}}>
@@ -5490,15 +5509,18 @@ function TapScreen(props){
         )}
       </div>
 
+      {/* Txiki watches, and says nothing: the next word comes too soon to read. */}
+      {active&&question&&<TxikiRoom now={true} before={!sel?"marks":null} k={question.id+(!sel?"w":sel===question.id?"r":"m")} mood={!sel?"up":sel===question.id?"happy":"kind"} move={sel===question.id?"hop":null}
+        style={{flex:"1 1 0",maxHeight:230,marginBottom:"env(safe-area-inset-bottom, 0px)"}}/>}
+
       {/* ── Win overlay (bottom sheet) ── */}
       {won&&(
         <div style={{position:"fixed",inset:0,backgroundColor:"rgba(0,0,0,0.7)",zIndex:200,display:"flex",alignItems:"flex-end"}}>
           <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",paddingBottom:40}}>
             <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"12px auto 0"}}/>
             <div style={{padding:"20px 24px 0",textAlign:"center"}}>
-              <div style={{width:72,height:72,borderRadius:"50%",background:isRecord?"linear-gradient(135deg,#C2510E,#F97316)":correct===ROUNDS?"linear-gradient(135deg,#0E7A40,#19A85A)":"linear-gradient(135deg,#475569,#94A3B8)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:34,boxShadow:isRecord?"0 8px 24px rgba(249,115,22,0.35)":correct===ROUNDS?"0 8px 24px rgba(34,197,94,0.3)":"none"}}>
-                {correct===ROUNDS?"🏆":isRecord?"⭐":"⚡"}
-              </div>
+              {/* Seven right out of ten is a good score, as in Koloreak. */}
+              <TxikiEnd good={correct/ROUNDS>=0.7}/>
               <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{correct===ROUNDS?TX("Perfect!","¡Perfecto!"):isRecord?TX("New best!","¡Nuevo récord!"):TX("Round done","Ronda terminada")}</p>
               <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93",fontWeight:600}}>{topicShort(topic)} · {diffCfg.label}{correct===ROUNDS&&isRecord?TX(" · New best"," · Nuevo récord"):""}</p>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 1fr",gap:8,marginBottom:16}}>
@@ -5907,6 +5929,9 @@ function BasqueKitchenScreen(props){
   var _dishIdx=useState(0);var dishIdx=_dishIdx[0];var setDishIdx=_dishIdx[1];
   var _showHint=useState(false);var showHint=_showHint[0];var setShowHint=_showHint[1];
   var _completedDishes=useState([]);var completedDishes=_completedDishes[0];var setCompletedDishes=_completedDishes[1];
+  // Txiki keeps his Animo! up after a miss until the next pick, because the
+  // red marks clear in under a second and the step then waits.
+  var _ch=useState(false);var cheer=_ch[0];var setCheer=_ch[1];
   var _flash=useState(null);var flash=_flash[0];var setFlash=_flash[1]; // 'correct'|'wrong'
   // Which level the menu is showing. "all" lists every dish grouped by level.
   var _lvl=useState("all");var lvlFilter=_lvl[0];var setLvlFilter=_lvl[1];
@@ -6026,7 +6051,7 @@ function BasqueKitchenScreen(props){
     runRef.current=runRef.current+1;helpedRef.current=false;cleanRef.current=true;dishKeyRef.current=d.key;prevBestRef.current=bestsRef.current[d.key]||0;
     scoreRef.current=0;
     setDish(d);setDishIdx(idx);setStage(0);setSel(null);setDone(false);
-    setShowHint(false);setScore(0);setLives(LIVES);setStreak(0);setFlash(null);
+    setShowHint(false);setCheer(false);setScore(0);setLives(LIVES);setStreak(0);setFlash(null);
     setOpts(buildOptions(d,0));
   }
 
@@ -6047,7 +6072,7 @@ function BasqueKitchenScreen(props){
     var correctWord2=findWord(correct.keyword);
     var isCorrect=correctWord2&&word.id===correctWord2.id;
     if(isCorrect&&props.onAnswer)props.onAnswer(correctWord2.id,true);
-    setSel(word.id);
+    setSel(word.id);setCheer(!isCorrect);
     if(isCorrect){
       haptic("light");sfx("correct");
       var helped=helpedRef.current;
@@ -6442,7 +6467,7 @@ function BasqueKitchenScreen(props){
   })();
   var nextDish=DISHES[nextDishIdx];
   return(
-    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",fontFamily:"Nunito,system-ui,sans-serif",backgroundColor:BG,boxShadow:"0 0 0 100vmax "+BG,transition:"background-color 0.4s ease, box-shadow 0.4s ease"}}>
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",display:"flex",flexDirection:"column",fontFamily:"Nunito,system-ui,sans-serif",backgroundColor:BG,boxShadow:"0 0 0 100vmax "+BG,transition:"background-color 0.4s ease, box-shadow 0.4s ease"}}>
 
       {/* ── Dish header — tall, immersive ── */}
       <div data-hdr="1" style={{background:"linear-gradient(160deg,"+DARK+" 0%,"+COLOR+" 100%)",paddingTop:"calc(56px + var(--winc))",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 14px)",paddingRight:"calc(var(--bleed-ofs) + 14px)",paddingBottom:18,position:"relative",overflow:"hidden"}}>
@@ -6489,7 +6514,7 @@ function BasqueKitchenScreen(props){
             <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",paddingBottom:40}}>
               <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"12px auto 0"}}/>
               <div style={{padding:"20px 24px 0",textAlign:"center"}}>
-                <div style={{width:76,height:76,borderRadius:"50%",background:"linear-gradient(135deg,"+DARK+","+COLOR+")",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:38,boxShadow:"0 8px 24px rgba(0,0,0,0.2)"}}>{lives>0?dish.emoji:"💔"}</div>
+                <TxikiEnd good={lives>0} hat="cook"/>
                 <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{lives>0?TX("Dish served!","¡Plato servido!"):TX("Dish ruined!","¡Plato arruinado!")}</p>
                 <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>{lives<=0?TX("Out of lives. Give it another go","Sin vidas. Inténtalo otra vez"):cleanRef.current?dish.name+TX(", perfection!",", ¡perfecto!"):dish.name+TX(" is on the table"," ya está en la mesa")}{scoreRef.current>prevBestRef.current&&scoreRef.current>0&&<span style={{display:"block",marginTop:4,fontWeight:800,color:COLOR}}>{TX("⭐ New best for this dish","⭐ Nuevo récord en este plato")}</span>}</p>
                 <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:16}}>
@@ -6573,6 +6598,9 @@ function BasqueKitchenScreen(props){
         </div>
 
       </div>
+      {/* Txiki waits under the answers. He takes only what the game leaves. */}
+      <TxikiRoom now={true} hat="cook" before={!cheer&&sel===null?"marks":null} k={stage+"-"+lives+(cheer?"m":sel!==null?"r":"w")} mood={cheer?"kind":sel!==null?"happy":"up"} move={sel!==null&&!cheer?"hop":null} say={cheer?"animo":null}
+        style={{flex:"1 1 0",maxHeight:230,marginBottom:"env(safe-area-inset-bottom, 0px)"}}/>
     </div>
   );
 }
@@ -7343,6 +7371,9 @@ function OrduegiScreen(props){
   var lockRef=React.useRef(false);
   var _completed=useState([]);var completed=_completed[0];var setCompleted=_completed[1];
   var _showHint=useState(false);var showHint=_showHint[0];var setShowHint=_showHint[1];
+  // Txiki keeps his Animo! up after a miss until the next pick, because the
+  // red marks clear in under a second and the step then waits.
+  var _ch=useState(false);var cheer=_ch[0];var setCheer=_ch[1];
   var _flash=useState(null);var flash=_flash[0];var setFlash=_flash[1];
   var scoreRef=React.useRef(0);
   var timerRef=React.useRef(null);
@@ -7550,7 +7581,7 @@ function OrduegiScreen(props){
   function handleTimeout(){
     lockRef.current=true;
     haptic("error");sfx("wrong");
-    helpedRef.current=true;
+    helpedRef.current=true;setCheer(true);
     setStreak(0);setFlash('wrong');
     setTimeout(function(){setFlash(null);},500);
     var livesLeft=livesRef.current-1;
@@ -7593,7 +7624,7 @@ function OrduegiScreen(props){
     clearInterval(timerRef.current);
     runRef.current=runRef.current+1;
     setScenario(s);setScenIdx(idx);setStage(0);setSel(null);setDone(false);
-    setShowHint(false);setScore(0);setLives(LIVES);setStreak(0);setFlash(null);
+    setShowHint(false);setCheer(false);setScore(0);setLives(LIVES);setStreak(0);setFlash(null);
     livesRef.current=LIVES;
     setOpts(buildOptions(s,0));
     startTimer();
@@ -7607,7 +7638,7 @@ function OrduegiScreen(props){
     var correctWord=findWord(scenario.stages[stage].keyword);
     var isCorrect=correctWord&&word.id===correctWord.id;
     if(isCorrect&&props.onAnswer)props.onAnswer(correctWord.id,true);
-    setSel(word.id);
+    setSel(word.id);setCheer(!isCorrect);
     if(isCorrect){
       haptic("light");sfx("correct");
       var helped=helpedRef.current;
@@ -7766,7 +7797,7 @@ function OrduegiScreen(props){
 
   // ── Game screen ──
   return(
-    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",fontFamily:"Nunito,system-ui,sans-serif",backgroundColor:BG,boxShadow:"0 0 0 100vmax "+BG,transition:"background-color 0.4s ease, box-shadow 0.4s ease"}}>
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",display:"flex",flexDirection:"column",fontFamily:"Nunito,system-ui,sans-serif",backgroundColor:BG,boxShadow:"0 0 0 100vmax "+BG,transition:"background-color 0.4s ease, box-shadow 0.4s ease"}}>
 
       {/* Header */}
       <div data-hdr="1" style={{background:"linear-gradient(160deg,"+DARK+" 0%,"+COLOR+" 100%)",paddingTop:"calc(56px + var(--winc))",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 14px)",paddingRight:"calc(var(--bleed-ofs) + 14px)",paddingBottom:14,position:"relative",overflow:"hidden"}}>
@@ -7820,7 +7851,7 @@ function OrduegiScreen(props){
             <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",paddingBottom:40}}>
               <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"12px auto 0"}}/>
               <div style={{padding:"20px 24px 0",textAlign:"center"}}>
-                <div style={{width:76,height:76,borderRadius:"50%",background:"linear-gradient(135deg,"+DARK+","+COLOR+")",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:38,boxShadow:"0 8px 24px rgba(0,0,0,0.2)"}}>{lives>0?scenario.emoji:"💔"}</div>
+                <TxikiEnd good={lives>0}/>
                 <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{lives>0?TX("Scenario complete!","¡Situación completada!"):TX("Out of lives!","¡Sin vidas!")}</p>
                 <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>{lives>0?scenario.name+TX(", well done!",", ¡bien hecho!"):TX("Give it another go","Inténtalo otra vez")}{scoreRef.current>prevBestRef.current&&scoreRef.current>0&&<span style={{display:"block",marginTop:4,fontWeight:800,color:COLOR}}>{TX("⭐ New best for this scenario","⭐ Nuevo récord en esta situación")}</span>}</p>
                 <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:16}}>
@@ -7901,6 +7932,9 @@ function OrduegiScreen(props){
         </div>
 
       </div>
+      {/* Txiki waits under the answers. He takes only what the game leaves. */}
+      <TxikiRoom now={true} before={!cheer&&sel===null?"marks":null} k={stage+"-"+lives+(cheer?"m":sel!==null?"r":"w")} mood={cheer?"kind":sel!==null?"happy":"up"} move={sel!==null&&!cheer?"hop":null} say={cheer?"animo":null}
+        style={{flex:"1 1 0",maxHeight:230,marginBottom:"env(safe-area-inset-bottom, 0px)"}}/>
     </div>
   );
 }
@@ -8415,7 +8449,7 @@ function KalkulagailuaScreen(props){
     )}
 
     {phase==="play"&&q&&(
-      <div>
+      <div style={{minHeight:"100vh",display:"flex",flexDirection:"column"}}>
         {header("🧮 Kalkulagailua",TX("Answers ","Respuestas ")+kalkEs(lv,"label")+(mode==="read"?TX(" · Read it"," · Leer"):TX(" · Write it"," · Escribir")),function(){setPhase("menu");},"Close",
           <div style={{display:"flex",gap:5,alignItems:"center"}}>
             <div style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:12,padding:"4px 10px",textAlign:"center"}} aria-label={TX(lives+" lives left","Vidas restantes "+lives)}>
@@ -8477,6 +8511,9 @@ function KalkulagailuaScreen(props){
             </button>
           )}
         </div>
+        {/* Txiki waits under the answers. He takes only what the game leaves. */}
+        <TxikiRoom now={true} before={sel===null} k={total+(sel===null?"w":sel===q.c?"r":"m")} mood={sel===null?"up":sel===q.c?"happy":"kind"} move={sel!==null&&sel===q.c?"hop":null} say={sel!==null&&sel!==q.c?"animo":null}
+          style={{flex:"1 1 0",maxHeight:230,marginBottom:"env(safe-area-inset-bottom, 0px)"}}/>
       </div>
     )}
 
@@ -8485,7 +8522,7 @@ function KalkulagailuaScreen(props){
         <div className="resSheet">
           <div className="resGrip" style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"10px auto 0"}}/>
           <div style={{padding:"20px 24px 0",textAlign:"center"}}>
-            <div style={{width:76,height:76,borderRadius:"50%",background:"linear-gradient(135deg,"+D+","+C+")",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:38}}>🧮</div>
+            <TxikiEnd good={finished}/>
             <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{!finished?TX("Out of lives","Sin vidas"):score>prevBest&&score>0?TX("New best!","¡Nuevo récord!"):TX("Level finished!","¡Nivel terminado!")}</p>
             <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>{TX("Answers ","Respuestas ")}{kalkEs(lv,"label")} · {mode==="read"?TX("Read it","Leer"):TX("Write it","Escribir")}{finished&&lvlIdx<KALK_LEVELS.length-1?TX(" · Level "+(lvlIdx+2)+" is open"," · Nivel "+(lvlIdx+2)+" abierto"):""}{!finished&&score>prevBest&&score>0?TX(" · New best"," · Nuevo récord"):""}</p>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:20}}>
@@ -9304,6 +9341,9 @@ function ArbolaScreen(props){
   var bestsRef=React.useRef({}),prevBestRef=React.useRef(0),famKeyRef=React.useRef(null);
   var _completed=useState([]);var completed=_completed[0];var setCompleted=_completed[1];
   var _showHint=useState(false);var showHint=_showHint[0];var setShowHint=_showHint[1];
+  // Txiki keeps his Animo! up after a miss until the next pick, because the
+  // red marks clear in under a second and the step then waits.
+  var _ch=useState(false);var cheer=_ch[0];var setCheer=_ch[1];
   var _flash=useState(null);var flash=_flash[0];var setFlash=_flash[1];
   // Portrait slots — tracks which members have been placed
   var _portrait=useState([]);var portrait=_portrait[0];var setPortrait=_portrait[1];
@@ -9398,7 +9438,7 @@ function ArbolaScreen(props){
     famKeyRef.current=f.key;prevBestRef.current=bestsRef.current[f.key]||0;
     scoreRef.current=0;helpedRef.current=false;runRef.current=runRef.current+1;
     setFamily(f);setFamIdx(idx);setStep(0);setSel(null);setDone(false);
-    setShowHint(false);setScore(0);setLives(LIVES);setStreak(0);setFlash(null);
+    setShowHint(false);setCheer(false);setScore(0);setLives(LIVES);setStreak(0);setFlash(null);
     setPortrait([]);
     setOpts(buildOptions(f,0));
   }
@@ -9426,7 +9466,7 @@ function ArbolaScreen(props){
     var correctWord3=findWord(keyword);
     var isCorrect=!!correctWord3&&word.id===correctWord3.id;
     if(isCorrect&&props.onAnswer)props.onAnswer(correctWord3.id,true);
-    setSel(word.id);
+    setSel(word.id);setCheer(!isCorrect);
     if(isCorrect){
       haptic("light");sfx("correct");
       var helped=helpedRef.current;
@@ -9600,7 +9640,7 @@ function ArbolaScreen(props){
 
   // ── Game screen ──
   return(
-    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",fontFamily:"Nunito,system-ui,sans-serif",backgroundColor:BG,boxShadow:"0 0 0 100vmax "+BG,transition:"background-color 0.4s ease, box-shadow 0.4s ease"}}>
+    <div style={{maxWidth:"var(--shell)",margin:"0 auto",minHeight:"100vh",display:"flex",flexDirection:"column",fontFamily:"Nunito,system-ui,sans-serif",backgroundColor:BG,boxShadow:"0 0 0 100vmax "+BG,transition:"background-color 0.4s ease, box-shadow 0.4s ease"}}>
 
       {/* Header */}
       <div data-hdr="1" style={{background:"linear-gradient(160deg,"+DARK+","+COLOR+")",paddingTop:"calc(56px + var(--winc))",marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 14px)",paddingRight:"calc(var(--bleed-ofs) + 14px)",paddingBottom:14,position:"relative",overflow:"hidden"}}>
@@ -9658,12 +9698,13 @@ function ArbolaScreen(props){
             <div style={{backgroundColor:"#fff",borderTopLeftRadius:32,borderTopRightRadius:32,width:"100%",maxWidth:"var(--shell)",margin:"0 auto",paddingBottom:40}}>
               <div style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"12px auto 0"}}/>
               <div style={{padding:"20px 24px 0",textAlign:"center"}}>
+                <TxikiEnd good={lives>0}/>
                 {/* Show portrait of placed members */}
-                <div style={{display:"flex",gap:6,justifyContent:"center",marginBottom:14}}>
-                  {lives>0?portrait.map(function(m,i){return(
+                {lives>0&&<div style={{display:"flex",gap:6,justifyContent:"center",marginBottom:14}}>
+                  {portrait.map(function(m,i){return(
                     <div key={i} style={{width:44,height:44,borderRadius:"50%",background:"linear-gradient(135deg,"+DARK+","+COLOR+")",display:"flex",alignItems:"center",justifyContent:"center",fontSize:22,boxShadow:"0 2px 8px rgba(0,0,0,0.15)",animation:"popIn 0.3s cubic-bezier(0.34,1.56,0.64,1) "+(i*0.08)+"s both"}}>{roleEmoji(m.keyword)}</div>
-                  );}):(<span style={{fontSize:40}}>💔</span>)}
-                </div>
+                  );})}
+                </div>}
                 <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{lives>0?TX("Portrait complete!","¡Retrato completo!"):TX("Out of lives!","¡Sin vidas!")}</p>
                 <p style={{margin:"0 0 18px",fontSize:13,color:"#8E8E93"}}>{lives>0?"Familia "+family.name+TX(", all together!",", ¡todos juntos!"):TX("Give it another go","Inténtalo otra vez")}{scoreRef.current>prevBestRef.current&&scoreRef.current>0&&<span style={{display:"block",marginTop:4,fontWeight:800,color:COLOR}}>{TX("⭐ New best for this family","⭐ Nuevo récord en esta familia")}</span>}</p>
                 <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:16}}>
@@ -9746,6 +9787,9 @@ function ArbolaScreen(props){
         </div>
 
       </div>
+      {/* Txiki waits under the answers. He takes only what the game leaves. */}
+      <TxikiRoom now={true} before={!cheer&&sel===null?"marks":null} k={step+"-"+lives+(cheer?"m":sel!==null?"r":"w")} mood={cheer?"kind":sel!==null?"happy":"up"} move={sel!==null&&!cheer?"hop":null} say={cheer?"animo":null}
+        style={{flex:"1 1 0",maxHeight:230,marginBottom:"env(safe-area-inset-bottom, 0px)"}}/>
     </div>
   );
 }
