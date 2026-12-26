@@ -1851,14 +1851,18 @@ var HOME_SKY={
   late:{sky:"linear-gradient(180deg,#2B5A85 0%,#436F97 36%,#E8B48F 66%,#FBD9A6 100%)",far:"#7FA88C",mid:"#3D9560",near:"#0E7A40",win:"#FBD66B"},
   night:{sky:"linear-gradient(180deg,#121D40 0%,#1F2F5C 46%,#3C5A8C 100%)",far:"#24485A",mid:"#1C5B45",near:"#0F4631",win:"#FBD66B"}
 };
-// Eight surprise scenes, never announced. Each shows by itself on its day and
+// Ten surprise scenes, never announced. Each shows by itself on its day and
 // is gone the next. New Year is December 31 and January 1, and Christmas is
 // December 24 and 25. San Joan is the night of June 23, when the bonfires are
 // lit, until five the next morning. January 20 is the Danborrada in Donostia,
 // where the barrel players dress as cooks. December 3 is the International
-// Day of the Basque Language. On any other night Txiki is asleep from midnight
-// to five, until the first word of the day wakes him. The last two are the days a streak reaches 100 and 365,
-// which HomeScreen passes in as streakEgg. The dates are the phone's own.
+// Day of the Basque Language. The Monday and Tuesday after the last Sunday of
+// January are the carnival of Ituren and Zubieta, whose bell carriers visit
+// each other's town. February 4 is the eve of Santa Ageda, when people go
+// around singing and beat the ground with sticks. On any other night Txiki is
+// asleep from midnight to five, until the first word of the day wakes him. The
+// last two are the days a streak reaches 100 and 365, which HomeScreen passes
+// in as streakEgg. The dates are the phone's own.
 function homeEgg(){
   var d=new Date(),m=d.getMonth()+1,n=d.getDate(),h=d.getHours();
   if((m===12&&n===31)||(m===1&&n===1))return "newyear";
@@ -1866,18 +1870,24 @@ function homeEgg(){
   if(m===6&&((n===23&&h>=20)||(n===24&&h<5)))return "sanjoan";
   if(m===1&&n===20)return "danborrada";
   if(m===12&&n===3)return "euskara";
+  // The Monday and Tuesday after the last Sunday of January: Ituren and Zubieta.
+  var sun=31-new Date(d.getFullYear(),0,31).getDay(),day=Math.round((new Date(d.getFullYear(),d.getMonth(),n)-new Date(d.getFullYear(),0,sun))/864e5);
+  if(day===1||day===2)return "joaldunak";
+  if(m===2&&n===4)return "ageda";
   if(h<5)return "asleep";
   return null;
 }
 // What the sheep says in place of the hour's greeting, and the card a tap
 // opens. The Academy's dictionary has urte berri on and Eguberri on as
 // greetings. Neither has a card, so the tap opens the year and Christmas. San
-// Joan and the Danborrada keep the hour's greeting. Asleep, it says nothing.
+// Joan, the Danborrada, and the carnival keep the hour's greeting. On Santa
+// Ageda he says a sentence from the song card. Asleep, it says nothing.
 var EGG_SAYS={
   newyear:{id:"urtea",basque:"Urte berri on",gloss:TX("Happy New Year","Feliz Año Nuevo")},
   christmas:{id:"gabonak",basque:"Eguberri on",gloss:TX("Merry Christmas","Feliz Navidad")},
   streak100:{id:"zorionak",basque:"Zorionak",gloss:TX("Congratulations","Enhorabuena")},
   euskara:{id:"euskara",basque:"Kaixo",gloss:TX("Hello","Hola")},
+  ageda:{id:"abestia",basque:"Abesti eder bat da.",gloss:TX("It is a beautiful song.","Es una canción bonita."),whole:true},
   asleep:{id:"nekatuta",basque:"Nekatuta nago.",gloss:TX("I'm tired.","Estoy cansado."),whole:true}
 };
 EGG_SAYS.streak365=EGG_SAYS.streak100;
@@ -1935,6 +1945,82 @@ function Olentzero(props){
 //   grass its color, lighter on the green hill of Home
 //   hat   "beret", "cook", "party", "crown", or "scarf"
 //   shell the scallop shell pilgrims carry
+// A big copper cowbell, hung from its top at 0,0 with its mouth down.
+function Bell(){return <g><path d="M-9 0 C-15 8 -16 18 -13 34 H13 C16 18 15 8 9 0 Z" fill="#B8763F" stroke="#7A4A22" strokeWidth="2.4"/><path d="M-7 5 C-10 12 -10 20 -8 28" fill="none" stroke="#E2A56A" strokeWidth="3"/><ellipse cx="0" cy="34" rx="13" ry="4.6" fill="#4A2C14"/><circle cx="1" cy="37" r="3.4" fill="#C99A5B"/></g>;}
+// The bell carriers' hat: ribbons, white lace, a black and gold top, feathers.
+// It stands on 0,0. w is half the brim and h the height without the feathers.
+function Cone(props){
+  var w=props.w,h=props.h,a=h*0.62,t=w*0.56,e=w*0.3,cs=["#DA291C","#2C6FB5","#fff","#F2A93B","#7B4FA3","#19A85A","#DA291C"],n=cs.length;
+  return(
+    <g strokeLinecap="round" strokeLinejoin="round">
+      <path d={"M0 "+(-h)+" q-10 -8 -9 -17 M0 "+(-h)+" q-3 -12 1 -21 M0 "+(-h)+" q6 -9 11 -14 M0 "+(-h)+" q-8 -3 -14 -9"} fill="none" stroke="#1C3A34" strokeWidth="4.4"/>
+      {cs.map(function(c,i){var x0=-w+2*w*i/n,x1=-w+2*w*(i+1)/n,u0=-t+2*t*i/n,u1=-t+2*t*(i+1)/n;return <path key={i} d={"M"+x0+" 0 L"+u0+" "+(-a)+" H"+u1+" L"+x1+" 0 Z"} fill={c}/>;})}
+      <path d={"M"+(-t)+" "+(-a)+" L"+(-e)+" "+(-h)+" H"+e+" L"+t+" "+(-a)+" Z"} fill="#17171A"/>
+      <path d={"M"+(-t+1.5)+" "+(-a)+" L"+(-e+1)+" "+(-h)+" M"+(t-1.5)+" "+(-a)+" L"+(e-1)+" "+(-h)} stroke="#F9C93C" strokeWidth="2.2"/>
+      <path d={"M"+(-w-1)+" -1 H"+(w+1)+" M"+(-t-1)+" "+(-a)+" H"+(t+1)+" M"+(-e-1)+" "+(-h)+" H"+(e+1)} stroke="#fff" strokeWidth="5.4"/>
+      <path d={"M"+(-w)+" -1 H"+w+" M"+(-t)+" "+(-a)+" H"+t} stroke="#DA291C" strokeWidth="1.6" strokeDasharray="1 4"/>
+    </g>
+  );
+}
+// One bell carrier. Ituren wears wool over the shoulders and a red kerchief,
+// Zubieta wool at the waist only and a blue one. On these two days they walk
+// together. Both have a white petticoat with lace, and a horsehair whisk.
+function Joaldun(props){
+  var it=props.town==="ituren",sk="#F0B896";
+  return(
+    <svg viewBox="-46 -152 92 216" style={props.style} strokeLinecap="round" strokeLinejoin="round">
+      <g transform="translate(13 -16) rotate(-58)"><Bell/></g><g transform="translate(-13 -16) rotate(58)"><Bell/></g>
+      <path d="M-9 14 V34 M9 14 V30" stroke="#22365E" strokeWidth="12"/><path d="M-9 36 V53 M9 32 V49" stroke="#F5EEDC" strokeWidth="11"/><path d="M-14 38 L-4 45 M-4 38 L-14 45 M-14 46 L-4 53 M-4 46 L-14 53 M4 34 L14 41 M14 34 L4 41 M4 42 L14 49 M14 42 L4 49" stroke="#26262B" strokeWidth="1.8"/><path d="M-19 58 H-5 M4 54 H18" stroke="#1E1E22" strokeWidth="8"/>
+      <path d="M-15 -14 L-23 22 Q-19 27 -15.300 22 Q-11.500 27 -7.700 22 Q-3.800 27 0 22 Q3.800 27 7.700 22 Q11.500 27 15.300 22 Q19 27 23 22 L15 -14 Z" fill="#fff" stroke="#D5DADF" strokeWidth="1.6"/><path d="M-21 17 H21" stroke={it?"#DA291C":"#2C6FB5"} strokeWidth="2.6" strokeDasharray="1 5"/>
+      <path d="M-15 -52 C-20 -40 -18 -22 -16 -12 H16 C18 -22 20 -40 15 -52 Z" fill="#fff" stroke="#D5DADF" strokeWidth="1.6"/>
+      <path d="M16 -47 C27 -40 27 -30 18 -22" fill="none" stroke="#E3E7EA" strokeWidth="9.500"/><circle cx="17" cy="-21" r="5" fill={sk}/>
+      <path d="M-30 -30 C-36 -18 -36 -4 -31 8 M-31 -30 C-41 -18 -41 -6 -39 4 M-30 -30 C-32 -16 -29 -6 -25 4" fill="none" stroke="#17171A" strokeWidth="4"/><path d="M-24 -42 L-31 -28" stroke="#8A3B22" strokeWidth="5"/>
+      <path d="M-16 -47 C-25 -45 -27 -42 -25 -38" fill="none" stroke="#fff" strokeWidth="9.500"/><circle cx="-26" cy="-38" r="5.200" fill={sk}/>
+      <path d="M-20 -24 C-10 -31 10 -31 20 -24 L25 -4 L19 -8 L16 1 L10 -5 L5 4 L0 -4 L-5 4 L-10 -5 L-16 1 L-19 -8 L-25 -4 Z" fill="#EFE0BC" stroke="#CDB88A" strokeWidth="1.8"/><path d="M-12 -22 L-14 -11 M-3 -23 L-4 -10 M6 -23 L7 -11 M14 -21 L17 -12" stroke="#CDB88A" strokeWidth="1.800"/>
+      {it&&<path d="M-14 -56 C-26 -52 -29 -42 -28 -32 L-21 -36 L-17 -28 L-10 -36 L-4 -30 L0 -37 L4 -30 L10 -36 L17 -28 L21 -36 L28 -32 C29 -42 26 -52 14 -56 Z" fill="#F4E8CB" stroke="#CDB88A" strokeWidth="1.8"/>}
+      <circle cx="0" cy="-65" r="14" fill={sk}/><path d="M-12 -54 Q0 -45 12 -54 L10 -49 L0 -39 L-10 -49 Z" fill={it?"#DA291C":"#2C6FB5"}/>
+      <circle cx="-5" cy="-66" r="1.900" fill="#231C19"/><circle cx="5" cy="-66" r="1.900" fill="#231C19"/><path d="M-4 -59 Q0 -55.500 4 -59" fill="none" stroke="#8E4A32" strokeWidth="2"/><circle cx="-9" cy="-61" r="2.600" fill="#E5786A" opacity="0.55"/><circle cx="9" cy="-61" r="2.600" fill="#E5786A" opacity="0.55"/>
+      <g transform="translate(0 -74)"><Cone w={14} h={58}/></g>
+    </svg>
+  );
+}
+// The Santa Ageda singers, dressed as country folk, each with a stick for
+// beating the ground, and an old oil lamp.
+function Agedakoak(props){
+  function mouth(y){return <path d={"M0 "+(y-3.500)+" C5 "+(y-3.500)+" 5 "+(y+5)+" 0 "+(y+5)+" C-5 "+(y+5)+" -5 "+(y-3.500)+" 0 "+(y-3.500)+" Z"} fill="#8E1A12"/>;}
+  function face(y,sk){return <g><circle cx="0" cy={y} r="13.500" fill={sk}/><circle cx="-5" cy={y-2} r="1.900" fill="#231C19"/><circle cx="5" cy={y-2} r="1.900" fill="#231C19"/>{mouth(y+5)}<circle cx="-9" cy={y+3} r="2.600" fill="#E5786A" opacity="0.55"/><circle cx="9" cy={y+3} r="2.600" fill="#E5786A" opacity="0.55"/></g>;}
+  function boina(y){return <g fill="#1E1E22"><path d={"M-14 "+(y-6)+" C-21 "+(y-18)+" -8 "+(y-23)+" 1 "+(y-22)+" C15 "+(y-22)+" 23 "+(y-14)+" 14 "+(y-6)+" Q0 "+(y-11)+" -14 "+(y-6)+" Z"}/><path d={"M1 "+(y-22)+" L2 "+(y-26)} stroke="#1E1E22" strokeWidth="3"/></g>;}
+  function stick(x,top,bot,d){return <g className="agStick" style={{animationDelay:d+"ms"}}><path d={"M"+x+" "+top+" V"+bot} stroke="#8A5426" strokeWidth="5"/><path d={"M"+x+" "+(top+1)+" V"+(top+5)} stroke="#D9A566" strokeWidth="5"/></g>;}
+  return(
+    <svg viewBox="-34 -92 176 156" style={props.style} strokeLinecap="round" strokeLinejoin="round">
+      <style>{"@keyframes agBeat{0%,40%,100%{transform:none}20%{transform:translateY(-9px)}}.agStick{animation:agBeat 900ms ease-in-out 6}"}</style>
+      <g>
+        <path d="M-7 26 V50 M8 26 V50" stroke="#4C5660" strokeWidth="12"/><path d="M-7 46 V53 M8 46 V53" stroke="#F5EEDC" strokeWidth="11"/><path d="M-14 58 H-3 M5 58 H16" stroke="#4A3220" strokeWidth="7"/>
+        <path d="M-15 -36 C-22 -16 -20 14 -18 30 Q0 36 19 30 C21 14 22 -16 15 -36 Z" fill="#2B3440"/><path d="M0 -32 V32" stroke="#414D5B" strokeWidth="2"/>
+        <path d="M15 -30 C25 -20 24 -8 12 -4" fill="none" stroke="#222A34" strokeWidth="10"/><circle cx="9" cy="-4" r="5" fill="#F0B896"/>
+        {stick(-25,-40,58,0)}<path d="M-14 -30 C-20 -24 -24 -18 -24 -12" fill="none" stroke="#2B3440" strokeWidth="10"/><circle cx="-25" cy="-9" r="5.200" fill="#F0B896"/>
+        {face(-49,"#F0B896")}<path d="M-13 -38 Q0 -28 13 -38 L11 -32 L0 -21 L-11 -32 Z" fill="#2F6FB5"/>{boina(-49)}
+      </g>
+      <g transform="translate(56 0)">
+        <path d="M-7 40 V52 M8 40 V52" stroke="#F5EEDC" strokeWidth="10"/><path d="M-13 58 H-3 M5 58 H15" stroke="#4A3220" strokeWidth="7"/>
+        <path d="M-13 -10 L-23 42 Q0 50 23 42 L13 -10 Z" fill="#7A2230"/><path d="M-9 -8 L-13 40 Q0 44 13 40 L9 -8 Z" fill="#F7F3EA"/>
+        <path d="M-14 -36 C-18 -24 -16 -14 -14 -6 H14 C16 -14 18 -24 14 -36 Z" fill="#33485C"/>
+        <path d="M14 -30 C22 -26 26 -22 26 -14" fill="none" stroke="#33485C" strokeWidth="9"/>
+        <circle cx="36" cy="2" r="34" fill="url(#agGlow)"/><path d="M27 -10 V-2 M27 -2 L18 8 M27 -2 L36 8" stroke="#5D6469" strokeWidth="2.400" fill="none"/><path d="M14 8 H40 Q37 18 26 18 Q17 18 14 8 Z" fill="#6D757B" stroke="#454C51" strokeWidth="1.800"/><path d="M39 9 C31 2 38 -3 37 -12 C48 -4 48 4 39 9 Z" fill="#F2701D"/><path d="M39 8 C36 4 39 1 39 -4 C44 0 44 5 39 8 Z" fill="#FBE36B"/><circle cx="27" cy="-11" r="5" fill="#EBAE8B"/>
+        {stick(-24,-36,58,120)}<path d="M-13 -30 C-19 -24 -23 -18 -23 -12" fill="none" stroke="#33485C" strokeWidth="9"/><circle cx="-24" cy="-9" r="5" fill="#EBAE8B"/>
+        {face(-49,"#EBAE8B")}<path d="M-15 -46 C-18 -72 18 -72 15 -46 C11 -56 5 -59 0 -59 C-5 -59 -11 -56 -15 -46 Z" fill="#4E7FB8" stroke="#2F5A8C" strokeWidth="1.600"/><path d="M-12 -37 Q0 -28 12 -37 L16 -20 L0 -12 L-16 -20 Z" fill="#DA291C"/><path d="M-9 -31 L10 -17 M9 -31 L-10 -17" stroke="#A81C12" strokeWidth="2"/>
+        <defs><radialGradient id="agGlow"><stop offset="0" stopColor="#FFD66B" stopOpacity="0.95"/><stop offset="1" stopColor="#FFD66B" stopOpacity="0"/></radialGradient></defs>
+      </g>
+      <g transform="translate(114 13) scale(0.8)">
+        <path d="M-7 24 V46 M8 24 V46" stroke="#5A4632" strokeWidth="12"/><path d="M-7 44 V51 M8 44 V51" stroke="#F5EEDC" strokeWidth="11"/><path d="M-14 56 H-3 M5 56 H16" stroke="#4A3220" strokeWidth="7"/>
+        <path d="M-14 -20 C-19 -4 -18 14 -16 28 H17 C18 14 20 -4 14 -20 Z" fill="#fff"/><path d="M-13 -20 C-17 -4 -16 14 -14 26 H-5 V-18 Z M13 -20 C17 -4 17 14 15 26 H6 V-18 Z" fill="#8A5A34"/>
+        <path d="M14 -14 C22 -8 24 -2 20 6" fill="none" stroke="#fff" strokeWidth="9"/><circle cx="19" cy="8" r="5" fill="#F4BD9D"/>
+        {stick(-24,-26,56,240)}<path d="M-13 -14 C-19 -9 -23 -5 -23 0" fill="none" stroke="#fff" strokeWidth="9"/><circle cx="-24" cy="2" r="5" fill="#F4BD9D"/>
+        {face(-34,"#F4BD9D")}<path d="M-12 -23 Q0 -14 12 -23 L10 -17 L0 -7 L-10 -17 Z" fill="#DA291C"/>{boina(-34)}
+      </g>
+    </svg>
+  );
+}
 function Txiki(props){
   var grass=props.grass||"#2E9E52";
   var mood=props.mood||"up",hat=props.hat,wear=props.wear;
@@ -1943,6 +2029,7 @@ function Txiki(props){
       <path d="M-30 34 V60 M-12 38 V62 M22 38 V62 M40 34 V60" stroke="#2F373B" strokeWidth="9"/>
       {props.line&&<g stroke="#CDD4D8" strokeWidth="5"><circle cx="-32" cy="14" r="24"/><circle cx="-10" cy="-6" r="27"/><circle cx="20" cy="-8" r="27"/><circle cx="42" cy="12" r="24"/><circle cx="6" cy="22" r="32"/><circle cx="-20" cy="28" r="20"/><circle cx="32" cy="28" r="20"/></g>}
       <g fill="#fff" style={wear==="belly"?{transformBox:"fill-box",transformOrigin:"32% 88%",animation:"txikiPuff 4000ms ease-in-out both"}:undefined}><circle cx="-32" cy="14" r="24"/><circle cx="-10" cy="-6" r="27"/><circle cx="20" cy="-8" r="27"/><circle cx="42" cy="12" r="24"/><circle cx="6" cy="22" r="32"/><circle cx="-20" cy="28" r="20"/><circle cx="32" cy="28" r="20"/></g>
+      {wear==="bells"&&<g><path d="M16 -32 Q30 10 20 52" fill="none" stroke="#6B4A2E" strokeWidth="4.5"/><g transform="translate(26 -4) rotate(-62)"><Bell/></g><g transform="translate(30 22) rotate(-78)"><Bell/></g></g>}
       {mood==="graze"&&<g fill="none" stroke={grass} strokeWidth="4.5"><path d="M-82 63 Q-82 54 -88 48 M-77 63 V45 M-72 63 Q-71 53 -65 47 M-58 63 Q-59 55 -63 50 M-53 63 V48 M-48 63 Q-47 55 -42 50 M-34 63 Q-35 56 -39 52 M-29 63 V51 M-24 63 Q-23 56 -19 52"/></g>}
       <g transform="translate(-44 -10)">
         <g style={mood==="graze"?{animation:"txikiGraze 5200ms ease-in-out 9 both"}:props.head?{animation:props.head}:undefined}>
@@ -1952,10 +2039,10 @@ function Txiki(props){
         {mood==="asleep"&&<path d="M-13 -4 Q-7 3 -1 -4 M7 -4 Q13 3 19 -4" fill="none" stroke="#fff" strokeWidth="3.5"/>}
         {(mood==="happy"||mood==="graze"||mood==="teeth")&&<path d="M-13 -1 Q-7 -10 -1 -1 M7 -1 Q13 -10 19 -1" fill="none" stroke="#fff" strokeWidth="3.6"/>}
         {mood==="dizzy"&&<path d="M-12 -8 L-2 2 M-2 -8 L-12 2 M8 -8 L18 2 M18 -8 L8 2" fill="none" stroke="#fff" strokeWidth="3.4"/>}
-        {(mood==="up"||mood==="sleepy"||mood==="oops")&&<g><g fill="#fff"><circle cx="-7" cy="-3" r="6"/><circle cx="13" cy="-3" r="6"/></g><g fill="#14181A"><circle cx="-5" cy="-3" r="3"/><circle cx="15" cy="-3" r="3"/></g></g>}
+        {(mood==="up"||mood==="sing"||mood==="sleepy"||mood==="oops")&&<g><g fill="#fff"><circle cx="-7" cy="-3" r="6"/><circle cx="13" cy="-3" r="6"/></g><g fill="#14181A"><circle cx="-5" cy="-3" r="3"/><circle cx="15" cy="-3" r="3"/></g></g>}
         {mood==="kind"&&<g><g fill="#fff"><circle cx="-7" cy="0" r="6.5"/><circle cx="13" cy="0" r="6.5"/></g><g fill="#14181A"><circle cx="-6" cy="1" r="3.6"/><circle cx="12" cy="1" r="3.6"/></g><path d="M-14 -9 L-4 -13 M10 -13 L20 -9" stroke="#fff" strokeWidth="3"/></g>}
         {mood==="sleepy"&&<path d="M-14 -2 A7 7 0 0 1 0 -2 Z M6 -2 A7 7 0 0 1 20 -2 Z" fill="#2A3034"/>}
-        {mood==="sleepy"?<ellipse cx="4" cy="19" rx="5" ry="6.5" fill="#14181A" stroke="#fff" strokeWidth="2.5"/>
+        {mood==="sing"?<path d="M4 12 C13 12 13 28 4 28 C-5 28 -5 12 4 12 Z" fill="#8E1A12" stroke="#fff" strokeWidth="2.6"/>:mood==="sleepy"?<ellipse cx="4" cy="19" rx="5" ry="6.5" fill="#14181A" stroke="#fff" strokeWidth="2.5"/>
           :mood==="teeth"?<g><path d="M-14 9 Q4 14 22 9 Q22 29 4 29 Q-14 29 -14 9 Z" fill="#fff" stroke="#14181A" strokeWidth="2"/><path d="M-6 12 V26 M1 13 V28.5 M8 13 V28.5 M15 12 V26 M-13 19 Q4 22 21 19" fill="none" stroke="#AEB8BE" strokeWidth="1.6"/></g>
           :mood==="oops"?<g><rect x="-9" y="13" width="26" height="11" rx="4" fill="#fff" stroke="#14181A" strokeWidth="2"/><path d="M-9 18.5 H17 M-2 13 V24 M4 13 V24 M10 13 V24" stroke="#AEB8BE" strokeWidth="1.6"/></g>
           :mood==="dizzy"?<path d="M-7 19 Q-3 13 1 19 T9 19 T17 19" fill="none" stroke="#fff" strokeWidth="3.4"/>
@@ -1972,6 +2059,8 @@ function Txiki(props){
         {wear==="doctor"&&<g><path d="M-19 -17 Q4 -26 25 -17" fill="none" stroke="#2C6FB5" strokeWidth="5"/><circle cx="4" cy="-22" r="9" fill="#DDE5EA" stroke="#8FA0AB" strokeWidth="2.5"/><circle cx="4" cy="-22" r="2.6" fill="#8FA0AB"/><path d="M-10 27 Q6 42 22 26 M8 35 Q12 54 30 50" fill="none" stroke="#2C6FB5" strokeWidth="4"/><circle cx="33" cy="49" r="6.5" fill="#DDE5EA" stroke="#2C6FB5" strokeWidth="3"/></g>}
         {hat==="cook"&&<g><path d="M-18 -28 C-36 -40 -22 -60 -8 -54 C-4 -68 18 -68 20 -54 C34 -58 44 -40 26 -28 Z" fill="#fff" stroke="#AEB8BE" strokeWidth="2.5"/><path d="M-18 -33 H27 V-19 Q4 -27 -18 -19 Z" fill="#E4E9EC" stroke="#AEB8BE" strokeWidth="2.5"/></g>}
         {hat==="crown"&&<path d="M-20 -22 L-25 -50 L-8 -38 L4 -60 L16 -38 L33 -50 L28 -22 Q4 -31 -20 -22 Z" fill="#F9C93C" stroke="#B97F0E" strokeWidth="2.5"/>}
+        {hat==="cone"&&<g transform="translate(4 -31)"><style>{"@media (max-height:780px){.txCone{transform:scale(0.86,0.66)}}"}</style><g className="txCone"><Cone w={15} h={62}/></g></g>}
+        {wear==="stick"&&<g><path d="M-16 24 Q4 38 25 23 L27 31 Q4 48 -18 33 Z" fill="#2F6FB5"/><path d="M0 40 L-6 56 L4 50 L12 57 L10 39 Z" fill="#24578F"/></g>}
         {hat==="party"&&<g><path d="M-14 -30 L6 -66 L24 -30 Q5 -22 -14 -30 Z" fill="#F9C93C"/><path d="M-8 -42 L18 -38 M-1 -54 L12 -51" stroke="#DA291C" strokeWidth="5"/><circle cx="6" cy="-66" r="6" fill="#fff"/></g>}
         {hat==="scarf"&&<g><path d="M-14 30 Q4 42 24 28 L26 38 Q4 52 -16 40 Z" fill="#DA291C"/><path d="M16 38 L22 62 L10 60 L8 42 Z" fill="#B71F14"/></g>}
         </g>
@@ -2232,12 +2321,13 @@ var TXIKI_TAPS=[
 var TXIKI_TAP_ASLEEP=[{id:"ohea",mood:"sleepy"},{id:"gero",mood:"sleepy"}];
 // Where he is in the list. It starts in a different place each day and carries
 // on from there when the learner comes back to Home.
+// busy is a day with people beside him, where two lambs would not fit.
 var txikiTap=null,txikiNap=0;
-function nextTxikiTap(asleep,snow){
+function nextTxikiTap(asleep,snow,busy){
   if(asleep)return TXIKI_TAP_ASLEEP[txikiNap++%TXIKI_TAP_ASLEEP.length];
   var d=new Date(),t;
   if(txikiTap===null)txikiTap=d.getDate()*5;
-  do{t=TXIKI_TAPS[txikiTap++%TXIKI_TAPS.length];}while((t.days&&t.days.indexOf(d.getDay())<0)||(t.sky&&t.sky.indexOf(homeSky())<0)||(t.snow!==undefined&&t.snow!==snow));
+  do{t=TXIKI_TAPS[txikiTap++%TXIKI_TAPS.length];}while((t.days&&t.days.indexOf(d.getDay())<0)||(t.sky&&t.sky.indexOf(homeSky())<0)||(t.snow!==undefined&&t.snow!==snow)||(busy&&t.prop==="flock"));
   return t;
 }
 var TAP_MOVE={
@@ -2272,14 +2362,15 @@ function TapProp(props){
   );
 }
 // What Txiki wears on Home, by the day's scene.
-var EGG_HAT={newyear:"party",danborrada:"cook",streak365:"crown",euskara:"beret",sanjoan:"beret",christmas:"beret"};
+var EGG_HAT={newyear:"party",danborrada:"cook",streak365:"crown",euskara:"beret",sanjoan:"beret",christmas:"beret",joaldunak:"cone",ageda:"beret"};
+var EGG_WEAR={joaldunak:"bells",ageda:"stick"};
 function HomeTop(props){
   var k=homeSky(),c=HOME_SKY[k];
   // The home screen passes in the scene and the mood. The loading screen has
   // neither yet, so it shows a sleepy Txiki, who then wakes up.
   var egg=props.egg===undefined?homeEgg():props.egg,snow=egg==="christmas";
   var mood=props.mood||(egg==="asleep"?"asleep":egg?"up":"sleepy");
-  var tap=props.tap,look=tap?tap.mood:mood;
+  var tap=props.tap,look=tap?tap.mood:egg==="ageda"&&mood==="up"?"sing":mood;
   var asleep=egg==="asleep",sparks=k==="night"&&(egg==="newyear"||egg==="streak365");
   if(asleep)c=Object.assign({},c,{win:"#24485A"});
   if(egg==="sanjoan")c=Object.assign({},c,{sky:"linear-gradient(180deg,#1A1F47 0%,#3A2F63 50%,#B25A5A 100%)"});
@@ -2325,6 +2416,8 @@ function HomeTop(props){
             <path d="M-34 -50 L-7 -23 M34 -50 L9 -23" stroke="#6B3F1D" strokeWidth="5" strokeLinecap="round"/>
             <g fill="#fff" stroke="#fff"><ellipse cx="43" cy="-36" rx="5" ry="4"/><path d="M47 -36 V-56 L56 -52" strokeWidth="3" fill="none"/></g>
           </svg>}
+          {egg==="joaldunak"&&<React.Fragment><Joaldun town="ituren" style={{position:"absolute",right:119,bottom:4,height:"calc(123.5% - 76px)",width:"auto",transformOrigin:"50% 100%",animation:"txikiSway 1000ms ease-in-out 200ms 6"}}/><Joaldun town="zubieta" style={{position:"absolute",right:74,bottom:1,height:"calc(123.5% - 76px)",width:"auto",transformOrigin:"50% 100%",animation:"txikiSway 1000ms ease-in-out 200ms 6"}}/></React.Fragment>}
+          {egg==="ageda"&&<Agedakoak style={{position:"absolute",right:74,bottom:2,height:"calc(112% - 68px)",width:"auto"}}/>}
           {egg==="sanjoan"&&<div style={{position:"absolute",right:44,bottom:"-34%",width:172,height:172,borderRadius:86,background:"radial-gradient(circle,rgba(249,160,60,0.5) 0%,rgba(249,160,60,0) 70%)"}}/>}
           {egg==="sanjoan"&&<svg viewBox="-37 -58 74 110" preserveAspectRatio="xMidYMax meet" style={{position:"absolute",right:98,bottom:6,height:"60%",width:64}}>
             <path d="M-30 46 L30 34 M-30 34 L30 46" stroke="#5B3A22" strokeWidth="9" strokeLinecap="round"/>
@@ -2334,10 +2427,10 @@ function HomeTop(props){
         </div>
         <div style={{position:"absolute",left:"clamp(0px, 10vw - 26px, 24px)",top:0,bottom:0,right:0}}>
           <svg key={"txiki"+(tap?tap.n:"")} aria-hidden="true" viewBox="-82 -70 152 138" width="109" height="99" style={{position:"absolute",left:0,bottom:5,overflow:"visible",transformOrigin:tap&&(tap.move==="flip"||tap.move==="stuck"||tap.move==="slip")?"50% 58%":"50% 92%",animation:tap?TAP_MOVE[tap.move]:mood==="happy"?"txikiDance 760ms ease-in-out 200ms 8":undefined}}>
-            <Txiki mood={look} grass={snow?null:"#8BE09C"} hat={(tap&&tap.hat)||EGG_HAT[egg]} wear={tap&&tap.wear}/>
+            <Txiki mood={look} grass={snow?null:"#8BE09C"} hat={(tap&&tap.hat)||EGG_HAT[egg]} wear={(tap&&tap.wear)||EGG_WEAR[egg]}/>
             {look==="asleep"&&<g fill="#fff" stroke="none" fontWeight="900" fontFamily="inherit"><text x="-17" y="-41" fontSize="15">z</text><text x="-9" y="-53" fontSize="19">z</text><text x="1" y="-67" fontSize="24">Z</text></g>}
           </svg>
-          {(tap?tap.move==="dance":mood==="happy")&&<svg aria-hidden="true" viewBox="0 0 44 50" width="37" height="42" style={{position:"absolute",left:106,bottom:16}}><g fill={snow?"#4F7196":"#fff"} stroke="none"><ellipse cx="7" cy="22" rx="5" ry="4"/><ellipse cx="29" cy="42" rx="5" ry="4"/></g><path d="M11 22 V4 L20 8 M33 42 V24 L42 28" stroke={snow?"#4F7196":"#fff"} strokeWidth="2.8" fill="none" strokeLinecap="round"/></svg>}
+          {(tap?tap.move==="dance":(mood==="happy"||look==="sing"))&&<svg aria-hidden="true" viewBox="0 0 44 50" width="37" height="42" style={{position:"absolute",left:106,bottom:16}}><g fill={snow?"#4F7196":"#fff"} stroke="none"><ellipse cx="7" cy="22" rx="5" ry="4"/><ellipse cx="29" cy="42" rx="5" ry="4"/></g><path d="M11 22 V4 L20 8 M33 42 V24 L42 28" stroke={snow?"#4F7196":"#fff"} strokeWidth="2.8" fill="none" strokeLinecap="round"/></svg>}
           {tap&&tap.prop&&<TapProp key={"prop"+tap.n} kind={tap.prop} snow={snow} style={{position:"absolute",left:112,bottom:tap.prop==="wind"||tap.prop==="heart"?18:7,overflow:"visible",animation:"popIn 0.3s ease-out 0.15s both"}}/>}
           {props.onTxiki&&<button aria-label={TX("Tap Txiki","Toca a Txiki")} onClick={props.onTxiki} style={{position:"absolute",left:0,bottom:0,width:112,height:106,background:"none",border:"none",padding:0,cursor:"pointer",WebkitTapHighlightColor:"transparent"}}/>}
           {props.bubble&&<div key={"says"+(tap?tap.n:"")} aria-live="polite" style={{position:"absolute",left:86,top:0,animation:tap?(tap.move==="walk"?"txikiAway 4500ms linear":"popIn 0.25s ease-out "+(tap.move==="hide"?"1.25s":"0.05s")+" both"):undefined}}>{props.bubble}</div>}
@@ -3295,7 +3388,7 @@ function HomeScreen(props){
     var t=setTimeout(function(){setTap(null);},tap.ms||4200);
     return function(){clearTimeout(t);};
   },[tap]);
-  function onTxiki(){haptic("light");tapN.current++;setTap(Object.assign({n:tapN.current},nextTxikiTap(egg==="asleep",egg==="christmas")));}
+  function onTxiki(){haptic("light");tapN.current++;setTap(Object.assign({n:tapN.current},nextTxikiTap(egg==="asleep",egg==="christmas",egg==="joaldunak"||egg==="ageda")));}
   var tapCard=null;if(tap)tapCard=VOCABULARY.filter(function(w){return w.id===tap.id;})[0]||null;
   if(tapCard){
     sayId=tapCard.id;sayLocked=false;eggSays={whole:true};
