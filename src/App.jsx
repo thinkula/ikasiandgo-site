@@ -11492,9 +11492,9 @@ var LESSONS=[
     emoji:"\uD83D\uDCA7",
     blurb:"The far ends of feeling, and how Basque builds them.",
     intro:"This is a short lesson on strong feelings, both happy and sad.",
-    grammar:{title:"Poz, and the shapes it takes",body:"Poz is joy. Pozgarria, pleasing, is poz plus the -garri of nekagarria, literally joy-causing. Pozez betea, overjoyed, is literally filled with joy. Nahigabea, sorrow, is nahi plus gabe, without. Atsekabea is a near-synonym, often used for mourning."},
+    grammar:{title:"Poz, and the shapes it takes",body:"Poz is joy. Pozgarria, pleasing, is poz plus the -garri of nekagarria, literally joy-causing. Pozez betea, overjoyed, is literally filled with joy. Nahigabea, sorrow, is nahi plus gabe, without. Atsekabea is a near-synonym."},
     wordIds:["pozgarria","malkoak","poza_betea","nahigabea","atsekabea"],
-    tip:[["note","Poz is joy."],["build",[["poz","joy"],["-garri",""]],"pozgarria","pleasing"],["note","Literally joy-causing, with the -garri of nekagarria."],["say","pozez betea","overjoyed","Literally filled with joy."],["build",[["nahi","to want"],["gabe","without"]],"nahigabea","sorrow"],["note","Atsekabea is a near-synonym, often used for mourning."]],
+    tip:[["note","Poz is joy."],["build",[["poz","joy"],["-garri",""]],"pozgarria","pleasing"],["note","Literally joy-causing, with the -garri of nekagarria."],["say","pozez betea","overjoyed","Literally filled with joy."],["build",[["nahi","to want"],["gabe","without"]],"nahigabea","sorrow"],["note","Atsekabea is a near-synonym."]],
   },
   {
     id:"l56_democracy",
@@ -12593,12 +12593,12 @@ var LESSON_ES={
  "tip":[["build",[["txapel","la boina"],["-keta",""]],"txapelketa","campeonato"],["note","El ganador recibe una txapela."],["note","Un bertsolaria improvisa versos cantados con medida y rima estrictas sobre un tema dado, y el campeonato nacional se celebra cada cuatro años."],["note","Sukaldaritza (el arte de cocinar) se forma sobre sukaldea (la cocina)."],["build",[["aberri","patria"],["eguna","día"]],"Aberri Eguna","Día de la Patria Vasca"],["note","Ikasi, aprender, es la palabra que da nombre a esta aplicación."]]
 },
 "l55_joygrief":{
- "h":"4c2c8e0e",
+ "h":"e622c7a6",
  "title":"Alegría y pesar",
  "blurb":"Los extremos del sentimiento y cómo los forma el euskera.",
  "intro":"Esta es una lección corta sobre sentimientos fuertes, tanto alegres como tristes.",
  "gtitle":"Poz y las formas que toma",
- "tip":[["note","Poz es alegría."],["build",[["poz","alegría"],["-garri",""]],"pozgarria","grato"],["note","Literalmente que causa alegría, con el -garri de nekagarria."],["say","pozez betea","rebosante de alegría","Literalmente lleno de alegría."],["build",[["nahi","querer"],["gabe","sin"]],"nahigabea","pesar"],["note","Atsekabea es casi un sinónimo, y se usa a menudo para el duelo."]]
+ "tip":[["note","Poz es alegría."],["build",[["poz","alegría"],["-garri",""]],"pozgarria","grato"],["note","Literalmente que causa alegría, con el -garri de nekagarria."],["say","pozez betea","rebosante de alegría","Literalmente lleno de alegría."],["build",[["nahi","querer"],["gabe","sin"]],"nahigabea","pesar"],["note","Atsekabea es casi un sinónimo."]]
 },
 "l56_democracy":{
  "h":"ab1e4bee",
