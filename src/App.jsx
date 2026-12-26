@@ -179,7 +179,7 @@ try{STORE.get("sfx_on").then(function(r){if(r&&r.value==="0")_SFX_ON=false;}).ca
 // gray (#F2F2F7), which read cool and clinical. Chips, empty dots, and tracks
 // inside white cards keep #F2F2F7; only full-screen backgrounds use this.
 const PAGE_BG="#F6F3EE";
-const STYLE=document.createElement("style");STYLE.textContent=":root{--sat:env(safe-area-inset-top,44px);--winc:0px;--shell:440px;--shell-wide:480px;--bleed-ofs:0px;}@media (min-width:441px){:root{--bleed-ofs:calc(50vw - 50%);}}@media (min-width:700px){:root{--shell:620px;--shell-wide:620px;--bleed-ofs:calc(50vw - 50%);}}.resPage{display:flex;flex-direction:column;justify-content:flex-end;min-height:100vh;}.resSheet{background-color:#fff;border-radius:32px 32px 0 0;padding-bottom:40px;box-shadow:0 -4px 32px rgba(0,0,0,0.1);}@media (min-width:700px){.resPage{justify-content:center;padding:24px 0;}.resSheet{border-radius:32px;padding-bottom:28px;box-shadow:0 8px 32px rgba(0,0,0,0.1);}.resGrip{display:none;}}html,body{overflow-x:hidden;}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url('fonts/Nunito.woff2') format('woff2');}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}button[aria-label='Back'],button[aria-label='Atrás'],button[aria-label='Close'],button[aria-label='Cerrar']{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}body{margin:0;background:#F6F3EE;font-family:Nunito,-apple-system,BlinkMacSystemFont,'SF Pro Rounded',sans-serif;}input,textarea{font-size:16px!important;}@keyframes txikiGraze{0%,100%{transform:none}12%,40%{transform:translate(-9px,27px) rotate(-9deg)}19%,33%{transform:translate(-11px,23px) rotate(-12deg)}26%{transform:translate(-6px,28px) rotate(-6deg)}52%,88%{transform:none}70%{transform:translate(0,2px) rotate(3deg)}}@keyframes txikiChew{from{transform:scaleY(0.45)}to{transform:translateX(3px) scaleY(1)}}@keyframes txikiFlip{0%{transform:none}14%{transform:translateY(5px) scaleY(0.93)}55%{transform:translateY(-26px) rotate(-200deg)}88%{transform:translateY(3px) rotate(-360deg) scaleY(0.95)}100%{transform:rotate(-360deg)}}@keyframes txikiHide{0%{transform:none}20%,58%{transform:translateY(125px)}72%{transform:translateY(-9px)}84%{transform:translateY(2px)}100%{transform:none}}@keyframes txikiHop{0%,55%,100%{transform:translateY(0)}28%{transform:translateY(-10px) rotate(-5deg)}76%{transform:translateY(-4px)}}.txStrip{container:txstrip/inline-size;}.txSay{display:none;}@container txstrip (min-width:296px){.txSay{display:block;}}.txRoom{container:txroom/size;min-height:0;position:relative;}.txRoom>*{display:none;}@container txroom (min-height:78px){.txRoom>*{display:flex;}}@container txroom (max-height:149px){.txRoom>.txWait{display:none;}}@container txroom (max-height:139px){.txRoom>.txMarks{display:none;}}.txEnd{flex:1 1 0;margin-top:var(--sat);}@media (min-width:700px){.txEnd{flex:0 1 170px;margin-top:0;}}@keyframes txikiDance{0%,100%{transform:rotate(-7deg) translateY(0)}25%{transform:rotate(0deg) translateY(-7px)}50%{transform:rotate(7deg) translateY(0)}75%{transform:rotate(0deg) translateY(-7px)}}@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}@keyframes popIn{0%{transform:scale(0.5);opacity:0;}70%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}@keyframes slideUp{0%{transform:translateY(12px);opacity:0;}100%{transform:translateY(0);opacity:1;}}@keyframes fadeIn{0%{opacity:0;transform:translateY(6px);}100%{opacity:1;transform:translateY(0);}}button:active{transform:scale(0.97)!important;opacity:0.9!important;}@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}@keyframes cardIn{from{opacity:0;transform:scale(0.85) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes waitingPulse{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,0.4)}50%{box-shadow:0 0 0 6px rgba(249,115,22,0)}}@keyframes waitingDot{0%,100%{opacity:1}50%{opacity:0.3}}@keyframes correctPop{0%{transform:scale(0.7);opacity:0}50%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}@keyframes badgeBounce{0%{transform:scale(0) rotate(-12deg);opacity:0}60%{transform:scale(1.2) rotate(4deg)}100%{transform:scale(1) rotate(0);opacity:1}}@keyframes correctGlow{0%{box-shadow:0 0 0 0 rgba(25,168,90,0)}40%{box-shadow:0 0 0 5px rgba(25,168,90,0.18)}100%{box-shadow:0 0 0 0 rgba(25,168,90,0)}}@keyframes wrongGlow{0%{box-shadow:0 0 0 0 rgba(239,68,68,0)}40%{box-shadow:0 0 0 5px rgba(239,68,68,0.18)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}@keyframes streakPop{0%{transform:scale(0) translateY(8px);opacity:0}55%{transform:scale(1.25) translateY(0)}100%{transform:scale(1);opacity:1}}.hit44::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);}.hit44{position:relative;}.hscroll{scrollbar-width:none;-ms-overflow-style:none;}.hscroll::-webkit-scrollbar{display:none;height:0;width:0;}@keyframes riseSoft{0%{transform:translateY(8px);opacity:0}100%{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}}@keyframes risePop{0%{transform:translateY(14px) scale(0.9);opacity:0}60%{transform:translateY(-3px) scale(1.04)}100%{transform:translateY(0) scale(1);opacity:1}}@keyframes sparkle{0%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1.3) rotate(180deg);opacity:1}100%{transform:scale(0) rotate(360deg);opacity:0}}@keyframes lauburuArm{0%{opacity:0;transform:rotate(-115deg) scale(0.28)}55%{opacity:1}100%{opacity:1;transform:rotate(0deg) scale(1)}}";var VP=document.querySelector('meta[name=viewport]');if(VP)VP.content="width=device-width,initial-scale=1,viewport-fit=cover";else{var VM=document.createElement("meta");VM.name="viewport";VM.content="width=device-width,initial-scale=1,viewport-fit=cover";document.head.appendChild(VM);};document.head.appendChild(STYLE);
+const STYLE=document.createElement("style");STYLE.textContent=":root{--sat:env(safe-area-inset-top,44px);--winc:0px;--shell:440px;--shell-wide:480px;--bleed-ofs:0px;}@media (min-width:441px){:root{--bleed-ofs:calc(50vw - 50%);}}@media (min-width:700px){:root{--shell:620px;--shell-wide:620px;--bleed-ofs:calc(50vw - 50%);}}.resPage{display:flex;flex-direction:column;justify-content:flex-end;min-height:100vh;}.resSheet{background-color:#fff;border-radius:32px 32px 0 0;padding-bottom:40px;box-shadow:0 -4px 32px rgba(0,0,0,0.1);}@media (min-width:700px){.resPage{justify-content:center;padding:24px 0;}.resSheet{border-radius:32px;padding-bottom:28px;box-shadow:0 8px 32px rgba(0,0,0,0.1);}.resGrip{display:none;}}html,body{overflow-x:hidden;}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url('fonts/Nunito.woff2') format('woff2');}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}button[aria-label='Back'],button[aria-label='Atrás'],button[aria-label='Close'],button[aria-label='Cerrar']{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}body{margin:0;background:#F6F3EE;font-family:Nunito,-apple-system,BlinkMacSystemFont,'SF Pro Rounded',sans-serif;}input,textarea{font-size:16px!important;}@keyframes txikiGraze{0%,100%{transform:none}12%,40%{transform:translate(-9px,27px) rotate(-9deg)}19%,33%{transform:translate(-11px,23px) rotate(-12deg)}26%{transform:translate(-6px,28px) rotate(-6deg)}52%,88%{transform:none}70%{transform:translate(0,2px) rotate(3deg)}}@keyframes txikiChew{from{transform:scaleY(0.45)}to{transform:translateX(3px) scaleY(1)}}@keyframes txikiFlip{0%{transform:none}14%{transform:translateY(5px) scaleY(0.93)}55%{transform:translateY(-26px) rotate(-200deg)}88%{transform:translateY(3px) rotate(-360deg) scaleY(0.95)}100%{transform:rotate(-360deg)}}@keyframes txikiStuck{0%{transform:translateY(0) rotate(0)}10%{transform:translateY(-18px) rotate(-90deg)}20%{transform:translateY(5px) rotate(-180deg)}30%,50%{transform:translateY(5px) rotate(-168deg)}40%,60%{transform:translateY(5px) rotate(-192deg)}72%{transform:translateY(5px) rotate(-180deg)}86%{transform:translateY(-18px) rotate(-280deg)}100%{transform:translateY(0) rotate(-360deg)}}@keyframes txikiAway{0%{opacity:0}4%,28%{opacity:1}33%,94%{opacity:0}100%{opacity:1}}@keyframes txikiWalk{0%{transform:translate(0,0) scaleX(1)}6%{transform:translate(0,0) scaleX(-1)}16%{transform:translate(24px,-5px) scaleX(-1)}26%{transform:translate(48px,0) scaleX(-1)}36%{transform:translate(72px,-5px) scaleX(-1)}46%{transform:translate(95px,0) scaleX(-1)}56%{transform:translate(95px,0) scaleX(-1)}62%{transform:translate(95px,0) scaleX(1)}72%{transform:translate(70px,-5px) scaleX(1)}82%{transform:translate(45px,0) scaleX(1)}92%{transform:translate(20px,-5px) scaleX(1)}100%{transform:translate(0,0) scaleX(1)}}@keyframes txikiLook{0%,22%,58%,100%{transform:translateX(0) scaleX(1)}30%,50%,66%,86%{transform:translateX(-12px) scaleX(-1)}}@keyframes txikiTurn{0%,100%{transform:translateX(0) scaleX(1)}4%,96%{transform:translateX(-10px) scaleX(-1)}}@keyframes txikiBlow{0%,100%{transform:translateX(-3px) rotate(-3deg) skewX(3deg)}50%{transform:translateX(-7px) rotate(-6deg) skewX(6deg)}}@keyframes txikiSlip{0%,8%{transform:translateX(0) rotate(0)}18%{transform:translateX(24px) rotate(0)}30%{transform:translate(18px,-26px) rotate(-100deg)}38%{transform:translate(-2px,2px) rotate(-180deg)}43%{transform:translate(-2px,-5px) rotate(-172deg)}48%,80%{transform:translate(-2px,2px) rotate(-180deg)}100%{transform:translateX(0) rotate(-360deg)}}@keyframes txikiPuff{0%,8%,100%{transform:scale(1)}28%{transform:scale(1.42)}36%{transform:scale(1.3)}44%,84%{transform:scale(1.36)}}@keyframes txikiHide{0%{transform:none}20%,58%{transform:translateY(125px)}72%{transform:translateY(-9px)}84%{transform:translateY(2px)}100%{transform:none}}@keyframes txikiHop{0%,55%,100%{transform:translateY(0)}28%{transform:translateY(-10px) rotate(-5deg)}76%{transform:translateY(-4px)}}.txStrip{container:txstrip/inline-size;}.txSay{display:none;}@container txstrip (min-width:296px){.txSay{display:block;}}.txRoom{container:txroom/size;min-height:0;position:relative;}.txRoom>*{display:none;}@container txroom (min-height:78px){.txRoom>*{display:flex;}}@container txroom (max-height:149px){.txRoom>.txWait{display:none;}}@container txroom (max-height:139px){.txRoom>.txMarks{display:none;}}.txEnd{flex:1 1 0;margin-top:var(--sat);}@media (min-width:700px){.txEnd{flex:0 1 170px;margin-top:0;}}@keyframes txikiDance{0%,100%{transform:rotate(-7deg) translateY(0)}25%{transform:rotate(0deg) translateY(-7px)}50%{transform:rotate(7deg) translateY(0)}75%{transform:rotate(0deg) translateY(-7px)}}@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}@keyframes popIn{0%{transform:scale(0.5);opacity:0;}70%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}@keyframes slideUp{0%{transform:translateY(12px);opacity:0;}100%{transform:translateY(0);opacity:1;}}@keyframes fadeIn{0%{opacity:0;transform:translateY(6px);}100%{opacity:1;transform:translateY(0);}}button:active{transform:scale(0.97)!important;opacity:0.9!important;}@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}@keyframes cardIn{from{opacity:0;transform:scale(0.85) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes waitingPulse{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,0.4)}50%{box-shadow:0 0 0 6px rgba(249,115,22,0)}}@keyframes waitingDot{0%,100%{opacity:1}50%{opacity:0.3}}@keyframes correctPop{0%{transform:scale(0.7);opacity:0}50%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}@keyframes badgeBounce{0%{transform:scale(0) rotate(-12deg);opacity:0}60%{transform:scale(1.2) rotate(4deg)}100%{transform:scale(1) rotate(0);opacity:1}}@keyframes correctGlow{0%{box-shadow:0 0 0 0 rgba(25,168,90,0)}40%{box-shadow:0 0 0 5px rgba(25,168,90,0.18)}100%{box-shadow:0 0 0 0 rgba(25,168,90,0)}}@keyframes wrongGlow{0%{box-shadow:0 0 0 0 rgba(239,68,68,0)}40%{box-shadow:0 0 0 5px rgba(239,68,68,0.18)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}@keyframes streakPop{0%{transform:scale(0) translateY(8px);opacity:0}55%{transform:scale(1.25) translateY(0)}100%{transform:scale(1);opacity:1}}.hit44::after{content:\"\";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);}.hit44{position:relative;}.hscroll{scrollbar-width:none;-ms-overflow-style:none;}.hscroll::-webkit-scrollbar{display:none;height:0;width:0;}@keyframes riseSoft{0%{transform:translateY(8px);opacity:0}100%{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}}@keyframes risePop{0%{transform:translateY(14px) scale(0.9);opacity:0}60%{transform:translateY(-3px) scale(1.04)}100%{transform:translateY(0) scale(1);opacity:1}}@keyframes sparkle{0%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1.3) rotate(180deg);opacity:1}100%{transform:scale(0) rotate(360deg);opacity:0}}@keyframes lauburuArm{0%{opacity:0;transform:rotate(-115deg) scale(0.28)}55%{opacity:1}100%{opacity:1;transform:rotate(0deg) scale(1)}}";var VP=document.querySelector('meta[name=viewport]');if(VP)VP.content="width=device-width,initial-scale=1,viewport-fit=cover";else{var VM=document.createElement("meta");VM.name="viewport";VM.content="width=device-width,initial-scale=1,viewport-fit=cover";document.head.appendChild(VM);};document.head.appendChild(STYLE);
 const VERSION="1.16.0";
 // Language. Spanish when the phone is set to Spanish, Basque, Galician, or
 // Catalan, unless the person chose one in the Menu. It is read once at launch
@@ -1937,12 +1937,12 @@ function Olentzero(props){
 //   shell the scallop shell pilgrims carry
 function Txiki(props){
   var grass=props.grass||"#2E9E52";
-  var mood=props.mood||"up",hat=props.hat;
+  var mood=props.mood||"up",hat=props.hat,wear=props.wear;
   return(
     <g strokeLinecap="round">
       <path d="M-30 34 V60 M-12 38 V62 M22 38 V62 M40 34 V60" stroke="#2F373B" strokeWidth="9"/>
       {props.line&&<g stroke="#CDD4D8" strokeWidth="5"><circle cx="-32" cy="14" r="24"/><circle cx="-10" cy="-6" r="27"/><circle cx="20" cy="-8" r="27"/><circle cx="42" cy="12" r="24"/><circle cx="6" cy="22" r="32"/><circle cx="-20" cy="28" r="20"/><circle cx="32" cy="28" r="20"/></g>}
-      <g fill="#fff"><circle cx="-32" cy="14" r="24"/><circle cx="-10" cy="-6" r="27"/><circle cx="20" cy="-8" r="27"/><circle cx="42" cy="12" r="24"/><circle cx="6" cy="22" r="32"/><circle cx="-20" cy="28" r="20"/><circle cx="32" cy="28" r="20"/></g>
+      <g fill="#fff" style={wear==="belly"?{transformBox:"fill-box",transformOrigin:"32% 88%",animation:"txikiPuff 4000ms ease-in-out both"}:undefined}><circle cx="-32" cy="14" r="24"/><circle cx="-10" cy="-6" r="27"/><circle cx="20" cy="-8" r="27"/><circle cx="42" cy="12" r="24"/><circle cx="6" cy="22" r="32"/><circle cx="-20" cy="28" r="20"/><circle cx="32" cy="28" r="20"/></g>
       {mood==="graze"&&<g fill="none" stroke={grass} strokeWidth="4.5"><path d="M-82 63 Q-82 54 -88 48 M-77 63 V45 M-72 63 Q-71 53 -65 47 M-58 63 Q-59 55 -63 50 M-53 63 V48 M-48 63 Q-47 55 -42 50 M-34 63 Q-35 56 -39 52 M-29 63 V51 M-24 63 Q-23 56 -19 52"/></g>}
       <g transform="translate(-44 -10)">
         <g style={mood==="graze"?{animation:"txikiGraze 5200ms ease-in-out 9 both"}:undefined}>
@@ -1950,16 +1950,23 @@ function Txiki(props){
         {props.line&&<g stroke="#CDD4D8" strokeWidth="5"><circle cx="-10" cy="-24" r="12"/><circle cx="4" cy="-29" r="13"/><circle cx="18" cy="-24" r="11"/></g>}
         <path d="M-19 -16 C-22 14 -8 32 4 32 C16 32 28 14 25 -16 C14 -26 -8 -26 -19 -16 Z" fill="#3B4247"/>
         {mood==="asleep"&&<path d="M-13 -4 Q-7 3 -1 -4 M7 -4 Q13 3 19 -4" fill="none" stroke="#fff" strokeWidth="3.5"/>}
-        {(mood==="happy"||mood==="graze")&&<path d="M-13 -1 Q-7 -10 -1 -1 M7 -1 Q13 -10 19 -1" fill="none" stroke="#fff" strokeWidth="3.6"/>}
+        {(mood==="happy"||mood==="graze"||mood==="teeth")&&<path d="M-13 -1 Q-7 -10 -1 -1 M7 -1 Q13 -10 19 -1" fill="none" stroke="#fff" strokeWidth="3.6"/>}
         {(mood==="up"||mood==="sleepy")&&<g><g fill="#fff"><circle cx="-7" cy="-3" r="6"/><circle cx="13" cy="-3" r="6"/></g><g fill="#14181A"><circle cx="-5" cy="-3" r="3"/><circle cx="15" cy="-3" r="3"/></g></g>}
         {mood==="kind"&&<g><g fill="#fff"><circle cx="-7" cy="0" r="6.5"/><circle cx="13" cy="0" r="6.5"/></g><g fill="#14181A"><circle cx="-6" cy="1" r="3.6"/><circle cx="12" cy="1" r="3.6"/></g><path d="M-14 -9 L-4 -13 M10 -13 L20 -9" stroke="#fff" strokeWidth="3"/></g>}
         {mood==="sleepy"&&<path d="M-14 -2 A7 7 0 0 1 0 -2 Z M6 -2 A7 7 0 0 1 20 -2 Z" fill="#2A3034"/>}
         {mood==="sleepy"?<ellipse cx="4" cy="19" rx="5" ry="6.5" fill="#14181A" stroke="#fff" strokeWidth="2.5"/>
+          :mood==="teeth"?<g><path d="M-14 9 Q4 14 22 9 Q22 29 4 29 Q-14 29 -14 9 Z" fill="#fff" stroke="#14181A" strokeWidth="2"/><path d="M-6 12 V26 M1 13 V28.5 M8 13 V28.5 M15 12 V26 M-13 19 Q4 22 21 19" fill="none" stroke="#AEB8BE" strokeWidth="1.6"/></g>
           :mood==="happy"?<path d="M-5 14 Q4 30 13 14 Z" fill="#fff"/>
           :mood==="graze"?<g><path d="M-3 21 Q-12 24 -17 33 M3 22 Q0 30 2 38 M9 21 Q18 25 21 34" fill="none" stroke={grass} strokeWidth="4"/><ellipse cx="4" cy="19" rx="9" ry="4" fill="#14181A" stroke="#fff" strokeWidth="2.5" style={{transformBox:"fill-box",transformOrigin:"50% 50%",animation:"txikiChew 420ms ease-in-out infinite alternate"}}/></g>
           :<path d="M-4 17 Q4 24 12 17" fill="none" stroke="#fff" strokeWidth="3.5"/>}
-        {hat==="beret"?<g><path d="M-24 -20 C-34 -42 -10 -52 6 -50 C32 -48 42 -34 30 -18 C14 -27 -8 -28 -24 -20 Z" fill="#1E1E22"/><path d="M6 -50 L8 -57" stroke="#1E1E22" strokeWidth="5"/></g>
+        {hat==="quiff"?null:hat==="beret"?<g><path d="M-24 -20 C-34 -42 -10 -52 6 -50 C32 -48 42 -34 30 -18 C14 -27 -8 -28 -24 -20 Z" fill="#1E1E22"/><path d="M6 -50 L8 -57" stroke="#1E1E22" strokeWidth="5"/></g>
           :<g fill="#fff"><circle cx="-10" cy="-24" r="12"/><circle cx="4" cy="-29" r="13"/><circle cx="18" cy="-24" r="11"/></g>}
+        {hat==="quiff"&&<g><path d="M-23 8 C-30 -6 -28 -18 -24 -26 C-44 -30 -46 -56 -26 -62 C-8 -76 34 -72 40 -42 C42 -28 38 -8 30 8 C27 0 26 -8 24 -16 C12 -23 -4 -23 -15 -16 C-18 -8 -19 0 -23 8 Z" fill="#17120F" stroke="#5E676C" strokeWidth="2"/><path d="M-32 -36 C-38 -50 -22 -56 -14 -48 C-8 -40 -18 -34 -22 -40 M-6 -58 C10 -64 28 -58 31 -40 M-4 -46 C8 -52 20 -46 23 -32" fill="none" stroke="#8E9AA1" strokeWidth="3"/></g>}
+        {hat==="house"&&<g transform="translate(5 -39)"><path d="M-19 0 V-20 H19 V0 Z" fill="#fff"/><path d="M-19 -10 H19 M-8 -20 V0 M8 -20 V0" stroke="#B71F14" strokeWidth="2.6"/><path d="M-5 0 V-7 H5 V0 Z" fill="#6B3F1D"/><path d="M-26 -18 L0 -36 L26 -18 Z" fill="#DA291C"/><circle cx="0" cy="-25" r="3" fill="#F9C93C"/></g>}
+        {hat==="hen"&&<g transform="translate(4 -36)"><path d="M-20 -14 C-20 6 22 8 26 -12 L34 -26 C24 -26 18 -18 8 -18 C0 -18 -4 -34 -14 -34 C-24 -34 -24 -22 -20 -14 Z" fill="#B5682E"/><path d="M0 -10 Q10 0 20 -10" fill="none" stroke="#8A4A1C" strokeWidth="3"/><path d="M-20 -33 Q-20 -42 -15 -37 Q-12 -45 -8 -36 Q-3 -40 -5 -31 Z" fill="#DA291C"/><path d="M-22 -28 L-32 -24 L-22 -21 Z" fill="#F9C93C"/><path d="M-20 -20 Q-24 -12 -19 -13" fill="#DA291C" stroke="#DA291C" strokeWidth="2"/><circle cx="-15" cy="-28" r="2.4" fill="#14181A"/></g>}
+        {wear==="nose"&&<g><circle cx="4" cy="8" r="10" fill="#E8291C"/><circle cx="0.5" cy="4.5" r="2.8" fill="#fff" opacity="0.85"/></g>}
+        {wear==="disguise"&&<g><g fill="none" stroke="#F9C93C" strokeWidth="3.4"><circle cx="-8" cy="-3" r="10"/><circle cx="15" cy="-3" r="10"/><path d="M-18 -5 L-24 -9 M25 -5 L31 -9"/></g><path d="M4 -5 C-1 2 -5 9 -2 13 Q4 17 10 13 C13 9 8 2 4 -5 Z" fill="#F0B48A"/><path d="M4 14 C-4 10 -10 18 -20 14 C-18 26 -2 28 4 20 C10 28 26 26 28 14 C18 18 12 10 4 14 Z" fill="#C9762F"/><path d="M-16 -17 Q-8 -22 0 -17 M8 -17 Q16 -22 24 -17" fill="none" stroke="#C9762F" strokeWidth="4.5"/></g>}
+        {wear==="doctor"&&<g><path d="M-19 -17 Q4 -26 25 -17" fill="none" stroke="#2C6FB5" strokeWidth="5"/><circle cx="4" cy="-22" r="9" fill="#DDE5EA" stroke="#8FA0AB" strokeWidth="2.5"/><circle cx="4" cy="-22" r="2.6" fill="#8FA0AB"/><path d="M-10 27 Q6 42 22 26 M8 35 Q12 54 30 50" fill="none" stroke="#2C6FB5" strokeWidth="4"/><circle cx="33" cy="49" r="6.5" fill="#DDE5EA" stroke="#2C6FB5" strokeWidth="3"/></g>}
         {hat==="cook"&&<g><path d="M-18 -28 C-36 -40 -22 -60 -8 -54 C-4 -68 18 -68 20 -54 C34 -58 44 -40 26 -28 Z" fill="#fff" stroke="#AEB8BE" strokeWidth="2.5"/><path d="M-18 -33 H27 V-19 Q4 -27 -18 -19 Z" fill="#E4E9EC" stroke="#AEB8BE" strokeWidth="2.5"/></g>}
         {hat==="crown"&&<path d="M-20 -22 L-25 -50 L-8 -38 L4 -60 L16 -38 L33 -50 L28 -22 Q4 -31 -20 -22 Z" fill="#F9C93C" stroke="#B97F0E" strokeWidth="2.5"/>}
         {hat==="party"&&<g><path d="M-14 -30 L6 -66 L24 -30 Q5 -22 -14 -30 Z" fill="#F9C93C"/><path d="M-8 -42 L18 -38 M-1 -54 L12 -51" stroke="#DA291C" strokeWidth="5"/><circle cx="6" cy="-66" r="6" fill="#fff"/></g>}
@@ -2052,42 +2059,117 @@ function TxikiEnd(props){
   );
 }
 // A tap on Txiki on Home. He does something and says a short line, and the next
-// tap brings the next one. The lines are never written here. Each is a card's
+// tap brings the next one. When he walks off he speaks first, because on a
+// short phone his words would cover his face. The lines are never written here. Each is a card's
 // own example sentence, or the headword where word is set, so he only says what
 // the app teaches, and a tap on his bubble opens that card. Every card is A1,
 // so nobody meets a lock, and tools/check-trip.js holds both.
-//   move  "hop", "dance", "flip", "hide", or nothing
+// Every line has to fit what he is doing, what is in the picture, or having
+// just been tapped, and the order is meant to follow on: he gets stuck and
+// asks for help, and then says thank you.
+//   move  one of TAP_MOVE below, or nothing
 //   ms    how long before he goes back to the day's greeting
+//   days  the only days of the week it comes up, Sunday being 0
+//   sky   the only skies it comes up under, from homeSky()
+//   prop  something from TapProp for him to talk about
+//   wear  something silly drawn on him in Txiki, as hat is
+//   snow  true for the snowy scene only, false for every other one
 var TXIKI_TAPS=[
   {id:"kaixo",word:true,mark:"!",move:"hop",mood:"happy"},
-  {id:"gosea",mood:"graze",ms:5200},
-  {id:"gehiago",mood:"graze",ms:5200},
-  {id:"pozik",move:"dance",mood:"happy"},
-  {id:"egon",move:"hide",mood:"up",ms:5200},
   {id:"zer_moduz",word:true,move:"hop",mood:"up"},
-  {id:"poza",move:"flip",mood:"happy"},
+  {id:"nongoa",mood:"up"},
+  {id:"izan",mood:"up",wear:"disguise",ms:5200},
+  {id:"pertsona",move:"hop",mood:"happy"},
+  {id:"hortzak",mood:"teeth"},
+  {id:"gosea",mood:"graze",ms:5200},
+  {id:"janaria",mood:"graze",ms:5200},
+  {id:"gehiago",mood:"graze",ms:5200},
+  {id:"sabela",mood:"happy",wear:"belly"},
+  {id:"gosaldu",mood:"happy",sky:"day"},
+  {id:"afaldu",mood:"happy",sky:"night"},
+  {id:"pozik",move:"dance",mood:"happy"},
+  {id:"abestia",move:"dance",mood:"happy"},
+  {id:"egon",move:"hide",mood:"up",ms:5200},
+  {id:"urdina",mood:"up",sky:"day"},
+  {id:"eguzkia",mood:"happy",sky:"day"},
+  {id:"gaua",mood:"up",sky:"night"},
+  {id:"elurra",move:"hop",mood:"happy",snow:true},
+  {id:"gorria",move:"turn",mood:"up",prop:"apple"},
+  {id:"sagarra",move:"turn",mood:"happy",prop:"core"},
+  {id:"banana",move:"slip",mood:"up",prop:"banana",ms:5200},
   {id:"euskalduna",move:"hop",mood:"happy",hat:"beret"},
-  {id:"nahi",mood:"sleepy"},
+  {id:"euskara",mood:"happy",hat:"beret"},
+  {id:"laguntza",move:"stuck",mood:"kind",ms:5200},
+  {id:"eskerrik_asko",word:true,mark:"!",move:"hop",mood:"happy"},
+  {id:"medikua",mood:"up",wear:"doctor"},
+  {id:"lorea",move:"turn",mood:"happy",prop:"flower",snow:false},
+  {id:"erlea",move:"turn",mood:"up",prop:"bee",sky:"day late",snow:false},
+  {id:"sudurra",mood:"kind",wear:"nose"},
+  {id:"berdea",mood:"graze",ms:5200,snow:false},
+  {id:"bat",move:"hops",mood:"happy"},
+  {id:"hiru",mood:"happy",prop:"flock",snow:false},
+  {id:"poza",move:"flip",mood:"happy"},
+  {id:"berriz",move:"flip",mood:"happy"},
+  {id:"haizea",move:"blow",mood:"kind",prop:"wind"},
+  {id:"mendia",move:"look",mood:"up"},
+  {id:"etxea",move:"look",mood:"up"},
+  {id:"dut",mood:"happy",hat:"house"},
+  {id:"etxera",move:"walk",mood:"happy",ms:6800},
+  {id:"sagua",move:"turn",mood:"up",prop:"mouse"},
+  {id:"oiloa",mood:"up",hat:"hen",prop:"egg"},
+  {id:"nahi",mood:"sleepy",sky:"day"},
   {id:"gara",move:"dance",mood:"happy"},
+  {id:"bihotza",move:"turn",mood:"happy",prop:"heart"},
+  {id:"ilea",move:"dance",mood:"happy",hat:"quiff"},
+  {id:"larunbata",move:"dance",mood:"happy",days:[6]},
+  {id:"asteburua",move:"dance",mood:"happy",days:[5,6]},
   {id:"zer",mood:"kind"},
-  {id:"nago",mood:"asleep",ms:5200}
+  {id:"nago",mood:"asleep",ms:5200},
+  {id:"minutua",mood:"sleepy"}
 ];
 // From midnight to five a tap only half wakes him.
-var TXIKI_TAP_ASLEEP={id:"ohea",mood:"sleepy"};
+var TXIKI_TAP_ASLEEP=[{id:"ohea",mood:"sleepy"},{id:"gero",mood:"sleepy"}];
 // Where he is in the list. It starts in a different place each day and carries
 // on from there when the learner comes back to Home.
-var txikiTap=null;
-function nextTxikiTap(asleep){
-  if(asleep)return TXIKI_TAP_ASLEEP;
-  if(txikiTap===null)txikiTap=new Date().getDate()*5;
-  return TXIKI_TAPS[txikiTap++%TXIKI_TAPS.length];
+var txikiTap=null,txikiNap=0;
+function nextTxikiTap(asleep,snow){
+  if(asleep)return TXIKI_TAP_ASLEEP[txikiNap++%TXIKI_TAP_ASLEEP.length];
+  var d=new Date(),t;
+  if(txikiTap===null)txikiTap=d.getDate()*5;
+  do{t=TXIKI_TAPS[txikiTap++%TXIKI_TAPS.length];}while((t.days&&t.days.indexOf(d.getDay())<0)||(t.sky&&t.sky.indexOf(homeSky())<0)||(t.snow!==undefined&&t.snow!==snow));
+  return t;
 }
 var TAP_MOVE={
   hop:"txikiHop 560ms ease-out",
   dance:"txikiDance 760ms ease-in-out 4",
   flip:"txikiFlip 900ms ease-in-out",
-  hide:"txikiHide 1900ms ease-in-out"
+  hide:"txikiHide 1900ms ease-in-out",
+  stuck:"txikiStuck 3600ms ease-in-out",
+  walk:"txikiWalk 3000ms linear 1300ms",
+  look:"txikiLook 1900ms ease-in-out",
+  hops:"txikiHop 700ms ease-out 3",
+  turn:"txikiTurn 4200ms linear both",
+  blow:"txikiBlow 700ms ease-in-out 5",
+  slip:"txikiSlip 4400ms ease-in-out both"
 };
+// What he is looking at, on the grass beside him. Our own drawings.
+function TapProp(props){
+  var k=props.kind;
+  return(
+    <svg aria-hidden="true" viewBox="0 0 44 44" width="40" height="40" fill="none" strokeLinecap="round" strokeLinejoin="round" style={props.style}>
+      {k==="apple"&&<g><path d="M22 14 C15 8 5 12 6 24 C7 35 15 42 22 39 C29 42 37 35 38 24 C39 12 29 8 22 14 Z" fill="#DA291C"/><path d="M22 14 C22 9 23 6 26 3" stroke="#6B3F1D" strokeWidth="3"/><path d="M25 9 C29 3 35 4 37 5 C35 10 30 12 25 9 Z" fill="#8BE09C"/><path d="M12 20 C12 17 14 15 16 15" stroke="#fff" strokeWidth="2.6" opacity="0.8"/></g>}
+      {k==="core"&&<g><path d="M13 13 C17 11 19 13 22 14 C25 13 27 11 31 13 C27 21 27 30 32 38 C27 42 25 40 22 39 C19 40 17 42 12 38 C17 30 17 21 13 13 Z" fill="#FFF3D6"/><path d="M12 13 C16 9 19 12 22 14 C25 12 28 9 32 13 L30 17 C26 15 18 15 14 17 Z M12 38 C17 43 19 40 22 39 C25 40 27 43 32 38 L30 34 C26 37 18 37 14 34 Z" fill="#DA291C"/><path d="M22 13 C22 9 23 6 26 3" stroke="#6B3F1D" strokeWidth="3"/><path d="M20 24 V27 M24 24 V27" stroke="#6B3F1D" strokeWidth="2.6"/></g>}
+      {(k==="flower"||k==="bee")&&<g><path d="M22 24 V43 M22 36 C17 36 14 33 13 30 M22 39 C27 39 30 36 31 33" stroke="#8BE09C" strokeWidth="3"/><g fill="#C77DFF"><circle cx="22" cy="9" r="6"/><circle cx="29" cy="14" r="6"/><circle cx="26.5" cy="22" r="6"/><circle cx="17.5" cy="22" r="6"/><circle cx="15" cy="14" r="6"/></g><circle cx="22" cy="16" r="5" fill="#F9C93C"/></g>}
+      {k==="bee"&&<g><g fill="#fff" opacity="0.92"><ellipse cx="24" cy="3" rx="4" ry="5.5" transform="rotate(-24 24 3)"/><ellipse cx="30" cy="3" rx="4" ry="5.5" transform="rotate(20 30 3)"/></g><ellipse cx="27" cy="10" rx="9" ry="6" fill="#F9C93C"/><path d="M24 4.6 V15.4 M29 4.4 V15.6" stroke="#1E1E22" strokeWidth="2.8"/><circle cx="20.5" cy="9" r="1.4" fill="#1E1E22"/></g>}
+      {k==="mouse"&&<g><path d="M36 38 C43 38 43 30 38 29" stroke="#B98A93" strokeWidth="2.6"/><path d="M4 36 C8 26 18 22 28 24 C36 26 38 33 36 40 H10 C6 40 4 39 4 36 Z" fill="#B7BEC4"/><circle cx="17" cy="23" r="5.5" fill="#B7BEC4"/><circle cx="17" cy="23" r="3" fill="#F2B8C0"/><circle cx="12" cy="32" r="1.8" fill="#14181A"/><circle cx="4" cy="36" r="2" fill="#F2879A"/></g>}
+      {k==="banana"&&<g transform="translate(-20 10)"><path d="M22 18 C14 18 8 24 3 33 C12 31 17 28 20 26 C20 30 18 33 16 35 C24 34 27 30 27 26 C31 29 36 31 42 32 C38 23 32 18 26 18 L25 11 H21 Z" fill="#FBD23C" stroke="#C99A12" strokeWidth="1.8"/><path d="M21 11 H25 V15 H21.5 Z" fill="#6B3F1D"/></g>}
+      {k==="egg"&&<path d="M22 14 C30 14 34 27 34 32 C34 39 29 43 22 43 C15 43 10 39 10 32 C10 27 14 14 22 14 Z" fill="#FFF3D6" stroke="#D9BE8C" strokeWidth="2"/>}
+      {k==="flock"&&<g><g transform="translate(16 26) scale(0.27)"><Txiki mood="happy"/></g><g transform="translate(58 26) scale(0.27)"><Txiki mood="up"/></g></g>}
+      {k==="heart"&&<path d="M22 38 C6 27 5 17 9 12 C13 7 20 8 22 15 C24 8 31 7 35 12 C39 17 38 27 22 38 Z" fill="#DA291C" stroke="#fff" strokeWidth="2.5"/>}
+      {k==="wind"&&<g stroke="#fff" strokeWidth="3"><path d="M2 14 H26 C33 14 33 5 27 5 C24 5 23 7 23 9"/><path d="M8 24 H36"/><path d="M2 33 H24 C31 33 31 42 25 42 C22 42 21 40 21 38"/></g>}
+    </svg>
+  );
+}
 // What Txiki wears on Home, by the day's scene.
 var EGG_HAT={newyear:"party",danborrada:"cook",streak365:"crown",euskara:"beret",sanjoan:"beret",christmas:"beret"};
 function HomeTop(props){
@@ -2150,13 +2232,14 @@ function HomeTop(props){
           </svg>}
         </div>
         <div style={{position:"absolute",left:"clamp(0px, 10vw - 26px, 24px)",top:0,bottom:0,right:0}}>
-          <svg key={"txiki"+(tap?tap.n:"")} aria-hidden="true" viewBox="-82 -70 152 138" width="109" height="99" style={{position:"absolute",left:0,bottom:5,overflow:"visible",transformOrigin:tap&&tap.move==="flip"?"50% 58%":"50% 92%",animation:tap?TAP_MOVE[tap.move]:mood==="happy"?"txikiDance 760ms ease-in-out 200ms 8":undefined}}>
-            <Txiki mood={look} grass="#8BE09C" hat={(tap&&tap.hat)||EGG_HAT[egg]}/>
+          <svg key={"txiki"+(tap?tap.n:"")} aria-hidden="true" viewBox="-82 -70 152 138" width="109" height="99" style={{position:"absolute",left:0,bottom:5,overflow:"visible",transformOrigin:tap&&(tap.move==="flip"||tap.move==="stuck"||tap.move==="slip")?"50% 58%":"50% 92%",animation:tap?TAP_MOVE[tap.move]:mood==="happy"?"txikiDance 760ms ease-in-out 200ms 8":undefined}}>
+            <Txiki mood={look} grass={snow?null:"#8BE09C"} hat={(tap&&tap.hat)||EGG_HAT[egg]} wear={tap&&tap.wear}/>
             {look==="asleep"&&<g fill="#fff" stroke="none" fontWeight="900" fontFamily="inherit"><text x="-17" y="-41" fontSize="15">z</text><text x="-9" y="-53" fontSize="19">z</text><text x="1" y="-67" fontSize="24">Z</text></g>}
           </svg>
           {(tap?tap.move==="dance":mood==="happy")&&<svg aria-hidden="true" viewBox="0 0 44 50" width="37" height="42" style={{position:"absolute",left:106,bottom:16}}><g fill="#fff" stroke="none"><ellipse cx="7" cy="22" rx="5" ry="4"/><ellipse cx="29" cy="42" rx="5" ry="4"/></g><path d="M11 22 V4 L20 8 M33 42 V24 L42 28" stroke="#fff" strokeWidth="2.8" fill="none" strokeLinecap="round"/></svg>}
+          {tap&&tap.prop&&<TapProp key={"prop"+tap.n} kind={tap.prop} style={{position:"absolute",left:112,bottom:tap.prop==="wind"||tap.prop==="heart"?18:7,overflow:"visible",animation:"popIn 0.3s ease-out 0.15s both"}}/>}
           {props.onTxiki&&<button aria-label={TX("Tap Txiki","Toca a Txiki")} onClick={props.onTxiki} style={{position:"absolute",left:0,bottom:0,width:112,height:106,background:"none",border:"none",padding:0,cursor:"pointer",WebkitTapHighlightColor:"transparent"}}/>}
-          {props.bubble&&<div key={"says"+(tap?tap.n:"")} aria-live="polite" style={{position:"absolute",left:86,top:0,animation:tap?"popIn 0.25s ease-out "+(tap.move==="hide"?"1.25s":"0.05s")+" both":undefined}}>{props.bubble}</div>}
+          {props.bubble&&<div key={"says"+(tap?tap.n:"")} aria-live="polite" style={{position:"absolute",left:86,top:0,animation:tap?(tap.move==="walk"?"txikiAway 4500ms linear":"popIn 0.25s ease-out "+(tap.move==="hide"?"1.25s":"0.05s")+" both"):undefined}}>{props.bubble}</div>}
         </div>
       </div>
     </div>
@@ -3111,7 +3194,7 @@ function HomeScreen(props){
     var t=setTimeout(function(){setTap(null);},tap.ms||4200);
     return function(){clearTimeout(t);};
   },[tap]);
-  function onTxiki(){haptic("light");tapN.current++;setTap(Object.assign({n:tapN.current},nextTxikiTap(egg==="asleep")));}
+  function onTxiki(){haptic("light");tapN.current++;setTap(Object.assign({n:tapN.current},nextTxikiTap(egg==="asleep",egg==="christmas")));}
   var tapCard=null;if(tap)tapCard=VOCABULARY.filter(function(w){return w.id===tap.id;})[0]||null;
   if(tapCard){
     sayId=tapCard.id;sayLocked=false;eggSays={whole:true};

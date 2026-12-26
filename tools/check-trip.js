@@ -47,11 +47,15 @@ if (c < 0 || d < 0) bad("taps", "could not find TXIKI_TAPS in src/App.jsx");
 else {
   vm.runInNewContext(src.slice(c, d), box);
   const once = {};
-  for (const t of box.TXIKI_TAPS.concat([box.TXIKI_TAP_ASLEEP])) {
+  for (const t of box.TXIKI_TAPS.concat(box.TXIKI_TAP_ASLEEP)) {
     const w = byId.get(t.id), who = "tap " + t.id;
     if (once[t.id]) bad(who, "listed twice");
     once[t.id] = 1;
     if (!w) { bad(who, "no such card"); continue; }
+    if (t.sky && !t.sky.split(" ").every(k => ["day", "late", "night"].includes(k))) bad(who, "no such sky " + t.sky);
+    if (t.prop && !src.includes('k==="' + t.prop + '"')) bad(who, "no drawing of " + t.prop);
+    if (t.wear && !src.includes('wear==="' + t.wear + '"')) bad(who, "no drawing of " + t.wear);
+    if (t.hat && !src.includes('hat==="' + t.hat + '"')) bad(who, "no drawing of " + t.hat);
     if (w.cefr !== "A1") bad(who, "card is " + w.cefr + ", so a free learner would meet a lock");
     const say = t.word ? [w.basque + (t.mark || ""), w.english, w.spanish] : [w.example.basque, w.example.english, w.example.spanish];
     if (say[0].length > 20) bad(who, "\"" + say[0] + "\" is too long for his bubble");
