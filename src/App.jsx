@@ -2321,8 +2321,8 @@ var TXIKI_TAPS=[
 var TXIKI_TAP_ASLEEP=[{id:"ohea",mood:"sleepy"},{id:"gero",mood:"sleepy"}];
 // Where he is in the list. It starts in a different place each day and carries
 // on from there when the learner comes back to Home.
-// busy is a day with people or a barrel beside him, where two lambs would
-// not fit.
+// busy is a day with people, a barrel, or a bonfire beside him, where two
+// lambs would not fit.
 var txikiTap=null,txikiNap=0;
 function nextTxikiTap(asleep,snow,busy){
   if(asleep)return TXIKI_TAP_ASLEEP[txikiNap++%TXIKI_TAP_ASLEEP.length];
@@ -3389,7 +3389,7 @@ function HomeScreen(props){
     var t=setTimeout(function(){setTap(null);},tap.ms||4200);
     return function(){clearTimeout(t);};
   },[tap]);
-  function onTxiki(){haptic("light");tapN.current++;setTap(Object.assign({n:tapN.current},nextTxikiTap(egg==="asleep",egg==="christmas",egg==="joaldunak"||egg==="ageda"||egg==="danborrada")));}
+  function onTxiki(){haptic("light");tapN.current++;setTap(Object.assign({n:tapN.current},nextTxikiTap(egg==="asleep",egg==="christmas",egg==="joaldunak"||egg==="ageda"||egg==="danborrada"||egg==="sanjoan")));}
   var tapCard=null;if(tap)tapCard=VOCABULARY.filter(function(w){return w.id===tap.id;})[0]||null;
   if(tapCard){
     sayId=tapCard.id;sayLocked=false;eggSays={whole:true};
@@ -8929,8 +8929,9 @@ function KalkulagailuaScreen(props){
             {misses.length>0&&(
               <div style={{textAlign:"left",backgroundColor:"#F9F9FB",borderRadius:16,padding:"10px 14px",marginBottom:16}}>
                 <p style={{margin:"0 0 6px",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>{TX("To look at again","Para repasar")}</p>
-                {/* On a short phone the sums scroll, so the buttons stay on the screen. */}
-                <div style={{maxHeight:"max(110px,calc(100vh - 452px))",overflowY:"auto"}}>
+                {/* On a short phone the sums scroll, so the buttons stay on the
+                    screen. The height cuts through a row, to show there is more. */}
+                <div style={{maxHeight:"max(107px,calc(110vh - 517px))",overflowY:"auto"}}>
                 {misses.map(function(m,i){return(
                   <div key={i} style={{padding:"7px 0",borderTop:i?"1px solid #EFEFF4":"none"}}>
                     <p style={{margin:0,fontSize:14,fontWeight:900,color:"#1A1A1A",fontVariantNumeric:"tabular-nums"}}>{numFmt(m.a)} {m.op} {numFmt(m.b)} = {numFmt(m.c)}</p>
@@ -9337,7 +9338,7 @@ function KoloreakScreen(props){
           </div>
           <div className="resGrip" style={{width:36,height:4,backgroundColor:"#E0E0E0",borderRadius:2,margin:"10px auto 0"}}/>
           <div style={{padding:"20px 24px 0",textAlign:"center"}}>
-            <div style={{width:76,height:76,borderRadius:"50%",background:"linear-gradient(135deg,#4C1D95,#7C3AED)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:38,boxShadow:"0 8px 24px rgba(124,58,237,0.3)"}}>🎨</div>
+            <div style={{width:"clamp(48px,calc(100vh - 520px),76px)",height:"clamp(48px,calc(100vh - 520px),76px)",borderRadius:"50%",background:"linear-gradient(135deg,#4C1D95,#7C3AED)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px",fontSize:"clamp(24px,calc(50vh - 260px),38px)",boxShadow:"0 8px 24px rgba(124,58,237,0.3)"}}>🎨</div>
             <p style={{margin:"0 0 2px",fontSize:24,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.5}}>{score>prevBest&&score>0?TX("New best!","¡Nuevo récord!"):TX("Finished!","¡Terminado!")}</p>
             <p style={{margin:"0 0 20px",fontSize:13,color:"#8E8E93"}}>{levelName} · {isSwatchMode?TX("See color","Ves el color"):TX("See word","Ves la palabra")}</p>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:20}}>
@@ -9351,6 +9352,9 @@ function KoloreakScreen(props){
             {misses.length>0&&(
               <div style={{textAlign:"left",backgroundColor:"#F9F9FB",borderRadius:16,padding:"10px 14px",marginBottom:16}}>
                 <p style={{margin:"0 0 6px",fontSize:11,fontWeight:800,color:"#8E8E93",textTransform:"uppercase",letterSpacing:0.5}}>{TX("To look at again","Para repasar")}</p>
+                {/* On a short phone the colors scroll, so the buttons stay on the
+                    screen. The height cuts through a row, to show there is more. */}
+                <div style={{maxHeight:"max(138px,calc(100vh - 460px))",overflowY:"auto"}}>
                 {misses.map(function(m,i){return(
                   <div key={m.q.id} style={{display:"flex",alignItems:"center",gap:12,padding:"8px 0",borderTop:i?"1px solid #EFEFF4":"none"}}>
                     <div style={{width:34,height:34,borderRadius:10,backgroundColor:COLOR_HEX[m.q.id]||"#8E8E93",border:"1px solid rgba(0,0,0,0.12)",flexShrink:0}}/>
@@ -9360,6 +9364,7 @@ function KoloreakScreen(props){
                     </div>
                   </div>
                 );})}
+                </div>
               </div>
             )}
             <div style={{display:"flex",gap:10}}>
