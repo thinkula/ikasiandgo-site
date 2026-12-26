@@ -2166,7 +2166,7 @@ function TapProp(props){
       {k==="egg"&&<path d="M22 14 C30 14 34 27 34 32 C34 39 29 43 22 43 C15 43 10 39 10 32 C10 27 14 14 22 14 Z" fill="#FFF3D6" stroke="#D9BE8C" strokeWidth="2"/>}
       {k==="flock"&&<g><g transform="translate(16 26) scale(0.27)"><Txiki mood="happy"/></g><g transform="translate(58 26) scale(0.27)"><Txiki mood="up"/></g></g>}
       {k==="heart"&&<path d="M22 38 C6 27 5 17 9 12 C13 7 20 8 22 15 C24 8 31 7 35 12 C39 17 38 27 22 38 Z" fill="#DA291C" stroke="#fff" strokeWidth="2.5"/>}
-      {k==="wind"&&<g stroke="#fff" strokeWidth="3"><path d="M2 14 H26 C33 14 33 5 27 5 C24 5 23 7 23 9"/><path d="M8 24 H36"/><path d="M2 33 H24 C31 33 31 42 25 42 C22 42 21 40 21 38"/></g>}
+      {k==="wind"&&<g stroke={props.snow?"#4F7196":"#fff"} strokeWidth={props.snow?3.6:3}><path d="M2 14 H26 C33 14 33 5 27 5 C24 5 23 7 23 9"/><path d="M8 24 H36"/><path d="M2 33 H24 C31 33 31 42 25 42 C22 42 21 40 21 38"/></g>}
     </svg>
   );
 }
@@ -2237,7 +2237,7 @@ function HomeTop(props){
             {look==="asleep"&&<g fill="#fff" stroke="none" fontWeight="900" fontFamily="inherit"><text x="-17" y="-41" fontSize="15">z</text><text x="-9" y="-53" fontSize="19">z</text><text x="1" y="-67" fontSize="24">Z</text></g>}
           </svg>
           {(tap?tap.move==="dance":mood==="happy")&&<svg aria-hidden="true" viewBox="0 0 44 50" width="37" height="42" style={{position:"absolute",left:106,bottom:16}}><g fill="#fff" stroke="none"><ellipse cx="7" cy="22" rx="5" ry="4"/><ellipse cx="29" cy="42" rx="5" ry="4"/></g><path d="M11 22 V4 L20 8 M33 42 V24 L42 28" stroke="#fff" strokeWidth="2.8" fill="none" strokeLinecap="round"/></svg>}
-          {tap&&tap.prop&&<TapProp key={"prop"+tap.n} kind={tap.prop} style={{position:"absolute",left:112,bottom:tap.prop==="wind"||tap.prop==="heart"?18:7,overflow:"visible",animation:"popIn 0.3s ease-out 0.15s both"}}/>}
+          {tap&&tap.prop&&<TapProp key={"prop"+tap.n} kind={tap.prop} snow={snow} style={{position:"absolute",left:112,bottom:tap.prop==="wind"||tap.prop==="heart"?18:7,overflow:"visible",animation:"popIn 0.3s ease-out 0.15s both"}}/>}
           {props.onTxiki&&<button aria-label={TX("Tap Txiki","Toca a Txiki")} onClick={props.onTxiki} style={{position:"absolute",left:0,bottom:0,width:112,height:106,background:"none",border:"none",padding:0,cursor:"pointer",WebkitTapHighlightColor:"transparent"}}/>}
           {props.bubble&&<div key={"says"+(tap?tap.n:"")} aria-live="polite" style={{position:"absolute",left:86,top:0,animation:tap?(tap.move==="walk"?"txikiAway 4500ms linear":"popIn 0.25s ease-out "+(tap.move==="hide"?"1.25s":"0.05s")+" both"):undefined}}>{props.bubble}</div>}
         </div>
