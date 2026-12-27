@@ -405,7 +405,7 @@ const CORRECT_MSGS=LANG==="es"?["¡Correcto!","¡Muy bien!","¡Bien hecho!","¡L
 
 // White words need a darker orange behind them. The bright one gives only
 // about 3 to 1 contrast, and 4.5 is the readable minimum.
-const BTN_DEEP={"#F97316":"#C2510E","#EA580C":"#C2410C"};
+const BTN_DEEP={"#F97316":"#C2510E","#EA580C":"#C2410C","#CA8A04":"#A16207"};
 function btnBg(c){return BTN_DEEP[c]||c;}
 const CL={A1:{title:TX("Beginner","Principiante"),color:"#F97316",bg:"#FFF4F0",dark:"#C2510E",icon:"A1",tagline:TX("Say hello, count to ten, introduce yourself.","Saluda, cuenta hasta diez, preséntate."),canDo:[TX("Greet people and say goodbye","Saludar y despedirte"),TX("Introduce yourself by name","Presentarte y decir tu nombre"),TX("Count from 1 to 100","Contar del 1 al 100"),TX("Name foods, colors, and family members","Nombrar alimentos, colores y familiares"),TX("Use basic time words","Usar palabras básicas de tiempo")],tip:TX("Start with greetings. You will use them every single day.","Empieza por los saludos. Los usarás todos los días."),studyHours:TX("0-125 hrs","0-125 h")},A2:{title:TX("Elementary","Básico"),color:"#0891B2",bg:"#EAF8FC",dark:"#0077A0",icon:"A2",tagline:TX("Shop, travel, describe your daily life.","Compra, viaja, describe tu día a día."),canDo:[TX("Describe your daily routine","Describir tu rutina diaria"),TX("Shop and order food confidently","Comprar y pedir comida con soltura"),TX("Talk about the past and future","Hablar del pasado y del futuro"),TX("Express how you feel","Expresar cómo te sientes"),TX("Give and follow directions","Dar y seguir indicaciones")],tip:TX("Learn the days of the week and you can talk about almost anything.","Aprende los días de la semana y podrás hablar de casi todo."),studyHours:TX("125-300 hrs","125-300 h")},B1:{title:TX("Intermediate","Intermedio"),color:"#9B5DE5",bg:"#F3EEFB",dark:"#6B3DAF",icon:"B1",tagline:TX("Express opinions, discuss culture and society.","Opina, habla de cultura y sociedad."),canDo:[TX("Express opinions clearly","Expresar opiniones con claridad"),TX("Discuss Basque culture and traditions","Hablar de la cultura y las tradiciones vascas"),TX("Talk about work and study","Hablar del trabajo y los estudios"),TX("Describe complex emotions","Describir emociones complejas"),TX("Follow conversations on familiar topics","Seguir conversaciones sobre temas conocidos")],tip:TX("Try watching Basque TV with subtitles. You will be surprised how much you catch.","Prueba a ver la televisión en euskera con subtítulos. Te sorprenderá cuánto entiendes."),studyHours:TX("300-500 hrs","300-500 h")},B2:{title:TX("Upper-Intermediate","Intermedio alto"),color:"#F72585",bg:"#FEEAF3",dark:"#B01060",icon:"B2",tagline:TX("Discuss politics, society, identity, and current affairs.","Habla de política, sociedad, identidad y actualidad."),canDo:[TX("Discuss politics and society fluently","Hablar de política y sociedad con fluidez"),TX("Argue a position with nuance","Defender una postura con matices"),TX("Understand authentic Basque media","Entender medios de comunicación en euskera"),TX("Talk about abstract concepts","Hablar de conceptos abstractos"),TX("Engage in real debate","Participar en un debate real")],tip:TX("Read Basque newspapers online. EITB and Berria are great resources.","Lee prensa en euskera en internet. EITB y Berria son muy buenos recursos."),studyHours:TX("500-800 hrs","500-800 h")}};
 const TOPICS=[{key:"all",label:TX("All Topics","Todos los temas")},{key:"greetings",label:TX("Greetings","Saludos")},{key:"food",label:TX("Food & Drink","Comida y bebida")},{key:"numbers",label:TX("Numbers","Números")},{key:"family",label:TX("Family","Familia")},{key:"colors",label:TX("Colors","Colores")},{key:"nature",label:TX("Nature","Naturaleza")},{key:"body",label:TX("Body","Cuerpo")},{key:"time",label:TX("Time","Tiempo")},{key:"travel",label:TX("Travel","Viajes")},{key:"emotions",label:TX("Emotions","Emociones")},{key:"work",label:TX("Work & Study","Trabajo y estudios")},{key:"culture",label:TX("Culture","Cultura")},{key:"society",label:TX("Society","Sociedad")},{key:"adjectives",label:TX("Adjectives","Adjetivos")},{key:"home",label:TX("Home","Casa")},{key:"city",label:TX("City & Town","Ciudad y pueblo")},{key:"animals",label:TX("Animals","Animales")}];
@@ -5507,7 +5507,7 @@ function GamesScreen(props){
                 </p>
                 <p style={{margin:"1px 0 0",fontSize:12,color:"rgba(255,255,255,0.85)",fontWeight:500,lineHeight:1.35,textWrap:"balance"}}>{t.desc}</p>
               </div>
-              {!isPro?<span style={{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"3px 9px",borderRadius:20,letterSpacing:0.4,flexShrink:0}}>PRO</span>:<span style={{fontSize:15,color:"#fff",fontWeight:700}}>{"›"}</span>}
+              {!isPro?<span style={{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#B45309",padding:"3px 9px",borderRadius:20,letterSpacing:0.4,flexShrink:0}}>PRO</span>:<span style={{fontSize:15,color:"#fff",fontWeight:700}}>{"›"}</span>}
             </div>
           </button>
         );})}
@@ -5530,7 +5530,7 @@ function GamesScreen(props){
                       thing is no longer new. */}
                   {g.badge&&<span style={{fontSize:11,fontWeight:900,color:"#412402",backgroundColor:"#FAC775",padding:"3px 10px",borderRadius:20,letterSpacing:0.4,whiteSpace:"nowrap"}}>{g.badge}</span>}
                   <span style={{fontSize:11,fontWeight:800,color:"rgba(255,255,255,0.95)",backgroundColor:"rgba(255,255,255,0.18)",padding:"3px 10px",borderRadius:20,letterSpacing:0.5}}>{g.tag}</span>
-                  {gLocked&&<span style={{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"3px 9px",borderRadius:20,letterSpacing:0.4}}>PRO</span>}
+                  {gLocked&&<span style={{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#B45309",padding:"3px 9px",borderRadius:20,letterSpacing:0.4}}>PRO</span>}
                 </span>
               </div>
               <p style={{margin:"0 0 4px",fontSize:18,fontWeight:900,color:"#fff",letterSpacing:-0.3,position:"relative"}}>{g.title}</p>
@@ -6945,7 +6945,7 @@ function BasqueKitchenScreen(props){
                 </div>
                 <div style={{display:"flex",gap:8,marginBottom:lives>0?10:0}}>
                   <button onClick={function(){startDish(dishIdx);}} style={{flex:1,padding:"14px",borderRadius:16,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{TX("Cook again","Cocinar otra vez")}</button>
-                  <button onClick={function(){setDish(null);setDone(false);}} style={{flex:1,padding:"14px",borderRadius:16,border:"none",backgroundColor:COLOR,color:"#fff",fontSize:14,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+DARK}}>{TX("Menu","Menú")}</button>
+                  <button onClick={function(){setDish(null);setDone(false);}} style={{flex:1,padding:"14px",borderRadius:16,border:"none",backgroundColor:btnBg(COLOR),color:"#fff",fontSize:14,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+DARK}}>{TX("Menu","Menú")}</button>
                 </div>
                 {lives>0&&(
                   <button onClick={function(){startDish(nextDishIdx);}} style={{width:"100%",padding:"13px",borderRadius:16,border:"1.5px solid "+nextDish.color,backgroundColor:nextDish.bg,color:nextDish.color,fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>
@@ -8190,7 +8190,7 @@ function OrduegiScreen(props){
                 <p style={{margin:0,fontSize:15,fontWeight:900,color:"#fff",letterSpacing:-0.3}}>Erlojua</p>
                 <p style={{margin:"1px 0 0",fontSize:11,color:"rgba(255,255,255,0.7)",fontWeight:500,fontStyle:"italic"}}>{TX("The time right now in Basque, word by word","La hora de ahora en euskera, palabra por palabra")}</p>
               </div>
-              {!isPro?<span style={{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#D97706",padding:"3px 9px",borderRadius:20,letterSpacing:0.4,flexShrink:0}}>PRO</span>:<span style={{fontSize:15,color:"#fff",fontWeight:700}}>{"›"}</span>}
+              {!isPro?<span style={{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#B45309",padding:"3px 9px",borderRadius:20,letterSpacing:0.4,flexShrink:0}}>PRO</span>:<span style={{fontSize:15,color:"#fff",fontWeight:700}}>{"›"}</span>}
             </div>
           </div>
         </button>
@@ -10175,7 +10175,7 @@ function ArbolaScreen(props){
                 </div>
                 <div style={{display:"flex",gap:8,marginBottom:lives>0?10:0}}>
                   <button onClick={function(){startFamily(famIdx);}} style={{flex:1,padding:"14px",borderRadius:16,border:"2px solid #E8E8E8",backgroundColor:"#fff",color:"#555",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{TX("Play again","Jugar otra vez")}</button>
-                  <button onClick={function(){runRef.current=runRef.current+1;setFamily(null);setDone(false);}} style={{flex:1,padding:"14px",borderRadius:16,border:"none",backgroundColor:COLOR,color:"#fff",fontSize:14,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+DARK}}>{TX("Menu","Menú")}</button>
+                  <button onClick={function(){runRef.current=runRef.current+1;setFamily(null);setDone(false);}} style={{flex:1,padding:"14px",borderRadius:16,border:"none",backgroundColor:btnBg(COLOR),color:"#fff",fontSize:14,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 4px 0 "+DARK}}>{TX("Menu","Menú")}</button>
                 </div>
                 {lives>0&&<button onClick={function(){startFamily(nextIdx);}} style={{width:"100%",padding:"13px",borderRadius:16,border:"1.5px solid "+nextFam.color,backgroundColor:nextFam.bg,color:nextFam.color,fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>
                   {TX("Next · ","Siguiente · ")}{nextFam.emoji} {nextFam.name} →
@@ -13249,7 +13249,7 @@ function LearnScreen(props){
               React.createElement("p",{style:{margin:"1px 0 0",fontSize:17,fontWeight:900,color:(unlocked||needsPro)?"#1A1A1A":"#9A9AA2"}},lesson.title),
               React.createElement("p",{style:{margin:"1px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600}},(unlocked||needsPro)?lesson.blurb:TX("Finish Lesson "+LESSONS[prevOpenable(idx)].num+" to unlock","Termina la lección "+LESSONS[prevOpenable(idx)].num+" para desbloquearla"))
             ),
-            needsPro?React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#F59E0B",borderRadius:20,padding:"3px 9px",flexShrink:0,letterSpacing:0.4}},"PRO"):unlocked?React.createElement("span",{style:{fontSize:18,color:"#D1D1D6",flexShrink:0}},"\u2192"):React.createElement("span",{style:{fontSize:12,fontWeight:800,color:"#B0B0B8",flexShrink:0,letterSpacing:0.3}},TX("LOCKED","BLOQUEADA"))
+            needsPro?React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#B45309",borderRadius:20,padding:"3px 9px",flexShrink:0,letterSpacing:0.4}},"PRO"):unlocked?React.createElement("span",{style:{fontSize:18,color:"#D1D1D6",flexShrink:0}},"\u2192"):React.createElement("span",{style:{fontSize:12,fontWeight:800,color:"#B0B0B8",flexShrink:0,letterSpacing:0.3}},TX("LOCKED","BLOQUEADA"))
           )
         );
         }
@@ -13262,7 +13262,7 @@ function LearnScreen(props){
       ),
       React.createElement("div",{style:{display:"flex",alignItems:"center",gap:7,marginTop:2}},
         React.createElement("span",{style:{fontSize:11,fontWeight:900,letterSpacing:1,color:"#0E7A40",textTransform:"uppercase"}},TX("Chapter ","Capítulo ")+cs.chapter.n),
-        (cs.lessons.length&&cs.lessons.every(needsProFor))?React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#F59E0B",borderRadius:20,padding:"2px 7px",letterSpacing:0.4}},"PRO"):null
+        (cs.lessons.length&&cs.lessons.every(needsProFor))?React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#B45309",borderRadius:20,padding:"2px 7px",letterSpacing:0.4}},"PRO"):null
       ),
       React.createElement("div",{style:{height:4,borderRadius:3,backgroundColor:"#E2E2E8",marginTop:8,overflow:"hidden"}},
         React.createElement("div",{style:{height:"100%",width:pct+"%",background:"linear-gradient(90deg,#0E7A40,#19A85A)",borderRadius:3,transition:"width 0.3s ease"}})
@@ -13413,7 +13413,7 @@ function LearnScreen(props){
           React.createElement("div",{style:{flex:1,minWidth:0}},
             React.createElement("div",{style:{display:"flex",alignItems:"center",gap:6}},
               React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#8E8E93"}},TX("LESSON ","LECCIÓN ")+nextLesson.num),
-              (nextLesson.pro&&!isPro)&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#F59E0B",borderRadius:7,padding:"2px 7px",letterSpacing:0.4}},"PRO")
+              (nextLesson.pro&&!isPro)&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#B45309",borderRadius:7,padding:"2px 7px",letterSpacing:0.4}},"PRO")
             ),
             React.createElement("p",{style:{margin:"1px 0 0",fontSize:16,fontWeight:900,color:"#1A1A1A",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}},nextLesson.title),
             React.createElement("p",{style:{margin:"1px 0 0",fontSize:12,color:"#8E8E93",fontWeight:600,lineHeight:1.3}},nextLesson.blurb)
