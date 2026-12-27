@@ -2760,8 +2760,9 @@ function App(){
   function leavePaywall(){setScreen(paywallFrom.current||"home");}
   // Every screen opens at its top. The page kept its scroll position across
   // screens, so opening the progress screen from low on the home screen showed
-  // it part-way down.
-  useEffect(function(){try{window.scrollTo(0,0);}catch(e){}},[screen]);
+  // it part-way down. The lesson list is the exception: it goes back to where
+  // it was left (see _LEARN_KEEP).
+  useEffect(function(){try{window.scrollTo(0,screen==="learn"&&_LEARN_KEEP?_LEARN_KEEP.y:0);}catch(e){}},[screen]);
   var _s1=useState(null);var cfg=_s1[0];var setCfg=_s1[1];
   var _s2=useState([]);var questions=_s2[0];var setQs=_s2[1];
   var _s3=useState([]);var results=_s3[0];var setResults=_s3[1];
@@ -3185,7 +3186,7 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
         </div>
       </div>
     )}
-  {!isBooting&&screen==="home"&&<HomeScreen proPrice={rcPrice} onStart={startQuiz} isPro={isProOrTrial} isTrialActive={isTrialActive} trialUntil={trialUntil} trialEnded={trialUsed&&!isTrialActive&&!isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} streak={streak} longest={longest} streakLoaded={streakLoaded} dailyGoal={dailyGoal} todayCount={todayCount} streakToday={streakToday} streakFrozen={streakFrozen} lastOpened={lastOpened} trip={trip} txikiHello={txikiHello} onTrip={function(){_TRIP_OPEN=null;setScreen("trip");}} onSetDailyGoal={function(g){setDailyGoal(g);if(countDay.current===localDay())tripCheck(todayCount,g);STORE.set("daily_goal",String(g)).catch(function(){});STORE.set("today_goal_"+localDay(),String(g)).catch(function(){});}} onUseStreakFreeze={armStreakFreeze} srsStats={srsStats} srsLoaded={srsLoaded} dueWords={dueWords} onReview={function(){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");}} onBrowse={function(wordId){_BROWSE_KEEP=null;browseBack.current="home";setBrowseWord(typeof wordId==="string"?wordId:null);setScreen("browse");}} onGames={function(){setScreen("games");}} onStories={function(){setScreen("story");}} onProgress={function(){setScreen("progress");}} onLearn={function(){setScreen("learn");}} onUpgrade={openPro} onReplayIntro={function(){setShowOnb(true);}} onFeedback={function(){setScreen("feedback");}} onMenu={function(){setScreen("menu");}} totalSessions={totalSess} srsData={srsData} vocabVersion={vocabVersion} offline={vocabNet==="offline"}/>}
+  {!isBooting&&screen==="home"&&<HomeScreen proPrice={rcPrice} onStart={startQuiz} isPro={isProOrTrial} isTrialActive={isTrialActive} trialUntil={trialUntil} trialEnded={trialUsed&&!isTrialActive&&!isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} streak={streak} longest={longest} streakLoaded={streakLoaded} dailyGoal={dailyGoal} todayCount={todayCount} streakToday={streakToday} streakFrozen={streakFrozen} lastOpened={lastOpened} trip={trip} txikiHello={txikiHello} onTrip={function(){_TRIP_OPEN=null;setScreen("trip");}} onSetDailyGoal={function(g){setDailyGoal(g);if(countDay.current===localDay())tripCheck(todayCount,g);STORE.set("daily_goal",String(g)).catch(function(){});STORE.set("today_goal_"+localDay(),String(g)).catch(function(){});}} onUseStreakFreeze={armStreakFreeze} srsStats={srsStats} srsLoaded={srsLoaded} dueWords={dueWords} onReview={function(){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");}} onBrowse={function(wordId){_BROWSE_KEEP=null;browseBack.current="home";setBrowseWord(typeof wordId==="string"?wordId:null);setScreen("browse");}} onGames={function(){setScreen("games");}} onStories={function(){setScreen("story");}} onProgress={function(){setScreen("progress");}} onLearn={function(){_LEARN_KEEP=null;setScreen("learn");}} onUpgrade={openPro} onReplayIntro={function(){setShowOnb(true);}} onFeedback={function(){setScreen("feedback");}} onMenu={function(){setScreen("menu");}} totalSessions={totalSess} srsData={srsData} vocabVersion={vocabVersion} offline={vocabNet==="offline"}/>}
     {screen==="quiz"&&<QuizScreen questions={questions} onFinish={finishQuiz} onExit={leaveQuiz} srsData={srsData} quizTopic={cfg?cfg.topic:"all"} quizLevel={cfg?cfg.cefr:null} quizLabel={mistakesRound?TX("Practice mistakes","Practicar errores"):quizOrigin==="skip"&&skipPending.current?TX("Skip to Chapter "+skipPending.current.chapter,"Saltar al capítulo "+skipPending.current.chapter):quizOrigin==="learn"?TX("Lesson practice","Práctica de la lección"):quizOrigin==="review"?TX("Review","Repaso"):cfg?null:TX("Practice","Práctica")} onAutoSave={function(res){updateSRS(res).catch(function(){});}}/>}
     {screen==="results"&&<ResultsScreen trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} results={results} streak={streak} longest={longest} totalSessions={totalSess} srsStats={srsStats} isPro={isProOrTrial} sessionHistory={sessionHistory} isLesson={quizOrigin==="learn"||quizOrigin==="skip"} lessonDone={lessonJustDone} skip={skipResult} masteredBefore={masteredBefore.current} milestoneSeen={milestoneSeen.current} onMilestone={function(m){milestoneSeen.current=m;STORE.set("milestone_seen",String(m)).catch(function(){});}} memoryChanged={srsChanges.current>0} planned={partialRun} nextLabel={quizOrigin==="browse"?TX("Practice again \u2192","Practicar otra vez \u2192"):quizOrigin==="review"?(dueWords.length?TX("Review "+Math.min(dueWords.length,20)+" more \u2192","Repasar "+Math.min(dueWords.length,20)+" más \u2192"):TX("Done \u2192","Listo \u2192")):null} onRetry={function(ids){if(ids&&ids.length){if(cfg){startQuiz(cfg,ids,true);}else if(customQuizWords&&customQuizWords.length){var filt=customQuizWords.filter(function(w){return ids.indexOf(w.id)!==-1;});if(filt.length)startCustomQuiz(filt,quizOrigin,true);else startCustomQuiz(customQuizWords,quizOrigin);}else if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}else{if(quizOrigin==="review"){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");else{setQuizOrigin(null);setScreen("home");}}else if(cfg)startQuiz(cfg,[]);else if(customBase.current&&customBase.current.length)startCustomQuiz(customBase.current,quizOrigin);else if(customQuizWords&&customQuizWords.length)startCustomQuiz(customQuizWords,quizOrigin);else if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}}} onHome={function(){var toBrowse=quizOrigin==="browse";setQuizOrigin(null);setScreen(toBrowse?"browse":"home");}} homeLabel={quizOrigin==="browse"?TX("Back to words","Volver a las palabras"):null} onBackToLessons={function(){setQuizOrigin(null);setScreen("learn");}} onUpgrade={openPro} streakFrozen={streakFrozen} onUseStreakFreeze={armStreakFreeze}/>}
     {screen==="paywall"&&<PaywallScreen
@@ -13146,19 +13147,27 @@ function TipParts(props){
 // The headers on the lesson path, a lesson, Progress, and a story used 44px
 // plus the safe area, which counted the status bar twice and left a tall empty
 // band above the back arrow. They now use 56, as every other screen does.
+//
+// Where the lesson list was when a lesson, a test, or the Pro page was opened
+// from it, so coming back does not start again at Lesson 1. The lists of
+// finished and kept lessons come along, so the page has its full length at once
+// and does not jump when they load. Opening the path from Home starts at the top.
+var _LEARN_KEEP=null;
 function LearnScreen(props){
   var isPro=props.isPro,onUpgrade=props.onUpgrade;
   var onBack=props.onBack,onPractice=props.onPractice,onSkipTest=props.onSkipTest;
   var _sel=useState(null);var selLesson=_sel[0];var setSelLesson=_sel[1];
-  var _done=useState([]);var doneLessons=_done[0];var setDoneLessons=_done[1];
+  var _done=useState(_LEARN_KEEP?_LEARN_KEEP.done:[]);var doneLessons=_done[0];var setDoneLessons=_done[1];
   // Lessons marked done by passing a test to skip ahead, not by practice.
-  var _skd=useState([]);var skippedLessons=_skd[0];var setSkippedLessons=_skd[1];
+  var _skd=useState(_LEARN_KEEP?_LEARN_KEEP.skipped:[]);var skippedLessons=_skd[0];var setSkippedLessons=_skd[1];
   // The test on offer: the chapter, the lessons it would mark done, its words.
   var _ska=useState(null);var skipAsk=_ska[0];var setSkipAsk=_ska[1];
 
   // Finished lessons that were free before 1.18, which stay open. See WAS_FREE.
-  var _kpl=useState([]);var keptLessons=_kpl[0];var setKeptLessons=_kpl[1];
+  var _kpl=useState(_LEARN_KEEP?_LEARN_KEEP.kept:[]);var keptLessons=_kpl[0];var setKeptLessons=_kpl[1];
   function needsProFor(l){return !!l.pro&&!isPro&&keptLessons.indexOf(l.id)===-1;}
+  function keepPlace(){_LEARN_KEEP={y:window.scrollY||0,done:doneLessons,skipped:skippedLessons,kept:keptLessons};}
+  React.useLayoutEffect(function(){if(!selLesson&&_LEARN_KEEP)try{window.scrollTo(0,_LEARN_KEEP.y);}catch(e){}},[selLesson]);
 
   useEffect(function(){
     try{Promise.all([STORE.get("lessons_done"),STORE.get("lessons_kept")]).then(function(rs){
@@ -13224,8 +13233,8 @@ function LearnScreen(props){
   // can never disagree: a Pro lesson opens the paywall, an unlocked one opens.
   function openLesson(lesson){
     if(!lesson)return;
-    if(needsProFor(lesson)){if(onUpgrade)onUpgrade(askLesson(lesson));return;}
-    if(isUnlocked(LESSONS.indexOf(lesson))){setSelLesson(lesson);window.scrollTo(0,0);}
+    if(needsProFor(lesson)){keepPlace();if(onUpgrade)onUpgrade(askLesson(lesson));return;}
+    if(isUnlocked(LESSONS.indexOf(lesson))){keepPlace();setSelLesson(lesson);window.scrollTo(0,0);}
   }
 
   function renderLesson(lesson){
@@ -13294,7 +13303,7 @@ function LearnScreen(props){
         React.createElement("p",{style:{margin:"0 0 20px",fontSize:14,color:"#6B6B70",lineHeight:1.55,fontWeight:500,textAlign:"center"}},TX(
           q+" questions on words from "+(k===1?"the lesson":"the "+k+" lessons")+" you have left before this chapter. Get "+need+" right and "+(k===1?"it counts":"they count")+" as done. If not, your path stays as it was.",
           q+" preguntas sobre palabras de "+(k===1?"la lección que te queda":"las "+k+" lecciones que te quedan")+" antes de este capítulo. Si aciertas "+need+", "+(k===1?"cuenta como hecha":"cuentan como hechas")+". Si no, tu camino sigue como estaba.")),
-        React.createElement("button",{onClick:function(){var a=skipAsk;setSkipAsk(null);sfx("start");haptic("medium");onSkipTest(a.words,a.lessons.map(function(l){return l.id;}),a.chapter.n);},style:{width:"100%",border:"none",borderRadius:18,padding:"16px",fontSize:16,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,#0E7A40,#19A85A)",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 #093D24"}},TX("Start the test \u2192","Empezar el test \u2192")),
+        React.createElement("button",{onClick:function(){var a=skipAsk;keepPlace();setSkipAsk(null);sfx("start");haptic("medium");onSkipTest(a.words,a.lessons.map(function(l){return l.id;}),a.chapter.n);},style:{width:"100%",border:"none",borderRadius:18,padding:"16px",fontSize:16,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,#0E7A40,#19A85A)",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 #093D24"}},TX("Start the test \u2192","Empezar el test \u2192")),
         React.createElement("button",{onClick:close,style:{display:"block",width:"100%",background:"none",border:"none",color:"#6B6B70",fontSize:14,fontWeight:600,cursor:"pointer",fontFamily:"inherit",padding:"12px",marginTop:6}},TX("Not now","Ahora no"))
       )
     );
@@ -13313,7 +13322,7 @@ function LearnScreen(props){
     return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}},
       // Header
       React.createElement("div",{"data-hdr":1,id:"lesson-hdr",style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(56px + var(--winc))",paddingBottom:22,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 18px)",paddingRight:"calc(var(--bleed-ofs) + 18px)"}},
-        React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:function(){setSelLesson(null);window.scrollTo(0,0);},style:{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:14}},"\u2190"),
+        React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:function(){setSelLesson(null);},style:{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:14}},"\u2190"),
         React.createElement("div",{style:{display:"flex",alignItems:"center",gap:8,marginBottom:4}},
           React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"3px 10px",borderRadius:12}},TX("Lesson ","Lección ")+lesson.num),
           isDone&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"3px 10px",borderRadius:12}},isSkipped?TX("\u2713 Skipped by test","\u2713 Saltada con un test"):TX("\u2713 Done","\u2713 Hecha"))
