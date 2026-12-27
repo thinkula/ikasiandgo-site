@@ -10283,43 +10283,43 @@ var CHAPTERS=[
   {n:1,name:"First steps",from:1,to:5},
   {n:2,name:"Saying more",from:6,to:7},
   {n:3,name:"Counting and kin",from:8,to:13},
-  {n:4,name:"Day to day",from:14,to:17},
-  {n:5,name:"Building a sentence",from:18,to:23},
-  {n:6,name:"Body, land, and feeling",from:24,to:26},
-  {n:7,name:"Your world",from:27,to:31},
-  {n:8,name:"Out in the world",from:32,to:36},
-  {n:9,name:"Close to home",from:37,to:38},
-  {n:10,name:"More of everything",from:39,to:41},
-  {n:11,name:"Land and feast",from:42,to:44},
-  {n:12,name:"Saying it yourself",from:45,to:47},
-  {n:13,name:"Going deeper",from:48,to:53},
-  {n:14,name:"At the table",from:54,to:56},
-  {n:15,name:"On the move",from:57,to:58},
-  {n:16,name:"Body and health",from:59,to:60},
-  {n:17,name:"The natural world",from:61,to:62},
-  {n:18,name:"Home and company",from:63,to:65},
-  {n:19,name:"Days and order",from:66,to:67},
-  {n:20,name:"Creatures",from:68,to:69},
-  {n:21,name:"How it feels",from:70,to:71},
-  {n:22,name:"Describing and working",from:72,to:73},
-  {n:23,name:"Music and festival",from:74,to:75},
-  {n:24,name:"Color and town",from:76,to:77},
-  {n:25,name:"Telling a story",from:78,to:79},
-  {n:26,name:"The world around you",from:80,to:83},
-  {n:27,name:"Getting your bearings",from:84,to:86},
-  {n:28,name:"Describing the world",from:87,to:89},
-  {n:29,name:"Work and the body",from:90,to:91},
-  {n:30,name:"People and traditions",from:92,to:94},
-  {n:31,name:"Rights and language",from:95,to:96},
-  {n:32,name:"The city around you",from:97,to:99},
-  {n:33,name:"Inside the house",from:100,to:101},
-  {n:34,name:"Animals and the land",from:102,to:103},
-  {n:35,name:"Where you come from",from:104,to:106},
-  {n:36,name:"Words that carry weight",from:107,to:109},
-  {n:37,name:"Business and figures",from:110,to:112},
-  {n:38,name:"Health and the table",from:113,to:114},
-  {n:39,name:"Time, color, and courtesy",from:115,to:117},
-  {n:40,name:"Argument and belonging",from:118,to:120}
+  {n:4,name:"Day to day",from:14,to:16},
+  {n:5,name:"Building a sentence",from:17,to:21},
+  {n:6,name:"Body, land, and feeling",from:22,to:24},
+  {n:7,name:"Your world",from:25,to:29},
+  {n:8,name:"Out in the world",from:30,to:34},
+  {n:9,name:"Close to home",from:35,to:36},
+  {n:10,name:"More of everything",from:37,to:39},
+  {n:11,name:"Land and feast",from:40,to:42},
+  {n:12,name:"Saying it yourself",from:43,to:45},
+  {n:13,name:"Going deeper",from:46,to:51},
+  {n:14,name:"At the table",from:52,to:54},
+  {n:15,name:"On the move",from:55,to:56},
+  {n:16,name:"Body and health",from:57,to:58},
+  {n:17,name:"The natural world",from:59,to:60},
+  {n:18,name:"Home and company",from:61,to:63},
+  {n:19,name:"Days and order",from:64,to:65},
+  {n:20,name:"Creatures",from:66,to:67},
+  {n:21,name:"How it feels",from:68,to:68},
+  {n:22,name:"Describing and working",from:69,to:70},
+  {n:23,name:"Music and festival",from:71,to:72},
+  {n:24,name:"Color and town",from:73,to:74},
+  {n:25,name:"Telling a story",from:75,to:76},
+  {n:26,name:"The world around you",from:77,to:80},
+  {n:27,name:"Getting your bearings",from:81,to:83},
+  {n:28,name:"Describing the world",from:84,to:86},
+  {n:29,name:"Work and the body",from:87,to:88},
+  {n:30,name:"People and traditions",from:89,to:90},
+  {n:31,name:"Rights and language",from:91,to:92},
+  {n:32,name:"The city around you",from:93,to:94},
+  {n:33,name:"Inside the house",from:95,to:96},
+  {n:34,name:"Animals and the land",from:97,to:98},
+  {n:35,name:"Where you come from",from:99,to:101},
+  {n:36,name:"Words that carry weight",from:102,to:104},
+  {n:37,name:"Business and figures",from:105,to:107},
+  {n:38,name:"Health and the table",from:108,to:109},
+  {n:39,name:"Time, color, and courtesy",from:110,to:112},
+  {n:40,name:"Argument and belonging",from:113,to:115}
 ];
 var LESSONS=[
   {
@@ -10503,32 +10503,20 @@ var LESSONS=[
     tip:[["pair",["ezkerra","left"],["eskuina","right"]],["pair",["ezkerrera","to the left"],["eskuinera","to the right"]],["build",[["jate","eating"],["etxe","house"]],"jatetxea","restaurant"],["note","Literally an eating house. Jate (eating) comes from jan (to eat)."],["say","Non dago trena?","Where is the train?","With non dago you can ask for any of them."]],
   },
   {
-    id:"l88_going",
+    id:"l80_cases",
     num:16,
     title:"Going Places",
-    titleEu:"Noa, zoaz, doa",
-    emoji:"🚶",
-    blurb:"I am going, you are going, and where to.",
-    intro:"Joan is to go. Its forms already say who is going, so noa on its own is I am going. They are for going now. For a habit, like I go every Sunday, Basque uses another form you will meet later.",
-    grammar:{title:"The person is inside the verb",body:"Joan is to go. It carries the person inside itself, the way naiz and nago do, in noa, zoaz, doa, and goaz. The place you are going to takes -ra on the end, so etxera noa is I am going home, and jatetxera goaz is we are going to the restaurant. Nora zoaz asks where are you going."},
-    wordIds:["noa","zoaz","doa","goaz"],
-    tip:[["note","Joan is to go. It carries the person inside itself, the way naiz and nago do."],["forms",[["ni","noa","I am going"],["zu","zoaz","you are going"],["hura","doa","he, she, or it is going"],["gu","goaz","we are going"]]],["say","Etxera noa.","I am going home.","The place you are going to takes -ra on the end."],["say","Jatetxera goaz.","We are going to the restaurant."],["say","Nora zoaz?","Where are you going?"]],
-  },
-  {
-    id:"l80_cases",
-    num:17,
-    title:"To, From, and In",
     titleEu:"Nora eta nondik",
-    emoji:"\uD83E\uDDED",
-    blurb:"Three endings for to, from, and in.",
-    intro:"You have been able to ask where something is since non dago. These are the other two, where it is going and where it came from. In Basque all three are endings rather than separate words.",
-    grammar:{title:"The direction goes on the end",body:"English puts the small word in front, as in to the house, from the house, and at the house. Basque puts it on the end. Etxe takes -ra for to, -tik for from, and -an for at, giving etxera, etxetik, and etxean. The question words take the same endings, so non is where, nora is where to, and nondik is where from. After n the -tik is written -dik, as in nondik and hemendik. Hemen bends once. From here is hemendik, but to here is hona, not hemenera. Place names take the endings directly, as in Bilbon, Bilbora, and Bilbotik. After a consonant, in is -en and to is usually -era, as in Gasteizen and Gasteizera. From stays -tik, as in Gasteiztik."},
-    wordIds:["nora","nondik","etxera","etxean","hemendik","hona"],
-    tip:[["note","English puts the small word in front, as in to the house, from the house, and at the house. Basque puts it on the end."],["forms",[["-ra","etxera","to the house"],["-tik","etxetik","from the house"],["-an","etxean","at the house"]]],["note","The question words take the same endings."],["forms",[["non","where"],["nora","where to"],["nondik","where from"]]],["note","After n the -tik is written -dik, as in nondik and hemendik."],["note","Hemen bends once. From here is hemendik, but to here is hona, not hemenera."],["note","Place names take the endings directly, as in Bilbon, Bilbora, and Bilbotik. After a consonant, in is -en and to is usually -era, as in Gasteizen and Gasteizera. From stays -tik, as in Gasteiztik."]],
+    emoji:"🚶",
+    blurb:"I am going, you are going, and the endings for to, from, and in.",
+    intro:"With these words you can ask people where they are going and say where you are going. You also learn the endings for to, from, and in.",
+    grammar:{title:"The person goes inside, the direction on the end",body:"Joan is to go. It carries the person inside itself, the way naiz and nago do, in noa, zoaz, doa, and goaz. These forms are for going now. A habit, like I go every Sunday, takes another form you will meet later. Nora zoaz asks where are you going. English puts the small word in front, as in to the house, from the house, and at the house. Basque puts it on the end. Etxe takes -ra for to, -tik for from, and -an for at, giving etxera, etxetik, and etxean. So etxera noa is I am going home, and jatetxera goaz is we are going to the restaurant. The question words take the same endings, so non is where, nora is where to, and nondik is where from. After n the -tik is written -dik, as in nondik and hemendik. Hemen bends once. From here is hemendik, but to here is hona, not hemenera. Place names take the endings directly, as in Bilbon, Bilbora, and Bilbotik. After a consonant, in is -en and to is usually -era, as in Gasteizen and Gasteizera. From stays -tik, as in Gasteiztik."},
+    wordIds:["noa","zoaz","doa","goaz","nora","nondik","etxera","etxean","hemendik","hona"],
+    tip:[["note","Joan is to go. It carries the person inside itself, the way naiz and nago do."],["forms",[["ni","noa","I am going"],["zu","zoaz","you are going"],["hura","doa","he, she, or it is going"],["gu","goaz","we are going"]]],["note","These forms are for going now. A habit, like I go every Sunday, takes another form you will meet later."],["say","Nora zoaz?","Where are you going?"],["note","English puts the small word in front, as in to the house, from the house, and at the house. Basque puts it on the end."],["forms",[["-ra","etxera","to the house"],["-tik","etxetik","from the house"],["-an","etxean","at the house"]]],["say","Etxera noa.","I am going home."],["say","Jatetxera goaz.","We are going to the restaurant."],["note","The question words take the same endings."],["forms",[["non","where"],["nora","where to"],["nondik","where from"]]],["note","After n the -tik is written -dik, as in nondik and hemendik."],["note","Hemen bends once. From here is hemendik, but to here is hona, not hemenera."],["note","Place names take the endings directly, as in Bilbon, Bilbora, and Bilbotik. After a consonant, in is -en and to is usually -era, as in Gasteizen and Gasteizera. From stays -tik, as in Gasteiztik."]],
   },
   {
     id:"l77_ergative",
-    num:18,
+    num:17,
     title:"Who Did It",
     titleEu:"Nork?",
     emoji:"\uD83D\uDE4B",
@@ -10539,32 +10527,20 @@ var LESSONS=[
     tip:[["note","When someone does something to something, the doer takes a -k."],["forms",[["ni","becomes nik"],["zu","becomes zuk"],["gu","becomes guk"],["hura","becomes hark"],["hi","becomes hik"]]],["note","Zuek and haiek stay as they are."],["note","Names take it too, as in Anek ogia jan du. After a consonant it is -ek, as in Mikelek."],["note","Izan and egon are the two to be verbs. With them nothing is on the receiving end, so the pronoun stays bare."],["pair",["ni naiz","I am"],["nik ogia jan dut","I have eaten the bread"]],["note","Ni etxera noa keeps the bare ni too, because going does nothing to anything."],["note","Dut is the verb that goes with nik."],["note","English marks the receiver, which is why I becomes me. Basque marks the doer and leaves the receiver alone, so ogia is the same ogia you learned with the food."]],
   },
   {
-    id:"l78_ukan",
-    num:19,
-    title:"I Have It",
-    titleEu:"Dut, duzu, du",
-    emoji:"\uD83E\uDD32",
-    blurb:"The other five forms of to have, and the endings that make them.",
-    intro:"You can already say what you did, with dut. Here are the forms for the other five persons. They are built the same way, du plus a small ending for who has it.",
-    grammar:{title:"One shape, five endings",body:"All six start with du. Dut, I have it, is du plus -t. Duzu, you have it, is du plus -zu. Du, he, she, or it has it, takes no ending. Dugu is we have it, duzue is you all have it, and dute is they have it. Set the endings beside the pronouns and they match. The -zu comes from zu, the -gu from gu, and the -zue from zuek. All six are for one thing. Several things take a different set, such as dituzu. Dituzu is you have them, and it comes with the question about your age."},
-    wordIds:["duzu","du","dugu","duzue","dute"],
-    tip:[["note","All six start with du."],["forms",[["nik","dut","I have it"],["zuk","duzu","you have it"],["hark","du","he, she, or it has it"],["guk","dugu","we have it"],["zuek","duzue","you all have it"],["haiek","dute","they have it"]]],["note","Dut is du plus -t. Duzu is du plus -zu. Du takes no ending."],["note","Set the endings beside the pronouns and they match. The -zu comes from zu, the -gu from gu, and the -zue from zuek."],["note","All six are for one thing. Several things take a different set, such as dituzu. Dituzu is you have them, and it comes with the question about your age."]],
-  },
-  {
     id:"l87_want",
-    num:20,
-    title:"I Want, I Like",
-    titleEu:"Nahi dut",
+    num:18,
+    title:"I Have, I Want, I Like",
+    titleEu:"Dut eta nahi dut",
     emoji:"👍",
-    blurb:"I want it, I like it, and how each is built.",
-    intro:"Here you learn to say what you want and what you like. Nahi dut (I want) is built with the dut you know. Gustatzen zait (I like it) works the other way round, with the thing you like as the subject.",
-    grammar:{title:"Want takes dut, like does not",body:"Nahi dut is nahi, want, plus the dut you know, so kafe bat nahi dut is I want a coffee. For you it is nahi duzu. Gustatzen zait works the other way round. It is literally it is pleasing to me, so the thing you like is the subject, and kafea gustatzen zait is I like coffee. So it is never nik. If you add a pronoun, it is niri, to me. An example is niri kafea gustatzen zait. For you it is gustatzen zaizu, and gustatzen zaizu? asks do you like it. For more than one thing the verb becomes zaizkit, so sagarrak gustatzen zaizkit is I like apples. Atsegin dut says the same with dut."},
-    wordIds:["nahi","gustatzen_zait","atsegin"],
-    tip:[["say","Kafe bat nahi dut.","I want a coffee.","Nahi dut is nahi, want, plus the dut you know. For you it is nahi duzu."],["say","Kafea gustatzen zait.","I like coffee.","Gustatzen zait works the other way round. It is literally it is pleasing to me, so the thing you like is the subject."],["note","So it is never nik. If you add a pronoun, it is niri, to me. An example is niri kafea gustatzen zait."],["note","For you it is gustatzen zaizu. Gustatzen zaizu? asks do you like it."],["say","Sagarrak gustatzen zaizkit.","I like apples.","For more than one thing the verb becomes zaizkit."],["note","Atsegin dut says the same with dut."]],
+    blurb:"I have it, I want it, I like it, and how each is built.",
+    intro:"You already know dut (I have it). Here you learn its other forms, so you can say what other people have. Then you use them to say what you want. You also learn to say what you like, with gustatzen zait (I like it).",
+    grammar:{title:"Want takes dut, like does not",body:"The six forms of to have all start with du. Dut, I have it, is du plus -t. Duzu, you have it, is du plus -zu. Du, he, she, or it has it, takes no ending. Dugu is we have it, duzue is you all have it, and dute is they have it. Set the endings beside the pronouns and they match. The -zu comes from zu, the -gu from gu, and the -zue from zuek. All six are for one thing. Several things take a different set, such as dituzu. Dituzu is you have them, and it comes with the question about your age. Nahi dut is nahi, want, plus the dut you know, so kafe bat nahi dut is I want a coffee. For you it is nahi duzu. Gustatzen zait works the other way round. It is literally it is pleasing to me, so the thing you like is the subject, and kafea gustatzen zait is I like coffee. So it is never nik. If you add a pronoun, it is niri, to me. An example is niri kafea gustatzen zait. For you it is gustatzen zaizu, and gustatzen zaizu? asks do you like it. For more than one thing the verb becomes zaizkit, so sagarrak gustatzen zaizkit is I like apples. Atsegin dut says the same with dut."},
+    wordIds:["duzu","du","dugu","duzue","dute","nahi","gustatzen_zait","atsegin"],
+    tip:[["note","The six forms of to have all start with du."],["forms",[["nik","dut","I have it"],["zuk","duzu","you have it"],["hark","du","he, she, or it has it"],["guk","dugu","we have it"],["zuek","duzue","you all have it"],["haiek","dute","they have it"]]],["note","Dut is du plus -t. Duzu is du plus -zu. Du takes no ending."],["note","Set the endings beside the pronouns and they match. The -zu comes from zu, the -gu from gu, and the -zue from zuek."],["note","All six are for one thing. Several things take a different set, such as dituzu. Dituzu is you have them, and it comes with the question about your age."],["say","Kafe bat nahi dut.","I want a coffee.","Nahi dut is nahi, want, plus the dut you know. For you it is nahi duzu."],["say","Kafea gustatzen zait.","I like coffee.","Gustatzen zait works the other way round. It is literally it is pleasing to me, so the thing you like is the subject."],["note","So it is never nik. If you add a pronoun, it is niri, to me. An example is niri kafea gustatzen zait."],["note","For you it is gustatzen zaizu. Gustatzen zaizu? asks do you like it."],["say","Sagarrak gustatzen zaizkit.","I like apples.","For more than one thing the verb becomes zaizkit."],["note","Atsegin dut says the same with dut."]],
   },
   {
     id:"l16_conversation",
-    num:21,
+    num:19,
     title:"Making Conversation",
     titleEu:"Solasean",
     emoji:"\uD83D\uDCAC",
@@ -10576,7 +10552,7 @@ var LESSONS=[
   },
   {
     id:"l04_meeting",
-    num:22,
+    num:20,
     title:"Meeting Someone",
     titleEu:"Norbait ezagutzen",
     emoji:"\uD83E\uDD17",
@@ -10588,7 +10564,7 @@ var LESSONS=[
   },
   {
     id:"l05_reading",
-    num:23,
+    num:21,
     title:"Reading, Writing, and Listening",
     titleEu:"Irakurri eta idatzi",
     emoji:"\uD83D\uDCDA",
@@ -10600,7 +10576,7 @@ var LESSONS=[
   },
   {
     id:"l8_body",
-    num:24,
+    num:22,
     title:"The Body",
     titleEu:"Gorputza",
     emoji:"💪",
@@ -10612,7 +10588,7 @@ var LESSONS=[
   },
   {
     id:"l9_nature",
-    num:25,
+    num:23,
     title:"The Natural World",
     titleEu:"Natura",
     emoji:"\uD83C\uDFD4\uFE0F",
@@ -10624,7 +10600,7 @@ var LESSONS=[
   },
   {
     id:"l10_emotions",
-    num:26,
+    num:24,
     title:"Feelings",
     titleEu:"Sentimenduak",
     emoji:"\u2764\uFE0F",
@@ -10636,7 +10612,7 @@ var LESSONS=[
   },
   {
     id:"l11_describing",
-    num:27,
+    num:25,
     title:"Describing Things",
     titleEu:"Nolakoa da?",
     emoji:"\uD83D\uDD0D",
@@ -10648,7 +10624,7 @@ var LESSONS=[
   },
   {
     id:"l12_months",
-    num:28,
+    num:26,
     title:"Months of the Year",
     titleEu:"Urteko hilabeteak",
     emoji:"\uD83D\uDCC5",
@@ -10660,7 +10636,7 @@ var LESSONS=[
   },
   {
     id:"l13_jobs",
-    num:29,
+    num:27,
     title:"Jobs and Work",
     titleEu:"Lanbideak",
     emoji:"\uD83D\uDCBC",
@@ -10672,7 +10648,7 @@ var LESSONS=[
   },
   {
     id:"l14_culture",
-    num:30,
+    num:28,
     title:"Language and Culture",
     titleEu:"Hizkuntza eta kultura",
     emoji:"\uD83D\uDCD6",
@@ -10684,7 +10660,7 @@ var LESSONS=[
   },
   {
     id:"l15_morefood",
-    num:31,
+    num:29,
     title:"More Food and Drink",
     titleEu:"Janari eta edari gehiago",
     emoji:"\uD83C\uDF77",
@@ -10697,7 +10673,7 @@ var LESSONS=[
   {
     id:"l79_negation",
     pro:true,
-    num:32,
+    num:30,
     title:"Saying No",
     titleEu:"Ez",
     emoji:"\uD83D\uDE45",
@@ -10709,7 +10685,7 @@ var LESSONS=[
   },
   {
     id:"l17_tellingtime",
-    num:33,
+    num:31,
     title:"Telling Time",
     titleEu:"Zer ordu da?",
     emoji:"\u23F0",
@@ -10721,7 +10697,7 @@ var LESSONS=[
   },
   {
     id:"l18_airport",
-    num:34,
+    num:32,
     title:"At the Airport",
     titleEu:"Aireportuan",
     emoji:"\u2708\uFE0F",
@@ -10733,7 +10709,7 @@ var LESSONS=[
   },
   {
     id:"l19_town",
-    num:35,
+    num:33,
     title:"Around Town",
     titleEu:"Herrian",
     emoji:"\uD83C\uDFD8\uFE0F",
@@ -10745,7 +10721,7 @@ var LESSONS=[
   },
   {
     id:"l75_errands",
-    num:36,
+    num:34,
     title:"Shops and Errands",
     titleEu:"Dendak eta tabernak",
     emoji:"🛒",
@@ -10757,7 +10733,7 @@ var LESSONS=[
   },
   {
     id:"l20_home",
-    num:37,
+    num:35,
     title:"At Home",
     titleEu:"Etxean",
     emoji:"\uD83C\uDFE0",
@@ -10769,7 +10745,7 @@ var LESSONS=[
   },
   {
     id:"l21_animals",
-    num:38,
+    num:36,
     title:"Animals",
     titleEu:"Animaliak",
     emoji:"\uD83D\uDC15",
@@ -10781,7 +10757,7 @@ var LESSONS=[
   },
   {
     id:"l26_market",
-    num:39,
+    num:37,
     title:"At the Market",
     titleEu:"Azokan",
     emoji:"\uD83E\uDD55",
@@ -10793,7 +10769,7 @@ var LESSONS=[
   },
   {
     id:"l27_table",
-    num:40,
+    num:38,
     title:"Salt, Oil, and the Table",
     titleEu:"Mahaia prestatzen",
     emoji:"\uD83C\uDF74",
@@ -10805,7 +10781,7 @@ var LESSONS=[
   },
   {
     id:"l28_family2",
-    num:41,
+    num:39,
     title:"More of the Family",
     titleEu:"Familia osoa",
     emoji:"\uD83D\uDC68\u200D\uD83D\uDC69\u200D\uD83D\uDC67",
@@ -10817,7 +10793,7 @@ var LESSONS=[
   },
   {
     id:"l29_body2",
-    num:42,
+    num:40,
     title:"More of the Body",
     titleEu:"Gorputza osorik",
     emoji:"\uD83E\uDDB6",
@@ -10829,7 +10805,7 @@ var LESSONS=[
   },
   {
     id:"l30_outdoors",
-    num:43,
+    num:41,
     title:"Woods, Fields, and Weather",
     titleEu:"Basoa eta zerua",
     emoji:"\uD83D\uDC11",
@@ -10841,7 +10817,7 @@ var LESSONS=[
   },
   {
     id:"l31_feast",
-    num:44,
+    num:42,
     title:"Feast and Feeling",
     titleEu:"Jaia eta sentimendua",
     emoji:"\uD83C\uDF84",
@@ -10854,7 +10830,7 @@ var LESSONS=[
   {
     id:"l28_verbs",
     pro:true,
-    num:45,
+    num:43,
     title:"Verbs You Will Use",
     titleEu:"Aditz nagusiak",
     emoji:"🗣️",
@@ -10867,7 +10843,7 @@ var LESSONS=[
   {
     id:"l62_smallwords",
     pro:true,
-    num:46,
+    num:44,
     title:"Small Words",
     titleEu:"Hitz txikiak",
     emoji:"\uD83D\uDCA1",
@@ -10880,7 +10856,7 @@ var LESSONS=[
   {
     id:"l90_future",
     pro:true,
-    num:47,
+    num:45,
     title:"It Will Happen",
     titleEu:"Geroaldia",
     emoji:"\uD83D\uDD2E",
@@ -10893,7 +10869,7 @@ var LESSONS=[
   {
     id:"l22_town",
     pro:true,
-    num:48,
+    num:46,
     title:"Places in Town",
     titleEu:"Herriko lekuak",
     emoji:"\u26EA",
@@ -10906,7 +10882,7 @@ var LESSONS=[
   {
     id:"l23_numbers2",
     pro:true,
-    num:49,
+    num:47,
     title:"Counting Past Twenty",
     titleEu:"Hogeitik gora",
     emoji:"\uD83D\uDD22",
@@ -10919,7 +10895,7 @@ var LESSONS=[
   {
     id:"l51_twenties2",
     pro:true,
-    num:50,
+    num:48,
     title:"Finishing the Twenties",
     titleEu:"Hogeiak osatzen",
     emoji:"\u2797",
@@ -10932,7 +10908,7 @@ var LESSONS=[
   {
     id:"l24_seasons",
     pro:true,
-    num:51,
+    num:49,
     title:"The Four Seasons",
     titleEu:"Urtaroak",
     emoji:"\uD83C\uDF42",
@@ -10945,7 +10921,7 @@ var LESSONS=[
   {
     id:"l25_society",
     pro:true,
-    num:52,
+    num:50,
     title:"People and Nation",
     titleEu:"Herria",
     emoji:"\uD83E\uDD1D",
@@ -10958,7 +10934,7 @@ var LESSONS=[
   {
     id:"l26_opposites",
     pro:true,
-    num:53,
+    num:51,
     title:"Opposites",
     titleEu:"Aurkakoak",
     emoji:"\u2696\uFE0F",
@@ -10971,7 +10947,7 @@ var LESSONS=[
   {
     id:"l39_menu",
     pro:true,
-    num:54,
+    num:52,
     title:"Reading a Menu",
     titleEu:"Menua",
     emoji:"🍽️",
@@ -10984,7 +10960,7 @@ var LESSONS=[
   {
     id:"l40_sweet",
     pro:true,
-    num:55,
+    num:53,
     title:"Sweet Things and Snacks",
     titleEu:"Gozoak",
     emoji:"🍰",
@@ -10997,7 +10973,7 @@ var LESSONS=[
   {
     id:"l41_pantry",
     pro:true,
-    num:56,
+    num:54,
     title:"Beans, Mushrooms, and Pork",
     titleEu:"Janari gehiago",
     emoji:"🫘",
@@ -11010,7 +10986,7 @@ var LESSONS=[
   {
     id:"l42_road",
     pro:true,
-    num:57,
+    num:55,
     title:"On the Road",
     titleEu:"Errepidean",
     emoji:"🚗",
@@ -11023,7 +10999,7 @@ var LESSONS=[
   {
     id:"l43_papers",
     pro:true,
-    num:58,
+    num:56,
     title:"Tickets and Papers",
     titleEu:"Bidaiatzea",
     emoji:"🎫",
@@ -11036,7 +11012,7 @@ var LESSONS=[
   {
     id:"l44_body",
     pro:true,
-    num:59,
+    num:57,
     title:"Shoulders, Knees, and Bones",
     titleEu:"Sorbaldak, belaunak eta hezurrak",
     emoji:"🦴",
@@ -11049,7 +11025,7 @@ var LESSONS=[
   {
     id:"l45_ill",
     pro:true,
-    num:60,
+    num:58,
     title:"When You Are Sick",
     titleEu:"Gaixorik",
     emoji:"🩺",
@@ -11062,7 +11038,7 @@ var LESSONS=[
   {
     id:"l46_trees",
     pro:true,
-    num:61,
+    num:59,
     title:"Trees, Land, and Shore",
     titleEu:"Zuhaitzak eta lurra",
     emoji:"🌳",
@@ -11075,7 +11051,7 @@ var LESSONS=[
   {
     id:"l47_weather",
     pro:true,
-    num:62,
+    num:60,
     title:"Weather and Wild Animals",
     titleEu:"Eguraldia eta animaliak",
     emoji:"⛈️",
@@ -11088,7 +11064,7 @@ var LESSONS=[
   {
     id:"l48_house",
     pro:true,
-    num:63,
+    num:61,
     title:"Around the House",
     titleEu:"Etxeko gauzak",
     emoji:"🛏️",
@@ -11101,7 +11077,7 @@ var LESSONS=[
   {
     id:"l49_family",
     pro:true,
-    num:64,
+    num:62,
     title:"Husbands, Cousins, and Neighbors",
     titleEu:"Senideak",
     emoji:"👪",
@@ -11114,7 +11090,7 @@ var LESSONS=[
   {
     id:"l50_talk",
     pro:true,
-    num:65,
+    num:63,
     title:"Keeping a Conversation Going",
     titleEu:"Elkarrizketan",
     emoji:"💬",
@@ -11126,7 +11102,7 @@ var LESSONS=[
   },
   {
     id:"l27_days",
-    num:66,
+    num:64,
     title:"The Days of the Week",
     titleEu:"Asteko egunak",
     emoji:"📅",
@@ -11139,7 +11115,7 @@ var LESSONS=[
   {
     id:"l50_ordinals",
     pro:true,
-    num:67,
+    num:65,
     title:"Putting Things in Order",
     titleEu:"Lehena eta bigarrena",
     emoji:"\uD83E\uDD47",
@@ -11152,7 +11128,7 @@ var LESSONS=[
   {
     id:"l52_farm",
     pro:true,
-    num:68,
+    num:66,
     title:"Farm and Forest Animals",
     titleEu:"Baserriko animaliak",
     emoji:"\uD83E\uDECF",
@@ -11165,7 +11141,7 @@ var LESSONS=[
   {
     id:"l53_sea",
     pro:true,
-    num:69,
+    num:67,
     title:"Creatures of the Sea and Sky",
     titleEu:"Itsasoa eta zerua",
     emoji:"\uD83D\uDC0B",
@@ -11176,35 +11152,22 @@ var LESSONS=[
     tip:[["build",[["giza-","human"],["urde","pig"]],"izurdea","dolphin"],["note","This is how the word is thought to be built, so a pig with a human look. Giza- loses its g, and the final a drops before urde. You met urde in basurdea, the wild boar."],["note","Basque sailors were among the first commercial whalers in Europe. In the Middle Ages lookouts spotted balea from coastal watchtowers. Basque whalers reached Newfoundland by the 1500s."],["note","King Sancho VII of Navarre used an eagle as his seal. It is still a Basque symbol, known as the arrano beltza."]],
   },
   {
-    id:"l54_feeling",
-    pro:true,
-    num:70,
-    title:"How You Are Feeling",
-    titleEu:"Nola zauden",
-    emoji:"\uD83D\uDE0C",
-    blurb:"Calm, angry, nervous, bored, and how to say it about yourself.",
-    intro:"With these words you can say more about how you feel. Most of them describe a state you are in, so they go with egon.",
-    grammar:{title:"Ta, the state a verb leaves behind",body:"Lasai nago is I am calm, haserre nago is I am angry, and urduri nago is I am nervous. Add -ta to a verb and you get the state it leaves you in, as in nekatuta. Aspertu, to get bored, gives aspertuta nago, I am bored. Lotsatu gives lotsatuta nago, I am embarrassed, and harritu gives harrituta nago, I am surprised. Poztu, to make happy or to be glad, is the verb in pozten nau zu ezagutzeak."},
-    wordIds:["lasaia","haserre","urduri","harritu","aspertuta","lotsatuta","poztu"],
-    tip:[["forms",[["lasai nago","I am calm"],["haserre nago","I am angry"],["urduri nago","I am nervous"]]],["note","Add -ta to a verb and you get the state it leaves you in, as in nekatuta."],["forms",[["aspertu","aspertuta nago","I am bored"],["lotsatu","lotsatuta nago","I am embarrassed"],["harritu","harrituta nago","I am surprised"]]],["note","Aspertu is to get bored. Poztu, to make happy or to be glad, is the verb in pozten nau zu ezagutzeak."]],
-  },
-  {
     id:"l55_feelingnouns",
     pro:true,
-    num:71,
-    title:"Feelings as Things",
-    titleEu:"Kezka, lotsa eta pena",
-    emoji:"\uD83D\uDCAD",
-    blurb:"Worry, shame, happiness, and naming a feeling rather than having it.",
-    intro:"Here feelings are things you have, not states you are in. Many go with the verb for have, just like beldurra (fear). So kezka handia dut is I have a big worry.",
-    grammar:{title:"From how you feel to what it is",body:"Kezka handia dut is I have a big worry. Kezka is the noun for kezkatu, to worry, and harridura, surprise, is the noun for harritu. Alaitasuna, cheerfulness, is alai, cheerful, plus -tasuna, the ending in askatasuna. Ilusioa usually means excitement or eager hope, not illusion, though it can mean that too. Ilusioa dut is I am excited. Zer pena! is what a shame, and ze pena is the everyday spoken form."},
-    wordIds:["ilusioa","lotsa","alaitasuna","kezka","harridura","pena"],
-    tip:[["say","Kezka handia dut.","I have a big worry."],["pair",["kezka","the noun for kezkatu, to worry"],["harridura","surprise, the noun for harritu"]],["build",[["alai","cheerful"],["-tasuna",""]],"alaitasuna","cheerfulness"],["note","-tasuna is the ending in askatasuna."],["warn","Ilusioa usually means excitement or eager hope, not illusion, though it can mean that too."],["say","Ilusioa dut.","I am excited."],["say","Zer pena!","What a shame!","Ze pena is the everyday spoken form."]],
+    num:68,
+    title:"How You Are Feeling",
+    titleEu:"Nola zauden",
+    emoji:"😌",
+    blurb:"Calm, anger, and worry, and when to say I am or I have.",
+    intro:"There are two ways to say how you feel. Some feelings are a state you are in, so they go with egon (to be). Others are something you have, and many of those go with dut (I have it).",
+    grammar:{title:"A state you are in, or something you have",body:"Lasai nago is I am calm, haserre nago is I am angry, and urduri nago is I am nervous. Add -ta to a verb and you get the state it leaves you in, as in nekatuta. Aspertu, to get bored, gives aspertuta nago, I am bored. Lotsatu gives lotsatuta nago, I am embarrassed, and harritu gives harrituta nago, I am surprised. Poztu, to make happy or to be glad, is the verb in pozten nau zu ezagutzeak. Kezka handia dut is I have a big worry. Kezka is the noun for kezkatu, to worry, and harridura, surprise, is the noun for harritu. Alaitasuna, cheerfulness, is alai, cheerful, plus -tasuna, the ending in askatasuna. Ilusioa usually means excitement or eager hope, not illusion, though it can mean that too. Ilusioa dut is I am excited. Zer pena! is what a shame, and ze pena is the everyday spoken form."},
+    wordIds:["lasaia","haserre","urduri","harritu","aspertuta","lotsatuta","poztu","ilusioa","lotsa","alaitasuna","kezka","harridura","pena"],
+    tip:[["forms",[["lasai nago","I am calm"],["haserre nago","I am angry"],["urduri nago","I am nervous"]]],["note","Add -ta to a verb and you get the state it leaves you in, as in nekatuta."],["forms",[["aspertu","aspertuta nago","I am bored"],["lotsatu","lotsatuta nago","I am embarrassed"],["harritu","harrituta nago","I am surprised"]]],["note","Aspertu is to get bored. Poztu, to make happy or to be glad, is the verb in pozten nau zu ezagutzeak."],["say","Kezka handia dut.","I have a big worry."],["pair",["kezka","the noun for kezkatu, to worry"],["harridura","surprise, the noun for harritu"]],["build",[["alai","cheerful"],["-tasuna",""]],"alaitasuna","cheerfulness"],["note","-tasuna is the ending in askatasuna."],["warn","Ilusioa usually means excitement or eager hope, not illusion, though it can mean that too."],["say","Ilusioa dut.","I am excited."],["say","Zer pena!","What a shame!","Ze pena is the everyday spoken form."]],
   },
   {
     id:"l56_qualities",
     pro:true,
-    num:72,
+    num:69,
     title:"Clean, Mild, and Wide",
     titleEu:"Nolakoa den",
     emoji:"\uD83E\uDDFC",
@@ -11217,7 +11180,7 @@ var LESSONS=[
   {
     id:"l57_school",
     pro:true,
-    num:73,
+    num:70,
     title:"School and Office",
     titleEu:"Eskola eta bulegoa",
     emoji:"\uD83C\uDFEB",
@@ -11230,7 +11193,7 @@ var LESSONS=[
   {
     id:"l58_music",
     pro:true,
-    num:74,
+    num:71,
     title:"Music, Dance, and Pelota",
     titleEu:"Musika eta dantza",
     emoji:"\uD83C\uDFB5",
@@ -11243,7 +11206,7 @@ var LESSONS=[
   {
     id:"l59_festival",
     pro:true,
-    num:75,
+    num:72,
     title:"Festivals and the Cider House",
     titleEu:"Festak eta sagardotegia",
     emoji:"\uD83E\uDD73",
@@ -11256,7 +11219,7 @@ var LESSONS=[
   {
     id:"l60_colors3",
     pro:true,
-    num:76,
+    num:73,
     title:"More Colors",
     titleEu:"Kolore gehiago",
     emoji:"\uD83C\uDF08",
@@ -11269,7 +11232,7 @@ var LESSONS=[
   {
     id:"l61_town",
     pro:true,
-    num:77,
+    num:74,
     title:"Town and Government",
     titleEu:"Udala eta herria",
     emoji:"\uD83C\uDFDB\uFE0F",
@@ -11282,7 +11245,7 @@ var LESSONS=[
   {
     id:"l81_past",
     pro:true,
-    num:78,
+    num:75,
     title:"It Happened",
     titleEu:"Nintzen eta nuen",
     emoji:"\uD83D\uDCDC",
@@ -11295,7 +11258,7 @@ var LESSONS=[
   {
     id:"l29_linking",
     pro:true,
-    num:79,
+    num:76,
     title:"Joining Your Thoughts",
     titleEu:"Lokailuak",
     emoji:"🔗",
@@ -11308,7 +11271,7 @@ var LESSONS=[
   {
     id:"l33_kitchen",
     pro:true,
-    num:80,
+    num:77,
     title:"In the Basque Kitchen",
     titleEu:"Sukaldean",
     emoji:"🍲",
@@ -11321,7 +11284,7 @@ var LESSONS=[
   {
     id:"l83_pot",
     pro:true,
-    num:81,
+    num:78,
     title:"What Goes in the Pot",
     titleEu:"Lapikoan",
     emoji:"🥘",
@@ -11334,7 +11297,7 @@ var LESSONS=[
   {
     id:"l34_land",
     pro:true,
-    num:82,
+    num:79,
     title:"The Land and the Coast",
     titleEu:"Lurra eta itsasoa",
     emoji:"🌊",
@@ -11347,20 +11310,20 @@ var LESSONS=[
   {
     id:"l35_feelings",
     pro:true,
-    num:83,
+    num:80,
     title:"More Feelings",
     titleEu:"Sentimendu gehiago",
     emoji:"💚",
     blurb:"Worried, proud, hopeful, and more feelings.",
     intro:"With these words you can say that you are proud or worried, or that something has moved you. You also learn to say sentitzen dut (I am sorry).",
-    grammar:{title:"States, things, and one verb with two meanings",body:"The states take egon, as before, so harro nago is I am proud, and kezkatuta nago is I am worried. The things take have, so esperantza dut is I have hope. Itxaropena means the same. It comes from itxaron, to wait. Harrotasuna (pride) and maitasuna (love) use the -tasuna of askatasuna. Keep harrotasuna apart from harrokeria, which is arrogance. Sentitzen dut is I am sorry. It also means I feel when you name the feeling, as in bakardadea sentitzen dut. With a describing word it takes naiz, as in pozik sentitzen naiz."},
-    wordIds:["kezkatu","harro","esperantza","adorea","larrituta","hunkituta","saiatu","sentitu","harrotasuna","bakardadea","maitasuna"],
-    tip:[["note","The states take egon, as before."],["pair",["harro nago","I am proud"],["kezkatuta nago","I am worried"]],["say","Esperantza dut.","I have hope.","The things take have."],["note","Itxaropena means the same. It comes from itxaron, to wait."],["note","Harrotasuna (pride) and maitasuna (love) use the -tasuna of askatasuna."],["warn","Keep harrotasuna apart from harrokeria, which is arrogance."],["say","Sentitzen dut.","I am sorry.","It also means I feel when you name the feeling, as in bakardadea sentitzen dut. With a describing word it takes naiz, as in pozik sentitzen naiz."]],
+    grammar:{title:"States, things, and one verb with two meanings",body:"The states take egon, as before, so harro nago is I am proud, and kezkatuta nago is I am worried. The things take have, so esperantza dut is I have hope. Itxaropena means the same. It comes from itxaron, to wait. Harrotasuna (pride) and maitasuna (love) use the -tasuna of askatasuna. Keep harrotasuna apart from harrokeria, which is arrogance. Sentitzen dut is I am sorry. It also means I feel when you name the feeling, as in bakardadea sentitzen dut. With a describing word it takes naiz, as in pozik sentitzen naiz. Poz is joy, so pozez betea, overjoyed, is literally filled with joy. Nahigabea, sorrow, is nahi plus gabe, without. Atsekabea is a near-synonym."},
+    wordIds:["kezkatu","harro","esperantza","adorea","larrituta","hunkituta","sentitu","harrotasuna","bakardadea","maitasuna","poza_betea","malkoak","nahigabea","atsekabea"],
+    tip:[["note","The states take egon, as before."],["pair",["harro nago","I am proud"],["kezkatuta nago","I am worried"]],["say","Esperantza dut.","I have hope.","The things take have."],["note","Itxaropena means the same. It comes from itxaron, to wait."],["note","Harrotasuna (pride) and maitasuna (love) use the -tasuna of askatasuna."],["warn","Keep harrotasuna apart from harrokeria, which is arrogance."],["say","Sentitzen dut.","I am sorry.","It also means I feel when you name the feeling, as in bakardadea sentitzen dut. With a describing word it takes naiz, as in pozik sentitzen naiz."],["note","Poz is joy."],["say","pozez betea","overjoyed","Literally filled with joy."],["build",[["nahi","to want"],["gabe","without"]],"nahigabea","sorrow"],["note","Atsekabea is a near-synonym."]],
   },
   {
     id:"l45_motion",
     pro:true,
-    num:84,
+    num:81,
     title:"Coming and Going",
     titleEu:"Joan eta etorri",
     emoji:"\uD83D\uDEB6",
@@ -11373,7 +11336,7 @@ var LESSONS=[
   {
     id:"l46_pastfuture",
     pro:true,
-    num:85,
+    num:82,
     title:"The Past and the Future",
     titleEu:"Iragana eta etorkizuna",
     emoji:"\uD83D\uDD70\uFE0F",
@@ -11386,7 +11349,7 @@ var LESSONS=[
   {
     id:"l47_measuring",
     pro:true,
-    num:86,
+    num:83,
     title:"Measuring and Percentages",
     titleEu:"Neurriak eta ehunekoak",
     emoji:"\uD83D\uDCCA",
@@ -11399,7 +11362,7 @@ var LESSONS=[
   {
     id:"l48_taste",
     pro:true,
-    num:87,
+    num:84,
     title:"Taste and Texture",
     titleEu:"Gazia eta gogorra",
     emoji:"\uD83E\uDDC2",
@@ -11412,20 +11375,20 @@ var LESSONS=[
   {
     id:"l49_character",
     pro:true,
-    num:88,
+    num:85,
     title:"What People Are Like",
     titleEu:"Nolakoa den jendea",
     emoji:"\uD83D\uDE42",
     blurb:"Curious, lazy, tiring, kind-hearted, and the ending behind them.",
     intro:"These words say what people and things are like. Some describe the effect a thing has on you, such as harrigarria (amazing).",
-    grammar:{title:"Garri, the ending that causes",body:"The -garri of interesgarria means causing. Nekagarria, tiring, is what causes tiredness. Harrigarria (amazing) is built on harritu (to surprise). Harri is stone, and harritu can also mean to turn to stone. Bihozbera, kind-hearted, is bihotz, heart, plus bera, soft, and the tz of bihotz becomes z. Arraroa is strange or unusual. Bitxia is odd or curious, and bitxi is also a jewel. Nagia is lazy, and nagikeria is laziness, with the -keria of harrokeria."},
-    wordIds:["harrigarria","arraroa","bitxia","nekagarria","biluzia","bizia","nagi","bihotzbera"],
-    tip:[["note","The -garri of interesgarria means causing."],["note","Nekagarria, tiring, is what causes tiredness."],["build",[["harritu","to surprise"],["-garri",""]],"harrigarria","amazing"],["note","Harri is stone, and harritu can also mean to turn to stone."],["build",[["bihotz","heart"],["bera","soft"]],"bihozbera","kind-hearted"],["note","The tz of bihotz becomes z."],["pair",["arraroa","strange or unusual"],["bitxia","odd or curious"]],["note","Bitxi is also a jewel."],["note","Nagia is lazy, and nagikeria is laziness, with the -keria of harrokeria."]],
+    grammar:{title:"Garri, the ending that causes",body:"The -garri of interesgarria means causing. Nekagarria, tiring, is what causes tiredness. Pozgarria, pleasing, is poz, joy, plus -garri, so it is literally joy-causing. Harrigarria (amazing) is built on harritu (to surprise). Harri is stone, and harritu can also mean to turn to stone. Bihozbera, kind-hearted, is bihotz, heart, plus bera, soft, and the tz of bihotz becomes z. Arraroa is strange or unusual. Bitxia is odd or curious, and bitxi is also a jewel. Nagia is lazy, and nagikeria is laziness, with the -keria of harrokeria."},
+    wordIds:["harrigarria","arraroa","bitxia","nekagarria","biluzia","bizia","nagi","bihotzbera","pozgarria"],
+    tip:[["note","The -garri of interesgarria means causing."],["note","Nekagarria, tiring, is what causes tiredness."],["build",[["poz","joy"],["-garri",""]],"pozgarria","pleasing"],["note","Literally joy-causing."],["build",[["harritu","to surprise"],["-garri",""]],"harrigarria","amazing"],["note","Harri is stone, and harritu can also mean to turn to stone."],["build",[["bihotz","heart"],["bera","soft"]],"bihozbera","kind-hearted"],["note","The tz of bihotz becomes z."],["pair",["arraroa","strange or unusual"],["bitxia","odd or curious"]],["note","Bitxi is also a jewel."],["note","Nagia is lazy, and nagikeria is laziness, with the -keria of harrokeria."]],
   },
   {
     id:"l50_shades",
     pro:true,
-    num:89,
+    num:86,
     title:"Shades of Color",
     titleEu:"Koloreen tonuak",
     emoji:"\uD83C\uDFA8",
@@ -11438,7 +11401,7 @@ var LESSONS=[
   {
     id:"l51_working",
     pro:true,
-    num:90,
+    num:87,
     title:"Work and a Living",
     titleEu:"Lana eta bizibidea",
     emoji:"\uD83D\uDCBC",
@@ -11451,7 +11414,7 @@ var LESSONS=[
   {
     id:"l52_insidebody",
     pro:true,
-    num:91,
+    num:88,
     title:"Inside the Body",
     titleEu:"Barruko gorputza",
     emoji:"\uD83E\uDEC1",
@@ -11464,7 +11427,7 @@ var LESSONS=[
   {
     id:"l53_familychanges",
     pro:true,
-    num:92,
+    num:89,
     title:"How Families Change",
     titleEu:"Familia aldatzen denean",
     emoji:"\uD83D\uDC8D",
@@ -11477,7 +11440,7 @@ var LESSONS=[
   {
     id:"l54_tradition",
     pro:true,
-    num:93,
+    num:90,
     title:"Culture and Tradition",
     titleEu:"Kultura eta ohiturak",
     emoji:"\uD83C\uDFB6",
@@ -11488,35 +11451,22 @@ var LESSONS=[
     tip:[["build",[["txapel","the beret"],["-keta",""]],"txapelketa","championship"],["note","The winner receives a txapela."],["note","A bertsolaria improvises sung verse in strict meter and rhyme on a given theme, and the national championship is held every four years."],["note","Sukaldaritza (cuisine) is built on sukaldea (the kitchen)."],["build",[["aberri","homeland"],["eguna","day"]],"Aberri Eguna","Basque Homeland Day"],["note","Ikasi, to learn, is the word this app is named for."]],
   },
   {
-    id:"l55_joygrief",
-    pro:true,
-    num:94,
-    title:"Joy and Grief",
-    titleEu:"Poza eta nahigabea",
-    emoji:"\uD83D\uDCA7",
-    blurb:"The far ends of feeling, and how Basque builds them.",
-    intro:"This is a short lesson on strong feelings, both happy and sad.",
-    grammar:{title:"Poz, and the shapes it takes",body:"Poz is joy. Pozgarria, pleasing, is poz plus the -garri of nekagarria, literally joy-causing. Pozez betea, overjoyed, is literally filled with joy. Nahigabea, sorrow, is nahi plus gabe, without. Atsekabea is a near-synonym."},
-    wordIds:["pozgarria","malkoak","poza_betea","nahigabea","atsekabea"],
-    tip:[["note","Poz is joy."],["build",[["poz","joy"],["-garri",""]],"pozgarria","pleasing"],["note","Literally joy-causing, with the -garri of nekagarria."],["say","pozez betea","overjoyed","Literally filled with joy."],["build",[["nahi","to want"],["gabe","without"]],"nahigabea","sorrow"],["note","Atsekabea is a near-synonym."]],
-  },
-  {
     id:"l56_democracy",
     pro:true,
-    num:95,
+    num:91,
     title:"Democracy and Rights",
     titleEu:"Demokrazia eta eskubideak",
     emoji:"\uD83D\uDDF3\uFE0F",
     blurb:"Elections, law, parties, and the words a ballot needs.",
     intro:"With these words you can talk about politics and rights. You also learn to say lortu dut (I did it).",
-    grammar:{title:"Eskubideak, built on esku and bide",body:"Eskubideak, rights, is esku plus bide, path, the bide of ibilbidea and lanbidea. Hauteskundeak (elections) is built on hautetsi (to choose). Eskubideak and hauteskundeak are both said in the plural. Berdintasuna, equality, is berdin, equal, plus the -tasuna of askatasuna. Lortu dut! is I did it."},
-    wordIds:["demokrazia","hauteskundeak","berdintasuna","eskubideak","legea","alderdia","aukeratu","aldatu","lortu"],
-    tip:[["build",[["esku",""],["bide","path"]],"eskubideak","rights"],["note","It is the bide of ibilbidea and lanbidea."],["note","Hauteskundeak (elections) is built on hautetsi (to choose). Eskubideak and hauteskundeak are both said in the plural."],["build",[["berdin","equal"],["-tasuna",""]],"berdintasuna","equality"],["note","The same -tasuna as in askatasuna."],["say","Lortu dut!","I did it!"]],
+    grammar:{title:"Eskubideak, built on esku and bide",body:"Eskubideak, rights, is esku plus bide, path, the bide of ibilbidea and lanbidea. Hauteskundeak (elections) is built on hautetsi (to choose). Eskubideak and hauteskundeak are both said in the plural. Berdintasuna, equality, is berdin, equal, plus the -tasuna of askatasuna. Saiatu is to try, and lortu is to achieve. Lortu dut! is I did it."},
+    wordIds:["demokrazia","hauteskundeak","berdintasuna","eskubideak","legea","alderdia","aukeratu","aldatu","saiatu","lortu"],
+    tip:[["build",[["esku",""],["bide","path"]],"eskubideak","rights"],["note","It is the bide of ibilbidea and lanbidea."],["note","Hauteskundeak (elections) is built on hautetsi (to choose). Eskubideak and hauteskundeak are both said in the plural."],["build",[["berdin","equal"],["-tasuna",""]],"berdintasuna","equality"],["note","The same -tasuna as in askatasuna."],["pair",["saiatu","to try"],["lortu","to achieve"]],["say","Lortu dut!","I did it!"]],
   },
   {
     id:"l57_peoples",
     pro:true,
-    num:96,
+    num:92,
     title:"A Language and Its People",
     titleEu:"Hizkuntza eta herria",
     emoji:"\uD83D\uDDE3\uFE0F",
@@ -11527,35 +11477,22 @@ var LESSONS=[
     tip:[["note","Giza is the joining form of gizon and means human."],["pair",["gizakia","a human being"],["gizadia","humanity"]],["build",[["giza","human"],["arte","the space between"]],"gizarte","society"],["note","The same arte as in lagunartea."],["note","Normalizazioa is the process of making Basque normal in daily life."],["note","Hizkuntza politika is language policy. It covers official status, the language of schooling, and public signs."]],
   },
   {
-    id:"l76_streets",
-    pro:true,
-    num:97,
-    title:"Streets and Traffic",
-    titleEu:"Kaleak eta trafikoa",
-    emoji:"🚦",
-    blurb:"Crossing town on foot, by bike, or by car.",
-    intro:"You know kalea (street). These words help you get around a town on foot, by bike, or by car.",
-    grammar:{title:"Bide, the way inside three of these",body:"Bidea is a way or a path. Errepidea is a built road for vehicles. Etorbidea, avenue, is etorri, to come, plus bide, and etorri keeps only etor-, as in etorkizuna. Bidegorria (bike path) is bide plus gorri (red), for the red surface many of them have. Oinezkoa (pedestrian) is from oin (foot). Trafikoa also means trade, and illegal trafficking, as in jendeen trafikoa."},
-    wordIds:["espaloia","errepidea","etorbidea","bidegorria","oinezkoa","trafikoa","zaborra"],
-    tip:[["pair",["bidea","a way or a path"],["errepidea","a built road for vehicles"]],["build",[["etorri","to come"],["bide","way"]],"etorbidea","avenue"],["note","Etorri keeps only etor-, as in etorkizuna."],["build",[["bide","way"],["gorri","red"]],"bidegorria","bike path"],["note","It is named for the red surface many of them have."],["note","Oinezkoa (pedestrian) is from oin (foot)."],["note","Trafikoa also means trade, and illegal trafficking, as in jendeen trafikoa."]],
-  },
-  {
     id:"l77_oldtown",
     pro:true,
-    num:98,
-    title:"The Old Town",
-    titleEu:"Alde zaharra",
+    num:93,
+    title:"Streets and the Old Town",
+    titleEu:"Kaleak eta alde zaharra",
     emoji:"🏰",
-    blurb:"The castle, the tower, the market, and the buildings a town is run from.",
-    intro:"These words name places you can visit in an old town, such as the castle and the market.",
-    grammar:{title:"Etxea hides inside the names of buildings",body:"Udaletxea, town hall, is udal, town council, plus etxe, house. Ikastetxea, a school as a building or institution, is ikasi, to learn, plus etxe. Jatetxea, the eating house, is built the same way. Ikasi becomes ikast-, and jan becomes jat-, before etxe. Hilerria is hil, dead, plus herri, town, and the h of herri drops. This is not the hil of hilabetea, which means month. An azoka is a market, and also a fair for particular goods. Noble families built dorretxeak, fortified tower houses, during the clan wars."},
-    wordIds:["hilerria","gaztelua","dorrea","azoka","udaletxea","ikastetxea"],
-    tip:[["build",[["udal","town council"],["etxe","house"]],"udaletxea","town hall"],["build",[["ikasi","to learn"],["etxe","house"]],"ikastetxea","a school as a building or institution"],["note","Jatetxea, the eating house, is built the same way. Ikasi becomes ikast-, and jan becomes jat-, before etxe."],["build",[["hil","dead"],["herri","town"]],"hilerria","cemetery"],["note","The h of herri drops."],["warn","This is not the hil of hilabetea, which means month."],["note","An azoka is a market, and also a fair for particular goods."],["note","Noble families built dorretxeak, fortified tower houses, during the clan wars."]],
+    blurb:"Roads, bike paths, a castle, and a town hall.",
+    intro:"With these words you can talk about crossing a town on foot, by bike, or by car, and name the buildings you see. Many of the long words are built from short ones you know, such as bide (path) and etxe (house).",
+    grammar:{title:"Bide and etxe inside longer words",body:"Bidea is a way or a path. Errepidea is a built road for vehicles. Etorbidea, avenue, is etorri, to come, plus bide, and etorri keeps only etor-, as in etorkizuna. Bidegorria (bike path) is bide plus gorri (red), for the red surface many of them have. Oinezkoa (pedestrian) is from oin (foot). Trafikoa also means trade, and illegal trafficking, as in jendeen trafikoa. Udaletxea, town hall, is udal, town council, plus etxe, house. Ikastetxea, a school as a building or institution, is ikasi, to learn, plus etxe. Jatetxea, the eating house, is built the same way. Ikasi becomes ikast-, and jan becomes jat-, before etxe. Hilerria is hil, dead, plus herri, town, and the h of herri drops. This is not the hil of hilabetea, which means month. An azoka is a market, and also a fair for particular goods. Noble families built dorretxeak, fortified tower houses, during the clan wars."},
+    wordIds:["espaloia","errepidea","etorbidea","bidegorria","oinezkoa","trafikoa","zaborra","hilerria","gaztelua","dorrea","azoka","udaletxea","ikastetxea"],
+    tip:[["pair",["bidea","a way or a path"],["errepidea","a built road for vehicles"]],["build",[["etorri","to come"],["bide","way"]],"etorbidea","avenue"],["note","Etorri keeps only etor-, as in etorkizuna."],["build",[["bide","way"],["gorri","red"]],"bidegorria","bike path"],["note","It is named for the red surface many of them have."],["note","Oinezkoa (pedestrian) is from oin (foot)."],["note","Trafikoa also means trade, and illegal trafficking, as in jendeen trafikoa."],["build",[["udal","town council"],["etxe","house"]],"udaletxea","town hall"],["build",[["ikasi","to learn"],["etxe","house"]],"ikastetxea","a school as a building or institution"],["note","Jatetxea, the eating house, is built the same way. Ikasi becomes ikast-, and jan becomes jat-, before etxe."],["build",[["hil","dead"],["herri","town"]],"hilerria","cemetery"],["note","The h of herri drops."],["warn","This is not the hil of hilabetea, which means month."],["note","An azoka is a market, and also a fair for particular goods."],["note","Noble families built dorretxeak, fortified tower houses, during the clan wars."]],
   },
   {
     id:"l78_cityrun",
     pro:true,
-    num:99,
+    num:94,
     title:"How a Town Is Run",
     titleEu:"Hiriko zerbitzuak",
     emoji:"🏗️",
@@ -11568,7 +11505,7 @@ var LESSONS=[
   {
     id:"l79_house",
     pro:true,
-    num:100,
+    num:95,
     title:"The Shape of a House",
     titleEu:"Baserria eta etxea",
     emoji:"🏡",
@@ -11581,7 +11518,7 @@ var LESSONS=[
   {
     id:"l80_fittings",
     pro:true,
-    num:101,
+    num:96,
     title:"Machines and Fittings",
     titleEu:"Etxeko gailuak",
     emoji:"🔌",
@@ -11594,7 +11531,7 @@ var LESSONS=[
   {
     id:"l81_wild",
     pro:true,
-    num:102,
+    num:97,
     title:"Wild Neighbors",
     titleEu:"Animalia basatiak",
     emoji:"🦊",
@@ -11607,7 +11544,7 @@ var LESSONS=[
   {
     id:"l82_classes",
     pro:true,
-    num:103,
+    num:98,
     title:"Classes of Animal",
     titleEu:"Ugaztunak eta narrastiak",
     emoji:"🐾",
@@ -11620,7 +11557,7 @@ var LESSONS=[
   {
     id:"l30_lineage",
     pro:true,
-    num:104,
+    num:99,
     title:"The Family Line",
     titleEu:"Gure arbasoak",
     emoji:"🧬",
@@ -11633,7 +11570,7 @@ var LESSONS=[
   {
     id:"l31_leaving",
     pro:true,
-    num:105,
+    num:100,
     title:"Leaving and Returning",
     titleEu:"Joatea eta itzultzea",
     emoji:"✈️",
@@ -11646,7 +11583,7 @@ var LESSONS=[
   {
     id:"l32_language",
     pro:true,
-    num:106,
+    num:101,
     title:"The Language Itself",
     titleEu:"Gure hizkuntza",
     emoji:"📖",
@@ -11659,7 +11596,7 @@ var LESSONS=[
   {
     id:"l36_society",
     pro:true,
-    num:107,
+    num:102,
     title:"Society and the Common Good",
     titleEu:"Gizartea",
     emoji:"⚖️",
@@ -11672,7 +11609,7 @@ var LESSONS=[
   {
     id:"l37_feelings2",
     pro:true,
-    num:108,
+    num:103,
     title:"The Harder Feelings",
     titleEu:"Sentimendu gogorrak",
     emoji:"🕊️",
@@ -11685,7 +11622,7 @@ var LESSONS=[
   {
     id:"l38_world",
     pro:true,
-    num:109,
+    num:104,
     title:"The Living World",
     titleEu:"Mundu bizia",
     emoji:"🌍",
@@ -11698,7 +11635,7 @@ var LESSONS=[
   {
     id:"l64_enterprise",
     pro:true,
-    num:110,
+    num:105,
     title:"Enterprise and Strategy",
     titleEu:"Enpresa eta estrategia",
     emoji:"\uD83D\uDCC8",
@@ -11711,7 +11648,7 @@ var LESSONS=[
   {
     id:"l65_labor",
     pro:true,
-    num:111,
+    num:106,
     title:"Organized Labor",
     titleEu:"Sindikalismoa",
     emoji:"\uD83D\uDEE0\uFE0F",
@@ -11724,7 +11661,7 @@ var LESSONS=[
   {
     id:"l66_data",
     pro:true,
-    num:112,
+    num:107,
     title:"Numbers and Data",
     titleEu:"Zenbakiak eta datuak",
     emoji:"\uD83D\uDD22",
@@ -11737,7 +11674,7 @@ var LESSONS=[
   {
     id:"l67_systems",
     pro:true,
-    num:113,
+    num:108,
     title:"The Body's Systems",
     titleEu:"Gorputzaren sistemak",
     emoji:"\uD83E\uDE7B",
@@ -11750,7 +11687,7 @@ var LESSONS=[
   {
     id:"l68_gastronomy",
     pro:true,
-    num:114,
+    num:109,
     title:"Gastronomy",
     titleEu:"Gastronomia",
     emoji:"\uD83C\uDF73",
@@ -11763,7 +11700,7 @@ var LESSONS=[
   {
     id:"l69_eras",
     pro:true,
-    num:115,
+    num:110,
     title:"Eras and Deadlines",
     titleEu:"Garaiak eta epeak",
     emoji:"\u23F3",
@@ -11776,7 +11713,7 @@ var LESSONS=[
   {
     id:"l70_nuance",
     pro:true,
-    num:116,
+    num:111,
     title:"Nuance and Shade",
     titleEu:"Ñabardurak",
     emoji:"\uD83D\uDD8C\uFE0F",
@@ -11789,7 +11726,7 @@ var LESSONS=[
   {
     id:"l71_courtesy",
     pro:true,
-    num:117,
+    num:112,
     title:"Courtesy and Good Wishes",
     titleEu:"Adeitasuna",
     emoji:"\uD83E\uDD1D",
@@ -11802,7 +11739,7 @@ var LESSONS=[
   {
     id:"l72_pairs",
     pro:true,
-    num:118,
+    num:113,
     title:"Rich, Poor, and Precise",
     titleEu:"Aberatsa eta pobrea",
     emoji:"\u2696\uFE0F",
@@ -11815,7 +11752,7 @@ var LESSONS=[
   {
     id:"l73_cannot",
     pro:true,
-    num:119,
+    num:114,
     title:"What Cannot Be",
     titleEu:"Ezinezkoa",
     emoji:"\uD83E\uDDE9",
@@ -11828,7 +11765,7 @@ var LESSONS=[
   {
     id:"l74_nation",
     pro:true,
-    num:120,
+    num:115,
     title:"Nation and Sovereignty",
     titleEu:"Herria eta burujabetza",
     emoji:"\uD83D\uDD4A\uFE0F",
@@ -11972,21 +11909,13 @@ var LESSON_ES={
  "gtitle":"Izquierda, derecha y la casa de comer",
  "tip":[["pair",["ezkerra","izquierda"],["eskuina","derecha"]],["pair",["ezkerrera","a la izquierda"],["eskuinera","a la derecha"]],["build",[["jate","el comer"],["etxe","casa"]],"jatetxea","restaurante"],["note","Literalmente una casa de comer. Jate (la acción de comer) viene de jan (comer)."],["say","Non dago trena?","¿Dónde está el tren?","Con non dago puedes preguntar por cualquiera de ellos."]]
 },
-"l88_going":{
- "h":"3b061c00",
- "title":"Voy, vas, va",
- "blurb":"Voy, vas y adónde.",
- "intro":"Joan es ir. Sus formas ya dicen quién va, así que noa por sí sola es voy. Se usan para decir que vas ahora mismo. Para una costumbre, como voy todos los domingos, el euskera usa otra forma que verás más adelante.",
- "gtitle":"La persona va dentro del verbo",
- "tip":[["note","Joan es ir. Lleva la persona dentro, igual que naiz y nago."],["forms",[["ni","noa","voy"],["zu","zoaz","vas"],["hura","doa","va"],["gu","goaz","vamos"]]],["say","Etxera noa.","Voy a casa.","El lugar al que vas lleva -ra al final."],["say","Jatetxera goaz.","Vamos al restaurante."],["say","Nora zoaz?","¿Adónde vas?"]]
-},
 "l80_cases":{
- "h":"8cd2cbc2",
- "title":"A, de y en",
- "blurb":"Tres terminaciones para decir a, de y en.",
- "intro":"Desde non dago sabes preguntar dónde está algo. Estas son las otras dos preguntas, adónde va y de dónde viene. En euskera las tres son terminaciones y no palabras aparte.",
- "gtitle":"La dirección va al final",
- "tip":[["note","El español pone la palabra pequeña delante, como en a casa, de casa y en casa. El euskera la pone al final."],["forms",[["-ra","etxera","a casa"],["-tik","etxetik","de casa"],["-an","etxean","en casa"]]],["note","Las palabras para preguntar llevan las mismas terminaciones."],["forms",[["non","dónde"],["nora","adónde"],["nondik","de dónde"]]],["note","Detrás de n, -tik se escribe -dik, como en nondik y hemendik."],["note","Hemen tiene una irregularidad. De aquí es hemendik, pero a este lugar es hona, no hemenera."],["note","Los nombres de lugar llevan las terminaciones directamente, como en Bilbon, Bilbora y Bilbotik. Detrás de consonante, la terminación de lugar es -en y la de destino suele ser -era, como en Gasteizen y Gasteizera. La de procedencia sigue siendo -tik, como en Gasteiztik."]]
+ "h":"b60c6090",
+ "title":"Voy, vas, va",
+ "blurb":"Voy, vas y las terminaciones para decir a, de y en.",
+ "intro":"Con estas palabras puedes preguntar a alguien adónde va y decir adónde vas tú. También aprendes las terminaciones para decir a, de y en.",
+ "gtitle":"La persona va dentro y la dirección al final",
+ "tip":[["note","Joan es ir. Lleva la persona dentro, igual que naiz y nago."],["forms",[["ni","noa","voy"],["zu","zoaz","vas"],["hura","doa","va"],["gu","goaz","vamos"]]],["note","Estas formas son para decir que vas ahora. Una costumbre, como voy todos los domingos, lleva otra forma que verás más adelante."],["say","Nora zoaz?","¿Adónde vas?"],["note","El español pone la palabra pequeña delante, como en a casa, de casa y en casa. El euskera la pone al final."],["forms",[["-ra","etxera","a casa"],["-tik","etxetik","de casa"],["-an","etxean","en casa"]]],["say","Etxera noa.","Voy a casa."],["say","Jatetxera goaz.","Vamos al restaurante."],["note","Las palabras para preguntar llevan las mismas terminaciones."],["forms",[["non","dónde"],["nora","adónde"],["nondik","de dónde"]]],["note","Detrás de n, -tik se escribe -dik, como en nondik y hemendik."],["note","Hemen tiene una irregularidad. De aquí es hemendik, pero a este lugar es hona, no hemenera."],["note","Los nombres de lugar llevan las terminaciones directamente, como en Bilbon, Bilbora y Bilbotik. Detrás de consonante, la terminación de lugar es -en y la de destino suele ser -era, como en Gasteizen y Gasteizera. La de procedencia sigue siendo -tik, como en Gasteiztik."]]
 },
 "l77_ergative":{
  "h":"1624ff1d",
@@ -11996,21 +11925,13 @@ var LESSON_ES={
  "gtitle":"Quien lo hace lleva una -k",
  "tip":[["note","Cuando alguien le hace algo a algo, quien lo hace lleva una -k."],["forms",[["ni","pasa a ser nik"],["zu","pasa a ser zuk"],["gu","pasa a ser guk"],["hura","pasa a ser hark"],["hi","pasa a ser hik"]]],["note","Zuek y haiek se quedan como están."],["note","Los nombres también la llevan, como en Anek ogia jan du. Detrás de consonante es -ek, como en Mikelek."],["note","Izan y egon son los verbos ser y estar. Con ellos nada recibe la acción, así que el pronombre va sin -k."],["pair",["ni naiz","yo soy"],["nik ogia jan dut","yo he comido el pan"]],["note","Ni etxera noa también mantiene el pronombre sin -k, porque ir no le hace nada a nada."],["note","Dut es el verbo que acompaña a nik."],["note","El español marca a quien recibe la acción, y por eso yo pasa a ser me. El euskera marca a quien la hace y deja como está a quien la recibe, así que ogia es el mismo ogia que aprendiste con la comida."]]
 },
-"l78_ukan":{
- "h":"57b7f283",
- "title":"Lo tengo",
- "blurb":"Las otras cinco formas de tener y las terminaciones que las forman.",
- "intro":"Ya sabes decir lo que has hecho, con dut. Estas son las formas de las otras cinco personas. Se construyen igual, du más una pequeña terminación que dice quién lo tiene.",
- "gtitle":"Una forma, cinco terminaciones",
- "tip":[["note","Las seis empiezan por du."],["forms",[["nik","dut","lo tengo"],["zuk","duzu","lo tienes"],["hark","du","lo tiene"],["guk","dugu","lo tenemos"],["zuek","duzue","lo tenéis"],["haiek","dute","lo tienen"]]],["note","Dut es du más -t y duzu es du más -zu. Du no lleva terminación."],["note","Pon las terminaciones al lado de los pronombres y verás que coinciden. La -zu viene de zu, la -gu de gu y la -zue de zuek."],["note","Las seis son para una sola cosa. Varias cosas llevan otra serie, como dituzu. Dituzu es los tienes y llega con la pregunta sobre tu edad."]]
-},
 "l87_want":{
- "h":"fb96edb7",
- "title":"Quiero, me gusta",
- "blurb":"Lo quiero, me gusta y cómo se construye cada uno.",
- "intro":"Aquí aprendes a decir lo que quieres y lo que te gusta. Nahi dut (quiero) se construye con el dut que ya conoces. Gustatzen zait (me gusta) funciona al revés, igual que en español, con lo que te gusta como sujeto.",
+ "h":"27e2d421",
+ "title":"Tengo, quiero, me gusta",
+ "blurb":"Lo tengo, lo quiero, me gusta y cómo se construye cada uno.",
+ "intro":"Ya conoces dut (lo tengo). Aquí aprendes sus otras formas, para poder decir lo que tienen otras personas. Después las usas para decir lo que quieres. También aprendes a decir lo que te gusta, con gustatzen zait (me gusta).",
  "gtitle":"Querer lleva dut, gustar no",
- "tip":[["say","Kafe bat nahi dut.","Quiero un café.","Nahi dut es nahi, querer, más el dut que ya conoces. Para decir quieres se usa nahi duzu."],["say","Kafea gustatzen zait.","Me gusta el café.","Gustatzen zait funciona al revés, igual que el español me gusta. Lo que te gusta es el sujeto."],["note","Por eso nunca es nik. Si añades un pronombre, es niri, a mí. Un ejemplo es niri kafea gustatzen zait."],["note","Para decir te gusta se usa gustatzen zaizu. Gustatzen zaizu? pregunta \"¿Te gusta?\"."],["say","Sagarrak gustatzen zaizkit.","Me gustan las manzanas.","Para más de una cosa el verbo pasa a ser zaizkit."],["note","Atsegin dut dice lo mismo con dut."]]
+ "tip":[["note","Las seis formas de tener empiezan por du."],["forms",[["nik","dut","lo tengo"],["zuk","duzu","lo tienes"],["hark","du","lo tiene"],["guk","dugu","lo tenemos"],["zuek","duzue","lo tenéis"],["haiek","dute","lo tienen"]]],["note","Dut es du más -t y duzu es du más -zu. Du no lleva terminación."],["note","Pon las terminaciones al lado de los pronombres y verás que coinciden. La -zu viene de zu, la -gu de gu y la -zue de zuek."],["note","Las seis son para una sola cosa. Varias cosas llevan otra serie, como dituzu. Dituzu es los tienes y llega con la pregunta sobre tu edad."],["say","Kafe bat nahi dut.","Quiero un café.","Nahi dut es nahi, querer, más el dut que ya conoces. Para decir quieres se usa nahi duzu."],["say","Kafea gustatzen zait.","Me gusta el café.","Gustatzen zait funciona al revés, igual que el español me gusta. Lo que te gusta es el sujeto."],["note","Por eso nunca es nik. Si añades un pronombre, es niri, a mí. Un ejemplo es niri kafea gustatzen zait."],["note","Para decir te gusta se usa gustatzen zaizu. Gustatzen zaizu? pregunta \"¿Te gusta?\"."],["say","Sagarrak gustatzen zaizkit.","Me gustan las manzanas.","Para más de una cosa el verbo pasa a ser zaizkit."],["note","Atsegin dut dice lo mismo con dut."]]
 },
 "l16_conversation":{
  "h":"f41daca2",
@@ -12404,21 +12325,13 @@ var LESSON_ES={
  "gtitle":"Izurdea, el cerdo humano",
  "tip":[["build",[["giza-","humano"],["urde","cerdo"]],"izurdea","delfín"],["note","Se cree que la palabra se forma así, de modo que sería un cerdo con aspecto humano. Giza- pierde la g y la a final cae delante de urde. Ya viste urde en basurdea, el jabalí."],["note","Los marinos vascos estuvieron entre los primeros balleneros comerciales de Europa. En la Edad Media los vigías avistaban la balea desde atalayas costeras. Los balleneros vascos llegaron a Terranova en el siglo XVI."],["note","El rey Sancho VII de Navarra usó un águila como sello. Sigue siendo un símbolo vasco, conocido como el arrano beltza."]]
 },
-"l54_feeling":{
- "h":"eacad6a5",
- "title":"Cómo te sientes",
- "blurb":"Tranquilo, enfadado, nervioso, aburrido y cómo decirlo de ti mismo.",
- "intro":"Con estas palabras puedes decir más sobre cómo te sientes. Casi todas describen un estado en el que estás, así que van con egon.",
- "gtitle":"Ta, el estado que deja un verbo",
- "tip":[["forms",[["lasai nago","estoy tranquilo"],["haserre nago","estoy enfadado"],["urduri nago","estoy nervioso"]]],["note","Añade -ta a un verbo y obtienes el estado en que te deja, como en nekatuta."],["forms",[["aspertu","aspertuta nago","estoy aburrido"],["lotsatu","lotsatuta nago","estoy avergonzado"],["harritu","harrituta nago","estoy sorprendido"]]],["note","Aspertu es aburrirse. Poztu, alegrar o alegrarse, es el verbo de pozten nau zu ezagutzeak."]]
-},
 "l55_feelingnouns":{
- "h":"d40490fd",
- "title":"Los sentimientos como cosas",
- "blurb":"Preocupación, vergüenza, alegría, y nombrar un sentimiento en vez de sentirlo.",
- "intro":"Aquí los sentimientos son cosas que tienes, no estados en los que estás. Muchos van con el verbo tener, igual que beldurra (miedo). Así, kezka handia dut es \"Tengo una gran preocupación\".",
- "gtitle":"De cómo te sientes a lo que es",
- "tip":[["say","Kezka handia dut.","Tengo una gran preocupación."],["pair",["kezka","el sustantivo de kezkatu, preocuparse"],["harridura","sorpresa, el sustantivo de harritu"]],["build",[["alai","alegre"],["-tasuna",""]],"alaitasuna","alegría"],["note","-tasuna es la terminación de askatasuna."],["warn","Ilusioa es casi siempre ilusión en el sentido de entusiasmo o ganas, no un engaño de los sentidos, aunque también puede significar eso."],["say","Ilusioa dut.","Tengo ilusión."],["say","Zer pena!","¡Qué pena!","Ze pena es la forma hablada de todos los días."]]
+ "h":"7fd7589d",
+ "title":"Cómo te sientes",
+ "blurb":"Calma, enfado y preocupación, y cuándo decir estoy o tengo.",
+ "intro":"Hay dos maneras de decir cómo te sientes. Unos sentimientos son un estado en el que estás, así que van con egon (estar). Otros son algo que tienes, y muchos de esos van con dut (lo tengo).",
+ "gtitle":"Un estado en el que estás o algo que tienes",
+ "tip":[["forms",[["lasai nago","estoy tranquilo"],["haserre nago","estoy enfadado"],["urduri nago","estoy nervioso"]]],["note","Añade -ta a un verbo y obtienes el estado en que te deja, como en nekatuta."],["forms",[["aspertu","aspertuta nago","estoy aburrido"],["lotsatu","lotsatuta nago","estoy avergonzado"],["harritu","harrituta nago","estoy sorprendido"]]],["note","Aspertu es aburrirse. Poztu, alegrar o alegrarse, es el verbo de pozten nau zu ezagutzeak."],["say","Kezka handia dut.","Tengo una gran preocupación."],["pair",["kezka","el sustantivo de kezkatu, preocuparse"],["harridura","sorpresa, el sustantivo de harritu"]],["build",[["alai","alegre"],["-tasuna",""]],"alaitasuna","alegría"],["note","-tasuna es la terminación de askatasuna."],["warn","Ilusioa es casi siempre ilusión en el sentido de entusiasmo o ganas, no un engaño de los sentidos, aunque también puede significar eso."],["say","Ilusioa dut.","Tengo ilusión."],["say","Zer pena!","¡Qué pena!","Ze pena es la forma hablada de todos los días."]]
 },
 "l56_qualities":{
  "h":"a7d804ff",
@@ -12509,12 +12422,12 @@ var LESSON_ES={
  "tip":[["note","Cuando itsasoa, el mar, se une a otra palabra se acorta a itsas-."],["build",[["itsas-","mar"],["ertz","borde"]],"itsasertza","costa"],["build",[["itsas-","mar"],["ontzi","recipiente"]],"itsasontzia","el barco que ya conoces"],["build",[["zeru","cielo"],["muga","frontera"]],"zerumuga","horizonte"],["pair",["haitzak","peñas o rocas"],["labarrak","acantilados marinos"]],["pair",["hegaztia","cualquier tipo de ave"],["txoria","normalmente un pájaro pequeño"]],["note","Hegan egin, volar, es literalmente hacer vuelo."]]
 },
 "l35_feelings":{
- "h":"47e6163a",
+ "h":"2a74d956",
  "title":"Más sentimientos",
  "blurb":"Preocupado, orgulloso, esperanzado y más sentimientos.",
  "intro":"Con estas palabras puedes decir que estás orgulloso o preocupado, o que algo te ha conmovido. También aprendes a decir sentitzen dut (lo siento).",
  "gtitle":"Estados, cosas y un verbo con dos sentidos",
- "tip":[["note","Los estados llevan egon, como antes."],["pair",["harro nago","estoy orgulloso"],["kezkatuta nago","estoy preocupado"]],["say","Esperantza dut.","Tengo esperanza.","Las cosas van con el verbo tener."],["note","Itxaropena significa lo mismo. Viene de itxaron, aguardar."],["note","Harrotasuna (orgullo) y maitasuna (amor) llevan el -tasuna de askatasuna."],["warn","No confundas harrotasuna con harrokeria, que es arrogancia."],["say","Sentitzen dut.","Lo siento.","También sirve para decir que sientes algo cuando nombras el sentimiento, como en bakardadea sentitzen dut. Con una palabra que describe lleva naiz, como en pozik sentitzen naiz."]]
+ "tip":[["note","Los estados llevan egon, como antes."],["pair",["harro nago","estoy orgulloso"],["kezkatuta nago","estoy preocupado"]],["say","Esperantza dut.","Tengo esperanza.","Las cosas van con el verbo tener."],["note","Itxaropena significa lo mismo. Viene de itxaron, aguardar."],["note","Harrotasuna (orgullo) y maitasuna (amor) llevan el -tasuna de askatasuna."],["warn","No confundas harrotasuna con harrokeria, que es arrogancia."],["say","Sentitzen dut.","Lo siento.","También sirve para decir que sientes algo cuando nombras el sentimiento, como en bakardadea sentitzen dut. Con una palabra que describe lleva naiz, como en pozik sentitzen naiz."],["note","Poz es alegría."],["say","pozez betea","rebosante de alegría","Literalmente lleno de alegría."],["build",[["nahi","querer"],["gabe","sin"]],"nahigabea","pesar"],["note","Atsekabea es casi un sinónimo."]]
 },
 "l45_motion":{
  "h":"b29c75e0",
@@ -12549,12 +12462,12 @@ var LESSON_ES={
  "tip":[["note","Gazia (salado) se forma sobre gatz (sal). Gatz gutxiko (bajo en sal) añade gutxi (poco)."],["build",[["indar","fuerza"],["-tsu",""]],"indartsua","fuerte"],["note","El mismo -tsu que en eguzkitsua."],["pair",["osoa","entero"],["oso","muy, la misma palabra"]],["pair",["gogorra","duro o resistente"],["zaila","difícil"]],["say","lan gogorra","trabajo duro"]]
 },
 "l49_character":{
- "h":"b4f6e293",
+ "h":"5b17945a",
  "title":"Cómo es la gente",
  "blurb":"Curioso, vago, agotador, bondadoso y la terminación que hay detrás.",
  "intro":"Estas palabras dicen cómo son las personas y las cosas. Algunas describen el efecto que algo tiene en ti, como harrigarria (asombroso).",
  "gtitle":"Garri, la terminación que causa",
- "tip":[["note","El -garri de interesgarria indica que algo causa lo que se nombra."],["note","Nekagarria, agotador, es lo que causa cansancio."],["build",[["harritu","sorprender"],["-garri",""]],"harrigarria","asombroso"],["note","Harri es piedra y harritu también puede significar convertirse en piedra."],["build",[["bihotz","corazón"],["bera","blando"]],"bihozbera","bondadoso"],["note","La tz de bihotz pasa a ser z."],["pair",["arraroa","raro o extraño"],["bitxia","peculiar o curioso"]],["note","Bitxi es también una joya."],["note","Nagia es vago, y nagikeria es pereza, con el -keria de harrokeria."]]
+ "tip":[["note","El -garri de interesgarria indica que algo causa lo que se nombra."],["note","Nekagarria, agotador, es lo que causa cansancio."],["build",[["poz","alegría"],["-garri",""]],"pozgarria","grato"],["note","Literalmente que causa alegría."],["build",[["harritu","sorprender"],["-garri",""]],"harrigarria","asombroso"],["note","Harri es piedra y harritu también puede significar convertirse en piedra."],["build",[["bihotz","corazón"],["bera","blando"]],"bihozbera","bondadoso"],["note","La tz de bihotz pasa a ser z."],["pair",["arraroa","raro o extraño"],["bitxia","peculiar o curioso"]],["note","Bitxi es también una joya."],["note","Nagia es vago, y nagikeria es pereza, con el -keria de harrokeria."]]
 },
 "l50_shades":{
  "h":"7391eaef",
@@ -12596,21 +12509,13 @@ var LESSON_ES={
  "gtitle":"Txapela y las competiciones que llevan su nombre",
  "tip":[["build",[["txapel","la boina"],["-keta",""]],"txapelketa","campeonato"],["note","El ganador recibe una txapela."],["note","Un bertsolaria improvisa versos cantados con medida y rima estrictas sobre un tema dado, y el campeonato nacional se celebra cada cuatro años."],["note","Sukaldaritza (el arte de cocinar) se forma sobre sukaldea (la cocina)."],["build",[["aberri","patria"],["eguna","día"]],"Aberri Eguna","Día de la Patria Vasca"],["note","Ikasi, aprender, es la palabra que da nombre a esta aplicación."]]
 },
-"l55_joygrief":{
- "h":"e622c7a6",
- "title":"Alegría y pesar",
- "blurb":"Los extremos del sentimiento y cómo los forma el euskera.",
- "intro":"Esta es una lección corta sobre sentimientos fuertes, tanto alegres como tristes.",
- "gtitle":"Poz y las formas que toma",
- "tip":[["note","Poz es alegría."],["build",[["poz","alegría"],["-garri",""]],"pozgarria","grato"],["note","Literalmente que causa alegría, con el -garri de nekagarria."],["say","pozez betea","rebosante de alegría","Literalmente lleno de alegría."],["build",[["nahi","querer"],["gabe","sin"]],"nahigabea","pesar"],["note","Atsekabea es casi un sinónimo."]]
-},
 "l56_democracy":{
- "h":"d0d83b57",
+ "h":"79b8bb95",
  "title":"Democracia y derechos",
  "blurb":"Elecciones, ley, partidos y las palabras que hacen falta para votar.",
  "intro":"Con estas palabras puedes hablar de política y de derechos. También aprendes a decir lortu dut (lo he conseguido).",
  "gtitle":"Eskubideak, formado con esku y bide",
- "tip":[["build",[["esku",""],["bide","camino"]],"eskubideak","derechos"],["note","Es el bide de ibilbidea y lanbidea."],["note","Hauteskundeak (elecciones) se forma sobre hautetsi (elegir). Eskubideak y hauteskundeak se dicen en plural."],["build",[["berdin","igual"],["-tasuna",""]],"berdintasuna","igualdad"],["note","El mismo -tasuna que en askatasuna."],["say","Lortu dut!","¡Lo he conseguido!"]]
+ "tip":[["build",[["esku",""],["bide","camino"]],"eskubideak","derechos"],["note","Es el bide de ibilbidea y lanbidea."],["note","Hauteskundeak (elecciones) se forma sobre hautetsi (elegir). Eskubideak y hauteskundeak se dicen en plural."],["build",[["berdin","igual"],["-tasuna",""]],"berdintasuna","igualdad"],["note","El mismo -tasuna que en askatasuna."],["pair",["saiatu","intentar"],["lortu","lograr"]],["say","Lortu dut!","¡Lo he conseguido!"]]
 },
 "l57_peoples":{
  "h":"32ce8670",
@@ -12620,21 +12525,13 @@ var LESSON_ES={
  "gtitle":"Giza, la parte que significa humano",
  "tip":[["note","Giza es la forma que toma gizon al unirse y significa humano."],["pair",["gizakia","un ser humano"],["gizadia","la humanidad"]],["build",[["giza","humano"],["arte","el espacio intermedio"]],"gizarte","sociedad"],["note","Es la misma palabra arte que en lagunartea."],["note","Normalizazioa es el proceso de hacer que el euskera sea normal en la vida diaria."],["note","Hizkuntza politika es política lingüística. Abarca la oficialidad, la lengua de la enseñanza y los rótulos públicos."]]
 },
-"l76_streets":{
- "h":"2bb407a7",
- "title":"Calles y tráfico",
- "blurb":"Cruzar la ciudad a pie, en bici o en coche.",
- "intro":"Ya conoces kalea (calle). Estas palabras te ayudan a moverte por una ciudad a pie, en bici o en coche.",
- "gtitle":"Bide, el camino que hay dentro de tres de estas palabras",
- "tip":[["pair",["bidea","un camino o una vía"],["errepidea","una carretera construida para vehículos"]],["build",[["etorri","venir"],["bide","camino"]],"etorbidea","avenida"],["note","Etorri conserva solo etor-, como en etorkizuna."],["build",[["bide","camino"],["gorri","rojo"]],"bidegorria","carril bici"],["note","Se llama así por el firme rojo que tienen muchos de estos carriles."],["note","Oinezkoa (peatón) viene de oin (pie)."],["note","Igual que el español tráfico, trafikoa también significa comercio y tráfico ilegal, como en jendeen trafikoa."]]
-},
 "l77_oldtown":{
- "h":"d69fb354",
- "title":"El casco viejo",
- "blurb":"El castillo, la torre, el mercado y los edificios desde los que se gobierna un pueblo.",
- "intro":"Estas palabras nombran lugares que puedes visitar en un casco viejo, como el castillo y el mercado.",
- "gtitle":"Etxea se esconde en los nombres de los edificios",
- "tip":[["build",[["udal","ayuntamiento"],["etxe","casa"]],"udaletxea","el edificio del ayuntamiento"],["build",[["ikasi","aprender"],["etxe","casa"]],"ikastetxea","un centro escolar, como edificio o institución"],["note","Jatetxea, la casa de comer, se forma igual. Delante de etxe, ikasi pasa a ser ikast- y jan pasa a ser jat-."],["build",[["hil","muerto"],["herri","pueblo"]],"hilerria","cementerio"],["note","La h de herri cae."],["warn","Este no es el hil de hilabetea, que significa mes."],["note","Una azoka es un mercado, y también una feria de productos concretos."],["note","Las familias nobles construyeron dorretxeak, casas torre fortificadas, durante las guerras de bandos."]]
+ "h":"359f83e6",
+ "title":"Las calles y el casco viejo",
+ "blurb":"Carreteras, carriles bici, un castillo y un ayuntamiento.",
+ "intro":"Con estas palabras puedes hablar de cómo cruzar una ciudad a pie, en bici o en coche y nombrar los edificios que ves. Muchas de las palabras largas se forman con otras cortas que ya conoces, como bide (camino) y etxe (casa).",
+ "gtitle":"Bide y etxe dentro de palabras más largas",
+ "tip":[["pair",["bidea","un camino o una vía"],["errepidea","una carretera construida para vehículos"]],["build",[["etorri","venir"],["bide","camino"]],"etorbidea","avenida"],["note","Etorri conserva solo etor-, como en etorkizuna."],["build",[["bide","camino"],["gorri","rojo"]],"bidegorria","carril bici"],["note","Se llama así por el firme rojo que tienen muchos de estos carriles."],["note","Oinezkoa (peatón) viene de oin (pie)."],["note","Igual que el español tráfico, trafikoa también significa comercio y tráfico ilegal, como en jendeen trafikoa."],["build",[["udal","ayuntamiento"],["etxe","casa"]],"udaletxea","el edificio del ayuntamiento"],["build",[["ikasi","aprender"],["etxe","casa"]],"ikastetxea","un centro escolar, como edificio o institución"],["note","Jatetxea, la casa de comer, se forma igual. Delante de etxe, ikasi pasa a ser ikast- y jan pasa a ser jat-."],["build",[["hil","muerto"],["herri","pueblo"]],"hilerria","cementerio"],["note","La h de herri cae."],["warn","Este no es el hil de hilabetea, que significa mes."],["note","Una azoka es un mercado, y también una feria de productos concretos."],["note","Las familias nobles construyeron dorretxeak, casas torre fortificadas, durante las guerras de bandos."]]
 },
 "l78_cityrun":{
  "h":"03c8cdcf",
@@ -12958,7 +12855,10 @@ var SPLIT_FROM={"l84_herethere":"l7_travel","l85_seeyou":"l04_meeting"};
 function withSplitLessons(done){
   var out=done.slice();
   for(var k in SPLIT_FROM){if(out.indexOf(SPLIT_FROM[k])!==-1&&out.indexOf(k)===-1)out.push(k);}
-  return out;
+  // 1.18 joined some lessons. The joined lesson keeps the id of the later one,
+  // so finishing both still counts, and the ids that went away are left out
+  // here so the count can never pass the number of lessons.
+  return out.filter(function(id){return LESSONS.some(function(l){return l.id===id;});});
 }
 function firstUnfinishedLesson(doneLessons,isPro){
   var locked=null;
@@ -13029,11 +12929,9 @@ var MARK_WORDS_LESSONS={
   l5_food:["eta","ogia eta gazta"],
   l6_time:["aste","astero","behar","-ero"],
   l7_travel:["jate","jan","non dago"],
-  l88_going:["joan","naiz","nago"],
-  l80_cases:["non dago","hemen","hemenera","Bilbon","Bilbora","Bilbotik","Gasteizen","Gasteizera","Gasteiztik","-tik","-dik","-en","-era"],
+  l80_cases:["joan","naiz","nago","non dago","hemen","hemenera","Bilbon","Bilbora","Bilbotik","Gasteizen","Gasteizera","Gasteiztik","-tik","-dik","-en","-era"],
   l77_ergative:["ni","zuek","haiek","Anek ogia jan du","Mikelek","izan","egon","Ni etxera noa","ogia","-k","-ek"],
-  l78_ukan:["dut","zu","gu","zuek","dituzu","-t","-zu","-gu","-zue"],
-  l87_want:["nahi dut","dut","nik","niri","niri kafea gustatzen zait","gustatzen zaizu","atsegin dut"],
+  l87_want:["dut","zu","gu","zuek","dituzu","-t","-zu","-gu","-zue","nahi dut","nik","niri","niri kafea gustatzen zait","gustatzen zaizu","atsegin dut"],
   l16_conversation:[],
   l04_meeting:[],
   l05_reading:["hitz","hitz egin","hitzeman","irakur-","entzu-","idaz-","-le"],
@@ -13083,8 +12981,7 @@ var MARK_WORDS_LESSONS={
   l50_ordinals:["bost","batgarrena","-garren","-a"],
   l52_farm:["aker","akelarre","katu","kata-","katakume","oiloa","oilaskoa","Erroma"],
   l53_sea:["giza-","urde","basurdea","arrano beltza"],
-  l54_feeling:["egon","nekatuta","aspertu","pozten nau zu ezagutzeak","-ta"],
-  l55_feelingnouns:["beldurra","kezka handia dut","askatasuna","-tasuna"],
+  l55_feelingnouns:["egon","nekatuta","aspertu","pozten nau zu ezagutzeak","-ta","beldurra","kezka handia dut","askatasuna","-tasuna","dut"],
   l56_qualities:["beroa","hotza","eguzkitsua","gehiago","-tsu","-garri"],
   l57_school:["irakurlea","irakatsi","-le"],
   l58_music:["sukaldaria","dantza egin","lan egin","egin","-ari"],
@@ -13096,7 +12993,7 @@ var MARK_WORDS_LESSONS={
   l33_kitchen:[],
   l83_pot:["izozkia","izotz","odol","ozpinetako","-ki"],
   l34_land:["itsasoa","hegan egin","itsas-"],
-  l35_feelings:["egon","sentitzen dut","itxaropena","itxaron","askatasuna","harrokeria","-tasuna"],
+  l35_feelings:["egon","sentitzen dut","itxaropena","itxaron","askatasuna","harrokeria","-tasuna","poz"],
   l45_motion:["joan","etorri","naiz","bide","autobidea","joan-etorri"],
   l46_pastfuture:["liburutegia","egun","etorri","buruko mina","barru","etor-","-tegi","-ko"],
   l47_measuring:["buruko mina","-ko"],
@@ -13107,11 +13004,9 @@ var MARK_WORDS_LESSONS={
   l52_insidebody:["sendatu","sendagilea","gibel"],
   l53_familychanges:["ezkondu","gabe","seme-alabak","seme","alaba","-du"],
   l54_tradition:["sukaldea"],
-  l55_joygrief:["poz","nekagarria","-garri"],
   l56_democracy:["lortu dut","bide","ibilbidea","lanbidea","hautetsi","askatasuna","-tasuna"],
   l57_peoples:["giza","gizon","arte","lagunartea","bizi"],
-  l76_streets:["kalea","etorri","etorkizuna","oin","jendeen trafikoa","etor-"],
-  l77_oldtown:["jatetxea","etxe","ikasi","jan","herri","hil","hilabetea","dorretxeak","ikast-","jat-"],
+  l77_oldtown:["kalea","etorri","etorkizuna","oin","jendeen trafikoa","etor-","jatetxea","etxe","ikasi","jan","herri","hil","hilabetea","dorretxeak","ikast-","jat-","bide"],
   l78_cityrun:["su"],
   l79_house:["baserri","etxeberria"],
   l80_fittings:["gailu","hotz","bainu","bainugela","giltza","mahaia","aulkia","ohea","altzariak","hoz-","-kailu"],
