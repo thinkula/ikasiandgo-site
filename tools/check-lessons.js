@@ -137,7 +137,7 @@ console.log("\ncheck-lessons: word lists");
   if (broken.length) fail("teaches a word that is not in vocabulary.json", broken.join(", "));
   else ok("every taught word exists in vocabulary.json");
 
-  // The free tier is the whole A1 level. A free lesson that teaches anything
+  // The free words are the whole A1 level. A free lesson that teaches anything
   // above it shows a locked word to someone who cannot open it.
   let leaks = [];
   for (const l of lessons) {
@@ -150,15 +150,14 @@ console.log("\ncheck-lessons: word lists");
   if (leaks.length) fail("free lesson teaches words outside the free tier", leaks.join(", "));
   else ok("no free lesson teaches a paid word");
 
-  // The other direction. The pro flag is written by hand, so a lesson whose
-  // words all became A1 (by a retag, or by moving its paid words elsewhere)
-  // stays locked until someone notices. It is reported, not failed: keeping
-  // an all-A1 lesson paid is a pricing call, not an error.
-  const lockedFree = lessons.filter(l => l.pro && l.wordIds.length &&
-    l.wordIds.every(w => byId.get(w) && byId.get(w).cefr === "A1"));
-  if (lockedFree.length) warn("paid lesson teaches only free words",
-    lockedFree.map(l => "L" + l.num + " " + l.title + " (" + l.id + ")").join(", "));
-  else ok("no paid lesson is all free words");
+  // The other direction. Since 1.18 the free lessons are the first 22 and no
+  // others, by choice, so many Pro lessons teach only A1 words. The pro flag is
+  // written by hand, so moving a lesson across that line has to change it too.
+  const FREE_LESSONS = 22;
+  const wrongFlag = lessons.filter(l => !!l.pro !== (l.num > FREE_LESSONS));
+  if (wrongFlag.length) fail("free lessons are not exactly the first " + FREE_LESSONS,
+    wrongFlag.map(l => "L" + l.num + " " + l.title + " (" + l.id + ")").join(", "));
+  else ok("free lessons", "the first " + FREE_LESSONS + ", and no others");
 
   const dups = [...taughtBy].filter(([, ls]) => ls.length > 1);
   if (dups.length) {

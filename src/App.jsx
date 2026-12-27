@@ -10587,6 +10587,7 @@ var LESSONS=[
   },
   {
     id:"l8_body",
+    pro:true,
     num:23,
     title:"The Body",
     titleEu:"Gorputza",
@@ -10599,6 +10600,7 @@ var LESSONS=[
   },
   {
     id:"l9_nature",
+    pro:true,
     num:24,
     title:"The Natural World",
     titleEu:"Natura",
@@ -10611,6 +10613,7 @@ var LESSONS=[
   },
   {
     id:"l10_emotions",
+    pro:true,
     num:25,
     title:"Feelings",
     titleEu:"Sentimenduak",
@@ -10623,6 +10626,7 @@ var LESSONS=[
   },
   {
     id:"l11_describing",
+    pro:true,
     num:26,
     title:"Describing Things",
     titleEu:"Nolakoa da?",
@@ -10635,6 +10639,7 @@ var LESSONS=[
   },
   {
     id:"l12_months",
+    pro:true,
     num:27,
     title:"Months of the Year",
     titleEu:"Urteko hilabeteak",
@@ -10647,6 +10652,7 @@ var LESSONS=[
   },
   {
     id:"l13_jobs",
+    pro:true,
     num:28,
     title:"Jobs and Work",
     titleEu:"Lanbideak",
@@ -10659,6 +10665,7 @@ var LESSONS=[
   },
   {
     id:"l14_culture",
+    pro:true,
     num:29,
     title:"Language and Culture",
     titleEu:"Hizkuntza eta kultura",
@@ -10671,6 +10678,7 @@ var LESSONS=[
   },
   {
     id:"l15_morefood",
+    pro:true,
     num:30,
     title:"More Food and Drink",
     titleEu:"Janari eta edari gehiago",
@@ -10696,6 +10704,7 @@ var LESSONS=[
   },
   {
     id:"l17_tellingtime",
+    pro:true,
     num:32,
     title:"Telling Time",
     titleEu:"Zer ordu da?",
@@ -10708,6 +10717,7 @@ var LESSONS=[
   },
   {
     id:"l18_airport",
+    pro:true,
     num:33,
     title:"At the Airport",
     titleEu:"Aireportuan",
@@ -10720,6 +10730,7 @@ var LESSONS=[
   },
   {
     id:"l19_town",
+    pro:true,
     num:34,
     title:"Around Town",
     titleEu:"Herrian",
@@ -10732,6 +10743,7 @@ var LESSONS=[
   },
   {
     id:"l75_errands",
+    pro:true,
     num:35,
     title:"Shops and Errands",
     titleEu:"Dendak eta tabernak",
@@ -10744,6 +10756,7 @@ var LESSONS=[
   },
   {
     id:"l20_home",
+    pro:true,
     num:36,
     title:"At Home",
     titleEu:"Etxean",
@@ -10756,6 +10769,7 @@ var LESSONS=[
   },
   {
     id:"l21_animals",
+    pro:true,
     num:37,
     title:"Animals",
     titleEu:"Animaliak",
@@ -10768,6 +10782,7 @@ var LESSONS=[
   },
   {
     id:"l26_market",
+    pro:true,
     num:38,
     title:"At the Market",
     titleEu:"Azokan",
@@ -10780,6 +10795,7 @@ var LESSONS=[
   },
   {
     id:"l27_table",
+    pro:true,
     num:39,
     title:"Salt, Oil, and the Table",
     titleEu:"Mahaia prestatzen",
@@ -10792,6 +10808,7 @@ var LESSONS=[
   },
   {
     id:"l28_family2",
+    pro:true,
     num:40,
     title:"More of the Family",
     titleEu:"Familia osoa",
@@ -10804,6 +10821,7 @@ var LESSONS=[
   },
   {
     id:"l29_body2",
+    pro:true,
     num:41,
     title:"More of the Body",
     titleEu:"Gorputza osorik",
@@ -10816,6 +10834,7 @@ var LESSONS=[
   },
   {
     id:"l30_outdoors",
+    pro:true,
     num:42,
     title:"Woods, Fields, and Weather",
     titleEu:"Basoa eta zerua",
@@ -10828,6 +10847,7 @@ var LESSONS=[
   },
   {
     id:"l31_feast",
+    pro:true,
     num:43,
     title:"Feast and Feeling",
     titleEu:"Jaia eta sentimendua",
@@ -12858,6 +12878,14 @@ function withSplitLessons(done){
   // here so the count can never pass the number of lessons.
   return out.filter(function(id){return LESSONS.some(function(l){return l.id===id;});});
 }
+// From 1.18 only the first 22 lessons are free. These are the ones that were
+// free before that. A free reader who had already finished one when the update
+// arrived keeps it open. Learn writes that list down once, the first time it
+// opens after the update, under lessons_kept. It is not simply "finished
+// lessons stay open", since a trial could then test past the whole path and
+// keep all of it.
+var WAS_FREE=["l8_body","l9_nature","l10_emotions","l11_describing","l12_months","l13_jobs","l14_culture","l15_morefood","l17_tellingtime","l18_airport","l19_town","l75_errands","l20_home","l21_animals","l26_market","l27_table","l28_family2","l29_body2","l30_outdoors","l31_feast"];
+function keptFrom(done){return WAS_FREE.filter(function(id){return done.indexOf(id)!==-1;});}
 function firstUnfinishedLesson(doneLessons,isPro){
   var locked=null;
   for(var i=0;i<LESSONS.length;i++){
@@ -13128,8 +13156,18 @@ function LearnScreen(props){
   // The test on offer: the chapter, the lessons it would mark done, its words.
   var _ska=useState(null);var skipAsk=_ska[0];var setSkipAsk=_ska[1];
 
+  // Finished lessons that were free before 1.18, which stay open. See WAS_FREE.
+  var _kpl=useState([]);var keptLessons=_kpl[0];var setKeptLessons=_kpl[1];
+  function needsProFor(l){return !!l.pro&&!isPro&&keptLessons.indexOf(l.id)===-1;}
+
   useEffect(function(){
-    try{STORE.get("lessons_done").then(function(r){if(r&&r.value){try{var arr=JSON.parse(r.value);if(Array.isArray(arr))setDoneLessons(withSplitLessons(arr));}catch(e){}}}).catch(function(){});}catch(e){}
+    try{Promise.all([STORE.get("lessons_done"),STORE.get("lessons_kept")]).then(function(rs){
+      var arr=[];
+      if(rs[0]&&rs[0].value){try{var a=JSON.parse(rs[0].value);if(Array.isArray(a))arr=withSplitLessons(a);}catch(e){}}
+      setDoneLessons(arr);
+      if(rs[1]&&rs[1].value){try{var k=JSON.parse(rs[1].value);if(Array.isArray(k))setKeptLessons(k);}catch(e){}return;}
+      var kept=keptFrom(arr);setKeptLessons(kept);STORE.set("lessons_kept",JSON.stringify(kept)).catch(function(){});
+    }).catch(function(){});}catch(e){}
     try{STORE.get("lessons_skipped").then(function(r){if(r&&r.value){try{var arr=JSON.parse(r.value);if(Array.isArray(arr))setSkippedLessons(arr);}catch(e){}}}).catch(function(){});}catch(e){}
   },[]);
 
@@ -13186,13 +13224,13 @@ function LearnScreen(props){
   // can never disagree: a Pro lesson opens the paywall, an unlocked one opens.
   function openLesson(lesson){
     if(!lesson)return;
-    if(lesson.pro&&!isPro){if(onUpgrade)onUpgrade(askLesson(lesson));return;}
+    if(needsProFor(lesson)){if(onUpgrade)onUpgrade(askLesson(lesson));return;}
     if(isUnlocked(LESSONS.indexOf(lesson))){setSelLesson(lesson);window.scrollTo(0,0);}
   }
 
   function renderLesson(lesson){
     var idx=LESSONS.indexOf(lesson);
-    var needsPro=!!lesson.pro&&!isPro;
+    var needsPro=needsProFor(lesson);
         var unlocked=isUnlocked(idx);
         var isDone=doneLessons.indexOf(lesson.id)!==-1;
         var isSkipped=isDone&&skippedLessons.indexOf(lesson.id)!==-1;
@@ -13224,7 +13262,7 @@ function LearnScreen(props){
       ),
       React.createElement("div",{style:{display:"flex",alignItems:"center",gap:7,marginTop:2}},
         React.createElement("span",{style:{fontSize:11,fontWeight:900,letterSpacing:1,color:"#0E7A40",textTransform:"uppercase"}},TX("Chapter ","Capítulo ")+cs.chapter.n),
-        (!isPro&&cs.lessons.length&&cs.lessons.every(function(l){return l.pro;}))?React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#F59E0B",borderRadius:20,padding:"2px 7px",letterSpacing:0.4}},"PRO"):null
+        (cs.lessons.length&&cs.lessons.every(needsProFor))?React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#F59E0B",borderRadius:20,padding:"2px 7px",letterSpacing:0.4}},"PRO"):null
       ),
       React.createElement("div",{style:{height:4,borderRadius:3,backgroundColor:"#E2E2E8",marginTop:8,overflow:"hidden"}},
         React.createElement("div",{style:{height:"100%",width:pct+"%",background:"linear-gradient(90deg,#0E7A40,#19A85A)",borderRadius:3,transition:"width 0.3s ease"}})
