@@ -7146,6 +7146,9 @@ function weatherSay(keys,when,es,amts){
   return {text:cap(parts.map(function(x){return x[0];}).join(" "))+".",meaning:cap(mean)+".",parts:parts,notes:notes,
     also:hits.length===1&&hits[0].also?cap(hits[0].also)+".":null};
 }
+// The sentence for the screen, with the two words of a verb kept on one line,
+// as in egiten du. Only for showing: answers are judged on the parts.
+function wxLine(text){return text.replace(/ (du|da|zuen)(?=[ .])/g,"\u00a0$1");}
 // Tapping a kind of weather: at most two stay lit, one that cannot go with the
 // new one drops out, and the last one lit cannot be switched off.
 function weatherPick(keys,k){
@@ -7325,7 +7328,7 @@ function EguraldiaPractice(props){
           <>
             <div style={Object.assign({},card,{textAlign:"center",padding:"18px 16px"})}>
               <p style={label}>{TX("READ THE SKY","LEE EL CIELO")}</p>
-              <p style={{margin:0,fontSize:24,fontWeight:900,color:D,letterSpacing:-0.3,lineHeight:1.25,textWrap:"balance"}}>{said.text}</p>
+              <p style={{margin:0,fontSize:24,fontWeight:900,color:D,letterSpacing:-0.3,lineHeight:1.25,textWrap:"balance"}}>{wxLine(said.text)}</p>
               <p style={{margin:"8px 0 0",fontSize:14,color:"#6B6B70",fontWeight:600}}>{TX("Which weather is it?","¿Qué tiempo es?")}</p>
             </div>
             <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:10,marginBottom:12}}>
@@ -8677,9 +8680,9 @@ function KalkulagailuaScreen(props){
   function setMode(m){setModeState(m);try{STORE.set("kalkulua_mode",m).catch(function(){});}catch(e){}}
   // Missed answers per level, {number: right answers since the miss}.
   var retryRef=React.useRef({});
-  // The answers of the last two sums, or null where the player got it right.
-  // A number just missed waits two sums before it comes back, so the next
-  // sum does not have the answer the screen has just shown.
+  // The answers of the last two sums, newest first, each with whether it was
+  // missed. The last answer never comes up again in the very next sum, since
+  // the screen has just shown it. A missed one waits two sums.
   var recentRef=React.useRef([]);
 
   React.useEffect(function(){
@@ -8719,7 +8722,7 @@ function KalkulagailuaScreen(props){
     var lv=KALK_LEVELS[lvlIdx];
     var sum=null;
     // Some of the time, a number missed before comes back as the answer.
-    var hold=recentRef.current.filter(function(x){return x!==null;});
+    var hold=recentRef.current.filter(function(r,i){return i===0||r.missed;}).map(function(r){return r.c;});
     var pending=Object.keys(retryRef.current[lv.key]||{}).map(Number).filter(function(x){return hold.indexOf(x)===-1;});
     var fixedC=(pending.length&&Math.random()<KALK_RETRY_CHANCE)?pending[Math.floor(Math.random()*pending.length)]:undefined;
     for(var t=0;t<30;t++){sum=kalkMakeSum(lv,fixedC);if(dealtRef.current.indexOf(sum.a+sum.op+sum.b)===-1&&hold.indexOf(sum.c)===-1)break;}
@@ -8789,7 +8792,7 @@ function KalkulagailuaScreen(props){
     // A miss goes on the level's list, or back to zero if it was there. A
     // right answer on a listed number counts toward taking it off.
     var lk=KALK_LEVELS[lvlIdx].key,rl=Object.assign({},retryRef.current[lk]||{}),changed=false;
-    recentRef.current=[n!==q.c?q.c:null].concat(recentRef.current).slice(0,2);
+    recentRef.current=[{c:q.c,missed:n!==q.c}].concat(recentRef.current).slice(0,2);
     if(n!==q.c){rl[q.c]=0;changed=true;}
     else if(rl[q.c]!==undefined){rl[q.c]+=1;if(rl[q.c]>=KALK_RETRY_NEEDED)delete rl[q.c];changed=true;}
     if(changed){retryRef.current[lk]=rl;try{STORE.set(kalkRetryKey(lk),JSON.stringify(rl)).catch(function(){});}catch(e){}}
