@@ -225,6 +225,12 @@ var LANG=(function(){
 try{document.documentElement.lang=LANG;}catch(e){}
 function TX(en,es){return LANG==="es"&&es!=null?es:en;}
 // A score with its unit, so a best of 1 reads "1 pt" and not "1 pts".
+// A saved list, or nothing. A damaged save used to reach the Read screen as
+// something that was not a list and stop it from opening.
+function savedList(raw){try{var a=JSON.parse(raw);return Array.isArray(a)?a.filter(Boolean):[];}catch(e){return [];}}
+// The same for a saved record, such as the streak. A damaged streak used to
+// stop everything read after it at launch, Word Memory and Pro included.
+function savedRecord(raw){try{var o=JSON.parse(raw);return o&&typeof o==="object"&&!Array.isArray(o)?o:{};}catch(e){return {};}}
 function ptsLabel(n){return n+" "+(Number(n)===1?TX("pt","pto"):TX("pts","ptos"));}
 function setLang(l){
   try{window.localStorage.setItem("ikasi_lang",l);}catch(e){}
@@ -2895,8 +2901,8 @@ function App(){
     });
   },[srsData,isProOrTrial,vocabVersion,trialUntil,dayTick]);
   var srsStats=useMemo(function(){var words=isProOrTrial?VOCABULARY:VOCABULARY.filter(isFreeWord);var now=new Date();var due=0,mastered=0,learning=0,unseen=0,learned=0;for(var i=0;i<words.length;i++){var d=srsData[words[i].id];if(!d){unseen++;continue;}if((d.score||0)>=1)learned++;var nr=new Date(d.nextReview);if(nr<=new Date(now.getTime()+SRS_SOON)){due++;continue;}if((d.score||0)>=4)mastered++;else learning++;}return{due:due,mastered:mastered,learning:learning,unseen:unseen,learned:learned,total:words.length};},[srsData,isPro,isProOrTrial,vocabVersion,trialUntil,dayTick]);
-  useEffect(function(){async function load(){try{var rs=await Promise.all([STORE.get("streak_data"),STORE.get("srs_data"),STORE.get("streak_freeze")]);var fz=readFreeze(rs[2]&&rs[2].value);setFreezeUntil(fz);if(!fz&&rs[2]&&rs[2].value)STORE.set("streak_freeze","").catch(function(){});if(rs[0]&&rs[0].value){var d=JSON.parse(rs[0].value);setStreak(streakAlive(d.lastDay,fz)?(d.streak||0):0);setStreakToday(d.lastDay===dayAgo(0));setLongest(d.longest||0);setTotalSess(d.totalSessions||0);}if(rs[1]&&rs[1].value){try{var parsed=JSON.parse(rs[1].value);if(typeof parsed==="object"&&parsed!==null)setSrsData(parsed);}catch(e){console.warn("SRS data corrupted, resetting");}}
-        try{var ph=await STORE.get("session_history");if(ph&&ph.value){var hist=JSON.parse(ph.value);setSessionHistory(hist);}}catch(e){}
+  useEffect(function(){async function load(){try{var rs=await Promise.all([STORE.get("streak_data"),STORE.get("srs_data"),STORE.get("streak_freeze")]);var fz=readFreeze(rs[2]&&rs[2].value);setFreezeUntil(fz);if(!fz&&rs[2]&&rs[2].value)STORE.set("streak_freeze","").catch(function(){});if(rs[0]&&rs[0].value){var d=savedRecord(rs[0].value);setStreak(streakAlive(d.lastDay,fz)?(d.streak||0):0);setStreakToday(d.lastDay===dayAgo(0));setLongest(d.longest||0);setTotalSess(d.totalSessions||0);}if(rs[1]&&rs[1].value){try{var parsed=JSON.parse(rs[1].value);if(typeof parsed==="object"&&parsed!==null&&!Array.isArray(parsed))setSrsData(parsed);}catch(e){console.warn("SRS data corrupted, resetting");}}
+        try{var ph=await STORE.get("session_history");if(ph&&ph.value)setSessionHistory(savedList(ph.value));}catch(e){}
         try{var pr=await STORE.get("pro_status");if(pr&&pr.value==="1")setIsPro(true);}catch(e){}
         var storedKind="";try{var pk=await STORE.get("pro_kind");if(pk&&pk.value){storedKind=pk.value;setProKind(pk.value);}}catch(e){}
         var goal0=10,count0=0;try{var dg=await STORE.get("daily_goal");if(dg&&dg.value){goal0=parseInt(dg.value)||10;setDailyGoal(goal0);}}catch(e){}
@@ -2966,7 +2972,7 @@ function App(){
       STORE.get("today_count_"+day).then(function(tc){if(countDay.current===day&&tc&&tc.value)setTodayCount(parseInt(tc.value)||0);}).catch(function(){});
       Promise.all([STORE.get("streak_data"),STORE.get("streak_freeze")]).then(function(rs){
         var fz=readFreeze(rs[1]&&rs[1].value);setFreezeUntil(fz);
-        if(rs[0]&&rs[0].value){var d=JSON.parse(rs[0].value);setStreak(streakAlive(d.lastDay,fz)?(d.streak||0):0);setStreakToday(d.lastDay===dayAgo(0));}
+        if(rs[0]&&rs[0].value){var d=savedRecord(rs[0].value);setStreak(streakAlive(d.lastDay,fz)?(d.streak||0):0);setStreakToday(d.lastDay===dayAgo(0));}
       }).catch(function(){});
       setDayTick(function(v){return v+1;});
     }
@@ -3044,14 +3050,14 @@ function App(){
   async function saveSessionHistory(accuracy,level,topic){
   try{
     var r=await STORE.get("session_history");
-    var hist=r&&r.value?JSON.parse(r.value):[];
+    var hist=r&&r.value?savedList(r.value):[];
     hist.push({date:localDay(),acc:accuracy,lvl:level,topic:topic});
     if(hist.length>90)hist=hist.slice(-90);
     await STORE.set("session_history",JSON.stringify(hist)).catch(function(){});
     setSessionHistory(hist);
   }catch(e){}
 }
-async function recordSession(){var today=dayAgo(0),yest=dayAgo(1),ns=streak;try{var r=await STORE.get("streak_data");var d=r&&r.value?JSON.parse(r.value):{};
+async function recordSession(){var today=dayAgo(0),yest=dayAgo(1),ns=streak;try{var r=await STORE.get("streak_data");var d=r&&r.value?savedRecord(r.value):{};
   // The freeze is read from storage, not from state: this runs from a closure
   // that may be a day old, and the state it captured never expires.
   var fz=null;try{var sf=await STORE.get("streak_freeze");fz=readFreeze(sf&&sf.value);}catch(e){}
@@ -5052,6 +5058,10 @@ function PairsScreen(props){
   var finalTimeStr=fmins>0?(LANG==="es"?fmins+':'+fss:fmins+'m '+fss+'s'):finalSecs+TX('s',' s');
   var cols=isMatch?'repeat(2,1fr)':sizeCfg.pairs<=4?'repeat(2,1fr)':sizeCfg.pairs<=6?'repeat(3,1fr)':'repeat(4,1fr)';
   var waitingForSecond=flipped.length===1&&!locked;
+  // On a narrow phone the two boxes in the header left the Spanish title only
+  // enough room for "Pa…". They get tighter as the screen narrows, and under 360
+  // points the line under the title keeps to the topic, or the pairs found.
+  var slim=window.innerWidth<360,statPad="clamp(4px, calc(10vw - 32px), 10px)";
 
   // The words on the board, in the order they were dealt, for the list on
   // the end-of-board sheet. On Time's up the pairs left unmatched are marked.
@@ -5100,17 +5110,17 @@ function PairsScreen(props){
         {/* An arrow to go back to the games, a cross to quit a round partway. */}
         <button className="hit44" aria-label={(started&&!won&&!failed)?TX("Close","Cerrar"):TX("Back","Atrás")} onClick={onBack} style={{background:"rgba(255,255,255,0.18)",border:"none",color:"#fff",width:34,height:34,borderRadius:"50%",cursor:"pointer",fontFamily:"inherit",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{(started&&!won&&!failed)?"✕":"←"}</button>
         <div style={{flex:1,minWidth:0}}>
-          <p style={{margin:0,fontSize:"clamp(15px, 4.4vw, 20px)",fontWeight:900,color:"#fff",letterSpacing:-0.5,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{TX("Memory Pairs","Parejas")}</p>
+          <p style={{margin:0,fontSize:slim?14:"clamp(15px, 4.4vw, 20px)",fontWeight:900,color:"#fff",letterSpacing:-0.5,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{TX("Memory Pairs","Parejas")}</p>
           <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.75)",fontWeight:600,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>
-            {started&&moves>0?matched.length+"/"+pairCount+TX(" matched"," emparejadas"):topicName(topic)+" · "+sizeCfg.label}
+            {started&&moves>0?matched.length+"/"+pairCount+(slim?"":TX(" matched"," emparejadas")):topicName(topic)+(slim?"":" · "+sizeCfg.label)}
           </p>
         </div>
         <div style={{display:"flex",gap:5,alignItems:"center"}}>
-          <div style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid transparent"}}>
+          <div style={{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:12,padding:"4px "+statPad,textAlign:"center",border:"1px solid transparent"}}>
             <p style={{margin:0,fontSize:15,fontWeight:900,color:"#fff",lineHeight:1}}>{moves}</p>
             <p style={{margin:0,fontSize:11,color:"rgba(255,255,255,0.75)",fontWeight:700}}>{TX("MOVES","JUGADAS")}</p>
           </div>
-          <div style={{backgroundColor:timerDanger?"#FEF2F2":started?"#EDFAF3":"rgba(255,255,255,0.15)",borderRadius:12,padding:"4px 10px",textAlign:"center",border:"1px solid "+(timerDanger?"#FCA5A5":started?"#BBF7D0":"transparent"),transition:"all 0.3s"}}>
+          <div style={{backgroundColor:timerDanger?"#FEF2F2":started?"#EDFAF3":"rgba(255,255,255,0.15)",borderRadius:12,padding:"4px "+statPad,textAlign:"center",border:"1px solid "+(timerDanger?"#FCA5A5":started?"#BBF7D0":"transparent"),transition:"all 0.3s"}}>
             <p style={{margin:0,fontSize:15,fontWeight:900,color:timerDanger?"#EF4444":started?"#0E7A40":"rgba(255,255,255,0.7)",lineHeight:1,animation:timerDanger?"waitingDot 0.5s ease-in-out infinite":"none"}}>{started?timeStr:(isTimed?sizeCfg.timedSecs+TX("s"," s"):"--")}</p>
             <p style={{margin:0,fontSize:11,color:(timerDanger||started)?"#6B7280":"rgba(255,255,255,0.75)",fontWeight:700}}>{isTimed?TX("LEFT","QUEDAN"):TX("TIME","TIEMPO")}</p>
           </div>
@@ -5415,7 +5425,7 @@ function GamesScreen(props){
         if(Array.isArray(a)&&a.length)x[1](Math.min(a.length,x[2])+"/"+x[2]);
       }).catch(function(){});}catch(e){}
     });
-    try{STORE.get('koloreak_best').then(function(r){if(r&&r.value)setKolBest(ptsLabel(r.value));}).catch(function(){});}catch(e){}
+    try{STORE.get('koloreak_best').then(function(r){var kb=r&&parseInt(r.value,10);if(kb>0)setKolBest(ptsLabel(kb));}).catch(function(){});}catch(e){}
     // Kalkulagailua keeps one record per level. The card names the highest
     // level finished, which says more than a score from an unnamed level.
     try{STORE.get(KALK_DONE_KEY).then(function(r){
@@ -9513,7 +9523,7 @@ function KoloreakScreen(props){
                       even then, so the word sat high in the button. It is pinned to
                       the bottom edge instead: the word stays centered, and nothing
                       moves when the meaning appears. */}
-                  <p style={{position:"absolute",left:8,right:8,bottom:9,margin:0,fontSize:12,lineHeight:1.2,color:showResult?(isCorrectOpt?"#19A85A":isPicked?"#EF4444":"#D1D1D6"):"#8E8E93",fontWeight:600,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",opacity:showResult?1:0,transition:"opacity 0.25s ease"}} aria-hidden={!showResult}>{word.english}</p>
+                  <p style={{position:"absolute",left:word.english.length>20?3:8,right:word.english.length>20?3:8,bottom:9,margin:0,fontSize:word.english.length>20?11:12,letterSpacing:word.english.length>20?-0.2:0,lineHeight:1.2,color:showResult?(isCorrectOpt?"#19A85A":isPicked?"#EF4444":"#D1D1D6"):"#8E8E93",fontWeight:600,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",opacity:showResult?1:0,transition:"opacity 0.25s ease"}} aria-hidden={!showResult}>{word.english}</p>
                 </button>
               );
             })}
@@ -9537,7 +9547,7 @@ function KoloreakScreen(props){
                   {showResult&&(isCorrectOpt||missed)&&(
                     <div style={{position:"absolute",left:6,right:6,bottom:6,backgroundColor:"rgba(255,255,255,0.95)",borderRadius:12,padding:"5px 8px",textAlign:"center",border:"1px solid rgba(0,0,0,0.06)"}}>
                       <p style={{margin:0,fontSize:word.basque.length>12?12:15,fontWeight:900,lineHeight:1.2,color:isCorrectOpt?"#19A85A":isPicked?"#EF4444":"#1A1A1A"}}>{(isCorrectOpt?"✓ ":isPicked?"✗ ":"")+word.basque}</p>
-                      <p style={{margin:"1px 0 0",fontSize:11,lineHeight:1.2,color:"#8E8E93",fontWeight:600,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{word.english}</p>
+                      <p style={{margin:"1px 0 0",fontSize:11,lineHeight:1.2,color:"#8E8E93",fontWeight:600}}>{word.english}</p>
                     </div>
                   )}
                 </button>
@@ -13618,8 +13628,8 @@ function ProgressScreen(props){
   var _shareMsg=useState("");var shareMsg=_shareMsg[0];var setShareMsg=_shareMsg[1];
 
   useEffect(function(){
-    try{STORE.get("stories_done").then(function(r){if(r&&r.value){try{setStoriesDone(JSON.parse(r.value));}catch(e){}}}).catch(function(){});}catch(e){}
-    try{STORE.get("session_history").then(function(r){if(r&&r.value){try{setHist(JSON.parse(r.value));}catch(e){}}}).catch(function(){});}catch(e){}
+    try{STORE.get("stories_done").then(function(r){if(r&&r.value){setStoriesDone(savedList(r.value));}}).catch(function(){});}catch(e){}
+    try{STORE.get("session_history").then(function(r){if(r&&r.value){setHist(savedList(r.value));}}).catch(function(){});}catch(e){}
   },[]);
 
   // Per-level mastery breakdown computed from srsData + VOCABULARY
@@ -13998,7 +14008,7 @@ function StoryScreen(props){
   var _done=useState([]);var doneStories=_done[0];var setDoneStories=_done[1];
 
   React.useEffect(function(){
-    try{STORE.get("stories_done").then(function(r){if(r&&r.value){try{setDoneStories(JSON.parse(r.value));}catch(e){}}}).catch(function(){});}catch(e){}
+    try{STORE.get("stories_done").then(function(r){if(r&&r.value){setDoneStories(savedList(r.value));}}).catch(function(){});}catch(e){}
   },[]);
 
   function markDone(id){
