@@ -7376,7 +7376,7 @@ function EguraldiaPractice(props){
             {res&&(
               <div style={Object.assign({},card,{padding:"14px 16px"})}>
                 <p style={{margin:0,fontSize:16,fontWeight:900,color:res==="right"?"#137A41":"#C81E1E"}}>{res==="right"?CORRECT_MSGS[idx%CORRECT_MSGS.length]:TX("Not quite","No del todo")}</p>
-                {!(read||res==="right")&&<p style={{margin:"4px 0 0",fontSize:18,fontWeight:900,color:D,lineHeight:1.3,textWrap:"balance"}}>{said.text}</p>}
+                {!(read||res==="right")&&<p style={{margin:"4px 0 0",fontSize:18,fontWeight:900,color:D,lineHeight:1.3,textWrap:"balance"}}>{wxLine(said.text)}</p>}
                 {read&&<p style={{margin:"4px 0 0",fontSize:15,fontWeight:700,color:"#3A3A3C",lineHeight:1.35}}>{said.meaning}</p>}
                 {res!=="right"&&said.notes.map(function(n){return <p key={n} style={{margin:"8px 0 0",fontSize:13,color:"#3A3A3C",fontWeight:600,lineHeight:1.45}}>{n}</p>;})}
               </div>
@@ -7450,7 +7450,7 @@ function EguraldiaScreen(props){
       <div style={{padding:"14px 14px calc(14px + env(safe-area-inset-bottom))"}}>
         {/* The sentence comes first and keeps its height, so nothing moves under a finger. */}
         <div aria-live="polite" style={Object.assign({},card,{textAlign:"center",padding:"14px 12px",minHeight:"max(134px, calc(474px - 100vw))",boxSizing:"border-box",display:"flex",flexDirection:"column",justifyContent:"center"})}>
-          <p style={{margin:0,fontSize:said.text.length>54?20:said.text.length>46?22:24,fontWeight:900,color:D,letterSpacing:-0.3,lineHeight:1.25,textWrap:"balance"}}>{said.text}</p>
+          <p style={{margin:0,fontSize:said.text.length>54?20:said.text.length>46?22:24,fontWeight:900,color:D,letterSpacing:-0.3,lineHeight:1.25,textWrap:"balance"}}>{wxLine(said.text)}</p>
           <p style={{margin:"6px 0 0",fontSize:14,color:"#6B6B70",fontWeight:600,lineHeight:1.35,textWrap:"balance"}}>{said.meaning}</p>
         </div>
 
