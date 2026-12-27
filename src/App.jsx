@@ -4503,12 +4503,12 @@ function BrowseScreen(props){
                 <div style={{flex:1,minWidth:0}}>
                   <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:2}}>
                     <span style={{fontSize:16,fontWeight:800,color:"#1A1A1A"}}>{word.basque}</span>
-                    <span style={{fontSize:11,fontWeight:800,color:"#fff",backgroundColor:lvl?lvl.color:"#8E8E93",padding:"2px 7px",borderRadius:20}}>{word.cefr}</span>
+                    <span style={{fontSize:11,fontWeight:800,color:"#fff",backgroundColor:lvl?btnBg(lvl.color):"#8E8E93",padding:"2px 7px",borderRadius:20}}>{word.cefr}</span>
                   </div>
                   <span style={{fontSize:13,color:"#8E8E93",fontWeight:500}}>{word.english}</span>
                 </div>
                 <div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:4,flexShrink:0}}>
-                  {locked?<span style={{fontSize:11,fontWeight:800,color:"#D97706",backgroundColor:"#FFF8F0",padding:"2px 8px",borderRadius:10}}>🔒 PRO</span>:<span style={{display:"inline-flex",alignItems:"center",gap:4,fontSize:11,fontWeight:700,color:sc===0?"#DC2626":sc>=4?"#0E7A40":"#8E8E93"}}><span style={{width:6,height:6,borderRadius:"50%",backgroundColor:srsColor,display:"inline-block",flexShrink:0}}/>{srsLabel}</span>}
+                  {locked?<span style={{fontSize:11,fontWeight:800,color:"#B45309",backgroundColor:"#FFF8F0",padding:"2px 8px",borderRadius:10}}>🔒 PRO</span>:<span style={{display:"inline-flex",alignItems:"center",gap:4,fontSize:11,fontWeight:700,color:sc===0?"#DC2626":sc>=4?"#0E7A40":"#8E8E93"}}><span style={{width:6,height:6,borderRadius:"50%",backgroundColor:srsColor,display:"inline-block",flexShrink:0}}/>{srsLabel}</span>}
                   <span style={{fontSize:13,color:"#CCC"}}>{isOpen?"▲":"▼"}</span>
                 </div>
               </button>
@@ -8225,7 +8225,7 @@ function OrduegiScreen(props){
               <div style={{backgroundColor:isDone?s.bg:"#fff",padding:"8px 16px",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
                 <div style={{display:"flex",alignItems:"center",gap:7}}>
                   <p style={{margin:0,fontSize:11,color:isDone?s.color:"#8E8E93",fontWeight:isDone?700:500}}>{isDone?TX("✓ Complete","✓ Completada")+(bests[s.key]?TX(" · best "," · récord de ")+ptsLabel(bests[s.key]):TX(". Try again?",". ¿Otra vez?")):s.stages.length+TX(" steps"," pasos")+(bests[s.key]?TX(" · best "," · récord de ")+ptsLabel(bests[s.key]):"")}</p>
-                  <span style={{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:(CL[scenarioLevel(s)]||CL.A1).color,borderRadius:20,padding:"2px 7px",letterSpacing:0.3,flexShrink:0}}>{scenarioLevel(s)}</span>
+                  <span style={{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:btnBg((CL[scenarioLevel(s)]||CL.A1).color),borderRadius:20,padding:"2px 7px",letterSpacing:0.3,flexShrink:0}}>{scenarioLevel(s)}</span>
                 </div>
                 <span style={{fontSize:15,color:s.color,fontWeight:700}}>{"›"}</span>
               </div>
@@ -13847,7 +13847,7 @@ function ProgressScreen(props){
           return React.createElement("div",{key:lvl,style:{marginBottom:i<3?14:0}},
             React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:5}},
               React.createElement("div",{style:{display:"flex",alignItems:"center",gap:8}},
-                React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:LEVEL_C[lvl],padding:"2px 9px",borderRadius:10}},lvl),
+                React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:btnBg(LEVEL_C[lvl]),padding:"2px 9px",borderRadius:10}},lvl),
                 React.createElement("span",{style:{fontSize:13,fontWeight:700,color:"#8E8E93"}},(CL[lvl]||{}).title||"")
               ),
               React.createElement("span",{style:{fontSize:13,fontWeight:800,color:lv.t>0?"#1A1A1A":"#C7C7CC"}},lv.t>0?numFmt(lv.m)+TX(" of "," de ")+numFmt(lv.t):"Pro")
@@ -14037,7 +14037,7 @@ function StoryScreen(props){
           if(!byLevel[lvl].length)return null;
           return React.createElement("div",{key:lvl,style:{marginBottom:22}},
             React.createElement("div",{style:{display:"flex",alignItems:"center",gap:8,marginBottom:10}},
-              React.createElement("span",{style:{fontSize:12,fontWeight:900,color:"#fff",backgroundColor:STORY_LEVEL_C[lvl],padding:"3px 11px",borderRadius:12,letterSpacing:0.3}},lvl),
+              React.createElement("span",{style:{fontSize:12,fontWeight:900,color:"#fff",backgroundColor:btnBg(STORY_LEVEL_C[lvl]),padding:"3px 11px",borderRadius:12,letterSpacing:0.3}},lvl),
               React.createElement("span",{style:{fontSize:13,fontWeight:700,color:"#8E8E93"}},(CL[lvl]||{}).title||"")
             ),
             byLevel[lvl].map(function(st){
