@@ -5,5 +5,10 @@
   "backgroundColor": "#F8F7F5",
   "ios": {
     "backgroundColor": "#F8F7F5"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "presentationOptions": []
+    }
   }
 }

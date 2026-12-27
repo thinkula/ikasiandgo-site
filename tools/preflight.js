@@ -296,6 +296,7 @@ for (const [script, label] of [
   ["check-time.js", "clock times: academy readings, all 1,440 minutes"],
   ["check-weather.js", "weather tool: every sentence matches its source"],
   ["check-trip.js", "Txiki's trip: ten stops, free cards, both languages"],
+  ["check-reminder.js", "the daily reminder: right days, right time, right next stop"],
   ["check-notes.js", "notes and lesson text: pieces add up, words are spelled"],
   ["check-reviewed.js", "every card and lesson reviewed as it now stands"],
 ]) {

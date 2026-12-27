@@ -2577,6 +2577,64 @@ var TRIP=[
 var TRIP_LAND="M-41.8 63.6 L0.0 70.0 L15.5 73.1 L29.4 56.2 L57.3 51.9 L68.1 61.5 L97.5 68.9 L143.9 83.3 L178.0 78.9 L207.4 66.8 L225.9 64.2 L243.0 45.6 L247.6 36.0 L261.5 -4.2 L380 -5 V270 H-60 Z";
 // The stop he is at after n goal days, or -1 before the first.
 function tripAt(n){return n>0?(n-1)%TRIP.length:-1;}
+// The daily reminder. It is off until someone turns it on, and the phone does
+// it all: nothing is sent anywhere. The next REM_DAYS days are handed to the
+// phone at once and dealt again whenever the app is opened or a word is
+// answered, so a day already practiced has none, and after REM_DAYS days
+// without opening the app they stop.
+var REM_DAYS=14,REM_ID=7000,REM_TIME="19:00";
+function remPlugin(){try{return (window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications)||null;}catch(e){return null;}}
+function remClock(v){return /^([01]\d|2[0-3]):[0-5]\d$/.test(v||"")?v:REM_TIME;}
+// What to hand to the phone at the moment now, for a learner who has or has
+// not practiced today and has had tripN goal days. The three lines take turns
+// by the date, so dealing them again does not change tomorrow's.
+function remPlan(now,time,practiced,tripN){
+  var hm=remClock(time).split(":"),h=+hm[0],mi=+hm[1],out=[];
+  var next=TRIP[tripAt((tripN||0)+1)].name;
+  var lines=[
+    TX("Time for a few Basque words?","¿Hora de unas palabras en euskera?"),
+    TX("Txiki is still sleepy. A few words will wake him up.","Txiki todavía tiene sueño. Unas palabras lo despertarán."),
+    TX("Reach your goal today and Txiki goes to "+next+".","Cumple tu objetivo hoy y Txiki irá a "+next+".")
+  ];
+  for(var i=0;i<REM_DAYS;i++){
+    var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,12);
+    if(i===0&&(practiced||now.getHours()*60+now.getMinutes()>=h*60+mi))continue;
+    // A date and a time on the clock, not a number of seconds from now, so
+    // 19:00 is still 19:00 after the clocks change or in another country.
+    out.push({id:REM_ID+i,title:"Kaixo!",
+      body:lines[Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)%lines.length],
+      schedule:{on:{year:d.getFullYear(),month:d.getMonth()+1,day:d.getDate(),hour:h,minute:mi}}});
+  }
+  return out;
+}
+// One at a time, in order, so an older plan never lands on top of a newer one.
+// The new plan goes in first, under the same ids, and only then are the days it
+// leaves out taken away. A closed app never leaves the phone with none.
+var _remChain=Promise.resolve();
+function remSync(on,time,practiced,tripN){
+  var P=remPlugin();if(!P)return Promise.resolve();
+  _remChain=_remChain.then(function(){
+    var plan=on?remPlan(new Date(),time,practiced,tripN):[],keep={},drop=[];
+    plan.forEach(function(x){keep[x.id]=1;});
+    for(var i=0;i<REM_DAYS;i++)if(!keep[REM_ID+i])drop.push({id:REM_ID+i});
+    return (plan.length?P.schedule({notifications:plan}):Promise.resolve())
+      .then(function(){return drop.length?P.cancel({notifications:drop}):null;})
+      // The ones already shown have done their job once the app is open.
+      .then(function(){return P.removeAllDeliveredNotifications();});
+  }).catch(function(){});
+  return _remChain;
+}
+// The switch and the time, for the Menu and the Today panel.
+function RemTime(props){
+  return <input type="time" value={props.time} aria-label={TX("Reminder time","Hora del recordatorio")} onChange={function(e){props.onTime(e.target.value);}}
+    style={{WebkitAppearance:"none",appearance:"none",border:"none",borderRadius:10,backgroundColor:"#EDFAF3",color:"#0E7A40",fontFamily:"inherit",fontWeight:800,fontSize:props.small?12:14,padding:props.small?"5px 10px":"7px 12px",minHeight:props.small?28:34,margin:0,flexShrink:0}}/>;
+}
+function remBlocked(){
+  // An iPad, or a Mac running the iPad app, has no iPhone Settings.
+  var pad=Math.min(window.screen.width,window.screen.height)>=700;
+  return pad?TX("Turn on notifications for this app in Settings","Activa las notificaciones de esta app en Ajustes")
+    :TX("Turn on notifications for this app in iPhone Settings","Activa las notificaciones de esta app en los Ajustes del iPhone");
+}
 function TripPicture(props){
   var t=TRIP[props.stop];
   return(
@@ -2842,6 +2900,22 @@ function App(){
   // read, so a failed read never writes over it.
   var _sTr=useState({n:0,day:""});var trip=_sTr[0];var setTrip=_sTr[1];
   var tripNow=useRef({n:0,day:""}),tripOk=useRef(false);
+  // The daily reminder. want is the switch as the learner left it, and ok is
+  // whether the phone lets the app show it: null until that is known.
+  var _sRm=useState({want:false,time:REM_TIME,ok:null});var rem=_sRm[0];var setRem=_sRm[1];
+  function remPatch(o){setRem(function(r){return Object.assign({},r,o);});}
+  function remCheck(){var P=remPlugin();if(P)P.checkPermissions().then(function(r){remPatch({ok:!!r&&r.display==="granted"?true:r&&r.display==="denied"?false:null});}).catch(function(){});}
+  function remToggle(){
+    haptic("light");
+    if(rem.want&&rem.ok){remPatch({want:false});STORE.set("reminder_on","0").catch(function(){});return;}
+    var P=remPlugin();if(!P)return;
+    P.requestPermissions().then(function(r){
+      // Kept even when the answer is no: once it is allowed in Settings the
+      // reminder starts without a second tap here.
+      remPatch({want:true,ok:!!r&&r.display==="granted"});STORE.set("reminder_on","1").catch(function(){});
+    }).catch(function(){});
+  }
+  function remSetTime(v){var t=remClock(v);remPatch({time:t});STORE.set("reminder_time",t).catch(function(){});}
   function tripCheck(count,goal){
     var day=localDay(),t=tripNow.current;
     if(!tripOk.current||count<(goal||10)||t.day===day)return;
@@ -2910,6 +2984,7 @@ function App(){
         try{var tcm=await STORE.get("today_count_migrated");if(!tcm||!tcm.value){var ldy=localDay(),udy=new Date().toISOString().slice(0,10);if(udy>ldy){var uv=await STORE.get("today_count_"+udy);if(uv&&uv.value&&parseInt(uv.value)>0){var lv0=await STORE.get("today_count_"+ldy);await STORE.set("today_count_"+ldy,String((parseInt(uv.value)||0)+(parseInt(lv0&&lv0.value)||0)));await STORE.set("today_count_"+udy,"0");}}await STORE.set("today_count_migrated","1");}}catch(e){}
         try{var tc=await STORE.get("today_count_"+localDay());if(tc&&tc.value){count0=parseInt(tc.value)||0;setTodayCount(count0);}}catch(e){}
         try{var tp=await STORE.get("trip");var td0=null;if(tp&&tp.value){try{td0=JSON.parse(tp.value);}catch(e){}}if(td0){tripNow.current={n:Math.max(0,parseInt(td0.n)||0),day:String(td0.day||"")};setTrip(tripNow.current);}tripOk.current=true;tripCheck(count0,goal0);}catch(e){}
+        try{var rmv=await Promise.all([STORE.get("reminder_on"),STORE.get("reminder_time")]);remPatch({want:!!rmv[0]&&rmv[0].value==="1",time:remClock(rmv[1]&&rmv[1].value)});remCheck();}catch(e){}
         loadTodayIds(localDay());
         try{var tr=await STORE.get("trial_until");if(tr&&tr.value){setTrialUsed(true);var td=new Date(tr.value);if(td>new Date())setTrialUntil(td);}}catch(e){}try{var ob=await STORE.get("onboarding_done");if(!ob||!ob.value)setShowOnb(true);else{var hm=await STORE.get("txiki_met");if(!hm||!hm.value){setTxikiHello(true);STORE.set("txiki_met","1").catch(function(){});}}}catch(e){setShowOnb(true);}}catch(e){}setStreakLoaded(true);setSrsLoaded(true);
         // Fetch vocabulary. "Vocabulary updated!" only shows when a list was
@@ -2993,6 +3068,23 @@ function App(){
       window.removeEventListener("focus",onWake);
     };
   },[]);
+  // Permission can change in Settings while the app is in the background.
+  useEffect(function(){
+    if(!remPlugin())return;
+    function back(){if(document.visibilityState!=="hidden")remCheck();}
+    document.addEventListener("visibilitychange",back);
+    document.addEventListener("resume",back);
+    return function(){document.removeEventListener("visibilitychange",back);document.removeEventListener("resume",back);};
+  },[]);
+  // Dealt again when the day, today's first word, the trip, the switch, or the
+  // time changes. The short wait lets a turning time wheel settle.
+  var practiced=todayCount>0;
+  useEffect(function(){
+    if(!streakLoaded||rem.ok===null&&!rem.want)return;
+    var t=setTimeout(function(){remSync(rem.want&&rem.ok===true,rem.time,practiced,trip.n);},400);
+    return function(){clearTimeout(t);};
+  },[streakLoaded,practiced,trip.n,dayTick,rem.want,rem.ok,rem.time]);
+  var remProps=remPlugin()?{on:rem.want&&rem.ok===true,blocked:rem.want&&rem.ok===false,time:rem.time,onToggle:remToggle,onTime:remSetTime}:null;
   function armStreakFreeze(){var until=freezeEnd();setFreezeUntil(until);STORE.set("streak_freeze",JSON.stringify({until:until.toISOString()})).catch(function(){});}
   function grantPro(kind){setIsPro(true);STORE.set("pro_status","1").catch(function(){});if(kind){setProKind(kind);STORE.set("pro_kind",kind).catch(function(){});}setTrialUntil(null);STORE.set("trial_until","").catch(function(){});}
   // One store request at a time, whatever the screen does. The purchase
@@ -3192,7 +3284,7 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
         </div>
       </div>
     )}
-  {!isBooting&&screen==="home"&&<HomeScreen proPrice={rcPrice} onStart={startQuiz} isPro={isProOrTrial} isTrialActive={isTrialActive} trialUntil={trialUntil} trialEnded={trialUsed&&!isTrialActive&&!isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} streak={streak} longest={longest} streakLoaded={streakLoaded} dailyGoal={dailyGoal} todayCount={todayCount} streakToday={streakToday} streakFrozen={streakFrozen} lastOpened={lastOpened} trip={trip} txikiHello={txikiHello} onTrip={function(){_TRIP_OPEN=null;setScreen("trip");}} onSetDailyGoal={function(g){setDailyGoal(g);if(countDay.current===localDay())tripCheck(todayCount,g);STORE.set("daily_goal",String(g)).catch(function(){});STORE.set("today_goal_"+localDay(),String(g)).catch(function(){});}} onUseStreakFreeze={armStreakFreeze} srsStats={srsStats} srsLoaded={srsLoaded} dueWords={dueWords} onReview={function(){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");}} onBrowse={function(wordId){_BROWSE_KEEP=null;browseBack.current="home";setBrowseWord(typeof wordId==="string"?wordId:null);setScreen("browse");}} onGames={function(){setScreen("games");}} onStories={function(){setScreen("story");}} onProgress={function(){setScreen("progress");}} onLearn={function(){_LEARN_KEEP=null;setScreen("learn");}} onUpgrade={openPro} onReplayIntro={function(){setShowOnb(true);}} onFeedback={function(){setScreen("feedback");}} onMenu={function(){setScreen("menu");}} totalSessions={totalSess} srsData={srsData} vocabVersion={vocabVersion} offline={vocabNet==="offline"}/>}
+  {!isBooting&&screen==="home"&&<HomeScreen reminder={remProps} proPrice={rcPrice} onStart={startQuiz} isPro={isProOrTrial} isTrialActive={isTrialActive} trialUntil={trialUntil} trialEnded={trialUsed&&!isTrialActive&&!isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} streak={streak} longest={longest} streakLoaded={streakLoaded} dailyGoal={dailyGoal} todayCount={todayCount} streakToday={streakToday} streakFrozen={streakFrozen} lastOpened={lastOpened} trip={trip} txikiHello={txikiHello} onTrip={function(){_TRIP_OPEN=null;setScreen("trip");}} onSetDailyGoal={function(g){setDailyGoal(g);if(countDay.current===localDay())tripCheck(todayCount,g);STORE.set("daily_goal",String(g)).catch(function(){});STORE.set("today_goal_"+localDay(),String(g)).catch(function(){});}} onUseStreakFreeze={armStreakFreeze} srsStats={srsStats} srsLoaded={srsLoaded} dueWords={dueWords} onReview={function(){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");}} onBrowse={function(wordId){_BROWSE_KEEP=null;browseBack.current="home";setBrowseWord(typeof wordId==="string"?wordId:null);setScreen("browse");}} onGames={function(){setScreen("games");}} onStories={function(){setScreen("story");}} onProgress={function(){setScreen("progress");}} onLearn={function(){_LEARN_KEEP=null;setScreen("learn");}} onUpgrade={openPro} onReplayIntro={function(){setShowOnb(true);}} onFeedback={function(){setScreen("feedback");}} onMenu={function(){setScreen("menu");}} totalSessions={totalSess} srsData={srsData} vocabVersion={vocabVersion} offline={vocabNet==="offline"}/>}
     {screen==="quiz"&&<QuizScreen questions={questions} onFinish={finishQuiz} onExit={leaveQuiz} srsData={srsData} quizTopic={cfg?cfg.topic:"all"} quizLevel={cfg?cfg.cefr:null} quizLabel={mistakesRound?TX("Practice mistakes","Practicar errores"):quizOrigin==="skip"&&skipPending.current?TX("Skip to Chapter "+skipPending.current.chapter,"Saltar al capítulo "+skipPending.current.chapter):quizOrigin==="learn"?TX("Lesson practice","Práctica de la lección"):quizOrigin==="review"?TX("Review","Repaso"):cfg?null:TX("Practice","Práctica")} onAutoSave={function(res){updateSRS(res).catch(function(){});}}/>}
     {screen==="results"&&<ResultsScreen trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} results={results} streak={streak} longest={longest} totalSessions={totalSess} srsStats={srsStats} isPro={isProOrTrial} sessionHistory={sessionHistory} isLesson={quizOrigin==="learn"||quizOrigin==="skip"} lessonDone={lessonJustDone} skip={skipResult} masteredBefore={masteredBefore.current} milestoneSeen={milestoneSeen.current} onMilestone={function(m){milestoneSeen.current=m;STORE.set("milestone_seen",String(m)).catch(function(){});}} memoryChanged={srsChanges.current>0} planned={partialRun} nextLabel={quizOrigin==="browse"?TX("Practice again \u2192","Practicar otra vez \u2192"):quizOrigin==="review"?(dueWords.length?TX("Review "+Math.min(dueWords.length,20)+" more \u2192","Repasar "+Math.min(dueWords.length,20)+" más \u2192"):TX("Done \u2192","Listo \u2192")):null} onRetry={function(ids){if(ids&&ids.length){if(cfg){startQuiz(cfg,ids,true);}else if(customQuizWords&&customQuizWords.length){var filt=customQuizWords.filter(function(w){return ids.indexOf(w.id)!==-1;});if(filt.length)startCustomQuiz(filt,quizOrigin,true);else startCustomQuiz(customQuizWords,quizOrigin);}else if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}else{if(quizOrigin==="review"){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");else{setQuizOrigin(null);setScreen("home");}}else if(cfg)startQuiz(cfg,[]);else if(customBase.current&&customBase.current.length)startCustomQuiz(customBase.current,quizOrigin);else if(customQuizWords&&customQuizWords.length)startCustomQuiz(customQuizWords,quizOrigin);else if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}}} onHome={function(){var toBrowse=quizOrigin==="browse";setQuizOrigin(null);setScreen(toBrowse?"browse":"home");}} homeLabel={quizOrigin==="browse"?TX("Back to words","Volver a las palabras"):null} onBackToLessons={function(){setQuizOrigin(null);setScreen("learn");}} onUpgrade={openPro} streakFrozen={streakFrozen} onUseStreakFreeze={armStreakFreeze}/>}
     {screen==="paywall"&&<PaywallScreen
@@ -3219,7 +3311,7 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
     {screen==="browse"&&<BrowseScreen trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} isPro={isProOrTrial} srsData={srsData} initialWord={browseWord} onBack={function(){_BROWSE_KEEP=null;setBrowseWord(null);setScreen(browseBack.current);}} onUpgrade={openPro} onQuiz={function(words){setBrowseWord(null);startCustomQuiz(words,"browse");}}/>}
     {screen==="trip"&&<TripScreen trip={trip} onBack={function(){setScreen("home");}} onWord={function(id){_BROWSE_KEEP=null;browseBack.current="trip";setBrowseWord(id);setScreen("browse");}}/>}
     {screen==="story"&&<StoryScreen isPro={isProOrTrial} onBack={function(){setScreen("home");}} onUpgrade={openPro}/>}
-    {screen==="menu"&&<MenuScreen proKind={isPro?proKind:""} onBack={function(){setScreen("home");}} onFeedback={function(){setScreen("feedback");}} onReplayIntro={function(){setScreen("home");setShowOnb(true);}}/>}
+    {screen==="menu"&&<MenuScreen reminder={remProps} proKind={isPro?proKind:""} onBack={function(){setScreen("home");}} onFeedback={function(){setScreen("feedback");}} onReplayIntro={function(){setScreen("home");setShowOnb(true);}}/>}
     {screen==="feedback"&&<FeedbackScreen onBack={function(){setScreen("menu");}}/>}
     {screen==="progress"&&<ProgressScreen onBack={function(){setScreen("home");}} srsData={srsData} srsStats={srsStats} streak={streak} longest={longest} totalSessions={totalSess} isPro={isProOrTrial} vocabVersion={vocabVersion}/>}
     {screen==="learn"&&<LearnScreen isPro={isProOrTrial} onUpgrade={openPro} onBack={function(){setScreen("home");}} onPractice={function(wordIds,lessonId){
@@ -3545,6 +3637,16 @@ function HomeScreen(props){
               );})}
             </div>
           </div>
+          {props.reminder&&(
+            <div style={{marginTop:9,paddingTop:9,borderTop:"1px solid #F2F2F7"}}>
+              <div style={{display:"flex",alignItems:"center",gap:8}}>
+                <span style={{fontSize:11,color:"#6B6B70",fontWeight:700,flex:1}}>{TX("Daily reminder","Recordatorio diario")}</span>
+                {props.reminder.on&&<RemTime small time={props.reminder.time} onTime={props.reminder.onTime}/>}
+                <button className="hit44" aria-pressed={props.reminder.on} aria-label={TX("Daily reminder","Recordatorio diario")} onClick={props.reminder.onToggle} style={{border:"none",background:"none",padding:"5px 4px",fontSize:12,fontWeight:800,color:"#0E7A40",cursor:"pointer",fontFamily:"inherit"}}>{props.reminder.on?TX("On","Sí"):TX("Off","No")}</button>
+              </div>
+              {props.reminder.blocked&&<p style={{margin:"4px 0 0",fontSize:11,color:"#6B6B70",fontWeight:600}}>{remBlocked()}</p>}
+            </div>
+          )}
         </div>
       </div>
     )}
@@ -13471,7 +13573,7 @@ function LearnScreen(props){
 // belong behind a settings icon, and the home screen gets its bottom back.
 function MenuScreen(props){
   var onBack=props.onBack,onFeedback=props.onFeedback,onReplayIntro=props.onReplayIntro;
-  var proKind=props.proKind;
+  var proKind=props.proKind,rem=props.reminder;
   var _sfx=useState(getSfxOn());var sfxOn=_sfx[0];var setSfxOnState=_sfx[1];
   var _sw=useState(function(){return Object.assign({},SWITCHES);});var switches=_sw[0];var setSwitches=_sw[1];
   useEffect(function(){try{STORE.get("sfx_on").then(function(r){setSfxOnState(!(r&&r.value==="0"));}).catch(function(){});}catch(e){}},[]);
@@ -13496,7 +13598,7 @@ function MenuScreen(props){
 
   function Row(p){
     return(
-      <button onClick={p.onClick} style={{backgroundColor:"#fff",border:"none",borderRadius:16,padding:"15px 16px",boxShadow:"0 1px 3px rgba(0,0,0,0.07)",cursor:"pointer",fontFamily:"inherit",textAlign:"left",display:"flex",alignItems:"center",gap:13,width:"100%"}}>
+      <button onClick={p.onClick} style={{backgroundColor:"#fff",border:"none",borderRadius:16,padding:"15px 16px",boxShadow:p.flat?"none":"0 1px 3px rgba(0,0,0,0.07)",cursor:"pointer",fontFamily:"inherit",textAlign:"left",display:"flex",alignItems:"center",gap:13,width:"100%"}}>
         <span style={{fontSize:21,flexShrink:0,width:26,textAlign:"center"}}>{p.emoji}</span>
         <span style={{flex:1}}>
           <span style={{display:"block",fontSize:15,fontWeight:800,color:"#1A1A1A"}}>{p.title}</span>
@@ -13516,6 +13618,18 @@ function MenuScreen(props){
 
     <div style={{padding:"16px 14px calc(30px + env(safe-area-inset-bottom, 0px))",display:"flex",flexDirection:"column",gap:10}}>
       <Row emoji={"\uD83D\uDCAC"} title={TX("Send feedback","Enviar comentarios")} sub={TX("A word to add, a mistake, or anything else","Una palabra que añadir, un error o cualquier otra cosa")} onClick={onFeedback}/>
+      {rem&&(
+        <div style={{backgroundColor:"#fff",borderRadius:16,boxShadow:"0 1px 3px rgba(0,0,0,0.07)"}}>
+          <Row flat emoji={"\uD83D\uDD14"} title={TX("Daily reminder","Recordatorio diario")} sub={rem.blocked?remBlocked():TX("On days you have not practiced yet","Los días que aún no has practicado")}
+               badge={rem.on?TX("On","Sí"):TX("Off","No")} onClick={rem.onToggle}/>
+          {rem.on&&(
+            <div style={{display:"flex",alignItems:"center",margin:"0 16px 0 55px",padding:"9px 0 12px",borderTop:"1px solid #F2F2F7"}}>
+              <span style={{flex:1,fontSize:14,fontWeight:700,color:"#1A1A1A"}}>{TX("Time","Hora")}</span>
+              <RemTime time={rem.time} onTime={rem.onTime}/>
+            </div>
+          )}
+        </div>
+      )}
       <Row emoji={sfxOn?"\uD83D\uDD0A":"\uD83D\uDD07"} title={TX("Sound","Sonido")} sub={TX("Effects while you answer","Efectos mientras respondes")}
            badge={sfxOn?TX("On","Sí"):TX("Off","No")}
            onClick={function(){var nv=!sfxOn;setSfxOnState(nv);setSfxOn(nv);if(nv)sfx("correct");}}/>
