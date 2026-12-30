@@ -992,6 +992,18 @@ const SEED_VOCAB=[
 {"id":"hodeia","basque":"Hodeia","english":"Cloud","spanish":"Nube","cefr":"A1","topic":"nature","pronunciation":"oh-DEH-ee-ah (h is silent)","notes":"Hodeia is a cloud, and hodei is the root. Hodeitsu is cloudy. Hodeiek zerua estaltzen dute is \"The clouds cover the sky.\"","notesEs":"Hodeia es una nube y hodei es la raíz. Hodeitsu es nublado. Hodeiek zerua estaltzen dute es \"Las nubes cubren el cielo\".","example":{"basque":"Hodei asko dago zeruan.","english":"There are many clouds in the sky.","spanish":"Hay muchas nubes en el cielo."}},
 {"id":"lainoa","basque":"Lainoa","english":"Fog / Mist","spanish":"Niebla / Bruma","cefr":"A2","topic":"nature","pronunciation":"LAI-noh-ah","notes":"Lainoa is fog or mist, and lainotsu is foggy. Hodeia is the cloud up in the sky, and lainoa is the low, wet one that hugs the valleys. Lainoa can also mean a cloud, mostly in Gipuzkoa.","notesEs":"Lainoa es niebla o bruma y lainotsu es neblinoso. Hodeia es la nube que está en lo alto del cielo y lainoa es la baja y húmeda que se pega a los valles. Lainoa también puede ser una nube, sobre todo en Gipuzkoa.","example":{"basque":"Lainoa dago mendian.","english":"There is fog in the mountains.","spanish":"Hay niebla en el monte."}},
 {"id":"tximista","basque":"Tximista","english":"Lightning","spanish":"Rayo / Relámpago","cefr":"A2","topic":"nature","pronunciation":"chee-MEES-tah","notes":"Tximista is lightning. The final -a is part of the word, so tximista bat is a bolt of lightning. Tximistargia is a lightning flash.","notesEs":"Tximista es rayo o relámpago. La -a final forma parte de la palabra, así que tximista bat es un rayo. Tximistargia es el resplandor de un relámpago.","example":{"basque":"Tximistak jotzen du.","english":"Lightning strikes.","spanish":"Cae un rayo."}},
+{"id":"zerua","basque":"Zerua","english":"Sky","spanish":"Cielo","cefr":"A2","topic":"nature","pronunciation":"SEH-roo-ah","notes":"Zerua is the sky. It can also mean heaven. Zeru izartsua is a starry sky.","notesEs":"Zerua es el cielo. También puede ser el cielo de la religión. Zeru izartsua es un cielo estrellado.","example":{"basque":"Zerua garbi dago.","english":"The sky is clear.","spanish":"El cielo está despejado."}},
+{"id":"aterkia","basque":"Aterkia","english":"Umbrella","spanish":"Paraguas","cefr":"A2","topic":"nature","pronunciation":"ah-TER-kee-ah","notes":"Aterkia is an umbrella. Euritakoa is another word for it. Euritakoa can also be clothing for the rain.","notesEs":"Aterkia es un paraguas. Euritakoa es otra palabra para lo mismo. Euritakoa también puede ser ropa para la lluvia.","example":{"basque":"Aterkia hartu dut.","english":"I have taken the umbrella.","spanish":"He cogido el paraguas."}},
+{"id":"izotza","basque":"Izotza","english":"Ice / Frost","spanish":"Hielo / Helada","cefr":"A2","topic":"nature","pronunciation":"ee-SOH-tsah","notes":"Izotza is ice. It can also mean frost. Izotz puska bat is a piece of ice. Izozkia (ice cream) is built on izotz.","notesEs":"Izotza es hielo. También puede ser una helada. Izotz puska bat es un trozo de hielo. Izozkia (helado) se forma con izotz.","example":{"basque":"Errepidean izotza zegoen.","english":"There was ice on the road.","spanish":"Había hielo en la carretera."}},
+{"id":"ostadarra","basque":"Ostadarra","english":"Rainbow","spanish":"Arcoíris","cefr":"A2","topic":"nature","pronunciation":"os-tah-DAR-rah","notes":"Ostadarra is a rainbow. Ostadarraren koloreak are the colors of the rainbow. In Navarre and the north of the Basque Country it is also called ortzadarra.","notesEs":"Ostadarra es el arcoíris. Ostadarraren koloreak son los colores del arcoíris. En Navarra y en el norte de Euskal Herria también se llama ortzadarra.","example":{"basque":"Ostadarra agertu da.","english":"A rainbow has appeared.","spanish":"Ha aparecido el arcoíris."}},
+{"id":"zaparrada","basque":"Zaparrada","english":"Downpour","spanish":"Chaparrón","cefr":"B1","topic":"nature","pronunciation":"sah-par-RAH-dah","notes":"Zaparrada is a heavy shower of rain. The final -a is part of the word, so zaparrada bat is a downpour.","notesEs":"Zaparrada es un chaparrón. La -a final forma parte de la palabra, así que zaparrada bat es un chaparrón.","example":{"basque":"Zaparrada ederra bota du.","english":"There has been quite a downpour.","spanish":"Ha caído un buen chaparrón."}},
+{"id":"freskoa","basque":"Freskoa","english":"Cool / Fresh","spanish":"Fresco","cefr":"A2","topic":"adjectives","pronunciation":"FRES-koh-ah","notes":"Freskoa is cool or fresh. Haize freskoa is a cool wind. Arrain freskoa is fresh fish.","notesEs":"Freskoa es fresco. Haize freskoa es un viento fresco. Arrain freskoa es pescado fresco.","example":{"basque":"Fresko egiten du.","english":"It is chilly.","spanish":"Hace fresco."}},
+{"id":"lehorra","basque":"Lehorra","english":"Dry","spanish":"Seco","cefr":"A2","topic":"adjectives","pronunciation":"leh-OR-rah","notes":"Lehorra is dry. Haize lehorra is a dry wind. Arropa lehorrak are dry clothes. The opposite is bustia (wet).","notesEs":"Lehorra es seco. Haize lehorra es un viento seco. Arropa lehorrak es ropa seca. Lo contrario es bustia (mojado).","example":{"basque":"Erriberako klima lehorra da.","english":"The climate of the Ribera of Navarre is dry.","spanish":"El clima de la Ribera de Navarra es seco."}},
+{"id":"hezea","basque":"Hezea","english":"Humid / Damp","spanish":"Húmedo","cefr":"B1","topic":"adjectives","pronunciation":"EH-seh-ah (h is silent)","notes":"Hezea is humid or damp. Haize hezea is a damp wind. Said of wood, heze means not yet dry. Egur hezea is green wood.","notesEs":"Hezea es húmedo. Haize hezea es un viento húmedo. Dicho de la madera, heze significa que aún no está seca. Egur hezea es leña verde.","example":{"basque":"Galiziako klima hezea da.","english":"The climate of Galicia is humid.","spanish":"El clima de Galicia es húmedo."}},
+{"id":"itzala","basque":"Itzala","english":"Shade / Shadow","spanish":"Sombra","cefr":"A2","topic":"nature","pronunciation":"ee-TSAH-lah","notes":"Itzala is shade or a shadow. Itzalean is in the shade. Zuhaitzen itzala is the shadow of the trees.","notesEs":"Itzala es sombra. Itzalean es a la sombra. Zuhaitzen itzala es la sombra de los árboles.","example":{"basque":"Itzalean gaude.","english":"We are in the shade.","spanish":"Estamos a la sombra."}},
+{"id":"klima","basque":"Klima","english":"Climate","spanish":"Clima","cefr":"B1","topic":"nature","pronunciation":"KLEE-mah","notes":"Klima is climate. The final -a is part of the word, so klima bat is a climate. Euskal Herriko klima is the climate of the Basque Country.","notesEs":"Klima es el clima. La -a final forma parte de la palabra, así que klima bat es un clima. Euskal Herriko klima es el clima de Euskal Herria.","example":{"basque":"Hango klima epela da.","english":"The climate there is mild.","spanish":"El clima de allí es templado."}},
+{"id":"txingorra","basque":"Txingorra","english":"Hail","spanish":"Granizo","cefr":"A2","topic":"nature","pronunciation":"cheen-GOR-rah","notes":"Txingorra is hail. Txingorra egin du is \"It has hailed.\" Kazkabarra is another word for hail, used mostly in Gipuzkoa.","notesEs":"Txingorra es granizo. Txingorra egin du es \"Ha granizado\". Kazkabarra es otra palabra para el granizo y se usa sobre todo en Gipuzkoa.","example":{"basque":"Txingorra ari du.","english":"It is hailing.","spanish":"Está granizando."}},
+{"id":"trumoia","basque":"Trumoia","english":"Thunder","spanish":"Trueno","cefr":"A2","topic":"nature","pronunciation":"troo-MOY-ah","notes":"Trumoia is thunder. Trumoia jo is to thunder. Tximista (lightning) comes first, and trumoia is the sound that follows.","notesEs":"Trumoia es el trueno. Trumoia jo es tronar. Tximista (relámpago) va primero y trumoia es el sonido que lo sigue.","example":{"basque":"Trumoiaren zaratak behiak beldurtu ditu.","english":"The noise of the thunder has frightened the cows.","spanish":"El ruido del trueno ha asustado a las vacas."}},
 {"id":"tripak","basque":"Tripak","english":"Guts / Bowels / Intestines","spanish":"Tripas / Intestinos","cefr":"B1","topic":"body","pronunciation":"TREE-pak","notes":"Tripak is guts or intestines, the plural, and tripa is a gut, the singular. Tripako mina dut means \"I have a stomachache.\" Tripakiak is Basque tripe stew, a traditional dish. Colloquially, tripa bete is a full belly.","notesEs":"Tripak es tripas o intestinos, el plural, y tripa es tripa, el singular. Tripako mina dut significa \"Tengo dolor de tripa\". Tripakiak son los callos, un guiso tradicional vasco. En el habla coloquial, tripa bete es tripa llena.","example":{"basque":"Tripako mina dut.","english":"I have a stomachache.","spanish":"Me duele la tripa."}},
 {"id":"minutua","basque":"Minutua","english":"Minute","spanish":"Minuto","cefr":"A1","topic":"time","pronunciation":"mee-NOO-too-ah","notes":"Minutua is minute, and minutu is the root. Bost minutu is five minutes, minutu bat is one minute, and minutuero is every minute.","notesEs":"Minutua es minuto y minutu es la raíz. Bost minutu es cinco minutos, minutu bat es un minuto y minutuero es cada minuto.","example":{"basque":"Bost minutu barru.","english":"In five minutes.","spanish":"Dentro de cinco minutos."}},
 {"id":"segundoa","basque":"Segundoa","english":"Second (time)","spanish":"Segundo (de tiempo)","cefr":"A1","topic":"time","pronunciation":"seh-GOON-doh-ah","notes":"Segundoa is a second, the unit of time, the same word as in Spanish. Segundo bat is one second. Segundoak igarotzen dira is \"Seconds pass.\"","notesEs":"Segundoa es un segundo, la unidad de tiempo, la misma palabra que en español. Segundo bat es un segundo. Segundoak igarotzen dira es \"Los segundos pasan\".","example":{"basque":"Segundo bat, mesedez.","english":"One second, please.","spanish":"Un segundo, por favor."}},
@@ -10414,27 +10426,27 @@ var CHAPTERS=[
   {n:16,name:"At the table",from:57,to:59},
   {n:17,name:"On the move",from:60,to:61},
   {n:18,name:"Body and health",from:62,to:63},
-  {n:19,name:"The natural world",from:64,to:65},
-  {n:20,name:"Home and company",from:66,to:68},
-  {n:21,name:"Creatures",from:69,to:70},
-  {n:22,name:"How it feels",from:71,to:72},
-  {n:23,name:"Music and festival",from:73,to:74},
-  {n:24,name:"Color and town",from:75,to:76},
-  {n:25,name:"The world around you",from:77,to:80},
-  {n:26,name:"Getting your bearings",from:81,to:83},
-  {n:27,name:"Describing the world",from:84,to:86},
-  {n:28,name:"Work and the body",from:87,to:88},
-  {n:29,name:"People and traditions",from:89,to:90},
-  {n:30,name:"Rights and language",from:91,to:92},
-  {n:31,name:"The city around you",from:93,to:94},
-  {n:32,name:"Inside the house",from:95,to:96},
-  {n:33,name:"Animals and the land",from:97,to:98},
-  {n:34,name:"Where you come from",from:99,to:101},
-  {n:35,name:"Words that carry weight",from:102,to:104},
-  {n:36,name:"Business and figures",from:105,to:107},
-  {n:37,name:"Health and the table",from:108,to:109},
-  {n:38,name:"Time, color, and courtesy",from:110,to:112},
-  {n:39,name:"Argument and belonging",from:113,to:115}
+  {n:19,name:"The natural world",from:64,to:66},
+  {n:20,name:"Home and company",from:67,to:69},
+  {n:21,name:"Creatures",from:70,to:71},
+  {n:22,name:"How it feels",from:72,to:73},
+  {n:23,name:"Music and festival",from:74,to:75},
+  {n:24,name:"Color and town",from:76,to:77},
+  {n:25,name:"The world around you",from:78,to:81},
+  {n:26,name:"Getting your bearings",from:82,to:84},
+  {n:27,name:"Describing the world",from:85,to:87},
+  {n:28,name:"Work and the body",from:88,to:89},
+  {n:29,name:"People and traditions",from:90,to:91},
+  {n:30,name:"Rights and language",from:92,to:93},
+  {n:31,name:"The city around you",from:94,to:95},
+  {n:32,name:"Inside the house",from:96,to:97},
+  {n:33,name:"Animals and the land",from:98,to:99},
+  {n:34,name:"Where you come from",from:100,to:102},
+  {n:35,name:"Words that carry weight",from:103,to:105},
+  {n:36,name:"Business and figures",from:106,to:108},
+  {n:37,name:"Health and the table",from:109,to:110},
+  {n:38,name:"Time, color, and courtesy",from:111,to:113},
+  {n:39,name:"Argument and belonging",from:114,to:116}
 ];
 var LESSONS=[
   {
@@ -11261,9 +11273,22 @@ var LESSONS=[
     tip:[["note","Several words here are built from ones you have."],["note","Saguzarra is a bat. It is often explained as old mouse, from sagu and a shortened zahar."],["build",[["basa","wild"],["urde","pig"]],"basurdea","wild boar"],["note","The a of basa drops when the parts join."],["note","Sugegorria, viper, is literally red snake."],["note","Ilargia (moon) may come from hil (month) and argi (light), though that is debated."],["warn","Do not confuse hotsa (sound) with hotza (cold). Hotsa has ts, and hotza has tz."]],
   },
   {
-    id:"l48_house",
+    id:"l91_sky",
     pro:true,
     num:66,
+    title:"The Sky and the Weather",
+    titleEu:"Zerua eta eguraldia",
+    emoji:"🌈",
+    blurb:"Rainbows, hail, thunder, and how the air feels.",
+    intro:"With these words you can say what the sky is doing, what to carry with you, and how the air feels. You will also learn the difference between the weather of a day and the climate of a place.",
+    grammar:{title:"Patterns you know from rain and snow",body:"Hail falling right now follows the pattern of euria ari du, so txingorra ari du is it is hailing. Fresko egiten du is it is chilly, the same pattern as hotz egiten du. Tximista is the flash, and trumoia is the sound that follows. Eguraldia is the weather on a given day, and klima is the climate of a place. Two of the new words already end in -a and never add another. They are zaparrada and klima. Tximista works the same way. Itzalean gaude is we are in the shade, and the -ean tells you where. Do not confuse izotza (ice) with hotza (cold)."},
+    wordIds:["zerua","ostadarra","txingorra","trumoia","zaparrada","aterkia","izotza","freskoa","lehorra","hezea","itzala","klima"],
+    tip:[["say","Txingorra ari du.","It is hailing.","Hail falling right now follows the pattern of euria ari du."],["say","Fresko egiten du.","It is chilly.","This is the same pattern as hotz egiten du."],["pair",["tximista","the flash"],["trumoia","the sound that follows"]],["pair",["eguraldia","the weather on a given day"],["klima","the climate of a place"]],["note","Two of the new words already end in -a and never add another. They are zaparrada and klima. Tximista works the same way."],["say","Itzalean gaude.","We are in the shade.","The -ean tells you where."],["warn","Do not confuse izotza (ice) with hotza (cold)."]],
+  },
+  {
+    id:"l48_house",
+    pro:true,
+    num:67,
     title:"Around the House",
     titleEu:"Etxeko gauzak",
     emoji:"🛏️",
@@ -11276,7 +11301,7 @@ var LESSONS=[
   {
     id:"l49_family",
     pro:true,
-    num:67,
+    num:68,
     title:"Husbands, Cousins, and Neighbors",
     titleEu:"Senideak",
     emoji:"👪",
@@ -11289,7 +11314,7 @@ var LESSONS=[
   {
     id:"l57_school",
     pro:true,
-    num:68,
+    num:69,
     title:"School and Office",
     titleEu:"Eskola eta bulegoa",
     emoji:"\uD83C\uDFEB",
@@ -11302,7 +11327,7 @@ var LESSONS=[
   {
     id:"l52_farm",
     pro:true,
-    num:69,
+    num:70,
     title:"Farm and Forest Animals",
     titleEu:"Baserriko animaliak",
     emoji:"\uD83E\uDECF",
@@ -11315,7 +11340,7 @@ var LESSONS=[
   {
     id:"l53_sea",
     pro:true,
-    num:70,
+    num:71,
     title:"Creatures of the Sea and Sky",
     titleEu:"Itsasoa eta zerua",
     emoji:"\uD83D\uDC0B",
@@ -11328,7 +11353,7 @@ var LESSONS=[
   {
     id:"l55_feelingnouns",
     pro:true,
-    num:71,
+    num:72,
     title:"How You Are Feeling",
     titleEu:"Nola zauden",
     emoji:"😌",
@@ -11341,7 +11366,7 @@ var LESSONS=[
   {
     id:"l56_qualities",
     pro:true,
-    num:72,
+    num:73,
     title:"Clean, Mild, and Wide",
     titleEu:"Nolakoa den",
     emoji:"\uD83E\uDDFC",
@@ -11354,7 +11379,7 @@ var LESSONS=[
   {
     id:"l58_music",
     pro:true,
-    num:73,
+    num:74,
     title:"Music, Dance, and Pelota",
     titleEu:"Musika eta dantza",
     emoji:"\uD83C\uDFB5",
@@ -11367,7 +11392,7 @@ var LESSONS=[
   {
     id:"l59_festival",
     pro:true,
-    num:74,
+    num:75,
     title:"Festivals and the Cider House",
     titleEu:"Festak eta sagardotegia",
     emoji:"\uD83E\uDD73",
@@ -11380,7 +11405,7 @@ var LESSONS=[
   {
     id:"l60_colors3",
     pro:true,
-    num:75,
+    num:76,
     title:"More Colors",
     titleEu:"Kolore gehiago",
     emoji:"\uD83C\uDF08",
@@ -11393,7 +11418,7 @@ var LESSONS=[
   {
     id:"l61_town",
     pro:true,
-    num:76,
+    num:77,
     title:"Town and Government",
     titleEu:"Udala eta herria",
     emoji:"\uD83C\uDFDB\uFE0F",
@@ -11406,7 +11431,7 @@ var LESSONS=[
   {
     id:"l33_kitchen",
     pro:true,
-    num:77,
+    num:78,
     title:"In the Basque Kitchen",
     titleEu:"Sukaldean",
     emoji:"🍲",
@@ -11419,7 +11444,7 @@ var LESSONS=[
   {
     id:"l83_pot",
     pro:true,
-    num:78,
+    num:79,
     title:"What Goes in the Pot",
     titleEu:"Lapikoan",
     emoji:"🥘",
@@ -11432,7 +11457,7 @@ var LESSONS=[
   {
     id:"l34_land",
     pro:true,
-    num:79,
+    num:80,
     title:"The Land and the Coast",
     titleEu:"Lurra eta itsasoa",
     emoji:"🌊",
@@ -11445,7 +11470,7 @@ var LESSONS=[
   {
     id:"l35_feelings",
     pro:true,
-    num:80,
+    num:81,
     title:"More Feelings",
     titleEu:"Sentimendu gehiago",
     emoji:"💚",
@@ -11458,7 +11483,7 @@ var LESSONS=[
   {
     id:"l45_motion",
     pro:true,
-    num:81,
+    num:82,
     title:"Coming and Going",
     titleEu:"Joan eta etorri",
     emoji:"\uD83D\uDEB6",
@@ -11471,7 +11496,7 @@ var LESSONS=[
   {
     id:"l46_pastfuture",
     pro:true,
-    num:82,
+    num:83,
     title:"The Past and the Future",
     titleEu:"Iragana eta etorkizuna",
     emoji:"\uD83D\uDD70\uFE0F",
@@ -11484,7 +11509,7 @@ var LESSONS=[
   {
     id:"l47_measuring",
     pro:true,
-    num:83,
+    num:84,
     title:"Measuring and Percentages",
     titleEu:"Neurriak eta ehunekoak",
     emoji:"\uD83D\uDCCA",
@@ -11497,7 +11522,7 @@ var LESSONS=[
   {
     id:"l48_taste",
     pro:true,
-    num:84,
+    num:85,
     title:"Taste and Texture",
     titleEu:"Gazia eta gogorra",
     emoji:"\uD83E\uDDC2",
@@ -11510,7 +11535,7 @@ var LESSONS=[
   {
     id:"l49_character",
     pro:true,
-    num:85,
+    num:86,
     title:"What People Are Like",
     titleEu:"Nolakoa den jendea",
     emoji:"\uD83D\uDE42",
@@ -11523,7 +11548,7 @@ var LESSONS=[
   {
     id:"l50_shades",
     pro:true,
-    num:86,
+    num:87,
     title:"Shades of Color",
     titleEu:"Koloreen tonuak",
     emoji:"\uD83C\uDFA8",
@@ -11536,7 +11561,7 @@ var LESSONS=[
   {
     id:"l51_working",
     pro:true,
-    num:87,
+    num:88,
     title:"Work and a Living",
     titleEu:"Lana eta bizibidea",
     emoji:"\uD83D\uDCBC",
@@ -11549,7 +11574,7 @@ var LESSONS=[
   {
     id:"l52_insidebody",
     pro:true,
-    num:88,
+    num:89,
     title:"Inside the Body",
     titleEu:"Barruko gorputza",
     emoji:"\uD83E\uDEC1",
@@ -11562,7 +11587,7 @@ var LESSONS=[
   {
     id:"l53_familychanges",
     pro:true,
-    num:89,
+    num:90,
     title:"How Families Change",
     titleEu:"Familia aldatzen denean",
     emoji:"\uD83D\uDC8D",
@@ -11575,7 +11600,7 @@ var LESSONS=[
   {
     id:"l54_tradition",
     pro:true,
-    num:90,
+    num:91,
     title:"Culture and Tradition",
     titleEu:"Kultura eta ohiturak",
     emoji:"\uD83C\uDFB6",
@@ -11588,7 +11613,7 @@ var LESSONS=[
   {
     id:"l56_democracy",
     pro:true,
-    num:91,
+    num:92,
     title:"Democracy and Rights",
     titleEu:"Demokrazia eta eskubideak",
     emoji:"\uD83D\uDDF3\uFE0F",
@@ -11601,7 +11626,7 @@ var LESSONS=[
   {
     id:"l57_peoples",
     pro:true,
-    num:92,
+    num:93,
     title:"A Language and Its People",
     titleEu:"Hizkuntza eta herria",
     emoji:"\uD83D\uDDE3\uFE0F",
@@ -11614,7 +11639,7 @@ var LESSONS=[
   {
     id:"l77_oldtown",
     pro:true,
-    num:93,
+    num:94,
     title:"Streets and the Old Town",
     titleEu:"Kaleak eta alde zaharra",
     emoji:"🏰",
@@ -11627,7 +11652,7 @@ var LESSONS=[
   {
     id:"l78_cityrun",
     pro:true,
-    num:94,
+    num:95,
     title:"How a Town Is Run",
     titleEu:"Hiriko zerbitzuak",
     emoji:"🏗️",
@@ -11640,7 +11665,7 @@ var LESSONS=[
   {
     id:"l79_house",
     pro:true,
-    num:95,
+    num:96,
     title:"The Shape of a House",
     titleEu:"Baserria eta etxea",
     emoji:"🏡",
@@ -11653,7 +11678,7 @@ var LESSONS=[
   {
     id:"l80_fittings",
     pro:true,
-    num:96,
+    num:97,
     title:"Machines and Fittings",
     titleEu:"Etxeko gailuak",
     emoji:"🔌",
@@ -11666,7 +11691,7 @@ var LESSONS=[
   {
     id:"l81_wild",
     pro:true,
-    num:97,
+    num:98,
     title:"Wild Neighbors",
     titleEu:"Animalia basatiak",
     emoji:"🦊",
@@ -11679,7 +11704,7 @@ var LESSONS=[
   {
     id:"l82_classes",
     pro:true,
-    num:98,
+    num:99,
     title:"Classes of Animal",
     titleEu:"Ugaztunak eta narrastiak",
     emoji:"🐾",
@@ -11692,7 +11717,7 @@ var LESSONS=[
   {
     id:"l30_lineage",
     pro:true,
-    num:99,
+    num:100,
     title:"The Family Line",
     titleEu:"Gure arbasoak",
     emoji:"🧬",
@@ -11705,7 +11730,7 @@ var LESSONS=[
   {
     id:"l31_leaving",
     pro:true,
-    num:100,
+    num:101,
     title:"Leaving and Returning",
     titleEu:"Joatea eta itzultzea",
     emoji:"✈️",
@@ -11718,7 +11743,7 @@ var LESSONS=[
   {
     id:"l32_language",
     pro:true,
-    num:101,
+    num:102,
     title:"The Language Itself",
     titleEu:"Gure hizkuntza",
     emoji:"📖",
@@ -11731,7 +11756,7 @@ var LESSONS=[
   {
     id:"l36_society",
     pro:true,
-    num:102,
+    num:103,
     title:"Society and the Common Good",
     titleEu:"Gizartea",
     emoji:"⚖️",
@@ -11744,7 +11769,7 @@ var LESSONS=[
   {
     id:"l37_feelings2",
     pro:true,
-    num:103,
+    num:104,
     title:"The Harder Feelings",
     titleEu:"Sentimendu gogorrak",
     emoji:"🕊️",
@@ -11757,7 +11782,7 @@ var LESSONS=[
   {
     id:"l38_world",
     pro:true,
-    num:104,
+    num:105,
     title:"The Living World",
     titleEu:"Mundu bizia",
     emoji:"🌍",
@@ -11770,7 +11795,7 @@ var LESSONS=[
   {
     id:"l64_enterprise",
     pro:true,
-    num:105,
+    num:106,
     title:"Enterprise and Strategy",
     titleEu:"Enpresa eta estrategia",
     emoji:"\uD83D\uDCC8",
@@ -11783,7 +11808,7 @@ var LESSONS=[
   {
     id:"l65_labor",
     pro:true,
-    num:106,
+    num:107,
     title:"Organized Labor",
     titleEu:"Sindikalismoa",
     emoji:"\uD83D\uDEE0\uFE0F",
@@ -11796,7 +11821,7 @@ var LESSONS=[
   {
     id:"l66_data",
     pro:true,
-    num:107,
+    num:108,
     title:"Numbers and Data",
     titleEu:"Zenbakiak eta datuak",
     emoji:"\uD83D\uDD22",
@@ -11809,7 +11834,7 @@ var LESSONS=[
   {
     id:"l67_systems",
     pro:true,
-    num:108,
+    num:109,
     title:"The Body's Systems",
     titleEu:"Gorputzaren sistemak",
     emoji:"\uD83E\uDE7B",
@@ -11822,7 +11847,7 @@ var LESSONS=[
   {
     id:"l68_gastronomy",
     pro:true,
-    num:109,
+    num:110,
     title:"Gastronomy",
     titleEu:"Gastronomia",
     emoji:"\uD83C\uDF73",
@@ -11835,7 +11860,7 @@ var LESSONS=[
   {
     id:"l69_eras",
     pro:true,
-    num:110,
+    num:111,
     title:"Eras and Deadlines",
     titleEu:"Garaiak eta epeak",
     emoji:"\u23F3",
@@ -11848,7 +11873,7 @@ var LESSONS=[
   {
     id:"l70_nuance",
     pro:true,
-    num:111,
+    num:112,
     title:"Nuance and Shade",
     titleEu:"Ñabardurak",
     emoji:"\uD83D\uDD8C\uFE0F",
@@ -11861,7 +11886,7 @@ var LESSONS=[
   {
     id:"l71_courtesy",
     pro:true,
-    num:112,
+    num:113,
     title:"Courtesy and Good Wishes",
     titleEu:"Adeitasuna",
     emoji:"\uD83E\uDD1D",
@@ -11874,7 +11899,7 @@ var LESSONS=[
   {
     id:"l72_pairs",
     pro:true,
-    num:113,
+    num:114,
     title:"Rich, Poor, and Precise",
     titleEu:"Aberatsa eta pobrea",
     emoji:"\u2696\uFE0F",
@@ -11887,7 +11912,7 @@ var LESSONS=[
   {
     id:"l73_cannot",
     pro:true,
-    num:114,
+    num:115,
     title:"What Cannot Be",
     titleEu:"Ezinezkoa",
     emoji:"\uD83E\uDDE9",
@@ -11900,7 +11925,7 @@ var LESSONS=[
   {
     id:"l74_nation",
     pro:true,
-    num:115,
+    num:116,
     title:"Nation and Sovereignty",
     titleEu:"Herria eta burujabetza",
     emoji:"\uD83D\uDD4A\uFE0F",
@@ -12403,6 +12428,14 @@ var LESSON_ES={
  "intro":"Esta lección va de una tormenta en el cielo a los animales del bosque. El nombre de uno de ellos se explica a menudo como ratón viejo.",
  "gtitle":"Piezas que ya conoces",
  "tip":[["note","Varias palabras de esta lección se forman con otras que ya conoces."],["note","Saguzarra es un murciélago. A menudo se explica como ratón viejo, de sagu y un zahar acortado."],["build",[["basa","salvaje"],["urde","cerdo"]],"basurdea","jabalí"],["note","La a de basa cae cuando las piezas se unen."],["note","Sugegorria, víbora, es literalmente serpiente roja."],["note","Ilargia (luna) puede venir de hil (mes) y argi (luz), aunque se discute."],["warn","No confundas hotsa (sonido) con hotza (frío). Hotsa lleva ts y hotza lleva tz."]]
+},
+"l91_sky":{
+ "h":"b9c4f809",
+ "title":"El cielo y el tiempo",
+ "blurb":"Arcoíris, granizo, truenos y cómo está el aire.",
+ "intro":"Con estas palabras puedes decir qué pasa en el cielo, qué llevar contigo y cómo está el aire. También aprenderás la diferencia entre el tiempo de un día y el clima de un lugar.",
+ "gtitle":"Patrones que conoces de la lluvia y la nieve",
+ "tip":[["say","Txingorra ari du.","Está granizando.","El granizo que cae ahora mismo sigue el patrón de euria ari du."],["say","Fresko egiten du.","Hace fresco.","Es el mismo patrón que hotz egiten du."],["pair",["tximista","el destello"],["trumoia","el sonido que lo sigue"]],["pair",["eguraldia","el tiempo de un día concreto"],["klima","el clima de un lugar"]],["note","Dos de las palabras nuevas ya terminan en -a y nunca añaden otra. Son zaparrada y klima. Tximista funciona igual."],["say","Itzalean gaude.","Estamos a la sombra.","La terminación -ean indica dónde."],["warn","No confundas izotza (hielo) con hotza (frío)."]]
 },
 "l48_house":{
  "h":"de20e756",
@@ -13116,6 +13149,7 @@ var MARK_WORDS_LESSONS={
   l45_ill:["buruko mina dut","sendatu"],
   l46_trees:["larre","akelarre","harritu"],
   l47_weather:["sagu","zahar","basa","sugegorria","hil","argi","hotza"],
+  l91_sky:["euria ari du","hotz egiten du","eguraldia","tximista","hotza","-a","-ean"],
   l48_house:["errezela","buru","lepokoa","zoroa","-a"],
   l49_family:["kide","ezkondu","ezkonlaguna","ezkon-"],
   l50_talk:[],

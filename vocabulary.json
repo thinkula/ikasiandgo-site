@@ -8955,6 +8955,198 @@
       }
     },
     {
+      "id": "zerua",
+      "basque": "Zerua",
+      "english": "Sky",
+      "spanish": "Cielo",
+      "cefr": "A2",
+      "topic": "nature",
+      "pronunciation": "SEH-roo-ah",
+      "notes": "Zerua is the sky. It can also mean heaven. Zeru izartsua is a starry sky.",
+      "notesEs": "Zerua es el cielo. También puede ser el cielo de la religión. Zeru izartsua es un cielo estrellado.",
+      "example": {
+        "basque": "Zerua garbi dago.",
+        "english": "The sky is clear.",
+        "spanish": "El cielo está despejado."
+      }
+    },
+    {
+      "id": "aterkia",
+      "basque": "Aterkia",
+      "english": "Umbrella",
+      "spanish": "Paraguas",
+      "cefr": "A2",
+      "topic": "nature",
+      "pronunciation": "ah-TER-kee-ah",
+      "notes": "Aterkia is an umbrella. Euritakoa is another word for it. Euritakoa can also be clothing for the rain.",
+      "notesEs": "Aterkia es un paraguas. Euritakoa es otra palabra para lo mismo. Euritakoa también puede ser ropa para la lluvia.",
+      "example": {
+        "basque": "Aterkia hartu dut.",
+        "english": "I have taken the umbrella.",
+        "spanish": "He cogido el paraguas."
+      }
+    },
+    {
+      "id": "izotza",
+      "basque": "Izotza",
+      "english": "Ice / Frost",
+      "spanish": "Hielo / Helada",
+      "cefr": "A2",
+      "topic": "nature",
+      "pronunciation": "ee-SOH-tsah",
+      "notes": "Izotza is ice. It can also mean frost. Izotz puska bat is a piece of ice. Izozkia (ice cream) is built on izotz.",
+      "notesEs": "Izotza es hielo. También puede ser una helada. Izotz puska bat es un trozo de hielo. Izozkia (helado) se forma con izotz.",
+      "example": {
+        "basque": "Errepidean izotza zegoen.",
+        "english": "There was ice on the road.",
+        "spanish": "Había hielo en la carretera."
+      }
+    },
+    {
+      "id": "ostadarra",
+      "basque": "Ostadarra",
+      "english": "Rainbow",
+      "spanish": "Arcoíris",
+      "cefr": "A2",
+      "topic": "nature",
+      "pronunciation": "os-tah-DAR-rah",
+      "notes": "Ostadarra is a rainbow. Ostadarraren koloreak are the colors of the rainbow. In Navarre and the north of the Basque Country it is also called ortzadarra.",
+      "notesEs": "Ostadarra es el arcoíris. Ostadarraren koloreak son los colores del arcoíris. En Navarra y en el norte de Euskal Herria también se llama ortzadarra.",
+      "example": {
+        "basque": "Ostadarra agertu da.",
+        "english": "A rainbow has appeared.",
+        "spanish": "Ha aparecido el arcoíris."
+      }
+    },
+    {
+      "id": "zaparrada",
+      "basque": "Zaparrada",
+      "english": "Downpour",
+      "spanish": "Chaparrón",
+      "cefr": "B1",
+      "topic": "nature",
+      "pronunciation": "sah-par-RAH-dah",
+      "notes": "Zaparrada is a heavy shower of rain. The final -a is part of the word, so zaparrada bat is a downpour.",
+      "notesEs": "Zaparrada es un chaparrón. La -a final forma parte de la palabra, así que zaparrada bat es un chaparrón.",
+      "example": {
+        "basque": "Zaparrada ederra bota du.",
+        "english": "There has been quite a downpour.",
+        "spanish": "Ha caído un buen chaparrón."
+      }
+    },
+    {
+      "id": "freskoa",
+      "basque": "Freskoa",
+      "english": "Cool / Fresh",
+      "spanish": "Fresco",
+      "cefr": "A2",
+      "topic": "adjectives",
+      "pronunciation": "FRES-koh-ah",
+      "notes": "Freskoa is cool or fresh. Haize freskoa is a cool wind. Arrain freskoa is fresh fish.",
+      "notesEs": "Freskoa es fresco. Haize freskoa es un viento fresco. Arrain freskoa es pescado fresco.",
+      "example": {
+        "basque": "Fresko egiten du.",
+        "english": "It is chilly.",
+        "spanish": "Hace fresco."
+      }
+    },
+    {
+      "id": "lehorra",
+      "basque": "Lehorra",
+      "english": "Dry",
+      "spanish": "Seco",
+      "cefr": "A2",
+      "topic": "adjectives",
+      "pronunciation": "leh-OR-rah",
+      "notes": "Lehorra is dry. Haize lehorra is a dry wind. Arropa lehorrak are dry clothes. The opposite is bustia (wet).",
+      "notesEs": "Lehorra es seco. Haize lehorra es un viento seco. Arropa lehorrak es ropa seca. Lo contrario es bustia (mojado).",
+      "example": {
+        "basque": "Erriberako klima lehorra da.",
+        "english": "The climate of the Ribera of Navarre is dry.",
+        "spanish": "El clima de la Ribera de Navarra es seco."
+      }
+    },
+    {
+      "id": "hezea",
+      "basque": "Hezea",
+      "english": "Humid / Damp",
+      "spanish": "Húmedo",
+      "cefr": "B1",
+      "topic": "adjectives",
+      "pronunciation": "EH-seh-ah (h is silent)",
+      "notes": "Hezea is humid or damp. Haize hezea is a damp wind. Said of wood, heze means not yet dry. Egur hezea is green wood.",
+      "notesEs": "Hezea es húmedo. Haize hezea es un viento húmedo. Dicho de la madera, heze significa que aún no está seca. Egur hezea es leña verde.",
+      "example": {
+        "basque": "Galiziako klima hezea da.",
+        "english": "The climate of Galicia is humid.",
+        "spanish": "El clima de Galicia es húmedo."
+      }
+    },
+    {
+      "id": "itzala",
+      "basque": "Itzala",
+      "english": "Shade / Shadow",
+      "spanish": "Sombra",
+      "cefr": "A2",
+      "topic": "nature",
+      "pronunciation": "ee-TSAH-lah",
+      "notes": "Itzala is shade or a shadow. Itzalean is in the shade. Zuhaitzen itzala is the shadow of the trees.",
+      "notesEs": "Itzala es sombra. Itzalean es a la sombra. Zuhaitzen itzala es la sombra de los árboles.",
+      "example": {
+        "basque": "Itzalean gaude.",
+        "english": "We are in the shade.",
+        "spanish": "Estamos a la sombra."
+      }
+    },
+    {
+      "id": "klima",
+      "basque": "Klima",
+      "english": "Climate",
+      "spanish": "Clima",
+      "cefr": "B1",
+      "topic": "nature",
+      "pronunciation": "KLEE-mah",
+      "notes": "Klima is climate. The final -a is part of the word, so klima bat is a climate. Euskal Herriko klima is the climate of the Basque Country.",
+      "notesEs": "Klima es el clima. La -a final forma parte de la palabra, así que klima bat es un clima. Euskal Herriko klima es el clima de Euskal Herria.",
+      "example": {
+        "basque": "Hango klima epela da.",
+        "english": "The climate there is mild.",
+        "spanish": "El clima de allí es templado."
+      }
+    },
+    {
+      "id": "txingorra",
+      "basque": "Txingorra",
+      "english": "Hail",
+      "spanish": "Granizo",
+      "cefr": "A2",
+      "topic": "nature",
+      "pronunciation": "cheen-GOR-rah",
+      "notes": "Txingorra is hail. Txingorra egin du is \"It has hailed.\" Kazkabarra is another word for hail, used mostly in Gipuzkoa.",
+      "notesEs": "Txingorra es granizo. Txingorra egin du es \"Ha granizado\". Kazkabarra es otra palabra para el granizo y se usa sobre todo en Gipuzkoa.",
+      "example": {
+        "basque": "Txingorra ari du.",
+        "english": "It is hailing.",
+        "spanish": "Está granizando."
+      }
+    },
+    {
+      "id": "trumoia",
+      "basque": "Trumoia",
+      "english": "Thunder",
+      "spanish": "Trueno",
+      "cefr": "A2",
+      "topic": "nature",
+      "pronunciation": "troo-MOY-ah",
+      "notes": "Trumoia is thunder. Trumoia jo is to thunder. Tximista (lightning) comes first, and trumoia is the sound that follows.",
+      "notesEs": "Trumoia es el trueno. Trumoia jo es tronar. Tximista (relámpago) va primero y trumoia es el sonido que lo sigue.",
+      "example": {
+        "basque": "Trumoiaren zaratak behiak beldurtu ditu.",
+        "english": "The noise of the thunder has frightened the cows.",
+        "spanish": "El ruido del trueno ha asustado a las vacas."
+      }
+    },
+    {
       "id": "tripak",
       "basque": "Tripak",
       "english": "Guts / Bowels / Intestines",
