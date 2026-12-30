@@ -4608,7 +4608,7 @@ function BrowseScreen(props){
         )}
         {quizzable.length>0&&(filterLvl!=="all"||filterTopic!=="all"||query)&&(
           <div style={{marginBottom:8,padding:"10px 14px",backgroundColor:"#EDFAF3",borderRadius:12,display:"flex",alignItems:"center",justifyContent:"space-between",border:"1px solid #D4EDE0"}}>
-            <span style={{fontSize:13,color:"#19A85A",fontWeight:600}}>{quizzable.length<filtered.length?TX(numFmt(quizzable.length)+" of "+numFmt(filtered.length)+" unlocked",numFmt(quizzable.length)+" de "+numFmt(filtered.length)+" desbloqueadas"):TX(quizzable.length+" word"+(quizzable.length!==1?"s":"")+" match",quizzable.length+(quizzable.length!==1?" palabras coinciden":" palabra coincide"))}</span>
+            <span style={{fontSize:13,color:"#19A85A",fontWeight:600}}>{quizzable.length<filtered.length?TX(numFmt(quizzable.length)+" of "+numFmt(filtered.length)+" unlocked",numFmt(quizzable.length)+" de "+numFmt(filtered.length)+" desbloqueadas"):TX(quizzable.length+(quizzable.length!==1?" words match":" word matches"),quizzable.length+(quizzable.length!==1?" palabras coinciden":" palabra coincide"))}</span>
             <button onClick={function(){_BROWSE_KEEP={query:query,lvl:filterLvl,topic:filterTopic};if(onQuiz)onQuiz(quizzable);}} style={{backgroundColor:"#19A85A",border:"none",borderRadius:10,padding:"7px 14px",fontSize:12,fontWeight:800,color:"#fff",cursor:"pointer",fontFamily:"inherit"}}>
               {TX("Quiz ","Test ")}{Math.min(quizzable.length,20)}
             </button>
