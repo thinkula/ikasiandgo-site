@@ -14,6 +14,7 @@
     "check-lessons": "node tools/check-lessons.js",
     "check-numbers": "node tools/check-numbers.js",
     "check-time": "node tools/check-time.js",
+    "check-date": "node tools/check-date.js",
     "check-weather": "node tools/check-weather.js",
     "check-trip": "node tools/check-trip.js",
     "check-reminder": "node tools/check-reminder.js",

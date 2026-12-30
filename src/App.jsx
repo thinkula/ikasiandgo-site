@@ -2836,9 +2836,9 @@ function App(){
   function leavePaywall(){setScreen(paywallFrom.current||"home");}
   // Every screen opens at its top. The page kept its scroll position across
   // screens, so opening the progress screen from low on the home screen showed
-  // it part-way down. The lesson list is the exception: it goes back to where
-  // it was left (see _LEARN_KEEP).
-  useEffect(function(){try{window.scrollTo(0,screen==="learn"&&_LEARN_KEEP?_LEARN_KEEP.y:0);}catch(e){}},[screen]);
+  // it part-way down. The lesson and story lists are the exceptions: they go
+  // back to where they were left (see _LEARN_KEEP and _STORY_KEEP).
+  useEffect(function(){var keep=screen==="learn"?_LEARN_KEEP:screen==="story"?_STORY_KEEP:null;try{window.scrollTo(0,keep?keep.y:0);}catch(e){}},[screen]);
   var _s1=useState(null);var cfg=_s1[0];var setCfg=_s1[1];
   var _s2=useState([]);var questions=_s2[0];var setQs=_s2[1];
   var _s3=useState([]);var results=_s3[0];var setResults=_s3[1];
@@ -3296,7 +3296,7 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
         </div>
       </div>
     )}
-  {!isBooting&&screen==="home"&&<HomeScreen reminder={remProps} proPrice={rcPrice} onStart={startQuiz} isPro={isProOrTrial} isTrialActive={isTrialActive} trialUntil={trialUntil} trialEnded={trialUsed&&!isTrialActive&&!isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} streak={streak} longest={longest} streakLoaded={streakLoaded} dailyGoal={dailyGoal} todayCount={todayCount} streakToday={streakToday} streakFrozen={streakFrozen} lastOpened={lastOpened} trip={trip} txikiHello={txikiHello} onTrip={function(){_TRIP_OPEN=null;setScreen("trip");}} onSetDailyGoal={function(g){setDailyGoal(g);if(countDay.current===localDay())tripCheck(todayCount,g);STORE.set("daily_goal",String(g)).catch(function(){});STORE.set("today_goal_"+localDay(),String(g)).catch(function(){});}} onUseStreakFreeze={armStreakFreeze} srsStats={srsStats} srsLoaded={srsLoaded} dueWords={dueWords} onReview={function(){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");}} onBrowse={function(wordId){_BROWSE_KEEP=null;browseBack.current="home";setBrowseWord(typeof wordId==="string"?wordId:null);setScreen("browse");}} onGames={function(){setScreen("games");}} onStories={function(){setScreen("story");}} onProgress={function(){setScreen("progress");}} onLearn={function(){_LEARN_KEEP=null;setScreen("learn");}} onUpgrade={openPro} onReplayIntro={function(){setShowOnb(true);}} onFeedback={function(){setScreen("feedback");}} onMenu={function(){setScreen("menu");}} totalSessions={totalSess} srsData={srsData} vocabVersion={vocabVersion} offline={vocabNet==="offline"}/>}
+  {!isBooting&&screen==="home"&&<HomeScreen reminder={remProps} proPrice={rcPrice} onStart={startQuiz} isPro={isProOrTrial} isTrialActive={isTrialActive} trialUntil={trialUntil} trialEnded={trialUsed&&!isTrialActive&&!isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} streak={streak} longest={longest} streakLoaded={streakLoaded} dailyGoal={dailyGoal} todayCount={todayCount} streakToday={streakToday} streakFrozen={streakFrozen} lastOpened={lastOpened} trip={trip} txikiHello={txikiHello} onTrip={function(){_TRIP_OPEN=null;setScreen("trip");}} onSetDailyGoal={function(g){setDailyGoal(g);if(countDay.current===localDay())tripCheck(todayCount,g);STORE.set("daily_goal",String(g)).catch(function(){});STORE.set("today_goal_"+localDay(),String(g)).catch(function(){});}} onUseStreakFreeze={armStreakFreeze} srsStats={srsStats} srsLoaded={srsLoaded} dueWords={dueWords} onReview={function(){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");}} onBrowse={function(wordId){_BROWSE_KEEP=null;browseBack.current="home";setBrowseWord(typeof wordId==="string"?wordId:null);setScreen("browse");}} onGames={function(){setScreen("games");}} onStories={function(){_STORY_KEEP=null;setScreen("story");}} onProgress={function(){setScreen("progress");}} onLearn={function(){_LEARN_KEEP=null;setScreen("learn");}} onUpgrade={openPro} onReplayIntro={function(){setShowOnb(true);}} onFeedback={function(){setScreen("feedback");}} onMenu={function(){setScreen("menu");}} totalSessions={totalSess} srsData={srsData} vocabVersion={vocabVersion} offline={vocabNet==="offline"}/>}
     {screen==="quiz"&&<QuizScreen questions={questions} onFinish={finishQuiz} onExit={leaveQuiz} srsData={srsData} quizTopic={cfg?cfg.topic:"all"} quizLevel={cfg?cfg.cefr:null} quizLabel={mistakesRound?TX("Practice mistakes","Practicar errores"):quizOrigin==="skip"&&skipPending.current?TX("Skip to Chapter "+skipPending.current.chapter,"Saltar al capítulo "+skipPending.current.chapter):quizOrigin==="learn"?TX("Lesson practice","Práctica de la lección"):quizOrigin==="review"?TX("Review","Repaso"):cfg?null:TX("Practice","Práctica")} onAutoSave={function(res){updateSRS(res).catch(function(){});}}/>}
     {screen==="results"&&<ResultsScreen trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} results={results} streak={streak} longest={longest} totalSessions={totalSess} srsStats={srsStats} isPro={isProOrTrial} sessionHistory={sessionHistory} isLesson={quizOrigin==="learn"||quizOrigin==="skip"} lessonDone={lessonJustDone} skip={skipResult} masteredBefore={masteredBefore.current} milestoneSeen={milestoneSeen.current} onMilestone={function(m){milestoneSeen.current=m;STORE.set("milestone_seen",String(m)).catch(function(){});}} memoryChanged={srsChanges.current>0} planned={partialRun} nextLabel={quizOrigin==="browse"?TX("Practice again \u2192","Practicar otra vez \u2192"):quizOrigin==="review"?(dueWords.length?TX("Review "+Math.min(dueWords.length,20)+" more \u2192","Repasar "+Math.min(dueWords.length,20)+" más \u2192"):TX("Done \u2192","Listo \u2192")):null} onRetry={function(ids){if(ids&&ids.length){if(cfg){startQuiz(cfg,ids,true);}else if(customQuizWords&&customQuizWords.length){var filt=customQuizWords.filter(function(w){return ids.indexOf(w.id)!==-1;});if(filt.length)startCustomQuiz(filt,quizOrigin,true);else startCustomQuiz(customQuizWords,quizOrigin);}else if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}else{if(quizOrigin==="review"){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");else{setQuizOrigin(null);setScreen("home");}}else if(cfg)startQuiz(cfg,[]);else if(customBase.current&&customBase.current.length)startCustomQuiz(customBase.current,quizOrigin);else if(customQuizWords&&customQuizWords.length)startCustomQuiz(customQuizWords,quizOrigin);else if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}}} onHome={function(){var toBrowse=quizOrigin==="browse";setQuizOrigin(null);setScreen(toBrowse?"browse":"home");}} homeLabel={quizOrigin==="browse"?TX("Back to words","Volver a las palabras"):null} onBackToLessons={function(){setQuizOrigin(null);setScreen("learn");}} onUpgrade={openPro} streakFrozen={streakFrozen} onUseStreakFreeze={armStreakFreeze}/>}
     {screen==="paywall"&&<PaywallScreen
@@ -7620,6 +7620,7 @@ function EguraldiaScreen(props){
 // Erlojua, the clock (Pro). It opens from Ordutegi and from Tools. The time now in digits, on a face,
 // and in Basque from euTime, with what each piece means and the rule behind
 // it. The arrows step five minutes to look at other times; Now goes back.
+// Today's date sits below, from euDate. It stays today when the time moves.
 function ErlojuaScreen(props){
   var onBack=props.onBack;
   var _now=useState(function(){return new Date();});var now=_now[0];var setNow=_now[1];
@@ -7650,6 +7651,11 @@ function ErlojuaScreen(props){
   var meaning=euTimeMeaning(h,m,es);
   var digits=(h<10?"0":"")+h+":"+(m<10?"0":"")+m;
   var bare=EU_HOUR_BARE[h%12];
+  var date=euDate(new Date());
+  var dateNote=TX("Basque dates go from biggest to smallest. The year comes first, then the month and the day. The day of the week goes last.","En euskera la fecha va de mayor a menor. Primero va el año y después el mes y el día. El día de la semana va al final.");
+  if(date.day===1)dateNote+=TX(" For the 1st, Basque also uses lehena (first), as in "+date.month+" lehena."," Para el día 1 también se usa lehena (primero), como en "+date.month+" lehena.");
+  if(date.day===11)dateNote+=TX(" Hamaika (eleven) already ends in -a, so 11 takes no ending."," Hamaika (once) ya termina en -a, así que el 11 no lleva terminación.");
+  if(date.day===31)dateNote+=TX(" Hogeita hamaika (thirty-one) already ends in -a, so 31 takes no ending."," Hogeita hamaika (treinta y uno) ya termina en -a, así que el 31 no lleva terminación.");
   var note;
   if(m===0)note=TX("On the hour, say the hour alone. Only one o'clock is singular, ordu bata. Two o'clock keeps ordu, ordu biak, and from three on the number stands alone, as in hirurak.","En punto se dice solo la hora. Solo la una va en singular, ordu bata. Las dos llevan ordu, ordu biak, y desde las tres el número va solo, como en hirurak.");
   else if(m===15)note=TX("Quarter past is eta laurden, and a quarter. The Basque Language Academy also accepts the plural on laurden, as in "+bare+" eta laurdenak.","Y cuarto es eta laurden, y un cuarto. La Academia de la Lengua Vasca también acepta el plural en laurden, como en "+bare+" eta laurdenak.");
@@ -7716,6 +7722,25 @@ function ErlojuaScreen(props){
             </div>
           )}
           <p style={{margin:"14px 0 0",fontSize:12,color:"#8E8E93",fontWeight:500,lineHeight:1.45}}>{TX("Basque speech uses the 12-hour clock, with a word in front for the part of the day. Written times use 24 hours, like the digits above.","Al hablar, el euskera usa el reloj de 12 horas, con una palabra delante para la parte del día. Por escrito se usan las 24 horas, como en los números de arriba.")}</p>
+        </div>
+
+        <div style={{backgroundColor:"#fff",borderRadius:22,padding:"16px",boxShadow:"0 2px 12px rgba(0,0,0,0.08)",marginTop:12}}>
+          <p style={label}>{TX("TODAY'S DATE","LA FECHA DE HOY")}</p>
+          <p style={{margin:0,fontSize:20,fontWeight:900,color:"#0C4A6E",letterSpacing:-0.3,lineHeight:1.25}}>{date.text}</p>
+          <p style={{margin:"4px 0 0",fontSize:13,color:"#6B6B70",fontWeight:600}}>{cap(es?date.es:date.en)}</p>
+          <div style={{display:"flex",flexWrap:"wrap",gap:8,marginTop:12}}>
+            {date.parts.map(function(p,i){return(
+              <div key={i} style={{backgroundColor:"#EFF6FF",borderRadius:12,padding:"7px 11px"}}>
+                <p style={{margin:0,fontSize:15,fontWeight:900,color:"#0369A1"}}>{p.w}</p>
+                <p style={{margin:"1px 0 0",fontSize:11,fontWeight:600,color:"#6B6B70"}}>{es?p.es:p.en}</p>
+              </div>
+            );})}
+          </div>
+          <p style={{margin:"14px 0 0",fontSize:13,color:"#3A3A3C",fontWeight:600,lineHeight:1.45}}>{dateNote}</p>
+          <div style={{marginTop:14}}>
+            <p style={label}>{TX("SAID ALOUD","EN VOZ ALTA")}</p>
+            <p style={{margin:0,fontSize:15,fontWeight:800,color:"#0C4A6E",lineHeight:1.4}}>{cap(date.spoken)}</p>
+          </div>
         </div>
       </div>
     </div>
@@ -8606,6 +8631,44 @@ function euTimeMeaning(h24,m,es){
   if(m<30)return (m%5===0?EN_NUM[m]:m===1?"one minute":EN_NUM[m]+" minutes")+" past "+EN_NUM[h12];
   if(m===45)return "quarter to "+EN_NUM[n12];
   return (k%5===0?EN_NUM[k]:k===1?"one minute":EN_NUM[k]+" minutes")+" to "+EN_NUM[n12];
+}
+// The date, from Euskaltzaindia's Araua 203 section 15 (Data adieraztea, 2025):
+// year, month, day, with the day of the week after a comma. The endings follow
+// the number as it is said (A203 section 12): 2025eko for bost, 2026ko for sei.
+// Hamaika already ends in -a, so 11 and 31 take no article (A203 12.1). The
+// month and day names match the vocabulary cards (check-date.js).
+var EU_MONTHS=["urtarrila","otsaila","martxoa","apirila","maiatza","ekaina","uztaila","abuztua","iraila","urria","azaroa","abendua"];
+var EU_WEEKDAYS=["igandea","astelehena","asteartea","asteazkena","osteguna","ostirala","larunbata"];
+var EN_MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var ES_MONTHS=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+var EN_WEEKDAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var ES_WEEKDAYS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+// Years from 2000 to 2999 in words. Eta follows mila only when no other eta
+// comes later: bi mila eta hogeita sei, bi mila ehun eta bat (A203 section 4).
+function euYearWords(y){
+  var k=Math.floor(y/1000),n=y%1000,head=(k===1?"":EU_UNITS[k]+" ")+"mila";
+  if(!n)return head;
+  return head+(n<100||n%100===0?" eta ":" ")+euNumber(n);
+}
+// -ko after a vowel, -eko after a consonant. A final r doubles: hamarreko.
+function euKo(word){return word+(/[aeiou]$/.test(word)?"ko":/r$/.test(word)?"reko":"eko");}
+function euArticle(word){return /a$/.test(word)?word:word+(/r$/.test(word)?"ra":"a");}
+function enOrdinal(d){return d+(d>10&&d<14?"th":["th","st","nd","rd"][d%10]||"th");}
+// euDate(date) -> {text, spoken, parts, en, es}. parts are the written pieces
+// with their meanings, each {w, en, es}.
+function euDate(date){
+  var y=date.getFullYear(),mo=date.getMonth(),d=date.getDate(),wd=date.getDay();
+  var yw=euYearWords(y),dw=euUnder100(d);
+  var month=EU_MONTHS[mo]+"ren",day=d+(/a$/.test(dw)?"":"a");
+  var year=y+euKo(yw).slice(yw.length).replace(/^r/,"");
+  return {
+    text:year+" "+month+" "+day+", "+EU_WEEKDAYS[wd],
+    spoken:euKo(yw)+" "+month+" "+euArticle(dw)+", "+EU_WEEKDAYS[wd],
+    en:EN_WEEKDAYS[wd]+", "+EN_MONTHS[mo]+" "+d+", "+y,
+    es:ES_WEEKDAYS[wd]+", "+d+" de "+ES_MONTHS[mo]+" de "+y,
+    month:month,day:d,
+    parts:[{w:year,en:"of "+y,es:"de "+y},{w:month,en:"of "+EN_MONTHS[mo],es:"de "+ES_MONTHS[mo]},{w:day,en:"the "+enOrdinal(d),es:"el "+d},{w:EU_WEEKDAYS[wd],en:EN_WEEKDAYS[wd],es:ES_WEEKDAYS[wd]}]
+  };
 }
 var KALK_OP_WORD={"+":"gehi","−":"ken","×":"bider","÷":"zati"};
 // Each level is a range of answers. No number in a sum is above the level's
@@ -14151,12 +14214,15 @@ function storiesOk(arr){
 var STORY_CATS={story:{label:TX("Story","Historia"),emoji:"📖"},folktale:{label:TX("Legend","Leyenda"),emoji:"🏔️"},dialogue:{label:TX("Dialogue","Diálogo"),emoji:"💬"}};
 var STORY_LEVEL_C={A1:"#F97316",A2:"#0891B2",B1:"#9B5DE5",B2:"#F72585"};
 
+// Where the story list was when a story or the Pro page was opened from it, the
+// same as _LEARN_KEEP. Opening Read from Home starts at the top.
+var _STORY_KEEP=null;
 function StoryScreen(props){
   var onBack=props.onBack,isPro=props.isPro,onUpgrade=props.onUpgrade;
   var _sel=useState(null);var selStory=_sel[0];var setSelStory=_sel[1];
   var _showTr=useState(false);var showTr=_showTr[0];var setShowTr=_showTr[1];
   var _tappedWord=useState(null);var tappedWord=_tappedWord[0];var setTappedWord=_tappedWord[1];
-  var _done=useState([]);var doneStories=_done[0];var setDoneStories=_done[1];
+  var _done=useState(_STORY_KEEP?_STORY_KEEP.done:[]);var doneStories=_done[0];var setDoneStories=_done[1];
 
   React.useEffect(function(){
     try{STORE.get("stories_done").then(function(r){if(r&&r.value){setDoneStories(savedList(r.value));}}).catch(function(){});}catch(e){}
@@ -14170,6 +14236,9 @@ function StoryScreen(props){
       return next;
     });
   }
+
+  function keepPlace(){_STORY_KEEP={y:window.scrollY||0,done:doneStories};}
+  React.useLayoutEffect(function(){if(!selStory&&_STORY_KEEP)try{window.scrollTo(0,_STORY_KEEP.y);}catch(e){}},[selStory]);
 
   // Free users get A1 stories only
   function isLocked(st){return !isPro&&st.level!=="A1";}
@@ -14214,7 +14283,7 @@ function StoryScreen(props){
               var locked=isLocked(st);
               var cat=STORY_CATS[st.cat]||STORY_CATS.story;
               var isDone=doneStories.indexOf(st.id)!==-1;
-              return React.createElement("button",{key:st.id,onClick:function(){if(locked){onUpgrade(askStory(st));}else{setSelStory(st);setShowTr(false);window.scrollTo(0,0);}},style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:"none",borderRadius:18,padding:"15px 16px",marginBottom:10,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 1px 4px rgba(0,0,0,0.06)",position:"relative",overflow:"hidden",opacity:locked?0.65:1}},
+              return React.createElement("button",{key:st.id,onClick:function(){keepPlace();if(locked){onUpgrade(askStory(st));}else{setSelStory(st);setShowTr(false);window.scrollTo(0,0);}},style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:"none",borderRadius:18,padding:"15px 16px",marginBottom:10,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 1px 4px rgba(0,0,0,0.06)",position:"relative",overflow:"hidden",opacity:locked?0.65:1}},
                 isDone&&React.createElement("div",{style:{position:"absolute",top:0,left:0,bottom:0,width:4,backgroundColor:"#19A85A"}}),
                 React.createElement("div",{style:{display:"flex",alignItems:"center",gap:13}},
                   React.createElement("span",{style:{fontSize:30,flexShrink:0}},st.emoji),
@@ -14248,7 +14317,7 @@ function StoryScreen(props){
     // Reader header
     React.createElement("div",{"data-hdr":1,style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(56px + var(--winc))",paddingBottom:20,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 18px)",paddingRight:"calc(var(--bleed-ofs) + 18px)"}},
       React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:12}},
-        React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:function(){setSelStory(null);setTappedWord(null);window.scrollTo(0,0);},style:{background:"none",border:"none",width:44,height:44,margin:-5,padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
+        React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:function(){setSelStory(null);setTappedWord(null);},style:{background:"none",border:"none",width:44,height:44,margin:-5,padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
         React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"rgba(255,255,255,0.22)",padding:"4px 11px",borderRadius:12}},st.level+" \u00B7 "+cat.label)
       ),
       React.createElement("div",{style:{display:"flex",alignItems:"center",gap:11}},
@@ -14285,7 +14354,7 @@ function StoryScreen(props){
     ),
     // Finish button
     React.createElement("div",{style:{padding:"20px 18px calc(40px + env(safe-area-inset-bottom,0px))"}},
-      React.createElement("button",{onClick:function(){markDone(st.id);sfx("complete");haptic("success");setSelStory(null);setTappedWord(null);window.scrollTo(0,0);},style:{width:"100%",border:"none",borderRadius:18,padding:"16px",fontSize:16,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,#0E7A40,#19A85A)",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 #093D24",letterSpacing:-0.2}},
+      React.createElement("button",{onClick:function(){markDone(st.id);sfx("complete");haptic("success");setSelStory(null);setTappedWord(null);},style:{width:"100%",border:"none",borderRadius:18,padding:"16px",fontSize:16,fontWeight:900,cursor:"pointer",background:"linear-gradient(135deg,#0E7A40,#19A85A)",color:"#fff",fontFamily:"inherit",boxShadow:"0 4px 0 #093D24",letterSpacing:-0.2}},
         (doneStories.indexOf(st.id)!==-1?TX("Back to stories","Volver a las historias"):TX("Mark as read","Marcar como leída"))+" \u2192"
       )
     )
