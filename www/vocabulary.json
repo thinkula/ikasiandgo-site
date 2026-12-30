@@ -2187,7 +2187,7 @@
       "cefr": "B1",
       "topic": "culture",
       "pronunciation": "soo-kal-dah-REE-tsah",
-      "notes": "Sukaldaritza is cuisine, the art of cooking. Sukaldaria is a chef, and sukaldea is a kitchen. Donostia (San Sebastián) is often cited for its number of Michelin stars per inhabitant, and Arzak, Martín Berasategui, and Mugaritz are among the best-known restaurants in and around the city.",
+      "notes": "Sukaldaritza is cuisine, the art of cooking. Sukaldaria is a cook or chef, and sukaldea is a kitchen. Donostia (San Sebastián) is often cited for its number of Michelin stars per inhabitant, and Arzak, Martín Berasategui, and Mugaritz are among the best-known restaurants in and around the city.",
       "notesEs": "Sukaldaritza es cocina, el arte de cocinar. Sukaldaria es un cocinero y sukaldea es una cocina. Donostia (San Sebastián) suele citarse por su número de estrellas Michelin por habitante, y Arzak, Martín Berasategui y Mugaritz están entre los restaurantes más conocidos de la ciudad y sus alrededores.",
       "example": {
         "basque": "Sukaldaritza ikastaro batean izena eman zuen.",
@@ -3996,8 +3996,8 @@
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "sen-TEE-too",
-      "notes": "Sentitu is to feel. Sentitzen dut is \"I am sorry,\" or I feel something, as in bakardadea sentitzen dut, \"I feel lonely.\" With an adjective it takes naiz, as in pozik sentitzen naiz. Sentimendua is a feeling, and sentikorra is sensitive.",
-      "notesEs": "Sentitu es sentir. Sentitzen dut es \"Lo siento\", o siento algo, como en bakardadea sentitzen dut, \"Siento soledad\". Con un adjetivo lleva naiz, como en pozik sentitzen naiz. Sentimendua es un sentimiento y sentikorra es sensible.",
+      "notes": "Sentitu is to feel, as in bakardadea sentitzen dut, \"I feel lonely.\" To say how you feel, it takes naiz, as in pozik sentitzen naiz. In the south of the Basque Country, sentitzen dut also means \"I am sorry.\" Sentimendua is a feeling, and sentikorra is sensitive.",
+      "notesEs": "Sentitu es sentir, como en bakardadea sentitzen dut, \"Siento soledad\". Para decir cómo te sientes lleva naiz, como en pozik sentitzen naiz. En el sur de Euskal Herria, sentitzen dut también significa \"Lo siento\". Sentimendua es un sentimiento y sentikorra es sensible.",
       "example": {
         "basque": "Pozik sentitzen naiz.",
         "english": "I feel happy.",
@@ -4668,8 +4668,8 @@
       "cefr": "B1",
       "topic": "emotions",
       "pronunciation": "pos-GAR-ree-ah",
-      "notes": "Pozgarria is joyful or pleasing. It is poz, joy, plus -garri, causing, so it is literally joy-causing. Harrigarria, astonishing, and nekagarria, tiring, are formed the same way.",
-      "notesEs": "Pozgarria es grato o gratificante. Es poz, alegría, más -garri, que causa, así que es literalmente que causa alegría. Harrigarria, asombroso, y nekagarria, agotador, se forman igual.",
+      "notes": "Pozgarria is joyful or pleasing. It joins poz (joy) and -garri (causing), so it is literally joy-causing. Harrigarria (astonishing) and nekagarria (tiring) are formed the same way.",
+      "notesEs": "Pozgarria es grato o gratificante. Une poz (alegría) y -garri (que causa), así que es literalmente que causa alegría. Harrigarria (asombroso) y nekagarria (agotador) se forman igual.",
       "example": {
         "basque": "Albiste pozgarria da.",
         "english": "It is joyful news.",
@@ -6258,8 +6258,8 @@
       "cefr": "B1",
       "topic": "work",
       "pronunciation": "chos-TEH-nah",
-      "notes": "Txostena is report or document. Txostena idatzi is to write a report, and urteko txostena is annual report. Official documents in the Basque public administration are issued in Basque alongside Spanish.",
-      "notesEs": "Txostena es informe o documento. Txostena idatzi es escribir un informe y urteko txostena es informe anual. Los documentos oficiales de la administración pública vasca se emiten en euskera y en español.",
+      "notes": "Txostena is a report. Txostena idatzi is to write a report, and urteko txostena is annual report. Official documents in the Basque public administration are issued in Basque alongside Spanish.",
+      "notesEs": "Txostena es un informe. Txostena idatzi es escribir un informe y urteko txostena es informe anual. Los documentos oficiales de la administración pública vasca se emiten en euskera y en español.",
       "example": {
         "basque": "Txostena prestatu behar dut.",
         "english": "I need to prepare the report.",
@@ -7581,12 +7581,12 @@
     {
       "id": "urrea",
       "basque": "Urrea",
-      "english": "Gold (color)",
-      "spanish": "Oro (color)",
+      "english": "Gold",
+      "spanish": "Oro",
       "cefr": "B1",
       "topic": "colors",
       "pronunciation": "OOR-reh-ah",
-      "notes": "Urrea is gold, the color and the metal. Urrezko is golden, and urre kolorea is gold color.",
+      "notes": "Urrea is gold, the color and the metal. Urrezko is made of gold, or golden. Urre kolorea is gold color.",
       "notesEs": "Urrea es oro, el color y el metal. Urrezko es de oro o dorado y urre kolorea es color oro.",
       "example": {
         "basque": "Urrea distiratsua da.",
@@ -8418,8 +8418,8 @@
       "cefr": "B1",
       "topic": "nature",
       "pronunciation": "SAH-see-ah",
-      "notes": "Sasia is a bramble or scrubland, and sasi, bramble, is the root. Masustak sasietan biltzen dira means \"Blackberries are picked from brambles.\" It is a common element in Basque surnames such as Sasiburu and Sasiain. Sasijakintsu is a know-it-all, since sasi- as a prefix means pseudo- or false.",
-      "notesEs": "Sasia es zarza o matorral y sasi, zarza, es la raíz. Masustak sasietan biltzen dira significa \"Las moras se recogen en las zarzas\". Es un elemento frecuente en apellidos vascos como Sasiburu y Sasiain. Sasijakintsu es sabelotodo, porque sasi- como prefijo significa pseudo- o falso.",
+      "notes": "Sasia is a bramble or scrubland, and sasi (bramble) is the root. Masustak sasietan biltzen dira means \"Blackberries are picked from brambles.\" It appears in Basque surnames such as Sasiain and Sasieta. Sasijakintsu is a know-it-all, since sasi- as a prefix means pseudo- or false.",
+      "notesEs": "Sasia es zarza o matorral y sasi (zarza) es la raíz. Masustak sasietan biltzen dira significa \"Las moras se recogen en las zarzas\". Aparece en apellidos vascos como Sasiain y Sasieta. Sasijakintsu es sabelotodo, porque sasi- como prefijo significa pseudo- o falso.",
       "example": {
         "basque": "Sasia bide ondoan dago.",
         "english": "The bramble is beside the path.",
@@ -9154,8 +9154,8 @@
       "cefr": "B1",
       "topic": "body",
       "pronunciation": "TREE-pak",
-      "notes": "Tripak is guts or intestines, the plural, and tripa is a gut, the singular. Tripako mina dut means \"I have a stomachache.\" Tripakiak is Basque tripe stew, a traditional dish. Colloquially, tripa bete is a full belly.",
-      "notesEs": "Tripak es tripas o intestinos, el plural, y tripa es tripa, el singular. Tripako mina dut significa \"Tengo dolor de tripa\". Tripakiak son los callos, un guiso tradicional vasco. En el habla coloquial, tripa bete es tripa llena.",
+      "notes": "Tripak is guts or intestines (plural). Tripa is the belly (singular). Tripako mina dut means \"I have a stomachache.\" Tripakiak is Basque tripe stew, a traditional dish.",
+      "notesEs": "Tripak es tripas o intestinos (plural). Tripa es la barriga (singular). Tripako mina dut significa \"Tengo dolor de tripa\". Tripakiak son los callos, un guiso tradicional vasco.",
       "example": {
         "basque": "Tripako mina dut.",
         "english": "I have a stomachache.",
@@ -9405,16 +9405,16 @@
     {
       "id": "urdaia",
       "basque": "Urdaia",
-      "english": "Bacon / Cured pork fat",
-      "spanish": "Tocino / Panceta",
+      "english": "Pork fat",
+      "spanish": "Tocino",
       "cefr": "B1",
       "topic": "food",
       "pronunciation": "oor-DAI-ah",
-      "notes": "Urdaia is cured pork fat, lard, or bacon. Urdaiazpikoa is ham, the pig's thigh. Do not confuse them. Urdaia is fat or lard, and urdaiazpikoa is cured ham.",
-      "notesEs": "Urdaia es tocino, manteca o panceta. Urdaiazpikoa es jamón, el muslo del cerdo. No los confundas. Urdaia es tocino o manteca y urdaiazpikoa es jamón curado.",
+      "notes": "Urdaia is the firm fat under a pig's skin. Hirugiharra is bacon, which has streaks of lean meat. Do not confuse urdaia with urdaiazpikoa, which is ham.",
+      "notesEs": "Urdaia es tocino, la grasa firme que hay bajo la piel del cerdo. Hirugiharra es panceta, que tiene vetas de carne magra. No confundas urdaia con urdaiazpikoa, que es jamón.",
       "example": {
         "basque": "Urdaia erosi dut merkatuan.",
-        "english": "I bought bacon at the market.",
+        "english": "I bought pork fat at the market.",
         "spanish": "He comprado tocino en el mercado."
       }
     },
@@ -9443,8 +9443,8 @@
       "topic": "food",
       "pronunciation": "CHOHTCH",
       "mcOnly": true,
-      "notes": "Txotx is the call in a sagardotegi, a cider house, when the barrel tap is opened. The word is also the name of the wooden peg that plugs the barrel.",
-      "notesEs": "Txotx es la llamada en un sagardotegi, una sidrería, cuando se abre el grifo de la barrica. La palabra es también el nombre del palillo de madera que tapa la barrica.",
+      "notes": "Txotx is the call in a sagardotegi (cider house) when the barrel tap is opened. The word is also the name of the wooden peg that plugs the barrel.",
+      "notesEs": "Txotx es la llamada en un sagardotegi (sidrería) cuando se abre el grifo de la barrica. La palabra es también el nombre del palillo de madera que tapa la barrica.",
       "example": {
         "basque": "Txotx! deitzen dutenean, korrika joaten gara.",
         "english": "When they shout Txotx, we go running.",
@@ -9491,8 +9491,8 @@
       "cefr": "B1",
       "topic": "body",
       "pronunciation": "soo-KAR-rah (rolled rr)",
-      "notes": "Sukarra is a fever, usually explained as su, fire, plus gar, flame. Sukarra dut is \"I have a fever,\" and sukar handia is a high fever.",
-      "notesEs": "Sukarra es fiebre, que suele explicarse como la palabra su, fuego, más gar, llama. Sukarra dut es \"Tengo fiebre\" y sukar handia es fiebre alta.",
+      "notes": "Sukarra is a fever. Su is fire. The rest of the word is explained in two ways, from hartu (to take) or from gar (flame). Sukarra dut is \"I have a fever,\" and sukar handia is a high fever.",
+      "notesEs": "Sukarra es fiebre. La palabra su es fuego. El resto se explica de dos maneras, a partir de hartu (tomar) o de gar (llama). Sukarra dut es \"Tengo fiebre\" y sukar handia es fiebre alta.",
       "example": {
         "basque": "Sukarra dut.",
         "english": "I have a fever.",
@@ -9507,8 +9507,8 @@
       "cefr": "B1",
       "topic": "body",
       "pronunciation": "sen-dah-GAI-ah",
-      "notes": "Sendagaia is medicine or remedy, from sendatu, to heal. Sendagilea is a doctor, a healer. In everyday speech botika covers both the medicine and the pharmacy, and farmazia is the pharmacy itself. Sendagai naturalak is natural remedies.",
-      "notesEs": "Sendagaia es medicamento o remedio, de sendatu, curar. Sendagilea es médico, el que cura. En el habla diaria botika vale tanto para el medicamento como para la farmacia, y farmazia es la farmacia en sí. Sendagai naturalak es remedios naturales.",
+      "notes": "Sendagaia is medicine or remedy. It comes from sendatu (to heal). Sendagilea is a doctor, a healer. Botika is both the medicine and the pharmacy, and farmazia is the pharmacy itself. Sendagai naturalak is natural remedies.",
+      "notesEs": "Sendagaia es medicamento o remedio. Viene de sendatu (curar). Sendagilea es médico, el que cura. Botika es tanto el medicamento como la farmacia, y farmazia es la farmacia en sí. Sendagai naturalak es remedios naturales.",
       "example": {
         "basque": "Sendagaia hartu behar dut.",
         "english": "I need to take medicine.",
@@ -12403,12 +12403,12 @@
       "cefr": "B1",
       "topic": "family",
       "pronunciation": "SEH-meh ah-LAH-bah ah-dop-TAH-too-ak",
-      "notes": "Seme-alaba adoptatuak are adopted children. Seme-alabak, sons and daughters, joins seme and alaba, and it is a plural word. For one child, say seme adoptatua or alaba adoptatua. Adopzioa is adoption.",
-      "notesEs": "Seme-alaba adoptatuak son hijos adoptados. Seme-alabak, hijos e hijas, une seme y alaba, y es una palabra plural. Para uno solo se dice seme adoptatua o alaba adoptatua. Adopzioa es adopción.",
+      "notes": "Seme-alaba adoptatuak are adopted children. Seme-alabak (sons and daughters) joins seme and alaba, and it is a plural word. For one child, say seme adoptatua or alaba adoptatua. Adopzioa is adoption.",
+      "notesEs": "Seme-alaba adoptatuak son hijos adoptados. Seme-alabak (hijos e hijas) une seme y alaba, y es una palabra plural. Para uno solo se dice seme adoptatua o alaba adoptatua. Adopzioa es adopción.",
       "example": {
         "basque": "Bi seme-alaba adoptatu dituzte.",
-        "english": "They have two adopted children.",
-        "spanish": "Tienen dos hijos adoptados."
+        "english": "They have adopted two children.",
+        "spanish": "Han adoptado dos hijos."
       }
     },
     {
@@ -13123,8 +13123,8 @@
       "cefr": "B1",
       "topic": "work",
       "pronunciation": "seen-dee-KAH-too-ah",
-      "notes": "Sindikatua is a labor union. ELA and LAB are the largest unions founded in the Basque Country. Sindikatuan sartu is to join a union, and sindikatu kidea is a union member.",
-      "notesEs": "Sindikatua es sindicato. ELA y LAB son los mayores sindicatos nacidos en Euskal Herria. Sindikatuan sartu es afiliarse a un sindicato y sindikatu kidea es afiliado a un sindicato.",
+      "notes": "Sindikatua is a labor union. ELA and LAB are the largest unions founded in the Basque Country. Sindikatuan sartu is to join a union, and sindikatuko kidea is a union member.",
+      "notesEs": "Sindikatua es sindicato. ELA y LAB son los mayores sindicatos nacidos en Euskal Herria. Sindikatuan sartu es afiliarse a un sindicato y sindikatuko kidea es afiliado a un sindicato.",
       "example": {
         "basque": "Sindikatuan nago nire eskubideak babesteko.",
         "english": "I am in the union to protect my rights.",
@@ -16557,8 +16557,8 @@
       "cefr": "B1",
       "topic": "city",
       "pronunciation": "oo-dah-LEH-cheh-ah",
-      "notes": "Udaletxea is the town hall. It is udal, town council, plus etxe, house, the council's house.",
-      "notesEs": "Udaletxea es ayuntamiento, el edificio. Es udal, ayuntamiento, más etxe, casa, la casa del ayuntamiento.",
+      "notes": "Udaletxea is the town hall. It joins udal (town council) and etxe (house), so it is the council's house.",
+      "notesEs": "Udaletxea es ayuntamiento, el edificio. Une udal (ayuntamiento) y etxe (casa), así que es la casa del ayuntamiento.",
       "example": {
         "basque": "Udaletxeko batzar aretoan.",
         "english": "In the assembly hall of the town hall.",
@@ -16653,8 +16653,8 @@
       "cefr": "B1",
       "topic": "home",
       "pronunciation": "tay-LAH-too-ah",
-      "notes": "Teilatua is roof, properly a tiled one.",
-      "notesEs": "Teilatua es tejado, propiamente uno de tejas.",
+      "notes": "Teilatua is a roof made of tiles or something similar, such as slate.",
+      "notesEs": "Teilatua es un tejado hecho de tejas o de algo parecido, como la pizarra.",
       "example": {
         "basque": "Teilatu gainetik inguru guztiari begira egon nintzen.",
         "english": "I stood on the roof looking at everything around me.",

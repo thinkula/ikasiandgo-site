@@ -56,7 +56,7 @@ word Pagasarri
 word PNV
 word Roncesvalles
 word Sasiain
-word Sasiburu
+word Sasieta       # a surname in the Academy's surname list
 word Sugaar
 word Terranova
 word Zabalgana
