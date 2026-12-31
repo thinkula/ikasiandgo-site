@@ -2852,7 +2852,9 @@ function App(){
   var srsChanges=useRef(0);
   // What every quiz start resets. The quiz started straight from a purchase
   // skipped all of it and could open labeled as the last quiz was.
-  function beginQuiz(){masteredBefore.current=srsStats.learned;srsChanges.current=0;setLessonJustDone(false);setSkipResult(null);}
+  // The day this quiz was put on the streak, or "" while it has not been.
+  var quizStreakDay=useRef("");
+  function beginQuiz(){quizStreakDay.current="";masteredBefore.current=srsStats.learned;srsChanges.current=0;setLessonJustDone(false);setSkipResult(null);}
   var _sMR=useState(false);var mistakesRound=_sMR[0];var setMistakesRound=_sMR[1];
   var _sPR=useState(null);var partialRun=_sPR[0];var setPartialRun=_sPR[1];
   var _sLJ=useState(false);var lessonJustDone=_sLJ[0];var setLessonJustDone=_sLJ[1];
@@ -3248,8 +3250,15 @@ async function recordSession(){var today=dayAgo(0),yest=dayAgo(1),ns=streak;try{
     g.right++;
     if(g.right>=5&&!g.recorded){g.recorded=true;recordSession().catch(function(){});}
   }
+  // Five answers, or all of a shorter quiz, keep the streak.
+  function worthStreak(res){return res.length>=5||res.length>=questions.length;}
+  // Saved with the answer that earns it. It used to wait for the results, so
+  // leaving a quiz or closing the app met the day's goal and lost the streak.
+  function keepStreak(res){if(quizStreakDay.current||!worthStreak(res))return;quizStreakDay.current=localDay();recordSession().catch(function(){});}
   function leaveQuiz(res){skipPending.current=null;if(res&&res.length){countToday(res);updateSRS(res).catch(function(){});}if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}
-  async function finishQuiz(res){if(!res||res.length===0){if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");return;}countToday(res);if(quizOrigin==="learn"&&lessonPending.current&&res.length>=lessonPending.current.n){completeLesson(lessonPending.current.id);lessonPending.current=null;setLessonJustDone(true);}var sc=scoreSession(res);var worthStreak=res.length>=5||res.length>=questions.length;
+  async function finishQuiz(res){if(!res||res.length===0){if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");return;}countToday(res);if(quizOrigin==="learn"&&lessonPending.current&&res.length>=lessonPending.current.n){completeLesson(lessonPending.current.id);lessonPending.current=null;setLessonJustDone(true);}var sc=scoreSession(res);
+    // Already saved during the quiz, unless it began yesterday.
+    var streakDue=worthStreak(res)&&quizStreakDay.current!==localDay();quizStreakDay.current=localDay();
     // A skip test passes on enough right answers with every question answered.
     // Stopping early or falling short leaves the path as it was.
     var skipSave=Promise.resolve();
@@ -3259,7 +3268,7 @@ async function recordSession(){var today=dayAgo(0),yest=dayAgo(1),ns=streak;try{
     // confetti and a 100% bar in the history, after which no quiz could be a
     // personal best.
     var stoppedEarly=res.length<questions.length;setPartialRun(stoppedEarly?questions.length:null);
-    await Promise.all([skipSave,worthStreak?recordSession():Promise.resolve(),updateSRS(res),stoppedEarly?Promise.resolve():saveSessionHistory(sc.accuracy,cfg?cfg.cefr:"A1",cfg?cfg.topic:"all")]);setResults(res);setScreen("results");if(!stoppedEarly)maybeAskForRating(sc);}
+    await Promise.all([skipSave,streakDue?recordSession():Promise.resolve(),updateSRS(res),stoppedEarly?Promise.resolve():saveSessionHistory(sc.accuracy,cfg?cfg.cefr:"A1",cfg?cfg.topic:"all")]);setResults(res);setScreen("results");if(!stoppedEarly)maybeAskForRating(sc);}
   var isBooting=!streakLoaded&&screen==="home";
   var isLoadingVocab=!isBooting&&vocabNet==="loading"&&vocabVersion===0&&screen==="home";
 return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backgroundColor:PAGE_BG,minHeight:"100vh"}}>
@@ -3300,7 +3309,7 @@ return(<div style={{fontFamily:"Nunito,system-ui,-apple-system,sans-serif",backg
       </div>
     )}
   {!isBooting&&screen==="home"&&<HomeScreen reminder={remProps} proPrice={rcPrice} onStart={startQuiz} isPro={isProOrTrial} isTrialActive={isTrialActive} trialUntil={trialUntil} trialEnded={trialUsed&&!isTrialActive&&!isPro} trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} streak={streak} longest={longest} streakLoaded={streakLoaded} dailyGoal={dailyGoal} todayCount={todayCount} streakToday={streakToday} streakFrozen={streakFrozen} lastOpened={lastOpened} trip={trip} txikiHello={txikiHello} onTrip={function(){_TRIP_OPEN=null;setScreen("trip");}} onSetDailyGoal={function(g){setDailyGoal(g);if(countDay.current===localDay())tripCheck(todayCount,g);STORE.set("daily_goal",String(g)).catch(function(){});STORE.set("today_goal_"+localDay(),String(g)).catch(function(){});}} onUseStreakFreeze={armStreakFreeze} srsStats={srsStats} srsLoaded={srsLoaded} dueWords={dueWords} onReview={function(){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");}} onBrowse={function(wordId){_BROWSE_KEEP=null;browseBack.current="home";setBrowseWord(typeof wordId==="string"?wordId:null);setScreen("browse");}} onGames={function(){setScreen("games");}} onStories={function(){_STORY_KEEP=null;setScreen("story");}} onProgress={function(){setScreen("progress");}} onLearn={function(){_LEARN_KEEP=null;setScreen("learn");}} onUpgrade={openPro} onReplayIntro={function(){setShowOnb(true);}} onFeedback={function(){setScreen("feedback");}} onMenu={function(){setScreen("menu");}} totalSessions={totalSess} srsData={srsData} vocabVersion={vocabVersion} offline={vocabNet==="offline"}/>}
-    {screen==="quiz"&&<QuizScreen questions={questions} onFinish={finishQuiz} onExit={leaveQuiz} srsData={srsData} quizTopic={cfg?cfg.topic:"all"} quizLevel={cfg?cfg.cefr:null} quizLabel={mistakesRound?TX("Practice mistakes","Practicar errores"):quizOrigin==="skip"&&skipPending.current?TX("Skip to Chapter "+skipPending.current.chapter,"Saltar al capítulo "+skipPending.current.chapter):quizOrigin==="learn"?TX("Lesson practice","Práctica de la lección"):quizOrigin==="review"?TX("Review","Repaso"):cfg?null:TX("Practice","Práctica")} onAutoSave={function(res){countToday(res);updateSRS(res).catch(function(){});}}/>}
+    {screen==="quiz"&&<QuizScreen questions={questions} onFinish={finishQuiz} onExit={leaveQuiz} srsData={srsData} quizTopic={cfg?cfg.topic:"all"} quizLevel={cfg?cfg.cefr:null} quizLabel={mistakesRound?TX("Practice mistakes","Practicar errores"):quizOrigin==="skip"&&skipPending.current?TX("Skip to Chapter "+skipPending.current.chapter,"Saltar al capítulo "+skipPending.current.chapter):quizOrigin==="learn"?TX("Lesson practice","Práctica de la lección"):quizOrigin==="review"?TX("Review","Repaso"):cfg?null:TX("Practice","Práctica")} onAutoSave={function(res){countToday(res);keepStreak(res);updateSRS(res).catch(function(){});}}/>}
     {screen==="results"&&<ResultsScreen trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays} results={results} streak={streak} longest={longest} totalSessions={totalSess} srsStats={srsStats} isPro={isProOrTrial} sessionHistory={sessionHistory} isLesson={quizOrigin==="learn"||quizOrigin==="skip"} lessonDone={lessonJustDone} skip={skipResult} masteredBefore={masteredBefore.current} milestoneSeen={milestoneSeen.current} onMilestone={function(m){milestoneSeen.current=m;STORE.set("milestone_seen",String(m)).catch(function(){});}} memoryChanged={srsChanges.current>0} planned={partialRun} nextLabel={quizOrigin==="browse"?TX("Practice again \u2192","Practicar otra vez \u2192"):quizOrigin==="review"?(dueWords.length?TX("Review "+Math.min(dueWords.length,20)+" more \u2192","Repasar "+Math.min(dueWords.length,20)+" más \u2192"):TX("Done \u2192","Listo \u2192")):null} onRetry={function(ids){if(ids&&ids.length){if(cfg){startQuiz(cfg,ids,true);}else if(customQuizWords&&customQuizWords.length){var filt=customQuizWords.filter(function(w){return ids.indexOf(w.id)!==-1;});if(filt.length)startCustomQuiz(filt,quizOrigin,true);else startCustomQuiz(customQuizWords,quizOrigin);}else if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}else{if(quizOrigin==="review"){if(dueWords.length)startCustomQuiz(dueWords.slice(0,20),"review");else{setQuizOrigin(null);setScreen("home");}}else if(cfg)startQuiz(cfg,[]);else if(customBase.current&&customBase.current.length)startCustomQuiz(customBase.current,quizOrigin);else if(customQuizWords&&customQuizWords.length)startCustomQuiz(customQuizWords,quizOrigin);else if((quizOrigin==="learn"||quizOrigin==="skip")){setQuizOrigin(null);setScreen("learn");}else if(quizOrigin==="browse"){setQuizOrigin(null);setScreen("browse");}else setScreen("home");}}} onHome={function(){var toBrowse=quizOrigin==="browse";setQuizOrigin(null);setScreen(toBrowse?"browse":"home");}} homeLabel={quizOrigin==="browse"?TX("Back to words","Volver a las palabras"):null} onBackToLessons={function(){setQuizOrigin(null);setScreen("learn");}} onUpgrade={openPro} streakFrozen={streakFrozen} onUseStreakFreeze={armStreakFreeze}/>}
     {screen==="paywall"&&<PaywallScreen
     trialAvailable={!isPro&&rcPlan==="annual"&&introDays>0} trialDays={introDays}
@@ -13632,17 +13641,19 @@ function LearnScreen(props){
       // only show Lesson 1 twice in a row.
       (nextLesson&&nextLesson.id===LESSONS[0].id)?null:nextLesson?React.createElement("button",{onClick:function(){openLesson(nextLesson);},style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:"2px solid #0E7A40",borderRadius:16,padding:13,marginBottom:16,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 3px 14px rgba(14,122,64,0.18)"}},
         React.createElement("div",{style:{fontSize:11,fontWeight:900,letterSpacing:1,color:"#0E7A40",textTransform:"uppercase"}},completedCount?TX("Continue where you left off","Continúa donde lo dejaste"):TX("Start here","Empieza aquí")),
-        React.createElement("div",{style:{display:"flex",alignItems:"center",gap:11,marginTop:7}},
+        // Long titles wrap, so none is cut. On the narrowest phones the button
+        // goes on its own row to leave them room.
+        React.createElement("div",{style:{display:"flex",flexWrap:window.innerWidth<360?"wrap":"nowrap",alignItems:"center",gap:11,marginTop:7}},
           React.createElement("div",{style:{width:46,height:46,borderRadius:13,backgroundColor:(nextLesson.pro&&!isPro)?"#FEF3C7":"#EDFAF3",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:23}},nextLesson.emoji),
           React.createElement("div",{style:{flex:1,minWidth:0}},
             React.createElement("div",{style:{display:"flex",alignItems:"center",gap:6}},
               React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#8E8E93"}},TX("LESSON ","LECCIÓN ")+nextLesson.num),
               (nextLesson.pro&&!isPro)&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#B45309",borderRadius:7,padding:"2px 7px",letterSpacing:0.4}},"PRO")
             ),
-            React.createElement("p",{style:{margin:"1px 0 0",fontSize:16,fontWeight:900,color:"#1A1A1A",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}},nextLesson.title),
+            React.createElement("p",{style:{margin:"1px 0 0",fontSize:16,fontWeight:900,color:"#1A1A1A",lineHeight:1.2}},nextLesson.title),
             React.createElement("p",{style:{margin:"1px 0 0",fontSize:12,color:"#8E8E93",fontWeight:600,lineHeight:1.3}},nextLesson.blurb)
           ),
-          React.createElement("span",{style:{backgroundColor:"#0E7A40",color:"#fff",borderRadius:11,padding:"9px 13px",fontSize:12.5,fontWeight:900,flexShrink:0,whiteSpace:"nowrap"}},(nextLesson.pro&&!isPro)?TX("Unlock →","Desbloquear →"):completedCount?TX("Continue →","Continuar →"):TX("Start →","Empezar →"))
+          React.createElement("span",{style:{backgroundColor:"#0E7A40",color:"#fff",borderRadius:11,padding:"9px 13px",fontSize:12.5,fontWeight:900,flexShrink:0,flexBasis:window.innerWidth<360?"100%":"auto",boxSizing:"border-box",textAlign:"center",whiteSpace:"nowrap"}},(nextLesson.pro&&!isPro)?TX("Unlock →","Desbloquear →"):completedCount?TX("Continue →","Continuar →"):TX("Start →","Empezar →"))
         )
       ):React.createElement("div",{style:{backgroundColor:"#EDFAF3",border:"2px solid #19A85A",borderRadius:16,padding:"16px 14px",marginBottom:16,textAlign:"center"}},
         React.createElement("p",{style:{margin:0,fontSize:16,fontWeight:900,color:"#0E7A40"}},TX("🎉 Path complete","🎉 Camino completado")),
