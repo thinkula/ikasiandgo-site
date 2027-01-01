@@ -3505,8 +3505,8 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "eh-koh-NOH-mee-ah",
-      "notes": "Ekonomia is the economy, and ekonomikoa is economic. The Basque Country has a strong industrial economy.",
-      "notesEs": "Ekonomia es la economía y ekonomikoa es económico. Euskal Herria tiene una economía industrial fuerte.",
+      "notes": "Ekonomia is the economy, and ekonomikoa is economic.",
+      "notesEs": "Ekonomia es la economía y ekonomikoa es económico.",
       "example": {
         "basque": "Ekonomia hazten da.",
         "english": "The economy grows.",
@@ -3521,8 +3521,8 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "boh-TEH-reh-ah",
-      "notes": "Boterea is power or authority, and botere is the root. Boteretsu is powerful, and boteredun is a powerful person.",
-      "notesEs": "Boterea es poder o autoridad y botere es la raíz. Boteretsu es poderoso y boteredun es una persona con poder.",
+      "notes": "Boterea is power or authority, and botere is the root. Boteretsu and boteredun both mean powerful.",
+      "notesEs": "Boterea es poder o autoridad y botere es la raíz. Boteretsu y boteredun significan poderoso.",
       "mcOnly": true,
       "example": {
         "basque": "Boterea arduraz erabili behar da.",
@@ -7042,8 +7042,8 @@
       "cefr": "B2",
       "topic": "emotions",
       "pronunciation": "DAH-moo-ah",
-      "notes": "Damua is regret or remorse, and damutu is to regret. Damu dut is \"I regret it,\" and damua sentitu is to feel remorse. It is deeper than barkatu, excuse me.",
-      "notesEs": "Damua es arrepentimiento o remordimiento y damutu es arrepentirse. Damu dut es \"Me arrepiento\" y damua sentitu es sentir remordimiento. Es más profundo que barkatu, perdón.",
+      "notes": "Damua is regret or remorse, and damutu is to regret. Damu dut is \"I regret it,\" and damua sentitu is to feel remorse.",
+      "notesEs": "Damua es arrepentimiento o remordimiento y damutu es arrepentirse. Damu dut es \"Me arrepiento\" y damua sentitu es sentir remordimiento.",
       "example": {
         "basque": "Damua sentitzen dut.",
         "english": "I feel regret.",
@@ -7490,8 +7490,8 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "BOR-chah",
-      "notes": "Bortxa is violence or force, and bortxaz is by force. The everyday word for violence is indarkeria, as in etxeko indarkeria, domestic violence. Bortxatu means to force, and it is also the verb for to rape, so take care with it.",
-      "notesEs": "Bortxa es violencia o fuerza y bortxaz es por la fuerza. La palabra habitual para violencia es indarkeria, como en etxeko indarkeria, violencia doméstica. Bortxatu significa forzar y es también el verbo para violar, así que úsalo con cuidado.",
+      "notes": "Bortxa is violence or force, and bortxaz is by force. The everyday word for violence is indarkeria, as in etxeko indarkeria (domestic violence). Bortxatu means to force, and it is also the verb for to rape, so take care with it.",
+      "notesEs": "Bortxa es violencia o fuerza y bortxaz es por la fuerza. La palabra habitual para violencia es indarkeria, como en etxeko indarkeria (violencia doméstica). Bortxatu significa forzar y es también el verbo para violar, así que úsalo con cuidado.",
       "example": {
         "basque": "Bortxarik gabe bizi behar dugu.",
         "english": "We must live without violence.",
@@ -9534,13 +9534,13 @@
     {
       "id": "ebakuntza",
       "basque": "Ebakuntza",
-      "english": "Surgery / Operation",
+      "english": "Operation / Surgery",
       "spanish": "Operación / Cirugía",
       "cefr": "B2",
       "topic": "body",
       "pronunciation": "eh-bah-KOON-tsah",
-      "notes": "Ebakuntza is surgery or a surgical operation, and ebaki, to cut, is the root. Ebakuntza egin is to perform surgery, and ebakuntza gela is an operating room.",
-      "notesEs": "Ebakuntza es operación o cirugía y ebaki, cortar, es la raíz. Ebakuntza egin es operar y ebakuntza gela es quirófano.",
+      "notes": "Ebakuntza is an operation or surgery. Its root is ebaki (to cut). Ebakuntza egin is to perform surgery, and ebakuntza gela is an operating room.",
+      "notesEs": "Ebakuntza es operación o cirugía. Su raíz es ebaki (cortar). Ebakuntza egin es operar y ebakuntza gela es quirófano.",
       "example": {
         "basque": "Biharko ebakuntzarako prestatu behar dut.",
         "english": "I need to prepare for tomorrow's surgery.",
@@ -10035,8 +10035,8 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "boo-roo-yah-BEH-tsah",
-      "notes": "Burujabetza is sovereignty or self-rule. It is buru, head, plus jabetza, ownership.",
-      "notesEs": "Burujabetza es soberanía o autogobierno. Es buru, cabeza, más jabetza, propiedad.",
+      "notes": "Burujabetza is sovereignty or self-rule. Burujabe means sovereign or independent.",
+      "notesEs": "Burujabetza es soberanía o autogobierno. Burujabe significa soberano o independiente.",
       "example": {
         "basque": "Burujabetzaren aldeko mugimendua indartsua da.",
         "english": "The movement for sovereignty is strong.",
@@ -11062,9 +11062,9 @@
       "notes": "A million millions (10^12), like Spanish billón. The US billion (10^9) is mila milioi in Basque. Bilioi bat euro is one trillion euros in US terms. It is used in macroeconomic contexts.",
       "notesEs": "Un millón de millones (10^12), igual que el español billón. El billion de Estados Unidos (10^9) es mila milioi en euskera, mil millones. Bilioi bat euro es un billón de euros. Se usa en contextos macroeconómicos.",
       "example": {
-        "basque": "Munduko ekonomiak ehun bilioi dolar inguru balio du.",
-        "english": "The world economy is worth about one hundred trillion dollars.",
-        "spanish": "La economía mundial vale unos cien billones de dólares."
+        "basque": "Munduko ekonomiak ehun bilioi dolar baino gehiago balio du.",
+        "english": "The world economy is worth more than one hundred trillion dollars.",
+        "spanish": "La economía mundial vale más de cien billones de dólares."
       }
     },
     {
@@ -11283,8 +11283,8 @@
       "cefr": "B2",
       "topic": "colors",
       "pronunciation": "dees-tee-RAH-tsoo-ah",
-      "notes": "Distiratsua is shiny or glossy. It is distira, shine or gloss, plus -tsu. Distiratsua da means \"It is shiny.\" Distira eman is to make shine.",
-      "notesEs": "Distiratsua es brillante o con brillo. Es distira, brillo, más -tsu. Distiratsua da significa \"Es brillante\". Distira eman es dar brillo.",
+      "notes": "Distiratsua is shiny or glossy. Distira is shine, and -tsu means full of. Distiratsua da means \"It is shiny.\" Distira eman is to give shine.",
+      "notesEs": "Distiratsua es brillante o con brillo. Distira es brillo y -tsu significa lleno de. Distiratsua da significa \"Es brillante\". Distira eman es dar brillo.",
       "example": {
         "basque": "Pintura distiratsua erabili dut hormarako.",
         "english": "I used glossy paint for the wall.",
@@ -11459,12 +11459,12 @@
       "cefr": "B2",
       "topic": "food",
       "pronunciation": "das-tah-KEH-tah",
-      "notes": "Dastaketa is tasting or degustation. It is dastatu, to taste, plus -keta. Dastaketa menua is a tasting menu, and ardo dastaketa is wine tasting.",
-      "notesEs": "Dastaketa es degustación o cata. Es dastatu, probar, más -keta. Dastaketa menua es menú degustación y ardo dastaketa es cata de vinos.",
+      "notes": "Dastaketa is a tasting. Dastatu is to taste. Dastatzeko menua is a tasting menu, and ardo dastaketa is wine tasting.",
+      "notesEs": "Dastaketa es degustación o cata. Dastatu es probar. Dastatzeko menua es menú degustación y ardo dastaketa es cata de vinos.",
       "example": {
-        "basque": "Dastaketa menua hartu genuen jatetxe horretan.",
-        "english": "We had the tasting menu at that restaurant.",
-        "spanish": "Tomamos el menú degustación en ese restaurante."
+        "basque": "Hoteleko ardo dastaketan izan zara?",
+        "english": "Have you been to the hotel's wine tasting?",
+        "spanish": "¿Has estado en la cata de vinos del hotel?"
       }
     },
     {
@@ -11507,8 +11507,8 @@
       "cefr": "B2",
       "topic": "food",
       "pronunciation": "ber-TAH-koh proh-DOOK-too-ah",
-      "notes": "Bertako produktua is a local product. It is bertako, local or from here, plus produktua, product.",
-      "notesEs": "Bertako produktua es producto local. Es bertako, local o de aquí, más produktua, producto.",
+      "notes": "Bertako produktua is a local product. Bertako means local or from here, and produktua is product.",
+      "notesEs": "Bertako produktua es producto local. Bertako significa local o de aquí y produktua es producto.",
       "example": {
         "basque": "Bertako produktuak erabiltzen ditugu beti.",
         "english": "We always use local products.",
@@ -11811,8 +11811,8 @@
       "cefr": "B2",
       "topic": "travel",
       "pronunciation": "dee-AS-poh-rah",
-      "notes": "Euskal diaspora is the Basque diaspora. Large communities live in Argentina, the United States (California, Idaho, and Nevada), Uruguay, Chile, Venezuela, and Mexico.",
-      "notesEs": "Euskal diaspora es la diáspora vasca. Hay grandes comunidades en Argentina, Estados Unidos (California, Idaho y Nevada), Uruguay, Chile, Venezuela y México.",
+      "notes": "Euskal diaspora is the Basque diaspora. There are Basque communities in Argentina, the United States (California, Idaho, and Nevada), Uruguay, Chile, Venezuela, and Mexico.",
+      "notesEs": "Euskal diaspora es la diáspora vasca. Hay comunidades vascas en Argentina, Estados Unidos (California, Idaho y Nevada), Uruguay, Chile, Venezuela y México.",
       "example": {
         "basque": "Euskal diaspora mundu osoan sakabanatuta dago.",
         "english": "The Basque diaspora is scattered all over the world.",
@@ -11891,8 +11891,8 @@
       "cefr": "B2",
       "topic": "travel",
       "pronunciation": "BEE-deh LOO-seh-ah",
-      "notes": "Bide luzea is a long road or a long journey, both literal and metaphorical. It is bide, road or path, plus luzea, long. Bide luzea dago oraindik means \"There is still a long road ahead.\"",
-      "notesEs": "Bide luzea es camino largo o viaje largo, en sentido literal y figurado. Es bide, camino, más luzea, largo. Bide luzea dago oraindik significa \"Todavía queda un largo camino\".",
+      "notes": "Bide luzea is a long road or a long journey, both literal and metaphorical. Bide is road or path, and luzea is long. Bide luzea dago oraindik means \"There is still a long road ahead.\"",
+      "notesEs": "Bide luzea es camino largo o viaje largo, en sentido literal y figurado. Bide es camino y luzea es largo. Bide luzea dago oraindik significa \"Todavía queda un largo camino\".",
       "example": {
         "basque": "Bide luzea dago helmugaraino.",
         "english": "There is a long road to the finish.",
@@ -11907,8 +11907,8 @@
       "cefr": "B2",
       "topic": "travel",
       "pronunciation": "bee-deh-SEE-dor-rah",
-      "notes": "Bidezidorra is a path or trail, bide, road, plus zidor, narrow path.",
-      "notesEs": "Bidezidorra es un sendero, de bide, camino, más zidor, senda estrecha.",
+      "notes": "Bidezidorra is a path or trail. It joins bide (road) and zidor (narrow path).",
+      "notesEs": "Bidezidorra es un sendero. Une bide (camino) y zidor (senda estrecha).",
       "example": {
         "basque": "Bidezidor zahar bat hartu genuen mendira igotzeko.",
         "english": "We took an old path to climb the mountain.",
@@ -12931,8 +12931,8 @@
       "cefr": "B2",
       "topic": "numbers",
       "pronunciation": "des-bee-deh-RAH-tseh es-tan-DAR-rah",
-      "notes": "Desbideratze estandarra is standard deviation. It is desbideratu, to deviate, plus estandarra, standard. Desbideratze txikia is small deviation.",
-      "notesEs": "Desbideratze estandarra es desviación estándar. Es desbideratu, desviar, más estandarra, estándar. Desbideratze txikia es desviación pequeña.",
+      "notes": "Desbideratze estandarra is standard deviation. Desbideratze is deviation, and estandarra is standard. Desbideratze txikia is small deviation.",
+      "notesEs": "Desbideratze estandarra es desviación estándar. Desbideratze es desviación y estandarra es estándar. Desbideratze txikia es desviación pequeña.",
       "example": {
         "basque": "Desbideratze estandarra txikia da lagin honetan.",
         "english": "The standard deviation is small in this sample.",
@@ -16856,13 +16856,13 @@
     {
       "id": "berogailua",
       "basque": "Berogailua",
-      "english": "Heater / Radiator",
-      "spanish": "Calefactor / Radiador",
+      "english": "Heater",
+      "spanish": "Calefactor",
       "cefr": "B2",
       "topic": "home",
       "pronunciation": "beh-roh-gai-LOO-ah",
-      "notes": "Berogailua is a heater or radiator. It is bero, hot, plus gailu, device.",
-      "notesEs": "Berogailua es calefactor o radiador. Es bero, caliente, más gailu, aparato.",
+      "notes": "Berogailua is a heater. Bero is hot, and gailu is device.",
+      "notesEs": "Berogailua es un calefactor. Bero es caliente y gailu es aparato.",
       "example": {
         "basque": "Berogailua piztuta dago.",
         "english": "The heater is on.",
