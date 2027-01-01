@@ -3588,8 +3588,8 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "nah-see-oh-nah-lees-MOH-ah",
-      "notes": "Nazionalismoa is nationalism, the general word. Abertzaletasuna is also used for Basque nationalism. Euskal nazionalismoa is Basque nationalism.",
-      "notesEs": "Nazionalismoa es nacionalismo, la palabra general. Abertzaletasuna también se usa para el nacionalismo vasco. Euskal nazionalismoa es nacionalismo vasco.",
+      "notes": "Nazionalismoa is nationalism, the general word. Abertzaletasuna is patriotism, and it is also used for Basque nationalism. Euskal nazionalismoa is Basque nationalism.",
+      "notesEs": "Nazionalismoa es nacionalismo, la palabra general. Abertzaletasuna es patriotismo y también se usa para el nacionalismo vasco. Euskal nazionalismoa es nacionalismo vasco.",
       "mcOnly": true,
       "example": {
         "basque": "Nazionalismoa indartsua da.",
@@ -4396,8 +4396,8 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "kon-pon-BEE-deh-ah",
-      "notes": "Konponbidea is a solution. It is konpondu, to fix or solve, the root, plus bide, path, so it is literally the fixing-path. Konponbide egokia is an appropriate solution.",
-      "notesEs": "Konponbidea es una solución. Es konpondu, arreglar o resolver, la raíz, más bide, camino, así que es literalmente el camino del arreglo. Konponbide egokia es una solución adecuada.",
+      "notes": "Konponbidea is a solution. It joins konpondu (to fix or solve) and bide (path). Literally it is the fixing path. Konponbide egokia is an appropriate solution.",
+      "notesEs": "Konponbidea es una solución. Une konpondu (arreglar o resolver) y bide (camino). Literalmente es el camino del arreglo. Konponbide egokia es una solución adecuada.",
       "example": {
         "basque": "Konponbidea aurkitu dugu.",
         "english": "We found a solution.",
@@ -10099,8 +10099,8 @@
       "cefr": "B2",
       "topic": "work",
       "pronunciation": "neh-goh-see-ah-see-OH-ah",
-      "notes": "Negotiation. From negoziatu, to negotiate. Negoziaketa is also used.",
-      "notesEs": "Negociación. De negoziatu, negociar. También se usa negoziaketa.",
+      "notes": "Negoziazioa is negotiation. Negoziatu is to negotiate. Negoziaketa is also used.",
+      "notesEs": "Negoziazioa es negociación. Negoziatu es negociar. También se usa negoziaketa.",
       "example": {
         "basque": "Negoziazioa luzea izan zen.",
         "english": "The negotiation was long.",
@@ -10131,8 +10131,8 @@
       "cefr": "B2",
       "topic": "work",
       "pronunciation": "leh-ee-ah-kor-tah-SOO-nah",
-      "notes": "Lehiakortasuna is competitiveness, lehiakor, competitive, plus -tasuna.",
-      "notesEs": "Lehiakortasuna es competitividad, de lehiakor, competitivo, más -tasuna.",
+      "notes": "Lehiakortasuna is competitiveness. It joins lehiakor (competitive) and -tasuna.",
+      "notesEs": "Lehiakortasuna es competitividad. Une lehiakor (competitivo) y -tasuna.",
       "example": {
         "basque": "Lehiakortasuna hobetzeko inbertitu behar dugu.",
         "english": "We need to invest to improve competitiveness.",
@@ -10166,9 +10166,9 @@
       "notes": "Cooperative. Mondragon, one of the world's largest groups of worker cooperatives, began in the Basque Country in 1956.",
       "notesEs": "Cooperativa. Mondragon, uno de los mayores grupos de cooperativas de trabajadores del mundo, nació en Euskal Herria en 1956.",
       "example": {
-        "basque": "Mondragon kooperatiba handi bat da.",
-        "english": "Mondragon is a large cooperative.",
-        "spanish": "Mondragon es una gran cooperativa."
+        "basque": "Arrasaten sortu zen Euskal Herriko kooperatiba-mugimendua.",
+        "english": "The Basque Country's cooperative movement began in Arrasate (Mondragon).",
+        "spanish": "El movimiento cooperativo de Euskal Herria nació en Arrasate (Mondragón)."
       }
     },
     {
@@ -10179,8 +10179,8 @@
       "cefr": "B2",
       "topic": "culture",
       "pronunciation": "low-BOO-roo-ah (low rhymes with now)",
-      "notes": "The Basque cross, four curved arms turning around a center. It is lau, four, plus buru, heads. It is carved on old houses and on gravestones across the Basque Country. Its original meaning is not known, and the four provinces and four elements are later explanations rather than documented ones.",
-      "notesEs": "La cruz vasca, cuatro brazos curvos que giran en torno a un centro. Es lau, cuatro, más buru, cabezas. Está tallada en casas antiguas y en lápidas de toda Euskal Herria. No se conoce su significado original, y las cuatro provincias y los cuatro elementos son explicaciones posteriores, no documentadas.",
+      "notes": "The Basque cross, four curved arms turning around a center. It joins lau (four) and buru (heads). It is carved on old houses and gravestones in much of the Basque Country. Its original meaning is not known.",
+      "notesEs": "La cruz vasca, cuatro brazos curvos que giran en torno a un centro. Une lau (cuatro) y buru (cabezas). Está tallada en casas antiguas y en lápidas de gran parte de Euskal Herria. No se conoce su significado original.",
       "example": {
         "basque": "Lauburua Euskal Herriko sinboloa da.",
         "english": "The lauburu is a symbol of the Basque Country.",
@@ -10227,8 +10227,8 @@
       "cefr": "B2",
       "topic": "emotions",
       "pronunciation": "bee-os-MEE-nah",
-      "notes": "Bihozmina is heartache or sorrow, from bihotz, heart, plus mina, pain, with the tz softening to z in the compound. Bihozmina dut means \"I have heartache.\"",
-      "notesEs": "Bihozmina es pesar o congoja, de bihotz, corazón, más la palabra mina, dolor, con la tz que se suaviza en z en el compuesto. Bihozmina dut significa \"Siento pesar\".",
+      "notes": "Bihozmina is heartache or sorrow. It joins bihotz (heart) and mina (pain), and the tz softens to z. Bihozmina dut means \"I have heartache.\" The word is used mostly in the north of the Basque Country.",
+      "notesEs": "Bihozmina es pesar o congoja. Une bihotz (corazón) y la palabra mina (dolor), y la tz se suaviza en z. Bihozmina dut significa \"Siento pesar\". La palabra se usa sobre todo en el norte de Euskal Herria.",
       "example": {
         "basque": "Bihozmina sentitzen dut zu gabe.",
         "english": "I feel heartache without you.",
@@ -10339,8 +10339,8 @@
       "cefr": "B2",
       "topic": "adjectives",
       "pronunciation": "kon-trah-eh-san-KOR-rah",
-      "notes": "Kontraesankorra is contradictory. It is kontraesan, contradiction, plus -korra. Mezua kontraesankorra da means \"The message is contradictory.\"",
-      "notesEs": "Kontraesankorra es contradictorio. Es kontraesan, contradicción, más -korra. Mezua kontraesankorra da significa \"El mensaje es contradictorio\".",
+      "notes": "Kontraesankorra is contradictory. It joins kontraesan (contradiction) and -korra. Mezua kontraesankorra da means \"The message is contradictory.\"",
+      "notesEs": "Kontraesankorra es contradictorio. Une kontraesan (contradicción) y -korra. Mezua kontraesankorra da significa \"El mensaje es contradictorio\".",
       "example": {
         "basque": "Bere argudioak kontraesankorrak dira.",
         "english": "His arguments are contradictory.",
@@ -10915,8 +10915,8 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "kool-TOO-rah ah-nees-tah-SOO-nah",
-      "notes": "Kultura aniztasuna is cultural diversity. It is kultura, culture, plus aniztasuna, diversity.",
-      "notesEs": "Kultura aniztasuna es diversidad cultural. Es kultura, cultura, más aniztasuna, diversidad.",
+      "notes": "Kultura aniztasuna is cultural diversity. It joins kultura (culture) and aniztasuna (diversity).",
+      "notesEs": "Kultura aniztasuna es diversidad cultural. Une kultura (cultura) y aniztasuna (diversidad).",
       "example": {
         "basque": "Kultura aniztasuna aberastasuna da.",
         "english": "Cultural diversity is wealth.",
@@ -11379,8 +11379,8 @@
       "cefr": "B2",
       "topic": "nature",
       "pronunciation": "leh-OR-teh-ah",
-      "notes": "Lehortea is drought. It is lehor, dry, plus -tea. Lehortearen ondorioak are the consequences of the drought, and lehorte larria is a severe drought.",
-      "notesEs": "Lehortea es sequía. Es lehor, seco, más -tea. Lehortearen ondorioak es consecuencias de la sequía y lehorte larria es sequía grave.",
+      "notes": "Lehortea is drought. It joins lehor (dry) and -tea. Lehortearen ondorioak are the consequences of the drought, and lehorte larria is a severe drought.",
+      "notesEs": "Lehortea es sequía. Une lehor (seco) y -tea. Lehortearen ondorioak es las consecuencias de la sequía y lehorte larria es sequía grave.",
       "example": {
         "basque": "Lehortea dela eta urak murriztu dira.",
         "english": "Due to the drought the water levels have decreased.",
@@ -11443,8 +11443,8 @@
       "cefr": "B2",
       "topic": "food",
       "pronunciation": "mah-EYE-ah er-reh-ser-BAH-too",
-      "notes": "Mahaia erreserbatu is to reserve a table. It is mahai, table, plus erreserbatu, to reserve.",
-      "notesEs": "Mahaia erreserbatu es reservar mesa. Es mahai, mesa, más erreserbatu, reservar.",
+      "notes": "Mahaia erreserbatu is to reserve a table. It joins mahaia (table) and erreserbatu (to reserve).",
+      "notesEs": "Mahaia erreserbatu es reservar mesa. Une mahaia (mesa) y erreserbatu (reservar).",
       "example": {
         "basque": "Gaueko zortzietarako mahaia erreserbatu dut.",
         "english": "I have reserved a table for eight o'clock in the evening.",
@@ -11779,8 +11779,8 @@
       "cefr": "B2",
       "topic": "time",
       "pronunciation": "eh-peh-MOO-gah",
-      "notes": "Epemuga is deadline. It is epe, period, plus muga, limit. Epemugara iritsi is to reach the deadline, and epemuga gainditu is to miss the deadline.",
-      "notesEs": "Epemuga es fecha límite. Es epe, plazo, más muga, límite. Epemugara iritsi es llegar a la fecha límite y epemuga gainditu es pasarse de la fecha límite.",
+      "notes": "Epemuga is deadline. It joins epe (period) and muga (limit). Epemugara iritsi is to reach the deadline, and epemuga gainditu is to miss the deadline.",
+      "notesEs": "Epemuga es fecha límite. Une epe (plazo) y muga (límite). Epemugara iritsi es llegar a la fecha límite y epemuga gainditu es pasarse de la fecha límite.",
       "example": {
         "basque": "Epemuga bihar da eta ez nago prest.",
         "english": "The deadline is tomorrow and I am not ready.",
@@ -11827,8 +11827,8 @@
       "cefr": "B2",
       "topic": "travel",
       "pronunciation": "moo-GHEE-tseh-ah",
-      "notes": "Mugitzea is moving or movement. It is mugitu, to move, plus -tzea, the verbal noun ending. Mugitzeko askatasuna is freedom of movement. Biztanleriaren mugimendua is population movement.",
-      "notesEs": "Mugitzea es moverse o el movimiento. Es mugitu, mover, más -tzea, la terminación del nombre verbal. Mugitzeko askatasuna es libertad de movimiento. Biztanleriaren mugimendua es movimiento de población.",
+      "notes": "Mugitzea is moving or movement. It joins mugitu (to move) and -tzea, the verbal noun ending. Mugitzeko askatasuna is freedom of movement. Biztanleriaren mugimendua is population movement.",
+      "notesEs": "Mugitzea es moverse o el movimiento. Une mugitu (mover) y -tzea, la terminación del nombre verbal. Mugitzeko askatasuna es libertad de movimiento. Biztanleriaren mugimendua es movimiento de población.",
       "example": {
         "basque": "Mugitzeko askatasuna eskubide bat da.",
         "english": "Freedom of movement is a right.",
@@ -11859,8 +11859,8 @@
       "cefr": "B2",
       "topic": "travel",
       "pronunciation": "moo-GAH-reek GAH-beh",
-      "notes": "Mugarik gabe is without borders or borderless. It is muga, border, plus -rik gabe, without. Mugarik gabeko mundua is a borderless world. The Schengen area removed routine checks at the French-Spanish border.",
-      "notesEs": "Mugarik gabe es sin fronteras. Es muga, frontera, más -rik gabe, sin. Mugarik gabeko mundua es un mundo sin fronteras. El espacio Schengen eliminó los controles rutinarios en la frontera entre Francia y España.",
+      "notes": "Mugarik gabe is without borders or borderless. It joins muga (border) and -rik gabe (without). Mugarik gabeko mundua is a borderless world. It can also mean without limits.",
+      "notesEs": "Mugarik gabe es sin fronteras. Une muga (frontera) y -rik gabe (sin). Mugarik gabeko mundua es un mundo sin fronteras. También puede significar sin límites.",
       "example": {
         "basque": "Mugarik gabeko Europa batean bizi gara.",
         "english": "We live in a borderless Europe.",
@@ -11939,8 +11939,8 @@
       "cefr": "B2",
       "topic": "body",
       "pronunciation": "min-BEE-see-ah",
-      "notes": "Minbizia, cancer, is min, pain, plus bizi, sharp. Min bizi is a sharp pain. Minbiziaren aurkako borroka is the fight against cancer.",
-      "notesEs": "Minbizia, cáncer, es min, dolor, más bizi, agudo. Min bizi es un dolor agudo. Minbiziaren aurkako borroka es la lucha contra el cáncer.",
+      "notes": "Minbizia is cancer. It joins min (pain) and bizi (sharp). Min bizi is a sharp pain. Minbiziaren aurkako borroka is the fight against cancer.",
+      "notesEs": "Minbizia es cáncer. Une min (dolor) y bizi (agudo). Min bizi es un dolor agudo. Minbiziaren aurkako borroka es la lucha contra el cáncer.",
       "example": {
         "basque": "Minbiziaren aurkako ikerketa garrantzitsua da.",
         "english": "Research against cancer is important.",
@@ -16237,8 +16237,8 @@
       "cefr": "A1",
       "topic": "city",
       "pronunciation": "mer-kah-TOO-ah",
-      "notes": "Merkatua is a market. Merkataritza, trade or commerce, is built on the same root.",
-      "notesEs": "Merkatua es mercado. Merkataritza, comercio, se forma sobre la misma raíz.",
+      "notes": "Merkatua is a market. Merkataritza is trade or commerce.",
+      "notesEs": "Merkatua es mercado. Merkataritza es comercio.",
       "example": {
         "basque": "Non dago merkatua?",
         "english": "Where is the market?",
@@ -16541,8 +16541,8 @@
       "cefr": "B2",
       "topic": "city",
       "pronunciation": "mer-kah-tah-REE-tsah",
-      "notes": "Merkataritza is trade or commerce. Merkatua, the market, shares its root.",
-      "notesEs": "Merkataritza es comercio. Merkatua, el mercado, comparte su raíz.",
+      "notes": "Merkataritza is trade or commerce, the work of a merkataria (trader).",
+      "notesEs": "Merkataritza es comercio, el trabajo de un merkataria (comerciante).",
       "example": {
         "basque": "Hiritarrak merkataritzatik bizi ziren.",
         "english": "The townspeople lived from trade.",
@@ -17133,8 +17133,8 @@
       "cefr": "B2",
       "topic": "animals",
       "pronunciation": "nar-ras-TEE-ah",
-      "notes": "Narrastia is a reptile. Sugea and muskerra are narrastiak.",
-      "notesEs": "Narrastia es reptil. Sugea y muskerra son narrastiak.",
+      "notes": "Narrastia is a reptile. Sugea (snake) and muskerra (lizard) are narrastiak.",
+      "notesEs": "Narrastia es reptil. Sugea (serpiente) y muskerra (lagarto) son narrastiak.",
       "example": {
         "basque": "Sugeak narrastiak dira, eta orobat muskerrak.",
         "english": "Snakes are reptiles, and so are lizards.",
