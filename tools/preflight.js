@@ -207,6 +207,40 @@ try {
   warn("could not compare shipped.json", e.message);
 }
 
+/* ------------------------------------------------------ website footer year */
+
+// The footer on every page carries a typed year. Nothing updates it, so it went
+// a day into 2027 still saying 2026 before anyone looked.
+try {
+  const year = new Date().getFullYear();
+  const pages = [];
+  for (const dir of ["", "es"]) {
+    const d = path.join(ROOT, dir);
+    if (!fs.existsSync(d)) continue;
+    for (const f of fs.readdirSync(d)) {
+      if (f.endsWith(".html")) pages.push(path.join(dir, f));
+    }
+  }
+  const stale = [];
+  let found = 0;
+  for (const p of pages) {
+    const m = fs.readFileSync(path.join(ROOT, p), "utf8").match(/©\s*(\d{4})/);
+    if (!m) continue;
+    found++;
+    if (Number(m[1]) < year) stale.push(p + " (" + m[1] + ")");
+  }
+  if (stale.length) {
+    warn("website footer year is behind on " + stale.length + " of " + found + " pages, it is " + year,
+      stale.join(", "));
+  } else if (found) {
+    pass("website footer year is current", year + ", " + found + " pages");
+  } else {
+    warn("no footer year found on the website pages", "the check looks for © and a year");
+  }
+} catch (e) {
+  warn("could not check the website footer year", e.message);
+}
+
 /* --------------------------------------------- listing copy vs the vocabulary */
 
 console.log("\npreflight: App Store listing copy");
