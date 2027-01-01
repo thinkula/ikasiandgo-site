@@ -3639,8 +3639,8 @@
       "cefr": "B2",
       "topic": "culture",
       "pronunciation": "on-DAH-reh-ah",
-      "notes": "Ondarea is heritage or legacy, and kultura ondarea is cultural heritage. Basque heritage includes the language, sports, music, and food.",
-      "notesEs": "Ondarea es patrimonio o legado y kultura ondarea es patrimonio cultural. El patrimonio vasco incluye la lengua, los deportes, la música y la comida.",
+      "notes": "Ondarea is heritage or legacy, and kultura ondarea is cultural heritage. It is also an inheritance, the goods received from one's parents. Basque heritage includes the language, sports, music, and food.",
+      "notesEs": "Ondarea es patrimonio o legado y kultura ondarea es patrimonio cultural. También es una herencia, los bienes que se reciben de los padres. El patrimonio vasco incluye la lengua, los deportes, la música y la comida.",
       "mcOnly": true,
       "example": {
         "basque": "Ondarea babestu behar dugu.",
@@ -4300,10 +4300,10 @@
       "cefr": "B2",
       "topic": "adjectives",
       "pronunciation": "oh-KER-rah",
-      "notes": "Okerra is wrong or crooked. Okertu is to go wrong or to bend, and okerrena is the worst. Gaizki is badly.",
-      "notesEs": "Okerra es equivocado o torcido. Okertu es salir mal o torcerse y okerrena es el peor. Gaizki es mal.",
+      "notes": "Okerra is wrong or crooked. Okertu is to go wrong or to bend, and okerrena is the worst. Okerreko bidea is the wrong road.",
+      "notesEs": "Okerra es equivocado o torcido. Okertu es salir mal o torcerse y okerrena es el peor. Okerreko bidea es el camino equivocado.",
       "example": {
-        "basque": "Bide okerra hartu dugu.",
+        "basque": "Okerreko bidea hartu dugu.",
         "english": "We took the wrong road.",
         "spanish": "Hemos tomado el camino equivocado."
       }
@@ -4428,8 +4428,8 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "on-doh-REE-oh-ah",
-      "notes": "Ondorioa is a consequence or a conclusion, and ondorio is the root. Ondorioztatu is to conclude. Hortaz ondoriozta dezakegu means \"From this we can conclude.\"",
-      "notesEs": "Ondorioa es consecuencia o conclusión y ondorio es la raíz. Ondorioztatu es concluir. Hortaz ondoriozta dezakegu significa \"De esto podemos concluir\".",
+      "notes": "Ondorioa is a consequence or a conclusion, and ondorio is the root. Ondorioztatu is to conclude. Hortaz ondoriozta dezakegu means \"So we can conclude.\"",
+      "notesEs": "Ondorioa es consecuencia o conclusión y ondorio es la raíz. Ondorioztatu es concluir. Hortaz ondoriozta dezakegu significa \"Por lo tanto, podemos concluir\".",
       "example": {
         "basque": "Ondorioak larriak dira.",
         "english": "The consequences are serious.",
@@ -10307,8 +10307,8 @@
       "cefr": "B2",
       "topic": "adjectives",
       "pronunciation": "SEN-doh-ah",
-      "notes": "Sendoa is strong or robust, and also healthy or solid. Sendotu is to strengthen, and osasun sendoa is robust health. The opposite is ahula, weak.",
-      "notesEs": "Sendoa es fuerte o robusto, y también sano o sólido. Sendotu es fortalecer y osasun sendoa es salud robusta. Lo contrario es ahula, débil.",
+      "notes": "Sendoa is strong or robust, and also healthy or solid. Sendotu is to strengthen, and osasun sendoa is robust health. The opposite is ahula (weak).",
+      "notesEs": "Sendoa es fuerte o robusto, y también sano o sólido. Sendotu es fortalecer y osasun sendoa es salud robusta. Lo contrario es ahula (débil).",
       "example": {
         "basque": "Ekonomia sendoa dugu.",
         "english": "We have a strong economy.",
@@ -10371,8 +10371,8 @@
       "cefr": "B2",
       "topic": "body",
       "pronunciation": "OH-dol preh-see-OH-ah",
-      "notes": "Odol-presioa is blood pressure, from odol, blood, plus presioa, pressure. Tentsioa is the everyday word, as in tentsio altua, high blood pressure.",
-      "notesEs": "Odol-presioa es presión arterial, de odol, sangre, más presioa, presión. Tentsioa es la palabra de todos los días, como en tentsio altua, tensión alta.",
+      "notes": "Odol-presioa is blood pressure. It joins odol (blood) and presioa (pressure). Tentsioa is also used, as in tentsio altua (high blood pressure).",
+      "notesEs": "Odol-presioa es presión arterial. Une odol (sangre) y presioa (presión). También se usa tentsioa, como en tentsio altua (tensión alta).",
       "example": {
         "basque": "Odol-presioa neurtu behar dut.",
         "english": "I need to measure my blood pressure.",
@@ -10419,8 +10419,8 @@
       "cefr": "B2",
       "topic": "family",
       "pronunciation": "on-doh-REN-goh-ah",
-      "notes": "Ondorengoa is a descendant, heir, or successor. It is ondoren, after or following, plus -goa. Ondorengo is the root.",
-      "notesEs": "Ondorengoa es descendiente, heredero o sucesor. Es ondoren, después o a continuación, más -goa. Ondorengo es la raíz.",
+      "notes": "Ondorengoa is a descendant, heir, or successor. It joins ondoren (after or following) and -ko, which is written -go after n. Ondorengo is the root.",
+      "notesEs": "Ondorengoa es descendiente, heredero o sucesor. Une ondoren (después o a continuación) y -ko, que se escribe -go detrás de n. Ondorengo es la raíz.",
       "example": {
         "basque": "Euskal diasporaren ondorengoak mundu osoan daude.",
         "english": "The descendants of the Basque diaspora are all over the world.",
@@ -11213,16 +11213,16 @@
     },
     {
       "id": "oliba_berdea",
-      "basque": "Oliba berdea",
+      "basque": "Oliba-berdea",
       "english": "Olive green",
       "spanish": "Verde oliva",
       "cefr": "B2",
       "topic": "colors",
       "pronunciation": "oh-LEE-bah BER-deh-ah",
-      "notes": "Oliba berdea is olive green. It is oliba, olive, plus berdea, green.",
-      "notesEs": "Oliba berdea es verde oliva. Es oliba, aceituna, más berdea, verde.",
+      "notes": "Oliba-berdea is olive green. It joins oliba (olive) and berdea (green). Written as two words, oliba berdea is a green olive.",
+      "notesEs": "Oliba-berdea es verde oliva. Une oliba (aceituna) y berdea (verde). En dos palabras, oliba berdea es una aceituna verde.",
       "example": {
-        "basque": "Mendia oliba berdea da udazkenean.",
+        "basque": "Mendia oliba-berdea da udazkenean.",
         "english": "The mountain is olive green in autumn.",
         "spanish": "El monte es verde oliva en otoño."
       }
@@ -11427,8 +11427,8 @@
       "cefr": "B2",
       "topic": "food",
       "pronunciation": "PEEL PEEL SAL-tsah",
-      "notes": "Pil-pil is the sauce made by slowly swirling salt cod in olive oil and garlic until it emulsifies. The name comes from the sound of the gentle bubbling.",
-      "notesEs": "El pil-pil es la salsa que se hace moviendo despacio el bacalao salado en aceite de oliva con ajo hasta que emulsiona. El nombre viene del sonido del borboteo suave.",
+      "notes": "Pil-pil is the sauce made by slowly swirling salt cod in olive oil and garlic until it emulsifies. The name comes from the sound of the gentle bubbling. The dish is bakailaoa pil-pilean.",
+      "notesEs": "El pil-pil es la salsa que se hace moviendo despacio el bacalao salado en aceite de oliva con ajo hasta que emulsiona. El nombre viene del sonido del borboteo suave. El plato es bakailaoa pil-pilean.",
       "example": {
         "basque": "Bakailaoa pil-pil saltsan prestatzen jakitea garrantzitsua da.",
         "english": "Knowing how to prepare cod in pil-pil sauce is important.",
@@ -11475,8 +11475,8 @@
       "cefr": "B2",
       "topic": "food",
       "pronunciation": "oh-sah-GAI-ah",
-      "notes": "Osagaia is an ingredient, from osa-, from osatu, to make up, plus -gai, material for. Osagai freskoak are fresh ingredients.",
-      "notesEs": "Osagaia es un ingrediente, de osa-, de osatu, componer, más -gai, materia para. Osagai freskoak son ingredientes frescos.",
+      "notes": "Osagaia is an ingredient. It joins osa- and -gai (material for). Osa- is from osatu (to make up). Osagai freskoak are fresh ingredients.",
+      "notesEs": "Osagaia es un ingrediente. Une osa- y -gai (materia para). Osa- viene de osatu (componer). Osagai freskoak son ingredientes frescos.",
       "example": {
         "basque": "Osagai freskoak erabiltzea garrantzitsua da.",
         "english": "Using fresh ingredients is important.",
@@ -11491,8 +11491,8 @@
       "cefr": "B2",
       "topic": "food",
       "pronunciation": "soo-kal-dah-REE-tsah tek-NEE-kah",
-      "notes": "Sukaldaritza teknika is cooking technique. It is sukaldaritza, cooking, plus teknika. The New Basque Cuisine movement began in the 1970s. Teknika berriak is new techniques.",
-      "notesEs": "Sukaldaritza teknika es técnica culinaria. Es sukaldaritza, cocina, más teknika. El movimiento de la Nueva Cocina Vasca empezó en los años setenta. Teknika berriak es técnicas nuevas.",
+      "notes": "Sukaldaritza teknika is cooking technique. It joins sukaldaritza (cooking) and teknika (technique). The New Basque Cuisine movement began in the 1970s. Teknika berriak is new techniques.",
+      "notesEs": "Sukaldaritza teknika es técnica culinaria. Une sukaldaritza (cocina) y teknika (técnica). El movimiento de la Nueva Cocina Vasca empezó en los años setenta. Teknika berriak es técnicas nuevas.",
       "example": {
         "basque": "Sukaldaritza teknika berriak ikasten ari naiz.",
         "english": "I am learning new cooking techniques.",
@@ -11763,8 +11763,8 @@
       "cefr": "B2",
       "topic": "time",
       "pronunciation": "or-doo-TEH-ghee-ah",
-      "notes": "Ordutegia is schedule or timetable. It is ordu, hour, plus -tegi. Ordutegi estua is tight schedule, and ordutegi malgu is flexible schedule. Garraio publikoaren ordutegia is public transportation schedule.",
-      "notesEs": "Ordutegia es horario. Es ordu, hora, más -tegi. Ordutegi estua es horario apretado y ordutegi malgu es horario flexible. Garraio publikoaren ordutegia es horario del transporte público.",
+      "notes": "Ordutegia is schedule or timetable. It joins ordu (hour) and -tegi. Ordutegi malgua is a flexible schedule. Garraio publikoaren ordutegia is public transportation schedule.",
+      "notesEs": "Ordutegia es horario. Une ordu (hora) y -tegi. Ordutegi malgua es un horario flexible. Garraio publikoaren ordutegia es horario del transporte público.",
       "example": {
         "basque": "Ordutegia aldatu behar dugu bilera egiteko.",
         "english": "We need to change the schedule to have the meeting.",
@@ -11923,8 +11923,8 @@
       "cefr": "B2",
       "topic": "body",
       "pronunciation": "ner-BEE-oh sees-TEH-mah",
-      "notes": "Nerbio sistema is the nervous system. It is nerbio, nerve, plus sistema. Nerbio sistema zentrala is the central nervous system, and nerbio sistema periferikoa is the peripheral nervous system.",
-      "notesEs": "Nerbio sistema es sistema nervioso. Es nerbio, nervio, más sistema. Nerbio sistema zentrala es sistema nervioso central y nerbio sistema periferikoa es sistema nervioso periférico.",
+      "notes": "Nerbio sistema is the nervous system. It joins nerbio (nerve) and sistema (system). Nerbio sistema zentrala is the central nervous system, and nerbio sistema periferikoa is the peripheral nervous system.",
+      "notesEs": "Nerbio sistema es sistema nervioso. Une nerbio (nervio) y sistema (sistema). Nerbio sistema zentrala es sistema nervioso central y nerbio sistema periferikoa es sistema nervioso periférico.",
       "example": {
         "basque": "Nerbio sistemak gorputzaren mugimenduak kontrolatzen ditu.",
         "english": "The nervous system controls the body's movements.",
@@ -13395,8 +13395,8 @@
       "cefr": "B2",
       "topic": "family",
       "pronunciation": "seh-NEE-deh oor-BEE-lak",
-      "notes": "Senide hurbilak is close relatives or next of kin. It is senide, relative or family member, plus hurbilak, close ones. Nire senide hurbilena is my closest relative.",
-      "notesEs": "Senide hurbilak es familiares cercanos o parientes más próximos. Es senide, pariente o familiar, más hurbilak, cercanos. Nire senide hurbilena es mi familiar más cercano.",
+      "notes": "Senide hurbilak is close relatives or next of kin. It joins senide (relative) and hurbilak (close). Senide is first a brother or sister, and more broadly a relative. Ahaide hurbilak means the same. Nire senide hurbilena is my closest relative.",
+      "notesEs": "Senide hurbilak es familiares cercanos o parientes más próximos. Une senide (pariente) y hurbilak (cercanos). Senide es primero un hermano o una hermana y, de forma más amplia, un pariente. Ahaide hurbilak significa lo mismo. Nire senide hurbilena es mi familiar más cercano.",
       "example": {
         "basque": "Senide hurbilei jakinarazi behar diegu.",
         "english": "We need to inform the close relatives.",
@@ -16621,8 +16621,8 @@
       "cefr": "B2",
       "topic": "city",
       "pronunciation": "soo-eel-tsai-LEH-ah",
-      "notes": "Suhiltzailea is a firefighter. Su is fire, and hiltzailea is the one who kills, so it is literally fire killer.",
-      "notesEs": "Suhiltzailea es bombero. Empieza por la palabra su, fuego, y hiltzailea es el que mata, así que es literalmente el que mata el fuego.",
+      "notes": "Suhiltzailea is a firefighter. Su is fire, and hiltzailea is the one who kills. Said of a fire, hil means to put out.",
+      "notesEs": "Suhiltzailea es bombero. Empieza por la palabra su (fuego), y hiltzailea es el que mata. Dicho de un fuego, hil significa apagar.",
       "example": {
         "basque": "Suhiltzaileei deitu.",
         "english": "To call the firefighters.",
