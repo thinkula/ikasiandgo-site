@@ -11733,9 +11733,9 @@ var LESSONS=[
     emoji:"🏗️",
     blurb:"Planning, building, trade, and the town's services.",
     intro:"This lesson is about the work of running a town and the people who protect it.",
-    grammar:{title:"Long words are usually short words stacked up",body:"Most of these are built on words you have. Hirigintza, urban planning, is from hiri, the city. Eraikuntza, construction, shares its root with eraikina, a building. Merkataritza, trade, shares its root with merkatua, the market. Udaltzaingoa, the municipal police, is from udal, the town council, as in udaletxea. Azpiegitura is infrastructure. Azpi is the part underneath, and egitura is structure. In suhiltzailea, su is fire, and the rest of the word is the one who kills it."},
+    grammar:{title:"Long words are usually short words stacked up",body:"Most of these are built on words you have. Hirigintza is urban planning. Hiri is city. Eraikuntza, construction, shares its root with eraikina, a building. Merkataritza, trade, shares its root with merkatua, the market. Udaltzaingoa, the municipal police, is from udal, the town council, as in udaletxea. Azpiegitura is infrastructure. Azpi is the part underneath, and egitura is structure. In suhiltzailea, su is fire, and the rest of the word is the one who kills it."},
     wordIds:["hirigintza","azpiegitura","eraikuntza","merkataritza","zerbitzugunea","suhiltzailea","udaltzaingoa"],
-    tip:[["note","Most of these are built on words you have."],["say","hirigintza","urban planning","From hiri, the city."],["say","eraikuntza","construction","It shares its root with eraikina, a building."],["say","merkataritza","trade","It shares its root with merkatua, the market."],["say","udaltzaingoa","the municipal police","From udal, the town council, as in udaletxea."],["note","Azpiegitura is infrastructure. Azpi is the part underneath, and egitura is structure."],["note","In suhiltzailea, su is fire, and the rest of the word is the one who kills it."]],
+    tip:[["note","Most of these are built on words you have."],["say","hirigintza","urban planning","Hiri is city."],["say","eraikuntza","construction","It shares its root with eraikina, a building."],["say","merkataritza","trade","It shares its root with merkatua, the market."],["say","udaltzaingoa","the municipal police","From udal, the town council, as in udaletxea."],["note","Azpiegitura is infrastructure. Azpi is the part underneath, and egitura is structure."],["note","In suhiltzailea, su is fire, and the rest of the word is the one who kills it."]],
   },
   {
     id:"l79_house",
@@ -12777,12 +12777,12 @@ var LESSON_ES={
  "tip":[["pair",["bidea","un camino o una vía"],["errepidea","una carretera construida para vehículos"]],["build",[["etorri","venir"],["bide","camino"]],"etorbidea","avenida"],["note","Etorri conserva solo etor-, como en etorkizuna."],["build",[["bide","camino"],["gorri","rojo"]],"bidegorria","carril bici"],["note","Se llama así por el firme rojo que tienen muchos de estos carriles."],["note","Oinezkoa (peatón) viene de oin (pie)."],["note","Igual que el español tráfico, trafikoa también significa comercio y tráfico ilegal, como en jendeen trafikoa."],["build",[["udal","ayuntamiento"],["etxe","casa"]],"udaletxea","el edificio del ayuntamiento"],["build",[["ikasi","aprender"],["etxe","casa"]],"ikastetxea","un centro escolar, como edificio o institución"],["note","Jatetxea, la casa de comer, se forma igual. Delante de etxe, ikasi pasa a ser ikast- y jan pasa a ser jat-."],["build",[["hil","muerto"],["herri","pueblo"]],"hilerria","cementerio"],["note","La h de herri cae."],["warn","Este no es el hil de hilabetea, que significa mes."],["note","Una azoka es un mercado, y también una feria de productos concretos."],["note","Las familias nobles construyeron dorretxeak, casas torre fortificadas, durante las guerras de bandos."]]
 },
 "l78_cityrun":{
- "h":"a881a0e5",
+ "h":"b1399edc",
  "title":"Cómo funciona una ciudad",
  "blurb":"Urbanismo, construcción, comercio y los servicios de la ciudad.",
  "intro":"Esta lección trata del trabajo de llevar una ciudad y de la gente que la protege.",
  "gtitle":"Las palabras largas suelen ser palabras cortas apiladas",
- "tip":[["note","La mayoría se forma sobre palabras que ya conoces."],["say","hirigintza","urbanismo","De hiri, la ciudad."],["say","eraikuntza","construcción","Comparte raíz con eraikina, un edificio."],["say","merkataritza","comercio","Comparte raíz con merkatua, el mercado."],["say","udaltzaingoa","la policía municipal","De udal, el ayuntamiento, como en udaletxea."],["note","Azpiegitura es infraestructura. Azpi es la parte de abajo y egitura es estructura."],["note","En suhiltzailea, la parte su significa fuego, y el resto de la palabra es el que lo mata."]]
+ "tip":[["note","La mayoría se forma sobre palabras que ya conoces."],["say","hirigintza","urbanismo","Hiri es ciudad."],["say","eraikuntza","construcción","Comparte raíz con eraikina, un edificio."],["say","merkataritza","comercio","Comparte raíz con merkatua, el mercado."],["say","udaltzaingoa","la policía municipal","De udal, el ayuntamiento, como en udaletxea."],["note","Azpiegitura es infraestructura. Azpi es la parte de abajo y egitura es estructura."],["note","En suhiltzailea, la parte su significa fuego, y el resto de la palabra es el que lo mata."]]
 },
 "l79_house":{
  "h":"e663dc9e",
