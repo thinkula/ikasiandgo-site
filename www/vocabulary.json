@@ -3700,16 +3700,16 @@
     },
     {
       "id": "euskara_batua",
-      "basque": "Euskara Batua",
+      "basque": "Euskara batua",
       "english": "Unified Basque",
       "spanish": "Euskera unificado",
       "cefr": "B2",
       "topic": "culture",
       "pronunciation": "eus-KAH-rah bah-TOO-ah",
-      "notes": "Euskara Batua is Unified Basque. The academy, Euskaltzaindia, laid its foundations at Arantzazu in 1968, and it was worked out over the following decades. Before that there was no single written standard, though regional literary traditions existed. Batua is unified, from batu, to join. It is taught in schools.",
-      "notesEs": "Euskara Batua es el euskera unificado. La Academia, Euskaltzaindia, sentó sus bases en Arantzazu en 1968, y se fue elaborando durante las décadas siguientes. Antes no había un único estándar escrito, aunque existían tradiciones literarias regionales. Batua es unificado, de batu, unir. Se enseña en las escuelas.",
+      "notes": "Euskara batua is Unified Basque. Euskaltzaindia, the Basque Language Academy, laid its foundations at Arantzazu in 1968. It was worked out over the following decades. Before that there was no single written standard, though regional literary traditions existed. Batua means unified. It comes from batu (to join). It is taught in schools.",
+      "notesEs": "Euskara batua es el euskera unificado. Euskaltzaindia, la Academia de la Lengua Vasca, sentó sus bases en Arantzazu en 1968. Se fue elaborando durante las décadas siguientes. Antes no había un único estándar escrito, aunque existían tradiciones literarias regionales. Batua significa unificado. Viene de batu (unir). Se enseña en las escuelas.",
       "example": {
-        "basque": "Euskara Batua ikasi dut.",
+        "basque": "Euskara batua ikasi dut.",
         "english": "I learned Unified Basque.",
         "spanish": "He aprendido euskera batua."
       }
@@ -3722,8 +3722,8 @@
       "cefr": "B2",
       "topic": "culture",
       "pronunciation": "eus-KAL-kee-ah",
-      "notes": "Euskalkia is a dialect. Koldo Zuazo's 1998 classification names six, which are western, central, Navarrese, eastern Navarrese, Navarrese-Lapurdian, and Souletin (Zuberoan). The foundations of Unified Basque were laid in 1968.",
-      "notesEs": "Euskalkia es un dialecto. La clasificación de Koldo Zuazo de 1998 distingue seis, que son occidental, central, navarro, navarro oriental, navarro-labortano y suletino (zuberotarra). Las bases del euskera unificado se sentaron en 1968.",
+      "notes": "Euskalkia is a dialect. Koldo Zuazo's classification names five. They are western, central, Navarrese, Navarrese-Lapurdian, and Souletin (Zuberoan). The foundations of Unified Basque were laid in 1968.",
+      "notesEs": "Euskalkia es un dialecto. La clasificación de Koldo Zuazo distingue cinco. Son occidental, central, navarro, navarro-labortano y suletino (zuberotarra). Las bases del euskera unificado se sentaron en 1968.",
       "example": {
         "basque": "Euskararen euskalkiak eta hizkerak.",
         "english": "The dialects and local varieties of Basque.",
@@ -3755,8 +3755,8 @@
       "cefr": "B2",
       "topic": "work",
       "pronunciation": "en-preh-SAH-ree-ah",
-      "notes": "Enpresaria is a business owner, from enpresa, company. The Basque Country is home to the Mondragon cooperatives, one of the world's largest groups owned by their workers.",
-      "notesEs": "Enpresaria es un empresario, de enpresa, empresa. En Euskal Herria están las cooperativas Mondragon, uno de los mayores grupos del mundo que pertenecen a sus trabajadores.",
+      "notes": "Enpresaria is a business owner, and enpresa is a company. The Basque Country is home to the Mondragon cooperatives, one of the world's largest groups owned by their workers.",
+      "notesEs": "Enpresaria es un empresario y enpresa es una empresa. En Euskal Herria están las cooperativas Mondragon, uno de los mayores grupos del mundo que pertenecen a sus trabajadores.",
       "example": {
         "basque": "Enpresaria da.",
         "english": "He is a business owner.",
@@ -3804,8 +3804,8 @@
       "cefr": "B2",
       "topic": "time",
       "pronunciation": "EH-peh-ah",
-      "notes": "Epea is period or timeframe, and epe is the root. Epe laburrean is in the short term, epe luzera is long-term, and epe batean is within a period. It is broader than epemuga, which is a specific deadline.",
-      "notesEs": "Epea es plazo o período y epe es la raíz. Epe laburrean es a corto plazo, epe luzera es a largo plazo y epe batean es dentro de un plazo. Es más amplio que epemuga, que es una fecha límite concreta.",
+      "notes": "Epea is period or timeframe, and epe is the root. Epe laburrean is in the short term, and epe luzera is in the long term. It is broader than epemuga, which is a specific deadline.",
+      "notesEs": "Epea es plazo o período y epe es la raíz. Epe laburrean es a corto plazo y epe luzera es a largo plazo. Es más amplio que epemuga, que es una fecha límite concreta.",
       "example": {
         "basque": "Epe laburrean konponduko da.",
         "english": "It will be resolved in the short term.",
@@ -4332,8 +4332,8 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "eh-RAH-ghee-nah",
-      "notes": "Eragina is influence or effect, from eragin, to cause. Eraginkorra is effective, and eragingarria is something that brings a thing about, a cause. Zer eragin du? asks \"What effect does it have?\"",
-      "notesEs": "Eragina es influencia o efecto, de eragin, causar. Eraginkorra es eficaz y eragingarria es algo que provoca una cosa, una causa. Zer eragin du? pregunta qué efecto tiene.",
+      "notes": "Eragina is influence or effect. As a verb, eragin is to cause. Eraginkorra is effective, and eragingarria is something that brings a thing about, a cause. Zer eragin du? asks \"What effect does it have?\"",
+      "notesEs": "Eragina es influencia o efecto. Como verbo, eragin es causar. Eraginkorra es eficaz y eragingarria es algo que provoca una cosa, una causa. Zer eragin du? pregunta qué efecto tiene.",
       "example": {
         "basque": "Eragina nabarmena da.",
         "english": "The influence is notable.",
@@ -7474,8 +7474,8 @@
       "cefr": "B2",
       "topic": "family",
       "pronunciation": "er-RAI-nah",
-      "notes": "Erraina is daughter-in-law, and errain is the root. Suhi-errainak is son- and daughter-in-law. Aitaginarreba eta amaginarreba is father- and mother-in-law. Erraina etxean bizi da means \"The daughter-in-law lives at home.\"",
-      "notesEs": "Erraina es nuera y errain es la raíz. Suhi-errainak es yerno y nuera. Aitaginarreba eta amaginarreba es suegro y suegra. Erraina etxean bizi da significa \"La nuera vive en casa\".",
+      "notes": "Erraina is daughter-in-law, and errain is the root. Suhi-errainak is son- and daughter-in-law. Erraina etxean bizi da means \"The daughter-in-law lives at home.\"",
+      "notesEs": "Erraina es nuera y errain es la raíz. Suhi-errainak es yerno y nuera. Erraina etxean bizi da significa \"La nuera vive en casa\".",
       "example": {
         "basque": "Erraina ama berria da.",
         "english": "The daughter-in-law is a new mother.",
@@ -10254,13 +10254,13 @@
     {
       "id": "eztabaidagarria",
       "basque": "Eztabaidagarria",
-      "english": "Controversial / Debatable",
-      "spanish": "Polémico / Discutible",
+      "english": "Debatable / Controversial",
+      "spanish": "Discutible / Polémico",
       "cefr": "B2",
       "topic": "adjectives",
       "pronunciation": "es-tah-bai-dah-GAR-ree-ah",
-      "notes": "Eztabaidagarria is controversial, eztabaida, debate, plus -garria, which here means able to be, so it is something that can be debated. Gai eztabaidagarria is a controversial topic.",
-      "notesEs": "Eztabaidagarria es polémico o discutible, de eztabaida, debate, más -garria, que aquí significa que se puede debatir. Gai eztabaidagarria es un tema polémico.",
+      "notes": "Eztabaidagarria is debatable or controversial. Eztabaida is debate, and -garria here means that something can be debated. Gai eztabaidagarria is a controversial topic.",
+      "notesEs": "Eztabaidagarria es discutible o polémico. Eztabaida es debate y -garria aquí significa que algo se puede debatir. Gai eztabaidagarria es un tema polémico.",
       "example": {
         "basque": "Gai hori oso eztabaidagarria da.",
         "english": "That topic is very controversial.",
@@ -11315,8 +11315,8 @@
       "cefr": "B2",
       "topic": "nature",
       "pronunciation": "es-PAH-see-oh nah-too-RAH-lah",
-      "notes": "Espazio naturala is a natural area, often a protected one. Urdaibai, on the Oka estuary, is a biosfera-erreserba, a UNESCO biosphere reserve.",
-      "notesEs": "Espazio naturala es un espacio natural, a menudo protegido. Urdaibai, en la ría del Oka, es una biosfera-erreserba, una reserva de la biosfera de la UNESCO.",
+      "notes": "Espazio naturala is a natural area, often a protected one. Naturagunea means the same. Urdaibai, on the Oka estuary, is a biosfera-erreserba, a UNESCO biosphere reserve.",
+      "notesEs": "Espazio naturala es un espacio natural, a menudo protegido. Naturagunea significa lo mismo. Urdaibai, en la ría del Oka, es una biosfera-erreserba, una reserva de la biosfera de la UNESCO.",
       "example": {
         "basque": "Urdaibai espazio natural garrantzitsua da.",
         "english": "Urdaibai is an important natural space.",
@@ -11619,8 +11619,8 @@
       "cefr": "B2",
       "topic": "emotions",
       "pronunciation": "er-ROO-kee-ah",
-      "notes": "Errukia is compassion or pity. Errukia sentitu is to feel compassion, and errukiorra is compassionate. Erruki gabea is merciless.",
-      "notesEs": "Errukia es compasión o lástima. Errukia sentitu es sentir compasión y errukiorra es compasivo. Erruki gabea es despiadado.",
+      "notes": "Errukia is compassion or pity. Erruki izan is to feel pity for someone, and errukiorra is compassionate. Errukigabea is merciless.",
+      "notesEs": "Errukia es compasión o lástima. Erruki izan es compadecerse de alguien y errukiorra es compasivo. Errukigabea es despiadado.",
       "example": {
         "basque": "Errukia sentitzen dut bere egoera ikusten dudanean.",
         "english": "I feel compassion when I see his situation.",
@@ -11651,8 +11651,8 @@
       "cefr": "B2",
       "topic": "emotions",
       "pronunciation": "eh-tsee-PEH-nah",
-      "notes": "Etsipena is despair, from etsi, to give up hope. Etsita egon is to be in despair. It is the opposite of itxaropena, hope.",
-      "notesEs": "Etsipena es desesperación, de etsi, perder la esperanza. Etsita egon es estar desesperado. Es lo contrario de itxaropena, esperanza.",
+      "notes": "Etsipena is despair. It can also mean resignation. Etsi is to give up hope, and etsita egon is to be in despair or resigned. The opposite of etsipena is itxaropena (hope).",
+      "notesEs": "Etsipena es desesperación. También puede significar resignación. Etsi es perder la esperanza y etsita egon es estar desesperado o resignado. Lo contrario de etsipena es itxaropena (esperanza).",
       "example": {
         "basque": "Etsipenak ez gaitu gelditu behar.",
         "english": "Despair must not stop us.",
@@ -11843,8 +11843,8 @@
       "cefr": "B2",
       "topic": "travel",
       "pronunciation": "er-bes-teh-RAH-too-ah",
-      "notes": "Erbesteratua is an exile, someone sent or gone into exile. Erbestea is exile, and erbesteratu is to go into exile. During the Franco dictatorship many Basques went into exile in France, Mexico, and elsewhere.",
-      "notesEs": "Erbesteratua es un exiliado, alguien desterrado o que se ha marchado al exilio. Erbestea es exilio y erbesteratu es exiliarse. Durante la dictadura de Franco muchos vascos se exiliaron en Francia, México y otros lugares.",
+      "notes": "Erbesteratua is an exile, someone sent or gone into exile. Erbestea is a foreign country or a place of exile. That word is used in the south of the Basque Country. Erbesteratu is to go into exile. During the Franco dictatorship many Basques went into exile in France, Mexico, and elsewhere.",
+      "notesEs": "Erbesteratua es un exiliado, alguien desterrado o que se ha marchado al exilio. Erbestea es el extranjero o el lugar del exilio. Esa palabra se usa en el sur de Euskal Herria. Erbesteratu es exiliarse. Durante la dictadura de Franco muchos vascos se exiliaron en Francia, México y otros lugares.",
       "example": {
         "basque": "Frankismo garaian euskaldun asko erbesteratu ziren.",
         "english": "During the Franco era many Basques went into exile.",
@@ -11987,8 +11987,8 @@
       "cefr": "B2",
       "topic": "family",
       "pronunciation": "oy-NEH-cheh-ah",
-      "notes": "Oinetxea is the house a family or lineage comes from, its ancestral home. It is built from oin, foot, and etxe, house. In Basque culture the family home has its own name and is passed down through generations. Surnames like Etxeberria and Etxebarria come from homestead names.",
-      "notesEs": "Oinetxea es la casa de la que procede una familia o un linaje, su casa solariega. Se forma con oin, pie, y etxe, casa. En la cultura vasca la casa familiar tiene nombre propio y pasa de generación en generación. Apellidos como Etxeberria y Etxebarria vienen de nombres de casas.",
+      "notes": "Oinetxea is the house a family or lineage comes from, its ancestral home. It is built from oin (foot) and etxe (house). In Basque culture the family home has its own name and is passed down through generations. Surnames like Etxeberria and Etxebarria come from homestead names.",
+      "notesEs": "Oinetxea es la casa de la que procede una familia o un linaje, su casa solariega. Se forma con oin (pie) y etxe (casa). En la cultura vasca la casa familiar tiene nombre propio y pasa de generación en generación. Apellidos como Etxeberria y Etxebarria vienen de nombres de casas.",
       "example": {
         "basque": "Gure oinetxeak mendeetan iraun du.",
         "english": "Our family homestead has lasted for centuries.",
@@ -12227,8 +12227,8 @@
       "cefr": "B2",
       "topic": "society",
       "pronunciation": "el-kar-bee-SEE-tsah",
-      "notes": "Elkarbizitza is coexistence. It is elkar, each other, plus bizitza, life. Elkarbizitza baketsua is peaceful coexistence.",
-      "notesEs": "Elkarbizitza es convivencia. Es elkar, el uno al otro, más bizitza, vida. Elkarbizitza baketsua es convivencia pacífica.",
+      "notes": "Elkarbizitza is coexistence. Elkar is each other, and bizitza is life. Elkarbizitza baketsua is peaceful coexistence.",
+      "notesEs": "Elkarbizitza es convivencia. Elkar es el uno al otro y bizitza es vida. Elkarbizitza baketsua es convivencia pacífica.",
       "example": {
         "basque": "Elkarbizitza baketsua nahi dugu.",
         "english": "We want peaceful coexistence.",
@@ -12627,8 +12627,8 @@
       "cefr": "B2",
       "topic": "culture",
       "pronunciation": "EUS-kal see-NEH-mah",
-      "notes": "Basque cinema. Julio Medem and Álex de la Iglesia are Basque-born directors. The San Sebastián International Film Festival (Donostiako Nazioarteko Zinema Jaialdia) is held every September.",
-      "notesEs": "Cine vasco. Julio Medem y Álex de la Iglesia son directores nacidos en Euskal Herria. El Festival Internacional de Cine de San Sebastián (Donostiako Nazioarteko Zinema Jaialdia) se celebra cada septiembre.",
+      "notes": "Basque cinema. Julio Medem and Álex de la Iglesia are Basque-born directors. The San Sebastián International Film Festival (Donostia Zinemaldia) is held every September.",
+      "notesEs": "Cine vasco. Julio Medem y Álex de la Iglesia son directores nacidos en Euskal Herria. El Festival Internacional de Cine de San Sebastián (Donostia Zinemaldia) se celebra cada septiembre.",
       "example": {
         "basque": "Euskal zinemak nazioarteko saria irabazi du.",
         "english": "Basque cinema has won an international award.",
@@ -16525,8 +16525,8 @@
       "cefr": "B2",
       "topic": "city",
       "pronunciation": "eh-rye-KOON-tsah",
-      "notes": "Eraikuntza is construction. Eraikina, a building, comes from the same root.",
-      "notesEs": "Eraikuntza es construcción. Eraikina, edificio, viene de la misma raíz.",
+      "notes": "Eraikuntza is construction. Eraikina (a building) comes from the same root.",
+      "notesEs": "Eraikuntza es construcción. Eraikina (edificio) viene de la misma raíz.",
       "example": {
         "basque": "Eraikuntzan erabiltzen diren ekaiak.",
         "english": "The materials used in construction.",
@@ -17184,9 +17184,9 @@
       "notes": "Espeziea is species, in the sense biology uses.",
       "notesEs": "Espeziea es especie, en el sentido que le da la biología.",
       "example": {
-        "basque": "Mundu osoko anfibioen espezieen heren bat desagertzeko zorian da.",
-        "english": "A third of the world's amphibian species are close to disappearing.",
-        "spanish": "Un tercio de las especies de anfibios de todo el mundo está a punto de desaparecer."
+        "basque": "Neandertala iraungi den giza espezierik ospetsuena da.",
+        "english": "The Neanderthal is the most famous extinct human species.",
+        "spanish": "El neandertal es la especie humana extinta más famosa."
       }
     },
     {
