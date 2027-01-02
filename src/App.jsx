@@ -13554,7 +13554,10 @@ function LearnScreen(props){
         var lockedUp=window.innerWidth<360&&!unlocked&&!needsPro;
         return React.createElement("button",{key:lesson.id,onClick:function(){openLesson(lesson);},disabled:!unlocked&&!needsPro,style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:isNext?"2px solid "+lk.color:"none",borderRadius:18,padding:isNext?"14px":"16px",marginBottom:11,cursor:(unlocked||needsPro)?"pointer":"default",fontFamily:"inherit",boxShadow:isNext?"0 2px 12px rgba(0,0,0,0.10)":"0 1px 4px rgba(0,0,0,0.06)",opacity:(unlocked||needsPro)?1:0.55}},
           React.createElement("div",{style:{display:"flex",alignItems:"center",gap:13}},
-            React.createElement("div",{style:{width:48,height:48,borderRadius:14,backgroundColor:isDone?lk.bg:needsPro?"#FEF3C7":unlocked?lk.bg:"#ECECEF",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:(unlocked||needsPro)?24:18,fontWeight:(unlocked||needsPro)?400:900,color:(unlocked||needsPro)?"inherit":"#A0A0A8"}},(unlocked||needsPro)?lesson.emoji:String(lesson.num)),
+            // The tile and the arrow are for the eye. Read aloud, the tile gave
+            // a locked lesson its number twice and an open one its picture's
+            // name ahead of its own.
+            React.createElement("div",{"aria-hidden":true,style:{width:48,height:48,borderRadius:14,backgroundColor:isDone?lk.bg:needsPro?"#FEF3C7":unlocked?lk.bg:"#ECECEF",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:(unlocked||needsPro)?24:18,fontWeight:(unlocked||needsPro)?400:900,color:(unlocked||needsPro)?"inherit":"#A0A0A8"}},(unlocked||needsPro)?lesson.emoji:String(lesson.num)),
             React.createElement("div",{style:{flex:1,minWidth:0}},
               React.createElement("div",{style:{display:"flex",flexWrap:"wrap",alignItems:"center",gap:"2px 7px"}},
                 React.createElement("span",{style:{fontSize:11,fontWeight:800,color:"#8E8E93",whiteSpace:"nowrap"}},TX("LESSON ","LECCIÓN ")+lesson.num),
@@ -13566,7 +13569,7 @@ function LearnScreen(props){
               React.createElement("p",{style:{margin:"1px 0 0",fontSize:17,fontWeight:900,color:(unlocked||needsPro)?"#1A1A1A":"#9A9AA2"}},lesson.title),
               React.createElement("p",{style:{margin:"1px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600}},(unlocked||needsPro)?lesson.blurb:TX("Finish Lesson "+LESSONS[prevOpenable(idx)].num+" to unlock","Termina la lección "+LESSONS[prevOpenable(idx)].num+" para desbloquearla"))
             ),
-            needsPro?React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#B45309",borderRadius:20,padding:"3px 9px",flexShrink:0,letterSpacing:0.4}},"PRO"):unlocked?React.createElement("span",{style:{fontSize:18,color:"#D1D1D6",flexShrink:0}},"\u2192"):lockedUp?null:React.createElement("span",{style:{fontSize:12,fontWeight:800,color:"#B0B0B8",flexShrink:0,letterSpacing:0.3}},TX("LOCKED","BLOQUEADA"))
+            needsPro?React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#B45309",borderRadius:20,padding:"3px 9px",flexShrink:0,letterSpacing:0.4}},"PRO"):unlocked?React.createElement("span",{"aria-hidden":true,style:{fontSize:18,color:"#D1D1D6",flexShrink:0}},"\u2192"):lockedUp?null:React.createElement("span",{style:{fontSize:12,fontWeight:800,color:"#B0B0B8",flexShrink:0,letterSpacing:0.3}},TX("LOCKED","BLOQUEADA"))
           )
         );
         }
@@ -13626,14 +13629,34 @@ function LearnScreen(props){
   // A chapter whose first lesson this reader could open is still locked offers
   // a test on what lies before it. A chapter of Pro lessons offers nothing to a
   // free reader, since passing would still leave it shut.
-  function skipLink(cs){
+  // The lessons a test into this chapter would cover, or nothing when it
+  // offers none. The link and the line that points learners to it both ask
+  // here, so the line cannot name a chapter that has no link.
+  function skipOffer(cs){
     if(!onSkipTest)return null;
     var first=cs.lessons.filter(function(l){return !(l.pro&&!isPro);})[0];
     if(!first)return null;
     var idx=LESSONS.indexOf(first);
     if(isUnlocked(idx))return null;
     var lessons=lessonsToSkip(idx,doneLessons,isPro);
-    if(!lessons.length)return null;
+    return lessons.length?lessons:null;
+  }
+  // What to tell a learner who has not started about skipping ahead. With Pro
+  // every later chapter has the test. A free reader has it only in the free
+  // chapters, so those are named. Opening a Pro chapter to look for it would
+  // show nothing but PRO tags.
+  function skipHint(stats){
+    var ns=stats.filter(skipOffer).map(function(cs){return cs.chapter.n;});
+    if(!ns.length)return null;
+    var a=ns[0],b=ns[ns.length-1],lead=TX("Already know some Basque? ","¿Ya sabes algo de euskera? ");
+    if(ns.length===stats.length-1)return lead+TX("Open a later chapter to skip ahead with a test.","Abre un capítulo posterior para saltar con un test.");
+    if(b-a+1!==ns.length)return null;
+    if(a===b)return lead+TX("Chapter "+a+" has a test to skip ahead.","El capítulo "+a+" tiene un test para saltar.");
+    return lead+TX("Chapters "+a+" to "+b+" have a test to skip ahead.","Los capítulos "+a+" a "+b+" tienen un test para saltar.");
+  }
+  function skipLink(cs){
+    var lessons=skipOffer(cs);
+    if(!lessons)return null;
     return React.createElement("button",{className:"hit44",onClick:function(){haptic("light");setSkipAsk({chapter:cs.chapter,lessons:lessons,words:skipTestWords(lessons)});},style:{display:"block",background:"none",border:"none",padding:0,margin:"0 0 12px",fontSize:13,fontWeight:800,color:"#0E7A40",cursor:"pointer",fontFamily:"inherit",textAlign:"left"}},TX("Skip to this chapter with a test \u203a","Salta a este capítulo con un test \u203a"));
   }
   function skipSheet(){
@@ -13794,7 +13817,7 @@ function LearnScreen(props){
       // The way to skip ahead is a link inside a locked chapter, which someone
       // who already knows some Basque would not think to open. Said once, to a
       // learner who has not finished a lesson yet.
-      (completedCount===0&&onSkipTest)?React.createElement("p",{style:{margin:"0 4px 14px",fontSize:13,fontWeight:700,color:"#6B6B70",lineHeight:1.4}},TX("Already know some Basque? Open a later chapter to skip ahead with a test.","¿Ya sabes algo de euskera? Abre un capítulo posterior para saltar con un test.")):null,
+      (completedCount===0&&skipHint(chapterStats))?React.createElement("p",{style:{margin:"0 4px 14px",fontSize:13,fontWeight:700,color:"#6B6B70",lineHeight:1.4}},skipHint(chapterStats)):null,
       // Resume card. With a path this long the list opens at chapter one every
       // time, so without this a learner scrolls past everything they have
       // already finished to reach the one they are actually on.
@@ -13806,7 +13829,7 @@ function LearnScreen(props){
         // Long titles wrap, so none is cut. On the narrowest phones the button
         // goes on its own row to leave them room.
         React.createElement("div",{style:{display:"flex",flexWrap:window.innerWidth<360?"wrap":"nowrap",alignItems:"center",gap:11,marginTop:7}},
-          React.createElement("div",{style:{width:46,height:46,borderRadius:13,backgroundColor:(nextLesson.pro&&!isPro)?"#FEF3C7":"#EDFAF3",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:23}},nextLesson.emoji),
+          React.createElement("div",{"aria-hidden":true,style:{width:46,height:46,borderRadius:13,backgroundColor:(nextLesson.pro&&!isPro)?"#FEF3C7":"#EDFAF3",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:23}},nextLesson.emoji),
           React.createElement("div",{style:{flex:1,minWidth:0}},
             React.createElement("div",{style:{display:"flex",alignItems:"center",gap:6}},
               React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#8E8E93"}},TX("LESSON ","LECCIÓN ")+nextLesson.num),
@@ -13815,7 +13838,7 @@ function LearnScreen(props){
             React.createElement("p",{style:{margin:"1px 0 0",fontSize:16,fontWeight:900,color:"#1A1A1A",lineHeight:1.2}},nextLesson.title),
             React.createElement("p",{style:{margin:"1px 0 0",fontSize:12,color:"#8E8E93",fontWeight:600,lineHeight:1.3}},nextLesson.blurb)
           ),
-          React.createElement("span",{style:{backgroundColor:"#0E7A40",color:"#fff",borderRadius:11,padding:"9px 13px",fontSize:12.5,fontWeight:900,flexShrink:0,flexBasis:window.innerWidth<360?"100%":"auto",boxSizing:"border-box",textAlign:"center",whiteSpace:"nowrap"}},(nextLesson.pro&&!isPro)?TX("Unlock →","Desbloquear →"):completedCount?TX("Continue →","Continuar →"):TX("Start →","Empezar →"))
+          React.createElement("span",{style:{backgroundColor:"#0E7A40",color:"#fff",borderRadius:11,padding:"9px 13px",fontSize:12.5,fontWeight:900,flexShrink:0,flexBasis:window.innerWidth<360?"100%":"auto",boxSizing:"border-box",textAlign:"center",whiteSpace:"nowrap"}},(nextLesson.pro&&!isPro)?TX("Unlock","Desbloquear"):completedCount?TX("Continue","Continuar"):TX("Start","Empezar"),React.createElement("span",{"aria-hidden":true}," \u2192"))
         )
       ):React.createElement("div",{style:{backgroundColor:"#EDFAF3",border:"2px solid #19A85A",borderRadius:16,padding:"16px 14px",marginBottom:16,textAlign:"center"}},
         React.createElement("p",{style:{margin:0,fontSize:16,fontWeight:900,color:"#0E7A40"}},TX("🎉 Path complete","🎉 Camino completado")),
