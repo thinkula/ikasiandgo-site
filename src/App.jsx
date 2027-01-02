@@ -6428,8 +6428,14 @@ function BasqueKitchenScreen(props){
     // Four A2 rounds added in 1.8. Each header picture differs from every
     // answer's picture in its dish, or the header would give a step away. The Kitchen asked for 42 of the 44 A1 food
     // words but only 16 of the 27 A2 ones; these make nine more of them answers.
-    // Gilda and txistorra follow their eu.wikipedia articles ("Gilda (pintxoa)",
-    // "Txistor"); askaria is the light meal between lunch and dinner ("Askari").
+    // Gilda follows its eu.wikipedia article ("Gilda (pintxoa)"); askaria is the
+    // light meal between lunch and dinner ("Askari"). Txistorra's line was checked
+    // on 2027-01-02. Thin: the Academy's dictionary has txistor as "Lukainka mota
+    // mehea". Red and from Navarre: Spain's Ministry of Agriculture notice of
+    // 2024-10-31 on the EU protected name Chistorra de Navarra (Nafarroako
+    // Txistorra), made only in Navarre with pork, fat, salt, paprika, and garlic,
+    // which give it its reddish color, 17 to 25 mm wide. It is made elsewhere in
+    // the Basque Country too (eu.wikipedia "Txistor"), so the line must not say only.
     {key:"askaria",name:"Askaria",emoji:"\u{1F9FA}",desc:"The light meal between lunch and dinner",color:"#B45309",dark:"#78350F",bg:"#FFFBEB",stages:[
       {instruction:"Cut two slices of bread",keyword:"ogia",hint:"Bread first, then the filling"},
       {instruction:"Lay a bar of chocolate between them",keyword:"txokolatea",hint:"Sweet, dark, and it melts a little"},
