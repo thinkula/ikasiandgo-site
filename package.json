@@ -14,6 +14,8 @@
     "check-lessons": "node tools/check-lessons.js",
     "check-numbers": "node tools/check-numbers.js",
     "check-time": "node tools/check-time.js",
+    "check-weather": "node tools/check-weather.js",
+    "check-trip": "node tools/check-trip.js",
     "check-games": "node tools/check-games.js",
     "check-notes": "node tools/check-notes.js",
     "check-reviewed": "node tools/check-reviewed.js",
@@ -24,16 +26,16 @@
   "license": "ISC",
   "dependencies": {
     "@capacitor-community/in-app-review": "^8.0.0",
-    "@capacitor/cli": "^8.4.0",
-    "@capacitor/core": "^8.4.0",
+    "@capacitor/cli": "^8.4.3",
+    "@capacitor/core": "^8.4.3",
     "@capacitor/haptics": "^8.0.2",
-    "@capacitor/ios": "^8.4.0",
+    "@capacitor/ios": "^8.4.3",
     "@capacitor/keyboard": "^8.0.6",
     "@capacitor/preferences": "^8.0.1",
     "@revenuecat/purchases-capacitor": "^15.4.0",
     "@vitejs/plugin-react": "^6.0.2",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "vite": "^8.0.16"
+    "vite": "^8.1.7"
   }
 }
