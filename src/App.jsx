@@ -13538,7 +13538,10 @@ function LearnScreen(props){
     if(isUnlocked(LESSONS.indexOf(lesson))){keepPlace();setSelLesson(lesson);window.scrollTo(0,0);}
   }
 
-  function renderLesson(lesson){
+  // Each of the four levels has a color, the ones Browse and Read already use.
+  // White text sits on the dark shade. The bright one is too pale behind it.
+  function lvLook(lv){var c=CL[lv]||CL.A1;return {color:c.color,dark:c.dark,bg:c.bg,tagline:c.tagline};}
+  function renderLesson(lesson,lk){
     var idx=LESSONS.indexOf(lesson);
     var needsPro=needsProFor(lesson);
         var unlocked=isUnlocked(idx);
@@ -13549,17 +13552,16 @@ function LearnScreen(props){
         // title a column about 80 wide, and a Spanish title breaks at every word.
         // There it sits beside the lesson number, where NEXT and SKIPPED go.
         var lockedUp=window.innerWidth<360&&!unlocked&&!needsPro;
-        return React.createElement("button",{key:lesson.id,onClick:function(){openLesson(lesson);},disabled:!unlocked&&!needsPro,style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:isNext?"2px solid #0E7A40":"none",borderRadius:18,padding:isNext?"14px":"16px",marginBottom:11,cursor:(unlocked||needsPro)?"pointer":"default",fontFamily:"inherit",boxShadow:isNext?"0 2px 12px rgba(14,122,64,0.18)":"0 1px 4px rgba(0,0,0,0.06)",opacity:(unlocked||needsPro)?1:0.55,position:"relative",overflow:"hidden"}},
-          React.createElement("div",{style:{position:"absolute",top:0,left:0,bottom:0,width:4,backgroundColor:isDone?"#19A85A":needsPro?"#F59E0B":unlocked?"#0E7A40":"#C7C7CC"}}),
+        return React.createElement("button",{key:lesson.id,onClick:function(){openLesson(lesson);},disabled:!unlocked&&!needsPro,style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:isNext?"2px solid "+lk.color:"none",borderRadius:18,padding:isNext?"14px":"16px",marginBottom:11,cursor:(unlocked||needsPro)?"pointer":"default",fontFamily:"inherit",boxShadow:isNext?"0 2px 12px rgba(0,0,0,0.10)":"0 1px 4px rgba(0,0,0,0.06)",opacity:(unlocked||needsPro)?1:0.55}},
           React.createElement("div",{style:{display:"flex",alignItems:"center",gap:13}},
-            React.createElement("div",{style:{width:48,height:48,borderRadius:14,backgroundColor:isDone?"#EDFAF3":needsPro?"#FEF3C7":unlocked?"#EDFAF3":"#ECECEF",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:(unlocked||needsPro)?24:18,fontWeight:(unlocked||needsPro)?400:900,color:(unlocked||needsPro)?"inherit":"#A0A0A8"}},(unlocked||needsPro)?lesson.emoji:String(lesson.num)),
+            React.createElement("div",{style:{width:48,height:48,borderRadius:14,backgroundColor:isDone?lk.bg:needsPro?"#FEF3C7":unlocked?lk.bg:"#ECECEF",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:(unlocked||needsPro)?24:18,fontWeight:(unlocked||needsPro)?400:900,color:(unlocked||needsPro)?"inherit":"#A0A0A8"}},(unlocked||needsPro)?lesson.emoji:String(lesson.num)),
             React.createElement("div",{style:{flex:1,minWidth:0}},
-              React.createElement("div",{style:{display:"flex",alignItems:"center",gap:7}},
-                React.createElement("span",{style:{fontSize:11,fontWeight:800,color:"#8E8E93"}},TX("LESSON ","LECCIÓN ")+lesson.num),
+              React.createElement("div",{style:{display:"flex",flexWrap:"wrap",alignItems:"center",gap:"2px 7px"}},
+                React.createElement("span",{style:{fontSize:11,fontWeight:800,color:"#8E8E93",whiteSpace:"nowrap"}},TX("LESSON ","LECCIÓN ")+lesson.num),
                 isDone&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#19A85A"}},"\u2713"),
                 isSkipped&&React.createElement("span",{style:{fontSize:11,fontWeight:800,color:"#8E8E93",letterSpacing:0.3}},TX("SKIPPED","SALTADA")),
                 lockedUp&&React.createElement("span",{style:{fontSize:11,fontWeight:800,color:"#B0B0B8",letterSpacing:0.3}},TX("LOCKED","BLOQUEADA")),
-                isNext&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#0E7A40",borderRadius:7,padding:"2px 7px",letterSpacing:0.5}},TX("NEXT","SIGUIENTE"))
+                isNext&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:lk.dark,borderRadius:7,padding:"2px 7px",letterSpacing:0.5}},TX("NEXT","SIGUIENTE"))
               ),
               React.createElement("p",{style:{margin:"1px 0 0",fontSize:17,fontWeight:900,color:(unlocked||needsPro)?"#1A1A1A":"#9A9AA2"}},lesson.title),
               React.createElement("p",{style:{margin:"1px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600}},(unlocked||needsPro)?lesson.blurb:TX("Finish Lesson "+LESSONS[prevOpenable(idx)].num+" to unlock","Termina la lección "+LESSONS[prevOpenable(idx)].num+" para desbloquearla"))
@@ -13568,37 +13570,54 @@ function LearnScreen(props){
           )
         );
         }
-  function chapterHeader(cs,open,onTap){
-    var pct=cs.total?Math.round(cs.done/cs.total*100):0;
+  // A chapter card shows the pictures of its own lessons, and its progress as
+  // one piece per lesson. here marks the chapter the next lesson is in, where
+  // Txiki stands on the card. He is not in the layout, so the name keeps its
+  // room, and the card sits lower to leave him a place to stand.
+  function chapterHeader(cs,open,onTap,lk,here){
     var all=cs.total>0&&cs.done===cs.total;
-    return React.createElement("button",{key:"ch"+cs.chapter.n,id:"ch-"+cs.chapter.n,"aria-expanded":open,onClick:function(e){onTap(e.currentTarget);},style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:"none",borderRadius:16,padding:"12px 14px 13px",marginBottom:open?10:9,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 1px 4px rgba(0,0,0,0.06)"}},
-      React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10}},
+    var pics=cs.lessons.slice(0,4),many=pics.length>2;
+    var small=window.innerWidth<360,tile=small?46:54;
+    return React.createElement("button",{key:"ch"+cs.chapter.n,id:"ch-"+cs.chapter.n,"aria-expanded":open,onClick:function(e){onTap(e.currentTarget);},style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:here?"2px solid "+lk.color:"none",borderRadius:18,padding:here?"9px 10px":"11px 12px",marginTop:here?34:0,marginBottom:open?10:9,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 1px 4px rgba(0,0,0,0.06)",position:"relative"}},
+      here?React.createElement(TxikiFigure,{style:{position:"absolute",right:44,top:-41,width:46,height:40}}):null,
+      React.createElement("div",{style:{display:"flex",alignItems:"center",gap:small?8:11}},
+        React.createElement("div",{"aria-hidden":true,style:{width:tile,height:tile,borderRadius:16,backgroundColor:lk.bg,flexShrink:0,display:"flex",flexWrap:"wrap",alignItems:"center",alignContent:"center",justifyContent:"center",gap:many?"1px 0":4,fontSize:pics.length===1?26:many?(tile<50?14:16):(tile<50?17:19),lineHeight:1.2,boxSizing:"border-box",padding:2}},
+          pics.map(function(l){return React.createElement("span",{key:l.id,style:{width:many?"46%":"auto",textAlign:"center"}},l.emoji);})
+        ),
         React.createElement("div",{style:{flex:1,minWidth:0}},
-          React.createElement("div",{style:{display:"flex",alignItems:"center",gap:7}},
-            React.createElement("span",{style:{fontSize:11,fontWeight:900,letterSpacing:1,color:"#0E7A40",textTransform:"uppercase"}},TX("Chapter ","Capítulo ")+cs.chapter.n),
+          React.createElement("div",{style:{display:"flex",flexWrap:"wrap",alignItems:"center",gap:small?"2px 5px":"2px 7px"}},
+            React.createElement("span",{style:{fontSize:11,fontWeight:900,letterSpacing:small?0.3:1,color:lk.dark,textTransform:"uppercase",whiteSpace:"nowrap"}},TX("Chapter ","Capítulo ")+cs.chapter.n),
             (cs.lessons.length&&cs.lessons.every(needsProFor))?React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#B45309",borderRadius:20,padding:"2px 7px",letterSpacing:0.4}},"PRO"):null
           ),
-          React.createElement("p",{style:{margin:"1px 0 0",fontSize:16,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.3,lineHeight:1.25}},cs.chapter.name)
+          React.createElement("p",{style:{margin:"1px 0 0",fontSize:16,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.3,lineHeight:1.2}},cs.chapter.name),
+          React.createElement("div",{"aria-hidden":true,style:{display:"flex",gap:4,marginTop:7}},
+            cs.lessons.map(function(l){return React.createElement("span",{key:l.id,style:{flex:1,maxWidth:30,height:5,borderRadius:3,backgroundColor:doneLessons.indexOf(l.id)!==-1?lk.color:"#E4E1D9",transition:"background-color 0.3s ease"}});})
+          )
         ),
-        React.createElement("span",{style:{fontSize:12,fontWeight:800,color:all?"#0E7A40":"#8E8E93",flexShrink:0,whiteSpace:"nowrap"}},(all?"\u2713 ":"")+cs.done+TX(" of "," de ")+cs.total),
+        all?React.createElement("span",{role:"img","aria-label":cs.done+TX(" of "," de ")+cs.total,style:{width:28,height:28,borderRadius:"50%",backgroundColor:lk.dark,color:"#fff",fontSize:14,fontWeight:900,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}},"\u2713"):React.createElement("span",{style:{fontSize:12,fontWeight:800,color:"#8E8E93",flexShrink:0,whiteSpace:"nowrap"}},cs.done+TX(" of "," de ")+cs.total),
         foldMark(open)
-      ),
-      React.createElement("div",{style:{height:4,borderRadius:3,backgroundColor:"#E2E2E8",marginTop:9,overflow:"hidden"}},
-        React.createElement("div",{style:{height:"100%",width:pct+"%",background:"linear-gradient(90deg,#0E7A40,#19A85A)",borderRadius:3,transition:"width 0.3s ease"}})
       )
     );
   }
   // Points right when folded and down when open.
-  function foldMark(open){
-    return React.createElement("span",{"aria-hidden":true,style:{fontSize:18,fontWeight:700,color:"#AEAEB2",flexShrink:0,width:14,textAlign:"center",transform:open?"rotate(90deg)":"none",transition:"transform 0.2s ease"}},"\u203A");
+  function foldMark(open,color){
+    return React.createElement("span",{"aria-hidden":true,style:{fontSize:18,fontWeight:700,color:color||"#AEAEB2",flexShrink:0,width:14,textAlign:"center",transform:open?"rotate(90deg)":"none",transition:"transform 0.2s ease"}},"\u203A");
   }
-  function levelHeader(pl,first,open,chapters,total,done,onTap){
-    var all=total>0&&done===total;
-    var right=(open||done>0)?(all?"\u2713 ":"")+done+TX(" of "," de ")+total+TX(" lessons"," lecciones"):chapters+TX(" chapters \u00B7 "," capítulos \u00B7 ")+total+TX(" lessons"," lecciones");
-    return React.createElement("button",{key:"lv"+pl.lv,id:"lv-"+pl.lv,className:"hit44","aria-expanded":open,onClick:function(e){onTap(e.currentTarget);},style:{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,width:"100%",textAlign:"left",background:"none",border:"none",borderTop:first?"none":"1px solid #E2E2E8",padding:first?"2px 4px 10px":"14px 4px 12px",marginTop:first?0:6,cursor:"pointer",fontFamily:"inherit"}},
-      React.createElement("span",{style:{flex:1,minWidth:0,fontSize:12,fontWeight:900,color:"#6B6B70",letterSpacing:1.2,textTransform:"uppercase"}},pl.lv+" \u00B7 "+pathLevelName(pl.lv)),
-      React.createElement("span",{style:{fontSize:12,fontWeight:800,color:all?"#0E7A40":"#8E8E93",flexShrink:0,whiteSpace:"nowrap"}},right),
-      foldMark(open)
+  // An open level is a band in its own color. A folded one is a white card
+  // with the color on its tag, so the open one stands out.
+  function levelHeader(pl,first,open,total,done,onTap){
+    var all=total>0&&done===total,lk=lvLook(pl.lv),small=window.innerWidth<360;
+    return React.createElement("button",{key:"lv"+pl.lv,id:"lv-"+pl.lv,"aria-expanded":open,onClick:function(e){onTap(e.currentTarget);},style:{display:"flex",alignItems:"center",gap:small?9:11,width:"100%",textAlign:"left",backgroundColor:open?lk.dark:"#fff",border:"none",borderRadius:18,padding:small?"10px 11px":"11px 13px",margin:(first?0:3)+"px 0 10px",cursor:"pointer",fontFamily:"inherit",boxShadow:"0 1px 4px rgba(0,0,0,0.06)"}},
+      React.createElement("span",{"aria-hidden":true,style:{width:small?38:44,height:small?38:44,borderRadius:14,backgroundColor:open?"rgba(255,255,255,0.22)":lk.dark,color:"#fff",fontSize:15,fontWeight:900,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}},pl.lv),
+      React.createElement("span",{style:{flex:1,minWidth:0}},
+        React.createElement("span",{style:{display:"block",fontSize:16,fontWeight:900,color:open?"#fff":"#1A1A1A",letterSpacing:-0.2,lineHeight:1.2}},React.createElement("span",{style:{position:"absolute",width:1,height:1,overflow:"hidden",clip:"rect(0 0 0 0)"}},pl.lv+" "),pathLevelName(pl.lv)),
+        React.createElement("span",{style:{display:"block",margin:"1px 0 0",fontSize:12,fontWeight:700,color:open?"#fff":"#6B6B70",lineHeight:1.3}},lk.tagline)
+      ),
+      React.createElement("span",{style:{flexShrink:0,textAlign:"right"}},
+        React.createElement("span",{style:{display:"block",fontSize:13,fontWeight:900,color:open?"#fff":lk.dark,whiteSpace:"nowrap"}},(all?"\u2713 ":"")+done+TX(" of "," de ")+total),
+        React.createElement("span",{style:{display:"block",fontSize:11,fontWeight:700,color:open?"#fff":"#6B6B70"}},TX("lessons","lecciones"))
+      ),
+      foldMark(open,open?"#fff":null)
     );
   }
   // A chapter whose first lesson this reader could open is still locked offers
@@ -13734,20 +13753,34 @@ function LearnScreen(props){
     map[pl.lv]=!levelOpen(pl);
     setLvPick({map:map,next:nextId});
   }
+  // The dotted line in the header, as the four points of one curve in a box
+  // 100 wide and 40 tall, and the point on it for the share of lessons done.
+  // He stops a little short of the end, so the flag still shows beside him.
+  var TRAIL=[[5,31],[30,17],[56,38],[94,17]];
+  var trailAt=(function(t){
+    var u=1-t,a=u*u*u,b=3*u*u*t,c=3*u*t*t,d=t*t*t;
+    return [0,1].map(function(i){return Math.round((a*TRAIL[0][i]+b*TRAIL[1][i]+c*TRAIL[2][i]+d*TRAIL[3][i])*100)/100;});
+  })(LESSONS.length?Math.min(1,completedCount/LESSONS.length)*0.88:0);
   return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}},
-    React.createElement("div",{"data-hdr":1,id:"learn-hdr",style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(56px + var(--winc))",paddingBottom:24,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 18px)",paddingRight:"calc(var(--bleed-ofs) + 18px)"}},
+    React.createElement("div",{"data-hdr":1,id:"learn-hdr",style:{position:"relative",overflow:"hidden",background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(56px + var(--winc))",paddingBottom:12,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 18px)",paddingRight:"calc(var(--bleed-ofs) + 18px)"}},
+      React.createElement("svg",{"aria-hidden":true,viewBox:"0 0 100 40",preserveAspectRatio:"none",style:{position:"absolute",left:0,bottom:0,width:"100%",height:92,display:"block"}},
+        React.createElement("path",{d:"M0 40 V20 C14 8 30 8 46 20 C58 29 66 30 78 22 C86 17 94 16 100 18 V40 Z",fill:"#0B6536"}),
+        React.createElement("path",{d:"M0 40 V30 C16 22 30 24 44 30 C60 37 74 30 100 24 V40 Z",fill:"#09532C"})
+      ),
       React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
-      React.createElement("h1",{style:{margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},"Ikasbidea"),
-      React.createElement("p",{style:{margin:"4px 0 14px",fontSize:14,color:"rgba(255,255,255,0.85)",fontWeight:600}},TX("Your step-by-step path into Basque. Start at lesson one, or take a test to skip what you already know.","Tu camino paso a paso hacia el euskera. Empieza por la lección uno o haz un test para saltarte lo que ya sabes.")),
-      // Overall progress
-      React.createElement("div",{style:{backgroundColor:"rgba(255,255,255,0.15)",borderRadius:12,padding:"10px 14px"}},
-        React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:6}},
-          React.createElement("span",{style:{fontSize:12,fontWeight:700,color:"#fff"}},currentChapter?TX("Chapter "+currentChapter.n+" of "+CHAPTERS.length,"Capítulo "+currentChapter.n+" de "+CHAPTERS.length):TX("Complete","Completado")),
-          React.createElement("span",{style:{fontSize:12,fontWeight:900,color:"#fff"}},completedCount+" / "+LESSONS.length+TX(" lessons"," lecciones"))
+      React.createElement("h1",{style:{position:"relative",margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},"Ikasbidea"),
+      React.createElement("p",{style:{position:"relative",margin:"3px 0 0",fontSize:14,color:"#fff",fontWeight:700}},completedCount+TX(" of "," de ")+LESSONS.length+TX(" lessons"," lecciones")+" \u00B7 "+(currentChapter?TX("Chapter "+currentChapter.n+" of "+CHAPTERS.length,"Capítulo "+currentChapter.n+" de "+CHAPTERS.length):TX("Complete","Completado"))),
+      // The path so far, as a walk. Txiki stands as far along the dotted line
+      // as the learner is through the lessons, and the flag is the last one.
+      React.createElement("div",{"aria-hidden":true,style:{position:"relative",height:70,marginTop:4}},
+        React.createElement("svg",{viewBox:"0 0 100 40",preserveAspectRatio:"none",style:{position:"absolute",left:0,top:0,width:"100%",height:"100%",display:"block",overflow:"visible"}},
+          React.createElement("path",{d:"M"+TRAIL[0]+" C"+TRAIL[1]+" "+TRAIL[2]+" "+TRAIL[3],fill:"none",stroke:"#F6ECCB",strokeWidth:4,strokeDasharray:"0.1 10",strokeLinecap:"round",vectorEffect:"non-scaling-stroke"})
         ),
-        React.createElement("div",{style:{height:6,backgroundColor:"rgba(255,255,255,0.25)",borderRadius:3,overflow:"hidden"}},
-          React.createElement("div",{style:{height:"100%",width:(LESSONS.length>0?Math.round(completedCount/LESSONS.length*100):0)+"%",backgroundColor:"#fff",borderRadius:3,transition:"width 0.5s ease"}})
-        )
+        React.createElement("svg",{viewBox:"0 0 18 30",style:{position:"absolute",left:"calc("+TRAIL[3][0]+"% - 2px)",top:"calc("+(TRAIL[3][1]/40*100)+"% - 28px)",width:18,height:30,display:"block"}},
+          React.createElement("path",{d:"M2 29 V2",stroke:"#F6ECCB",strokeWidth:2.4,strokeLinecap:"round"}),
+          React.createElement("path",{d:"M3.500 3 L16 7.500 L3.500 12 Z",fill:"#E5342A"})
+        ),
+        React.createElement(TxikiFigure,{style:{position:"absolute",left:"calc("+trailAt[0]+"% - 26px)",top:"calc("+(trailAt[1]/40*100)+"% - 43px)",width:52,height:46,transform:"scaleX(-1)"}})
       )
     ),
     React.createElement("div",{style:{padding:"18px 16px calc(40px + env(safe-area-inset-bottom,0px))"}},
@@ -13781,16 +13814,16 @@ function LearnScreen(props){
         var inLv=chapterStats.filter(function(cs){return cs.chapter.n>=pl.from&&cs.chapter.n<=pl.to;});
         if(!inLv.length)return null;
         var total=0,done=0;inLv.forEach(function(cs){total+=cs.total;done+=cs.done;});
-        var open=levelOpen(pl);
+        var open=levelOpen(pl),lk=lvLook(pl.lv);
         return React.createElement(React.Fragment,{key:"lvl"+pl.lv},
-          levelHeader(pl,li===0,open,inLv.length,total,done,function(el){tapLevel(pl,el);}),
+          levelHeader(pl,li===0,open,total,done,function(el){tapLevel(pl,el);}),
           open?inLv.map(function(cs){
             var isOpen=openCh===cs.chapter.n;
             return React.createElement(React.Fragment,{key:"chap"+cs.chapter.n},
-              chapterHeader(cs,isOpen,function(el){tapChapter(cs.chapter.n,el);}),
-              isOpen?React.createElement("div",{style:{borderLeft:"2px solid #CFE8DA",paddingLeft:10,margin:"0 0 14px 4px"}},
+              chapterHeader(cs,isOpen,function(el){tapChapter(cs.chapter.n,el);},lk,!!nextLesson&&cs.lessons.indexOf(nextLesson)!==-1),
+              isOpen?React.createElement("div",{style:{borderLeft:"2px solid "+lk.color+"55",paddingLeft:10,margin:"0 0 14px 4px"}},
                 skipLink(cs),
-                cs.lessons.map(renderLesson)
+                cs.lessons.map(function(l){return renderLesson(l,lk);})
               ):null
             );
           }):null
