@@ -13577,12 +13577,15 @@ function LearnScreen(props){
   function chapterHeader(cs,open,onTap,lk,here){
     var all=cs.total>0&&cs.done===cs.total;
     var pics=cs.lessons.slice(0,4),many=pics.length>2;
-    var small=window.innerWidth<360,tile=small?46:54;
+    // An iPhone draws these pictures about 1.3 times as wide as the font size,
+    // wider than a desktop browser does. The sizes leave room for that: two
+    // sit side by side, and four do not touch.
+    var small=window.innerWidth<360,tile=small?48:58;
     return React.createElement("button",{key:"ch"+cs.chapter.n,id:"ch-"+cs.chapter.n,"aria-expanded":open,onClick:function(e){onTap(e.currentTarget);},style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:here?"2px solid "+lk.color:"none",borderRadius:18,padding:here?"9px 10px":"11px 12px",marginTop:here?34:0,marginBottom:open?10:9,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 1px 4px rgba(0,0,0,0.06)",position:"relative"}},
-      here?React.createElement(TxikiFigure,{style:{position:"absolute",right:44,top:-41,width:46,height:40}}):null,
+      here?React.createElement(TxikiFigure,{style:{position:"absolute",right:44,top:-41,width:46,height:40,pointerEvents:"none"}}):null,
       React.createElement("div",{style:{display:"flex",alignItems:"center",gap:small?8:11}},
-        React.createElement("div",{"aria-hidden":true,style:{width:tile,height:tile,borderRadius:16,backgroundColor:lk.bg,flexShrink:0,display:"flex",flexWrap:"wrap",alignItems:"center",alignContent:"center",justifyContent:"center",gap:many?"1px 0":4,fontSize:pics.length===1?26:many?(tile<50?14:16):(tile<50?17:19),lineHeight:1.2,boxSizing:"border-box",padding:2}},
-          pics.map(function(l){return React.createElement("span",{key:l.id,style:{width:many?"46%":"auto",textAlign:"center"}},l.emoji);})
+        React.createElement("div",{"aria-hidden":true,style:{width:tile,height:tile,borderRadius:16,backgroundColor:lk.bg,flexShrink:0,display:"flex",flexWrap:many?"wrap":"nowrap",alignItems:"center",alignContent:"center",justifyContent:"center",gap:many?"2px 0":(small?3:4),fontSize:pics.length===1?26:many?(small?13:15):(small?14:18),lineHeight:1.45,boxSizing:"border-box",padding:2,overflow:"hidden"}},
+          pics.map(function(l){return React.createElement("span",{key:l.id,style:{width:many?"50%":"auto",textAlign:"center",whiteSpace:"nowrap"}},l.emoji);})
         ),
         React.createElement("div",{style:{flex:1,minWidth:0}},
           React.createElement("div",{style:{display:"flex",flexWrap:"wrap",alignItems:"center",gap:small?"2px 5px":"2px 7px"}},
@@ -13769,7 +13772,9 @@ function LearnScreen(props){
       ),
       React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
       React.createElement("h1",{style:{position:"relative",margin:0,fontSize:30,fontWeight:900,color:"#fff",letterSpacing:-0.5}},"Ikasbidea"),
-      React.createElement("p",{style:{position:"relative",margin:"3px 0 0",fontSize:14,color:"#fff",fontWeight:700}},completedCount+TX(" of "," de ")+LESSONS.length+TX(" lessons"," lecciones")+" \u00B7 "+(currentChapter?TX("Chapter "+currentChapter.n+" of "+CHAPTERS.length,"Capítulo "+currentChapter.n+" de "+CHAPTERS.length):TX("Complete","Completado"))),
+      // Until progress has been read there are no counts to show, and Txiki
+      // has no place on the line. Showing zero first made both jump.
+      React.createElement("p",{style:{position:"relative",margin:"3px 0 0",fontSize:14,color:"#fff",fontWeight:700}},!pathReady?"\u00A0":completedCount+TX(" of "," de ")+LESSONS.length+TX(" lessons"," lecciones")+" \u00B7 "+(currentChapter?TX("Chapter "+currentChapter.n+" of "+CHAPTERS.length,"Capítulo "+currentChapter.n+" de "+CHAPTERS.length):TX("Complete","Completado"))),
       // The path so far, as a walk. Txiki stands as far along the dotted line
       // as the learner is through the lessons, and the flag is the last one.
       React.createElement("div",{"aria-hidden":true,style:{position:"relative",height:70,marginTop:4}},
@@ -13780,10 +13785,16 @@ function LearnScreen(props){
           React.createElement("path",{d:"M2 29 V2",stroke:"#F6ECCB",strokeWidth:2.4,strokeLinecap:"round"}),
           React.createElement("path",{d:"M3.500 3 L16 7.500 L3.500 12 Z",fill:"#E5342A"})
         ),
-        React.createElement(TxikiFigure,{style:{position:"absolute",left:"calc("+trailAt[0]+"% - 26px)",top:"calc("+(trailAt[1]/40*100)+"% - 43px)",width:52,height:46,transform:"scaleX(-1)"}})
+        pathReady&&React.createElement(TxikiFigure,{style:{position:"absolute",left:"calc("+trailAt[0]+"% - 26px)",top:"calc("+(trailAt[1]/40*100)+"% - 43px)",width:52,height:46,transform:"scaleX(-1)"}})
       )
     ),
-    React.createElement("div",{style:{padding:"18px 16px calc(40px + env(safe-area-inset-bottom,0px))"}},
+    // The list waits for progress too, so the Continue card and the open
+    // chapter arrive with it and nothing below them is pushed down afterward.
+    pathReady&&React.createElement("div",{style:{padding:"18px 16px calc(40px + env(safe-area-inset-bottom,0px))"}},
+      // The way to skip ahead is a link inside a locked chapter, which someone
+      // who already knows some Basque would not think to open. Said once, to a
+      // learner who has not finished a lesson yet.
+      (completedCount===0&&onSkipTest)?React.createElement("p",{style:{margin:"0 4px 14px",fontSize:13,fontWeight:700,color:"#6B6B70",lineHeight:1.4}},TX("Already know some Basque? Open a later chapter to skip ahead with a test.","¿Ya sabes algo de euskera? Abre un capítulo posterior para saltar con un test.")):null,
       // Resume card. With a path this long the list opens at chapter one every
       // time, so without this a learner scrolls past everything they have
       // already finished to reach the one they are actually on.
