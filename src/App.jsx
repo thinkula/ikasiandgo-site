@@ -13512,6 +13512,10 @@ function LearnScreen(props){
         var isDone=doneLessons.indexOf(lesson.id)!==-1;
         var isSkipped=isDone&&skippedLessons.indexOf(lesson.id)!==-1;
         var isNext=!!nextLesson&&nextLesson.id===lesson.id;
+        // On a screen under 360 wide the word LOCKED at the right edge leaves the
+        // title a column about 80 wide, and a Spanish title breaks at every word.
+        // There it sits beside the lesson number, where NEXT and SKIPPED go.
+        var lockedUp=window.innerWidth<360&&!unlocked&&!needsPro;
         return React.createElement("button",{key:lesson.id,onClick:function(){openLesson(lesson);},disabled:!unlocked&&!needsPro,style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:isNext?"2px solid #0E7A40":"none",borderRadius:18,padding:isNext?"14px":"16px",marginBottom:11,cursor:(unlocked||needsPro)?"pointer":"default",fontFamily:"inherit",boxShadow:isNext?"0 2px 12px rgba(14,122,64,0.18)":"0 1px 4px rgba(0,0,0,0.06)",opacity:(unlocked||needsPro)?1:0.55,position:"relative",overflow:"hidden"}},
           React.createElement("div",{style:{position:"absolute",top:0,left:0,bottom:0,width:4,backgroundColor:isDone?"#19A85A":needsPro?"#F59E0B":unlocked?"#0E7A40":"#C7C7CC"}}),
           React.createElement("div",{style:{display:"flex",alignItems:"center",gap:13}},
@@ -13521,12 +13525,13 @@ function LearnScreen(props){
                 React.createElement("span",{style:{fontSize:11,fontWeight:800,color:"#8E8E93"}},TX("LESSON ","LECCIÓN ")+lesson.num),
                 isDone&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#19A85A"}},"\u2713"),
                 isSkipped&&React.createElement("span",{style:{fontSize:11,fontWeight:800,color:"#8E8E93",letterSpacing:0.3}},TX("SKIPPED","SALTADA")),
+                lockedUp&&React.createElement("span",{style:{fontSize:11,fontWeight:800,color:"#B0B0B8",letterSpacing:0.3}},TX("LOCKED","BLOQUEADA")),
                 isNext&&React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#0E7A40",borderRadius:7,padding:"2px 7px",letterSpacing:0.5}},TX("NEXT","SIGUIENTE"))
               ),
               React.createElement("p",{style:{margin:"1px 0 0",fontSize:17,fontWeight:900,color:(unlocked||needsPro)?"#1A1A1A":"#9A9AA2"}},lesson.title),
               React.createElement("p",{style:{margin:"1px 0 0",fontSize:13,color:"#8E8E93",fontWeight:600}},(unlocked||needsPro)?lesson.blurb:TX("Finish Lesson "+LESSONS[prevOpenable(idx)].num+" to unlock","Termina la lección "+LESSONS[prevOpenable(idx)].num+" para desbloquearla"))
             ),
-            needsPro?React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#B45309",borderRadius:20,padding:"3px 9px",flexShrink:0,letterSpacing:0.4}},"PRO"):unlocked?React.createElement("span",{style:{fontSize:18,color:"#D1D1D6",flexShrink:0}},"\u2192"):React.createElement("span",{style:{fontSize:12,fontWeight:800,color:"#B0B0B8",flexShrink:0,letterSpacing:0.3}},TX("LOCKED","BLOQUEADA"))
+            needsPro?React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#B45309",borderRadius:20,padding:"3px 9px",flexShrink:0,letterSpacing:0.4}},"PRO"):unlocked?React.createElement("span",{style:{fontSize:18,color:"#D1D1D6",flexShrink:0}},"\u2192"):lockedUp?null:React.createElement("span",{style:{fontSize:12,fontWeight:800,color:"#B0B0B8",flexShrink:0,letterSpacing:0.3}},TX("LOCKED","BLOQUEADA"))
           )
         );
         }
