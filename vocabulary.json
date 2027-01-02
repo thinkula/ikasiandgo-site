@@ -4533,6 +4533,86 @@
       }
     },
     {
+      "id": "ahal",
+      "basque": "Ahal",
+      "english": "Can",
+      "spanish": "Poder",
+      "cefr": "A2",
+      "topic": "greetings",
+      "pronunciation": "AH-al",
+      "notes": "Ahal is can. It goes after the verb, and the helper follows it. Jan ahal duzu is \"You can eat.\" For cannot, Basque uses ezin.",
+      "notesEs": "Ahal es poder. Va detrás del verbo, y el auxiliar lo sigue. Jan ahal duzu es \"Puedes comer\". Para no poder, el euskera usa ezin.",
+      "example": {
+        "basque": "Jan ahal duzu.",
+        "english": "You can eat.",
+        "spanish": "Puedes comer."
+      }
+    },
+    {
+      "id": "ezin",
+      "basque": "Ezin",
+      "english": "Cannot",
+      "spanish": "No poder",
+      "cefr": "A2",
+      "topic": "greetings",
+      "pronunciation": "eh-SEEN",
+      "notes": "Ezin is cannot. It goes in front of the verb. Ezin du egin is \"He cannot do it.\" Verbs such as joan and etorri use naiz as their helper, so ezin da joan is \"She cannot go.\"",
+      "notesEs": "Ezin es no poder. Va delante del verbo. Ezin du egin es \"No puede hacerlo\". Los verbos como joan y etorri llevan naiz como auxiliar, así que ezin da joan es \"No puede ir\".",
+      "example": {
+        "basque": "Ezin naiz etorri.",
+        "english": "I cannot come.",
+        "spanish": "No puedo venir."
+      }
+    },
+    {
+      "id": "ezinezkoa",
+      "basque": "Ezinezkoa",
+      "english": "Impossible",
+      "spanish": "Imposible",
+      "cefr": "A2",
+      "topic": "adjectives",
+      "pronunciation": "eh-see-NES-koh-ah",
+      "notes": "Ezinezkoa is impossible. It is built on ezin (cannot). Ezinezko ametsak are impossible dreams. Hori egitea ezinezkoa da is \"Doing that is impossible.\"",
+      "notesEs": "Ezinezkoa es imposible. Se forma con ezin (no poder). Ezinezko ametsak son sueños imposibles. Hori egitea ezinezkoa da es \"Hacer eso es imposible\".",
+      "example": {
+        "basque": "Ezinezkoa iruditzen zait.",
+        "english": "It seems impossible to me.",
+        "spanish": "Me parece imposible."
+      }
+    },
+    {
+      "id": "delako",
+      "basque": "Delako",
+      "english": "Because it is",
+      "spanish": "Porque es / Porque está",
+      "cefr": "A2",
+      "topic": "greetings",
+      "pronunciation": "deh-LAH-koh",
+      "notes": "Delako is the form da with the ending -lako, which means because. It answers zergatik. Zaharra delako is \"Because he is old.\" The same ending goes on other forms, so direlako is because they are.",
+      "notesEs": "Delako es la forma da con la terminación -lako, que significa porque. Responde a zergatik. Zaharra delako es \"Porque es viejo\". La misma terminación va en otras formas, así que direlako es porque son.",
+      "example": {
+        "basque": "Gaixorik delako ez da etorri.",
+        "english": "He has not come because he is sick.",
+        "spanish": "No ha venido porque está enfermo."
+      }
+    },
+    {
+      "id": "horregatik",
+      "basque": "Horregatik",
+      "english": "That is why",
+      "spanish": "Por eso",
+      "cefr": "A2",
+      "topic": "greetings",
+      "pronunciation": "or-reh-GAH-teek",
+      "notes": "Horregatik is that is why. It joins hori (that) and -gatik (because of), the ending in zergatik. Ez horregatik is what you answer to eskerrik asko.",
+      "notesEs": "Horregatik es por eso. Une hori (eso) y -gatik (a causa de), la terminación de zergatik. Ez horregatik es lo que se responde a eskerrik asko.",
+      "example": {
+        "basque": "Euskal Herrikoa naiz, horregatik ari naiz euskara ikasten.",
+        "english": "I am from the Basque Country. That is why I am learning Basque.",
+        "spanish": "Soy de Euskal Herria, por eso estoy aprendiendo euskera."
+      }
+    },
+    {
       "id": "zenbat",
       "basque": "Zenbat?",
       "english": "How many / How much?",

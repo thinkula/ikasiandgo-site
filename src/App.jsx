@@ -716,6 +716,11 @@ const SEED_VOCAB=[
 {"id":"zer","basque":"Zer?","english":"What?","spanish":"¿Qué?","cefr":"A1","topic":"greetings","pronunciation":"SER","notes":"Zer da hori? is \"What is that?\", and zer nahi duzu? is \"What do you want?\" Zer moduz? asks \"How are you?\", and zer berri? asks \"What is new?\"","notesEs":"Zer da hori? es \"¿Qué es eso?\" y zer nahi duzu? es \"¿Qué quieres?\". Zer moduz? pregunta \"¿Qué tal?\" y zer berri? pregunta \"¿Qué hay de nuevo?\".","example":{"basque":"Zer nahi duzu?","english":"What do you want?","spanish":"¿Qué quieres?"}},
 {"id":"nor","basque":"Nor?","english":"Who?","spanish":"¿Quién?","cefr":"A1","topic":"greetings","pronunciation":"NOR","notes":"Nor zara zu? is \"Who are you?\", and nor da? is \"Who is it?\" Nor takes case endings, as in nork, nori, noren, and norekin.","notesEs":"Nor zara zu? es \"¿Quién eres tú?\" y nor da? es \"¿Quién es?\". Nor lleva terminaciones de caso, como en nork, nori, noren y norekin.","example":{"basque":"Nor da hori?","english":"Who is that?","spanish":"¿Quién es ese?"}},
 {"id":"zergatik","basque":"Zergatik?","english":"Why?","spanish":"¿Por qué?","cefr":"A2","topic":"greetings","pronunciation":"ser-GAH-teek","notes":"Zergatik is why. It joins zer (what) and -gatik (because of). Zergatik ez? is \"Why not?\"","notesEs":"Zergatik es por qué. Une zer (qué) y -gatik (a causa de). Zergatik ez? es \"¿Por qué no?\".","example":{"basque":"Zergatik etorri zara?","english":"Why did you come?","spanish":"¿Por qué has venido?"}},
+{"id":"ahal","basque":"Ahal","english":"Can","spanish":"Poder","cefr":"A2","topic":"greetings","pronunciation":"AH-al","notes":"Ahal is can. It goes after the verb, and the helper follows it. Jan ahal duzu is \"You can eat.\" For cannot, Basque uses ezin.","notesEs":"Ahal es poder. Va detrás del verbo, y el auxiliar lo sigue. Jan ahal duzu es \"Puedes comer\". Para no poder, el euskera usa ezin.","example":{"basque":"Jan ahal duzu.","english":"You can eat.","spanish":"Puedes comer."}},
+{"id":"ezin","basque":"Ezin","english":"Cannot","spanish":"No poder","cefr":"A2","topic":"greetings","pronunciation":"eh-SEEN","notes":"Ezin is cannot. It goes in front of the verb. Ezin du egin is \"He cannot do it.\" Verbs such as joan and etorri use naiz as their helper, so ezin da joan is \"She cannot go.\"","notesEs":"Ezin es no poder. Va delante del verbo. Ezin du egin es \"No puede hacerlo\". Los verbos como joan y etorri llevan naiz como auxiliar, así que ezin da joan es \"No puede ir\".","example":{"basque":"Ezin naiz etorri.","english":"I cannot come.","spanish":"No puedo venir."}},
+{"id":"ezinezkoa","basque":"Ezinezkoa","english":"Impossible","spanish":"Imposible","cefr":"A2","topic":"adjectives","pronunciation":"eh-see-NES-koh-ah","notes":"Ezinezkoa is impossible. It is built on ezin (cannot). Ezinezko ametsak are impossible dreams. Hori egitea ezinezkoa da is \"Doing that is impossible.\"","notesEs":"Ezinezkoa es imposible. Se forma con ezin (no poder). Ezinezko ametsak son sueños imposibles. Hori egitea ezinezkoa da es \"Hacer eso es imposible\".","example":{"basque":"Ezinezkoa iruditzen zait.","english":"It seems impossible to me.","spanish":"Me parece imposible."}},
+{"id":"delako","basque":"Delako","english":"Because it is","spanish":"Porque es / Porque está","cefr":"A2","topic":"greetings","pronunciation":"deh-LAH-koh","notes":"Delako is the form da with the ending -lako, which means because. It answers zergatik. Zaharra delako is \"Because he is old.\" The same ending goes on other forms, so direlako is because they are.","notesEs":"Delako es la forma da con la terminación -lako, que significa porque. Responde a zergatik. Zaharra delako es \"Porque es viejo\". La misma terminación va en otras formas, así que direlako es porque son.","example":{"basque":"Gaixorik delako ez da etorri.","english":"He has not come because he is sick.","spanish":"No ha venido porque está enfermo."}},
+{"id":"horregatik","basque":"Horregatik","english":"That is why","spanish":"Por eso","cefr":"A2","topic":"greetings","pronunciation":"or-reh-GAH-teek","notes":"Horregatik is that is why. It joins hori (that) and -gatik (because of), the ending in zergatik. Ez horregatik is what you answer to eskerrik asko.","notesEs":"Horregatik es por eso. Une hori (eso) y -gatik (a causa de), la terminación de zergatik. Ez horregatik es lo que se responde a eskerrik asko.","example":{"basque":"Euskal Herrikoa naiz, horregatik ari naiz euskara ikasten.","english":"I am from the Basque Country. That is why I am learning Basque.","spanish":"Soy de Euskal Herria, por eso estoy aprendiendo euskera."}},
 {"id":"zenbat","basque":"Zenbat?","english":"How many / How much?","spanish":"¿Cuánto? / ¿Cuántos?","cefr":"A1","topic":"numbers","pronunciation":"SEN-bat","notes":"Zenbat da? asks \"How much is it?\", and zenbat urte dituzu? asks \"How old are you?\" Zenbat denbora? is \"How long?\"","notesEs":"Zenbat da? pregunta \"¿Cuánto es?\" y zenbat urte dituzu? pregunta \"¿Cuántos años tienes?\". Zenbat denbora? es \"¿Cuánto tiempo?\".","example":{"basque":"Zenbat da?","english":"How much is it?","spanish":"¿Cuánto es?"}},
 {"id":"egon","basque":"Egon","english":"To be (where and how you are)","spanish":"Estar","cefr":"A1","topic":"greetings","pronunciation":"EH-gon","notes":"Egon is the second Basque verb for to be, the one for where something is and how someone is. Its present forms are nago, zaude, dago, gaude, zaudete, and daude. It also means to stay. A place normally takes egon, even one that never changes, as in Bilbo Bizkaian dago, \"Bilbao is in Bizkaia.\" The other to be is izan, for who and what you are, so Bilbon nago is \"I am in Bilbao,\" and Bilbokoa naiz is \"I am from Bilbao.\"","notesEs":"Egon es estar, el verbo para dónde está algo y cómo está alguien. Sus formas de presente son nago, zaude, dago, gaude, zaudete y daude. También significa quedarse. Un lugar normalmente lleva egon, incluso uno que nunca cambia, como en Bilbo Bizkaian dago, \"Bilbao está en Bizkaia\". El otro verbo es izan, ser, para quién eres y qué eres, así que Bilbon nago es \"Estoy en Bilbao\" y Bilbokoa naiz es \"Soy de Bilbao\".","example":{"basque":"Hemen nago.","english":"I am here.","spanish":"Estoy aquí."}},
 {"id":"ibili","basque":"Ibili","english":"To walk / To go around","spanish":"Andar / Caminar","cefr":"B1","topic":"travel","pronunciation":"ee-BEE-lee","notes":"Ibili is to walk or go around. Ibiltzen naiz means \"I walk,\" and Non ibiltzen zara? means \"Where do you usually walk?\" Ibilaldi is a walk or an outing. Ibilgailua is a vehicle, a thing for getting around.","notesEs":"Ibili es andar o caminar. Ibiltzen naiz significa \"Ando\" y Non ibiltzen zara? significa \"¿Por dónde sueles andar?\". Ibilaldi es paseo o excursión. Ibilgailua es vehículo, una cosa para desplazarse.","example":{"basque":"Mendian ibiltzen naiz.","english":"I walk in the mountains.","spanish":"Ando por el monte."}},
@@ -10518,28 +10523,28 @@ var CHAPTERS=[
   {n:15,name:"Going deeper",from:54,to:56},
   {n:16,name:"At the table",from:57,to:59},
   {n:17,name:"On the move",from:60,to:61},
-  {n:18,name:"Body and health",from:62,to:63},
-  {n:19,name:"The natural world",from:64,to:66},
-  {n:20,name:"Home and company",from:67,to:69},
-  {n:21,name:"Creatures",from:70,to:71},
-  {n:22,name:"How it feels",from:72,to:73},
-  {n:23,name:"Music and festival",from:74,to:75},
-  {n:24,name:"Color and town",from:76,to:77},
-  {n:25,name:"The world around you",from:78,to:81},
-  {n:26,name:"Getting your bearings",from:82,to:84},
-  {n:27,name:"Describing the world",from:85,to:87},
-  {n:28,name:"Work and the body",from:88,to:89},
-  {n:29,name:"People and traditions",from:90,to:91},
-  {n:30,name:"Rights and language",from:92,to:93},
-  {n:31,name:"The city around you",from:94,to:95},
-  {n:32,name:"Inside the house",from:96,to:97},
-  {n:33,name:"Animals and the land",from:98,to:99},
-  {n:34,name:"Where you come from",from:100,to:102},
-  {n:35,name:"Words that carry weight",from:103,to:105},
-  {n:36,name:"Business and figures",from:106,to:108},
-  {n:37,name:"Health and the table",from:109,to:110},
-  {n:38,name:"Time, color, and contrast",from:111,to:113},
-  {n:39,name:"Argument, belonging, and good wishes",from:114,to:116}
+  {n:18,name:"Body and health",from:62,to:64},
+  {n:19,name:"The natural world",from:65,to:67},
+  {n:20,name:"Home and company",from:68,to:70},
+  {n:21,name:"Creatures",from:71,to:72},
+  {n:22,name:"How it feels",from:73,to:74},
+  {n:23,name:"Music and festival",from:75,to:76},
+  {n:24,name:"Color and town",from:77,to:78},
+  {n:25,name:"The world around you",from:79,to:82},
+  {n:26,name:"Getting your bearings",from:83,to:85},
+  {n:27,name:"Describing the world",from:86,to:88},
+  {n:28,name:"Work and the body",from:89,to:90},
+  {n:29,name:"People and traditions",from:91,to:92},
+  {n:30,name:"Rights and language",from:93,to:94},
+  {n:31,name:"The city around you",from:95,to:96},
+  {n:32,name:"Inside the house",from:97,to:98},
+  {n:33,name:"Animals and the land",from:99,to:100},
+  {n:34,name:"Where you come from",from:101,to:103},
+  {n:35,name:"Words that carry weight",from:104,to:106},
+  {n:36,name:"Business and figures",from:107,to:109},
+  {n:37,name:"Health and the table",from:110,to:111},
+  {n:38,name:"Time, color, and contrast",from:112,to:114},
+  {n:39,name:"Argument, belonging, and good wishes",from:115,to:117}
 ];
 // The four levels the lesson list is folded under, by chapter number. They run
 // in order, so a chapter sits with its neighbors. Chapters 6 to 13 mix topic
@@ -11348,9 +11353,22 @@ var LESSONS=[
     tip:[["say","Non duzu mina?","Where does it hurt?","You answer with the pattern you know."],["pair",["buruko mina","a headache"],["sabeleko mina","stomach pain"]],["note","Sendagilea (doctor) comes from sendatu (to heal). It is the one who heals."],["build",[["hotz","cold"],["eri","sick"]],"hotzeria","a cold"],["pair",["Gaixorik nago.","I am sick."],["Gaixoa!","Poor thing!"]],["note","Osasuna (health) can also be a toast."]],
   },
   {
-    id:"l46_trees",
+    id:"l92_can",
     pro:true,
     num:64,
+    title:"Can, Cannot, and Because",
+    titleEu:"Ahal eta ezin",
+    emoji:"\uD83D\uDCAA",
+    blurb:"What you can do, what you cannot, and why.",
+    intro:"With these words you can say what is possible and what is not, and give the reason. Two of them sit on opposite sides of the verb.",
+    grammar:{title:"Ahal after the verb, ezin before it",body:"Ahal means can. It goes after the verb, and the helper follows it, so jan ahal duzu is you can eat. Jan is to eat, ahal is can, and duzu is the helper for you. Ezin means cannot. It goes in front of the verb, so ezin du egin is he cannot do it. Verbs such as joan and etorri use naiz as their helper, so ezin naiz etorri is I cannot come. For because, the ending -lako goes on the verb. The form da becomes delako. Zergatik ez da etorri is why has he not come. Gaixorik delako ez da etorri is he has not come because he is sick. Gaixorik is sick, delako is because he is, and ez da etorri is he has not come. When you are explaining something, eta at the end can do the same job. Ezin gara zinemara joan, dirurik ez dut eta is we cannot go to the cinema, because I have no money. Horregatik is that is why, and it has the -gatik of zergatik. Ezinezkoa, impossible, is built on ezin."},
+    wordIds:["ahal","ezin","ezinezkoa","delako","horregatik"],
+    tip:[["note","Ahal means can. It goes after the verb, and the helper follows it."],["say","Jan ahal duzu.","You can eat."],["note","Jan is to eat, ahal is can, and duzu is the helper for you."],["note","Ezin means cannot. It goes in front of the verb."],["pair",["ezin du egin","he cannot do it"],["ezin naiz etorri","I cannot come"]],["note","Verbs such as joan and etorri use naiz as their helper."],["note","For because, the ending -lako goes on the verb. The form da becomes delako."],["say","Zergatik ez da etorri? Gaixorik delako ez da etorri.","Why has he not come? He has not come because he is sick."],["note","Gaixorik is sick, delako is because he is, and ez da etorri is he has not come."],["note","When you are explaining something, eta at the end can do the same job."],["say","Ezin gara zinemara joan, dirurik ez dut eta.","We cannot go to the cinema, because I have no money."],["note","Horregatik is that is why, and it has the -gatik of zergatik. Ezinezkoa, impossible, is built on ezin."]],
+  },
+  {
+    id:"l46_trees",
+    pro:true,
+    num:65,
     title:"Trees, Land, and Shore",
     titleEu:"Zuhaitzak eta lurra",
     emoji:"🌳",
@@ -11363,7 +11381,7 @@ var LESSONS=[
   {
     id:"l47_weather",
     pro:true,
-    num:65,
+    num:66,
     title:"Weather and Wild Animals",
     titleEu:"Eguraldia eta animaliak",
     emoji:"⛈️",
@@ -11376,7 +11394,7 @@ var LESSONS=[
   {
     id:"l91_sky",
     pro:true,
-    num:66,
+    num:67,
     title:"The Sky and the Weather",
     titleEu:"Zerua eta eguraldia",
     emoji:"🌈",
@@ -11389,7 +11407,7 @@ var LESSONS=[
   {
     id:"l48_house",
     pro:true,
-    num:67,
+    num:68,
     title:"Around the House",
     titleEu:"Etxeko gauzak",
     emoji:"🛏️",
@@ -11402,7 +11420,7 @@ var LESSONS=[
   {
     id:"l49_family",
     pro:true,
-    num:68,
+    num:69,
     title:"Husbands, Cousins, and Neighbors",
     titleEu:"Senideak",
     emoji:"👪",
@@ -11415,7 +11433,7 @@ var LESSONS=[
   {
     id:"l57_school",
     pro:true,
-    num:69,
+    num:70,
     title:"School and Office",
     titleEu:"Eskola eta bulegoa",
     emoji:"\uD83C\uDFEB",
@@ -11428,7 +11446,7 @@ var LESSONS=[
   {
     id:"l52_farm",
     pro:true,
-    num:70,
+    num:71,
     title:"Farm and Forest Animals",
     titleEu:"Baserriko animaliak",
     emoji:"\uD83E\uDECF",
@@ -11441,7 +11459,7 @@ var LESSONS=[
   {
     id:"l53_sea",
     pro:true,
-    num:71,
+    num:72,
     title:"Creatures of the Sea and Sky",
     titleEu:"Itsasoa eta zerua",
     emoji:"\uD83D\uDC0B",
@@ -11454,7 +11472,7 @@ var LESSONS=[
   {
     id:"l55_feelingnouns",
     pro:true,
-    num:72,
+    num:73,
     title:"How You Are Feeling",
     titleEu:"Nola zauden",
     emoji:"😌",
@@ -11467,7 +11485,7 @@ var LESSONS=[
   {
     id:"l56_qualities",
     pro:true,
-    num:73,
+    num:74,
     title:"Clean, Mild, and Wide",
     titleEu:"Nolakoa den",
     emoji:"\uD83E\uDDFC",
@@ -11480,7 +11498,7 @@ var LESSONS=[
   {
     id:"l58_music",
     pro:true,
-    num:74,
+    num:75,
     title:"Music, Dance, and Pelota",
     titleEu:"Musika eta dantza",
     emoji:"\uD83C\uDFB5",
@@ -11493,7 +11511,7 @@ var LESSONS=[
   {
     id:"l59_festival",
     pro:true,
-    num:75,
+    num:76,
     title:"Festivals and the Cider House",
     titleEu:"Festak eta sagardotegia",
     emoji:"\uD83E\uDD73",
@@ -11506,7 +11524,7 @@ var LESSONS=[
   {
     id:"l60_colors3",
     pro:true,
-    num:76,
+    num:77,
     title:"More Colors",
     titleEu:"Kolore gehiago",
     emoji:"\uD83C\uDF08",
@@ -11519,7 +11537,7 @@ var LESSONS=[
   {
     id:"l61_town",
     pro:true,
-    num:77,
+    num:78,
     title:"Town and Government",
     titleEu:"Udala eta herria",
     emoji:"\uD83C\uDFDB\uFE0F",
@@ -11532,7 +11550,7 @@ var LESSONS=[
   {
     id:"l33_kitchen",
     pro:true,
-    num:78,
+    num:79,
     title:"In the Basque Kitchen",
     titleEu:"Sukaldean",
     emoji:"🍲",
@@ -11545,7 +11563,7 @@ var LESSONS=[
   {
     id:"l83_pot",
     pro:true,
-    num:79,
+    num:80,
     title:"What Goes in the Pot",
     titleEu:"Lapikoan",
     emoji:"🥘",
@@ -11558,7 +11576,7 @@ var LESSONS=[
   {
     id:"l34_land",
     pro:true,
-    num:80,
+    num:81,
     title:"The Land and the Coast",
     titleEu:"Lurra eta itsasoa",
     emoji:"🌊",
@@ -11571,7 +11589,7 @@ var LESSONS=[
   {
     id:"l35_feelings",
     pro:true,
-    num:81,
+    num:82,
     title:"More Feelings",
     titleEu:"Sentimendu gehiago",
     emoji:"💚",
@@ -11584,7 +11602,7 @@ var LESSONS=[
   {
     id:"l45_motion",
     pro:true,
-    num:82,
+    num:83,
     title:"Coming and Going",
     titleEu:"Joan eta etorri",
     emoji:"\uD83D\uDEB6",
@@ -11597,7 +11615,7 @@ var LESSONS=[
   {
     id:"l46_pastfuture",
     pro:true,
-    num:83,
+    num:84,
     title:"The Past and the Future",
     titleEu:"Iragana eta etorkizuna",
     emoji:"\uD83D\uDD70\uFE0F",
@@ -11610,7 +11628,7 @@ var LESSONS=[
   {
     id:"l47_measuring",
     pro:true,
-    num:84,
+    num:85,
     title:"Measuring and Percentages",
     titleEu:"Neurriak eta ehunekoak",
     emoji:"\uD83D\uDCCA",
@@ -11623,7 +11641,7 @@ var LESSONS=[
   {
     id:"l48_taste",
     pro:true,
-    num:85,
+    num:86,
     title:"Taste and Texture",
     titleEu:"Gazia eta gogorra",
     emoji:"\uD83E\uDDC2",
@@ -11636,7 +11654,7 @@ var LESSONS=[
   {
     id:"l49_character",
     pro:true,
-    num:86,
+    num:87,
     title:"What People Are Like",
     titleEu:"Nolakoa den jendea",
     emoji:"\uD83D\uDE42",
@@ -11649,7 +11667,7 @@ var LESSONS=[
   {
     id:"l50_shades",
     pro:true,
-    num:87,
+    num:88,
     title:"Shades of Color",
     titleEu:"Koloreen tonuak",
     emoji:"\uD83C\uDFA8",
@@ -11662,7 +11680,7 @@ var LESSONS=[
   {
     id:"l51_working",
     pro:true,
-    num:88,
+    num:89,
     title:"Work and a Living",
     titleEu:"Lana eta bizibidea",
     emoji:"\uD83D\uDCBC",
@@ -11675,7 +11693,7 @@ var LESSONS=[
   {
     id:"l52_insidebody",
     pro:true,
-    num:89,
+    num:90,
     title:"Inside the Body",
     titleEu:"Barruko gorputza",
     emoji:"\uD83E\uDEC1",
@@ -11688,7 +11706,7 @@ var LESSONS=[
   {
     id:"l53_familychanges",
     pro:true,
-    num:90,
+    num:91,
     title:"How Families Change",
     titleEu:"Familia aldatzen denean",
     emoji:"\uD83D\uDC8D",
@@ -11701,7 +11719,7 @@ var LESSONS=[
   {
     id:"l54_tradition",
     pro:true,
-    num:91,
+    num:92,
     title:"Culture and Tradition",
     titleEu:"Kultura eta ohiturak",
     emoji:"\uD83C\uDFB6",
@@ -11714,7 +11732,7 @@ var LESSONS=[
   {
     id:"l56_democracy",
     pro:true,
-    num:92,
+    num:93,
     title:"Democracy and Rights",
     titleEu:"Demokrazia eta eskubideak",
     emoji:"\uD83D\uDDF3\uFE0F",
@@ -11727,7 +11745,7 @@ var LESSONS=[
   {
     id:"l57_peoples",
     pro:true,
-    num:93,
+    num:94,
     title:"A Language and Its People",
     titleEu:"Hizkuntza eta herria",
     emoji:"\uD83D\uDDE3\uFE0F",
@@ -11740,7 +11758,7 @@ var LESSONS=[
   {
     id:"l77_oldtown",
     pro:true,
-    num:94,
+    num:95,
     title:"Streets and the Old Town",
     titleEu:"Kaleak eta alde zaharra",
     emoji:"🏰",
@@ -11753,7 +11771,7 @@ var LESSONS=[
   {
     id:"l78_cityrun",
     pro:true,
-    num:95,
+    num:96,
     title:"How a Town Is Run",
     titleEu:"Hiriko zerbitzuak",
     emoji:"🏗️",
@@ -11766,7 +11784,7 @@ var LESSONS=[
   {
     id:"l79_house",
     pro:true,
-    num:96,
+    num:97,
     title:"The Shape of a House",
     titleEu:"Baserria eta etxea",
     emoji:"🏡",
@@ -11779,7 +11797,7 @@ var LESSONS=[
   {
     id:"l80_fittings",
     pro:true,
-    num:97,
+    num:98,
     title:"Machines and Fittings",
     titleEu:"Etxeko gailuak",
     emoji:"🔌",
@@ -11792,7 +11810,7 @@ var LESSONS=[
   {
     id:"l81_wild",
     pro:true,
-    num:98,
+    num:99,
     title:"Wild Neighbors",
     titleEu:"Animalia basatiak",
     emoji:"🦊",
@@ -11805,7 +11823,7 @@ var LESSONS=[
   {
     id:"l82_classes",
     pro:true,
-    num:99,
+    num:100,
     title:"Classes of Animal",
     titleEu:"Ugaztunak eta narrastiak",
     emoji:"🐾",
@@ -11818,7 +11836,7 @@ var LESSONS=[
   {
     id:"l30_lineage",
     pro:true,
-    num:100,
+    num:101,
     title:"The Family Line",
     titleEu:"Gure arbasoak",
     emoji:"🧬",
@@ -11831,7 +11849,7 @@ var LESSONS=[
   {
     id:"l31_leaving",
     pro:true,
-    num:101,
+    num:102,
     title:"Leaving and Returning",
     titleEu:"Joatea eta itzultzea",
     emoji:"✈️",
@@ -11844,7 +11862,7 @@ var LESSONS=[
   {
     id:"l32_language",
     pro:true,
-    num:102,
+    num:103,
     title:"The Language Itself",
     titleEu:"Gure hizkuntza",
     emoji:"📖",
@@ -11857,7 +11875,7 @@ var LESSONS=[
   {
     id:"l36_society",
     pro:true,
-    num:103,
+    num:104,
     title:"Society and the Common Good",
     titleEu:"Gizartea",
     emoji:"⚖️",
@@ -11870,7 +11888,7 @@ var LESSONS=[
   {
     id:"l37_feelings2",
     pro:true,
-    num:104,
+    num:105,
     title:"The Harder Feelings",
     titleEu:"Sentimendu gogorrak",
     emoji:"🕊️",
@@ -11883,7 +11901,7 @@ var LESSONS=[
   {
     id:"l38_world",
     pro:true,
-    num:105,
+    num:106,
     title:"The Living World",
     titleEu:"Mundu bizia",
     emoji:"🌍",
@@ -11896,7 +11914,7 @@ var LESSONS=[
   {
     id:"l64_enterprise",
     pro:true,
-    num:106,
+    num:107,
     title:"Enterprise and Strategy",
     titleEu:"Enpresa eta estrategia",
     emoji:"\uD83D\uDCC8",
@@ -11909,7 +11927,7 @@ var LESSONS=[
   {
     id:"l65_labor",
     pro:true,
-    num:107,
+    num:108,
     title:"Organized Labor",
     titleEu:"Sindikalismoa",
     emoji:"\uD83D\uDEE0\uFE0F",
@@ -11922,7 +11940,7 @@ var LESSONS=[
   {
     id:"l66_data",
     pro:true,
-    num:108,
+    num:109,
     title:"Numbers and Data",
     titleEu:"Zenbakiak eta datuak",
     emoji:"\uD83D\uDD22",
@@ -11935,7 +11953,7 @@ var LESSONS=[
   {
     id:"l67_systems",
     pro:true,
-    num:109,
+    num:110,
     title:"The Body's Systems",
     titleEu:"Gorputzaren sistemak",
     emoji:"\uD83E\uDE7B",
@@ -11948,7 +11966,7 @@ var LESSONS=[
   {
     id:"l68_gastronomy",
     pro:true,
-    num:110,
+    num:111,
     title:"Gastronomy",
     titleEu:"Gastronomia",
     emoji:"\uD83C\uDF73",
@@ -11961,7 +11979,7 @@ var LESSONS=[
   {
     id:"l69_eras",
     pro:true,
-    num:111,
+    num:112,
     title:"Eras and Deadlines",
     titleEu:"Garaiak eta epeak",
     emoji:"\u23F3",
@@ -11974,7 +11992,7 @@ var LESSONS=[
   {
     id:"l70_nuance",
     pro:true,
-    num:112,
+    num:113,
     title:"Nuance and Shade",
     titleEu:"Ñabardurak",
     emoji:"\uD83D\uDD8C\uFE0F",
@@ -11987,7 +12005,7 @@ var LESSONS=[
   {
     id:"l72_pairs",
     pro:true,
-    num:113,
+    num:114,
     title:"Rich, Poor, and Precise",
     titleEu:"Aberatsa eta pobrea",
     emoji:"\u2696\uFE0F",
@@ -12000,7 +12018,7 @@ var LESSONS=[
   {
     id:"l73_cannot",
     pro:true,
-    num:114,
+    num:115,
     title:"What Cannot Be",
     titleEu:"Ezinezkoa",
     emoji:"\uD83E\uDDE9",
@@ -12013,7 +12031,7 @@ var LESSONS=[
   {
     id:"l74_nation",
     pro:true,
-    num:115,
+    num:116,
     title:"Nation and Sovereignty",
     titleEu:"Herria eta burujabetza",
     emoji:"\uD83D\uDD4A\uFE0F",
@@ -12026,7 +12044,7 @@ var LESSONS=[
   {
     id:"l71_courtesy",
     pro:true,
-    num:116,
+    num:117,
     title:"Courtesy and Good Wishes",
     titleEu:"Adeitasuna",
     emoji:"\uD83E\uDD1D",
@@ -12513,6 +12531,14 @@ var LESSON_ES={
  "intro":"Con estas palabras puedes decir qué te duele y buscar ayuda. Mina (dolor) es la palabra que hay dentro de buruko mina dut, una frase que ya conoces.",
  "gtitle":"Lo que pregunta el médico y lo que respondes",
  "tip":[["say","Non duzu mina?","¿Dónde te duele?","Respondes con el patrón que ya conoces."],["pair",["buruko mina","un dolor de cabeza"],["sabeleko mina","dolor de barriga"]],["note","Sendagilea (médico) viene de sendatu (curar). Es el que cura."],["build",[["hotz","frío"],["eri","enfermo"]],"hotzeria","un resfriado"],["pair",["Gaixorik nago.","Estoy enfermo."],["Gaixoa!","¡Pobrecito!"]],["note","Osasuna (salud) también puede ser un brindis, igual que en español."]]
+},
+"l92_can":{
+ "h":"2b522ea5",
+ "title":"Poder, no poder y porque",
+ "blurb":"Lo que puedes hacer, lo que no puedes y por qué.",
+ "intro":"Con estas palabras puedes decir qué es posible y qué no, y dar el motivo. Dos de ellas van en lados opuestos del verbo.",
+ "gtitle":"Ahal detrás del verbo, ezin delante",
+ "tip":[["note","Ahal significa poder. Va detrás del verbo, y el auxiliar lo sigue."],["say","Jan ahal duzu.","Puedes comer."],["note","Jan es comer, ahal es poder y duzu es el auxiliar para tú."],["note","Ezin significa no poder. Va delante del verbo."],["pair",["ezin du egin","no puede hacerlo"],["ezin naiz etorri","no puedo venir"]],["note","Los verbos como joan y etorri llevan naiz como auxiliar."],["note","Para decir porque, la terminación -lako va en el verbo. La forma da se convierte en delako."],["say","Zergatik ez da etorri? Gaixorik delako ez da etorri.","¿Por qué no ha venido? No ha venido porque está enfermo."],["note","Gaixorik es enfermo, delako es porque está y ez da etorri es no ha venido."],["note","Cuando das una explicación, eta al final puede hacer lo mismo."],["say","Ezin gara zinemara joan, dirurik ez dut eta.","No podemos ir al cine, porque no tengo dinero."],["note","Horregatik es por eso, y lleva el -gatik de zergatik. Ezinezkoa, imposible, se forma con ezin."]]
 },
 "l46_trees":{
  "h":"cdb8c33f",
@@ -13248,6 +13274,7 @@ var MARK_WORDS_LESSONS={
   l43_papers:[],
   l44_body:["belaun","belaunaldi","txerrikia","-ki"],
   l45_ill:["buruko mina dut","sendatu"],
+  l92_can:["jan","duzu","joan","etorri","naiz","-lako","da","zergatik","gaixorik","ez da etorri","eta","-gatik"],
   l46_trees:["larre","akelarre","harritu"],
   l47_weather:["sagu","zahar","basa","sugegorria","hil","argi","hotza"],
   l91_sky:["euria ari du","hotz egiten du","eguraldia","tximista","hotza","-a","-ean"],
