@@ -10541,6 +10541,12 @@ var CHAPTERS=[
   {n:38,name:"Time, color, and courtesy",from:111,to:113},
   {n:39,name:"Argument and belonging",from:114,to:116}
 ];
+// The four levels the lesson list is folded under, by chapter number. They run
+// in order, so a chapter sits with its neighbors: chapter 13 teaches B1 words
+// and stays in the A2 stretch, where the lesson order put it. tools/check-lessons.js
+// fails if a chapter is in no level or in two, since it would not draw, or draw twice.
+var PATH_LEVELS=[{lv:"A1",from:1,to:11},{lv:"A2",from:12,to:24},{lv:"B1",from:25,to:33},{lv:"B2",from:34,to:39}];
+function pathLevelName(lv){return ({A1:TX("Beginner","Principiante"),A2:TX("Elementary","Básico"),B1:TX("Intermediate","Intermedio"),B2:TX("Upper intermediate","Intermedio alto")})[lv]||"";}
 var LESSONS=[
   {
     id:"l1_greetings",
@@ -13408,7 +13414,25 @@ function LearnScreen(props){
   // Finished lessons that were free before 1.18, which stay open. See WAS_FREE.
   var _kpl=useState(_LEARN_KEEP?_LEARN_KEEP.kept:[]);var keptLessons=_kpl[0];var setKeptLessons=_kpl[1];
   function needsProFor(l){return !!l.pro&&!isPro&&keptLessons.indexOf(l.id)===-1;}
-  function keepPlace(){_LEARN_KEEP={y:window.scrollY||0,done:doneLessons,skipped:skippedLessons,kept:keptLessons};}
+  // The list is folded: one chapter open, inside its level. Left alone, the open
+  // chapter is the one the next lesson is in. A tap is remembered together with
+  // the lesson that was next at the time, so the choice lasts until the learner
+  // moves on, and then the list follows them again.
+  var _pk=useState(_LEARN_KEEP?_LEARN_KEEP.pick:null);var pick=_pk[0];var setPick=_pk[1];
+  var _lp=useState(_LEARN_KEEP?_LEARN_KEEP.lvPick:null);var lvPick=_lp[0];var setLvPick=_lp[1];
+  // Folding one chapter above another moves everything below it. The row that
+  // was tapped is put back where the finger met it.
+  var foldRef=useRef(null);
+  // Progress is read from storage a moment after the screen opens. Until it
+  // arrives nothing is opened, or chapter 1 would open and shut again in front
+  // of a learner who is on chapter 20.
+  var _rdy=useState(!!_LEARN_KEEP);var pathReady=_rdy[0];var setPathReady=_rdy[1];
+  React.useLayoutEffect(function(){
+    var f=foldRef.current;foldRef.current=null;
+    if(!f)return;
+    try{var el=document.getElementById(f.id);if(el)window.scrollBy(0,el.getBoundingClientRect().top-f.y);}catch(e){}
+  },[pick,lvPick]);
+  function keepPlace(){_LEARN_KEEP={y:window.scrollY||0,done:doneLessons,skipped:skippedLessons,kept:keptLessons,pick:pick,lvPick:lvPick};}
   React.useLayoutEffect(function(){if(!selLesson&&_LEARN_KEEP)try{window.scrollTo(0,_LEARN_KEEP.y);}catch(e){}},[selLesson]);
 
   useEffect(function(){
@@ -13418,7 +13442,7 @@ function LearnScreen(props){
       setDoneLessons(arr);
       if(rs[1]&&rs[1].value){try{var k=JSON.parse(rs[1].value);if(Array.isArray(k))setKeptLessons(k);}catch(e){}return;}
       var kept=keptFrom(arr);setKeptLessons(kept);STORE.set("lessons_kept",JSON.stringify(kept)).catch(function(){});
-    }).catch(function(){});}catch(e){}
+    }).catch(function(){}).then(function(){setPathReady(true);});}catch(e){setPathReady(true);}
     try{STORE.get("lessons_skipped").then(function(r){if(r&&r.value){try{var arr=JSON.parse(r.value);if(Array.isArray(arr))setSkippedLessons(arr);}catch(e){}}}).catch(function(){});}catch(e){}
   },[]);
 
@@ -13504,21 +13528,37 @@ function LearnScreen(props){
           )
         );
         }
-  function chapterHeader(cs){
+  function chapterHeader(cs,open,onTap){
     var pct=cs.total?Math.round(cs.done/cs.total*100):0;
-    return React.createElement("div",{key:"ch"+cs.chapter.n,style:{margin:(cs.chapter.n===1?"2px":"22px")+" 2px 10px"}},
-      React.createElement("div",{style:{display:"flex",alignItems:"baseline",justifyContent:"space-between"}},
-        React.createElement("span",{style:{fontSize:17,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.3}},cs.chapter.name),
-        React.createElement("span",{style:{fontSize:12,fontWeight:800,color:"#8E8E93"}},cs.done+TX(" of "," de ")+cs.total)
+    var all=cs.total>0&&cs.done===cs.total;
+    return React.createElement("button",{key:"ch"+cs.chapter.n,id:"ch-"+cs.chapter.n,"aria-expanded":open,onClick:function(e){onTap(e.currentTarget);},style:{display:"block",width:"100%",textAlign:"left",backgroundColor:"#fff",border:"none",borderRadius:16,padding:"12px 14px 13px",marginBottom:open?10:9,cursor:"pointer",fontFamily:"inherit",boxShadow:"0 1px 4px rgba(0,0,0,0.06)"}},
+      React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10}},
+        React.createElement("div",{style:{flex:1,minWidth:0}},
+          React.createElement("div",{style:{display:"flex",alignItems:"center",gap:7}},
+            React.createElement("span",{style:{fontSize:11,fontWeight:900,letterSpacing:1,color:"#0E7A40",textTransform:"uppercase"}},TX("Chapter ","Capítulo ")+cs.chapter.n),
+            (cs.lessons.length&&cs.lessons.every(needsProFor))?React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#B45309",borderRadius:20,padding:"2px 7px",letterSpacing:0.4}},"PRO"):null
+          ),
+          React.createElement("p",{style:{margin:"1px 0 0",fontSize:16,fontWeight:900,color:"#1A1A1A",letterSpacing:-0.3,lineHeight:1.25}},cs.chapter.name)
+        ),
+        React.createElement("span",{style:{fontSize:12,fontWeight:800,color:all?"#0E7A40":"#8E8E93",flexShrink:0,whiteSpace:"nowrap"}},(all?"\u2713 ":"")+cs.done+TX(" of "," de ")+cs.total),
+        foldMark(open)
       ),
-      React.createElement("div",{style:{display:"flex",alignItems:"center",gap:7,marginTop:2}},
-        React.createElement("span",{style:{fontSize:11,fontWeight:900,letterSpacing:1,color:"#0E7A40",textTransform:"uppercase"}},TX("Chapter ","Capítulo ")+cs.chapter.n),
-        (cs.lessons.length&&cs.lessons.every(needsProFor))?React.createElement("span",{style:{fontSize:11,fontWeight:900,color:"#fff",backgroundColor:"#B45309",borderRadius:20,padding:"2px 7px",letterSpacing:0.4}},"PRO"):null
-      ),
-      React.createElement("div",{style:{height:4,borderRadius:3,backgroundColor:"#E2E2E8",marginTop:8,overflow:"hidden"}},
+      React.createElement("div",{style:{height:4,borderRadius:3,backgroundColor:"#E2E2E8",marginTop:9,overflow:"hidden"}},
         React.createElement("div",{style:{height:"100%",width:pct+"%",background:"linear-gradient(90deg,#0E7A40,#19A85A)",borderRadius:3,transition:"width 0.3s ease"}})
-      ),
-      skipLink(cs)
+      )
+    );
+  }
+  // Points right when folded and down when open.
+  function foldMark(open){
+    return React.createElement("span",{"aria-hidden":true,style:{fontSize:18,fontWeight:700,color:"#AEAEB2",flexShrink:0,width:14,textAlign:"center",transform:open?"rotate(90deg)":"none",transition:"transform 0.2s ease"}},"\u203A");
+  }
+  function levelHeader(pl,first,open,chapters,total,done,onTap){
+    var all=total>0&&done===total;
+    var right=(open||done>0)?(all?"\u2713 ":"")+done+TX(" of "," de ")+total+TX(" lessons"," lecciones"):chapters+TX(" chapters \u00B7 "," capítulos \u00B7 ")+total+TX(" lessons"," lecciones");
+    return React.createElement("button",{key:"lv"+pl.lv,id:"lv-"+pl.lv,className:"hit44","aria-expanded":open,onClick:function(e){onTap(e.currentTarget);},style:{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,width:"100%",textAlign:"left",background:"none",border:"none",borderTop:first?"none":"1px solid #E2E2E8",padding:first?"2px 4px 10px":"14px 4px 12px",marginTop:first?0:6,cursor:"pointer",fontFamily:"inherit"}},
+      React.createElement("span",{style:{flex:1,minWidth:0,fontSize:12,fontWeight:900,color:"#6B6B70",letterSpacing:1.2,textTransform:"uppercase"}},pl.lv+" \u00B7 "+pathLevelName(pl.lv)),
+      React.createElement("span",{style:{fontSize:12,fontWeight:800,color:all?"#0E7A40":"#8E8E93",flexShrink:0,whiteSpace:"nowrap"}},right),
+      foldMark(open)
     );
   }
   // A chapter whose first lesson this reader could open is still locked offers
@@ -13532,7 +13572,7 @@ function LearnScreen(props){
     if(isUnlocked(idx))return null;
     var lessons=lessonsToSkip(idx,doneLessons,isPro);
     if(!lessons.length)return null;
-    return React.createElement("button",{className:"hit44",onClick:function(){haptic("light");setSkipAsk({chapter:cs.chapter,lessons:lessons,words:skipTestWords(lessons)});},style:{display:"block",background:"none",border:"none",padding:0,marginTop:9,fontSize:13,fontWeight:800,color:"#0E7A40",cursor:"pointer",fontFamily:"inherit",textAlign:"left"}},TX("Skip to this chapter with a test \u203a","Salta a este capítulo con un test \u203a"));
+    return React.createElement("button",{className:"hit44",onClick:function(){haptic("light");setSkipAsk({chapter:cs.chapter,lessons:lessons,words:skipTestWords(lessons)});},style:{display:"block",background:"none",border:"none",padding:0,margin:"0 0 12px",fontSize:13,fontWeight:800,color:"#0E7A40",cursor:"pointer",fontFamily:"inherit",textAlign:"left"}},TX("Skip to this chapter with a test \u203a","Salta a este capítulo con un test \u203a"));
   }
   function skipSheet(){
     if(!skipAsk)return null;
@@ -13634,6 +13674,26 @@ function LearnScreen(props){
     return{chapter:c,lessons:inCh,done:done,total:inCh.length};
   });
   var currentChapter=(chapterStats.filter(function(cs){return cs.done<cs.total;})[0]||{}).chapter||null;
+  var nextId=nextLesson?nextLesson.id:"";
+  var autoCh=(nextLesson&&pathReady)?((CHAPTERS.filter(function(c){return nextLesson.num>=c.from&&nextLesson.num<=c.to;})[0]||{}).n||0):0;
+  var openCh=(pick&&pick.next===nextId)?pick.ch:autoCh;
+  function levelOpen(pl){
+    if(lvPick&&lvPick.next===nextId&&lvPick.map.hasOwnProperty(pl.lv))return lvPick.map[pl.lv];
+    return autoCh>=pl.from&&autoCh<=pl.to;
+  }
+  function tapChapter(n,el){
+    haptic("light");
+    try{foldRef.current={id:"ch-"+n,y:el.getBoundingClientRect().top};}catch(e){}
+    setPick({ch:openCh===n?0:n,next:nextId});
+  }
+  function tapLevel(pl,el){
+    haptic("light");
+    try{foldRef.current={id:"lv-"+pl.lv,y:el.getBoundingClientRect().top};}catch(e){}
+    var map={};
+    if(lvPick&&lvPick.next===nextId){for(var k in lvPick.map)map[k]=lvPick.map[k];}
+    map[pl.lv]=!levelOpen(pl);
+    setLvPick({map:map,next:nextId});
+  }
   return React.createElement("div",{style:{maxWidth:"var(--shell-wide)",margin:"0 auto",minHeight:"100vh",backgroundColor:PAGE_BG,fontFamily:"Nunito,system-ui,sans-serif"}},
     React.createElement("div",{"data-hdr":1,id:"learn-hdr",style:{background:"linear-gradient(160deg,#093D24 0%,#0E7A40 45%,#19A85A 100%)",paddingTop:"calc(56px + var(--winc))",paddingBottom:24,marginLeft:"calc(-1 * var(--bleed-ofs))",marginRight:"calc(-1 * var(--bleed-ofs))",paddingLeft:"calc(var(--bleed-ofs) + 18px)",paddingRight:"calc(var(--bleed-ofs) + 18px)"}},
       React.createElement("button",{className:"hit44","aria-label":TX("Back","Atrás"),onClick:onBack,style:{background:"none",border:"none",width:44,height:44,margin:"-5px -5px 9px",padding:0,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement("span",{style:{background:"rgba(255,255,255,0.18)",color:"#fff",width:34,height:34,borderRadius:"50%",fontSize:15,display:"flex",alignItems:"center",justifyContent:"center"}},"\u2190")),
@@ -13677,10 +13737,23 @@ function LearnScreen(props){
         React.createElement("p",{style:{margin:0,fontSize:16,fontWeight:900,color:"#0E7A40"}},TX("🎉 Path complete","🎉 Camino completado")),
         React.createElement("p",{style:{margin:"3px 0 0",fontSize:12.5,color:"#19A85A",fontWeight:600}},TX("You have finished every lesson. Keep the words alive with review.","Has terminado todas las lecciones. Mantén vivas las palabras con el repaso."))
       ),
-      chapterStats.map(function(cs){
-        return React.createElement(React.Fragment,{key:"chap"+cs.chapter.n},
-          chapterHeader(cs),
-          cs.lessons.map(renderLesson)
+      PATH_LEVELS.map(function(pl,li){
+        var inLv=chapterStats.filter(function(cs){return cs.chapter.n>=pl.from&&cs.chapter.n<=pl.to;});
+        if(!inLv.length)return null;
+        var total=0,done=0;inLv.forEach(function(cs){total+=cs.total;done+=cs.done;});
+        var open=levelOpen(pl);
+        return React.createElement(React.Fragment,{key:"lvl"+pl.lv},
+          levelHeader(pl,li===0,open,inLv.length,total,done,function(el){tapLevel(pl,el);}),
+          open?inLv.map(function(cs){
+            var isOpen=openCh===cs.chapter.n;
+            return React.createElement(React.Fragment,{key:"chap"+cs.chapter.n},
+              chapterHeader(cs,isOpen,function(el){tapChapter(cs.chapter.n,el);}),
+              isOpen?React.createElement("div",{style:{borderLeft:"2px solid #CFE8DA",paddingLeft:10,margin:"0 0 14px 4px"}},
+                skipLink(cs),
+                cs.lessons.map(renderLesson)
+              ):null
+            );
+          }):null
         );
       })
     ),

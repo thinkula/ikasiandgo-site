@@ -126,6 +126,26 @@ console.log("\ncheck-lessons: the path");
   }
 }
 
+// The lesson list folds its chapters under four levels (PATH_LEVELS). It draws
+// level by level, so a chapter in no level never appears and one in two levels
+// appears twice, taking its lessons with it.
+{
+  const src = fs.readFileSync(APP, "utf8");
+  const m = src.match(/\nvar PATH_LEVELS=\[([^\n]*)\];/);
+  if (!m) {
+    fail("PATH_LEVELS not found", "the lesson list has no levels to fold under");
+  } else {
+    const levels = [...m[1].matchAll(/\{lv:"(\w+)",from:(\d+),to:(\d+)\}/g)]
+      .map(x => ({ lv: x[1], from: +x[2], to: +x[3] }));
+    const bad = chapters.filter(c => levels.filter(l => c.n >= l.from && c.n <= l.to).length !== 1);
+    if (!levels.length) fail("PATH_LEVELS parsed to zero levels", m[1]);
+    else if (bad.length) {
+      fail("chapter is not in exactly one level, so the folded list draws it wrong",
+        bad.map(c => c.n + " " + c.name).join(", "));
+    } else ok("every chapter sits in exactly one of the " + levels.length + " levels");
+  }
+}
+
 /* ------------------------------------------------- word lists vs vocabulary */
 
 console.log("\ncheck-lessons: word lists");
