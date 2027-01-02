@@ -10538,8 +10538,8 @@ var CHAPTERS=[
   {n:35,name:"Words that carry weight",from:103,to:105},
   {n:36,name:"Business and figures",from:106,to:108},
   {n:37,name:"Health and the table",from:109,to:110},
-  {n:38,name:"Time, color, and courtesy",from:111,to:113},
-  {n:39,name:"Argument and belonging",from:114,to:116}
+  {n:38,name:"Time, color, and contrast",from:111,to:113},
+  {n:39,name:"Argument, belonging, and good wishes",from:114,to:116}
 ];
 // The four levels the lesson list is folded under, by chapter number. They run
 // in order, so a chapter sits with its neighbors. Chapters 6 to 13 mix topic
@@ -11985,22 +11985,9 @@ var LESSONS=[
     tip:[["say","ñabardura","a nuance or a shade of color","It is also used for a subtle difference in meaning."],["build",[["kolore","color"],["gabea","without"]],"koloregabea","colorless"],["note","The same gabe as in ezkongabea."],["build",[["distira","shine"],["-tsu","full of"]],"distiratsua","shiny"],["note","As in indartsua."],["say","kolorea galdu","to fade","Literally to lose color."],["note","Bizia in kolore biziak also means alive."]],
   },
   {
-    id:"l71_courtesy",
-    pro:true,
-    num:113,
-    title:"Courtesy and Good Wishes",
-    titleEu:"Adeitasuna",
-    emoji:"\uD83E\uDD1D",
-    blurb:"Welcomes, toasts, apologies, and the word that ends them.",
-    intro:"You know kaixo, agur, and barkatu from the first lesson. These words are for more formal moments and for good wishes.",
-    grammar:{title:"\"On\", the good that ends a wish",body:"On means good, and it ends a wish, as in egun on, good day, and zorte on, good luck. Gabon is from gau, night, and \"on\", and the u of gau becomes b. Ongi etorri, welcome, is ongi, well, plus etorri, to come. Osasuna means health, and it can also be a toast. The dictionary word for cheers is topa! Agur is the word you say, and agurra is the noun, a greeting or a farewell. Barkamen eske is barkamen, forgiveness, plus eske, asking for, as in laguntza eske nator, I come asking for help."},
-    wordIds:["harrera_ona","agurra","adeitasuna","ongi_etorri","zorte_on","osasun","barkamen_eske"],
-    tip:[["note","On means good, and it ends a wish."],["pair",["egun on","good day"],["zorte on","good luck"]],["build",[["gau","night"],["on","good"]],"gabon","good evening, good night"],["note","The u of gau becomes b in gabon."],["build",[["ongi","well"],["etorri","to come"]],"ongi etorri","welcome"],["note","Osasuna means health, and it can also be a toast. The dictionary word for cheers is topa!"],["pair",["agur","the word you say"],["agurra","the noun, a greeting or a farewell"]],["build",[["barkamen","forgiveness"],["eske","asking for"]],"barkamen eske","asking forgiveness"],["say","Laguntza eske nator.","I come asking for help."]],
-  },
-  {
     id:"l72_pairs",
     pro:true,
-    num:114,
+    num:113,
     title:"Rich, Poor, and Precise",
     titleEu:"Aberatsa eta pobrea",
     emoji:"\u2696\uFE0F",
@@ -12013,7 +12000,7 @@ var LESSONS=[
   {
     id:"l73_cannot",
     pro:true,
-    num:115,
+    num:114,
     title:"What Cannot Be",
     titleEu:"Ezinezkoa",
     emoji:"\uD83E\uDDE9",
@@ -12026,7 +12013,7 @@ var LESSONS=[
   {
     id:"l74_nation",
     pro:true,
-    num:116,
+    num:115,
     title:"Nation and Sovereignty",
     titleEu:"Herria eta burujabetza",
     emoji:"\uD83D\uDD4A\uFE0F",
@@ -12035,6 +12022,19 @@ var LESSONS=[
     grammar:{title:"Aberri, and the words built on it",body:"Aberri means homeland, as in Aberri Eguna. Abertzalea, a patriot, is aberri plus -zalea, lover of. Aberri shortens to aber-, and -zale becomes -tzale after r. Abertzaletasuna is love of the homeland. It is also used for Basque nationalism. Nazionalismoa is the general word. Burujabetza, sovereignty, is buru, head, plus jabetza, ownership. Elkarbizitza is elkar, each other, plus bizitza, life. One caution. Bortxa is violence or force, and the everyday word for violence is indarkeria. Bortxatu means to force, and it is also the verb for to rape, so take care with it."},
     wordIds:["ekonomia","abertzalea","nazionalismoa","autodeterminazioa","garrantzia","arazo","bortxa","burujabetza","abertzaletasuna","kultura_aniztasuna","elkarbizitza"],
     tip:[["note","Aberri means homeland, as in Aberri Eguna."],["build",[["aberri","homeland"],["-zalea","lover of"]],"abertzalea","a patriot"],["note","Aberri shortens to aber-, and -zale becomes -tzale after r."],["pair",["abertzaletasuna","love of the homeland, also used for Basque nationalism"],["nazionalismoa","the general word"]],["build",[["buru","head"],["jabetza","ownership"]],"burujabetza","sovereignty"],["build",[["elkar","each other"],["bizitza","life"]],"elkarbizitza","coexistence"],["note","Bortxa is violence or force. The everyday word for violence is indarkeria."],["warn","Bortxatu means to force, and it is also the verb for to rape, so take care with it."]],
+  },
+  {
+    id:"l71_courtesy",
+    pro:true,
+    num:116,
+    title:"Courtesy and Good Wishes",
+    titleEu:"Adeitasuna",
+    emoji:"\uD83E\uDD1D",
+    blurb:"Welcomes, toasts, apologies, and the word that ends them.",
+    intro:"You know kaixo, agur, and barkatu from the first lesson. These words are for more formal moments and for good wishes.",
+    grammar:{title:"\"On\", the good that ends a wish",body:"On means good, and it ends a wish, as in egun on, good day, and zorte on, good luck. Gabon is from gau, night, and \"on\", and the u of gau becomes b. Ongi etorri, welcome, is ongi, well, plus etorri, to come. Osasuna means health, and it can also be a toast. The dictionary word for cheers is topa! Agur is the word you say, and agurra is the noun, a greeting or a farewell. Barkamen eske is barkamen, forgiveness, plus eske, asking for, as in laguntza eske nator, I come asking for help."},
+    wordIds:["harrera_ona","agurra","adeitasuna","ongi_etorri","zorte_on","osasun","barkamen_eske"],
+    tip:[["note","On means good, and it ends a wish."],["pair",["egun on","good day"],["zorte on","good luck"]],["build",[["gau","night"],["on","good"]],"gabon","good evening, good night"],["note","The u of gau becomes b in gabon."],["build",[["ongi","well"],["etorri","to come"]],"ongi etorri","welcome"],["note","Osasuna means health, and it can also be a toast. The dictionary word for cheers is topa!"],["pair",["agur","the word you say"],["agurra","the noun, a greeting or a farewell"]],["build",[["barkamen","forgiveness"],["eske","asking for"]],"barkamen eske","asking forgiveness"],["say","Laguntza eske nator.","I come asking for help."]],
   }
 ];
 // Spanish for the lessons, keyed by lesson id: the title, blurb, intro, grammar
@@ -13019,8 +13019,8 @@ var CHAPTER_ES={
 "Words that carry weight":"Palabras de peso",
 "Business and figures":"Negocios y cifras",
 "Health and the table":"Salud y mesa",
-"Time, color, and courtesy":"Tiempo, color y cortesía",
-"Argument and belonging":"Debate y pertenencia"
+"Time, color, and contrast":"Tiempo, color y contraste",
+"Argument, belonging, and good wishes":"Debate, pertenencia y buenos deseos"
 };
 // In Spanish the lessons are swapped in place, once, at launch. Every screen
 // reads the title, blurb, intro, grammar title, and tip straight off the
