@@ -6126,13 +6126,13 @@ var GAME_ES={
 "tortilla_espanola":{"h":"ea7a189f","desc":"Tortilla de patatas, gruesa y hecha a fuego lento","s":[["Corta las patatas en láminas finas","El corazón de la tortilla"],["Fríelas despacio en abundante aceite","El suficiente para cubrir las patatas"],["Bate los huevos","De cuatro a seis para una sartén entera"],["Sazona con sal","Echa sal a las patatas y a los huevos"],["Ponla en la mesa y llama a todos a comer","Jan es comer. Jan eta edan, comer y beber, van juntos"]]},
 "piperrada":{"h":"b9ab4644","desc":"Fritada vasca de pimientos y tomate","s":[["Calienta el aceite en una sartén ancha","El suficiente para cubrir el fondo de la sartén"],["Pocha la cebolla cortada en tiras","Con el calor se vuelve dulce"],["Añade los pimientos troceados","Verdes y rojos. El plato lleva su nombre"],["Añade tomates maduros","Se cuecen hasta que quedan blandos"],["Sazona con sal","Ve probando"]]},
 "ensalada_vasca":{"h":"bb2c81f5","desc":"Lechuga, tomate y un buen aceite","s":[["Trocea la lechuga","Con las manos, no con cuchillo"],["Corta el tomate en rodajas","Maduro y rojo"],["Ralla la zanahoria","Aporta color y dulzor"],["Aliña con un chorrito de aceite","Aceite de oliva"],["Termina con sal","Solo una pizca"]]},
-"txakolina_pintxo":{"h":"d371d266","desc":"Qué beber y con qué acompañarlo","s":[["Sirve el txakoli","Vino blanco vasco. Se suele servir desde lo alto"],["Coloca el pan","En rebanadas, para poner cosas encima"],["Pon una anchoa encima","Uno de los ingredientes favoritos para un pintxo"],["Acompaña con queso","Idiazabal, el queso vasco de leche de oveja"],["La palabra más general para lo que hay en la copa","Ardoa es vino. Txakolina es un tipo y ardoa son todos"]]},
+"txakolina_pintxo":{"h":"2c72dc52","desc":"Qué beber y con qué acompañarlo","s":[["Sirve el txakoli","Vino vasco, normalmente blanco. Se suele servir desde lo alto"],["Coloca el pan","En rebanadas, para poner cosas encima"],["Pon una anchoa encima","Uno de los ingredientes favoritos para un pintxo"],["Acompaña con queso","Idiazabal, el queso vasco de leche de oveja"],["La palabra más general para lo que hay en la copa","Ardoa es vino. Txakolina es un tipo y ardoa son todos"]]},
 "oilaskoa_piperradarekin":{"h":"d45ae456","desc":"Pollo guisado con pimientos, tomate y cebolla","s":[["Dora los trozos de pollo","Primero se corta en trozos"],["Pocha la cebolla","El comienzo de la salsa"],["Añade pimientos rojos y verdes","La salsa es una piperrada, y debe su nombre al pimiento"],["Añade los tomates","Se cuecen junto con los pimientos"],["Guisa el pollo en la salsa y di el verbo que significa cocinar un plato","Prestatu es preparar, y también cocinar un plato. Afaria prestatu es hacer la cena"]]},
 "alubias_de_tolosa":{"h":"5a1f7d8b","desc":"Las famosas alubias negras de Tolosa","s":[["Cuece las alubias negras a fuego lento","Las alubias de Tolosa son oscuras, casi negras"],["Cuece la berza aparte","Aza es col o berza. Los acompañamientos se cuecen aparte de las alubias"],["Echa a la olla el embutido rojo","Txorizoa es chorizo"],["Echa a la olla el embutido oscuro, el que se hace con sangre","Odolkia es morcilla"],["Añade un trozo de tocino","Cada uno añade los acompañamientos que le gustan"]]},
 "merluza_en_salsa_verde":{"h":"1b038235","desc":"Merluza en salsa verde de perejil","s":[["Ten listos los lomos de merluza","Uno de los pescados favoritos de la cocina vasca"],["Lamina el ajo sobre el aceite","A fuego suave, para que no se dore"],["Pica un buen puñado de perejil","Es lo que da a la salsa su color verde"],["Añade las almejas, todavía cerradas","Txirla es almeja. Se abren en el caldo caliente"],["Mueve la cazuela hasta que todo ligue en una salsa","Se liga moviendo la cazuela, como el pil-pil, sin batir"]]},
 "revuelto_de_hongos":{"h":"50ea343d","desc":"Hongos silvestres revueltos con huevo","s":[["Limpia y lamina los hongos","Hongos silvestres de los montes vascos"],["Calienta el aceite","Un buen chorro en la sartén"],["Añade el ajo","Solo un diente, en láminas finas"],["Echa los huevos batidos","Dos o tres por persona, removidos hasta que cuajen lo justo"],["Sazona con sal","Prueba antes"]]},
 "bakailao_ajoarriero":{"h":"8919f4c5","desc":"Bacalao en salazón con ajo, cebolla, pimientos y tomate","s":[["Desmiga el bacalao desalado","Antes se pone en remojo para quitarle la sal"],["Fríe el ajo a fuego suave","Da nombre al plato. Ajoarriero empieza por ajo"],["Pocha la cebolla","Despacio, hasta que esté dulce"],["Añade los pimientos","Pimientos rojos, cortados en tiras"],["Incorpora el tomate","Es lo que liga la salsa"]]},
-"txuleta_a_la_parrilla":{"h":"91e2667e","desc":"Chuletón madurado a la brasa","s":[["Elige un buen chuletón","Una chuleta gruesa, con hueso"],["Di qué carne es, la de la vaca","Behikia es carne de vacuno. Une behi, vaca, y -ki"],["Ásala sobre brasas vivas","Fuego fuerte y poco tiempo"],["Córtala en filetes gruesos para servir","Un filete, una loncha, un trozo separado del hueso"],["La palabra más general para la carne que hay en la tabla","Haragia es carne. Behikia es un tipo de carne"]]},
+"txuleta_a_la_parrilla":{"h":"1c6b5db5","desc":"Chuletón a la brasa","s":[["Elige un buen chuletón","Una chuleta gruesa, con hueso"],["Di qué carne es, la de la vaca","Behikia es carne de vacuno. Une behi, vaca, y -ki"],["Ásala sobre brasas vivas","Fuego fuerte y poco tiempo"],["Córtala en filetes gruesos para servir","Un filete, una loncha, un trozo separado del hueso"],["La palabra más general para la carne que hay en la tabla","Haragia es carne. Behikia es un tipo de carne"]]},
 "sagardotegi_plater":{"h":"87e9d13c","desc":"Lo que se sirve en la sidrería","s":[["Se abre la barrica. Da el grito","La señal para llenar el vaso en la barrica"],["Recoge la sidra en el vaso","Se sirve desde lo alto para airearla"],["Sirve la tortilla","La tortilla de bacalao es el entrante habitual"],["Saca el chuletón","Lo bastante grande para toda la mesa"],["Saca el postre, que es queso, nueces y un dulce hecho con esta fruta","Irasagarra es membrillo"]]},
 "arroz_con_leche":{"h":"2db382ee","desc":"Arroz cocido despacio en leche","s":[["Calienta la leche","Leche entera, calentada despacio"],["Ralla un poco de cáscara de limón sobre la leche","Limoia es limón. Solo se echa la cáscara"],["Echa una rama de canela","Kanela es canela"],["Cuando la leche hierva, echa el arroz","Después baja el fuego hasta que esté tierno"],["Incorpora el azúcar","Al final, cuando el arroz ya esté tierno"]]},
 "patatas_fritas_caseras":{"h":"022101fb","desc":"Cortadas gruesas y fritas dos veces","s":[["Pela las patatas","Cortadas gruesas"],["Calienta abundante aceite","De girasol o de oliva, el suficiente para cubrirlas"],["Fríelas hasta que estén doradas","Se fríen dos veces para que queden más crujientes"],["Sazona con sal","Échala enseguida, cuando aún están calientes"],["Pon algo de verdura al lado","Barazkia es verdura"]]},
@@ -6142,11 +6142,11 @@ var GAME_ES={
 "hegaluzea_tomatearekin":{"h":"73232ac1","desc":"Bonito del norte con tomate","s":[["Calienta un buen aceite de oliva","El suficiente para cubrir el fondo de la sartén"],["Pocha la cebolla despacio","La base de la salsa"],["Añade los tomates","Maduros, y se cuecen hasta que se deshacen"],["Coloca los tacos de bonito en la salsa","Hegaluzea es bonito del norte"],["Sazona con sal","Prueba antes"]]},
 "mamia":{"h":"d7b8173b","desc":"Cuajada, postre tradicional vasco","s":[["Calienta la leche de oveja","La leche de oveja da el resultado más cremoso"],["La leche cuaja, y esto es lo que resulta","Mamia es la cuajada, hecha con leche de oveja y servida con miel"],["Échale un hilo de miel","Eztia es miel. Mamia se come a menudo con ella"],["Sirve con nueces","Machacadas, por encima"],["Prueba si está dulce","Debe quedar ligeramente dulce"]]},
 "pintxo_bar_crawl":{"h":"44e1062e","desc":"Una tarde de bar en bar","s":[["Pide un pintxo","Uno o dos en cada bar, y al siguiente"],["Sirve una cerveza fría","Garagardoa une garagar, cebada, y ardoa, vino. Literalmente, vino de cebada"],["Mira a lo largo de la barra y di la palabra para toda esa comida","Janaria es comida. Cada bar tiene su especialidad"],["Llámalo cena","Una ronda de pintxos puede ser perfectamente la cena"],["Levanta el vaso y bebe antes de seguir","Edan es beber. Edaria es una bebida y edateko ura es agua potable"]]},
-"piperrada_euskalduna":{"h":"fc9ba1c5","desc":"Seguir una receta, la de la piperrada","s":[["Busca las instrucciones escritas que vas a seguir","Errezeta es receta, como en español. Errezetari jarraitu es seguir una receta"],["Haz la lista de ingredientes","Pimiento, tomate, cebolla, aceite y huevo"],["Usa productos de la zona","Pimientos y tomates de huertas cercanas"],["Cocínalo a fuego lento, la técnica que pide este plato","Sukaldaritza teknika es técnica culinaria"],["Di el nombre del plato de la receta","Piperrada es la fritada de pimiento, tomate y cebolla"]]},
+"piperrada_euskalduna":{"h":"0184eeb4","desc":"Seguir una receta, la de la piperrada","s":[["Busca las instrucciones escritas que vas a seguir","Errezeta es receta, como en español. Errezetari jarraitu es seguir una receta"],["Haz la lista de ingredientes","Pimiento, tomate, cebolla, aceite y huevo"],["Usa productos de la zona","Pimientos y tomates de huertas cercanas"],["Cocínalo a fuego lento, la técnica que pide este plato","Sukaldaritza teknika es técnica culinaria"],["Di el nombre del plato de la receta","Piperrada es la fritada de pimientos, a menudo con tomate"]]},
 "ardandegi_bisita":{"h":"566c4eff","desc":"Una visita a una bodega vasca","s":[["Visita la bodega","Ardandegia une ardo, vino, y -tegi, lugar. Es la misma terminación que en sagardotegi"],["Cata los vinos","Una cata guiada. Sorber, remover y escupir"],["Aprende sobre gastronomía","Gastronomia es la cultura de la comida de un lugar"],["Sirve el vino","Rioja tinto o txakoli blanco"],["Reserva una mesa","El restaurante está junto a la bodega"]]},
 "bazkaria_etxean":{"h":"6ccbd0f0","desc":"La comida del domingo en casa","s":[["Prepara la comida del domingo","La gran comida familiar de la semana"],["Siéntate a comer, que es mediodía","Bazkaldu es comer a mediodía"],["Termina con una manzana del frutero","Sagarra es manzana, la primera mitad de sagardoa, sidra"],["Pon una jarra de agua en la mesa","Ura es agua, la que hay en todas las mesas"],["Come y disfruta","Come bien y come despacio"]]},
 "mahaia_prestatu":{"h":"6e80ec86","desc":"Poner la mesa para una persona","s":[["Pon el plato en el centro","Redondo, llano y lo primero que se pone"],["Pon el cuchillo a la derecha","El de cortar"],["Pon el tenedor a la izquierda","Una pequeña horca de labranza, si separas la palabra en sus piezas"],["Añade la cuchara a la derecha del cuchillo","Para la sopa"],["Termina con el vaso por encima del cuchillo","Literalmente, un recipiente para beber"]]},
-"askaria":{"h":"3b98432c","desc":"Algo ligero entre la comida y la cena","s":[["Corta dos rebanadas de pan","Casi todas las meriendas empiezan como un bocadillo"],["Pon entre las dos un trozo de chocolate","Dulce, oscuro y se derrite un poco"],["Sirve zumo de naranja","Fruta exprimida, en un vaso"],["Calienta un poco de leche en una taza ancha","La taza ancha en la que mojas las galletas"],["Di el nombre de esta comida ligera de media tarde","Va entre la comida y la cena"]]},
+"askaria":{"h":"01f0e0e6","desc":"Algo ligero entre la comida y la cena","s":[["Corta dos rebanadas de pan","Primero el pan, luego el relleno"],["Pon entre las dos un trozo de chocolate","Dulce, oscuro y se derrite un poco"],["Sirve zumo de naranja","Fruta exprimida, en un vaso"],["Calienta un poco de leche en una taza ancha","La taza ancha en la que mojas las galletas"],["Di el nombre de esta comida ligera de media tarde","Va entre la comida y la cena"]]},
 "gilda":{"h":"05fd4840","desc":"Aceituna, anchoa y guindilla encurtida ensartadas en un palillo","s":[["Pincha una aceituna verde","Pequeña, verde y salada"],["Envuélvela con una anchoa","Un pescado pequeño y salado"],["Añade una guindilla verde, de las de Ibarra","Pipermina es guindilla"],["Di en qué se encurtió la guindilla","Ozpina es vinagre. Es lo que le da a la gilda su punto ácido"],["Pide una bebida para acompañarla","Cualquier cosa que pedirías en el bar"]]},
 "txistorra":{"h":"61941975","desc":"El embutido rojo y fino de Navarra","s":[["Empieza con carne fresca de cerdo picada","La carne, no el animal"],["Machaca un poco de ajo y añádelo","Fuerte, blanco y viene en dientes"],["Sazónala con sal","Una pizca, no un puñado"],["Dale el color rojo","Piperrautsa es pimentón, hecho de pimientos rojos secos y molidos"],["Di de qué animal viene la carne","Txerrikia se forma sobre esta palabra"]]},
 "pastela_eta_izozkia":{"h":"1ed3da41","desc":"Pastel y helado","s":[["Corta un trozo de pastel","La palabra de euskal pastela, el pastel vasco"],["Añade una cucharada de nata montada","Esne-gaina es nata. Une esne, leche, y gaina, la parte de arriba"],["Añade una bola de helado","Su nombre se forma sobre la palabra para hielo"],["Ralla un poco de chocolate por encima","Dulce y oscuro"],["Da una cuchara a cada uno","Para el helado"]]}
@@ -6281,7 +6281,7 @@ function BasqueKitchenScreen(props){
       {instruction:"Finish with salt",keyword:"gatz",hint:"Just a pinch"},
     ]},
     {key:"txakolina_pintxo",name:"Txakolina eta pintxoak",emoji:"🍷",desc:"What to drink and what to eat with it",color:"#9333EA",dark:"#6B21A8",bg:"#FAF5FF",stages:[
-      {instruction:"Pour the Txakoli wine",keyword:"txakolina",hint:"Basque white wine: often poured from a height"},
+      {instruction:"Pour the Txakoli wine",keyword:"txakolina",hint:"A Basque wine, usually white. It is often poured from a height"},
       {instruction:"Lay out the bread",keyword:"ogia",hint:"Sliced, for the toppings"},
       {instruction:"Add anchovy on top",keyword:"antxoa",hint:"A favorite pintxo topping"},
       {instruction:"Serve with cheese",keyword:"gazta",hint:"Idiazabal, the Basque sheep's milk cheese"},
@@ -6308,21 +6308,21 @@ function BasqueKitchenScreen(props){
       {instruction:"Add the clams, still closed",keyword:"txirla",hint:"Txirla: clam. They open in the hot broth"},
       {instruction:"Shake the pan until it all becomes a sauce",keyword:"saltsa",hint:"Swirled in the pan, as for pil-pil, not blended"},
     ]},
-    {key:"revuelto_de_hongos",name:"Onddo nahaskia",emoji:"🍄",desc:"Wild mushrooms scrambled with egg",color:"#78350F",dark:"#431407",bg:"#FFF7ED",stages:[
+    {key:"revuelto_de_hongos",name:"Onddo-nahaskia",emoji:"🍄",desc:"Wild mushrooms scrambled with egg",color:"#78350F",dark:"#431407",bg:"#FFF7ED",stages:[
       {instruction:"Clean and slice the mushrooms",keyword:"onddo",hint:"Wild mushrooms from the Basque hills"},
       {instruction:"Heat the oil",keyword:"olioa",hint:"A generous splash in the pan"},
       {instruction:"Add the garlic",keyword:"baratxuria",hint:"Just one clove, sliced thin"},
       {instruction:"Pour in the beaten eggs",keyword:"arrautza",hint:"Two or three per person, stirred until just set"},
       {instruction:"Season with salt",keyword:"gatz",hint:"Taste first"},
     ]},
-    {key:"bakailao_ajoarriero",name:"Bakailao ajoarriero",emoji:"\u{1F372}",desc:"Salt cod with garlic, onion, peppers, and tomato",color:"#B45309",dark:"#78350F",bg:"#FFFBEB",stages:[
+    {key:"bakailao_ajoarriero",name:"Ajoarriero bakailaoa",emoji:"\u{1F372}",desc:"Salt cod with garlic, onion, peppers, and tomato",color:"#B45309",dark:"#78350F",bg:"#FFFBEB",stages:[
       {instruction:"Flake the soaked salt cod",keyword:"bacalaoa",hint:"Soaked first, to take the salt out"},
       {instruction:"Fry the garlic gently",keyword:"baratxuria",hint:"It gives the dish its name: ajo is garlic in Spanish"},
       {instruction:"Soften the onion",keyword:"tipula",hint:"Slowly, until it is sweet"},
       {instruction:"Add the peppers",keyword:"piperra",hint:"Red peppers, cut in strips"},
       {instruction:"Stir in the tomato",keyword:"tomatea",hint:"It brings the sauce together"},
     ]},
-    {key:"txuleta_a_la_parrilla",name:"Txuleta errea",emoji:"🥩",desc:"Aged rib chop over coals",color:"#991B1B",dark:"#450A0A",bg:"#FFF1F2",stages:[
+    {key:"txuleta_a_la_parrilla",name:"Txuleta errea",emoji:"🥩",desc:"Rib chop over coals",color:"#991B1B",dark:"#450A0A",bg:"#FFF1F2",stages:[
       {instruction:"Choose a thick steak",keyword:"txuleta",hint:"A thick, bone-in chop"},
       {instruction:"Name the meat it is, the one from the cow",keyword:"behikia",hint:"Behikia: beef, behi (cow) + -ki"},
       {instruction:"Grill over hot coals",keyword:"erre",hint:"High heat, short time"},
@@ -6397,7 +6397,7 @@ function BasqueKitchenScreen(props){
       {instruction:"List the ingredients",keyword:"osagai",hint:"Pepper, tomato, onion, oil, egg"},
       {instruction:"Use local produce",keyword:"bertako_produktua",hint:"Peppers and tomatoes from nearby farms"},
       {instruction:"Cook it low and slow, the technique this dish calls for",keyword:"sukalde_teknika",hint:"Sukaldaritza teknika: cooking technique"},
-      {instruction:"Name the dish the recipe is for",keyword:"piperrada",hint:"Piperrada: the dish of fried peppers, tomato, and onion"},
+      {instruction:"Name the dish the recipe is for",keyword:"piperrada",hint:"Piperrada: the dish of fried peppers, often with tomato"},
     ]},
     {key:"ardandegi_bisita",name:"Ardandegiko bisita",emoji:"🍷",desc:"A visit to a Basque winery",color:"#6B21A8",dark:"#3B0764",bg:"#FAF5FF",stages:[
       {instruction:"Visit the wine cellar",keyword:"ardandegi",hint:"Ardandegia: ardo (wine) + -tegi (place for), the same ending as sagardotegi"},
@@ -6413,7 +6413,7 @@ function BasqueKitchenScreen(props){
       {instruction:"Put a jug of water on the table",keyword:"ura",hint:"Ura: water, on every table"},
       {instruction:"Eat and enjoy the meal",keyword:"jan",hint:"Eat well, eat slowly"},
     ]},
-    {key:"mahaia_prestatu",name:"Mahaia prestatu",emoji:"\u{1F374}",desc:"Laying a place at the table",color:"#64748B",dark:"#334155",bg:"#F1F5F9",stages:[
+    {key:"mahaia_prestatu",name:"Mahaia jarri",emoji:"\u{1F374}",desc:"Laying a place at the table",color:"#64748B",dark:"#334155",bg:"#F1F5F9",stages:[
       {instruction:"Lay the plate in the middle",keyword:"platera",hint:"Round, flat, and the first thing down"},
       {instruction:"Set the knife on the right",keyword:"labana",hint:"The one for cutting"},
       {instruction:"Put the fork on the left",keyword:"sardexka",hint:"A little pitchfork, if you take the word apart"},
@@ -6426,7 +6426,7 @@ function BasqueKitchenScreen(props){
     // Gilda and txistorra follow their eu.wikipedia articles ("Gilda (pintxoa)",
     // "Txistor"); askaria is the light meal between lunch and dinner ("Askari").
     {key:"askaria",name:"Askaria",emoji:"\u{1F9FA}",desc:"The light meal between lunch and dinner",color:"#B45309",dark:"#78350F",bg:"#FFFBEB",stages:[
-      {instruction:"Cut two slices of bread",keyword:"ogia",hint:"Most afternoon snacks start as a sandwich"},
+      {instruction:"Cut two slices of bread",keyword:"ogia",hint:"Bread first, then the filling"},
       {instruction:"Lay a bar of chocolate between them",keyword:"txokolatea",hint:"Sweet, dark, and it melts a little"},
       {instruction:"Pour some orange juice",keyword:"zukua",hint:"Squeezed fruit, in a glass"},
       {instruction:"Warm some milk in a wide cup",keyword:"katilua",hint:"The wide cup you dunk cookies into"},
@@ -6582,9 +6582,16 @@ function BasqueKitchenScreen(props){
     // meat)"), which do not overlap, so it cannot see this.
     var NEVER_TOGETHER={txerria:["txerrikia"],txerrikia:["txerria"],
       // pepper, chili and paprika answer for each other too easily
-      piperra:["pipermina","piperrautsa"],pipermina:["piperra","piperrautsa"],piperrautsa:["piperra","pipermina"],
+      piperra:["pipermina","piperrautsa","barazkia"],pipermina:["piperra","piperrautsa"],piperrautsa:["piperra","pipermina"],
       // behikia is haragia, and a txuleta is behikia
-      behikia:["haragia","txuleta","xerra"],haragia:["behikia"],txuleta:["behikia"],xerra:["behikia"]};
+      behikia:["haragia","txuleta","xerra"],haragia:["behikia"],txuleta:["behikia"],xerra:["behikia"],
+      // "Order something to drink" is answered by any drink on the card, and
+      // "Put some vegetables on the side" by any vegetable
+      edaria:["txakolina","zukua"],txakolina:["edaria"],zukua:["edaria"],
+      barazkia:["letxuga","azenarioa","tomatea","tipula","piperra"],letxuga:["barazkia"],azenarioa:["barazkia"],tomatea:["barazkia"],tipula:["barazkia"],
+      // "Sit down to breakfast" fits the noun and the verb, and "Sit down to
+      // eat" at midday fits jan as well as bazkaldu
+      gosaldu:["gosaria"],gosaria:["gosaldu"],bazkaldu:["jan"],jan:["bazkaldu"]};
     var apart=NEVER_TOGETHER[correctWord.id]||[];
     function take(pool){
       if(picks.length>=3)return;
