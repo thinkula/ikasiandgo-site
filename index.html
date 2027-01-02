@@ -106,7 +106,7 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
 .feature-row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:52px 0;border-top:1px solid var(--line);}
 .feature-row:nth-child(even) .feature-shot{order:-1;}
 .eyebrow{font-size:12px;font-weight:900;letter-spacing:0.11em;text-transform:uppercase;color:var(--green-text);margin-bottom:10px;}
-.feature-copy h2{font-size:clamp(23px,3vw,31px);font-weight:900;letter-spacing:-0.025em;line-height:1.15;}
+.feature-copy h2{font-size:clamp(23px,3vw,31px);font-weight:900;letter-spacing:-0.025em;line-height:1.15;text-wrap:balance;}
 .feature-copy p{margin-top:12px;font-size:16px;color:var(--muted);}
 .feature-shot img{width:min(270px,72vw);height:auto;margin:0 auto;border-radius:26px;border:1px solid var(--line);box-shadow:var(--shadow);}
 @media (max-width:860px){
@@ -125,7 +125,7 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
 /* topics */
 .topics{padding:54px 0 10px;border-top:1px solid var(--line);}
 .topics-head{max-width:56ch;}
-.topics-head h2{font-size:clamp(23px,3vw,31px);font-weight:900;letter-spacing:-0.025em;line-height:1.15;}
+.topics-head h2{font-size:clamp(23px,3vw,31px);font-weight:900;letter-spacing:-0.025em;line-height:1.15;text-wrap:balance;}
 .topics-head p{margin-top:12px;font-size:16px;color:var(--muted);}
 .topic-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
 .topic{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:9px 14px;font-size:14px;font-weight:700;color:var(--ink);box-shadow:var(--shadow-sm);}
@@ -133,7 +133,7 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
 
 /* diaspora */
 .diaspora{margin:56px 0;background:var(--night);color:#EAF3ED;border-radius:24px;padding:52px 34px;text-align:center;}
-.diaspora h2{font-size:clamp(22px,3.4vw,32px);font-weight:900;line-height:1.2;letter-spacing:-0.02em;}
+.diaspora h2{font-size:clamp(22px,3.4vw,32px);font-weight:900;line-height:1.2;letter-spacing:-0.02em;text-wrap:balance;}
 .diaspora p{margin:14px auto 0;font-size:16px;color:#A9C6B6;max-width:56ch;}
 /* On phones the panel and its button give up some padding so the button stays on one line. */
 @media (max-width:420px){
@@ -172,7 +172,7 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
   <div class="hero-copy">
     <div class="kaixo">Kaixo!</div>
     <h1>Learn Basque,<br><span class="green">straight from English.</span></h1>
-    <p class="sub">Euskara with the culture built in: <b><span data-count="words">1,083</span> words and phrases</b>, each with a pronunciation guide, an example sentence, and a short note. The notes cover how words are used and where they came from.</p>
+    <p class="sub">Basque vocabulary with the culture built in: <b><span data-count="words">1,083</span> words and phrases</b>, each with a pronunciation guide, an example sentence, and a short note. The notes cover how words are used and where they came from.</p>
     <div class="cta-row">
       <a class="cta" href="https://apps.apple.com/us/app/ikasi-go/id6779068134"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.42 2.2-1.13 3-.85.96-2.23 1.7-3.38 1.6-.14-1.1.42-2.25 1.1-3 .78-.86 2.16-1.5 3.24-1.55.03.15.04.3.04.45h.13zm3.98 15.8c-.6 1.4-.89 2.02-1.66 3.25-1.08 1.72-2.6 3.86-4.48 3.88-1.67.02-2.1-1.09-4.37-1.08-2.27.01-2.74 1.1-4.42 1.08-1.88-.02-3.32-1.95-4.4-3.67C-1.9 15.98-2.2 10.3.02 7.3 1.33 5.5 3.3 4.4 5.16 4.4c1.9 0 3.09 1.05 4.66 1.05 1.52 0 2.45-1.05 4.65-1.05 1.65 0 3.4.9 4.65 2.45-4.09 2.24-3.42 8.08.23 9.38z"/></svg>Download on the App&nbsp;Store</a>
       <span class="cta-note">iPhone &amp; iPad</span>
@@ -197,7 +197,7 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
     <div class="feature-copy reveal">
       <div class="eyebrow">Follow</div>
       <h2>Each lesson builds on the last.</h2>
-      <p>Ikasbidea takes you from your first hello to real sentences: <span data-count="lessons">120</span> lessons in <span data-count="chapters">40</span> chapters, each one opening the next. <span data-count="lessons-free">44</span> of them are free. If you already know some Basque, a test lets you skip ahead to a later chapter.</p>
+      <p>Ikasbidea takes you from your first hello to real sentences: <span data-count="lessons">120</span> lessons in <span data-count="chapters">40</span> chapters, each one opening the next. Of those, <span data-count="lessons-free">44</span> are free. If you already know some Basque, a test lets you skip ahead to a later chapter.</p>
     </div>
     <div class="feature-shot reveal"><img src="/assets/shots/06-lessons.png" width="414" height="900" loading="lazy" decoding="async" alt="The Ikasbidea lesson path showing chapter one with its lessons and progress"></div>
   </div>
@@ -205,7 +205,7 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
   <div class="feature-row">
     <div class="feature-copy reveal">
       <div class="eyebrow">Learn</div>
-      <h2>Quizzes that actually teach.</h2>
+      <h2>Quizzes that teach.</h2>
       <p>Multiple choice, typing, and fill-in-the-blank, mixed automatically. Every answer shows the pronunciation and a real sentence, so you learn each word in context.</p>
     </div>
     <div class="feature-shot reveal"><img src="/assets/shots/02-quiz.png" width="414" height="900" loading="lazy" decoding="async" alt="A question answered correctly, jatetxea, the Basque for restaurant, shown with its pronunciation and an example sentence, and Txiki the sheep laughing"></div>
@@ -233,7 +233,7 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
     <div class="feature-copy reveal">
       <div class="eyebrow">Remember</div>
       <h2>Review that forgives.</h2>
-      <p>Spaced repetition brings each word back after a longer gap every time you get it right, and sooner when you miss it. Each day you meet your daily goal, Txiki the sheep travels one stop farther around the Basque Country. A daily streak keeps you going, and with Pro a streak freeze covers a missed day.</p>
+      <p>Spaced repetition brings each word back after a longer gap every time you get it right, and sooner when you miss it. Each day you meet your goal, Txiki the sheep travels one stop farther around the Basque Country. A daily streak keeps you going, and with Pro a streak freeze covers a missed day.</p>
     </div>
     <div class="feature-shot reveal">
       <div class="note-card">
@@ -251,7 +251,7 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
   <div class="topics-head">
     <div class="eyebrow">Inside</div>
     <h2>Seventeen topics, from kaixo to politics.</h2>
-    <p>There are short stories in Basque too, and you can tap any word in them for its meaning.</p>
+    <p>Practice one topic at a time or all of them together. There are short stories in Basque too, and you can tap any word in them for its meaning.</p>
   </div>
   <div class="topic-list">
     <span class="topic">Greetings <b data-topic="greetings">127</b></span>
@@ -276,7 +276,7 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
 
 <section class="diaspora reveal">
   <h2>Built for the diaspora, and everyone else.</h2>
-  <p>Whether your grandparents spoke Euskara at the dinner table or you are starting from absolute zero, Basque should be within reach in the language you already speak.</p>
+  <p>Whether your grandparents spoke Basque at the dinner table or you are starting from absolute zero, you can learn it in the language you already speak.</p>
   <a class="cta" href="https://apps.apple.com/us/app/ikasi-go/id6779068134"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.42 2.2-1.13 3-.85.96-2.23 1.7-3.38 1.6-.14-1.1.42-2.25 1.1-3 .78-.86 2.16-1.5 3.24-1.55.03.15.04.3.04.45h.13zm3.98 15.8c-.6 1.4-.89 2.02-1.66 3.25-1.08 1.72-2.6 3.86-4.48 3.88-1.67.02-2.1-1.09-4.37-1.08-2.27.01-2.74 1.1-4.42 1.08-1.88-.02-3.32-1.95-4.4-3.67C-1.9 15.98-2.2 10.3.02 7.3 1.33 5.5 3.3 4.4 5.16 4.4c1.9 0 3.09 1.05 4.66 1.05 1.52 0 2.45-1.05 4.65-1.05 1.65 0 3.4.9 4.65 2.45-4.09 2.24-3.42 8.08.23 9.38z"/></svg>Download on the App&nbsp;Store</a>
 </section>
 

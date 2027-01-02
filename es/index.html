@@ -110,7 +110,7 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
 .feature-row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:52px 0;border-top:1px solid var(--line);}
 .feature-row:nth-child(even) .feature-shot{order:-1;}
 .eyebrow{font-size:12px;font-weight:900;letter-spacing:0.11em;text-transform:uppercase;color:var(--green-text);margin-bottom:10px;}
-.feature-copy h2{font-size:clamp(23px,3vw,31px);font-weight:900;letter-spacing:-0.025em;line-height:1.15;}
+.feature-copy h2{font-size:clamp(23px,3vw,31px);font-weight:900;letter-spacing:-0.025em;line-height:1.15;text-wrap:balance;}
 .feature-copy p{margin-top:12px;font-size:16px;color:var(--muted);}
 .feature-shot img{width:min(270px,72vw);height:auto;margin:0 auto;border-radius:26px;border:1px solid var(--line);box-shadow:var(--shadow);}
 @media (max-width:860px){
@@ -128,7 +128,7 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
 /* topics */
 .topics{padding:54px 0 10px;border-top:1px solid var(--line);}
 .topics-head{max-width:56ch;}
-.topics-head h2{font-size:clamp(23px,3vw,31px);font-weight:900;letter-spacing:-0.025em;line-height:1.15;}
+.topics-head h2{font-size:clamp(23px,3vw,31px);font-weight:900;letter-spacing:-0.025em;line-height:1.15;text-wrap:balance;}
 .topics-head p{margin-top:12px;font-size:16px;color:var(--muted);}
 .topic-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
 .topic{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:9px 14px;font-size:14px;font-weight:700;color:var(--ink);box-shadow:var(--shadow-sm);}
@@ -136,12 +136,12 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
 
 /* language section: this page only */
 .block{margin-top:44px;padding:44px 0 0;border-top:1px solid var(--line);}
-.block h2{font-size:clamp(23px,3vw,31px);font-weight:900;letter-spacing:-0.025em;line-height:1.15;}
+.block h2{font-size:clamp(23px,3vw,31px);font-weight:900;letter-spacing:-0.025em;line-height:1.15;text-wrap:balance;}
 .block p{margin-top:12px;font-size:16px;color:var(--muted);max-width:62ch;}
 
 /* closing: the same dark panel as the English page, with its own words */
 .diaspora{margin:56px 0;background:var(--night);color:#EAF3ED;border-radius:24px;padding:52px 34px;text-align:center;}
-.diaspora h2{font-size:clamp(22px,3.4vw,32px);font-weight:900;line-height:1.2;letter-spacing:-0.02em;}
+.diaspora h2{font-size:clamp(22px,3.4vw,32px);font-weight:900;line-height:1.2;letter-spacing:-0.02em;text-wrap:balance;}
 .diaspora p{margin:14px auto 0;font-size:16px;color:#A9C6B6;max-width:56ch;}
 /* On phones the panel and its button give up some padding so the button stays on one line. */
 @media (max-width:420px){
@@ -206,7 +206,7 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
     <div class="feature-copy reveal">
       <div class="eyebrow">Sigue</div>
       <h2>Cada lección se apoya en la anterior.</h2>
-      <p>Ikasbidea te lleva del primer saludo a frases reales, con <span data-count="lessons">120</span> lecciones en <span data-count="chapters">40</span> capítulos, y cada una abre la siguiente. <span data-count="lessons-free">44</span> de ellas son gratis. Si ya sabes algo de euskera, un test te permite saltar a un capítulo posterior.</p>
+      <p>Ikasbidea te lleva del primer saludo a frases reales, con <span data-count="lessons">120</span> lecciones en <span data-count="chapters">40</span> capítulos, y cada una abre la siguiente. De ellas, <span data-count="lessons-free">44</span> son gratis. Si ya sabes algo de euskera, un test te permite saltar a un capítulo posterior.</p>
     </div>
     <div class="feature-shot reveal"><img src="/assets/shots/es-06-lessons.png" width="414" height="900" loading="lazy" decoding="async" alt="El camino de lecciones Ikasbidea en español, con el capítulo uno, sus lecciones y el progreso"></div>
   </div>
@@ -233,7 +233,7 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
     <div class="feature-copy reveal">
       <div class="eyebrow">Juega</div>
       <h2>Juegos para poner las palabras en práctica.</h2>
-      <p>Cocina 31 platos vascos clásicos eligiendo los ingredientes correctos, construye árboles genealógicos, empareja colores, haz cuentas con los números en euskera y juega contra el reloj. El vocabulario se te queda porque lo has usado. Dos herramientas de Ikasi Pro, Erlojua y Eguraldia, te ayudan a decir la hora y el tiempo en euskera.</p>
+      <p>Cocina 31 platos vascos clásicos eligiendo los ingredientes correctos, construye árboles genealógicos, empareja colores, haz cuentas con los números en euskera y juega contra el reloj. El vocabulario se te queda porque lo has usado. Dos herramientas de Ikasi Pro, Erlojua y Eguraldia, te ayudan a decir la hora y qué tiempo hace en euskera.</p>
     </div>
     <div class="feature-shot reveal"><img src="/assets/shots/es-04-games.png" width="414" height="900" loading="lazy" decoding="async" alt="El menú de juegos en español, con Koloreak, Cocina vasca, Arbola Familiarra y más"></div>
   </div>
@@ -242,7 +242,7 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
     <div class="feature-copy reveal">
       <div class="eyebrow">Repasa</div>
       <h2>Un repaso que perdona.</h2>
-      <p>La repetición espaciada te vuelve a mostrar cada palabra tras un intervalo más largo cada vez que aciertas, y antes cuando fallas. Cada día que cumples tu objetivo diario, la oveja Txiki avanza una parada más por Euskal Herria. Una racha diaria te mantiene en marcha, y con Pro puedes saltarte un día sin perder la racha.</p>
+      <p>La repetición espaciada te vuelve a mostrar cada palabra tras un intervalo más largo cada vez que aciertas, y antes cuando fallas. Cada día que cumples tu objetivo, la oveja Txiki avanza una parada más por Euskal Herria. Una racha diaria te mantiene en marcha, y con Pro puedes saltarte un día sin perder la racha.</p>
     </div>
     <div class="feature-shot reveal">
       <div class="note-card">
@@ -259,7 +259,7 @@ a.cta:active{transform:translateY(5px);box-shadow:0 0 0 var(--green-deep);}
   <div class="topics-head">
     <div class="eyebrow">Dentro</div>
     <h2>Diecisiete temas, de kaixo a la política.</h2>
-    <p>También hay historias cortas en euskera, y puedes tocar cualquier palabra para ver su significado.</p>
+    <p>Practica los temas de uno en uno o todos juntos. También hay historias cortas en euskera, y puedes tocar cualquier palabra para ver su significado.</p>
   </div>
   <div class="topic-list">
     <span class="topic">Saludos <b data-topic="greetings">127</b></span>
