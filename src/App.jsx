@@ -9698,24 +9698,35 @@ function KoloreakScreen(props){
               var sc=isPicked&&isCorrectOpt?"scale(1.04)":isPicked?"scale(0.95)":isCorrectOpt&&showResult?"scale(1.02)":"scale(1)";
               return(
                 <button key={word.id} onClick={function(){pick(word);}}
-                  style={{padding:"14px 10px",borderRadius:18,border:"2px solid "+border,backgroundColor:bg,cursor:showResult?"default":"pointer",fontFamily:"inherit",textAlign:"center",transition:"all 0.2s cubic-bezier(0.34,1.56,0.64,1)",transform:sc,boxShadow:showResult?"none":"0 2px 10px rgba(0,0,0,0.07)",minHeight:OPT_H,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:2,animation:"cardIn 0.2s ease "+(wi*0.05)+"s both",position:"relative",overflow:"hidden"}}>
+                  style={{padding:"9px 3px",borderRadius:18,border:"2px solid "+border,backgroundColor:bg,cursor:showResult?"default":"pointer",fontFamily:"inherit",textAlign:"center",transition:"all 0.2s cubic-bezier(0.34,1.56,0.64,1)",transform:sc,boxShadow:showResult?"none":"0 2px 10px rgba(0,0,0,0.07)",minHeight:OPT_H,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",animation:"cardIn 0.2s ease "+(wi*0.05)+"s both",position:"relative",overflow:"hidden"}}>
                   {showResult&&isCorrectOpt&&<div style={{position:"absolute",bottom:0,left:0,right:0,height:3,backgroundColor:"#19A85A"}}/>}
                   {showResult&&isPicked&&!isCorrectOpt&&<div style={{position:"absolute",bottom:0,left:0,right:0,height:3,backgroundColor:"#EF4444"}}/>}
+                  <div style={{flex:"1 1 0",minHeight:0}}/>
                   {/* The swatch is hidden until the answer is shown, but an
                       invisible element still takes up its space, so leaving it
                       in the flow pushed every word 9px right of center: half of
                       the dot plus its gap. Positioning it against the left edge
                       of the word keeps the word centered and still parks the
                       swatch beside it, with nothing moving on the reveal. */}
-                  <div style={{position:"relative",display:"inline-flex",alignItems:"center"}}>
+                  <div style={{position:"relative",display:"inline-flex",alignItems:"center",margin:"0 7px"}}>
                     <div style={{position:"absolute",right:"100%",marginRight:6,top:"50%",transform:"translateY(-50%)",width:14,height:14,borderRadius:"50%",backgroundColor:COLOR_HEX[word.id]||"#8E8E93",border:"1px solid rgba(0,0,0,0.1)",opacity:showResult?1:0,transition:"opacity 0.25s ease"}}/>
                     <p style={{margin:0,fontSize:word.basque.length>12?13:17,fontWeight:900,color:txtC,letterSpacing:-0.2}}>{word.basque}</p>
                   </div>
                   {/* The meaning is hidden until the answer, and it used to hold its line
-                      even then, so the word sat high in the button. It is pinned to
-                      the bottom edge instead: the word stays centered, and nothing
-                      moves when the meaning appears. */}
-                  <p style={{position:"absolute",left:word.english.length>20?3:8,right:word.english.length>20?3:8,bottom:9,margin:0,fontSize:word.english.length>20?11:12,letterSpacing:word.english.length>20?-0.2:0,lineHeight:1.2,color:showResult?(isCorrectOpt?"#19A85A":isPicked?"#EF4444":"#D1D1D6"):"#8E8E93",fontWeight:600,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",opacity:showResult?1:0,transition:"opacity 0.25s ease"}} aria-hidden={!showResult}>{word.english}</p>
+                      even then, so the word sat high in the button. It sits at the
+                      bottom edge instead, in a strip as tall as the space above the
+                      word: the word stays centered, and nothing moves when the
+                      meaning appears. A meaning too long for one line used to be
+                      cut with "…" on the narrowest phones ("Amarillo claro /
+                      Amarillo pálido" at 320 wide). It wraps now. The strip is
+                      laid out before the answer, so a second line makes room
+                      then, not on the reveal. The 3px pulled off the top lets a
+                      one-line meaning tuck under the word's line box in the
+                      shortest button (68px), which keeps the word dead center
+                      there as it was. */}
+                  <div style={{flex:"1 1 0",alignSelf:"stretch",display:"flex",alignItems:"flex-end",justifyContent:"center"}}>
+                    <p style={{margin:word.english.length>20?"-3px 0 0":"-3px 5px 0",fontSize:word.english.length>20?11:12,letterSpacing:word.english.length>20?-0.2:0,lineHeight:1.2,color:showResult?(isCorrectOpt?"#19A85A":isPicked?"#EF4444":"#D1D1D6"):"#8E8E93",fontWeight:600,textWrap:"balance",overflowWrap:"break-word",minWidth:0,opacity:showResult?1:0,transition:"opacity 0.25s ease"}} aria-hidden={!showResult}>{word.english}</p>
+                  </div>
                 </button>
               );
             })}
